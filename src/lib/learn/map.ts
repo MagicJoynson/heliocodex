@@ -67,9 +67,18 @@ export function thumb(l: Lesson): { src: string; face: boolean } | null {
   return pack ? { src: pack.photo.src, face: false } : null;
 }
 
+/** A lesson whose own photographs are all too dark to open on, and the picture we hold that does it instead. */
+const CHOSEN: Record<string, { src: string; caption: string; width: number; height: number }> = {
+  'the-expanding-universe': {
+    src: '/img/learn/webb-first-deep-field.jpg', width: 1100, height: 1122,
+    caption: '<b data-k="photograph">A photograph, in infrared light.</b> Distant galaxies, by the James Webb Space Telescope, first shown in July 2022: the cluster SMACS 0723 and thousands of galaxies beyond it. The stars with spikes are in our own galaxy. The colours were chosen. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.',
+  },
+};
+
 /** A lesson's opening picture: its first good photograph, lifted out of the text together with its caption
  *  and credit, so the page shows it once, at the top. Charts and mostly black photographs are passed over. */
 export function cover(l: Lesson): { src: string; caption: string; width?: number; height?: number } | null {
+  if (CHOSEN[l.id]) return CHOSEN[l.id];
   for (const lv of l.levels) {
     for (const m of (lv.body ?? '').matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)) {
       const src = /src="(\/img\/learn\/(?!charts\/)[^"]+\.(?:jpg|png|webp))"/.exec(m[1])?.[1];

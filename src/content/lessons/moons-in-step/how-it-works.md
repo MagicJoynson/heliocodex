@@ -32,6 +32,11 @@ questions:
 ---
 **Whole numbers.** Two moons are in resonance when their periods are in a simple ratio, such as 2 to 1. Then they meet at the same point of their orbits every time, and each meeting pulls the same way as the last. Small pulls that would otherwise cancel out add up instead.
 
+<figure class="photo">
+  <img src="/img/learn/charts/three-moons-in-step.svg" alt="Three bars of the same length: Io split into four laps, Europa into two and Ganymede as one." width="800" height="430" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> Laps round Jupiter in the same seven days. The match is close but not perfect. Io finishes its four laps about two hours before Ganymede finishes one (worked out here from the periods in NASA's JPL Horizons service). <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **Jupiter's three.**
 
 | Moon | Time for one orbit | Orbits per orbit of Ganymede |

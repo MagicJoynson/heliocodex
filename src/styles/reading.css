@@ -153,7 +153,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 
 /* the closed "About this lesson" at the foot of a lesson */
 .about-lesson { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 clamp(32px, 5vw, 64px); }
-.about-lesson > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 56px; padding: .9rem 0; font: 300 clamp(1.4rem, 2.4vw, 1.8rem)/1.2 var(--r-serif, 'Spectral', Georgia, serif); color: var(--ink); }
+.about-lesson > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: .9rem 0; font: 300 1.2rem/1.45 var(--r-serif, 'Spectral', Georgia, serif); color: var(--ink); }
 .about-lesson > summary::-webkit-details-marker { display: none; }
 .about-lesson > summary::after { content: '+'; font: 300 1.6rem/1 var(--r-serif, 'Spectral', Georgia, serif); color: var(--accent); }
 .about-lesson[open] > summary::after { content: '\2212'; }

@@ -37,7 +37,7 @@ The tail can be longer than the distance from the Earth to the Sun. All of it co
 
 <figure class="photo">
   <img src="/img/learn/comet-mcnaught-paranal-2007.jpg" alt="A comet low over an orange horizon after sunset, with a huge fan-shaped tail sweeping up and across the sky." width="1100" height="733" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Comet McNaught over the Pacific Ocean in January 2007, seen from Paranal in Chile. The head is at the lower left, near the horizon. The streaked fan filling the sky is its tail of dust. The light on the right is the Moon. Credit: ESO/H. H. Heyer.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Comet McNaught over the Pacific Ocean in January 2007, seen from Paranal in Chile. The head is at the lower left, near the horizon. The streaked fan filling the sky is its tail of dust. The light on the right is the Moon. Credit: ESO/H. H. Heyer, CC BY 4.0.</figcaption>
 </figure>
 
 A comet's tail does not trail behind it like smoke from a train. It always points away from the Sun, whichever way the comet is going.

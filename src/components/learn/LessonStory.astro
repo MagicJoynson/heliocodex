@@ -1,4 +1,7 @@
 ---
+import { eagerFirst } from '../../lib/learn/first-picture';
+import PicShort from './PicShort.astro';
+import { KINDS, creditOf } from '../../lib/figcap';
 import TryIt from './TryIt.astro';
 import { TRY_IT, TRY_AFTER } from '../../lib/learn/stories';
 import Crumbs from '../Crumbs.astro';
@@ -27,7 +30,7 @@ import MovedAnchors from './MovedAnchors.astro';
 import VideoEmbeds from '../VideoEmbeds.astro';
 import '../../styles/reading.css';
 import '../../styles/lesson.css';
-import { loadScenes, openingCaption } from '../../lib/learn/stories';
+import { loadScenes, openingPicture } from '../../lib/learn/stories';
 import { resolveSteps, runsOf } from '../../lib/learn/steps';
 import ReaderTools from '../ReaderTools.astro';
 import { mistakeLink } from '../../lib/reader';
@@ -62,7 +65,8 @@ const states = resolveSteps(declared);
 if (states.length !== steps.length) throw new Error(`${lesson.id}: ${states.length} declared steps but ${steps.length} on the page`);
 // each photograph in the words says its shape and file width, so its room is kept before it arrives (styles/lesson.css)
 const shaped = (html: string) => html.replace(/<img\b([^>]*?)width="(\d+)" height="(\d+)"/g, (_, rest: string, w: string, h: string) => `<img style="--shape:${(+w / +h).toFixed(4)};--file:${w}px"${rest}width="${w}" height="${h}"`);
-const items = steps.map((html, i) => ({ html: shaped(html), i, state: states[i].state }));
+const lead = steps.findIndex((html) => html.includes('<img'));
+const items = steps.map((html, i) => ({ html: shaped(i === lead ? eagerFirst(html) : html), i, state: states[i].state }));
 // a control that stands inside the story splits it in two
 const after = TRY_AFTER[lesson.id];
 const parts = after === undefined ? [runsOf(items)] : [runsOf(items.slice(0, after + 1)), runsOf(items.slice(after + 1))];
@@ -71,13 +75,24 @@ const predict = lesson.data.predict;
 const words = lesson.data.terms.map((id) => terms.find((t) => t.id === id)!);
 const named = recordsForLesson({ id: lesson.id, title: lesson.data.title, summary: lesson.data.summary, text: lesson.levels.map((l) => l.body ?? '').join(' ') });
 const worthKnowing = facts.filter((f) => f.about.includes(lesson.id)).slice(0, 5);
-const opening = await openingCaption(lesson.id);
+const lensScene = await openingPicture(lesson.id);
+const opening = lensScene?.caption ?? '';
+// a drawing has no kind of its own: it is a diagram, drawn here
+const openingKind = lensScene?.words ?? KINDS[lensScene?.kind ?? 'diagram'];
+const openingCredit = creditOf(opening) ?? (lesson.id === 'are-we-alone' ? 'Drawn by Heliocodex. The Earth is a photograph: NASA, Apollo 17.' : 'Drawn by Heliocodex.');
+// on a phone a drawing that fills only the top of its canvas gives the space under it back to the page: [canvas height, pixels given back].
+// The one wide strip of photographs has a canvas its own shape. Measured by eye and by the lit pixels at 390 wide.
+const PHONE_STAGE: Record<string, [number, number]> = {
+  'how-big-is-space': [340, 100], 'how-the-planets-formed': [240, 85], 'the-milky-way': [240, 80], 'the-cosmic-web': [240, 95],
+  'when-galaxies-collide': [240, 130], 'from-a-still-earth-to-a-moving-one': [160, 0],
+};
+const stage = PHONE_STAGE[lesson.id];
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 <Base title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   <article class="lesson" data-lesson={lesson.id}>
-    <header class="l-hero" data-stage>
+    <header class="l-hero" data-stage style={stage && `--stage-h:${stage[0]}px;--stage-spare:${stage[1]}px`}>
       <canvas aria-hidden="true"></canvas>
       <div class="l-hero-words">
         <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
@@ -89,6 +104,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
         <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
       </div>
       <p class="cap" data-caption>{opening}</p>
+      <PicShort kind={openingKind} credit={openingCredit} full={opening} />
     </header>
 
     {predict && <Predict data={predict} />}
@@ -121,7 +137,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       {TRY_IT[lesson.id] && after === undefined && <TryIt kind={TRY_IT[lesson.id]} />}
 
 
-      {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} />}
       {questionsFor(lesson, first) && <Questions questions={questionsFor(lesson, first)!} id={`${lesson.id}/first-look`} />}
 
       <LessonEnd id={lesson.id} />
@@ -129,7 +144,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       {deeper.length > 0 && (
         <section class="deeper" aria-labelledby="deeper-h">
           <h2 id="deeper-h">Go deeper</h2>
-          <p class="aside">That was the idea. The same subject is written again for readers who want more, each on a page of its own.</p>
           <ol class="deeper-rows">
             {deeper.map((entry) => (
               <li id={levelOf(entry)}>
@@ -143,6 +157,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
           </ol>
         </section>
       )}
+
+      {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} fold />}
 
       <details class="about-lesson">
         <summary>About this lesson</summary>

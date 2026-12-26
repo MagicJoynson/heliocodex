@@ -1,17 +1,17 @@
 title: The Milky Way
 strand: the-galaxy
 order: 1
-summary: "Our galaxy is a flat, turning disc of a few hundred billion stars. We live inside it, about half way out, and have never seen it from outside."
+summary: "Our galaxy is a flat, turning disc of 100 to 400 billion stars. We live inside it, about half way out, and have never seen it from outside."
 scene: "Drawings from the lesson's own figures: the Milky Way edge on, a hundred times wider than it is thick, with the Sun marked; a top view of everything going round the centre, the stars nearer in finishing a lap sooner; and a chart of distances to the centre, the Magellanic Clouds and Andromeda."
 view: { target: milky-way }
 guess:
   question: "About how many stars does the Milky Way hold?"
   options:
     - { label: "About a million" }
-    - { label: "A few hundred billion" }
+    - { label: "100 to 400 billion" }
     - { label: "A few trillion trillion" }
   answer: 1
-  reveal: "A few hundred billion, with estimates running from 100 billion to 400 billion."
+  reveal: "100 to 400 billion. The stars are hard to count from inside, so the two ends are far apart."
 terms: [milky-way, galaxy, spiral-galaxy, light-year, black-hole, parallax, dark-matter]
 needs: [how-big-is-space, what-a-star-is]
 next: [the-centre-of-the-galaxy, kinds-of-galaxy]

@@ -1437,3 +1437,37 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try] .ti-impact > .ti-pulls-you b[data-made] { min-height: 3.15rem; }
 @container (min-width: 310px) { [data-try][data-try] .ti-impact > .ti-pulls-you b[data-made] { min-height: 0; } }
 @container (min-width: 480px) { [data-try][data-try] .ti-impact .ti-duo b[data-force], [data-try][data-try] .ti-spectrum .ti-duo b[data-scope] { min-height: 2.9rem; } }
+
+/* the compact pass (HR-009): small print folded; on a phone the controls stand right above what they change */
+[data-try][data-try].ti-compact :is(.ti-about, .ti-gap) > summary { display: inline-flex; align-items: center; gap: .4rem; min-height: 44px; cursor: pointer; list-style: none; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-soft); }
+[data-try][data-try].ti-compact :is(.ti-about, .ti-gap) > summary::-webkit-details-marker { display: none; }
+[data-try][data-try].ti-compact :is(.ti-about, .ti-gap) > summary::after { content: '+'; color: var(--accent); }
+[data-try][data-try].ti-compact :is(.ti-about, .ti-gap)[open] > summary::after { content: '\2212'; }
+@media (max-width: 760px) {
+  [data-try][data-try].ti-compact .ti-cols { display: flex; flex-direction: column; gap: .5rem; }
+  [data-try][data-try].ti-compact .ti-side { display: contents; }
+  [data-try][data-try].ti-compact .ti-side > * { margin-block: 0; }
+  [data-try][data-try].ti-compact .ti-side .works-presets { order: -2; }
+  [data-try][data-try].ti-compact .ti-side .ti-slide { order: -1; }
+  [data-try][data-try].ti-compact .ti-saybox { order: 1; }
+  [data-try][data-try].ti-compact .ti-gap { order: 1; }
+  [data-try][data-try].ti-compact .ti-reset { order: 2; }
+  /* the heading and the line under it say what to do: no second heading, and less air */
+  .works[data-try][data-try].ti-compact { margin: 0; padding: .9rem 0 .4rem; gap: .4rem; }
+  [data-try][data-try].ti-compact h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  [data-try][data-try].ti-compact .ti-saybox p { margin-block: 0; }
+  [data-try='fuel'][data-try] .ti-fuel { display: flex; flex-direction: column; }
+  [data-try='fuel'][data-try] .ti-choose { order: -1; margin: 0; }
+  [data-try='life'][data-try].ti-compact canvas { width: 72%; margin-inline: auto; }
+  /* the star's squares are the result, so the controls go between the star and them */
+  [data-try='life'][data-try].ti-compact .ti-pic, [data-try='life'][data-try].ti-compact .ti-view { display: contents; }
+  [data-try='life'][data-try].ti-compact .ti-starbox { order: -4; --h: 5rem; }
+  [data-try='life'][data-try].ti-compact .ti-duo { order: -3; margin: 0; }
+  [data-try='life'][data-try].ti-compact .ti-zoom, [data-try='life'][data-try].ti-compact .ti-note4 { margin: 0; }
+}
+/* the four tallest, so that each fits one desktop screen */
+@media (min-width: 1000px) {
+  [data-try='fuel'][data-try] .ti-fuel svg { width: 80%; margin-inline: auto; }
+  [data-try='halo'][data-try] .ti-view { width: 80%; margin-inline: auto; }
+  [data-try='spectrum'][data-try] .ti-view { width: 86%; margin-inline: auto; }
+}

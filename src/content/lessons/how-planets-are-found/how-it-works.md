@@ -37,13 +37,13 @@ The count, from NASA's Exoplanet Archive on 22 December 2026:
 
 **Why transits are rare.** A planet only crosses its star as seen from here if its orbit is tilted almost exactly edge-on to us. Most are not. For every planet found by its dip there are many more whose paths miss, which is why Kepler had to watch so many stars at once.
 
-**The picture.** The planet in the photograph circles a brown dwarf called 2M1207, more than 200 light years away, and lies nearly twice as far from it as Neptune is from the Sun. The picture was taken in infrared light with one of the four 8.2-metre telescopes of the Very Large Telescope in Chile. A mirror that changes shape many times a second took out the blurring of the air. The labels on it are ESO's own.
-
-**Blocking the star.** To photograph a planet beside a proper star, the star's light has to be blocked inside the telescope. The device that does this is called a coronagraph. So far it has mainly shown giant planets that are still hot from forming.
-
-**Reading the air.** When a planet crosses its star, a little of the starlight passes through the planet's air on the way, and the gases there leave their marks in it. This is how water vapour and helium have been found in the air of planets that nobody has ever seen. See [Reading starlight](/learn/reading-starlight).
-
 <figure class="photo">
   <img src="/img/learn/2m1207-planet-vlt.jpg" alt="A large white disc with a blue-green fringe in the middle of a black frame, and a much smaller, fuzzy red dot to its lower left. Labels give a name and a separation." width="1100" height="1100" loading="lazy" />
   <figcaption><b data-k="photograph">A photograph, in infrared light.</b> The brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope. Infrared has no colour, so the colours were chosen for the picture. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>
+
+**A direct picture.** The planet in the photograph above circles a brown dwarf called 2M1207, more than 200 light years away, and lies nearly twice as far from it as Neptune is from the Sun. The picture was taken in infrared light with one of the four 8.2-metre telescopes of the Very Large Telescope in Chile. A mirror that changes shape many times a second took out the blurring of the air. The labels on it are ESO's own.
+
+**Blocking the star.** To photograph a planet beside a proper star, the star's light has to be blocked inside the telescope. The device that does this is called a coronagraph. So far it has mainly shown giant planets that are still hot from forming.
+
+**Reading the air.** When a planet crosses its star, a little of the starlight passes through the planet's air on the way, and the gases there leave their marks in it. This is how water vapour and helium have been found in the air of planets that nobody has ever seen. See [Reading starlight](/learn/reading-starlight).

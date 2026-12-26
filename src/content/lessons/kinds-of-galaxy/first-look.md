@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "Lauer and others 2021, New Horizons measures the light of all galaxies", url: "https://arxiv.org/abs/2011.03052" }
@@ -20,7 +21,7 @@ questions:
     a: "No. They gather in groups and clusters, joined into threads round huge empty spaces."
     why: "Gravity pulls galaxies towards each other, so they gather into groups and threads and leave huge voids between them."
 ---
-A galaxy is an island of stars. Ours, the Milky Way, has a few hundred billion. Between galaxies there is almost nothing at all.
+A galaxy is an island of stars. Ours, the Milky Way, has 100 to 400 billion. Between galaxies there is almost nothing at all.
 
 A hundred years ago, nobody was sure that other galaxies existed. Today we know there are at least a few hundred billion of them.
 

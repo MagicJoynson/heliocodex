@@ -42,7 +42,10 @@ function fly(ctx: CanvasRenderingContext2D, cx: number, cy: number, k: number, s
   return [cx + s.pts[n * 2] * k, cy - s.pts[n * 2 + 1] * k];
 }
 
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/mccandless-untethered-1984.jpg', caption: 'A real photograph: Bruce McCandless flying free of the Space Shuttle Challenger on 7 February 1984. He is in orbit, falling round the Earth without reaching it. Credit: NASA.', say: ['', ''], hero: true, cover: true, focus: [0.52, 0.3] });
+
+const drawing: Scene = {
   caption: 'Newton\'s cannon: balls fired level from 300 km up at 2, 4, 6, 7 and 7.73 km/s, following his law of gravity. The Earth and the paths are to scale. Only the last ball never comes down.',
   stillAt: 14,
   draw({ ctx, w, h, t }) {

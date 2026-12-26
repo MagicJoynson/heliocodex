@@ -1,4 +1,5 @@
 ---
+import { eagerFirst } from '../../lib/learn/first-picture';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { LESSON_SCALE } from '../../data/scale-subjects';
 import Crumbs from '../../components/Crumbs.astro';
@@ -20,6 +21,8 @@ import TryIt from '../../components/learn/TryIt.astro';
 import { STORY_LESSONS, TRY_IT } from '../../lib/learn/stories';
 import MovedAnchors from '../../components/learn/MovedAnchors.astro';
 import { cover } from '../../lib/learn/map';
+import PicShort from '../../components/learn/PicShort.astro';
+import { creditOf } from '../../lib/figcap';
 import { allLessons, allTerms, allFacts, STRAND_NAMES, LEVEL_NAMES, levelOf, type Lesson } from '../../lib/v2/margin/content';
 import Byline from '../../components/Byline.astro';
 import { dateOfLevel } from '../../lib/learn/level-date';
@@ -57,6 +60,8 @@ const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const sources = [...new Map(here.flatMap((l) => l.entry.data.sources).map((s) => [s.url, s])).values()];
 // the opening picture, and roughly how long each level takes to read at 200 words a minute
 const pic = cover(lesson);
+// its shape decides the frame on a phone: a strip is shown whole, a square or upright picture gets a taller frame
+const shape = pic?.width && pic.height ? pic.width / pic.height : 0;
 const minutes = (l: { entry: { body?: string } }) => Math.max(1, Math.round((l.entry.body ?? '').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length / 200));
 // a lesson about one of the worlds links to that world's own page and to it in 3D
 const PLANET_PAGES = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
@@ -97,9 +102,10 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       )}
     </div>
     {pic && (
-      <figure class="op-pic">
-        <span class="op-frame"><img src={pic.src} alt="" loading="eager" /></span>
+      <figure class:list={['op-pic', { strip: shape > 2, square: shape > 0 && shape < 1.15 }]}>
+        <span class="op-frame"><img src={pic.src} alt="" loading="eager" fetchpriority="high" /></span>
         {pic.caption && <figcaption set:html={pic.caption} />}
+        {pic.caption && <PicShort kind={/<b\b[^>]*>(.*?)<\/b>/.exec(pic.caption)?.[1] ?? 'A photograph.'} credit={creditOf(pic.caption) ?? ''} full={pic.caption.replace(/<\/?(span|b)\b[^>]*>/g, ' ')} />}
       </figure>
     )}
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
@@ -115,14 +121,13 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       </div>
       <div>
         {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
-        <div class="prose" set:html={firstHtml}></div>
+        <div class="prose" set:html={pic ? firstHtml : eagerFirst(firstHtml)}></div>
       </div>
     </section>
   ))}
 
   {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
 
-  {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} />}
 
   {levels.filter((l) => l.id === 'first-look').map((l) => questionsFor(lesson, l.entry) && <Questions questions={questionsFor(lesson, l.entry)!} id={`${lesson.id}/first-look`} />)}
 
@@ -131,7 +136,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   {levels.some((l) => l.id !== 'first-look') && (
     <section class="deeper" aria-labelledby="deeper-h">
       <h2 id="deeper-h">Go deeper</h2>
-      <p class="aside">That was the idea. The same subject is written again for readers who want more, each on a page of its own.</p>
       <ol class="deeper-list">
         {levels.filter((l) => l.id !== 'first-look').map((l) => (
           <li class="deeper-fold" id={l.id}>
@@ -146,6 +150,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </section>
   )}
   <MovedAnchors lesson={lesson} />
+
+  {LESSON_SCALE[lesson.id] && <ScaleRail {...LESSON_SCALE[lesson.id]} fold />}
 
   <details class="about-lesson">
   <summary>About this lesson</summary>
@@ -311,18 +317,16 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .d-time { grid-column: 2; grid-row: 1; font: 400 .9375rem/1.9 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
   .depth a:hover .d-name { color: var(--accent); }
 
-  .deeper { padding: 0 0 clamp(28px, 4vw, 56px); }
-  .deeper h2 { font: 300 clamp(1.9rem, 4vw, 2.8rem)/1.1 var(--r-serif, Georgia, serif); letter-spacing: -.02em; margin: 0 0 .6rem; }
-  .deeper .aside { max-width: 36rem; margin: 0 0 1rem; }
-  .deeper-fold { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); scroll-margin-top: calc(var(--header-h) + .5rem); }
-  .deeper-fold:last-of-type { border-bottom: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .deeper { padding: 1rem 0; border-top: 1px solid var(--rule, rgba(236,231,220,.18)); }
+  .deeper h2 { font: 300 1.25rem/1.3 var(--r-serif, Georgia, serif); margin: 0 0 .2rem; }
+  .deeper-fold { scroll-margin-top: calc(var(--header-h) + .5rem); }
   .deeper-list { list-style: none; margin: 0; padding: 0; }
-  .deeper .deeper-list .deeper-fold > a { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto auto; gap: .3rem 2rem; align-items: baseline; padding: 1.1rem 0; min-height: 44px; text-decoration: none; }
-  .deeper-list a::after { content: '\2192'; color: var(--accent); justify-self: end; }
+  .deeper .deeper-list .deeper-fold > a { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: baseline; padding: .55rem 0; min-height: 44px; text-decoration: none; }
   .deeper-list a:hover .deeper-name { color: var(--accent); }
-  @media (max-width: 760px) { .deeper .deeper-list .deeper-fold > a { grid-template-columns: minmax(0, 1fr) auto; padding: .9rem 0; } .deeper-list .deeper-for { grid-column: 1; } .deeper-list .label { display: none; } .deeper-list a::after { grid-column: 2; grid-row: 1; } }
-  .deeper-name { font: italic 300 clamp(1.4rem, 2.6vw, 1.9rem)/1.1 var(--r-serif, Georgia, serif); color: var(--ink); }
-  .deeper-for { font: 300 1.05rem/1.4 var(--r-serif, Georgia, serif); color: var(--ink-soft); }
+  .deeper-list .label { margin-left: auto; }
+  @media (max-width: 760px) { .deeper .deeper-list .deeper-for { flex-basis: 100%; } }
+  .deeper-name { font: italic 300 1.25rem/1.3 var(--r-serif, Georgia, serif); color: var(--ink); }
+  .deeper-for { font: 300 1rem/1.4 var(--r-serif, Georgia, serif); color: var(--ink-soft); }
 
   /* the back of the lesson: three short columns, like the end matter of a book */
   .back { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 3.5rem; margin-top: 1rem; padding-top: 1.4rem; }
@@ -333,6 +337,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .opener { grid-template-columns: minmax(0, 1fr); }
     .op-pic { order: -1; margin: calc(-1 * clamp(48px, 8vw, 104px) + 8px) calc(-1 * var(--gutter)) 0; }
     .op-frame { aspect-ratio: 16 / 9; border-radius: 0; }
+    .op-pic.square .op-frame { aspect-ratio: auto; width: 100%; height: clamp(240px, 42svh, 380px); }
+    .op-pic.strip .op-frame { aspect-ratio: auto; }
+    .op-pic.strip .op-frame img { height: auto; }
     .op-pic figcaption { padding: 0 var(--gutter); }
     .back { grid-template-columns: minmax(0, 1fr); }
   }

@@ -7,14 +7,17 @@
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
-import { TAU, dot, line } from '../kit';
+import { TAU, dot, line, photoScene } from '../kit';
 
 const backdrop = stars(100, 913);
 const room = (w: number) => (w > 760 ? w * 0.34 : 0);
 
 // ---- 1. born together, in a cloud
 const MEMBERS = (() => { const r = rng(31); return Array.from({ length: 90 }, () => ({ a: r() * TAU, d: Math.pow(r(), 0.7), b: r(), at: r() * 0.7 })); })();
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/pleiades-eso.jpg', caption: 'A real photograph: the Pleiades, the blue bunch in the middle, a cluster of stars that were born together. Credit: ESO/S. Brunier, CC BY 4.0.', say: ['', ''], hero: true, focus: [0.64, 0.4] });
+
+const drawing: Scene = {
   caption: 'A cluster being born, a drawing of the idea. Many stars form together in one cloud of gas and dust, hidden at first. The lesson gives 2 to 7 million years for this stage, after which the cloud is blown away and the stars show. Greatly speeded up, and the stars are placed at random.',
   stillAt: 9,
   draw({ ctx, w, h, t, say }) {
@@ -93,5 +96,5 @@ const far: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, eye, loose, ball, far, NONE, NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [drawing, eye, loose, ball, far, NONE, NONE, NONE, NONE, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

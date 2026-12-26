@@ -45,6 +45,11 @@ questions:
 
 The part of the radio range with the shortest waves is often given its own name, microwaves. A microwave oven and a mobile phone both use it.
 
+<figure class="photo">
+  <img src="/img/learn/charts/the-whole-spectrum.svg" alt="A band divided into radio, microwaves, infrared, a thin rainbow stripe marked light we see, ultraviolet, X-rays and gamma rays." width="800" height="380" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram, not to scale.</b> All the kinds of light in order. The stripe of colours in the middle is the only part eyes can see. The other colours here are just shading. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **How they were found.** In 1800 William Herschel spread sunlight into its colours with a prism and laid thermometers across them. The one he had put just beyond the red, where there seemed to be no light at all, warmed up the most. He had found infrared. Ultraviolet was found the next year. In the 1860s James Clerk Maxwell worked out that light is an electric and magnetic wave and that waves of other lengths ought to exist. Radio waves were made in a laboratory in the 1880s and X-rays were discovered in 1895.
 
 **Hot things glow.** Anything warm gives out light, and the hotter it is the shorter the waves it mostly gives out. Your body, at 37 °C, glows in infrared. The Sun, at about 5,500 °C at its surface, shines most strongly in visible light, and it is no accident that our eyes work in exactly that range. Gas at a million °C glows in X-rays. So choosing a kind of light is a way of choosing what temperature of thing to look for.

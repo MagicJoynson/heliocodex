@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA: the Milky Way (Imagine the Universe)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "NASA: Voyager 2 enters interstellar space", url: "https://www.nasa.gov/news-release/nasas-voyager-2-probe-enters-interstellar-space/" }
   - { label: "GRAVITY Collaboration (2019): the distance to the Galactic centre", url: "https://arxiv.org/abs/1904.05721" }
@@ -94,7 +95,7 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 **Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon. Spacecraft have crossed it many times without trouble. From one asteroid you would see the next as a point of light, if at all.
 
-**How much is out there.** Our galaxy holds at least 100 billion stars, and the part of the universe that can be seen holds galaxies in numbers of the same order or more. The distances between stars are huge compared with the stars themselves, which is why they almost never collide. Galaxies are another matter. The Andromeda Galaxy is only about 25 widths of the Milky Way away, so galaxies are packed far closer for their size than stars are, and they run into each other often.
+**How much is out there.** Our galaxy holds 100 to 400 billion stars, and the part of the universe that can be seen holds galaxies in numbers of the same order or more. The distances between stars are huge compared with the stars themselves, which is why they almost never collide. Galaxies are another matter. The Andromeda Galaxy is only about 25 widths of the Milky Way away, so galaxies are packed far closer for their size than stars are, and they run into each other often.
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A dark picture crossed by faint bands of light, with one tiny pale speck in the right-hand band." width="1100" height="1088" loading="lazy" />

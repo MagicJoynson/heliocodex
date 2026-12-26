@@ -6,7 +6,7 @@
  */
 import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
 import { type Step } from '../steps';
-import { TAU, dot, line, ring } from '../kit';
+import { TAU, dot, line, ring, photoScene } from '../kit';
 
 const backdrop = stars(100, 8801);
 const room = (w: number) => (w > 760 ? w * 0.34 : 0);
@@ -24,7 +24,10 @@ const figure = (ctx: CanvasRenderingContext2D, pts: [number, number, string?][],
 };
 
 // ---- 1. join the dots (the hero)
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/orion-over-alma-eso.jpg', caption: 'A real photograph: Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky. The colours are real. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.', say: ['', ''], hero: true, focus: [0.6, 0.45] });
+
+const drawing: Scene = {
   caption: 'Join-the-dots, a drawing of the idea: a hunter, picked out of the stars. The star positions are only roughly drawn. People everywhere have done this, and different peoples saw different pictures in the same stars.',
   stillAt: 7,
   draw({ ctx, w, h, t, say }) {
@@ -156,5 +159,5 @@ const drift: Scene = {
 // one picture to each of the twelve steps of the first look: the shapes; not really together; the 88 (Orion photograph);
 // which you can see; the 3D view (Southern Cross photograph); different peoples; where the 88 came from; biggest and
 // smallest; finding north; the patterns will not last; the common mistakes and their list
-export const steps: Step[] = [lens, depth, map, seasons, depth, names, map, size, north, drift, lens, depth];
+export const steps: Step[] = [drawing, depth, map, seasons, depth, names, map, size, north, drift, drawing, depth];
 /** Old name, kept until the lesson layout reads `steps`. */

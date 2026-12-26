@@ -49,7 +49,7 @@ When there are many spots the Sun is stormy. Sometimes it hurls a great cloud of
 
 <figure class="photo">
   <img src="/img/learn/solar-flare-sdo-2014.jpg" alt="A close view of part of the Sun in gold, with glowing loops and a white-hot burst of light just above the middle." width="673" height="505" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, in light our eyes cannot see.</b> A flare on 29 March 2014, the strongest kind, called X-class, taken by the Solar Dynamics Observatory in two shades of extreme ultraviolet, with colour added. The loops are hot gas following the Sun's magnetism. The straight streaks through the flash come from the camera, not the Sun. Credit: NASA/SDO.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in ultraviolet light, with colour added.</b> A flare on 29 March 2014, the strongest kind, called X-class, taken by the Solar Dynamics Observatory in two shades of extreme ultraviolet, with colour added. The loops are hot gas following the Sun's magnetism. The straight streaks through the flash come from the camera, not the Sun. Credit: NASA/SDO.</figcaption>
 </figure>
 
 **What a storm does here.** The Earth is well protected. Its magnetism turns most of the Sun's particles aside, and its air stops the rest, so a solar storm cannot hurt anyone on the ground. What it can upset is our machinery: satellites, radio, and the long wires of power grids. In March 1989 a storm cut the electricity to the Canadian province of Quebec for more than nine hours.

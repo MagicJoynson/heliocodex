@@ -41,7 +41,7 @@ Beyond the violet end is ultraviolet, which gives you sunburn. Further still are
 
 <figure class="photo">
   <img src="/img/learn/bullet-cluster-xray-chandra.jpg" alt="A glowing cloud with a bright cone-shaped clump on its right side, on black." width="900" height="728" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, in X-rays.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. Credit: NASA/CXC/CfA/M. Markevitch et al.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in X-rays, with a chosen colour.</b> Gas at millions of degrees between the galaxies of a far-off cluster, seen by NASA's Chandra X-ray Observatory. In ordinary light this gas does not show at all. The colour was chosen. Credit: NASA/CXC/CfA/M. Markevitch et al.</figcaption>
 </figure>
 
 These are all light. Stars and galaxies shine in every kind. Astronomers build special telescopes for each one, and each shows them things the others cannot.

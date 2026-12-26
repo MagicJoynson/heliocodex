@@ -1,9 +1,11 @@
 ---
 import { kindOf, wordsOf } from '../../../lib/figcap';
+import { cover } from '../../../lib/learn/map';
+import { recordOf } from '../../../lib/learn/credit';
+import { FINDS, SEEN, PICKS } from '../../../lib/learn/finds';
 import Crumbs from '../../../components/Crumbs.astro';
 import Reading from '../../../layouts/Reading.astro';
 import { allLessons } from '../../../lib/v2/margin/content';
-import { STORY_LESSONS } from '../../../lib/learn/stories';
 import { PACKS, packLessons, type Pack } from '../../../lib/learn/packs';
 
 export function getStaticPaths() {
@@ -21,6 +23,27 @@ if (new Set(ids).size !== ids.length) throw new Error(`Pack "${pack.id}" lists a
 let n = 0;
 const stages = pack.stages.map((s) => ({ ...s, lessons: s.lessons.map((id) => ({ ...find(id), number: ++n })) }));
 const deeper = ids.filter((id) => find(id).levels.length > 1).length;
+// Each lesson's picture: the one picked for it, else its first good photograph. Its caption and credit come from the lesson that shows it.
+const figureOf = (name: string) => {
+  for (const x of lessons) for (const lv of x.levels) for (const m of (lv.body ?? '').matchAll(/<figure[^>]*>([\s\S]*?)<\/figure>/g)) {
+    if (!m[1].includes(`src="/img/learn/${name}.jpg"`)) continue;
+    const size = (k: string) => Number(new RegExp(`\\s${k}="(\\d+)"`).exec(m[1])?.[1]) || undefined;
+    return { src: `/img/learn/${name}.jpg`, caption: /<figcaption>([\s\S]*?)<\/figcaption>/.exec(m[1])?.[1].trim(), width: size('width'), height: size('height') };
+  }
+  return undefined;
+};
+const shot = (l: ReturnType<typeof find>) => {
+  const pick = PICKS[l.id];
+  const f = pick && figureOf(pick.as ?? pick.src);
+  const c = pick ? f && { ...f, src: `/img/learn/${pick.src}.jpg`, ...(pick.as ? pick.size : {}) } : cover(l);
+  if (!c?.caption) throw new Error(`Route "${pack.id}": the lesson "${l.id}" has no captioned photograph`);
+  // the kind and the credit are the lesson's own, from the same caption, so the two pages cannot differ
+  const rec = recordOf(c.caption);
+  if (!rec) throw new Error(`Route "${pack.id}": the caption for ${c.src} has no kind or no credit`);
+  // what a slash joins may break after it, so a long credit never breaks inside a name
+  return { src: c.src, width: c.width, height: c.height, kind: rec.kind, words: rec.words, credit: rec.credit.split('/') };
+};
+const titles = stages.flatMap((s) => s.lessons.map((l) => ({ id: l.id, title: l.data.title })));
 const others = PACKS.filter((p) => p.id !== pack.id);
 ---
 <Reading title={pack.name} path={`/learn/packs/${pack.id}`} description={pack.blurb}>
@@ -30,7 +53,8 @@ const others = PACKS.filter((p) => p.id !== pack.id);
       <h1>{pack.name}</h1>
       <p class="lead">{pack.blurb}</p>
       <p class="count">{ids.length} lessons in {stages.length} parts. {deeper === ids.length ? 'Every one' : `${deeper} of them`} can be read again at a deeper level.</p>
-      <p><a class="begin" href={`/learn/${ids[0]}`}>Begin with lesson 1</a></p>
+      <p class="left-off" id="left-off" hidden></p>
+      <p><a class="begin" id="begin" href={`/learn/${ids[0]}`}>Begin with lesson 1</a></p>
     </div>
     <figure>
       <img src={pack.photo.src} alt={pack.photo.alt} width={pack.photo.width} height={pack.photo.height} />
@@ -45,18 +69,25 @@ const others = PACKS.filter((p) => p.id !== pack.id);
         <h2>{s.title}</h2>
         <p class="about">{s.about}</p>
       </div>
-      <ol class="plain-list lessons">
-        {s.lessons.map((l) => (
-          <li>
-            <span class="num">{l.number}</span>
-            <div>
-              <a href={`/learn/${l.id}`}>{l.data.title}</a>
-              <p>{l.data.summary}</p>
-              {STORY_LESSONS.includes(l.id) && <p class="tag">With moving pictures and photographs</p>}
-            </div>
-          </li>
-        ))}
-      </ol>
+        <ol class="shots">
+          {s.lessons.map((l) => {
+            const p = shot(l);
+            return (
+              <li class:list={{ first: l.number === 1 }} data-lesson={l.id}>
+                <figure>
+                  <a href={`/learn/${l.id}`} tabindex="-1" aria-hidden="true"><img src={p.src} alt="" width={p.width} height={p.height} loading={l.number === 1 ? undefined : 'lazy'} decoding="async" /></a>
+                  <figcaption>{SEEN[l.id] && <span class="seen">{SEEN[l.id]}</span>}<b data-k={p.kind}>{p.words}</b> <span class="cap-credit">{p.credit.map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}</span></figcaption>
+                </figure>
+                <div>
+                  <p class="num">Lesson {l.number}<span class="mark" data-mark hidden></span></p>
+                  <a class="lname" href={`/learn/${l.id}`}>{l.data.title}</a>
+                  <p>{l.data.summary}</p>
+                  <p class="ahead">Find out {FINDS[l.id]}.</p>
+                </div>
+              </li>
+            );
+          })}
+        </ol>
     </section>
   ))}
 
@@ -64,7 +95,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
     <section class="row quiet">
       <div class="hang"><h2>Still being written</h2></div>
       <div>
-        <p class="coming">This pack is not finished. These lessons are planned and will be added to it: {pack.coming.join(', ')}.</p>
+        <p class="coming">This route is not finished. These lessons are planned and will be added to it: {pack.coming.join(', ')}.</p>
       </div>
     </section>
   )}
@@ -76,13 +107,44 @@ const others = PACKS.filter((p) => p.id !== pack.id);
     </ul>
   </section>
 
-  <nav class="row small" aria-label="Other lesson packs">
-    <div class="hang"><h2>Other packs</h2></div>
+  <nav class="row small" aria-label="Other routes">
+    <div class="hang"><h2>Other routes</h2></div>
     <ul class="plain-list others">
       {others.map((p) => <li><a href={`/learn/packs/${p.id}`}>{p.name}</a></li>)}
     </ul>
   </nav>
+  <script id="shots" type="application/json" set:html={JSON.stringify(titles)} />
 </Reading>
+
+<script>
+  // Where the reader left off, from the lessons they have marked as read in this browser. Nothing is written here.
+  import { load, onChange } from '../../../lib/keep';
+  const data = document.getElementById('shots');
+  if (data) {
+    const list: { id: string; title: string }[] = JSON.parse(data.textContent || '[]');
+    const begin = document.getElementById('begin') as HTMLAnchorElement, said = document.getElementById('left-off')!;
+    const draw = () => {
+      const read = new Set(load().read);
+      const done = list.filter((l) => read.has(l.id)).length;
+      // the next lesson is the first unread one after the last they read, else the first unread one
+      const last = list.reduce((at, l, i) => (read.has(l.id) ? i : at), -1);
+      const nextAt = done && done < list.length ? [...list.keys()].map((i) => (last + 1 + i) % list.length).find((i) => !read.has(list[i].id))! : -1;
+      for (const li of document.querySelectorAll<HTMLElement>('.shots li')) {
+        const i = list.findIndex((l) => l.id === li.dataset.lesson), mark = li.querySelector<HTMLElement>('[data-mark]')!;
+        li.classList.toggle('read', read.has(list[i].id));
+        li.classList.toggle('next', i === nextAt);
+        mark.textContent = i === nextAt ? 'You are here' : read.has(list[i].id) ? 'Read' : '';
+        mark.hidden = !mark.textContent;
+      }
+      said.hidden = !done;
+      said.textContent = done === list.length ? `You have read all ${list.length}.` : done ? `You have read ${done} of ${list.length}.` : '';
+      begin.href = `/learn/${list[Math.max(0, nextAt)].id}`;
+      begin.textContent = nextAt >= 0 ? `Carry on with lesson ${nextAt + 1}: ${list[nextAt].title}` : done ? 'Read lesson 1 again' : 'Begin with lesson 1';
+    };
+    onChange(draw);
+    draw();
+  }
+</script>
 
 <style>
   .pack-head { display: grid; gap: 2.5rem; align-items: start; max-width: none; }
@@ -97,16 +159,40 @@ const others = PACKS.filter((p) => p.id !== pack.id);
   @media (min-width: 981px) { .pack-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
   .hang .label { margin: 0 0 .4rem; }
   .about { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
-  .lessons, .looks { display: grid; gap: 1.6rem; }
-  .lessons li { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: .4rem; align-items: baseline; }
-  .num { font: 400 .9375rem/1 var(--r-mono); color: var(--accent); }
-  .lessons a, .looks a { font: 400 1.32rem/1.25 var(--r-serif); color: var(--ink); text-decoration: none; background: linear-gradient(rgba(233,196,138,.5), rgba(233,196,138,.5)) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
-  .lessons a:hover, .looks a:hover { background-size: 100% 1px; }
-  .lessons p, .looks p, .coming { font: 300 1.06rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .25rem 0 0; }
-  .lessons .tag { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); margin-top: .45rem; }
+  .looks { display: grid; gap: 1.6rem; }
+  /* a route with photographs */
+  .shots { display: grid; gap: 2.4rem; list-style: none; margin: 0; padding: 0; }
+  .shots li { display: grid; grid-template-columns: minmax(6.5rem, 15rem) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  .shots li.first { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .shots figure { margin: 0; }
+  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .shots .first figure { max-width: 46rem; }
+  .shots .first img { aspect-ratio: 16 / 9; }
+  .shots figure a { background: none; }
+  .note { margin-top: -.6rem; }
+  .shots .lname { font: 400 1.55rem/1.25 var(--r-serif); color: var(--ink); text-decoration: none; }
+  .shots .lname:hover { color: var(--accent); }
+  .shots li p { font: 300 1.06rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .25rem 0 0; }
+  .shots .first .lname { font-size: 2rem; }
+  .shots figcaption, .shots .num, .left-off { font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-faint); margin: .35rem 0; }
+  .shots figcaption { font-size: .875rem; overflow-wrap: break-word; }
+  .shots figcaption b { display: block; font-weight: 400; color: var(--accent); margin-right: 0 !important; }
+  .shots .seen { display: block; color: var(--ink); }
+  .shots .ahead { color: var(--ink); margin-top: .55rem; }
+  .shots [data-mark] { margin-left: .8rem; }
+  .shots .next [data-mark] { color: #07080d; background: var(--accent); padding: .1rem .5rem; }
+  .shots .next img { outline: 2px solid var(--accent); outline-offset: 4px; }
+  .shots .read img { opacity: .55; }
+  @media (max-width: 600px) {
+    .shots li:not(.first) { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+    .shots li:not(.first) img { aspect-ratio: 1; }
+  }
+  .looks a { font: 400 1.32rem/1.25 var(--r-serif); color: var(--ink); text-decoration: none; background: linear-gradient(rgba(233,196,138,.5), rgba(233,196,138,.5)) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
+  .looks a:hover { background-size: 100% 1px; }
+  .looks p, .coming { font: 300 1.06rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .25rem 0 0; }
   .coming { margin: 0; color: var(--ink-faint); }
   .quiet h2 { color: var(--ink-faint); }
   .others { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
   .others a { font: 400 1.05rem/1.4 var(--r-serif); }
-  @media (prefers-reduced-motion: reduce) { .lessons a, .looks a { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .looks a { transition: none; } }
 </style>

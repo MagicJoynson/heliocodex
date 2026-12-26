@@ -12,7 +12,10 @@ const EARTH = '/img/learn/earth-blue-marble-apollo-17.jpg', MOON = '/img/learn/m
 const G_EARTH = 9.81, G_MOON = 1.62, R_EARTH = 6371, MOON_KM = 384_400;
 
 // ---- the top of the page: the Earth and the Moon, to scale
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/earthrise-apollo-8.jpg', caption: 'A real photograph: the Earth rising over the edge of the Moon, taken by Bill Anders from Apollo 8 on 24 December 1968. Credit: NASA / Bill Anders.', say: ['', ''], hero: true });
+
+const drawing: Scene = {
   caption: 'The Earth and the Moon with their sizes and the gap between them to scale, seen at a slant. The Moon is 30 Earths away and takes 27.3 days to go round; here a lap takes half a minute.',
   stillAt: 4,
   draw({ ctx, w, h, t }) {

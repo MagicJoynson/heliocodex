@@ -96,7 +96,7 @@ const x = (k: number) => ((K_HI - Math.log10(k)) / (K_HI - K_LO)) * 100;
 const y = (l: number) => ((L_HI - Math.log10(l)) / (L_HI - L_LO)) * 100;
 const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_HI - K_LO) * i) / 40); return `${x(k).toFixed(2)},${y((k / 5772) ** 4).toFixed(2)}`; }).join(' ');
 ---
-<section class="works tryit" data-try={kind} aria-labelledby={`try-${kind}`} hidden>
+<section class="works tryit ti-compact" data-try={kind} aria-labelledby={`try-${kind}`} hidden>
   <style is:inline set:html={CSS}></style>
   <div>
     <h2 id={`try-${kind}`}>Try it</h2>
@@ -956,16 +956,21 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       </>
     )}
     <div class="ti-saybox">{[longest].flat().map((text) => <p class="ti-say" aria-hidden="true">{text}</p>)}<p class="ti-say" role="status" data-say></p></div>
+    {kind === 'model' && (
+      <details class="ti-gap">
+        <summary>See the gap to the nearest star, dot by dot</summary>
+        <div class="ti-model ti-reach">
+          <p class="ti-times">The nearest star is about <b>{(Math.round(NEPTUNES_TO_STAR / 100) * 100).toLocaleString('en-GB')}</b> times as far as Neptune. Here is one dot for each time.</p>
+          <canvas data-field-of-lines aria-hidden="true"></canvas>
+          <p class="ti-ends ti-dots-key" aria-hidden="true"><span class="ti-first">First dot: Sun to Neptune, <span data-is="line"></span></span><span class="ti-last">Last dot: the star, <span data-is="star"></span></span></p>
+        </div>
+      </details>
+    )}
     <p class="ti-reset"><button type="button" data-reset>Reset</button></p>
       </div>
     </div>
-    {kind === 'model' && (
-      <div class="ti-model ti-reach" aria-hidden="true">
-        <p class="ti-times">The nearest star is about <b>{(Math.round(NEPTUNES_TO_STAR / 100) * 100).toLocaleString('en-GB')}</b> of those lines away. Here is one dot for each.</p>
-        <canvas data-field-of-lines></canvas>
-        <p class="ti-ends ti-dots-key"><span class="ti-first">First dot: Sun to Neptune, <span data-is="line"></span></span><span class="ti-last">Last dot: the star, <span data-is="star"></span></span></p>
-      </div>
-    )}
+    <details class="ti-about">
+    <summary>About these figures</summary>
     <p class="cap">
       {kind === 'tilt' && 'Hours from sunrise to sunset, worked from the tilt and the latitude, allowing for the width of the Sun and the way the air bends its light near the horizon. The Earth’s orbit is treated as a circle. On the globe, the ring is the path your place is carried round in a day, bright where the Sun is up. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.'}
       {kind === 'cannon' && `Newton’s law of gravity, to scale, for a cannon ${CANNON_UP} km up, with the air left out. The thin ring marks 100 km, about where the air begins to matter. Seen from above the North Pole, with the ball fired eastwards, as nearly every real rocket is. Earth map: Solar System Scope, CC BY 4.0, from NASA imagery.`}
@@ -998,6 +1003,7 @@ const line = Array.from({ length: 41 }, (_, i) => { const k = 10 ** (K_LO + ((K_
       {kind === 'hole' && 'For a person two metres long falling feet first towards a black hole that does not spin. Breaking here means the feet pulled harder than the head by 100 times their own weight: where a body gives way is not exactly known, so the point is rough. The black hole, its ring of bent light and the stars are drawn, not to scale, and the hole is the same size for every mass.'}
       {kind === 'startemp' && 'A star of the Sun’s size gives out light as the fourth power of its surface temperature (the Stefan-Boltzmann law), all kinds of light counted, not only what the eye sees. Real stars are not all this size: Betelgeuse and Rigel are far bigger, Proxima far smaller.'}
     </p>
+    </details>
   </div>
 </section>
 

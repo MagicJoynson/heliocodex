@@ -54,12 +54,17 @@ body:has(.lesson) { background: #0b0b0c; }
 .is-live .story-steps li .prose { color: inherit; }
 
 @media (max-width: 760px) {
-  .l-hero > .cap { position: relative; right: auto; bottom: auto; text-align: left; padding: 0 var(--gutter) 1.2rem; max-width: none; min-height: 3.6rem; /* the caption is written by script: three lines are held open so the words above do not rise as it arrives */ }
-  /* the hero grows to hold its words (tools row included), so the title is never pushed up under the header on a short screen */
-  .l-hero { align-content: end; height: auto; min-height: calc(100svh - var(--header-h)); padding-top: 1.4rem; }
-  /* the words sit over the picture: keep a dark wash under all of them, so a bright photograph (the Sun) never covers the opening line */
-  .l-hero::after { inset: 0; background: linear-gradient(rgba(11, 11, 12, .3), rgba(11, 11, 12, .86) 30%, rgba(11, 11, 12, .94) 60%, #0b0b0c); }
-  .l-hero-words { padding-bottom: 1.6rem; }
+  /* on a phone the opening picture is shown clear, on its own: nothing lies over it, and the caption and then the
+     title follow underneath. Its height is set here, not by the file, so nothing moves as it loads. */
+  .l-hero { display: flex; flex-direction: column; align-items: stretch; height: auto; min-height: 0; padding-top: 0; }
+  .l-hero canvas { position: relative; inset: auto; width: 100%; height: var(--stage-h, clamp(240px, 42svh, 380px)); margin-bottom: calc(-1 * var(--stage-spare, 0px)); }
+  .l-hero::after { display: none; }
+  .l-hero > .cap { order: 1; position: relative; right: auto; bottom: auto; margin: 0; padding: .5rem var(--gutter) 0; max-width: none; min-height: 2.7rem; text-align: left; font-size: .8125rem; line-height: 1.35; }
+  .l-hero-words { order: 2; padding-top: .6rem; padding-bottom: 1.6rem; }
+  .l-hero h1 { font-size: 2.5rem; }
+  /* the breadcrumb's last step is the title just below it: kept for screen readers, not given a line */
+  .l-hero .crumbs li:has([aria-current]), .opener .crumbs li:has([aria-current]) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .l-hero .crumbs li:has(+ li [aria-current]) .sep, .opener .crumbs li:has(+ li [aria-current]) .sep { display: none; }
   .story { padding: 0; }
   .story > .hang { padding: 1.8rem var(--gutter) 1.2rem; }
   .run { --gap: clamp(1.75rem, 12svh, 5rem); }
@@ -105,9 +110,6 @@ body:has(.lesson) { background: #0b0b0c; }
   .story-stage { --stage-h: clamp(min(100svh - var(--header-h), 36rem), var(--steps-h, 36rem), 100svh - var(--header-h)); height: var(--stage-h); top: calc(var(--header-h) + (100svh - var(--header-h) - var(--stage-h)) / 2); }
   .story-stage figcaption { width: min(100%, 40rem); justify-self: center; }
   .story-steps .prose figure.photo img { width: min(100%, var(--file, 100%), max(34rem, calc(clamp(300px, 40vw - 276px, 520px) * var(--shape, 1.5)))); max-width: none; height: auto; }
-  .lesson .l-rest { padding-top: 2.5rem; }
-  .deeper { padding-bottom: 2rem; }
-  .deeper h2 { font-size: 1.85rem; margin: 0 0 .4rem; }
   .works { padding: 1.8rem 0 2rem; }
 }
 /* tablets and sideways phones: the drawing’s caption goes under the words, where it cannot cover the buttons */
@@ -142,19 +144,17 @@ body:has(.lesson) { background: #0b0b0c; }
 
 /* ---- what follows the story */
 
-.lesson .l-rest { padding-top: clamp(40px, 7vw, 96px); }
-.deeper { padding: 0 0 clamp(40px, 6vw, 80px); }
-.deeper h2 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; }
-.deeper .aside { max-width: 36rem; margin-bottom: 2rem; }
-.deeper ol { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--rule); }
-.deeper li a { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .4rem 4rem; align-items: baseline; padding: 1.5rem 0 1.6rem; border-top: 1px solid var(--rule); text-decoration: none; }
-.deeper-name { font: italic 300 clamp(1.6rem, 3vw, 2.3rem)/1.1 var(--r-serif); color: var(--ink); transition: color .2s ease; }
-.deeper-for { font: 300 1.12rem/1.45 var(--r-serif); color: var(--ink-soft); }
-.deeper li a:hover .deeper-name { color: var(--accent); }
-.lesson .deeper li a { grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto auto; }
-.lesson .deeper li a::after { content: '\2192'; color: var(--accent); justify-self: end; }
-@media (max-width: 760px) { .lesson .deeper li a { grid-template-columns: minmax(0, 1fr) auto; } .lesson .deeper .deeper-for { grid-column: 1; } .lesson .deeper li a .label { display: none; } .lesson .deeper li a::after { grid-column: 2; grid-row: 1; } }
-@media (max-width: 760px) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } .about-lesson { margin-bottom: 1rem; } .deeper { padding-bottom: 1.8rem; } .deeper h2 { font-size: 1.9rem; margin-bottom: .6rem; } .deeper .aside { margin-bottom: 1rem; } .deeper li a { grid-template-columns: minmax(0, 1fr); padding: 1rem 0 1.1rem; } }
+.lesson .l-rest { padding-top: 1rem; }
+.deeper { padding: 1rem 0; border-top: 1px solid var(--rule); }
+.deeper h2 { font: 300 1.25rem/1.3 var(--r-serif); margin: 0 0 .2rem; }
+.deeper ol { list-style: none; margin: 0; padding: 0; }
+.lesson .deeper li a { display: flex; flex-wrap: wrap; gap: 0 1rem; align-items: baseline; padding: .55rem 0; min-height: 44px; text-decoration: none; }
+.deeper-name { font: italic 300 1.25rem/1.3 var(--r-serif); color: var(--ink); }
+.deeper-for { font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+.lesson .deeper li a:hover .deeper-name { color: var(--accent); }
+.lesson .deeper li a .label { margin-left: auto; }
+@media (max-width: 760px) { .lesson .deeper .deeper-for { flex-basis: 100%; } }
+@media (max-width: 760px) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } .about-lesson { margin-bottom: 1rem; } }
 
 .lesson .aside, .level .aside { font: 300 1.1rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
 .lesson .words { margin: 0; display: grid; gap: 1.1rem; }

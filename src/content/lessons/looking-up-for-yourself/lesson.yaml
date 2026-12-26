@@ -16,3 +16,7 @@ terms: [constellation, apparent-magnitude, milky-way, star-cluster, planet, mete
 needs: [why-the-sky-turns]
 next: [constellations, the-stars-you-can-see, phases-and-eclipses]
 asks: ["how to see the milky way", "how to see stars", "how to find planets in the sky", "what can i see tonight", "best time to see stars", "do i need a telescope"]
+wrong:
+  idea: "The Moon only comes out at night."
+  why: "It is often up in daylight. Around first quarter you can find it in the afternoon, and around last quarter in the morning."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
