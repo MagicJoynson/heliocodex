@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { canHide, onDisc, type Disc } from './hidden';
-import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, attribute } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
 /**
@@ -658,7 +658,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       mesh.visible = false;
       root.add(mesh);
     };
-    sheet(geo, vec4(shown.rgb.mul(1.35).mul(flatGain), 1), flatGain);
+    // faded out before the picture's own edge, which from a low angle would show as a straight cut
+    const rim = float(1).sub(smoothstep(float(0.78), float(0.99), length(uv().sub(0.5).mul(2))));
+    sheet(geo, vec4(shown.rgb.mul(1.35).mul(flatGain).mul(rim), 1), flatGain);
     // the round middle: a soft warm glow on a card that always faces the camera, a little flattened along the disc's
     // own axis, so it keeps nearly the same shape from every side
     let glow: ((rel: V3) => void) | undefined;
@@ -666,8 +668,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const card = new THREE.PlaneGeometry(2, 2);
       const corner = card.attributes.position;
       const r2 = dot(uv().sub(0.5).mul(2), uv().sub(0.5).mul(2));
-      const shine = exp(r2.mul(-60)).mul(0.7).add(exp(r2.mul(-6)).mul(0.42)).mul(max(float(1).sub(r2), float(0)));
-      sheet(card, vec4(mix(vec3(1, 0.7, 0.45), vec3(1, 0.93, 0.8), shine).mul(shine).mul(glowGain), 1), glowGain);
+      // wide and soft, so that edge on it swells above and below the disc and never reads as a star
+      const shine = exp(r2.mul(-9)).mul(0.5).add(exp(r2.mul(-3.5)).mul(0.24)).mul(max(float(1).sub(r2), float(0)));
+      sheet(card, vec4(mix(vec3(1, 0.62, 0.34), vec3(1, 0.9, 0.73), shine).mul(shine).mul(glowGain), 1), glowGain);
       glow = (to) => {
         const d = norm(to), tilt = vdot(d, normal);
         let up: V3 = [normal[0] - d[0] * tilt, normal[1] - d[1] * tilt, normal[2] - d[2] * tilt];
@@ -728,6 +731,43 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       asked = true;
       void farGate.then(() => load(`galaxy-${name}-large`)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; picture.userData.sharp = true; shown.value = t; }).catch(failed);
     } : undefined });
+  }
+
+  // ---- beside those four, a few far galaxies behind: drawn, not a survey, so that the black is not empty. Each a tiny soft
+  // oval at its own angle, fixed on the sky all round
+  const farGain = u1(0);
+  {
+    const R = rng(907), n = 260, pos = new Float32Array(n * 12), at = new Float32Array(n * 8), col = new Float32Array(n * 12), idx: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const y = R.next() * 2 - 1, a = R.next() * Math.PI * 2, flat = Math.sqrt(1 - y * y);
+      const d = new THREE.Vector3(flat * Math.cos(a), y, flat * Math.sin(a));
+      const u = new THREE.Vector3(0, 1, 0).cross(d).normalize().applyAxisAngle(d, R.next() * Math.PI), v = d.clone().cross(u);
+      const long = 0.0028 + 0.006 * R.next() ** 3, short = long * (0.3 + 0.6 * R.next());
+      const gold = R.next(), bright = 0.1 + 0.3 * R.next() ** 2;
+      for (let k = 0; k < 4; k++) {
+        const x = k % 2 ? 1 : -1, z = k < 2 ? 1 : -1;
+        pos.set([d.x + u.x * x * long + v.x * z * short, d.y + u.y * x * long + v.y * z * short, d.z + u.z * x * long + v.z * z * short], i * 12 + k * 3);
+        at.set([x, z], i * 8 + k * 2);
+        col.set([bright, bright * (0.97 - 0.12 * gold), bright * (0.95 - 0.35 * gold)], i * 12 + k * 3);
+      }
+      const o = i * 4;
+      idx.push(o, o + 2, o + 1, o + 1, o + 2, o + 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('across', new THREE.BufferAttribute(at, 2));
+    geo.setAttribute('tint', new THREE.BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const q = attribute<'vec2'>('across', 'vec2'), r2 = dot(q, q);
+    const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    mat.positionNode = positionGeometry.mul(float(FAR));
+    mat.colorNode = vec4(attribute<'vec3'>('tint', 'vec3').mul(exp(r2.mul(-4.5))).mul(max(float(1).sub(r2), float(0))).mul(farGain), 1);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -14;
+    mesh.visible = false;
+    gated.push({ s: mesh as unknown as THREE.Sprite, g: farGain });
+    root.add(mesh);
   }
 
   ready.push(later('/data/deep/local-group.json').then((r) => r.json()).then((j: { galaxies: LG[] }) => {
@@ -1175,15 +1215,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       beside ||= d < 200_000;
       // how far the view has left our own angle on it, and how nearly edge on it is
       const off = 1 - smooth(0.72, 0.975, vdot(to, x.home)), face = smooth(0.05, 0.36, Math.abs(vdot(to, x.normal)));
-      x.flat.value = lgGain.value * face * (1 - 0.6 * off);
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off);
       x.soft.value = 3.2 * off;
-      x.light.value = lgGain.value * (0.16 + 0.84 * off);
+      x.light.value = lgGain.value * (0.16 + 1.35 * off);
       x.dust.value = lgGain.value * off;
       x.glow?.(r);
       if (view.widthPx >= 900 && d < 250_000) x.sharpen?.();
     }
-    // beside one of them the far galaxies of the survey show faintly behind, each where it is on the sky
-    if (beside) webGain.value = Math.max(webGain.value, 0.14 * upTo('web'));
+    farGain.value = beside ? lgGain.value : 0;
     unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
     // on the pull back it first glows faintly all round us, and comes up in full once the camera has passed out through it
@@ -1321,6 +1360,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
             const at = project(rel([g.p[0] + x.ex[0] * u + x.ey[0] * v, g.p[1] + x.ex[1] * u + x.ey[1] * v, g.p[2] + x.ex[2] * u + x.ey[2] * v]), view);
             if (at) low = Math.max(low, at[1]);
           }
+          // edge on the disc is thin and the round middle reaches further down than it does
+          const deep = project(rel([g.p[0] + x.ex[0] * x.half * 0.26, g.p[1] + x.ex[1] * x.half * 0.26, g.p[2] + x.ex[2] * x.half * 0.26]), view);
+          if (mid && deep) low = Math.max(low, mid[1] + Math.hypot(deep[0] - mid[0], deep[1] - mid[1]));
           if (!mid || low + 24 > view.heightPx - 90) continue;
           under = [mid[0] - 40, low + 24];
         }
