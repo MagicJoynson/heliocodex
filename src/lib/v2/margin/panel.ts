@@ -55,8 +55,8 @@ function whatIs(b: Body): string {
   return '';
 }
 
-function howFar(c: Context, starLy?: number): string {
-  if (starLy !== undefined) return `${starLy.toLocaleString('en-GB')} light years from the Sun`;
+function howFar(c: Context, starLy?: number, ofCluster = false): string {
+  if (starLy !== undefined) return `${ofCluster ? 'about ' : ''}${starLy.toLocaleString('en-GB')} light years from the Sun`;
   if (c.band === 'surface' || c.band === 'orbit') return `${fmtKm(c.km)} above ${c.near === 'sun' ? 'the surface' : ['jupiter', 'saturn', 'uranus', 'neptune'].includes(c.near) ? 'the cloud tops' : 'the ground'}`;
   if (INSIDE[c.near]) return `about ${INSIDE[c.near].ly.toLocaleString('en-GB')} light years from the Sun`;
   const ly = (c.km * 1000) / LIGHT_YEAR_M;
@@ -176,15 +176,17 @@ export function mountMargin(engine: Engine): void {
     // the catalogue star the view has flown to, and its page if it has one
     const meet = ctx.star === undefined ? undefined : data.stars?.[ctx.star];
     const key = `${got.subject}|${ctx.band}|${ctx.near}|${standIn}|${meet?.[1] ?? ''}|${asked?.name ?? ''}`;
-    if (key === shownFor) { const d = p.querySelector('.m-dist'); if (d) d.textContent = howFar(ctx, meet?.[2]); return; }
+    if (key === shownFor) { const d = p.querySelector('.m-dist'); if (d) d.textContent = howFar(ctx, meet?.[2], meet?.[3] !== undefined); return; }
     shownFor = key;
     const b = who(got.subject), near = who(ctx.near);
     const kids: Kids = [
       el('p', { class: 'm-kicker' }, KICKER[got.subject] ?? BAND[ctx.band]),
       el('h2', null, nameOf(got.subject)),
-      el('p', { class: 'm-dist' }, howFar(ctx, meet?.[2])),
+      el('p', { class: 'm-dist' }, howFar(ctx, meet?.[2], meet?.[3] !== undefined)),
     ];
     if (asked) kids.splice(0, 0, el('p', { class: 'm-drawn' }, el('b', null, `${asked.name}. `), `${asked.planets === 1 ? 'One known planet' : `${asked.planets} known planets`}, ${Math.round(asked.ly).toLocaleString('en-GB')} light years from the Sun. From `, el('a', { href: 'https://exoplanet.eu', target: '_blank', rel: 'noopener' }, 'exoplanet.eu'), '.'));
+    if (meet?.[3] !== undefined) kids.push(el('p', { class: 'm-drawn' }, `${meet[0]} is one of the Pleiades and is drawn at the cluster’s distance, measured by radio telescopes (Melis and others, 2014). Its direction is measured; its depth within the cluster is drawn. The catalogue gives this star alone ${Math.round(meet[3])} light years, measured by the Hipparcos satellite.`));
+    if (got.subject === 'local-group') kids.push(el('p', { class: 'm-drawn' }, 'Andromeda, Triangulum and the Magellanic Clouds are photographs, changed by us: Andromeda from KPNO/NOIRLab/NSF/AURA/Adam Block, the other three from ESO, all CC BY 4.0. Their thickness, their far sides, how they look from other angles and the faint galaxies behind them are our drawing. Rings mark galaxies too faint to see.'));
     if (standIn) kids.push(el('p', { class: 'm-drawn' }, `The colours are ${theName(got.subject)}'s own, from orbiting cameras. The hills and valleys under you are generated for now, not measured, so they will not match the real map.`));
     if (b) {
       kids.push(el('p', { class: 'm-what' }, whatIs(b)));
@@ -251,7 +253,7 @@ export function mountMargin(engine: Engine): void {
     if (!you || !youLabel || !ctx) return;
     const y = Math.min(TOP, Math.max(0, Math.log10(Math.max(1, ctx.km * 1000))));
     you.style.setProperty('--y', y.toFixed(3));
-    youLabel.textContent = `You are ${howFar(ctx, ctx.star === undefined ? undefined : data?.stars?.[ctx.star]?.[2]).replace('the ground', theName(ctx.near)).replace('the cloud tops', `the cloud tops of ${theName(ctx.near)}`).replace('the surface', 'the Sun')}`;
+    youLabel.textContent = `You are ${howFar(ctx, ctx.star === undefined ? undefined : data?.stars?.[ctx.star]?.[2], ctx.star !== undefined && data?.stars?.[ctx.star]?.[3] !== undefined).replace('the ground', theName(ctx.near)).replace('the cloud tops', `the cloud tops of ${theName(ctx.near)}`).replace('the surface', 'the Sun')}`;
   }
   function renderAtlas(): void {
     const ruler = el('div', { class: 'm-ruler', role: 'img', 'aria-label': 'A scale in powers of ten from one metre to ten billion light years, with a line showing how far out you are' });

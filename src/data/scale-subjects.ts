@@ -29,7 +29,7 @@ export const LESSON_SCALE: Record<string, Subject> = {
   'robot-explorers': { name: 'New Horizons’ pass by Pluto', size: '12,500 km away', km: 12500, say: 'About the width of the Earth.' },
   'rubble-and-ice': { name: 'Ceres', size: 'about 950 km across', km: 950 },
   'spiral-arms': { name: 'To the Whirlpool Galaxy', size: 'about 31 million light years', km: 3.1e7 * LY_KM },
-  'star-clusters': { name: 'To the Pleiades', size: 'about 445 light years', km: 445 * LY_KM },
+  'star-clusters': { name: 'To the Pleiades', size: 'about 444 light years', km: 444 * LY_KM },
   'stars-that-change': { name: 'To the star Mira', size: '300 to 400 light years', km: 346 * LY_KM },
   supernovae: { name: 'To the supernova of 1987', size: 'about 163,000 light years', km: 163000 * LY_KM },
   telescopes: { name: 'Up to the Hubble telescope', size: 'about 500 km', km: 500 },

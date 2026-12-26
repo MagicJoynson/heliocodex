@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "Melis and others 2014, Science 345, 1029 (the distance of the Pleiades)", url: "https://doi.org/10.1126/science.1256101" }
   - { label: "NASA, Hubble's star clusters", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" }
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
@@ -45,7 +46,7 @@ There is a second kind, far bigger. A globular cluster is a ball of many thousan
 
 **Globular clusters** are much larger and denser, with several thousand to millions of stars. In the middle, stars are packed so tightly that even powerful telescopes find it hard to tell them apart. They sit in the outskirts of galaxies, and they hold some of the oldest known stars in a galaxy. Old stars tend to glow reddish, so globular clusters generally look redder than open ones. The crowd of stars pulls itself into a ball, and the strong pull between so many stars keeps them together far better than in an open cluster. The Milky Way has over 150 globular clusters, and Andromeda, our nearest large neighbour, has over 400.
 
-**The Pleiades.** The Pleiades are roughly 445 light years away, though that number is not universally agreed. The cluster shines at magnitude 1.6 and is easy to see with the naked eye from a dark site, and December is the best month to look. NASA says Galileo was the first to look at it through a telescope.
+**The Pleiades.** The Pleiades are about 444 light years away, as radio telescopes measured them in 2014, after years of disagreement over the figure. The cluster shines at magnitude 1.6 and is easy to see with the naked eye from a dark site, and December is the best month to look. NASA says Galileo was the first to look at it through a telescope.
 
 **A cluster to find with binoculars.** Messier 13, in Hercules, is one of the brightest globular clusters that can be seen from the Northern Hemisphere. It lies 25,000 light years away and shines at magnitude 5.8, so it can be spotted with binoculars, most easily in July. Edmond Halley, whose name is on the famous comet, discovered it in 1714. Hubble's picture of its core shows hundreds of thousands of stars.
 

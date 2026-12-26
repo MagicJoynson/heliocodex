@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { canHide, onDisc, type Disc } from './hidden';
-import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, attribute, normalize } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
 /**
@@ -21,6 +21,8 @@ import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
  *   and a strip along the equator); distances from redshift (d = cz / 70 km/s/Mpc). The rest of the sky is empty here because it was not mapped.
  * - the oldest light: the WMAP nine-year map, on a sphere 14.1 Gpc (46 billion light years) away.
  */
+
+import { pleiadesOff, PLEIADES_PC, PLEIADES_REACH, PLEIADES_DIR } from '../../sky/pleiades';
 
 export const PC = 3.0856775814913673e16; // metres
 
@@ -337,7 +339,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const d = max(length(rel), float(2e-5));
     mat.positionNode = rel.div(d).mul(FAR);
     // apparent magnitude from absolute: m = M + 5 log10(d / 10 pc)
-    const m = P.w.add(log2(d).mul(5 * 0.30103)).sub(5);
+    const seen = P.w.add(log2(d).mul(5 * 0.30103)).sub(5);
+    // Close to the Pleiades even their faint members would be as bright as the brightest star here, and all would look
+    // alike. So there they keep the order the catalogue gives them as seen from the Earth, spread a little wider
+    const home = P.w.add(log2(max(length(P.xyz), float(1e-3))).mul(5 * 0.30103)).sub(5);
+    const C0 = vec3(...PLEIADES_DIR).mul(PLEIADES_PC);
+    const member = from >= 0 ? float(1).sub(smoothstep(4.2, 4.6, length(P.xyz.sub(C0)))) : float(0);
+    const there = float(1).sub(smoothstep(10, 30, length(camPc.sub(C0))));
+    const m = mix(seen, home.sub(2.85).sub(0.6).clamp(-0.6, 3.3), member.mul(there));
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
     // the light is shown on a gentler scale than it arrives, as the eye takes it in: every step brighter in the catalogue
     // is still brighter here, but middling stars are easy to see and the few bright ones stand out. The faint ones the eye
@@ -351,11 +360,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // on a screen with few points to the inch a dot that fine falls unevenly on them and looks like a tick or a corner, so
     // there the faint ones are drawn a little wider and softer
     const few = devicePixelRatio < 1.5;
-    const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)); // the sprite's width, css pixels
+    // (in the Pleiades the dot grows with that brightness too, so Alcyone is plainly first, then Atlas and Electra)
+    const rank = float(6).sub(home).div(3.15).clamp(0, 1);
+    const grow = mix(float(1), rank.mul(rank).mul(rank).mul(1.7).add(1), member.mul(there));
+    const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)).mul(grow); // the sprite's width, css pixels
     mat.sizeNode = wide.mul(pxr);
     const f = varying(full), g = varying(bright), w = varying(wide);
     const r = length(sub(uv(), 0.5)).mul(w); // from the middle of the star, css pixels
-    const core = exp(r.div(float(few ? 1.35 : 1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(few ? 0.95 : 1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
+    const core = exp(r.div(varying(grow)).div(float(few ? 1.35 : 1.05).add(f.mul(1.45)).add(vary(bump).mul(0.3))).pow(2).negate()).mul(mix(float(few ? 0.95 : 1.45), float(1.15), g)); // a fine dot holds little light, so it is given more
     const glow = exp(r.div(w.mul(0.26)).pow(2).negate()).mul(g.mul(0.3));
     const shape = core.add(glow).mul(max(float(0), float(1).sub(r.mul(2).div(w).pow(2))));
     const shown = from >= 0 ? float(instanceIndex).add(from).sub(hidden).abs().min(1) : float(1);
@@ -431,9 +443,29 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain, from), -10));
   };
+  /**
+   * The Pleiades' stars are set about the cluster's one measured distance (136.2 pc, Melis et al. 2014), each on its own line
+   * from the Sun, so their shape from the Earth is exact. How far in front of or behind the middle each one stands is drawn,
+   * not measured: the database gives 104 to 131 pc, a string 80 light years deep, while the real cluster is about as deep as
+   * it is wide. The bright stars are kept near the middle (within 0.6 pc) so that the shape still reads from close by; the
+   * fainter ones fill a ball 2.85 pc in radius, the reach of the stars gathered here. Brightness from the Sun is unchanged
+   */
+  const gatherPleiades = (f: Float32Array, from: number) => {
+    for (let i = from; i < f.length / 5; i++) {
+      const o = i * 5, x = f[o], y = f[o + 1], z = f[o + 2], d = Math.hypot(x, y, z);
+      const off = pleiadesOff(x, y, z);
+      if (off === null) continue;
+      const u = (((Math.imul(i + 1, 0x9e3779b1) >>> 8) & 0xffff) / 0xffff) * 2 - 1; // the same on every visit
+      const bright = f[o + 3] + 5 * Math.log10(d / 10) < 6;
+      const at = PLEIADES_PC + u * (bright ? 0.6 : 2.85 * Math.sqrt(Math.max(0.15, 1 - (off / PLEIADES_REACH) ** 2)));
+      const k = at / d;
+      f[o] = x * k; f[o + 1] = y * k; f[o + 2] = z * k; f[o + 3] -= 5 * Math.log10(k);
+    }
+  };
   const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
     starF = new Float32Array(buf);
     namesAll = names;
+    gatherPleiades(starF, 0);
     drawStars(starF, 0);
     nameStars();
   });
@@ -456,6 +488,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const rest = new Float32Array(x.whole ? x.buf.slice(have * REC) : x.buf);
     const all = new Float32Array(starF!.length + rest.length);
     all.set(starF!); all.set(rest, starF!.length);
+    gatherPleiades(all, have);
     starF = all;
     drawStars(all, have);
     comeUp('stars');
@@ -592,40 +625,184 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   // ---- the Local Group
   const lgGain = u1(0);
+  let view0 = 1440; // the width of the picture, so a phone is given fewer points
   type LG = { name: string; type: string | null; p: V3; ra: number; dec: number; kpc: number; mv?: number; rh?: number; pa?: number; ell?: number };
   let lg: LG[] = [];
+  /** each pictured galaxy: the flat photograph, the points and dust we draw through its thickness, and its round middle */
+  const galDiscs: { g: LG; normal: V3; home: V3; flat: N1 & { value: number }; soft: N1 & { value: number }; light: N1 & { value: number }; dust: N1 & { value: number }; glow?: (rel: V3) => void; sharpen?: () => void; half: number; ex: V3; ey: V3; tall: number }[] = [];
+  /**
+   * A galaxy's own photograph on a flat disc. `half` is half the picture's width in parsecs and `flat` its height to
+   * width: the height is stretched out on the disc by the tilt, so that from the Earth it falls back into place. From
+   * anywhere else a flat picture is smeared, and edge on it is a sheet of paper. So as the view leaves our own angle the
+   * picture is softened, and fine points and dust lanes taken from its own colours, spread through a thickness we have
+   * drawn, take over. The round middle is not in the disc at all and is drawn as a glow of its own.
+   */
+  function disc(name: string, g: LG, half: number, paDeg: number, inclDeg: number, flat: number, bulge: number, large: boolean) {
+    const [ex, ey] = discAxes(g.ra, g.dec, paDeg, inclDeg);
+    const home = radecToEngine(g.ra, g.dec), normal = norm(cross(ex, ey));
+    // as seen from the Earth, with the far side at the top: which way along the long axis is then to the right
+    const across = cross(home, ey);
+    const right = Math.sign(across[0] * ex[0] + across[1] * ex[1] + across[2] * ex[2]) || 1;
+    const tall = (half * flat) / Math.max(Math.cos((inclDeg * Math.PI) / 180), flat * 0.75);
+    const at3 = (x: number, y: number, z: number) => [0, 1, 2].map((k) => ex[k] * x * half * right + ey[k] * y * tall + normal[k] * z);
+    const geo = new THREE.PlaneGeometry(2, 2, 24, 24);
+    const at = geo.attributes.position, rel = new Float32Array(at.count * 3);
+    for (let i = 0; i < at.count; i++) rel.set(at3(at.getX(i), at.getY(i), 0), i * 3);
+    geo.setAttribute('position', new THREE.BufferAttribute(rel, 3));
+    const flatGain = u1(0), softness = u1(0), lightGain = u1(0), dustGain = u1(0), glowGain = u1(0);
+    const picture = new THREE.Texture();
+    picture.colorSpace = THREE.SRGBColorSpace;
+    const shown = texture(picture, uv()).bias(softness);
+    const load = (file: string) => new THREE.TextureLoader().loadAsync(`/textures/${file}.webp`);
+    const failed = (e: unknown) => console.error(`the picture of ${g.name} did not load`, e);
+    void farGate.then(() => load(`galaxy-${name}`)).then((t) => {
+      if (!picture.userData.sharp) { picture.image = t.image; picture.needsUpdate = true; }
+      thicken(t.image as HTMLImageElement);
+    }).catch(failed);
+    const toMid = uniform(new THREE.Vector3(...g.p)).sub(camPc);
+    const sheet = (geometry: THREE.BufferGeometry, colour: ReturnType<typeof vec4>, gain: { value: number }) => {
+      const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+      mat.positionNode = positionGeometry.add(toMid).mul(float(FAR).div(max(length(toMid), float(half))));
+      mat.colorNode = colour;
+      const mesh = new THREE.Mesh(geometry, mat);
+      mesh.frustumCulled = false;
+      mesh.renderOrder = -13;
+      gated.push({ s: mesh as unknown as THREE.Sprite, g: gain });
+      mesh.visible = false;
+      root.add(mesh);
+    };
+    // faded out before the picture's own edge, which from a low angle would show as a straight cut
+    const rim = float(1).sub(smoothstep(float(0.78), float(0.99), length(uv().sub(0.5).mul(2))));
+    sheet(geo, vec4(shown.rgb.mul(1.35).mul(flatGain).mul(rim), 1), flatGain);
+    // the round middle: a soft warm glow on a card that always faces the camera, a little flattened along the disc's
+    // own axis, so it keeps nearly the same shape from every side
+    let glow: ((rel: V3) => void) | undefined;
+    if (bulge) {
+      const card = new THREE.PlaneGeometry(2, 2);
+      const corner = card.attributes.position;
+      const r2 = dot(uv().sub(0.5).mul(2), uv().sub(0.5).mul(2));
+      // wide and soft, so that edge on it swells above and below the disc and never reads as a star
+      const shine = exp(r2.mul(-9)).mul(0.5).add(exp(r2.mul(-3.5)).mul(0.24)).mul(max(float(1).sub(r2), float(0)));
+      sheet(card, vec4(mix(vec3(1, 0.62, 0.34), vec3(1, 0.9, 0.73), shine).mul(shine).mul(glowGain), 1), glowGain);
+      glow = (to) => {
+        const d = norm(to), tilt = vdot(d, normal);
+        let up: V3 = [normal[0] - d[0] * tilt, normal[1] - d[1] * tilt, normal[2] - d[2] * tilt];
+        if (len(up) < 1e-4) up = norm(cross(d, ex));
+        up = norm(up);
+        const side = norm(cross(d, up));
+        const low = bulge * Math.hypot(tilt, 0.6 * Math.sqrt(Math.max(0, 1 - tilt * tilt)));
+        for (let i = 0; i < corner.count; i++) {
+          const x = (i % 2 ? 1 : -1) * bulge, y = (i < 2 ? 1 : -1) * low;
+          corner.setXYZ(i, side[0] * x + up[0] * y, side[1] * x + up[1] * y, side[2] * x + up[2] * y);
+        }
+        corner.needsUpdate = true;
+      };
+    }
+    /** fine points of light and dark lanes through the disc's thickness, taken from the picture's own pixels */
+    function thicken(image: HTMLImageElement) {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = Math.round(512 * flat);
+      const d = c.getContext('2d', { willReadFrequently: true })!;
+      d.drawImage(image, 0, 0, c.width, c.height);
+      const px = d.getImageData(0, 0, c.width, c.height).data;
+      const lum = (u: number, v: number) => { const o = (Math.min(c.height - 1, Math.max(0, Math.floor(v * c.height))) * c.width + Math.min(c.width - 1, Math.max(0, Math.floor(u * c.width)))) * 4; return (px[o] + px[o + 1] + px[o + 2]) / 765; };
+      const R = rng(31 + name.length), pos: number[] = [], col: number[] = [], dark: number[] = [], shade: number[] = [];
+      const put = (list: number[], u: number, v: number, z: number, size: number) => {
+        const p = at3(u * 2 - 1, 1 - v * 2, z);
+        list.push(g.p[0] + p[0], g.p[1] + p[1], g.p[2] + p[2], size);
+      };
+      const want = view0 < 900 ? 16_000 : 42_000;
+      for (let tries = 0; tries < want * 14 && pos.length < 4 * want; tries++) {
+        // more where it is brighter than its surroundings, so the arms and star clouds stand out
+        const u = R.next(), v = R.next(), here = lum(u, v);
+        const lift = Math.min(2.5, (here / Math.max(0.02, (lum(u - 0.02, v) + lum(u + 0.02, v) + lum(u, v - 0.02 / flat) + lum(u, v + 0.02 / flat)) / 4)) ** 5);
+        if (R.next() > here * 2.2 * lift) continue;
+        const o = (Math.floor(v * c.height) * c.width + Math.floor(u * c.width)) * 4;
+        // a knot or two brighter among them, as star clouds are
+        const knot = R.next() < 0.03 ? 4 : 1;
+        put(pos, u, v, R.gauss() * half * 0.015, half * 0.0055);
+        // their colour a little deeper and warmer than the pixel's: added one on another they would wash out to grey
+        const r = px[o] / 255, gr = px[o + 1] / 255, bl = px[o + 2] / 255, mid = (r + gr + bl) / 3, deep = (v: number) => Math.max(0, mid + (v - mid) * 1.8);
+        col.push(deep(r) * 1.04, deep(gr) * 0.9, deep(bl) * 0.96, 0.085 * knot);
+      }
+      // dust: where the picture is darker than the ring round it
+      for (let tries = 0; tries < 160_000 && dark.length < 4 * 11_000; tries++) {
+        const u = R.next(), v = R.next(), here = lum(u, v);
+        if (here < 0.07) continue;
+        const e = 0.014, f = e / flat;
+        const round = (lum(u - e, v) + lum(u + e, v) + lum(u, v - f) + lum(u, v + f)) / 4;
+        if (here > round * 0.9) continue;
+        put(dark, u, v, R.gauss() * half * 0.0025, half * 0.0065);
+        shade.push(0.015, 0.008, 0.006, 0.55);
+      }
+      const P = new Float32Array(pos);
+      points(P.length / 4, cloudMaterial(P, new Float32Array(col), lightGain, 1), -13, lightGain);
+      const D = new Float32Array(dark);
+      if (D.length) points(D.length / 4, cloudMaterial(D, new Float32Array(shade), dustGain, 1, true), -12.5, dustGain);
+    }
+    let asked = false;
+    galDiscs.push({ g, normal, home, flat: flatGain, soft: softness, light: lightGain, dust: dustGain, glow: glow && ((to: V3) => { glowGain.value = lgGain.value; glow!(to); }), half, ex, ey, tall, sharpen: large ? () => {
+      if (asked) return;
+      asked = true;
+      void farGate.then(() => load(`galaxy-${name}-large`)).then((t) => { t.colorSpace = THREE.SRGBColorSpace; picture.userData.sharp = true; shown.value = t; }).catch(failed);
+    } : undefined });
+  }
+
+  // ---- beside those four, a few far galaxies behind: drawn, not a survey, so that the black is not empty. Each a tiny soft
+  // oval at its own angle, fixed on the sky all round
+  const farGain = u1(0), companions = [uniform(new THREE.Vector3(0, -1, 0)), uniform(new THREE.Vector3(0, -1, 0))];
+  {
+    const R = rng(907), n = 260, pos = new Float32Array(n * 12), at = new Float32Array(n * 8), col = new Float32Array(n * 12), idx: number[] = [];
+    for (let i = 0; i < n; i++) {
+      const y = R.next() * 2 - 1, a = R.next() * Math.PI * 2, flat = Math.sqrt(1 - y * y);
+      const d = new THREE.Vector3(flat * Math.cos(a), y, flat * Math.sin(a));
+      const u = new THREE.Vector3(0, 1, 0).cross(d).normalize().applyAxisAngle(d, R.next() * Math.PI), v = d.clone().cross(u);
+      const long = 0.0028 + 0.006 * R.next() ** 3, short = long * (0.3 + 0.6 * R.next());
+      const gold = R.next(), bright = 0.1 + 0.3 * R.next() ** 2;
+      for (let k = 0; k < 4; k++) {
+        const x = k % 2 ? 1 : -1, z = k < 2 ? 1 : -1;
+        pos.set([d.x + u.x * x * long + v.x * z * short, d.y + u.y * x * long + v.y * z * short, d.z + u.z * x * long + v.z * z * short], i * 12 + k * 3);
+        at.set([x, z], i * 8 + k * 2);
+        col.set([bright, bright * (0.97 - 0.12 * gold), bright * (0.95 - 0.35 * gold)], i * 12 + k * 3);
+      }
+      const o = i * 4;
+      idx.push(o, o + 2, o + 1, o + 1, o + 2, o + 3);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('across', new THREE.BufferAttribute(at, 2));
+    geo.setAttribute('tint', new THREE.BufferAttribute(col, 3));
+    geo.setIndex(idx);
+    const q = attribute<'vec2'>('across', 'vec2'), r2 = dot(q, q);
+    const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    mat.positionNode = positionGeometry.mul(float(FAR));
+    const away = (u: (typeof companions)[number]) => smoothstep(float(0.99), float(0.996), dot(normalize(positionGeometry), u)).oneMinus(); // none within 5° of it
+    mat.colorNode = vec4(attribute<'vec3'>('tint', 'vec3').mul(exp(r2.mul(-4.5))).mul(max(float(1).sub(r2), float(0))).mul(farGain).mul(away(companions[0])).mul(away(companions[1])), 1);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -14;
+    mesh.visible = false;
+    gated.push({ s: mesh as unknown as THREE.Sprite, g: farGain });
+    root.add(mesh);
+  }
+
   ready.push(later('/data/deep/local-group.json').then((r) => r.json()).then((j: { galaxies: LG[] }) => {
     lg = j.galaxies;
     const by = (n: string) => lg.find((g) => g.name === n);
     const pos: number[] = [], col: number[] = [];
-    const add4 = (a: Float32Array, c: number[]) => { for (let i = 0; i < a.length; i++) { pos.push(a[i]); col.push(c[i]); } };
-    // Andromeda (M31): position angle 38°, tilted 77° (Walterbos and Kennicutt 1987); larger than ours, with its ring of stars at 10 kpc
-    const m31 = by('Andromeda');
-    if (m31) {
-      const sp = makeSpiral({ seed: 31, n: Math.round(nMW * 0.45), scaleLen: 5300, rMax: 26000, height: 400, pitchDeg: 7, armWidth: 700,
-        arms: [{ theta0: 0, r0: 5000, rMax: 24000, weight: 1 }, { theta0: Math.PI, r0: 5000, rMax: 24000, weight: 1 }],
-        bulge: 1500, bulgeShare: 0.2 });
-      const [ex, ey] = discAxes(m31.ra, m31.dec, 38, 77);
-      const a = place(sp.light, ex, ey, m31.p);
-      add4(a, sp.light.col);
-    }
-    // Triangulum (M33): position angle 23°, tilt from its ellipticity
-    const m33 = by('Triangulum');
-    if (m33) {
-      const sp = makeSpiral({ seed: 33, n: Math.round(nMW * 0.12), scaleLen: 1600, rMax: 8000, height: 200, pitchDeg: 20, armWidth: 350,
-        arms: [{ theta0: 0, r0: 900, rMax: 8000, weight: 1 }, { theta0: Math.PI, r0: 900, rMax: 8000, weight: 1 }],
-        bulge: 300, bulgeShare: 0.05 });
-      const [ex, ey] = discAxes(m33.ra, m33.dec, m33.pa ?? 23, (Math.acos(1 - (m33.ell ?? 0.41)) * 180) / Math.PI);
-      add4(place(sp.light, ex, ey, m33.p), sp.light.col);
-    }
-    // the Magellanic Clouds: lumpy, barred
-    const lmc = by('LMC'), smc = by('SMC');
-    if (lmc) { const [ex, ey] = discAxes(lmc.ra, lmc.dec, 170, 30); const c = makeIrregular(51, Math.round(nMW * 0.06), 2800, 900); add4(place(c, ex, ey, lmc.p), c.col); }
-    if (smc) { const [ex, ey] = discAxes(smc.ra, smc.dec, 45, 60); const c = makeIrregular(64, Math.round(nMW * 0.025), 1600, 500); add4(place(c, ex, ey, smc.p), c.col); }
+    // Andromeda, Triangulum and the Magellanic Clouds are drawn from photographs of them, laid on a disc at their real
+    // place and tilt (scripts/data/build-galaxy-discs.py), so from the Earth they look as they do to a camera.
+    // Andromeda: position angle 38°, tilted 77° (Walterbos and Kennicutt 1987); Triangulum: tilt from its ellipticity
+    const m31 = by('Andromeda'), m33 = by('Triangulum'), lmc = by('LMC'), smc = by('SMC');
+    if (m31) disc('m31', m31, 25_000, 38, 77, 0.36, 7000, true);
+    if (m33) disc('m33', m33, 9_500, m33.pa ?? 23, (Math.acos(1 - (m33.ell ?? 0.41)) * 180) / Math.PI, 0.68, 900, true);
+    if (lmc) disc('lmc', lmc, 5_000, 170, 30, 0.82, 0, false);
+    if (smc) disc('smc', smc, 3_500, 45, 60, 0.75, 0, false);
     // the rest, one soft glow each: as wide as twice their half-light radius, as bright as measured
     for (const g of lg) {
       if (['Andromeda', 'Triangulum', 'LMC', 'SMC'].includes(g.name) || g.mv === undefined) continue;
-      const size = Math.max(60, (g.rh ?? 300) * 1.6);
+      // M32 and NGC 205 sit beside Andromeda, where they are looked at from close by: each a little wider, to read as a soft glow
+      const size = g.name === 'M32' ? 900 : g.name === 'NGC 205' ? 1600 : Math.max(60, (g.rh ?? 300) * 1.6);
       const L = Math.pow(10, -0.4 * (g.mv + 18));
       const young = /Irr/.test(g.type ?? '');
       pos.push(g.p[0], g.p[1], g.p[2], size);
@@ -728,14 +905,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   {
     const R = rng(11);
     const AUpc = 1 / 206_264.806;
-    const dots = (n: number, place: () => V3, gain: N1, colour: [number, number, number], bright: number) => {
+    const dots = (n: number, place: () => V3, gain: N1, colour: [number, number, number], bright: number, size = 2.2) => {
       const pos = new Float32Array(n * 4);
       for (let i = 0; i < n; i++) { const q = place(); pos[i * 4] = q[0]; pos[i * 4 + 1] = q[1]; pos[i * 4 + 2] = q[2]; pos[i * 4 + 3] = 0.5 + R.next(); }
       const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
       const P = attr4(pos);
       const rel = P.xyz.sub(camPc);
       mat.positionNode = rel.div(max(length(rel), float(1e-9))).mul(FAR);
-      mat.sizeNode = float(2.2).mul(pxr);
+      mat.sizeNode = float(size).mul(pxr);
       mat.colorNode = vec4(vec3(...colour).mul(P.w.mul(bright)).mul(gain).mul(fall), 1);
       points(n, mat, -11, gain as unknown as { value: number });
     };
@@ -746,13 +923,17 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       return [r * Math.cos(th) * AUpc, z * AUpc, r * Math.sin(th) * AUpc];
     };
     // the classical belt, 30 to 50 au, with most bodies near 42 to 47 au and a modest spread of tilts
-    dots(Math.round(o.particles * 0.03), () => ring(R.next() < 0.6 ? 42 + R.next() * 5 : 30 + R.next() * 20, 0.17), kuiperGain, [0.75, 0.8, 0.9], 0.35);
+    // (ice, drawn a cold blue and brighter than the stars behind, or the belt is lost among them)
+    dots(Math.round(o.particles * 0.06), () => ring(R.next() < 0.75 ? 41 + R.next() * 7 : 32 + R.next() * 18, 0.1), kuiperGain, [0.55, 0.75, 1.0], 0.7, 2.6);
     // the Oort cloud: an inner, flattened Hills cloud from 2,000 to 20,000 au, and a round outer cloud to 100,000 au
     const sphere = (r: number, flat: number): V3 => {
       const ct = 2 * R.next() - 1, ph = R.next() * 2 * Math.PI, st = Math.sqrt(1 - ct * ct);
       return [r * st * Math.cos(ph) * AUpc, r * ct * flat * AUpc, r * st * Math.sin(ph) * AUpc];
     };
-    dots(Math.round(o.particles * 0.08), () => (R.next() < 0.35 ? sphere(2000 * Math.pow(10, R.next()), 0.45) : sphere(20_000 * Math.pow(5, R.next()), 1)), oortGain, [0.7, 0.78, 0.92], 0.28);
+    // Most of it is the wide, thin outer shell, weighted outwards so that from outside it reads as a hollow round cloud.
+    // The inner disc is drawn very faintly: heaped up at the middle it looked like a cluster of stars round the Sun
+    dots(Math.round(o.particles * 0.12), () => sphere(74_000 + 18_000 * R.next(), 1), oortGain, [0.5, 0.7, 1.0], 0.8, 2.0);
+    dots(Math.round(o.particles * 0.015), () => sphere(3000 * Math.pow(7, R.next()), 0.4), oortGain, [0.55, 0.72, 1.0], 0.12, 1.6);
   }
 
   // ---- names
@@ -829,6 +1010,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.display = '';
     ledN++;
   }
+  /** whether this catalogue star is one of the Pleiades' and you are there among them */
+  const atCluster = (i: number) => {
+    if (!starF) return false;
+    const C = PLEIADES_DIR.map((v) => v * PLEIADES_PC), c = camPc.value;
+    return Math.hypot(c.x - C[0], c.y - C[1], c.z - C[2]) < 20 && Math.hypot(starF[i * 5] - C[0], starF[i * 5 + 1] - C[1], starF[i * 5 + 2] - C[2]) < 4.4;
+  };
   /** `off` sets the name to one side of its place (pixels), joined to it by a thin line; a negative first value puts it on the left */
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
     if (alpha <= 0.02 || shown >= 28) return false;
@@ -882,7 +1069,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.opacity = String(Math.min(1, alpha));
     el.style.transform = flip ? `translate(${(x + 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px) translateX(-100%)` : `translate(${(x - 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px)`;
     el.dataset.go = go;
-    const plate = !!view.plate && go.startsWith('sys:');
+    // (the belt's name lies on its own dots, so it has a dark ground to stand on)
+    const plate = (!!view.plate && go.startsWith('sys:')) || kind === 'belt';
     el.style.backgroundColor = plate ? 'rgba(9,9,11,.8)' : '';
     el.style.borderRadius = plate ? '999px' : '';
     el.style.pointerEvents = go && alpha > 0.35 ? 'auto' : 'none';
@@ -890,10 +1078,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? `7px ${12 + air}px 7px 8px` : `0 ${12 + air}px 0 0`) : (go ? `7px 8px 7px ${12 + air}px` : `0 0 0 ${12 + air}px`);
     el.style.display = '';
     const ink = fig ? 'rgba(160,185,215,.7)' : kind === 'host' ? '#ffd294' : kind === 'cluster' || kind === 'group' ? 'rgba(244,240,231,.96)' : 'rgba(236,231,220,.72)';
-    const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
+    // beside the Pleiades every named member shows as a star, so none wants a ring
+    const seen = go.startsWith('star:') && atCluster(Number(go.slice(5)));
+    const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}|${seen ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
-      el.style.backgroundImage = fig ? 'none' : flip ? ringBgR : ringBg;
+      el.style.backgroundImage = fig || kind === 'belt' || seen ? 'none' : flip ? ringBgR : ringBg;
       el.style.backgroundSize = set || nudge ? '0 0' : '';
       // names among the survey's galaxies lie over bright threads: fuller ink and a darker edge, so they still read
       const web = kind === 'cluster' || kind === 'group';
@@ -1029,9 +1219,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       kuiperGain.value = smooth(6 / 206_264.806, 25 / 206_264.806, dS) * (1 - smooth(600 / 206_264.806, 1800 / 206_264.806, dS)) * (view.bare ? 0 : 1); // gone before it closes up into a grey ring round the Sun
       // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
       // from another star it must never outshine the Sun at its middle
-      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (0.6 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.5, 6, dS)) * (view.quiet ? 0 : 1);
-    // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
-    const out = smooth(300, 3000, dS);
+      oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (1.9 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.9, 6, dS)) * (view.quiet ? 0 : 1);
+    // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 900 pc and 3 kpc out. Not
+    // sooner: its wide soft points are costly to draw from inside, and worlds such as Kepler-90's are within 900 pc
+    const out = smooth(900, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
     // each frame for one speck. A single point stands for it from there
     const speck = smooth(4e7, 1e8, dS);
@@ -1041,6 +1232,25 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the galaxy survey comes in once the Local Group is behind you
     webGain.value = smooth(1.5e6, 6e6, dS) * upTo('web');
     restGain.value = upTo('stars');
+    view0 = view.widthPx;
+    let beside = false;
+    for (const x of galDiscs) {
+      const r: V3 = [x.g.p[0] - c[0], x.g.p[1] - c[1], x.g.p[2] - c[2]], d = len(r), to = norm(r);
+      beside ||= d < 200_000;
+      // how far the view has left our own angle on it, and how nearly edge on it is
+      const off = 1 - smooth(0.55, 0.99, vdot(to, x.home)), face = smooth(0.02, 0.55, Math.abs(vdot(to, x.normal)));
+      // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen; Triangulum less, as its
+      // middle is bright already and would burn out to white)
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? (x.g.name === 'Triangulum' ? 1.3 : 2.5) : 1);
+      x.soft.value = 3.2 * off;
+      x.light.value = lgGain.value * (0.16 + 0.9 * off);
+      x.dust.value = lgGain.value * off;
+      x.glow?.(r);
+      if (view.widthPx * (globalThis.devicePixelRatio || 1) >= 900 && d < 250_000) x.sharpen?.();
+    }
+    farGain.value = beside ? lgGain.value : 0;
+    // and none sits close beside one of the two companions that are named, or it would pass for a third
+    companions.forEach((u, i) => { const g = lg.find((x) => x.name === ['M32', 'NGC 205'][i]); if (g) u.value.set(...norm([g.p[0] - c[0], g.p[1] - c[1], g.p[2] - c[2]])); });
     unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
     // on the pull back it first glows faintly all round us, and comes up in full once the camera has passed out through it
@@ -1058,6 +1268,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
     figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
+    // lines across the Oort cloud's shell compete with it, so they stand down while it is on show
+    figGain.value *= 1 - Math.min(1, oortGain.value);
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
     if (view.discs?.length || view.pulling) figGain.value = 0;
     if (figures) figures.visible = figGain.value > 0.002;
@@ -1100,6 +1312,23 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // the Sun, once it is a star
     tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     bodyNames(view);
+    // the Kuiper belt by name, on the part of its ring that stands lowest on the screen, clear of the planets' names
+    if (kuiperGain.value > 0.5) {
+      const spots = Array.from({ length: 16 }, (_, i): V3 => rel([(45 * Math.cos((i * Math.PI) / 8)) / 206_264.806, 0, (45 * Math.sin((i * Math.PI) / 8)) / 206_264.806]))
+        .map((d) => ({ d, at: project(d, view) }))
+        .filter((s) => s.at && s.at[0] > view.widthPx * 0.15 && s.at[0] < view.widthPx * 0.85 && s.at[1] > view.heightPx * 0.2 && s.at[1] < view.heightPx * 0.85)
+        .sort((a, b) => b.at![1] - a.at![1]);
+      // (only from outside it, where its ring can be seen as one)
+      const out45 = smooth(40 / 206_264.806, 55 / 206_264.806, dS);
+      for (const s of spots) if (tag('The Kuiper belt', s.d, kuiperGain.value * out45, view, 'belt')) break;
+    }
+    // the Oort cloud by name, at the top of its outer edge as you see it, once you are far enough out to see it whole
+    if (oortGain.value > 0.3 && dS > 0.3) {
+      const up: V3 = [0, 1, 0], c0 = rel([0, 0, 0]), n = norm(c0);
+      const side = norm([up[0] - n[0] * n[1], up[1] - n[1] * n[1], up[2] - n[2] * n[1]]);
+      const r = 92_000 / 206_264.806;
+      tag('The Oort cloud', [c0[0] + side[0] * r, c0[1] + side[1] * r, c0[2] + side[2] * r], oortGain.value * smooth(0.3, 0.7, dS), view, 'belt');
+    }
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));
     const reach = Math.max(4, dS * 0.9);
@@ -1123,7 +1352,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
-    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS));
+    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS)) * (1 - Math.min(1, oortGain.value));
     if (figOn > 0.02 && figNames.length) {
       for (const fg of figNames) {
         let x = 0, y = 0, z = 0;
@@ -1146,16 +1375,30 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         if (seen && inGlow(seen, glow, view)) continue;
         const name = n === 'LMC' ? 'Large Magellanic Cloud' : n === 'SMC' ? 'Small Magellanic Cloud' : n === 'Andromeda' ? 'Andromeda' : 'Triangulum';
         const small = n === 'LMC' || n === 'SMC';
-        // close enough for its disc to fill much of the view, its name stands just under it, off the bright middle
-        const R = n === 'Andromeda' ? 28_000 : n === 'Triangulum' ? 9_000 : n === 'LMC' ? 4_800 : 3_000;
-        let at = rel(g.p);
-        if ((R / Math.max(1, len(at))) * pxPerRad.value > 70) {
-          const down = new THREE.Vector3(-0.35, -1, 0).normalize().applyQuaternion(view.quaternion);
-          at = [at[0] + down.x * R, at[1] + down.y * R, at[2] + down.z * R];
+        const alpha = out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1);
+        // close enough for its disc to fill much of the view, its name stands below the lowest edge of it, wherever that
+        // has come to on the screen, and is left out where there is no room under it
+        const x = galDiscs.find((y) => y.g === g);
+        let under: [number, number] | undefined;
+        if (x && x.half / Math.max(1, len(rel(g.p))) > 0.1) {
+          const mid = project(rel(g.p), view);
+          let low = -Infinity;
+          for (let k = 0; k < 24; k++) {
+            const u = Math.cos((k / 24) * 2 * Math.PI) * x.half * 0.8, v = Math.sin((k / 24) * 2 * Math.PI) * x.tall * 0.8;
+            const at = project(rel([g.p[0] + x.ex[0] * u + x.ey[0] * v, g.p[1] + x.ex[1] * u + x.ey[1] * v, g.p[2] + x.ex[2] * u + x.ey[2] * v]), view);
+            if (at) low = Math.max(low, at[1]);
+          }
+          // edge on the disc is thin and the round middle reaches further down than it does
+          const deep = project(rel([g.p[0] + x.ex[0] * x.half * 0.26, g.p[1] + x.ex[1] * x.half * 0.26, g.p[2] + x.ex[2] * x.half * 0.26]), view);
+          if (mid && deep) low = Math.max(low, mid[1] + Math.hypot(deep[0] - mid[0], deep[1] - mid[1]));
+          if (!mid || low + 24 > view.heightPx - 90) continue;
+          under = [mid[0] - 40, low + 24];
         }
-        tag(name, at, out * (1 - smooth(small ? 4e5 : 4e6, small ? 1.5e6 : 2e7, dS)) * (small ? smooth(1e4, 2.5e4, dS) : 1), view, 'galaxy', `galaxy:${n}`);
+        tag(name, rel(g.p), alpha, view, 'galaxy', `galaxy:${n}`, false, undefined, under);
       }
-      smallGalaxies(view, rel, out * smooth(8e4, 2.5e5, dS) * (1 - smooth(2.5e6, 5e6, dS)), glow);
+      // a phone shows the one name of the galaxy it is beside: the small ones round it wait until the reader goes further out
+      const beside = view.widthPx < 600 && galDiscs.some((x) => len(rel(x.g.p)) < 150_000);
+      smallGalaxies(view, rel, (beside ? 0 : out) * smooth(8e4, 2.5e5, dS) * (1 - smooth(2.5e6, 5e6, dS)), glow);
       const mid = lgMid();
       if (mid) tag('The Local Group', rel(mid), smooth(6e6, 1.5e7, dS) * (1 - smooth(4e8, 1.5e9, dS)), view, 'group', 'local-group');
     }
@@ -1195,15 +1438,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   /** how far out to stand from each, in parsecs, for its disc to fill a good part of the picture */
-  const STANDS: Record<string, number> = { Andromeda: 75_000, Triangulum: 24_000, LMC: 13_000, SMC: 8_000 };
-  const galaxyAt = (name: string): { p: V3; stand: number; label: string; from: V3 } | null => {
+  const STANDS: Record<string, number> = { Andromeda: 60_000, Triangulum: 26_000, LMC: 15_000, SMC: 12_000 };
+  const galaxyAt = (name: string): { p: V3; stand: number; label: string; face?: V3; long?: V3 } | null => {
     const g = lg.find((x) => x.name === name);
-    if (!g) return null;
-    // seen from between its own face and the way home, so that the disc shows its shape
-    const [pa, tilt] = name === 'Andromeda' ? [38, 77] : name === 'Triangulum' ? [g.pa ?? 23, (Math.acos(1 - (g.ell ?? 0.41)) * 180) / Math.PI] : name === 'LMC' ? [170, 30] : [45, 60];
-    const [ex, ey] = discAxes(g.ra, g.dec, pa, tilt), home = norm(scale(add(GAL_CENTRE, g.p), -1)), n = norm(cross(ex, ey));
-    const face = vdot(n, home) < 0 ? scale(n, -1) : n;
-    return { p: g.p, stand: STANDS[name] ?? 60_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name, from: norm(add(scale(face, 0.85), scale(home, 0.45))) };
+    const disc = galDiscs.find((x) => x.g === g), n = disc?.normal; // its own face, the side towards us
+    return g ? { p: g.p, long: disc?.ex, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);

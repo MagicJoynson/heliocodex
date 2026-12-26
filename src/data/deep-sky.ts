@@ -4865,17 +4865,17 @@ export const DEEP_SKY: DeepSky[] = [
   },
   {
     id: 'messier-45',
-    checked: { what: 'Distance', on: '24 December 2026', by: 'NASA’s page' },
+    checked: { what: 'Distance', on: '26 December 2026', by: 'the 2014 paper' },
     name: 'The Pleiades',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
     lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
     constellation: 'Taurus',
     m: 45,
-    ly: 445,
+    ly: 444,
     also: 'M45 Messier 45 Pleiades Seven Sisters Subaru open cluster Taurus',
     cells: [
-      { key: 'distance', value: 'About 445', unit: 'light years', note: 'NASA’s figure, which it says is not universally agreed. Radio measurements give 136.2 ± 1.2 parsecs, about 444 light years (Melis and others 2014).' },
+      { key: 'distance', value: 'About 444', unit: 'light years', note: 'Measured by radio telescopes in 2014: 136.2 ± 1.2 parsecs (Melis and others, Science 345, 1029). NASA rounds it to about 445.' },
       { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
     ],
     chapters: [

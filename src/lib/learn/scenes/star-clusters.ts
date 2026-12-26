@@ -2,7 +2,7 @@
  * Pictures for the lesson "Star clusters", one to each part of its first look. The figures are the
  * lesson's: a cluster buried in its cloud for 2 to 7 million years, the Pleiades with a handful of bright
  * stars to the eye and over a thousand in all, the globular cluster M13 with several hundred thousand
- * stars. The Pleiades is about 445 light years away and M13 about 25,000. The stars, clouds and their
+ * stars. The Pleiades is about 444 light years away and M13 about 25,000. The stars, clouds and their
  * motion are drawings of the idea, with the stars placed at random.
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars, rng, phone } from '../stage';
@@ -73,9 +73,9 @@ const ball: Scene = {
 };
 
 // ---- 5. how far
-const DIST: [string, number, string][] = [['The Pleiades', 445, '#9fc0e6'], ['The globular cluster M13', 25000, '#e9c48a']];
+const DIST: [string, number, string][] = [['The Pleiades', 444, '#9fc0e6'], ['The globular cluster M13', 25000, '#e9c48a']];
 const far: Scene = {
-  caption: 'How far away the Pleiades and the globular cluster M13 are, in light years, each marked by a dot, on a scale where each step to the right is ten times the one before. The Pleiades distance is about 445 light years, though that figure is not agreed by everyone.',
+  caption: 'How far away the Pleiades and the globular cluster M13 are, in light years, each marked by a dot, on a scale where each step to the right is ten times the one before. The Pleiades distance is about 444 light years, measured by radio telescopes in 2014.',
   stillAt: 5,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.2);
