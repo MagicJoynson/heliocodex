@@ -34,6 +34,18 @@ const KINDS = {
   wide: { ref: 1800, min: 2.6, max: 2.6, font: 17 },
 };
 
+type Box = [number, number, number, number];
+const crosses = ([x1, y1, x2, y2]: Box, [ax, ay, bx, by]: Box) => {
+  // does the segment pass through the box (Liang and Barsky)
+  let lo = 0, hi = 1;
+  for (const [p, q] of [[x1 - x2, x1 - ax], [x2 - x1, bx - x1], [y1 - y2, y1 - ay], [y2 - y1, by - y1]]) {
+    if (p === 0) { if (q < 0) return false; continue; }
+    const t = q / p;
+    if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t);
+  }
+  return lo < hi;
+};
+
 export function drawMap(name: string, kind: keyof typeof KINDS) {
   figures ??= JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8'));
   byRow ??= new Map(allStars().map((s) => [s.index, s]));
@@ -105,19 +117,8 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
 
   // Names, brightest first, each beside its star where it covers no line, star or other name. Where there is no such
   // room the name is left out (the dot is still a link). The two brightest neighbours are named too.
-  type Box = [number, number, number, number];
   const taken: Box[] = stars.filter((d) => d.s.appMag <= 3.6).map((d) => [d.x - d.r, d.y - d.r, d.x + d.r, d.y + d.r]);
   const segments: Box[] = figure.lines.flatMap(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return []; const m = at(p), t = at(q); return [[m.x, m.y, t.x, t.y] as Box]; });
-  const crosses = ([x1, y1, x2, y2]: Box, [ax, ay, bx, by]: Box) => {
-    // does the segment pass through the box (Liang and Barsky)
-    let lo = 0, hi = 1;
-    for (const [p, q] of [[x1 - x2, x1 - ax], [x2 - x1, bx - x1], [y1 - y2, y1 - ay], [y2 - y1, by - y1]]) {
-      if (p === 0) { if (q < 0) return false; continue; }
-      const t = q / p;
-      if (p < 0) lo = Math.max(lo, t); else hi = Math.min(hi, t);
-    }
-    return lo < hi;
-  };
   // on a wide window only the middle of the frame is sure to be on screen
   const minX = kind === 'wide' ? 1000 * (0.5 - 0.29) : 2, maxX = kind === 'wide' ? 1000 * (0.5 + 0.29) : 998;
   // The brightest neighbours in the whole frame, and the brightest two in the middle of it. One out towards the side is
@@ -183,17 +184,17 @@ export function drawMap(name: string, kind: keyof typeof KINDS) {
 }
 
 /** For something that is not a star: its place, and what the map must also show to lead a reader to it. */
-export interface Place { ra: number; dec: number; label: string; near: string[]; lines?: string[] }
+export interface Place { ra: number; dec: number; label: string; near: string[]; lines?: string[]; /** the words beside the map: of the stars in `near`, only those they name are named on it */ words: string }
 export function finderAt(p: Place, name: string, constellation: string): string {
   const a = (p.ra * Math.PI) / 180, d = (p.dec * Math.PI) / 180, [x, y, z] = [Math.cos(d) * Math.cos(a), Math.cos(d) * Math.sin(a), Math.sin(d)];
   // from the equator to the ecliptic frame, as the stars' directions are kept
   const dir: V = [x, y * Math.cos(EPS) + z * Math.sin(EPS), -y * Math.sin(EPS) + z * Math.cos(EPS)];
-  return finderMap({ index: -1e6, slug: '', proper: '', name: p.label, appMag: 9, bv: null, dir, constellation } as unknown as PageStar, { near: p.near, lines: p.lines, says: name.replace(/^The /, 'the ') });
+  return finderMap({ index: -1e6, slug: '', proper: '', name: p.label, appMag: 9, bv: null, dir, constellation } as unknown as PageStar, { near: p.near, lines: p.lines, words: p.words, says: name.replace(/^The /, 'the ') });
 }
 
 // A small chart for one star's own page: its constellation, with the star ringed. Far fewer dots than the large map,
 // because it is written into thousands of pages.
-export function finderMap(star: PageStar, more?: { near: string[]; lines?: string[]; says: string }): string {
+export function finderMap(star: PageStar, more?: { near: string[]; lines?: string[]; words: string; says: string }): string {
   const name = star.constellation;
   if (!name) return '';
   figures ??= JSON.parse(readFileSync('public/data/deep/constellations.json', 'utf8'));
@@ -222,28 +223,50 @@ export function finderMap(star: PageStar, more?: { near: string[]; lines?: strin
   const rgb = (s: PageStar) => `rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
   const lines = [figure, ...figures!.filter((f) => more?.lines?.includes(f.name))].flatMap((f) => f.lines).map(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return ''; const m = at(p), t = at(q); return `M${n1(m.x)} ${n1(m.y)}L${n1(t.x)} ${n1(t.y)}`; }).join('');
 
-  type Box = [number, number, number, number];
   const ring = me.r + 6 * u;
   const taken: Box[] = [[me.p.x - ring, me.p.y - ring, me.p.x + ring, me.p.y + ring], ...dots.filter((d) => d.s.appMag <= 3.6).map((d) => [d.p.x - d.r, d.p.y - d.r, d.p.x + d.r, d.p.y + d.r] as Box)];
-  const place = (text: string, x0: number, y0: number, gap: number, must: boolean) => {
+  const strokes: Box[] = figure.lines.flatMap(([a, b]) => { const p = byRow!.get(a), q = byRow!.get(b); if (!p || !q) return []; const m = at(p), t = at(q); return [[m.x, m.y, t.x, t.y] as Box]; });
+  const names: Box[] = [taken[0]]; // the ring and the names already placed
+  const place = (text: string, x0: number, y0: number, gap: number, must: boolean, led = false) => {
     const tw = text.length * 14 * 0.54 * u, th = 14 * 1.2 * u;
-    const spots = [[x0 + gap, y0 - th / 2], [x0 - gap - tw, y0 - th / 2], [x0 - tw / 2, y0 + gap], [x0 - tw / 2, y0 - gap - th], [x0 + gap * 0.7, y0 - gap - th], [x0 + gap * 0.7, y0 + gap], [x0 - gap * 0.7 - tw, y0 - gap - th], [x0 - gap * 0.7 - tw, y0 + gap]];
+    const spots = [[x0 + gap, y0 - th / 2], [x0 - gap - tw, y0 - th / 2], [x0 - tw / 2, y0 + gap], [x0 - tw / 2, y0 - gap - th], [x0 + gap * 0.7, y0 - gap - th], [x0 + gap * 0.7, y0 + gap], [x0 - gap * 0.7 - tw, y0 - gap - th], [x0 - gap * 0.7 - tw, y0 + gap],
+      // a star at the right-hand edge: its name above or below, ending at the edge
+      ...(x0 + tw / 2 > 398 ? [[397 - tw, y0 - gap - th], [397 - tw, y0 + gap]] : [])];
+    // each place by its anchor, the point nearest the star, so that a larger drawing, where the words are smaller beside it, keeps every name close
+    const held = [[x0 + gap, y0, 0, -50], [x0 - gap, y0, -100, -50], [x0, y0 + gap, -50, 0], [x0, y0 - gap, -50, -100], [x0 + gap * 0.7, y0 - gap, 0, -100], [x0 + gap * 0.7, y0 + gap, 0, 0], [x0 - gap * 0.7, y0 - gap, -100, -100], [x0 - gap * 0.7, y0 + gap, -100, 0], [397, y0 - gap, -100, -100], [397, y0 + gap, -100, 0]];
     const inside = ([x, y]: number[]) => x >= 2 && y >= 2 && x + tw <= 398 && y + th <= 398;
-    const spot = spots.find((q) => inside(q) && !taken.some(([ax, ay, bx, by]) => q[0] < bx && q[0] + tw > ax && q[1] < by && q[1] + th > ay))
+    const clear = (from: Box[], of = spots) => of.find((q) => inside(q) && !from.some(([ax, ay, bx, by]) => q[0] < bx && q[0] + tw > ax && q[1] < by && q[1] + th > ay));
+    // off every small star and off the figure's lines too, where a place can be found
+    const open = (q: number[]) => !dots.some((d) => d.p.x + d.r > q[0] && d.p.x - d.r < q[0] + tw && d.p.y + d.r > q[1] && d.p.y - d.r < q[1] + th && Math.hypot(d.p.x - x0, d.p.y - y0) > 1)
+      && !strokes.some((l) => crosses(l, [q[0], q[1], q[0] + tw, q[1] + th]));
+    const spot = (more && spots.find((q) => inside(q) && open(q) && clear(taken, [q]))) ?? clear(taken)
+      // a star the words send a reader to may stand over a small star, but never over another name
+      ?? (led ? clear(names) : undefined)
       // the page's own star is always named
       ?? (must ? spots.find(inside) ?? [Math.max(2, Math.min(398 - tw, x0 - tw / 2)), Math.max(2, Math.min(398 - th, y0 + gap))] : undefined);
     if (!spot) return null;
-    taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]);
-    return `left:${n1(spot[0] / 4)}%;top:${n1(spot[1] / 4)}%`;
+    taken.push([spot[0], spot[1], spot[0] + tw, spot[1] + th]); names.push(taken.at(-1)!);
+    const [ax, ay, tx, ty] = held[spots.indexOf(spot)] ?? [spot[0], spot[1], 0, 0];
+    return `left:${n1(ax / 4)}%;top:${n1(ay / 4)}%${tx || ty ? `;translate:${tx}% ${ty}%` : ''}`;
   };
   const esc = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-  // the stars the words send a reader to are named before anything else
-  const led = new Map(dots.filter((d) => near.includes(d.s)).map((d) => [d, place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false)]));
-  const mine = place(star.name, me.p.x, me.p.y, ring + 3 * u, true)!;
-  const others = dots.filter((d) => near.includes(d.s) || (d.s.constellation === name && d.s.proper && d.s.slug && !/ [B-D]$/.test(d.s.proper)))
-    .sort((a, b) => Number(near.includes(b.s)) - Number(near.includes(a.s)) || a.s.appMag - b.s.appMag)
+  // The stars the words send a reader to are named before anything else, unless that leaves no clear place for the ringed one's own name.
+  const told = (s: PageStar) => near.includes(s) && new RegExp(`\\b${s.proper}\\b`).test(more!.words);
+  const lead = () => new Map(dots.filter((d) => told(d.s)).map((d) => [d, place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false, true)]));
+  const fixed = taken.length;
+  let led = lead(), mine = place(star.name, me.p.x, me.p.y, ring + 3 * u, !more);
+  if (!mine) {
+    taken.length = fixed; names.length = 1;
+    mine = place(star.name, me.p.x, me.p.y, ring + 3 * u, true)!;
+    led = lead();
+  }
+  const others = dots.filter((d) => told(d.s) || ((d.s.constellation === name || (more && d.s.appMag <= 1.5)) && d.s.proper && d.s.slug && !/ [B-D]$/.test(d.s.proper)
+    // in a tight row, such as Orion's belt, a name could be taken for the next star's
+    && !dots.some((o) => o !== d && o.s.appMag <= 2.6 && Math.hypot(o.p.x - d.p.x, o.p.y - d.p.y) < 16 * u)))
+    .sort((a, b) => Number(told(b.s)) - Number(told(a.s)) || a.s.appMag - b.s.appMag)
     .map((d) => ({ d, style: led.has(d) ? led.get(d)! : Math.hypot(d.p.x - me.p.x, d.p.y - me.p.y) > ring ? place(d.s.name, d.p.x, d.p.y, d.r + 4 * u, false) : null }))
-    .filter((o) => o.style).slice(0, 4);
+    // on a galaxy's or a nebula's map, only the stars its words name and the one or two bright ones a reader may know
+    .filter((o) => o.style && (!more || told(o.d.s) || o.d.s.appMag <= 2.5)).slice(0, more ? led.size + 2 : 4);
   return `<figure class="rec-pic star-face finder"><div class="fd"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path class="fd-lines" d="${lines}"/>${dots.map((d) => `<circle cx="${n1(d.p.x)}" cy="${n1(d.p.y)}" r="${n1(d.r)}" fill="${rgb(d.s)}"${d.s.constellation === name || near.includes(d.s) ? '' : ' opacity=".4"'}/>`).join('')}<circle cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(me.r)}" fill="${rgb(star)}"/><circle class="fd-ring" cx="${n1(me.p.x)}" cy="${n1(me.p.y)}" r="${n1(ring)}"/></svg>`
     + `<ul><li class="fd-me" style="${mine}">${esc(star.name)}</li>${others.map(({ d, style }) => `<li style="${style}"><a href="${starHref(d.s)}">${esc(d.s.name)}</a></li>`).join('')}</ul></div>`
     + `<figcaption><b data-k="diagram">A star map.</b> Where ${esc(more?.says ?? star.name)} is in ${esc(name)}, ringed. North is at the top and east is on the left. <a href="/stars/in/${slugOf(name)}">See all of ${esc(name)}</a>. Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial</a>.</figcaption></figure>`;

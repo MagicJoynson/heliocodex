@@ -77,10 +77,8 @@ export const EXOPLANETS: Exoplanet[] = [
       {
         title: 'If you stood there',
         paras: [
-          'Its star would look about four times as wide as our Sun does from the Earth. It is much cooler than the Sun, about 2,300 °C at its surface, so it would be a dull orange-red. Much of its light and heat would be infrared, which you cannot see.',
-          'Planets this close to a star usually end up with one face always towards it. If that happened here, the star would stay in one place in your sky. This is a likely guess. Nobody has measured it.',
-          'The other planets would pass as small discs. At their closest, d and f would each look about as wide as our Moon does to us, and c about three quarters as wide. b and g would be a little over half, and h about a fifth. When d is closest its dark side faces you, while f would be fully lit.',
-          'You would weigh about four fifths of what you weigh on the Earth. The widths and your weight are worked out from measured sizes and orbits. Whether there is air, or ground you could stand on, is not known.',
+          'The star is much cooler than the Sun, about 2,300 °C at its surface, so it would be a dull orange-red. Planets this close in usually keep one face to their star. If this one does, and nobody has measured it, the star would never move in your sky.',
+          'You would weigh about four fifths of what you weigh on the Earth. Whether there is air, or ground you could stand on, is not known.',
         ],
       },
       {

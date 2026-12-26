@@ -1,0 +1,28 @@
+---
+// The Moon, turned by the reader's own hand from the face everyone knows to the far side. The words are in src/data/world-pages.ts, the turning in public/turn.js.
+import css from '../../styles/turn.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+type Pic = NonNullable<WorldPage['picture']>;
+interface Props { c: WorldPage['chapters'][number]; near: Pic; order: number }
+const { c, near, order } = Astro.props;
+const [first, ...more] = c.paras;
+// the middles of the places named, from the Gazetteer of Planetary Nomenclature (IAU and USGS), east positive, read 26 December 2026
+const NAMES = [['Sea of Rains', 34.7244, -14.9086], ['Sea of Tranquillity', 8.3487, 30.8346], ['Tycho', -43.2958, -11.2153], ['Sea of Moscow', 27.2816, 148.1225], ['Tsiolkovskiy', -20.3789, 128.9715], ['Daedalus', -5.8329, 179.3983], ['Chang’e 4', -45.45, 177.6], ['Eastern Sea', -19.8655, 265.3297]];
+const STOPS = [['The side we see', 0], ['The edge', 90], ['The far side', 180]];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="turn" style={`order:${order}`}>
+  <div class="turn-in"><h2>{c.title}</h2><p>{first}</p></div>
+  <figure data-turn="/textures/moons/moon-3k.webp" data-small="/textures/moons/moon.webp" data-names={JSON.stringify(NAMES)} data-stops={JSON.stringify(STOPS)}>
+    <div class="turn-stills">
+      <div><img src="/img/worlds/moon-this-side.webp" width="800" height="800" alt="The side of the Moon we see: large dark seas joined together over much of the upper and left-hand part, and pale ground below." loading="lazy" /><span>The side we see</span></div>
+      <div><img src="/img/worlds/moon-far-side.webp" width="800" height="800" alt="The far side of the Moon: pale ground covered in craters, with only a few small dark patches." loading="lazy" /><span>The far side</span></div>
+    </div>
+    <figcaption><b data-k="photograph">Photographs, joined into a map and laid on a globe.</b> Taken by the Clementine spacecraft in 1994. Towards the poles the Sun is always low, so the craters there keep their shadows. Credit: <a href="https://data.nasa.gov/dataset/clementine-uvvis-digital-image-model" rel="noopener">NASA and USGS, Clementine</a>. We filled its small gaps and kept the light even all round. <a class="turn-more-pic" href={near.src} data-picture data-w={near.width} data-h={near.height} data-say={near.caption}>See the crater Daedalus from Apollo 11</a></figcaption>
+  </figure>
+  <div class="turn-says">{c.says!.map((t, i) => <p class={i ? undefined : 'on'}>{t}</p>)}</div>
+  <div class="turn-more">{more.map((t) => <p>{t}</p>)}<p class="turn-from">{c.from!.map((s, i) => <>{i > 0 && ' '}<a href={s.url} rel="noopener">{s.label}</a></>)}</p></div>
+  <GoOn world="moon" name="the Moon" lesson="the-moon" />
+</section>
+<script is:inline src="/turn.js" defer></script>

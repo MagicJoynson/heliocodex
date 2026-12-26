@@ -7,6 +7,7 @@ import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource-variable/archivo/wdth.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import SunTwice from '../components/worlds/SunTwice.astro';
 import World from '../layouts/World.astro';
 import facts from '../data/facts.json';
 import { fmt, daysToYear } from '../lib/format';
@@ -42,13 +43,7 @@ const rows: [string, string][] = [
 
   <PlanetPhoto world="mercury" />
 
-  <section class="beat" data-p="0.17">
-    <div class="copy">
-      <h2>A day longer than a year</h2>
-      <p>Mercury goes round the Sun in 88 days and turns on its axis once every 59. The two fit together so that it turns exactly three times for every two trips round the Sun. Put them together and one sunrise to the next takes 176 days, two whole Mercury years.</p>
-      <p>Its orbit is the most stretched of any planet. At the closest point the Sun looks more than three times as wide as it does from Earth. From some places on the surface the Sun rises, stops, slips back a little, then carries on.</p>
-    </div>
-  </section>
+  <SunTwice />
 
   <section class="beat" data-p="0.4">
     <div class="copy">

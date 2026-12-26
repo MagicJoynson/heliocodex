@@ -1,0 +1,106 @@
+---
+// Io's page, laid out for what is most surprising about it: it is erupting. The words are in src/data/world-pages.ts; `part` says which
+// picture or drawing each goes with. Everything can be read and seen without script; public/own-way.js adds the film, the slider and the moving moons.
+import css from '../../styles/own-way.css?inline';
+import '../../styles/picture-view.css';
+import type { WorldPage } from '../../data/world-pages';
+import { partsOf } from '../../lib/world-parts';
+import Words from './Words.astro';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const film = part('film'), height = part('height'), change = part('change'), tides = part('tides'), dates = part('dates'), face = part('face'), near = part('near');
+const FRAMES = ['23:50', '23:52', '23:54', '23:56', '23:58'];
+const NH = 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute';
+// the tall drawing: 330 km fills 800 units, and everything else in it is to that scale
+const KM = 800 / 330, GROUND = 860, up = (km: number) => GROUND - km * KM;
+// the three moons, to scale round Jupiter (mean distances in thousands of km, JPL); the dots themselves are drawn far too large
+const S = 262 / 1070.4, R = { io: 421.8 * S, europa: 671.1 * S, ganymede: 1070.4 * S, jupiter: 71.5 * S };
+// a true arrangement to start from: Io and Europa meeting, with Ganymede a quarter of the way round
+const at = (r: number, turn: number) => ({ x: 300 + r * Math.cos(turn), y: 300 - r * Math.sin(turn) });
+const io = at(R.io, 0), europa = at(R.europa, 0), ganymede = at(R.ganymede, Math.PI / 2);
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own own-side own-film pic-first" id="story">
+  <figure data-film>
+    <ol class="film-strip">
+      {FRAMES.map((t, i) => <li><img src={`/img/worlds/io-tvashtar-${i + 1}.webp`} width="256" height="256" alt={i ? '' : 'Io as a dark ball with a bright crescent on its left. A pale dome of cloud stands up from its top edge.'} loading="lazy" /><span>{t}</span></li>)}
+    </ol>
+    <figcaption><b data-k="photograph">Five photographs, two minutes apart.</b> Io from NASA’s New Horizons spacecraft, 3.8 million km away, on 1 March 2007. They are shown a little larger than they were taken, so they look soft. Credit: <a href="https://science.nasa.gov/photojournal/tvashtar-in-motion/" rel="noopener">{NH}</a>.</figcaption>
+  </figure>
+  <Words c={film} />
+</section>
+
+<section class="own own-side own-height">
+  <Words c={height} />
+  <figure>
+    <svg viewBox="0 0 520 890" role="img" aria-label="A plume 330 kilometres high, with another of 140 kilometres inside it, and Mount Everest, 8.8 kilometres high, as a small mark at its foot">
+      <defs><radialGradient id="io-cloud" cx=".5" cy="1" r="1"><stop offset="0" stop-color="#b9c8ff" stop-opacity=".8" /><stop offset=".75" stop-color="#6f86d8" stop-opacity=".42" /><stop offset="1" stop-color="#6f86d8" stop-opacity=".12" /></radialGradient></defs>
+      <path class="h-cloud" fill="url(#io-cloud)" d={`M8 ${GROUND}C20 ${up(210)} 105 ${up(330)} 220 ${up(330)}S420 ${up(210)} 432 ${GROUND}Z`} />
+      <path class="h-small" d={`M112 ${GROUND}C118 ${up(90)} 160 ${up(140)} 220 ${up(140)}S322 ${up(90)} 328 ${GROUND}`} />
+      {[330, 140].map((km) => <path class="h-mark" d={`M220 ${up(km)}H512`} />)}
+      <text x="512" y={up(330) - 12} text-anchor="end">Tvashtar, 330 km</text>
+      <text x="512" y={up(140) - 12} text-anchor="end">Pillan, 140 km</text>
+      <path class="h-everest" d={`M462 ${GROUND}l12 ${-8.8 * KM} 12 ${8.8 * KM}z`} />
+      <text x="512" y={up(8.8) - 14} text-anchor="end">Everest, 8.8 km</text>
+      <path class="h-ground" d={`M0 ${GROUND}H520`} />
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> The heights are to scale. The shapes of the clouds, and the width of Everest, are ours. <span class="cap-credit">Drawn by Heliocodex from NASA’s measured heights.</span></figcaption>
+  </figure>
+</section>
+
+<section class="own own-side own-change pic-first">
+  <figure data-change>
+    <div class="change-pair">
+      <div class="change-one"><img src="/img/worlds/io-pillan-april-1997.webp" width="500" height="610" alt="Yellow ground on Io beside a huge red ring with a dark centre." loading="lazy" /><span>4 April 1997</span></div>
+      <div class="change-one change-two"><img src="/img/worlds/io-pillan-september-1997.webp" width="500" height="610" alt="The same ground, with a round dark grey stain over it beside the red ring." loading="lazy" /><span>19 September 1997</span></div>
+    </div>
+    <figcaption><b data-k="photograph">Two photographs, with the colours changed.</b> From NASA’s Galileo spacecraft, which used infrared light in place of red. Cropped. Credit: <a href="https://science.nasa.gov/photojournal/arizona-sized-io-eruption/" rel="noopener">NASA/JPL/University of Arizona</a>.</figcaption>
+  </figure>
+  <Words c={change} />
+</section>
+
+<section class="own own-side own-tides">
+  <Words c={tides} />
+  <figure data-tides data-io={R.io.toFixed(2)} data-europa={R.europa.toFixed(2)} data-ganymede={R.ganymede.toFixed(2)}>
+    <svg viewBox="0 0 600 600" role="img" aria-label="The paths of Io, Europa and Ganymede round Jupiter, seen from above and drawn to scale. Io and Europa are passing each other on the right; Ganymede is a quarter of the way round.">
+      {[R.ganymede, R.europa, R.io].map((r, i) => <circle class:list={['t-path', { me: i === 2 }]} cx="300" cy="300" r={r} />)}
+      <path class="t-meet" d={`M${300 + R.io} 300H${300 + R.europa}`} />
+      <circle class="t-jupiter" cx="300" cy="300" r={R.jupiter} />
+      <text x="300" y={300 + R.jupiter + 26} text-anchor="middle">Jupiter</text>
+      <g class="t-moon me" data-moon="io" transform={`translate(${io.x} ${io.y})`}><circle r="9" /><text x="-16" y="7" text-anchor="end">Io</text></g>
+      <g class="t-moon" data-moon="europa" transform={`translate(${europa.x} ${europa.y})`}><circle r="8" /><text x="16" y="7">Europa</text></g>
+      <g class="t-moon" data-moon="ganymede" transform={`translate(${ganymede.x} ${ganymede.y})`}><circle r="11" /><text x="0" y="36" text-anchor="middle">Ganymede</text></g>
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> The paths and Jupiter are to scale, seen from above its north pole. The moons are drawn far too large. The amber line is where Io and Europa pass. Io’s path is out of round by less than one part in a hundred, too little to see here. <span class="cap-credit">Drawn by Heliocodex from JPL’s figures.</span></figcaption>
+  </figure>
+</section>
+
+<section class="own own-dates">
+  <Words c={dates} />
+  <ol>{dates.dates!.map(([when, what]) => <li><b>{when}</b><span>{what}</span></li>)}</ol>
+</section>
+
+<section class="own own-face" style="--shape:1.3;--left:.147">
+  <figure>
+    <div class="face-pic">
+      <img src="/img/open/io.webp" width="2560" height="1969" alt="Io as a yellow, orange and pale green globe dotted with black spots and red rings." loading="lazy" data-steps="800 1280" sizes="(max-width: 760px) 130vw, min(100vw, 75rem)" />
+      <span class="face-mark" style="--x:39.6;--y:51.2">Prometheus</span><span class="face-mark" style="--x:37.5;--y:66.5">Culann</span><span class="face-mark right" style="--x:48.1;--y:65">Tupan</span>
+    </div>
+    <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> Io from NASA’s Galileo spacecraft on 3 July 1999, in colours close to what the eye would see. Cut down in size. Credit: <a href="https://science.nasa.gov/photojournal/global-image-of-io-true-color/" rel="noopener">NASA/JPL/University of Arizona</a>. <a class="pic-open" href="/img/open/io.webp" data-picture data-w="2560" data-h="1969">See it full screen</a></figcaption>
+  </figure>
+  <Words c={face} />
+</section>
+
+<section class="own own-side own-near pic-first">
+  <figure>
+    <img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
+    <figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
+  </figure>
+  <Words c={near} />
+  <GoOn world="io" name="Io" lesson="moons-in-step" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}
+<script is:inline src="/own-way.js" defer></script>

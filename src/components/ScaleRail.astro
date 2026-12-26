@@ -79,6 +79,6 @@ const cls = (p: { row: number; flip: boolean }) => [p.row < 3 ? 'up' : 'down', p
   @media (max-width: 62.5em) {
     .scale-say { font-size: 1.1rem; }
   }
-  @media (max-width: 22.5em) { .scale-me span { font-size: .8125rem; } }
+  @media (max-width: 22.5em) { .scale-me span { font-size: min(.8125rem, 4.2vw); } }
   @media print { .scale::details-content { content-visibility: visible; block-size: auto; } .scale-go, .scale > .scale-say::after { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
 </style>

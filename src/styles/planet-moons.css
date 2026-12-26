@@ -1,0 +1,54 @@
+/* A planet's moons as pictures (src/components/PlanetMoons.astro). */
+.pmoons { position: relative; z-index: 5; padding: clamp(2.6rem, 6vw, 5.5rem) var(--pad, 24px) clamp(2rem, 4vw, 3.4rem); background: #000; color: var(--ink); text-align: left; }
+.pmoons .pm-head, .pmoons ul, .pmoons .pm-more, .pmoons .pm-note { max-width: 100rem; margin-inline: auto; }
+.pmoons .pm-head h2 { margin: 0 0 .4rem; padding: 0; text-align: left; }
+.pmoons .pm-head h2::before, .pmoons .pm-head h2::after { content: none; }
+.pmoons .pm-head p { margin: 0; font: 400 1.2rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); }
+.pmoons ul { list-style: none; padding: 0; margin-block: clamp(1.4rem, 3vw, 2.6rem) 1.6rem; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.8rem) clamp(1.2rem, 2.4vw, 3rem); align-items: end; }
+.pmoons li { margin: 0; padding: 0; grid-column: span var(--w); }
+.pmoons li::before { content: none; }
+.pmoons li a { display: block; color: var(--ink); text-decoration: none; }
+.pmoons img { display: block; width: 100%; height: auto; }
+.pmoons strong { display: block; margin-top: .7rem; font: 400 min(1.4rem, 8vw)/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--accent) 60%, transparent); text-underline-offset: .22em; text-decoration-thickness: 1px; }
+.pmoons .big strong { font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); }
+.pmoons li span { display: block; margin-top: .35rem; max-width: 24rem; font: 400 1.0625rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); }
+.pmoons .big span { font-size: 1.2rem; max-width: 28rem; }
+.pmoons .seen { font-size: 1rem; color: var(--ink-faint); }
+.pmoons li a:is(:hover, :focus-visible) strong { color: var(--accent); }
+.pmoons li a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+.pmoons .pm-more { margin-block: 0; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.3rem; }
+.pmoons .pm-more a { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); }
+.pmoons .pm-note { margin-block: .8rem 0; font: 400 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
+.pmoons .pm-note b { font-weight: 400; color: var(--ink-soft); }
+.pmoons .pm-note { max-inline-size: 100rem; }
+.pmoons + .beat { position: relative; isolation: isolate; }
+.pmoons + .beat::before { content: ''; position: absolute; z-index: -1; inset: 0 0 auto; height: 60svh; pointer-events: none; background: linear-gradient(#000, rgb(0 0 0 / .8) 32%, rgb(0 0 0 / .26) 76%, transparent); }
+@media (min-width: 47.5625em) {
+  .pmoons { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(1.4rem, 2.6vw, 2.8rem) clamp(1.2rem, 2.4vw, 3rem); padding-inline: max(var(--pad, 24px), calc(50vw - 50rem)); }
+  .pmoons ul { display: contents; }
+  .pmoons .pm-head { grid-area: 1 / 1 / 2 / span var(--first); width: 100%; }
+  .pmoons li { grid-row: 1 / span 2; align-self: end; }
+  .pmoons li.low { grid-row: 3; }
+  .pmoons.one-row li { grid-row: 2 / span 2; align-self: center; }
+  .pmoons li.big, .pmoons.one-row li.big { grid-area: 2 / 1 / 4 / span var(--first); align-self: start; }
+  /* one moon: its picture on the left and all the words beside it */
+  .pmoons.alone .pm-head { grid-area: 1 / 8 / 2 / 13; align-self: end; margin-bottom: 0; }
+  .pmoons.alone { grid-template-rows: 2fr 3fr auto; }
+  .pmoons.pmoons.alone li.big { grid-area: 1 / 1 / 3 / 13; align-self: stretch; }
+  .pmoons.pmoons.alone li.big a { display: grid; grid-template: 2fr auto 3fr / repeat(12, minmax(0, 1fr)); column-gap: clamp(1.2rem, 2.4vw, 3rem); }
+  .pmoons.pmoons.alone li.big img { grid-area: 1 / 1 / 4 / 8; }
+  .pmoons.pmoons.alone li.big strong { grid-area: 2 / 8 / 3 / 13; justify-self: start; margin-top: 3.4rem; }
+  .pmoons.pmoons.alone li.big span { grid-area: 3 / 8 / 4 / 13; }
+  .pmoons .pm-more, .pmoons .pm-note { grid-column: 1 / -1; width: 100%; margin-top: 0; }
+  .pmoons .pm-note { margin-top: -1.2rem; }
+}
+@media (max-width: 47.5em) {
+  .pmoons ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 1.2rem; align-items: end; }
+  .pmoons li { grid-column: auto; }
+  .pmoons .big { grid-column: 1 / -1; }
+  /* an odd one out has its words beside it */
+  .pmoons li:last-child:nth-child(even) { grid-column: 1 / -1; }
+  .pmoons li:last-child:nth-child(even) a { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 1.2rem; }
+  .pmoons li:last-child:nth-child(even) img { grid-row: 1 / span 2; }
+  .pmoons li:last-child:nth-child(even) strong { align-self: end; }
+}

@@ -83,6 +83,7 @@ function show(a: HTMLAnchorElement) {
   img.onerror = () => { wait.textContent = 'The picture could not be loaded.'; };
   img.src = names(fig, img, a);
   box.querySelector('.pv-cap')!.innerHTML = a.dataset.say ?? (fig.querySelector('[data-cap]') ?? fig.querySelector('figcaption'))?.innerHTML ?? '';
+  box.querySelector('.pv-cap .op-say')?.remove(); // here the caption is always open
   box.querySelector('.pv-cap')!.scrollTop = 0;
   const i = set.indexOf(a);
   box.querySelector<HTMLElement>('.pv-go')!.hidden = i < 0;

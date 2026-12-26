@@ -1,0 +1,94 @@
+---
+// Pluto's page, laid out for what is most surprising about it: a blue sky, and a heart whose shore can be walked to. The words are in src/data/world-pages.ts.
+import css from '../../styles/own-way.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+import { OPEN_PHOTOS } from '../../data/open-photos';
+import { body } from '../../data/bodies/index';
+import { partsOf } from '../../lib/world-parts';
+import Words from './Words.astro';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const whole = OPEN_PHOTOS.pluto;
+// the strip's four corners on the whole portrait, found by laying one picture over the other until they matched; the portrait here is 2,048 of its 2,560 px cut down to 1,200
+const corners = [[1058, 711], [1263, 950], [1215, 991], [1008, 754]].map(([x, y]) => [(x - 290) * 1200 / 2048, y * 1200 / 2048].map((n) => n.toFixed(0)).join(' ')).join('L');
+// to scale: Pluto, Charon and the gap between them. The point both go round is a tenth of the way across (Charon holds 0.122 of Pluto's mass).
+const K = 800 / 19600, PX = 80, CX = PX + 800, MY = 110;
+const rP = body('pluto')!.meanRadiusKm! * K, rC = body('charon')!.meanRadiusKm! * K, mid = PX + 800 * .122 / 1.122;
+const year = new Date().getUTCFullYear(), gone = ((year - 1930) / 248 * 100).toFixed(1);
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own own-side pic-first" id="story">
+  <Words c={part('heart')} />
+  <figure>
+    <div class="mark-pic">
+      <img src="/img/worlds/pluto-whole.webp" width="1200" height="1200" alt={whole.alt} loading="lazy" />
+      <svg viewBox="0 0 1200 1200" aria-hidden="true" focusable="false"><path class="p-under" d={`M${corners}Z`} /><path class="p-strip" d={`M${corners}Z`} /></svg>
+    </div>
+    <figcaption><b data-k="photograph">A photograph, with the colours stretched and our outline.</b> Pluto from NASA’s New Horizons spacecraft on 14 July 2015. Blue, red and infrared pictures were combined and made stronger, so that one kind of ground stands out from another. To the eye Pluto is mostly pale brown. Credit: <a href={whole.source} rel="noopener">{whole.credit}</a>, {whole.changed}. <a class="pic-open" href="/img/open/pluto.webp" data-picture data-w={whole.width} data-h={whole.height}>See it full screen</a></figcaption>
+  </figure>
+</section>
+
+<section class="own p-walk">
+  <Words c={part('walk')} />
+  <figure data-strip='[["Highlands", 0.12], ["Mountains", 0.52], ["The shore", 0.77]]'>
+    <div class="strip" tabindex="0" role="region" aria-label="A strip of Pluto’s ground, to scroll sideways">
+      <div class="strip-all">
+        <img src="/img/worlds/pluto-walk-1.webp" srcset="/img/worlds/pluto-walk-1-480.webp 1147w, /img/worlds/pluto-walk-1.webp 1721w" sizes="(max-width: 760px) 920px, 1380px" width="1721" height="720" alt="Pale, rounded highlands scored with ridges and pitted with a few craters, turning to dark, broken ground and then to jumbled blocks of ice." loading="lazy" draggable="false" />
+        <img src="/img/worlds/pluto-walk-2.webp" srcset="/img/worlds/pluto-walk-2-480.webp 1147w, /img/worlds/pluto-walk-2.webp 1721w" sizes="(max-width: 760px) 920px, 1380px" width="1721" height="720" alt="Angular mountains of ice packed together, ending at a ragged shore. Beyond it lies a smooth cream-coloured plain, divided by thin dark lines into large cells." loading="lazy" draggable="false" />
+        <span style="left:4%">Highlands</span><span style="left:46%">The al-Idrisi mountains</span><span style="left:81%">The plain</span>
+        <span class="strip-bar" style="left:4%" aria-hidden="true">40 km</span>
+      </div>
+    </div>
+    <figcaption><b data-k="photograph">Photographs, joined together, with the colours stretched.</b> Taken by NASA’s New Horizons about 15 minutes before its closest pass on 14 July 2015, from 17,000 km away. The smallest things to be seen are about 80 m across. The colour was laid on from a less sharp picture. The strip on the page is cut level at its edges. Credit: <a href="https://science.nasa.gov/photojournal/plutos-close-up-now-in-color/" rel="noopener">NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute</a>.</figcaption>
+  </figure>
+</section>
+
+<section class="own own-side">
+  <Words c={part('plain')} />
+  <figure>
+    <svg class="p-cut" viewBox="0 0 640 330" role="img" aria-label="A cut through the plain: nitrogen ice rises in the middle of three cells and sinks at their edges, over a floor of water ice">
+      <path class="p-ice" d="M10 74Q50 46 113 44T217 74Q257 46 320 44T424 74Q464 46 527 44T630 74V230H10Z" />
+      {[113, 320, 527].map((x) => <g class="p-rise"><path d={`M${x} 212V92Q${x} 74 ${x - 22} 76Q${x - 78} 82 ${x - 80} 130V176`} /><path d={`M${x} 92Q${x} 74 ${x + 22} 76Q${x + 78} 82 ${x + 80} 130V176`} /><path d={`M${x - 90} 164L${x - 80} 178 ${x - 70} 164M${x + 70} 164L${x + 80} 178 ${x + 90} 164`} /></g>)}
+      <path class="p-edge" d="M217 74V104M424 74V104" />
+      <path class="p-water" d="M10 230H630V320H10Z" />
+      <text x="320" y="24" text-anchor="middle">Nitrogen ice</text><text class="p-in" x="320" y="284" text-anchor="middle">Water ice, hard as rock</text>
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> A cut through three cells, not to scale. Real cells are many times wider than the ice is deep. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+</section>
+
+<section class="own own-side own-near pic-first">
+  <figure>
+    <img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
+    <figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
+  </figure>
+  <Words c={part('side')} />
+</section>
+
+<section class="own p-face">
+  <figure>
+    <svg class="p-wide" viewBox="0 0 960 230" role="img" aria-label="Pluto and Charon to scale, with the wide gap between them. The heart is on the far side of Pluto from Charon, and the point both go round is just outside Pluto.">
+      <path class="p-line" d={`M${PX + rP} ${MY}H${CX - rC}`} />
+      <circle class="p-pluto" cx={PX} cy={MY} r={rP.toFixed(1)} />
+      <path class="p-heart" d={`M${(PX - rP * .82).toFixed(1)} ${(MY - rP * .57).toFixed(1)}A${rP.toFixed(1)} ${rP.toFixed(1)} 0 0 0 ${(PX - rP * .98).toFixed(1)} ${(MY + rP * .2).toFixed(1)}L${(PX - rP * .78).toFixed(1)} ${(MY + rP * .1).toFixed(1)}Q${(PX - rP * .66).toFixed(1)} ${(MY - rP * .3).toFixed(1)} ${(PX - rP * .82).toFixed(1)} ${(MY - rP * .57).toFixed(1)}Z`} />
+      <circle class="p-charon" cx={CX} cy={MY} r={rC.toFixed(1)} />
+      <path class="p-mid" d={`M${mid.toFixed(1)} ${MY - 12}V${MY + 12}M${(mid - 12).toFixed(1)} ${MY}H${(mid + 12).toFixed(1)}`} />
+      <text x="20" y={MY - rP - 16}>Pluto</text><text x="940" y={MY - rP - 16} text-anchor="end">Charon</text>
+      <text x={mid - 14} y={MY + rP + 44}>Both go round this point</text>
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> To scale: Pluto is 2,377 km across, Charon 1,212 km, and their middles are 19,600 km apart. The pale patch is the heart. <span class="cap-credit">Drawn by Heliocodex from JPL’s figures.</span></figcaption>
+  </figure>
+  <Words c={part('face')} />
+</section>
+
+<section class="own">
+  <Words c={part('year')} />
+  <div class="p-year" aria-hidden="true"><i style={`width:${gone}%`}></i></div>
+  <p class="p-dates"><span>1930</span><b style={`left:${gone}%`}>{year}</b><span>2178</span></p>
+  <GoOn world="pluto" name="Pluto" lesson="what-counts-as-a-planet" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}
+<script is:inline src="/own-way.js" defer></script>

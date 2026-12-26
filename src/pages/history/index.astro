@@ -69,11 +69,11 @@ const list = [...EPISODES].sort((a, b) => a.year - b.year);
   .is-page .m-pic, .is-page figcaption { max-width: 52rem; }
   @media (max-width: 47.5em) {
     .m-mark { left: var(--tx); top: var(--ty); }
-    .is-page .m-pic, .is-chart .m-pic { margin: 0 calc(-1 * var(--pad, 1rem)); }
+    .is-page .m-pic, .is-chart .m-pic { margin: 0 calc(-1 * min(var(--pad, 1rem), 16px)); }
     .is-object .m-pic { max-width: 17rem; margin: 0 auto; }
     .moment { gap: 1.1rem; }
   }
-  @media (max-width: 21.875em) { .m-mark { font-size: .9375rem; } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
+  @media (max-width: 21.875em) { .m-mark { font-size: min(.9375rem, 4.7vw); } .m-mark.right { transform: translate(.7rem, -2.6rem); } }
   @media (min-width: 62.5em) {
     .moment { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: 1fr auto; gap: 0 clamp(1.5rem, 2.4vw, 3rem); }
     .moment figure { grid-area: 1 / 1 / span 2 / span 8; }

@@ -1,0 +1,17 @@
+---
+// Where to go from a world's own opening: into the 3D view of it, and to the lesson that explains what was just seen.
+// Style attributes, not a style block: some of these pages already hold as many blocks as the build allows.
+interface Props { world: string; name: string; lesson: keyof typeof LESSONS; pad?: boolean }
+const LESSONS = {
+  'the-active-sun': 'The active Sun', 'keplers-laws': 'Kepler’s three laws', 'air-and-the-greenhouse': 'Air and the greenhouse', 'phases-and-eclipses': 'Phases and eclipses',
+  'the-moon': 'The Moon', 'back-to-the-moon-and-on-to-mars': 'Back to the Moon, and on to Mars', 'three-kinds-of-planet': 'Three kinds of planet', seasons: 'Seasons', rings: 'Rings',
+  'finding-neptune': 'Finding Neptune with a pencil', 'moons-in-step': 'Moons in step', 'rubble-and-ice': 'Rubble and ice', 'what-a-moon-is': 'What a moon is', 'ocean-moons': 'Moons with oceans',
+  'looking-for-life-in-the-solar-system': 'Looking for life in the Solar System', 'what-counts-as-a-planet': 'What counts as a planet',
+};
+const { world, name, lesson, pad } = Astro.props;
+const link = 'display:inline-block;padding:.7rem 0;font-size:1.1rem;line-height:1.4;color:var(--ink)';
+---
+<p class="print-hide" style={`display:flex;flex-wrap:wrap;gap:0 2.4rem;grid-column:1/-1;order:9;max-width:none;margin:1rem 0 0;padding:0 ${pad ? 'var(--pad)' : '0'}`}>
+  <a href={`/explore?go=${world}`} style={link}>Fly to {name} in 3D</a>
+  <a href={`/learn/${lesson}`} style={link}>The lesson: {LESSONS[lesson]}</a>
+</p>

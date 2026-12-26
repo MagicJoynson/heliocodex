@@ -1,67 +1,12 @@
 ---
-import ScaleRail from '../../components/ScaleRail.astro';
-import { CRAFT_SCALE } from '../../data/scale-subjects';
-// One page for each telescope in src/data/spacecraft.ts: a data sheet, a picture, a short account of what it was for,
-// what it found and where it is now, and the pages every statement comes from.
-import Reading from '../../layouts/Reading.astro';
+// One page for each telescope in src/data/telescopes.ts, opening on a picture that could not have been taken without it.
+import CraftRecord from '../../components/CraftRecord.astro';
+import { SCOPE_OPENINGS } from '../../data/open-photos';
 import { SCOPES } from '../../data/telescopes';
-import { barHtml, chartFor } from '../../lib/object-home';
-import { sheet, head } from '../../lib/record';
-import '../../styles/record.css';
 
 export function getStaticPaths() {
-  return SCOPES.map((c) => ({ params: { id: c.id } }));
+  return SCOPES.map((c) => ({ params: { id: c.id }, props: { c } }));
 }
-const { id } = Astro.params as { id: string };
-const c = SCOPES.find((x) => x.id === id)!;
-const crumbs: [string, string][] = [['Telescopes', '/telescopes']];
-const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
-const lead = c.picture;
-const lessons = c.more.filter(([, href]) => href.startsWith('/learn/')).map(([, href]) => ({ id: href.slice(7) }));
-const bar = barHtml({ story: '#story', data: '#data', chart: chartFor(c.id), lessons, lessonsAt: '#lessons' }, c.name);
-const desc = c.lead.slice(0, 158);
+const { c } = Astro.props;
 ---
-<Reading title={c.name} path={`/telescopes/${c.id}`} description={desc}>
-  <article class="rec craft-record">
-    <Fragment set:html={headHtml} />
-    <Fragment set:html={bar} />
-    <section class:list={['rec-top', { 'no-pic': !lead }]} id="data">
-      {lead && (
-        <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
-          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
-          <figcaption set:html={lead.caption} />
-        </figure>
-      )}
-      <div>
-        <Fragment set:html={sheet(c.cells)} />
-        <p class="rec-go" id="lessons">
-          {c.more.map(([label, href]) => <a href={href}>{label}</a>)}
-        </p>
-      </div>
-    </section>
-    {c.chapters.map((ch, i) => (
-      <Fragment>
-        <section class="row" id={i === 0 ? 'story' : undefined}>
-          <div class="hang"><h2>{ch.title}</h2></div>
-          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
-        </section>
-        {i === 0 && CRAFT_SCALE[c.id] && <ScaleRail {...CRAFT_SCALE[c.id]} />}
-      </Fragment>
-    ))}
-    <section class="row small">
-      <div class="hang"><h2>Where this comes from</h2></div>
-      <div class="prose">
-        <p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{c.sources.map((s, i) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < c.sources.length - 1 ? ';' : '.'}</span></a></>)} {c.status === 'active' ? `What it is doing now is as the source said on ${c.asOf}.` : ''}{lead ? ' The picture is credited under it and listed on the ' : ' Credits for the pictures on this site are on the '}<a href="/sources">sources page</a>.{c.checked && <> {c.checked.what} matched the pages named here on {c.checked.on}.</>}</p>
-        {c.differs && <p>{c.differs}</p>}
-      </div>
-    </section>
-  </article>
-</Reading>
-
-<style is:global>
-  /* the photograph comes before the figures on a phone too, whole and never past its own pixels */
-  .craft-record .rec-top > .rec-pic { order: 0; }
-  @media (max-width: 47.5em) { .craft-record .rec-pic img { max-width: calc(var(--w) * 1px); max-height: none; } }
-  .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
-  .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
-</style>
+<CraftRecord c={c} home={['Telescopes', '/telescopes']} opens={SCOPE_OPENINGS[c.id]} />

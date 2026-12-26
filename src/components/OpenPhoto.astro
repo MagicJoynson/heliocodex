@@ -8,17 +8,19 @@ import '../styles/crumbs.css';
 import '../styles/open-photo.css';
 import '../styles/picture-view.css';
 // An object's page has a trail, a kind and a bar of tabs. A section's page has none of them: `kind` can be a link to the object in the picture (`kindHref`), and its lead comes in the slot, since it may hold links.
-interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; lead?: string; bar?: string }
-const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
+// `first`: one sentence on what the picture shows, before the lead; the lead alone is still what search and the page's description use.
+// `short`: on a phone the caption waits behind one press, and what kind of picture it is and who made it stay in sight.
+interface Props { short?: boolean; id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; first?: string; lead?: string; bar?: string }
+const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
-const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${short ? '<details class="op-say"><summary>About this picture</summary></details>' : ''}<span class="op-cap">${p.caption}</span> <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
 type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; mid?: boolean };
 // names over a photograph stand under their stars, with no lines
 const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
 const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
 ---
-<header class:list={['op', { 'op-section': !bar, 'op-subject': p.more }]}>
+<header class:list={['op', { 'op-section': !bar, 'op-short': short, 'op-subject': p.more }]}>
   <figure class="op-fig">
     <div class:list={['op-band', p.words && `op-at op-${p.words}`, { 'op-ball': p.ball, 'op-over': p.phoneTop }]} style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--shift:${(p.shift ?? 0) * 100}vw;--shade:${p.shade ?? (p.shift ? .5 : 1)};${p.reach ? `--reach:${p.reach};` : ''}--pic:${p.under ? (100 / (1 + p.under)).toFixed(1) : 126}%;--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
       <picture>
@@ -38,13 +40,13 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
           {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
           <li><span aria-current="page">{name}</span></li>
         </ol></nav>}
-        <h1>{name}</h1>
+        <h1>{name.replace('X-ray', 'X-\u2060ray')}</h1>
         {kind && <p class="op-kind">{kindHref ? <a href={kindHref}>{kind}</a> : kind}</p>}
       </div>
     </div>
     <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')} data-tall={sky ? tall : undefined}>See it full screen</a>
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
-    {lead && <p class="rec-lead op-lead">{lead}</p>}
+    {lead && (first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
     {/* one button, which stands on the picture beside the name on a wide window and after the first words on a phone */}
     {Astro.slots.has('go') && <p class="op-go"><slot name="go" /></p>}

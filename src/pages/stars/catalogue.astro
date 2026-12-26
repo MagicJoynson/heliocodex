@@ -7,8 +7,10 @@ import Base from '../../layouts/Base.astro';
 import '../../styles/reading.css';
 import '../../styles/star.css';
 import '../../styles/record.css';
+import sooner from '../../styles/story-sooner.css?inline';
 ---
 <Base title="A catalogue star" path="/stars/catalogue" description="A star known by its number in a catalogue: how far it is, how bright, how hot, and where it is in your sky." noindex>
+  <style is:inline set:html={sooner}></style>
   <article class="reading star rec" id="cat-star">
     <header class="reading-head">
       <Crumbs trail={[['Stars', '/stars'], ['Catalogue star', null]]} />

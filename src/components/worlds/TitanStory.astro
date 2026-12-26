@@ -1,0 +1,57 @@
+---
+// Titan's page, laid out for what is most surprising about it: under a haze that no eye can see through there is a lake that flashes in the Sun, and seas, and rain.
+// The words are in src/data/world-pages.ts. With script (public/own-way.js) the pictures under the haze are seen in the opening, one press each; without it they stand here.
+import css from '../../styles/own-way.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+import { OPEN_PHOTOS } from '../../data/open-photos';
+import { partsOf } from '../../lib/world-parts';
+import Words from './Words.astro';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const infrared = OPEN_PHOTOS.titan;
+// one second of falling, 40 units to a metre (Lorenz 1993)
+const M = 40, TOP = 56;
+const drops = [{ x: 190, name: 'On the Earth', wide: 6.5, falls: 9.2 }, { x: 450, name: 'On Titan', wide: 9.5, falls: 1.6 }];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own own-flash" id="story">
+  <figure>
+    <img src="/img/worlds/titan-glint.webp" width="768" height="560" alt="A thin orange ring of light against black, brightest at the top, with one brilliant white spot in it." loading="lazy" />
+    <Words c={part('flash')} />
+    <figcaption><b data-k="photograph">A photograph in infrared light, with the colour chosen.</b> Taken from about 200,000 km away. The ring is sunlight in Titan’s air. Credit: <a href="https://science.nasa.gov/photojournal/reflection-of-sunlight-off-titan-lake/" rel="noopener">NASA/JPL/University of Arizona/DLR</a>, cropped. <a class="pic-open" href="/img/worlds/titan-glint.webp" data-picture data-w="768" data-h="560">See it full screen</a></figcaption>
+  </figure>
+</section>
+
+<section class="own looks">
+  <Words c={part('looks')} />
+  <div class="looks-two">
+    <figure data-look="Infrared" data-says="Infrared light gets through the haze. This is another side of Titan. The dark bands are dunes.">
+      <picture><source media="(max-width: 760px)" srcset="/img/open/titan-tall.webp" width="1170" height="1170" /><img src="/img/open/titan.webp" alt={infrared.alt} width={infrared.width} height={infrared.height} loading="lazy" /></picture>
+      <figcaption><b data-k="photograph">{infrared.kindSays}</b> <span class="op-cap">Titan’s ground, from NASA’s Cassini spacecraft on 13 November 2015. The colours stand for kinds of light the eye cannot see. It is not the side in the picture taken in ordinary light.</span> <span class="op-credit">Credit: <a href={infrared.source} rel="noopener">{infrared.credit}</a>, {infrared.changed}.</span> <a class="pic-open" href="/img/open/titan.webp" data-picture data-w={infrared.width} data-h={infrared.height}>See it full screen</a></figcaption>
+    </figure>
+    <figure data-look="Radar" data-says="Radar gets through too. This is only a small piece of the far north. The blue shapes are lakes.">
+      <picture><source media="(max-width: 760px)" srcset="/img/worlds/titan-radar-tall.webp" width="1100" height="1100" /><img src="/img/worlds/titan-radar.webp" alt={page.near!.alt} width="1560" height="1200" loading="lazy" /></picture>
+      <figcaption><Fragment set:html={page.near!.caption.replace('</b> ', '</b> <span class="op-cap">').replace('Credit:', '</span> <span class="op-credit">Credit:').replace(/\.$/, ', cropped and enlarged.</span>')} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="own own-wide-words"><Words c={part('sea')} /></section>
+
+<section class="own own-side own-rain">
+  <figure data-fall data-top={TOP} data-metre={M}>
+    <svg viewBox="0 0 640 520" role="img" aria-label="How far a large raindrop falls in one second: 9.2 metres on the Earth, and 1.6 metres on Titan">
+      {drops.map((d) => <g><path class="r-way" d={`M${d.x} ${TOP}V${TOP + 9.2 * M}`} /><path class="r-gone" d={`M${d.x} ${TOP}V${TOP + d.falls * M}`} /><path class="r-mark" d={`M${d.x + 26} ${TOP + d.falls * M}H${d.x + 50}`} />
+        <text x={d.x + 60} y={TOP + d.falls * M + (d.falls > 5 ? -2 : 8)}>{d.falls} m</text>
+        <circle class="r-drop" data-falls={d.falls} cx={d.x} cy={TOP + d.falls * M} r={d.wide * 2} /><text x={d.x} y="478" text-anchor="middle">{d.name}</text><text class="r-wide" x={d.x} y="508" text-anchor="middle">{d.wide} mm wide</text></g>)}
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> How far the largest drops would fall in one second, near the ground. The drops are to scale with each other, but drawn far too large for the height. Real ones this big are flattened as they fall. <span class="cap-credit">Drawn by Heliocodex from Lorenz’s figures.</span></figcaption>
+  </figure>
+  <Words c={part('rain')} />
+  <GoOn world="titan" name="Titan" lesson="looking-for-life-in-the-solar-system" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}
+<script is:inline src="/own-way.js" defer></script>

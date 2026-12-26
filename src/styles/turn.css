@@ -1,0 +1,49 @@
+/* A globe the reader turns by hand (src/components/worlds/MoonTurn.astro, public/turn.js). Written into that page only. */
+.turn { display: grid; grid-template-columns: minmax(0, 24rem) minmax(0, 1fr); gap: 0 clamp(2rem, 6vw, 6.5rem); margin: clamp(3rem, 5vw, 5rem) 0; }
+.turn-in, .turn-says, .turn-more { grid-column: 1; }
+.turn figure { grid-column: 2; grid-row: 1 / span 4; margin: 0; min-width: 0; }
+.turn { grid-template-rows: auto auto auto 1fr; }
+.turn h2 { margin: 0 0 1rem; font: 300 clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)/1.12 var(--r-serif); letter-spacing: -.01em; }
+.turn :is(.turn-in, .turn-more) p { font-size: var(--fs-body); line-height: 1.6; margin: 0 0 1rem; }
+.turn .turn-from { font: 400 .9375rem/1.5 var(--r-serif); display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; }
+.turn-says { margin: .4rem 0 1.4rem; padding: .9rem 0 1rem; border-block: 1px solid var(--rule); }
+.turn-says p { margin: 0; font: 300 1.5rem/1.35 var(--r-serif); color: var(--ink); }
+.turn-says p + p { margin-top: .6rem; }
+/* all three stand in one place, so the words under them never move */
+.turn-on .turn-says { display: grid; }
+.turn-on .turn-says p { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+.turn-on .turn-says p.on { visibility: visible; }
+.turn-stills { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.turn-stills img { display: block; width: 100%; height: auto; }
+.turn-stills span { display: block; text-align: center; font: 400 1rem/1.4 var(--r-serif); color: var(--ink-soft); padding-top: .5rem; }
+.turn-on .turn-stills { display: none; }
+.turn-disc { position: relative; width: min(100%, 38rem, max(66svh, 20rem)); margin: 0 auto; touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
+.turn-disc.pulled { cursor: grabbing; }
+.turn-disc canvas { display: block; width: 100%; aspect-ratio: 1; }
+.turn-disc i { position: absolute; left: 0; top: 0; width: 0; height: 0; font-style: normal; pointer-events: none; }
+.turn-disc i::before { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--ground, #0b0b0c); }
+.turn-disc span { position: absolute; left: 14px; top: 0; transform: translateY(-50%); padding: .05rem .5rem .2rem; background: rgba(11, 11, 12, .82); color: #fff; font: 400 1rem/1.3 var(--r-serif); white-space: nowrap; }
+.turn-disc .to-left span { left: auto; right: 14px; }
+.turn-disc .gone { visibility: hidden; }
+.turn-row { width: min(100%, 38rem); margin: 1rem auto 0; }
+.turn-row input { display: block; width: 100%; height: 44px; margin: 0; accent-color: var(--accent); }
+.turn-stops { display: flex; justify-content: center; gap: .5rem; }
+.turn-stops button { min-height: 44px; padding: 0 1.1rem; font: 400 1rem/1.2 var(--r-serif); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; cursor: pointer; white-space: nowrap; }
+.turn-stops button[aria-pressed='true'] { color: #0b0b0c; background: var(--accent); border-color: var(--accent); }
+.turn-row :is(input, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.turn figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.1rem auto 0; max-width: 38rem; }
+@media (max-width: 47.5em) {
+  .turn { display: flex; flex-direction: column; }
+  .turn figure { display: contents; }
+  .turn-in { display: contents; } .turn h2 { order: 1; } .turn-stills, .turn-disc { order: 2; } .turn-in p { order: 5; } .turn-row { order: 3; } .turn-says { order: 4; margin-top: 1.1rem; } .turn-more { order: 5; } .turn figcaption { order: 6; margin: .2rem 0 0; }
+  .turn-says p { font-size: 1.3125rem; }
+  .turn-stops { gap: .4rem; } .turn-stops button { padding: 0 .8rem; }
+}
+@media print {
+  .turn { display: block; }
+  .turn-on .turn-stills { display: grid; max-width: 14cm; }
+  .turn-disc, .turn-row { display: none; }
+  .turn-on .turn-says { display: block; } .turn-on .turn-says p { visibility: visible; margin: 0 0 .3rem; }
+  .turn-says p, .turn-stills span { color: #000; }
+  .turn figure { break-inside: avoid; margin: .5rem 0; }
+}

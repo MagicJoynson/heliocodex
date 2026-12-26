@@ -1,0 +1,53 @@
+---
+// The Earth's shadow on its own air, seen after sunset. The moving part is public/own-shadow.js.
+// The height of the band is our sum. With the Sun d degrees under the horizon, the edge of the shadow is a straight line that clears your head by
+// R(1 - cos d) and rises away from you at d degrees. The band's top is where that line meets the top of the air that glows, taken as 12 km up.
+import css from '../../styles/own-shadow.css?inline';
+const R = 6371, AIR = 12, RAD = Math.PI / 180;
+const high = (d: number) => {
+  const over = R * (1 - Math.cos(d * RAD)), away = R * (Math.acos(R / (R + AIR)) - d * RAD);
+  return d + Math.atan2(over, away) / RAD;
+};
+const heights = Array.from({ length: 35 }, (_, i) => +high(i / 10).toFixed(1));
+// the side view: the Earth's curve, its air made far too thick, and the shadow leaving it. Angles are seven times life.
+const AT = 2, turn = AT * 7 * RAD, E = 700, Y = 250;
+const edge = (a: number) => { const x = 400 - E * Math.sin(a), y = Y + E - E * Math.cos(a); return `M${x.toFixed(1)} ${y.toFixed(1)}L${(x + 1200 * Math.cos(a)).toFixed(1)} ${(y - 1200 * Math.sin(a)).toFixed(1)}L1500 1500L${x.toFixed(1)} 1500Z`; };
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat own-shadow" id="shadow" data-p="0.17">
+  <div class="copy">
+    <h2>Your planet’s shadow, tonight</h2>
+    <p>On a clear evening, wait until the Sun has gone down, then look the other way. In the few minutes after sunset a dark blue band climbs out of the opposite horizon with a pink one on top of it. The dark band is the shadow of the Earth, falling on the Earth’s own air.</p>
+  </div>
+  <figure class="shadow-photo">
+    <picture><source media="(max-width: 47.5em)" srcset="/img/earth/earths-shadow-paranal-phone.webp" width="1080" height="886" /><img src="/img/earth/earths-shadow-paranal.webp" width="2560" height="685" loading="lazy" alt="A desert mountain at dawn with telescope domes on its top. Behind it a deep blue band lies along the horizon, with a band of pink above it and pale blue sky above that." /></picture>
+    <span class="shadow-belt">The Belt of Venus</span>
+    <span class="shadow-band">The Earth’s shadow</span>
+    <figcaption><b data-k="photograph">A photograph.</b> Dawn at Paranal in Chile, looking away from the Sun. The grey under the shadow is a sea of cloud over the Pacific. Credit: <a href="https://www.eso.org/public/images/potw1251a/" rel="noopener">ESO/B. Tafreshi (twanight.org)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>, cropped.</figcaption>
+  </figure>
+  <figure class="shadow-why" data-shadow={heights.join(' ')}>
+    <div class="shadow-pair">
+      <div class="shadow-sky" role="img" aria-label="The sky opposite the sunset, drawn: a dark blue band on the horizon with pink above it."><i class="shadow-low"></i><svg class="shadow-land" viewBox="0 0 700 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path fill="#1d2c45" d="M0 62C60 40 120 34 180 46S300 66 360 50 480 22 560 34 660 52 700 44V120H0Z" /><path fill="#0b1322" d="M0 88C70 74 130 80 190 88H214V74L232 60 250 74V88H262V70H268V62H275V70L290 58 312 76V90H330V80L350 66 370 80V92H392C470 96 520 76 590 78S670 88 700 86V120H0Z" /></svg><span class="shadow-top">6° up</span></div>
+      <svg class="shadow-side" viewBox="0 0 800 420" role="img" aria-label="The same moment from the side. Sunlight from the left skims past the curve of the Earth and lights the air high up on the right. The air below that line is in shadow.">
+        <defs><clipPath id="shadow-air"><circle cx="400" cy={Y + E} r={E + 74} /></clipPath></defs>
+        <circle cx="400" cy={Y + E} r={E + 74} fill="#9dbfdc" />
+        <g clip-path="url(#shadow-air)"><path class="shadow-glow" d={edge(turn)} fill="none" stroke="#e8a7bd" stroke-width="44" /><path class="shadow-dark" d={edge(turn)} fill="#2b5a88" /></g>
+        <circle cx="400" cy={Y + E} r={E} fill="#23372f" />
+        <g class="shadow-rays" stroke="#ffcf7a" stroke-width="3" transform={`rotate(${-AT * 7} 400 ${Y + E})`}><path d={`M-200 ${Y}H400M-200 ${Y - 26}H400M-200 ${Y - 52}H400`} /></g>
+        <path d="M400 250v-20" stroke="#fff" stroke-width="7" stroke-linecap="round" /><circle cx="400" cy="221" r="6.5" fill="#fff" />
+        <text x="400" y="292" text-anchor="middle">You</text>
+        <text x="14" y="404">Sunlight</text>
+        <text x="786" y="404" text-anchor="end">Shadow</text>
+      </svg>
+    </div>
+    <div class="shadow-foot">
+      <p class="shadow-says">With the Sun 2.5° under the horizon, 10 to 18 minutes after sunset, the top of the shadow is about 6° up. A fist at arm’s length covers 10°.</p>
+      <p>The band is dull blue because no sunlight reaches that air directly, only light from the rest of the sky. The air above it is still lit, by sunlight that has crossed so much air already that little but red is left. Mixed with the blue of the sky, that makes pink.</p>
+      <p>Find a low, open horizon, east after sunset or west before sunrise. When the same shadow falls on the Moon, we call it a lunar eclipse.</p>
+    </div>
+    <figcaption><b data-k="model">A drawing, worked out from a simple model.</b> <span class="print-hide">First comes the sky away from the sunset.</span> The side view has its air and its angles made much bigger than life. The heights are our own sum for a clear sky with air that glows up to 12 km. The real edge is soft, and haze or hills can hide it. The Sun sinks faster near the equator than near the poles, so the times are a range. Why the bands have their colours: <a href="https://www.atoptics.co.uk/atoptics/earshad.htm" rel="noopener">Atmospheric Optics</a>. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <GoOn world="earth" name="the Earth" lesson="phases-and-eclipses" pad />
+</section>
+<script is:inline src="/own-shadow.js" defer></script>

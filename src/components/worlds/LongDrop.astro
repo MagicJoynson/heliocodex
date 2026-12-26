@@ -1,0 +1,47 @@
+---
+// The fall of NASA's large Pioneer Venus probe, 9 December 1978, from its own record. The moving part is public/long-drop.js.
+// Each row: minutes since the parachute opened (18:46:21 at Venus), height in km, temperature in degrees C, pressure in bars. From the "frame"
+// columns of NASA's archive table, doi 10.17189/n23p-9r21, less the 192 seconds its radio signal took to reach the Earth.
+// The parachute was let go at 19:03:28, 17.1 minutes in. Books give 45 or 47 km for that; the probe's own table has it at 44.7 km at that time.
+// It hit the ground at 19:39:53. With no air, a fall of 44.7 km at 8.87 m/s2 takes 100 seconds. The ball was 73 cm across; its drag plates and spin vanes are in NASA's press kit of July 1978 and in figure 1 of the 1993 workshop report.
+import fall from '../../data/venus-fall.json';
+import css from '../../styles/long-drop.css?inline';
+const END = 56, TOP = 66;
+const path = [...fall, [53.5, 0]].map(([t, h], i) => `${i ? 'L' : 'M'}${t} ${(TOP - (h as number)).toFixed(1)}`).join('');
+const bare = Array.from({ length: 11 }, (_, i) => { const s = i * 10.04; return `${i ? 'L' : 'M'}${(17.1 + s / 60).toFixed(2)} ${(TOP - 44.7 + (8.87 * s * s) / 2000).toFixed(1)}`; }).join('');
+const high = (h: number) => `top:${(((TOP - h) / TOP) * 100).toFixed(1)}%`;
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat drop" id="fall" data-p="0.4">
+  <div class="copy">
+    <h2>The long drop</h2>
+    <p>On 9 December 1978 a NASA probe came down through the clouds of Venus on a parachute. After 17 minutes, 45 km up, it let the parachute go. From there it was a metal ball 73 cm across, with small plates and vanes round its middle to slow it and keep it turning.</p>
+  </div>
+  <figure data-drop={JSON.stringify(fall)}>
+    <div class="drop-ask"><p>How long did it take to reach the ground?</p></div>
+    <div class="drop-air">
+      <svg viewBox={`0 0 ${END} ${TOP}`} preserveAspectRatio="none" role="img" aria-label="A line falling from left to right through the air of Venus. It drops steeply when the parachute goes, then more and more gently until it meets the ground after 53 minutes.">
+        <path class="drop-bare" d={bare} />
+        <path class="drop-all" d={path} />
+        <path class="drop-line" d={path} />
+      </svg>
+      <span class="drop-cloud" style={high(57)}>Cloud</span>
+      {[40, 20].map((h) => <span class="drop-high" style={high(h)}>{h} km up</span>)}
+      <span class="drop-chute" style={`left:${((17.1 / END) * 100).toFixed(1)}%;${high(44.7)}`}>Parachute let go</span>
+      <span class="drop-time">Time →</span>
+      <i class="drop-ball" style={`left:${((53.5 / END) * 100).toFixed(1)}%;top:100%`}></i>
+    </div>
+    <div class="drop-mins" aria-hidden="true">{[0, 10, 20, 30].map((m) => <span style={`left:${(((17.1 + m) / END) * 100).toFixed(1)}%`}>{m ? `${m} min` : '0'}</span>)}</div>
+    <dl class="drop-now">
+      <div><dt>Since the parachute went</dt><dd data-now="time">36 minutes</dd></div>
+      <div><dt>Height</dt><dd data-now="high">0 km</dd></div>
+      <div><dt>Air outside</dt><dd data-now="warm">456 °C</dd></div>
+      <div><dt>Pressure</dt><dd data-now="press">92 times ours</dd></div>
+    </dl>
+    <p class="drop-says">It took 36 minutes. With no air in the way it would have been less than two, and that is the dashed line. But the air of Venus gets thicker all the way down, until falling through it is more like sinking.</p>
+    <figcaption><b data-k="model">Drawn from the probe’s own record.</b> The heights, times and pressures are what it measured, one point about every minute. The line runs along time, not along the ground. All four probes sent down that day <a href="https://ntrs.nasa.gov/citations/19950023637" rel="noopener">lost their thermometers about 12 km up</a>, so the temperatures below that are worked out. Books give 45 or 47 km for letting the parachute go; its record fits 45. The colours of the air are ours. From <a href="https://doi.org/10.17189/n23p-9r21" rel="noopener">NASA’s Planetary Data System</a> and <a href="https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1978-078D" rel="noopener">NASA’s record of the probe</a>. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <GoOn world="venus" name="Venus" lesson="air-and-the-greenhouse" pad />
+</section>
+<script is:inline src="/long-drop.js" defer></script>

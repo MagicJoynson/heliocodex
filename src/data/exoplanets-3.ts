@@ -187,8 +187,7 @@ export const BATCH_3: Exoplanet[] = [
         'The habitable zone only means that water could be liquid with the right air. Nobody knows whether it has any air or water.',
       ] },
       { title: 'If you stood there', paras: [
-        'An orange-red sun would look a little wider than ours does from the Earth.',
-        'The light would be dimmer, with about a third of the energy we get. The ground and sky in any picture are guesses.',
+        'An orange-red sun, a little wider than ours looks, giving about a third of the energy we get. The other four planets would never be more than points of light.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims as it passes in front, and that is all.',
@@ -295,8 +294,7 @@ export const BATCH_3: Exoplanet[] = [
         'The day side is hot enough to melt rock and boil a little of it away. The Spitzer telescope’s readings fit a very thin air of rock vapour, though they do not prove it.',
       ] },
       { title: 'If you stood there', paras: [
-        'An orange star would fill a great part of the sky, about a hundred times as wide as our Sun looks from the Earth.',
-        'Under it there would probably be a sea of molten rock. Rock rain on the cooler side has been suggested by models. Nobody has seen it.',
+        'An orange star would fill a great part of the sky, nearly a hundred times as wide as our Sun looks. Under it there is probably a sea of molten rock, though nobody has seen it.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims as it passes in front, and the total light changes slightly as it goes round.',
@@ -329,8 +327,7 @@ export const BATCH_3: Exoplanet[] = [
         'If so it will not last: the first estimate was about 200 million years for a world a tenth of the Earth’s mass.',
       ] },
       { title: 'If you stood there', paras: [
-        'An orange star would look about fifty times as wide as our Sun does from the Earth.',
-        'Dust would be lifting off round you. The shape of the tail in any picture is a guess.',
+        'An orange star, about fifty times as wide as our Sun looks, with dust lifting off the ground round you.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Only the uneven dips in its star’s light.',

@@ -1,0 +1,48 @@
+/* Jupiter's winds: a line let go across the cloud map (src/components/worlds/LetGo.astro, public/let-go.js). Written into that page only. */
+main .beat.let { scroll-margin-top: 40px; display: block; justify-items: stretch; min-height: 0; padding: clamp(2.2rem, 5svh, 4rem) 0 clamp(2rem, 5svh, 3.5rem); background: #110a06; }
+main .beat.let .copy { display: grid; grid-template-columns: auto minmax(18rem, 34rem); align-items: end; justify-content: space-between; gap: 0 4vw; margin: 0 0 1.3rem; padding: 0 var(--pad); max-width: none; }
+.let .copy::before { display: none; }
+.let .copy :is(h2, p) { margin: 0; }
+main .beat.let figure { margin: 0; }
+/* the map is always tall enough for its whole height to show, and never wider than once round */
+.let-map { position: relative; overflow: hidden; height: max(33.34vw, min(60svh, 28.5rem)); cursor: crosshair; }
+.let-map :is(picture, img, svg) { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.let-map img { object-fit: cover; }
+.let-map path { fill: none; stroke: #fff9ea; stroke-width: 3; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.let-map .let-under { stroke: rgb(24 8 2 / .62); stroke-width: 8; }
+.let-map .let-was { stroke: #2a1206; stroke-width: 2; stroke-dasharray: 3 7; }
+.let-wind { position: absolute; left: var(--pad); transform: translateY(-50%); padding: .1rem .55rem; font: 400 .95rem/1.5 var(--text); color: #fff3dc; background: rgb(17 10 6 / .88); pointer-events: none; white-space: nowrap; }
+.let-foot { display: grid; grid-template-columns: minmax(16rem, 1fr) auto minmax(0, 1.35fr); align-items: center; gap: .4rem 2.4rem; padding: 1rem var(--pad) 0; }
+.let-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.2rem; }
+.let-row button { flex: none; min-width: 9.6rem; min-height: 44px; padding: 0 1.2rem; font: 400 1.05rem/1.2 var(--text); color: #160b04; background: var(--accent); border: 0; border-radius: 3px; cursor: pointer; }
+.let-row input { flex: 1 1 7rem; min-width: 7rem; height: 44px; margin: 0; accent-color: var(--accent); }
+.let-row :is(button, input):focus-visible { outline: 2px solid #fff3dc; outline-offset: 3px; }
+.let-foot p { margin: 0; }
+.let-day { font: 400 1.05rem/1 var(--display); color: var(--ink-soft); white-space: nowrap; }
+.let-day b { display: inline-block; min-width: 1.35em; font-size: 2.9rem; font-weight: 400; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+.let-says { min-height: 4.5em; font-size: 1.08rem; line-height: 1.5; }
+.let-foot .let-says { display: grid; align-content: center; }
+main .beat.let figcaption { margin: 1rem 0 0; padding: 0 var(--pad); max-width: calc(68rem + 2 * var(--pad)); background: none; text-shadow: none; font: 400 1rem/1.5 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+@media (max-width: 61.25em) { .let-foot { grid-template-columns: 1fr auto; } .let-says { grid-column: 1 / -1; min-height: 4.5em; } }
+@media (max-width: 47.5em) {
+  main .beat.let { padding-top: 1.8rem; }
+  main .beat.let .copy { display: block; margin-bottom: 1rem; }
+  .let .copy h2 { margin-bottom: .5rem; }
+  .let-map { height: max(33.34vw, min(56svh, 27rem)); }
+  .let-wind { transition: opacity .4s; }
+  .let-off .let-wind { opacity: 0; } /* the line needs the room */
+  .let-foot { grid-template-columns: auto 1fr; gap: .3rem 1rem; padding-top: .8rem; }
+  .let-row { grid-column: 1 / -1; }
+  .let-day b { display: block; text-align: left; }
+  .let-foot .let-says { grid-column: auto; min-height: 7.5em; align-content: start; }
+  .let-day { align-self: start; }
+}
+@media print {
+  main .beat.let { background: none; }
+  main .beat.let .copy { display: block; }
+  .let-map { height: 5.8cm; print-color-adjust: exact; }
+  .let-row { display: none; }
+  .let-map svg { filter: none; }
+}
+/* a contrast theme repaints the buttons, so give them an edge */
+@media (forced-colors: active) { .let-row button { border: 1px solid ButtonText; } }

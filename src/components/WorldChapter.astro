@@ -1,12 +1,13 @@
 ---
 // One part of a world's story. A part with a `view` is told beside, or under, a close picture of the place it describes.
 import CloserLook from './CloserLook.astro';
+import MoonTurn from './worlds/MoonTurn.astro';
 import type { WorldPage } from '../data/world-pages';
 type Pic = NonNullable<WorldPage['picture']>;
 interface Props { c: WorldPage['chapters'][number]; i: number; near?: Pic; oldGlobe?: Pic | null; closeup?: Pic | null }
 const { c, i, near, oldGlobe, closeup } = Astro.props;
 ---
-{c.view ? <CloserLook title={c.title} paras={c.paras} view={c.view} whole={!c.view.marks} order={i * 10 + 10} /> : (
+{c.part === 'turn' ? <MoonTurn c={c} near={near!} order={i * 10 + 10} /> : c.view ? <CloserLook title={c.title} paras={c.paras} view={c.view} whole={!c.view.marks} order={i * 10 + 10} /> : (
   <section class:list={['row', { 'with-side': i === 0 && near }]} style={`order:${i * 10 + 10}`}>
     <div class="hang"><h2>{c.title}</h2></div>
     {i === 0 && near && (

@@ -99,6 +99,21 @@ body:has(.op) { overflow-x: clip; }
   /* the button sits under the picture, so nothing but the name covers the photograph */
   .op-open { margin-top: .9rem; }
 }
+/* a phone goes from the picture to the story: the caption waits behind a press, the credit never does */
+.op-say { display: none; }
+@media screen and (max-width: 760px) {
+  .op-short .op-fig { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 1rem; }
+  .op-short .op-fig .op-lead { grid-row: 2; margin-top: .9rem; font-size: 1.2rem; line-height: 1.4; }
+  .op-short .op-fig figcaption { grid-row: 3; grid-column: 1 / -1; margin-top: .7rem; font-size: .875rem; line-height: 1.4; min-width: 0; overflow-wrap: anywhere; }
+  .op-short .op-open { grid-row: 4; grid-column: 1; justify-self: start; margin-top: .6rem; }
+  .op-short .op-say { display: inline; }
+  .op-short .op-say summary { position: absolute; left: 11.4rem; bottom: 0; display: flex; align-items: center; min-height: 44px; font-size: 1rem; cursor: pointer; list-style: none; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .6); text-underline-offset: .25em; }
+  .op-short .op-say summary::-webkit-details-marker { display: none; }
+  .op-short .op-say:not([open]) + .op-cap { display: none; }
+  .op-short .op-cap { display: block; margin: .6rem 0; }
+  .op-short .byline { display: none; }
+  .op-short .op-under { margin-top: 0; }
+}
 @media (max-width: 23.375em) { .op-words h1 { font-size: 2.1rem; } }
 /* on paper: the photograph, then the name under it, with no shade */
 @media print {
@@ -107,3 +122,7 @@ body:has(.op) { overflow-x: clip; }
   .op-img { margin: 0; translate: none; -webkit-mask-image: none; mask-image: none; }
   .op-words { position: static; padding: 4mm 0 0; }
 }
+/* a phone set to very large letters: the button goes under the credit instead of beside the other one */
+@media (max-width: 17em) { .op-short .op-say summary { position: static; } .rec-sheet dd b { white-space: normal !important; } }
+/* Titan's three buttons are put in by public/own-way.js: keep their room from the first paint, so that nothing jumps (their sizes are in own-way.css) */
+@media (scripting: enabled) { [data-world='titan'] .op-words:not(:has(.looks-bar))::after { content: ''; display: block; height: calc(44px + 6.525rem); } }

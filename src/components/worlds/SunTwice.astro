@@ -1,0 +1,40 @@
+---
+// Two sunrises in one morning on Mercury, at true size. The moving part is public/sun-twice.js, which works the Sun's place out from JPL's
+// orbit (stretch .20563, once round in 87.969 days, one turn in 58.646) for a place on the equator where the middle of the Sun is .9 degrees below
+// a flat eastern horizon when Mercury is nearest the Sun. That gives, in Earth days from first light: back under at 6.8, up again at 14.3, all
+// of it up at 17. The strip where this happens is 1.1 degrees of longitude, 47 km. In this still, day 3, the top of the Sun stands .51 degrees up.
+import css from '../../styles/sun-twice.css?inline';
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat twice" id="sunrise" data-p="0.17">
+  <div class="copy">
+    <h2>The Sun rises twice</h2>
+    <p>Mercury goes round the Sun in 88 days, turning exactly three times for every two trips. So one sunrise to the next takes 176 days, two whole Mercury years.</p>
+    <p>And in two places on its equator, strips about 45 km wide, the Sun comes up, stops, goes back down, and then comes up again.</p>
+  </div>
+  <figure data-twice>
+    <div class="twice-sky">
+      <svg viewBox="0 0 8 3" preserveAspectRatio="xMidYMax slice" role="img" aria-label="A huge white Sun, partly above a flat dark horizon in a black sky.">
+        <defs>
+          <radialGradient id="twice-glow"><stop offset=".3" stop-color="#fff3d2" stop-opacity=".5" /><stop offset=".5" stop-color="#ffe9bd" stop-opacity=".13" /><stop offset="1" stop-color="#ffe9bd" stop-opacity="0" /></radialGradient>
+          <radialGradient id="twice-disc"><stop offset=".55" stop-color="#fffef8" /><stop offset=".9" stop-color="#fff3d6" /><stop offset="1" stop-color="#ffe2a8" /></radialGradient>
+          <linearGradient id="twice-land" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b3733" /><stop offset="1" stop-color="#171514" /></linearGradient>
+        </defs>
+        <g class="twice-sun" transform="translate(4 2.956)"><circle r="2.6" fill="url(#twice-glow)" /><circle class="twice-disc" r=".866" fill="url(#twice-disc)" /></g>
+        <path fill="url(#twice-land)" d="M0 2.6H8V3H0Z" />
+        <path class="twice-line" d="M0 2.6H8" />
+        <circle class="twice-ours" cx="5.32" cy="2.1" r=".266" />
+      </svg>
+      <span class="twice-label">The Sun from Earth, to the same scale</span>
+    </div>
+    <div class="twice-foot">
+      <p class="twice-day"><b>3</b> Earth days</p>
+      <p class="twice-says">After three days it has stopped, nearly a third of it showing. By day 7 it has gone again. A week of darkness later it rises a second time, and by day 17 all of it is up.</p>
+    </div>
+    <p class="twice-why">The reason is Mercury’s stretched orbit. When it is nearest the Sun it is moving fastest, and for about eight days it goes round quicker than it turns. The Sun looks more than three times as wide then as it does from Earth.</p>
+    <figcaption><b data-k="model">A drawing, worked out from measurements.</b> Looking east from the equator over flat ground. The Sun’s size and place are to scale, from <a href="https://ssd.jpl.nasa.gov/planets/approx_pos.html" rel="noopener">JPL’s figures for Mercury’s orbit</a>. Mercury has almost no air, so the sky stays black and the glow is not a dawn. It is the corona, the thin hot gas round the Sun, which the eye can see from Earth only in a total eclipse. We have drawn it brighter than life. The colour of the ground is ours. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <GoOn world="mercury" name="Mercury" lesson="keplers-laws" pad />
+</section>
+<script is:inline src="/sun-twice.js" defer></script>

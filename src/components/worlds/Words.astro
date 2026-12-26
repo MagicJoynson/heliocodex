@@ -1,0 +1,7 @@
+---
+// One part of a world's own page: its heading, its words, and where a claim that needs it comes from.
+import type { Chapter } from '../../lib/world-parts';
+interface Props { c: Chapter }
+const { c } = Astro.props;
+---
+<div class="own-words"><h2>{c.title}</h2>{c.paras.map((t) => <p>{t}</p>)}{c.from && <p class="own-from">{c.from.map((s, i) => <>{i > 0 && ' '}<a href={s.url} rel="noopener">{s.label}</a></>)}</p>}</div>

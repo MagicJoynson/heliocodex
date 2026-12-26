@@ -6,19 +6,26 @@ export interface WorldPage {
   lead: string;
   /** Only where a figure is published for it. */
   temperature?: { value: string; note: string };
+  /** Said beside the time it takes to go round, where today's orbit gives a figure that a real trip round will not match. */
+  roundNote?: string;
   /** The lead picture, where a photograph can be shown under our licence rule; a page without one leads with its drawings. Where it is a close view, `globe` (the whole world) leads and this moves into the first chapter. */
   picture?: { src: string; alt: string; caption: string; width: number; height: number };
   /** A spacecraft close view of the ground, set beside the first chapter. */
   near?: { src: string; alt: string; caption: string; width: number; height: number };
   globe?: { src: string; alt: string; caption: string; width: number; height: number };
-  /** `view`: a close picture of the place this part describes. */
-  chapters: { title: string; paras: string[]; view?: CloseView }[];
+  /** What the opening picture shows, said before the lead. */
+  shows?: string;
+  /** This world's page is laid out for its own story: `src/components/worlds` holds the layout, and `part` names the drawing or picture each chapter goes with. The figures come after the story. */
+  own?: boolean;
+  /** `view`: a close picture of the place this part describes. `from`: the source of a claim that needs it beside the words, on a page of its own layout. */
+  chapters: { title: string; paras: string[]; view?: CloseView; part?: string; says?: string[]; dates?: [when: string, what: string][]; from?: { label: string; url: string }[] }[];
   sources: { label: string; url: string }[];
 }
 
 export const WORLD_PAGES: Record<string, WorldPage> = {
   titan: {
-    lead: 'Saturn’s largest moon, the only moon with thick air, and the only world besides the Earth known to have rain, rivers and seas on its surface.',
+    shows: 'This is all your eyes would ever see: haze.', own: true,
+    lead: 'Saturn’s largest moon, the only moon with thick air, and the only world besides the Earth known to have rivers, lakes and seas on its surface.',
     temperature: { value: '−179 °C', note: 'At the ground, measured by the Huygens probe in 2005.' },
     picture: {
       src: '/img/learn/titan-cassini-2012.jpg', width: 900, height: 900,
@@ -31,15 +38,27 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="composite">A radar picture.</b> Lakes of liquid near Titan’s north pole, mapped through the haze by NASA’s Cassini spacecraft on 22 July 2006. The colours are added: smooth liquid returns little radar and is tinted blue. The strip this is cut from is about 140 km across. Credit: NASA/JPL-Caltech/USGS.',
     },
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'From outside, Titan is a featureless orange ball. Its air is thick with a haze of carbon-rich dust that hides the ground completely in ordinary light. The Cassini spacecraft saw through it with radar and with infrared cameras, and found a world that looks surprisingly like the Earth: dunes, river channels, lakes and seas, mountains and plains.',
-        'The dunes circle the moon near its equator. They are made of dark grains of carbon-rich material that settled out of the haze, and the biggest stand about 100 metres high. Near the north pole lie the seas. The largest, Kraken Mare, is bigger than the Caspian Sea. The next, Ligeia Mare, is bigger than Lake Superior.',
-        'The seas hold no water. At about −179 °C, water on Titan is rock-hard ice, and the liquid is methane and ethane, the gases that make up natural gas on the Earth. On Titan they fall as rain, run in rivers and collect in lakes, much as water does here.',
+      { part: 'looks', title: 'Under the haze', paras: [
+        'In ordinary light Titan is a blank orange ball. Its air is thick with a haze of carbon-rich dust, and the haze hides the ground completely.',
+        'The Cassini spacecraft saw through it in infrared light and by radar, and found a world that looks surprisingly like the Earth: dunes, lakes and seas, mountains and plains, and channels that must have been cut by rain and rivers. The dunes circle the moon near its equator, and the biggest stand about 100 metres high.',
+      ] },
+      { part: 'sea', title: 'A sea, beside a lake you may know', paras: [
+        'Ligeia Mare is the second largest of Titan’s seas, and it is half as big again as Lake Superior, which covers more ground than any other fresh-water lake on the Earth. Kraken Mare, the largest, covers about four times as much ground as Ligeia.',
+        'Neither holds any water. At about −179 °C water is ice as hard as rock, and it is what the shores are made of. The seas are methane and ethane, the gases that make up natural gas on the Earth, cold enough here to be liquid. Ligeia is mostly methane.',
+      ], from: [{ label: 'The seas: Le Gall and others, 2016', url: 'https://iris.uniroma1.it/retrieve/e383532c-a5ec-15e8-e053-a505fe0a3de9/Le%20Gall_Composition-seasonal_2016.pdf' }] },
+      { part: 'rain', title: 'Rain that dries up on the way down', paras: [
+        'On the Earth, water goes round from sea to cloud to rain. On Titan methane does it. The air is so thick and the pull of the ground so weak that a drop could grow bigger than any raindrop here, and would drift down at less than a fifth of the speed.',
+        'Those figures are worked out, not measured. The same sums say that in ordinary weather the drops dry up before they land.',
+        'Nobody has seen it rain. But in September 2010 Cassini saw a great storm cloud near the equator, and afterwards an area of ground about the size of Spain was darker than before. The best explanation is that it was wet.',
+      ], from: [{ label: 'The drops: Lorenz, 1993', url: 'https://doi.org/10.1016/0032-0633(93)90049-7' }, { label: 'The dark ground: NASA, 2011', url: 'https://science.nasa.gov/photojournal/titanic-deluge/' }] },
+      { part: 'flash', title: 'A flash from a lake', paras: [
+        'On 8 July 2009 Cassini looked back at Titan’s night side and saw the Sun flash off its far north. The light came from a lake called Jingpo Lacus. Rough ground scatters light. Only something as smooth as a mirror sends it back like this.',
       ] },
       { title: 'What it is made of', paras: [
         'Titan is 5,150 km across, the second-largest moon in the Solar System and wider than the planet Mercury. Its density, 1.88 times that of water, says it is roughly half rock and half ice.',
         'It is the only moon with thick air. The pressure at the ground is about one and a half times the pressure at sea level on the Earth, and the air is mostly nitrogen, like ours, with a few per cent of methane. Because the air is so thick and the gravity so weak, a person could fly there by flapping wings strapped to their arms.',
-        'Under the ice there is probably an ocean of salty water. Cassini measured how much Titan flexes as it goes round Saturn on its slightly oval path. It flexes far more than a solid ball of ice and rock would, which points to a liquid layer deep inside.',
+        'There is water under the ice, but nobody is sure how much. Cassini measured how far Titan flexes as it goes round Saturn on its slightly oval path. In 2012 that was read as the sign of an ocean right round the moon, because a solid ball of ice and rock would flex far less.',
+        'In 2025 another team worked through the same radio signals again. They found that the flexing turns far more energy into heat than an ocean would allow, and think that Titan has no ocean, only deep, slushy ice with pockets of melted water. Not everyone is convinced. Dragonfly, below, is to listen for quakes, and may settle it.',
       ] },
       { title: 'How it was found', paras: [
         'The Dutch astronomer Christiaan Huygens found Titan on 25 March 1655, with a telescope he had built himself. It was the first moon found going round Saturn, and only the sixth moon known after our own Moon and Jupiter’s four big ones.',
@@ -52,11 +71,15 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
       { title: 'What is still unknown', paras: [
         'Sunlight breaks methane down. At the rate it is destroyed, Titan’s methane should all be gone within a few tens of millions of years, a short time for a world 4.5 billion years old. Something must be topping it up, perhaps gas escaping from inside, but nobody knows what.',
-        'Nor is it known how deep the ocean is, what is dissolved in it, or whether the rich chemistry of the surface ever mixes with it. Titan is one of the few places where the raw materials for life, carbon compounds and liquid water, may both be present.',
+        'Nor is it known whether there is an ocean under the ice or only pockets of water in slush, or whether the rich chemistry of the surface ever mixes with that water. Titan is one of the few places where the raw materials for life, carbon compounds and liquid water, may both be present.',
       ] },
     ],
     sources: [
       { label: 'NASA, Titan', url: 'https://science.nasa.gov/saturn/moons/titan/' },
+      { label: 'For an ocean: Iess and others, The tides of Titan (Science, 2012)', url: 'https://doi.org/10.1126/science.1219631' },
+      { label: 'Against an ocean: Petricca and others, Titan’s strong tidal dissipation precludes a subsurface ocean (Nature, 2025)', url: 'https://www.nature.com/articles/s41586-025-09818-x' },
+      { label: 'Physics Today, on the 2025 study', url: 'https://physicstoday.aip.org/news/data-reanalysis-throws-existence-of-an-ocean-on-titan-into-question' },
+      { label: 'Science, on the doubts about it', url: 'https://www.science.org/content/article/titan-might-not-have-ocean-after-all' },
       { label: 'ESA, Cassini-Huygens factsheet', url: 'https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini-Huygens_factsheet' },
       { label: 'NASA, Dragonfly', url: 'https://science.nasa.gov/mission/dragonfly/' },
     ],
@@ -119,22 +142,47 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'A volcanic crater seen from above, its floor patched in bright orange, red and dark green, set in pale yellow ground.',
       caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Tupan Patera, a volcanic crater on Io about 75 km across, taken by NASA’s Galileo spacecraft in October 2001. The colours are only a little stronger than the eye would see, and the red includes some infrared light. Credit: NASA/JPL/University of Arizona.',
     },
+    shows: 'The blue cloud on the edge is a volcano erupting. It is 140 km high.',
+    own: true,
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Io is the most volcanic place known. More than 400 active volcanoes have been found on it, and there are no craters from falling rocks at all, because lava and ash bury them faster than they are made. The yellows, oranges and whites are sulphur and frozen sulphur dioxide. The black spots are fresh lava.',
-        'Some of its volcanoes throw plumes of gas and dust hundreds of kilometres up, which fall back in rings around the vent. One, Loki Patera, is a lake of lava about 200 km across whose crust founders and is renewed every year or so. The lavas are hotter than any erupting on the Earth today, above 1,200 °C.',
+      { part: 'film', title: 'Eight minutes of an eruption', paras: [
+        'New Horizons took these five pictures two minutes apart on 1 March 2007, as it went by on its way to Pluto. The cloud at the top comes from a volcano called Tvashtar. Watch the lumps in it: they move.',
+        'Two more volcanoes were erupting in the same pictures, one low on the left edge and a faint one higher up it. The Sun lights the bright edge. The rest is lit only by Jupiter.',
       ] },
+      { part: 'height', title: 'How high is 330 kilometres?', paras: [
+        'That is how high Tvashtar’s cloud stood. Lay it on its side and it would reach nearly from London to Paris.',
+        'Io has hardly any air to slow the cloud, and its pull is less than a fifth of the Earth’s. So the gas and dust go up like a fountain, and take about half an hour to come down. Where they land they leave a ring round the volcano.',
+      ] },
+      { part: 'change', title: 'Five months later', paras: [
+        'In April 1997 the ground beside the big red ring was pale yellow. By September a dark stain 400 km across had covered it: about as far as from London to Newcastle.',
+        'It fell from the volcano Pillan. In between, in June, the Galileo spacecraft caught Pillan erupting: that is the blue cloud at the top of this page. The red ring belongs to another volcano, Pele.',
+      ] },
+      { part: 'tides', title: 'Why it never cools', paras: [
+        'Io goes round Jupiter twice while Europa, the next moon out, goes round once. So Io passes Europa every three and a half days, and always at the same part of its path, where Io is nearest to Jupiter. The small tugs add up, and they keep Io’s path from settling into a circle.',
+        'On such a path Jupiter’s pull is always changing. Io is squeezed and let go once in every round, about every 42 and a half hours, and its ground rises and falls by up to about 100 metres. That heats the inside, as bending a wire back and forth heats it.',
+        'Ganymede, the third moon, keeps the rhythm going: it goes round once for every two of Europa’s. The three never line up on one side of Jupiter. When two of them meet, the third is always somewhere else.',
+      ] },
+      { part: 'dates', title: 'Predicted, then seen', paras: [
+        'Three scientists, Stan Peale, Patrick Cassen and Ray Reynolds, worked out that tides should melt Io’s insides. Nobody had yet seen a volcano working anywhere but on the Earth.',
+      ], dates: [
+        ['2 March 1979', 'Their paper is published.'],
+        ['5 March', 'Voyager 1 flies past Io.'],
+        ['8 March', 'Already leaving, it looks back and takes another picture.'],
+        ['9 March', 'The engineer Linda Morabito, working on that picture, notices a pale cloud standing off the edge of the moon. It is a volcanic plume.'],
+      ] },
+      { part: 'face', title: 'The whole face of it', paras: [
+        'More than 400 active volcanoes have been found on Io. There are no craters from falling rocks at all, because lava and ash bury them faster than they are made. The yellows, oranges and whites are sulphur and frozen sulphur dioxide. Most of the black spots are volcanoes, or lava that has come from them lately.',
+      ], from: [{ label: 'NASA, on the black ground and its heat', url: 'https://www.jpl.nasa.gov/images/pia02566-ios-chain-of-craters/' }] },
+      { part: 'near', title: 'Down in one of them', paras: [
+        'This is Tupan Patera, a volcanic crater about 75 km across. The largest of its kind, Loki Patera, is a lake of lava about 200 km across, whose crust founders and is renewed every year or so.',
+        'The lava that came out of Pillan in 1997 was at about 1,340 °C or more. At Kīlauea in Hawaii it comes out at about 1,170 °C.',
+      ], from: [{ label: 'Pillan: Keszthelyi and others, 2007', url: 'https://pubs.usgs.gov/publication/70030148' }, { label: 'Kīlauea: US Geological Survey', url: 'https://www.usgs.gov/faqs/how-hot-a-hawaiian-volcano' }] },
       { title: 'What it is made of', paras: [
         'Io is 3,643 km across, a little bigger than our Moon. It is rock, with a core of iron and iron sulphide, and almost no water. With a density of 3.53 times that of water, it is the densest moon in the Solar System.',
-        'Its heat comes from tides. Io goes round Jupiter in 1.77 days. Europa takes twice as long and Ganymede four times as long, so the three keep falling into line and tugging on each other. The tugs keep Io’s path slightly oval, so Jupiter’s pull on it is always changing. Io is squeezed and relaxed every orbit, and its ground rises and falls by up to about 100 metres. That flexing heats the inside, as bending a wire back and forth heats it.',
       ] },
-      { title: 'How it was found', paras: [
-        'Galileo Galilei found Io on 7 January 1610, at first seeing it and Europa as one point of light. Io is named after a woman loved by Zeus in Greek myth.',
-        'Its volcanoes were predicted before they were seen. In a paper published on 2 March 1979, three scientists, Stan Peale, Patrick Cassen and Ray Reynolds, worked out that the tides should melt Io’s insides. Voyager 1 passed Io three days later. On 9 March the engineer Linda Morabito, processing a Voyager picture taken the day before, noticed a pale cloud standing off the edge of the moon. It was a volcanic plume.',
-      ] },
-      { title: 'Spacecraft that have seen it', paras: [
-        'Voyager 1 and 2 found nine erupting volcanoes in 1979. The Galileo spacecraft, in orbit round Jupiter from 1995 to 2003, flew close past Io several times, though each pass through Jupiter’s radiation damaged it a little more. The New Horizons spacecraft photographed a great plume from the volcano Tvashtar on its way to Pluto in 2007.',
-        'NASA’s Juno spacecraft flew about 1,500 km above Io on 30 December 2023 and again on 3 February 2024, the closest any spacecraft had come for more than twenty years.',
+      { title: 'Who has been to see it', paras: [
+        'Galileo Galilei found Io on 7 January 1610, at first seeing it and Europa as one point of light. It is named after a woman loved by Zeus in Greek myth.',
+        'Voyager 1 and 2 found nine erupting volcanoes in 1979. The Galileo spacecraft, in orbit round Jupiter from 1995 to 2003, flew close past Io several times, though each pass through Jupiter’s radiation damaged it a little more. NASA’s Juno flew about 1,500 km above Io on 30 December 2023 and again on 3 February 2024, the closest any spacecraft had come for more than twenty years.',
       ] },
       { title: 'What is still unknown', paras: [
         'It was long suggested that under the crust lies a global ocean of molten rock. Juno’s measurements of how Io flexes, published in December 2024, found no sign of a shallow one. How the heat gets out, and where in Io it is made, are still being worked out.',
@@ -142,6 +190,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
     ],
     sources: [
+      { label: 'NASA, Tvashtar in motion (PIA09665): height, times and what the pictures show', url: 'https://science.nasa.gov/photojournal/tvashtar-in-motion/' },
+      { label: 'NASA, Tvashtar movie (PIA09357): half an hour to fall back', url: 'https://science.nasa.gov/photojournal/tvashtar-movie/' },
+      { label: 'NASA, Pillan’s plume (PIA01081)', url: 'https://science.nasa.gov/photojournal/color-mosaic-and-active-volcanic-plumes-on-io/' },
+      { label: 'NASA, the ground before and after (PIA00744)', url: 'https://science.nasa.gov/photojournal/arizona-sized-io-eruption/' },
+      { label: 'NASA/JPL Horizons: where the three moons were in January and February 2027, for where and how often they pass', url: 'https://ssd.jpl.nasa.gov/horizons/' },
       { label: 'NASA, Io', url: 'https://science.nasa.gov/jupiter/jupiter-moons/io/' },
       { label: 'NASA, Juno Io flybys', url: 'https://science.nasa.gov/mission/juno/' },
       { label: 'Peale, Cassen and Reynolds, Melting of Io by tidal dissipation, Science 203, 892 (1979)', url: 'https://www.science.org/doi/10.1126/science.203.4383.892' },
@@ -248,15 +301,35 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'Icy ground folded into dense ridges and long cracks that bend and cross one another.',
       caption: '<b data-k="composite">A composite.</b> Cracked ice near the south pole of Enceladus, pieced together from pictures taken by NASA’s Cassini spacecraft on 21 November 2009. The part shown is about 90 km from side to side. Credit: NASA/JPL/Space Science Institute.',
     },
+    shows: 'The point of light at the bend is a moon 504 km wide. The curve of light is made of its own ice.',
+    own: true,
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Enceladus is a small, brilliant white ball of ice. It reflects nearly all the sunlight that falls on it, more than any other large body in the Solar System, because its surface is kept coated in fresh snow.',
-        'Near its south pole run four long, parallel cracks, each about 130 km long, nicknamed the tiger stripes. From them more than a hundred jets of water vapour and ice grains spray out into space. Some of the spray falls back as snow. The rest escapes and feeds one of Saturn’s rings, the faint, wide E ring.',
+      { part: 'ring', title: 'The ring', paras: [
+        'This is Saturn’s widest ring, the E ring. It is made of grains of ice only a few thousandths of a millimetre across, so thinly spread that you could fly through it and see nothing. It shows best with the Sun behind it.',
+        'A grain that gets this far may last 50 to 400 years. Then it is lost, and the ring would fade away if nothing filled it. Something does, all the time.',
+      ], from: [{ label: 'The grains: NASA, 2010', url: 'https://science.nasa.gov/missions/cassini/how-a-celestial-snowblower-runs-a-ring-around-saturn' }, { label: 'The ring’s size: NASA’s table of the rings', url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html' }] },
+      { part: 'jets', title: 'The jets', paras: [
+        'At the south pole, more than a hundred jets of water vapour and ice shoot out at about 400 metres a second. Cassini found them in 2005.',
+      ], from: [{ label: 'The count: Cassini’s camera team, 2014', url: 'https://science.nasa.gov/photojournal/bursting-at-the-seams-the-geyser-basin-of-enceladus/' }] },
+      { part: 'snow', title: 'The snow', paras: [
+        'Most of the ice never reaches the ring. It falls back, and settles as snow. That is why Enceladus is whiter than any other large body in the Solar System: it is always getting a new coat.',
       ] },
-      { title: 'What it is made of', paras: [
-        'Enceladus is only 504 km across, small enough to fit inside Great Britain. Under its ice is a global ocean of salty water, sitting on a rocky core. The Cassini spacecraft showed in 2015 that the icy shell wobbles too much as it goes round Saturn to be frozen to the rock beneath: something liquid must separate them.',
-        'Cassini flew straight through the jets and tasted them. It found water, salt, carbon compounds, tiny grains of silica that form in hot water reacting with rock, and hydrogen gas, which on the Earth is food for some microbes. In 2023 a study of Cassini’s data found phosphates, the last of the main ingredients that life on the Earth needs.',
-      ] },
+      { part: 'cracks', title: 'The cracks', paras: [
+        'The jets come out of four long cracks, each about 130 km from end to end, nicknamed the tiger stripes. Saturn’s pull squeezes and stretches them as the moon goes round, and the jets grow stronger and weaker with it.',
+        'The ice is thinnest here, perhaps 1 to 5 km. Over the whole moon it is more like 20 to 25 km. Nobody has drilled it: these are worked out, and other studies give other figures.',
+      ], from: [{ label: 'The ice: NASA', url: 'https://science.nasa.gov/saturn/moons/enceladus/' }] },
+      { part: 'sea', title: 'The sea', paras: [
+        'Under the ice is salt water, all the way round the moon. Nobody has seen it. It was found from a wobble.',
+        'As Enceladus goes round Saturn its surface rocks to and fro by about an eighth of a degree. That is small, but it is far too much for ice that is frozen to the rock beneath. The ice must be floating.',
+      ], from: [{ label: 'The wobble: Thomas and others, 2016', url: 'https://arxiv.org/abs/1509.07555' }] },
+      { part: 'bed', title: 'The sea bed', paras: [
+        'Cassini’s dust detector caught specks of silica, the stuff of sand, streaming away from Saturn. They were traced back to grains of ice in the ring, and so to this sea. Specks like these form where water hotter than about 90 °C meets rock. So there are probably hot springs down here, in the dark.',
+        'The grain you followed down was part of this sea once.',
+      ], from: [{ label: 'The specks: Hsu and others, 2015', url: 'https://www.nature.com/articles/nature14262' }] },
+      { part: 'taste', title: 'What came up', paras: [
+        'Cassini flew straight through the jets and tasted them. It found water, salt and carbon compounds, and hydrogen gas, which on the Earth is food for some microbes. In 2023 a study of its data added phosphates. That makes five of the six elements that all life on the Earth is built from: carbon, hydrogen, nitrogen, oxygen and phosphorus. The signs of the sixth, sulphur, are weaker.',
+        'It did not find anything alive. Cassini could not have told: it was built before anyone knew the jets were there.',
+      ], from: [{ label: 'Phosphates: NASA, 2023', url: 'https://www.nasa.gov/missions/cassini/nasa-cassini-data-reveals-building-block-for-life-in-enceladus-ocean/' }, { label: 'The six elements: University of Arizona, 2023', url: 'https://science.arizona.edu/news/phosphate-found-enceladus-boosts-chances-life' }] },
       { title: 'How it was found', paras: [
         'William Herschel found Enceladus on 28 August 1789, using the largest telescope in the world at the time, his 40-foot reflector. His son John named it in 1847, after one of the giants of Greek myth.',
       ] },
@@ -266,7 +339,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
       { title: 'What is still unknown', paras: [
         'Enceladus is too small to have stayed warm for 4.5 billion years on its own. The heat comes from Saturn’s tides, but nobody knows whether the ocean is ancient or formed recently, which matters for whether life could have had time to start.',
-        'The biggest question is the simplest: is anything living there? Every ingredient that is known to be needed has now been found in the spray.',
+        'The biggest question is the simplest: is anything living there? The spray holds water, a source of energy and nearly every element that life on the Earth is built from. That makes it possible, and no more than that.',
       ] },
     ],
     sources: [
@@ -276,7 +349,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
 
   triton: {
-    lead: 'Neptune’s largest moon, the only large moon that goes round its planet backwards, with geysers of nitrogen.',
+    lead: 'Neptune’s largest moon: a frozen world with geysers of nitrogen, almost certainly caught from the Kuiper belt.',
     temperature: { value: '−235 °C', note: 'Measured by Voyager 2 in 1989, one of the coldest surfaces known.' },
     picture: {
       src: '/img/learn/triton-voyager2-1989.jpg', width: 1200, height: 933,
@@ -288,29 +361,37 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'Low cliffs and winding ridges in grey ground under a low Sun, with one small fresh crater on a smooth plain to the right.',
       caption: '<b data-k="photograph">A photograph.</b> Triton’s northern half, taken by NASA’s Voyager 2 in August 1989 from less than 80,000 km. The Sun is low, so shadows pick out the cliffs. The smooth plain on the right has a single fresh impact crater. Credit: NASA/JPL.',
     },
+    shows: 'Every other large moon goes round the way its planet turns. This one goes the other way.',
+    own: true,
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Triton is pink-grey and very cold, about −235 °C at the surface, one of the coldest places ever measured in the Solar System. Much of what Voyager 2 saw was a wrinkled plain that the scientists called cantaloupe terrain, after the skin of the melon.',
-        'Across the bright southern ice cap ran dozens of dark streaks, all pointing the same way. They were laid down by geysers: plumes of nitrogen gas and dark dust that shot about 8 km up and were then carried sideways by the thin wind. Very few craters were seen, so the surface is young, probably less than about 100 million years old.',
+      { part: 'path', title: 'The wrong way round', paras: [
+        'Neptune turns one way. Its inner moons go round the same way, because they formed from a disc of rock and ice that was turning with the planet. Every other large moon in the Solar System goes round its planet’s way too.',
+        'Triton goes against them all, so it can hardly have been made there. Neptune almost certainly caught it.',
+      ] },
+      { part: 'fall', title: 'Caught, and falling', paras: [], dates: [
+        ['Long ago', 'A world like Pluto is going round the Sun in the Kuiper belt, perhaps as one of a pair. It comes too close to Neptune. Neptune keeps it, and the other one is thrown away.'],
+        ['Now', 'It goes round 355,000 km out, a little nearer than our Moon is to us. Neptune’s tides are drawing it slowly in.'],
+        ['In billions of years', 'It comes so close that Neptune’s pull could tear it apart. One estimate is 3.6 billion years from now. The pieces could spread into a ring.'],
+      ], from: [{ label: 'One of a pair: Agnor and Hamilton, 2006', url: 'https://www.nature.com/articles/nature04792' }, { label: 'The fall: Chyba and others, 1989', url: 'https://ntrs.nasa.gov/citations/19890064536' }] },
+      { part: 'streaks', title: 'Fifty dark streaks, all blown one way', paras: [
+        'Each streak begins at a very dark spot, which may be a vent. Nitrogen gas bursts through the ice there and carries dark dust about 8 km up. The thin wind takes the dust sideways, and it settles in a streak. Some are more than 160 km long.',
+        'Voyager 2 caught at least four of these geysers at work as it went by. Nobody knows whether they are driven by sunlight warming the ice, or by heat from inside.',
+      ], from: [{ label: 'The geysers: Soderblom and others, 1990', url: 'https://www.science.org/doi/10.1126/science.250.4979.410' }] },
+      { part: 'once', title: 'Seen once, for a few days', paras: [
+        'Voyager 2 passed about 40,000 km from Triton on 25 August 1989, after twelve years in space. Nothing has been back. It photographed about 40 per cent of the surface, and everything known about Triton up close comes from those few days.',
+        'There are very few craters, so the ground is young, probably less than about 100 million years old. A mission to fly past again, called Trident, was proposed to NASA, but it was not chosen in 2021.',
       ] },
       { title: 'What it is made of', paras: [
-        'Triton is 2,705 km across, Neptune’s largest moon by far. Under a crust of frozen nitrogen, water ice and carbon dioxide lies a large rocky core. It has a very thin air of nitrogen, about a seventy-thousandth of the pressure at the Earth’s surface.',
-        'It is the only large moon in the Solar System that goes round its planet backwards, against the direction the planet spins. No moon could form that way from the disc round a young planet. Triton was almost certainly captured: a world like Pluto from the Kuiper belt that strayed too close to Neptune and was caught.',
-        'Neptune’s tides are slowly pulling it inwards. In some billions of years it will come close enough to be torn apart, and Neptune may then have a ring grander than Saturn’s.',
+        'Triton is 2,705 km across, Neptune’s largest moon by far, and one of the coldest places ever measured in the Solar System, at about −235 °C. Under a crust of frozen nitrogen, water ice and carbon dioxide lies a large rocky core. It has a very thin air of nitrogen, about a seventy-thousandth of the pressure at the Earth’s surface.',
+        'Heat from the tides that followed its capture may have been enough to melt an ocean under the ice, and it might still be there.',
       ] },
       { title: 'How it was found', paras: [
         'The English brewer and astronomer William Lassell found Triton on 10 October 1846, only 17 days after Neptune itself had been found. The name, after a sea god, son of Poseidon, was suggested by the French writer Camille Flammarion in 1880.',
       ] },
-      { title: 'Spacecraft that have seen it', paras: [
-        'Only one: Voyager 2, which passed about 40,000 km from Triton on 25 August 1989 after twelve years in space. It photographed about 40 per cent of the surface. Everything known about Triton up close comes from those few days.',
-      ] },
-      { title: 'What is still unknown', paras: [
-        'More than half of Triton has never been seen. Nobody knows whether the geysers are driven by sunlight warming the ice, or by heat from inside. Heat from the tides that followed its capture may have been enough to melt an ocean under the ice, and it might still be there.',
-        'A mission to fly past Triton, called Trident, was proposed to NASA, but it was not chosen in 2021. No spacecraft is planned.',
-      ] },
     ],
     sources: [
       { label: 'NASA, Triton', url: 'https://science.nasa.gov/neptune/moons/triton/' },
+      { label: 'NASA, the dark streaks (PIA00059)', url: 'https://science.nasa.gov/photojournal/triton-south-polar-terrain/' },
       { label: 'NASA Image Library, Global color mosaic of Triton (PIA00317)', url: 'https://images.nasa.gov/details/PIA00317' },
     ],
   },
@@ -329,9 +410,18 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph.</b> The crater Daedalus on the far side of the Moon, seen at a slant from orbit by the crew of Apollo 11 in July 1969. The far side is never in view from the Earth. Credit: NASA.',
     },
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'The Moon has two kinds of ground. The bright highlands are old rock, battered by craters. The dark patches, still called seas from the days when people thought they might be water, are wide plains of solidified lava that flooded the largest basins more than three billion years ago. They cover about a sixth of the surface, almost all on the side facing the Earth.',
-        'The far side, which never faces us, is nearly all highland, with hardly any seas. It holds the largest crater on the Moon, the South Pole–Aitken basin, about 2,500 km across. In craters near the poles where sunlight never reaches, there is ice: in 2009 NASA’s LCROSS mission crashed a rocket stage into one and saw water in the cloud it threw up.',
+      { part: 'turn', title: 'Turn it round', paras: [
+        'From the Earth we only ever see one side of the Moon. It turns once in the time it takes to go round us, so the same face is always towards us. Turn it, and watch the dark seas run out.',
+        'Nobody had seen the far side until the Soviet probe Luna 3 photographed it in October 1959. Why the two differ so much is not settled. The crust is thicker on the far side, about 60 km against 40, and our side holds more of the radioactive elements that kept its rock hot. The widest crater on the Moon is on the far side too: the South Pole–Aitken basin, about 2,500 km across.',
+        'It is not a dark side. Both halves get the same sunlight, about two weeks of day and then two of night.',
+      ], says: [
+        'Dark seas of old lava cover nearly a third of the side we see.',
+        'The Moon seems to rock a little, so over the months we glimpse 59 per cent of it.',
+        'On the far side, seas cover only one part in forty. The rest is crater upon crater.',
+      ], from: [
+        { label: 'The seas, measured: Lipskiy and Rodionova, 1977', url: 'https://ntrs.nasa.gov/citations/19780005031' },
+        { label: 'The two sides: NASA', url: 'https://science.nasa.gov/moon/composition/' },
+        { label: 'The names: IAU and USGS', url: 'https://planetarynames.wr.usgs.gov/Page/MOON/target' },
       ] },
       { title: 'What it is made of', paras: [
         'The Moon is 3,475 km across, a little over a quarter of the Earth’s width. It has a crust, a rocky mantle and a small iron core. Its rocks are a very close chemical match for the Earth’s outer rock, which is the strongest evidence that it formed from the debris of a giant collision with the young Earth about 4.5 billion years ago.',
@@ -346,7 +436,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'In 2019 China’s Chang’e 4 made the first landing on the far side, and in 2024 Chang’e 6 brought back the first samples from it. In April 2026 the four astronauts of Artemis II flew round the Moon, the first people to travel there since 1972.',
       ] },
       { title: 'What is still unknown', paras: [
-        'How much ice the dark polar craters hold, and whether it is enough to be useful to people living there, is still being measured. It is one reason several countries are aiming their landers at the south pole.',
+        'In craters near the poles where sunlight never reaches, there is ice: in 2009 NASA’s LCROSS mission crashed a rocket stage into one and saw water in the cloud it threw up. How much ice those craters hold, and whether it is enough to be useful to people living there, is still being measured. It is one reason several countries are aiming their landers at the south pole.',
         'The giant collision explains most of what is known, but not everything. The Moon’s rocks match the Earth’s so closely that, in most versions of the story, it is hard to see why more of the other body did not show.',
       ] },
     ],
@@ -357,8 +447,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
 
   pluto: {
-    lead: 'The best known of the dwarf planets, a small, cold world at the edge of the Solar System with a heart-shaped plain of nitrogen ice, mountains of water ice and a thin blue haze.',
+    shows: 'A blue sky, on a world at about −230 °C. This is Pluto with the Sun behind it.', own: true,
+    lead: 'The best known of the dwarf planets, small and cold, in the belt of icy worlds beyond Neptune. It has a heart-shaped plain of nitrogen ice, mountains of water ice and a thin blue haze.',
     temperature: { value: '−230 °C', note: 'About, on average, at the surface. NASA gives −232 °C.' },
+    // JPL Horizons, 26 December 2026: Pluto is at 109.64° round from the Sun on 16 February 1930 and again in February 2178
+    roundNote: 'The figure is for its path as it is today. The big planets’ pulls shift that a little, and the trip that began in 1930 takes 248.',
     picture: {
       src: '/img/learn/pluto-new-horizons.jpg', width: 1100, height: 1100,
       alt: 'The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.',
@@ -370,18 +463,34 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph.</b> Mountains up to 3,500 m high beside the ice plain Sputnik Planitia, taken by NASA’s New Horizons 15 minutes after its closest pass on 14 July 2015, looking back towards the Sun. The scene is 380 km across. Credit: NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute.',
     },
     chapters: [
-      { title: 'What it looks like', paras: [
-        'Until 2015 Pluto was a smudge of a few pixels. Then New Horizons flew past and showed a world with more kinds of country than anyone had guessed. The most striking is a bright plain about 1,000 km across, shaped like a heart and named Sputnik Planitia. It is a sheet of frozen nitrogen with almost no craters, which means it is young, probably less than 10 million years old, and still being renewed. The ice slowly turns over in cells a few tens of kilometres wide, rather like a pan of thick porridge on a very low heat.',
-        'Round the plain are mountains of water ice, some about 3 km high. At Pluto’s temperature water ice is as hard as rock, and nitrogen ice is soft enough to flow. Other areas are dark red, stained by carbon-rich material that forms when sunlight and cosmic rays break down the methane in the thin air.',
-        'Pluto does have an atmosphere, mostly nitrogen with a little methane. At the ground it is about a hundred-thousandth as dense as the Earth’s, but it is thick enough to carry layers of blue haze that New Horizons photographed against the Sun.',
+      { part: 'heart', title: 'The heart', paras: [
+        'Until 2015 Pluto was a smudge of a few pixels. Then New Horizons flew past and showed more kinds of country than anyone had guessed. The pale plain is about 1,000 km across. It is called Sputnik Planitia, and it is a sheet of frozen nitrogen.',
+        'The ground stained dark red is coloured by carbon-rich material, which forms when sunlight breaks down the methane in Pluto’s thin air. The outline in amber is where you are about to walk.',
+      ] },
+      { part: 'walk', title: 'Walk to the shore', paras: [
+        'This strip of ground is about 80 km from top to bottom. Go sideways: over broken highlands, through mountains of water ice, and out on to the plain.',
+      ] },
+      { part: 'plain', title: 'The plain is turning over', paras: [
+        'The plain is divided into cells, most of them 20 to 40 km across. A little warmth comes up from inside Pluto. The nitrogen rises in the middle of each cell and sinks at its edges, like very thick porridge on a very low heat.',
+        'There is not one crater to be seen on it. New Horizons’ team worked out that the whole surface is made new about every 500,000 years, though it could be twice or half that.',
+      ], from: [{ label: 'The cells: McKinnon and others, 2016', url: 'https://arxiv.org/abs/1903.05571' }] },
+      { part: 'side', title: 'Look along the ground', paras: [
+        'Farther south along the same shore, with the Sun low behind Pluto. The mountains stand up to 3,500 m high, and they are made of water ice, which at this cold is as hard as rock. Above them the haze lies in thin layers.',
+      ] },
+      { part: 'face', title: 'Two worlds, face to face', paras: [
+        'Charon is half as wide as Pluto. Each keeps the same face to the other, so from one side of Pluto Charon hangs in the same place in the sky for ever, and from the other side it is never seen at all.',
+        'The heart is on the side that faces away. Out on the middle of the plain, you would never know that Pluto had a great moon. That may be no accident: a heavy place would slowly swing round to lie on the line between the two.',
+      ], from: [{ label: 'Where the heart lies: Nimmo and others, 2016', url: 'https://doi.org/10.1038/nature20148' }] },
+      { part: 'year', title: 'Found less than one year ago, by its own count', paras: [
+        'Pluto takes nearly 250 years to go once round the Sun. It was found in 1930, and will not be back where it was then until early in 2178.',
       ] },
       { title: 'What it is made of', paras: [
         'Pluto is 2,377 km across, about two-thirds the width of our Moon. Inside it is rock, probably with a core, under a thick mantle of water ice. The surface is a thin coat of more volatile ices: nitrogen, methane and carbon monoxide.',
-        'Its path round the Sun is a long oval, tilted by 17° to the paths of the planets. Pluto takes nearly 250 years to go round once, and from 1979 to 1999 it was nearer the Sun than Neptune was. The two never come close to one another, because they are locked in a pattern that keeps them apart.',
+        'Its path round the Sun is a long oval, tilted by 17° to the paths of the planets. From 1979 to 1999 it was nearer the Sun than Neptune was. The two never come close to one another, because they are locked in a pattern that keeps them apart.',
       ] },
       { title: 'How it was found and named', paras: [
         'Clyde Tombaugh found it on 18 February 1930 at the Lowell Observatory in Arizona, by comparing photographic plates taken a few nights apart in January and spotting a dot that had moved. Astronomers had been searching for a ninth planet, and for 76 years Pluto was counted as one.',
-        'The name was suggested in March 1930 by Venetia Burney, an 11-year-old schoolgirl in Oxford, after the Roman god of the underworld. In 2006 the International Astronomical Union put Pluto in a new class, dwarf planets, because it is smaller than the Moon, shares its region with many similar bodies and has not cleared them from its path.',
+        'The name was suggested in March 1930 by Venetia Burney, an 11-year-old schoolgirl in Oxford, after the Roman god of the underworld. In 2006 the International Astronomical Union put Pluto in a new class, dwarf planets, because it has not cleared other bodies from its path.',
       ] },
       { title: 'Its five moons', paras: [
         'Pluto has five known moons. Charon, found in 1978, is about half its width, so large that the two circle a point in the space between them and not a point inside Pluto. The others are small and irregular: Styx, Nix, Kerberos and Hydra.',
@@ -437,7 +546,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
 
   ceres: {
-    lead: 'The largest body in the asteroid belt and the only dwarf planet in the inner Solar System, a dark, cratered world with bright patches of salt.',
+    lead: 'The largest body in the asteroid belt and the only dwarf planet in the inner Solar System, a dark, cratered world.',
     picture: {
       src: '/img/learn/ceres-dawn.jpg', width: 1100, height: 1100,
       alt: 'A grey, round, heavily cratered world, with a small cluster of brilliant white spots inside one crater near the middle.',
@@ -448,27 +557,50 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       alt: 'Dark ground with several brilliant white patches, the largest crossed by thin dark cracks.',
       caption: '<b data-k="composite">A composite.</b> Bright salt deposits on the floor of Occator crater, taken by NASA’s Dawn spacecraft from as low as 34 km and laid over a slightly less sharp view. Published in 2018. Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA/PSI.',
     },
+    shows: 'Something on Ceres was shining. A spacecraft had to go there to find out what.',
+    own: true,
     chapters: [
-      { title: 'What it looks like', paras: [
-        'From a distance Ceres is a dull, dark ball, a little lighter than charcoal. Close up it is covered in craters, though fewer big ones than expected, which suggests that its crust is soft enough to slump and flatten them over time.',
-        'Its surprises are the bright spots. The brightest are in Occator crater, which is about 92 km wide. Dawn found that they are mostly sodium carbonate, a salt related to washing soda, left when salty water from below reached the surface and the water evaporated. Ahuna Mons, a mountain about 4 km high with steep sides, is thought to be a volcano that erupted slush and brine, and not molten rock.',
+      { part: 'closer', title: 'Coming closer', paras: [
+        'NASA’s Dawn spacecraft reached Ceres in March 2015. On the way in, it could see that one spot on this dark world was far brighter than the rest.',
+      ], dates: [
+        ['25 January 2015, 237,000 km away', 'One bright dot. Ceres is only 43 dots wide in this picture, and already sharper than Hubble had seen it.'],
+        ['19 February 2015, 46,000 km', 'The light is two lights, side by side in the same hollow.'],
+        ['August or September 2015, 1,470 km', 'The hollow is a crater, Occator, 92 km wide. The lights are patches on its floor: one large, and a scatter of small ones.'],
+      ] },
+      { part: 'salt', title: 'It is salt', paras: [
+        'It is mostly sodium carbonate, which is what washing soda is made of. Salty water came up through cracks in the crater’s floor. The water went off into space, and the salt stayed behind.',
+      ], from: [{ label: 'De Sanctis and others, 2016', url: 'https://www.nature.com/articles/nature18290' }] },
+      { part: 'below', title: 'Where the salt came from', paras: [
+        'Ceres looks as dry as charcoal. But the way it pulled on Dawn as the spacecraft passed over shows that there is salty water about 40 km under this crater, in a pool hundreds of kilometres wide.',
+        'Some of the salt is less than two million years old, which is very young for a world of this age. It may still be coming up.',
+      ], from: [{ label: 'NASA, on the brine under Occator, 2020', url: 'https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/' }] },
+      { part: 'mountain', title: 'One mountain, on its own', paras: [
+        'Ahuna Mons is about 4 km high, with steep, streaked sides, and no other mountain on Ceres looks quite like it. It is thought to be a volcano that erupted salty slush, where the Earth’s erupt melted rock.',
+      ] },
+      { part: 'dates', title: 'A planet for fifty years', paras: [
+        'Astronomers had been looking for a missing planet between Mars and Jupiter. Ceres was in the right place.',
+      ], dates: [
+        ['1 January 1801', 'Giuseppe Piazzi finds it from Palermo, in Sicily. He names it after the Roman goddess of the harvest, and it is called a planet.'],
+        ['About 1850', 'So many more bodies have been found in the same region that it is called an asteroid.'],
+        ['2006', 'It is round, but it shares its path with others. It gets a new name made for such worlds: a dwarf planet.'],
+      ] },
+      { part: 'face', title: 'The whole of it', paras: [
+        'From a distance Ceres is a dull, dark ball, a little lighter than charcoal. Close up it is covered in craters, though with fewer big ones than expected, which suggests that its crust is soft enough to slump and flatten them over time.',
       ] },
       { title: 'What it is made of', paras: [
         'Ceres is about 940 km across and round, which is what puts it among the dwarf planets. It holds nearly two fifths of all the mass in the asteroid belt, though estimates differ because the belt’s total is uncertain. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
         'It takes 4.6 years to go round the Sun, in a path only slightly stretched, in the middle of the belt.',
       ] },
-      { title: 'How it was found and named', paras: [
-        'The Italian astronomer Giuseppe Piazzi found it on 1 January 1801 from Palermo in Sicily. Astronomers had been looking for a missing planet between Mars and Jupiter, and Ceres was in the right place. It was called a planet for about fifty years, until many more bodies were found in the same region and it was reclassed as an asteroid. In 2006 it was given a new label, dwarf planet.',
-        'Piazzi named it after Ceres, the Roman goddess of grain and harvests, who was the patron of Sicily.',
-      ] },
-      { title: 'Moons', paras: [
-        'None has been found.',
-      ] },
       { title: 'What is still unknown', paras: [
-        'NASA’s Dawn spacecraft entered orbit round Ceres on 6 March 2015, and its fuel ran out in 2018. It is still there, and will stay in orbit for at least 20 years. How much brine remains below the surface, how far down it lies, and whether it is warm and salty enough to be of interest in the search for life are all still being worked out from Dawn’s measurements.',
+        'Dawn went into orbit round Ceres on 6 March 2015, and its fuel ran out in 2018. It is still there, and will stay in orbit for at least 20 years. How much brine is left below the surface, and whether it is warm enough to be of interest in the search for life, are still being worked out from Dawn’s measurements.',
       ] },
     ],
     sources: [
+      { label: 'NASA, Occator on the edge of Ceres (PIA21078)', url: 'https://science.nasa.gov/photojournal/occator-on-ceres-limb/' },
+      { label: 'NASA, Ceres, sharper than ever (PIA19172)', url: 'https://science.nasa.gov/photojournal/ceres-sharper-than-ever/' },
+      { label: 'NASA, the bright spot has a dimmer companion (PIA19185)', url: 'https://science.nasa.gov/photojournal/bright-spot-on-ceres-has-dimmer-companion/' },
+      { label: 'NASA, a closer look at Occator (PIA19889)', url: 'https://science.nasa.gov/photojournal/dawn-takes-a-closer-look-at-occator/' },
+      { label: 'NASA, salty water below Occator (2020)', url: 'https://www.jpl.nasa.gov/news/mystery-solved-bright-areas-on-ceres-come-from-salty-water-below/' },
       { label: 'NASA, Ceres', url: 'https://science.nasa.gov/dwarf-planets/ceres/' },
       { label: 'Pitjeva and Pitjev, masses of the main asteroid belt and Kuiper belt (arXiv 1811.05191)', url: 'https://arxiv.org/abs/1811.05191' },
       { label: 'NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)', url: 'https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1' },

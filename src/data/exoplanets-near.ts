@@ -31,10 +31,8 @@ export const NEAR: Exoplanet[] = [
         'A smaller planet, Proxima Centauri d, circles closer in.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would sit about three times as wide in your sky as ours looks from the Earth.',
-        'If it keeps one face to its star, as planets this close usually do, that sun would hardly move. This has not been measured.',
-        'The two bright stars of Alpha Centauri would shine dazzlingly, though they are far too distant to warm you.',
-        'Red stars like this one give off flares. Whether any air has survived them is not known.',
+        'A red sun, about three times as wide as ours looks. If the planet keeps one face to it, as planets this close usually do, it would hardly move. Nobody has measured this.',
+        'The two bright stars of Alpha Centauri would be dazzling points. The red sun gives off flares, and whether any air has survived them is not known.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. It is known because it tugs its star to and fro by a walking pace or so.',
@@ -67,9 +65,7 @@ export const NEAR: Exoplanet[] = [
         'Later measurements all the way round its path found a hot day and a dark night. It looks like bare rock, with no thick air to carry heat round.',
       ] },
       { title: 'If you stood there', paras: [
-        'A dull red sun would hang about ten times as wide as ours looks from the Earth.',
-        'When the next planet out, c, passed closest, it would look more than twice as wide as our Moon does.',
-        'You would be on bare ground hotter than boiling water, with little or nothing to breathe.',
+        'A dull red sun, about ten times as wide as ours looks, over bare ground hotter than boiling water, with little or nothing to breathe. At its closest the next planet out, c, would look more than twice as wide as our Moon.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Telescopes see only the light of the system, which drops a little when it passes in front of its star or behind it.',

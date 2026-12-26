@@ -1,0 +1,52 @@
+---
+// One day at each pole of Uranus, 84 years long, with a year picked by the reader. The moving part is public/pole-day.js.
+// The heights are the latitude on Uranus that the Sun stands over on 1 July of each year from 1900 to 2071, from JPL Horizons (body 799, seen
+// from the Sun), to the nearest degree: north of the equator is the height of the Sun at the north pole, south of it the height at the south.
+// Horizons puts it on the equator on 3 December 1923, 27 January 1966, 7 December 2007 and 2 February 2050.
+// North is the pole on the north side of the Solar System, as the International Astronomical Union has it.
+import heights from '../../data/uranus-sun.json';
+import css from '../../styles/pole-day.css?inline';
+const FIRST = 1900, LAST = 2070, SPAN = LAST - FIRST;
+const tint = (h: number): string => { // the colour of the sky with the Sun this high, a drawing and not a measurement
+  const steps: [number, number[]][] = [[-90, [5, 8, 16]], [-14, [8, 13, 28]], [-4, [52, 47, 74]], [0, [205, 128, 84]], [6, [214, 178, 138]], [18, [150, 196, 200]], [90, [186, 226, 226]]];
+  const i = Math.max(1, steps.findIndex(([at]) => at >= h)), [a, from] = steps[i - 1], [b, to] = steps[i], k = (h - a) / (b - a);
+  return `rgb(${from.map((c, n) => Math.round(c + (to[n] - c) * k)).join(' ')})`;
+};
+const stops = (sign: number) => heights.slice(0, SPAN + 1).map((h, i) => ({ at: `${((i / SPAN) * 100).toFixed(1)}%`, tint: tint(h * sign) })).filter((_, i) => i % 2 === 0);
+const arc = (sign: number) => heights.slice(0, SPAN + 1).map((h, i) => `${i ? 'L' : 'M'}${i} ${(90 - h * sign).toFixed(0)}`).join('');
+const poles = [{ id: 'north', name: 'North pole', sign: 1 }, { id: 'south', name: 'South pole', sign: -1 }];
+const turns = [1923.9, 1966.1, 2007.9, 2050.1];
+const left = (y: number) => `left:${(((y - .5 - FIRST) / SPAN) * 100).toFixed(2)}%`;
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat poles" id="tipped" data-p="0.17">
+  <div class="copy">
+    <h2>Knocked over</h2>
+    <p>Uranus is tipped over by 98°, so it rolls along its orbit like a ball. A year here lasts 84 of ours, and at each pole that whole year is a single day: about 42 years of light, then 42 of darkness.</p>
+  </div>
+  <figure data-poles={heights.join(' ')}>
+    <div class="poles-sky">
+      {poles.map((p) => (
+        <div class={`poles-band poles-${p.id}`}>
+          <svg viewBox={`0 0 ${SPAN} 90`} preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id={`sky-${p.id}`}>{stops(p.sign).map((s) => <stop offset={s.at} stop-color={s.tint} />)}</linearGradient></defs>
+            <rect width={SPAN} height="90" fill={`url(#sky-${p.id})`} />
+            <path d={arc(p.sign)} />
+          </svg>
+          <p>{p.name}</p>
+          {p.id === 'south' && <span class="poles-note" style={left(1986.07)}>Voyager 2</span>}
+        </div>
+      ))}
+    </div>
+    <div class="poles-years" aria-hidden="true">{turns.map((y) => <span style={left(y)}>{Math.floor(y)}</span>)}</div>
+    <div class="poles-says">
+      <p><b>North pole, 1986.</b> The middle of a night that began in January 1966 and would end in December 2007.</p>
+      <p><b>South pole, 1986.</b> The middle of the day. Voyager 2 flew past then, and saw only the southern half in sunlight.</p>
+    </div>
+    <figcaption><b data-k="model">A drawing, worked out from measurements.</b> The line is the height of the Sun above the horizon at each pole, from <a href="https://ssd.jpl.nasa.gov/horizons/" rel="noopener">JPL Horizons</a>. The colours of the sky are ours. North here is the pole on the north side of the Solar System, the rule astronomers agreed on. Some books and older papers name the poles the other way round. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <p class="poles-why">The usual explanation for the tilt is that something the size of the Earth or bigger hit Uranus while the planets were still forming.</p>
+  <GoOn world="uranus" name="Uranus" lesson="seasons" pad />
+</section>
+<script is:inline src="/pole-day.js" defer></script>

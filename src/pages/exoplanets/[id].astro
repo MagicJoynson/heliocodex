@@ -6,8 +6,11 @@ import { EXOPLANETS, LIVE_FLIGHTS } from '../../data/exoplanets';
 import { allLessons } from '../../lib/v2/margin/content';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { lightYearsAway } from '../../lib/scale';
-import { sheet, head } from '../../lib/record';
+import { shortSheet, head } from '../../lib/record';
 import { recordLd } from '../../lib/site';
+import sooner from '../../styles/story-sooner.css?inline';
+import TheirSky from '../../components/TheirSky.astro';
+import { theirSky } from '../../lib/their-sky';
 import '../../styles/record.css';
 import WhereNext from '../../components/WhereNext.astro';
 import { EXO_GROUPS } from '../../data/exoplanet-groups';
@@ -35,19 +38,23 @@ const next = [
   ...(host ? [{ href: `/stars/${host.slug}`, label: 'Its star', name: host.name, line: `The star ${p.name} goes round, in ${p.constellation}.` }] : []),
   ...fellows.map((x) => ({ href: `/exoplanets/${x.id}`, label: group!.title, name: x.name, line: x.lead, img: x.picture.src })),
 ];
+// the part that the drawing of its sky stands in, where there is one
+const stood = theirSky(p.id) ? p.sections.findIndex((s) => s.title === 'If you stood there') : -1;
+if (theirSky(p.id) && stood < 1) throw new Error(`${p.id} has a sky to draw and no part for it`);
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 ---
 <Reading jsonld={recordLd({ path: `/exoplanets/${p.id}`, name: p.name, description: p.summary, kind: 'Planet round another star', trail: crumbs })} title={`${p.name}: a planet round another star`} path={`/exoplanets/${p.id}`} description={p.summary}>
+  <style is:inline set:html={sooner}></style>
   <article class="rec deep-record exo-record">
     <Fragment set:html={headHtml} />
-    <section class="rec-top" id="data">
+    <section class="rec-top short" id="data">
       <figure class="rec-pic">
         <img src={p.picture.src} alt={p.picture.alt} width={p.picture.width} height={p.picture.height} />
         <figcaption set:html={p.picture.caption} />
         {live(p.go) && <p class="exo-fly"><a href={`/explore?go=${p.go}`}>Fly to {p.name} in 3D</a></p>}
       </figure>
       <div>
-        <Fragment set:html={sheet(p.cells)} />
+        <Fragment set:html={shortSheet(p.cells)} />
         {p.gap && <p class="exo-gap">{p.gap}</p>}
         <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.{p.catalogue && ` ${p.catalogue}`}</p>
         <p class="rec-go" id="lessons">
@@ -57,12 +64,13 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
     </section>
     {p.sections.map((c, i) => (
       <Fragment>
-        <section class="row" id={slug(c.title)}>
+        <section class:list={['row', { 'wide has-sky': i === stood }]} id={slug(c.title)}>
           <div class="hang"><h2>{c.title}</h2></div>
+          {i === stood && <TheirSky id={p.id} star={p.star} name={p.name} />}
           <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
         </section>
         {i === 0 && far && <ScaleRail name={p.name} size={far.size} km={far.km} />}
-        {p.row && i === 1 && (
+        {p.row && i === (stood === 1 ? 2 : 1) && (
           <section class="row" id="to-scale">
             <div class="hang"><h2>To scale</h2></div>
             <div class="prose">
@@ -118,20 +126,20 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 <style>
   .exo-gap { font: 400 1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
   .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
-  .exo-scale { margin: 0; --u: min(2.1rem, 9vw); } /* the drawing grows with the text only while it fits */
-  .exo-scale .pair { display: flex; align-items: flex-end; gap: 1rem; }
+  .exo-scale { margin: 0; --u: min(2.1rem, 8.6vw); } /* the drawing grows with the text only while it fits */
+  .exo-scale .pair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
   .exo-scale .seven { display: flex; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
   .exo-scale .seven li { margin: 0; padding: 0; }
   .exo-scale .seven li::before { content: none; }
-  .exo-scale .one { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: 2.5rem; min-height: 2.75rem; justify-content: flex-end; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.2 var(--r-serif); }
+  .exo-scale .one { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: min(2.5rem, 11vw); min-height: 2.75rem; justify-content: flex-end; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.2 var(--r-serif); }
   .exo-scale a.one { color: var(--accent); }
   .exo-scale .disc { display: block; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px solid var(--ink-soft); }
   .exo-scale .disc.this { background: var(--accent); border-color: var(--accent); }
   .exo-scale .disc.earth { background: var(--ink-soft); }
-  .exo-scale.giant { --u: min(3rem, 13vw); }
+  .exo-scale.giant { --u: min(3rem, 20.8vw); }
   .exo-scale .range { display: flex; align-items: center; justify-content: center; width: calc(var(--r) * var(--u)); height: calc(var(--r) * var(--u)); border-radius: 50%; border: 1px dashed var(--accent); }
   .exo-scale figcaption { margin-top: 1rem; }
-  .exo-scale.small-world { --u: min(3rem, 13vw); }
+  .exo-scale.small-world { --u: min(3rem, 20.8vw); }
   .exo-record .rec-go a { line-height: 1.8; }
   .exo-k { font: 400 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 .6rem; }
   .exo-fly { margin: 1rem 0 0; }

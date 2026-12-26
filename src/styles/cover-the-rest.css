@@ -1,0 +1,35 @@
+/* A sunspot with the rest of the Sun covered up (src/components/worlds/CoverTheRest.astro, public/cover-the-rest.js). Written into that page only. */
+main .beat.spot { scroll-margin-top: 40px; display: grid; grid-template-columns: minmax(20rem, 1fr) min(54%, max(30rem, calc(100svh - 11rem))); align-items: center; justify-items: stretch; gap: 0 4vw; min-height: 0; padding: clamp(1.4rem, 3svh, 3rem) var(--pad); background: #000; }
+main .beat.spot .copy { max-width: 34rem; margin: 0; justify-self: end; width: 100%; }
+.spot .copy::before { display: none; }
+.spot .copy h2 { margin: 0 0 1rem; }
+main .beat.spot figure { margin: 0; }
+.spot-sun { position: relative; overflow: hidden; aspect-ratio: 1; background: #000; }
+.spot-sun :is(img, svg) { position: absolute; display: block; height: auto; }
+.spot-sun picture img, .spot-sun svg { inset: 0; width: 100%; height: 100%; }
+.spot-own { opacity: 0; max-width: none; }
+.spot-cover { fill: #000; } .spot-glow { opacity: 0; } .spot:not(.spot-on) .spot-cover { display: none; }
+.spot-row { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.4rem; margin: 1.6rem 0 1rem; }
+.spot-row button { min-width: 11.5rem; min-height: 46px; padding: 0 1.2rem; font: 400 1.05rem/1.2 var(--text); color: #1a0d04; background: #ffcf8a; border: 0; border-radius: 3px; cursor: pointer; }
+.spot-row input { flex: 1 1 8rem; min-width: 7rem; height: 44px; margin: 0; accent-color: #ffcf8a; }
+.spot-row :is(button, input):focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.spot-on .spot-says { min-height: 4.6em; }
+main .beat.spot .spot-care { margin: .6rem 0 0; padding-left: .9rem; border-left: 3px solid #ffb347; color: var(--ink); }
+main .beat.spot figcaption { margin: .7rem 0 0; background: none; text-shadow: none; font: 400 1rem/1.5 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+@media (max-width: 62em) and (orientation: portrait), (max-width: 47.5em) {
+  main .beat.spot { grid-template-columns: 1fr; gap: 1rem; padding-inline: 0; }
+  main .beat.spot .copy { display: contents; }
+  main .beat.spot .copy > *, main .beat.spot figcaption { margin-inline: var(--pad); }
+  .spot .copy h2 { margin-block: 0; } .spot .copy > p { margin-block: 0; }
+  main .beat.spot figure { display: contents; }
+  main .beat.spot > p { padding-inline: var(--pad) !important; }
+  .spot-sun { order: 1; width: min(100%, 80svh); justify-self: center; } .spot-row { order: 2; margin-block: 0; } .spot-says { order: 3; } main .beat.spot .spot-care { order: 4; margin-block: 0; } main .beat.spot figcaption { order: 5; margin-block: 0; }
+}
+@media print {
+  main .beat.spot { display: block; background: none; }
+  .spot-row, .spot-sun svg { display: none; }
+  .spot-sun { width: 10cm; break-inside: avoid; } .spot-sun picture { break-inside: avoid; }
+  .spot-own { opacity: 0 !important; }
+}
+/* a contrast theme repaints the buttons, so give them an edge */
+@media (forced-colors: active) { .spot-row button { border: 1px solid ButtonText; } }
