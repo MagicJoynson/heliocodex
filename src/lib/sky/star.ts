@@ -232,13 +232,20 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
         : '';
   // a few stars have a published temperature that colour gets wrong (the coolest stars, and Mira, which changes): their own record wins
   const measuredT = (TEMPERATURES as unknown as Record<string, { value: string; unit: string; note: string; by: string; url: string }>)[star.slug];
-  const tempCell: Cell | null = measuredT
+  const kelvinCell: Cell | null = measuredT
     ? { key: 'temperature', label: 'Temperature', value: measuredT.value, unit: measuredT.unit, note: measuredT.note }
     : byType
     ? { key: 'temperature', label: 'Temperature', value: nf(typeK), unit: 'K, roughly', note: `At the surface, from its spectral type. The Sun’s is 5,772 K.` }
     : hasColour
       ? { key: 'temperature', label: 'Temperature', value: star.bv < -0.05 ? `Over ${nf(Math.floor(kelvin / 1000) * 1000)}` : nf(kelvin), unit: 'K, roughly', note: 'At the surface, from its colour. The Sun’s is 5,772 K.' }
       : null;
+  // on the card Celsius comes first, with kelvin after it
+  const tempCell: Cell | null = kelvinCell && {
+    ...kelvinCell,
+    note: kelvinCell.note?.replace('The Sun’s is 5,772 K.', 'The Sun’s is 5,500 °C (5,772 K).'),
+    value: `${kelvinCell.value.replace(/[\d,]+/, (k) => nf(Math.round((Number(k.replace(/,/g, '')) - 273.15) / 100) * 100))} °C`,
+    unit: kelvinCell.unit!.replace(/^K/, `(${kelvinCell.value.replace(/^[^\d]*/, '')} K)`),
+  };
   // its true size: the angle it fills in our sky, measured or estimated, times its distance (Sun = 1,391,400 km across)
   const ang = star.proper && star.hd ? SIZE[String(star.hd)] : undefined;
   const suns = ang ? sunsAcross(ang[0], star.distPc) : 0;
