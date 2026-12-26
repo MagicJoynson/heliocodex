@@ -186,6 +186,7 @@ export function mountMargin(engine: Engine): void {
     ];
     if (asked) kids.splice(0, 0, el('p', { class: 'm-drawn' }, el('b', null, `${asked.name}. `), `${asked.planets === 1 ? 'One known planet' : `${asked.planets} known planets`}, ${Math.round(asked.ly).toLocaleString('en-GB')} light years from the Sun. From `, el('a', { href: 'https://exoplanet.eu', target: '_blank', rel: 'noopener' }, 'exoplanet.eu'), '.'));
     if (meet?.[3] !== undefined) kids.push(el('p', { class: 'm-drawn' }, `${meet[0]} is one of the Pleiades and is drawn at the cluster’s distance, measured by radio telescopes (Melis and others, 2014). Its direction is measured; its depth within the cluster is drawn. The catalogue gives this star alone ${Math.round(meet[3])} light years, measured by the Hipparcos satellite.`));
+    if (got.subject === 'local-group') kids.push(el('p', { class: 'm-drawn' }, 'Andromeda, Triangulum and the Magellanic Clouds are photographs, changed by us: Andromeda from KPNO/NOIRLab/NSF/AURA/Adam Block, the other three from ESO, all CC BY 4.0. Their thickness, their far sides, how they look from other angles and the faint galaxies behind them are our drawing. Rings mark galaxies too faint to see.'));
     if (standIn) kids.push(el('p', { class: 'm-drawn' }, `The colours are ${theName(got.subject)}'s own, from orbiting cameras. The hills and valleys under you are generated for now, not measured, so they will not match the real map.`));
     if (b) {
       kids.push(el('p', { class: 'm-what' }, whatIs(b)));

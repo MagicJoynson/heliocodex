@@ -2,7 +2,7 @@
 title: "Licences and credits"
 description: "Who owns what on Heliocodex, the licences behind every picture, map, catalogue, font and tool we use, and how to reuse our work or tell us about a problem."
 lead: "Heliocodex stands on other people's work, most of it given freely to the public by NASA and by astronomers who put their catalogues online. This page says whose each part is, on what terms it is shared and what you may do with it."
-updated: 2026-12-25
+updated: 2026-12-26
 ---
 
 <div class="short-version">
@@ -123,6 +123,7 @@ We read the licences of Solar System Scope, exoplanet.eu, the Sloan survey, d3-c
 | The 8,900 or so bright stars behind each planet scene | [HYG star database, version 4.4](https://codeberg.org/astronexus/hyg) (David Nash), stars of magnitude 6.5 or brighter | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Our file made from it is shared under the same licence. |
 | Twenty-six well-known galaxies near us, each value cited individually | [McConnachie 2012](https://doi.org/10.1088/0004-6256/144/1/4), Astronomical Journal 144, 4 | Published scientific data, cited as the paper asks |
 | Distances to the Pleiades and the Orion Nebula | Melis et al. 2014, *Science* 345, 1029 (Pleiades, 136.2 parsecs); Kounkel et al. 2017, GOBELINS survey, arXiv 1609.04041 (Orion Nebula Cluster, 388 parsecs) | Two individual cited values, one per place, credited to the authors. No table or text is copied. |
+| Andromeda, Triangulum and the two Magellanic Clouds in the 3D view | KPNO/NOIRLab/NSF/AURA/Adam Block (noirlab.edu/public/images/noao-m31fsqblock); ESO (eso.org/public/images/eso1424a); ESO/VMC Survey (eso1914a); ESO/VISTA VMC (eso1714a) | CC BY 4.0. Changed: cut out, stars and neighbouring galaxies removed, softened or sharpened, laid on a tilted disc, reduced in size. |
 | Blue dust round the Pleiades in the 3D view | NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, noirlab.edu/public/images/noao-m45 | CC BY 4.0. Changed: stars and telescope spikes removed, softened, reduced in size. |
 | About 42,000 galaxies in the cosmic web | The [Sloan Digital Sky Survey](https://www.sdss.org/), Data Release 18 (one galaxy in fifteen of the clean galaxy spectra) | Public domain. SDSS states that "All SDSS data released in our public data releases are considered in the public domain" ([image and data use policy](https://www.sdss.org/collaboration/image-use-policy/)). Credited to the Sloan Digital Sky Survey. |
 | The oldest light, the map of the cosmic microwave background | The [WMAP nine-year map](https://lambda.gsfc.nasa.gov/product/wmap/dr5/ilc_map_get.html), NASA / WMAP Science Team | [NASA's science data licence](https://science.data.nasa.gov/about/license): data from a NASA-led mission, unless marked otherwise, is licensed as [Creative Commons Zero](https://creativecommons.org/publicdomain/zero/1.0/) |
@@ -227,6 +228,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **26 December 2026.** The photographs of four nearby galaxies are now also used in the 3D view.
 - **25 December 2026, night.** Added the readings of the first gravitational wave and the star places of the 1919 eclipse, for two drawings on the page of discoveries.
 - **25 December 2026, night.** Added the pictures from the Rubin Observatory and Gaia on the telescope pages.
 - **25 December 2026, night.** The Milky Way behind the stars in the 3D view is now made from the ESO/S. Brunier panorama, not from Solar System Scope’s star map. The pages for the planets and the Sun no longer draw a glow behind the stars.
