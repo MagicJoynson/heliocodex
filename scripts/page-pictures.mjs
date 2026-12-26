@@ -62,7 +62,7 @@ for (const [url, src] of Object.entries(big)) {
     let card = '';
     if (meta.width > 640 && meta.height) {
       card = src.replace(/\.\w+$/, '-card.webp');
-      await sharp(file).resize(528, 528, { fit: 'cover' }).webp({ quality: 80 }).toFile(join(dist, card));
+      await sharp(file).resize(528, 528, { fit: 'cover' }).webp({ quality: 72 }).toFile(join(dist, card));
     }
     cut.set(src, card);
   }
