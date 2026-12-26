@@ -346,7 +346,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const C0 = vec3(...PLEIADES_DIR).mul(PLEIADES_PC);
     const member = from >= 0 ? float(1).sub(smoothstep(4.2, 4.6, length(P.xyz.sub(C0)))) : float(0);
     const there = float(1).sub(smoothstep(10, 30, length(camPc.sub(C0))));
-    const m = mix(seen, home.sub(2.85).mul(1.7).sub(0.6).clamp(-0.6, 7.5), member.mul(there));
+    const m = mix(seen, home.sub(2.85).sub(0.6).clamp(-0.6, 3.3), member.mul(there));
     const b = exp2(float(0.5).sub(m).mul(0.4 * 3.321928));
     // the light is shown on a gentler scale than it arrives, as the eye takes it in: every step brighter in the catalogue
     // is still brighter here, but middling stars are easy to see and the few bright ones stand out. The faint ones the eye
@@ -361,8 +361,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // there the faint ones are drawn a little wider and softer
     const few = devicePixelRatio < 1.5;
     // (in the Pleiades the dot grows with that brightness too, so Alcyone is plainly first, then Atlas and Electra)
-    const rank = float(5.2).sub(home).div(2.35).clamp(0, 1);
-    const grow = mix(float(1), rank.mul(rank).mul(2).add(0.75), member.mul(there));
+    const rank = float(6).sub(home).div(3.15).clamp(0, 1);
+    const grow = mix(float(1), rank.mul(rank).mul(rank).mul(1.7).add(1), member.mul(there));
     const wide = float(few ? 4.2 : 3.2).add(full.mul(5)).add(bright.mul(bright).mul(17)).mul(grow); // the sprite's width, css pixels
     mat.sizeNode = wide.mul(pxr);
     const f = varying(full), g = varying(bright), w = varying(wide);
@@ -1010,6 +1010,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.display = '';
     ledN++;
   }
+  /** whether this catalogue star is one of the Pleiades' and you are there among them */
+  const atCluster = (i: number) => {
+    if (!starF) return false;
+    const C = PLEIADES_DIR.map((v) => v * PLEIADES_PC), c = camPc.value;
+    return Math.hypot(c.x - C[0], c.y - C[1], c.z - C[2]) < 20 && Math.hypot(starF[i * 5] - C[0], starF[i * 5 + 1] - C[1], starF[i * 5 + 2] - C[2]) < 4.4;
+  };
   /** `off` sets the name to one side of its place (pixels), joined to it by a thin line; a negative first value puts it on the left */
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
     if (alpha <= 0.02 || shown >= 28) return false;
@@ -1072,10 +1078,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     el.style.padding = fig ? (go ? '7px 8px' : '0') : flip ? (go ? `7px ${12 + air}px 7px 8px` : `0 ${12 + air}px 0 0`) : (go ? `7px 8px 7px ${12 + air}px` : `0 0 0 ${12 + air}px`);
     el.style.display = '';
     const ink = fig ? 'rgba(160,185,215,.7)' : kind === 'host' ? '#ffd294' : kind === 'cluster' || kind === 'group' ? 'rgba(244,240,231,.96)' : 'rgba(236,231,220,.72)';
-    const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}`;
+    // beside the Pleiades every named member shows as a star, so none wants a ring
+    const seen = go.startsWith('star:') && atCluster(Number(go.slice(5)));
+    const sig = `${kind}|${flip ? 1 : 0}|${set || nudge ? 1 : 0}|${seen ? 1 : 0}`;
     if (el.dataset.sig !== sig) {
       // a constellation is an area, not a point: no ring, and a cooler, spaced-out name
-      el.style.backgroundImage = fig || kind === 'belt' ? 'none' : flip ? ringBgR : ringBg;
+      el.style.backgroundImage = fig || kind === 'belt' || seen ? 'none' : flip ? ringBgR : ringBg;
       el.style.backgroundSize = set || nudge ? '0 0' : '';
       // names among the survey's galaxies lie over bright threads: fuller ink and a darker edge, so they still read
       const web = kind === 'cluster' || kind === 'group';
