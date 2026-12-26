@@ -1879,7 +1879,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         // a moon is swung round well inside its distance from its planet, so the planet is never flown through or past close
         const swingAt = host ? Math.min(endDist * 40, len(sub(tg, posOf(host))) * 0.4) : undefined;
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
-        flight.startCruise({ swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist, endDir, secs });
+        // (on a wide screen Juno is turned a little, and stood a little further off, so that its upper wing clears the words at the top)
+        const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: 0.27 } : {};
+        flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist: 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();
