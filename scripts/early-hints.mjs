@@ -32,8 +32,12 @@ for (const page of readdirSync(dist, { recursive: true }).filter((f) => f.endsWi
   const picture = main && !/<picture\b(?:(?!<\/picture>)[\s\S])*$/.test(body.slice(0, body.indexOf(main)))
     ? [`<link rel="preload" as="image" href="${attr(main, 'src')}"${attr(main, 'srcset') ? ` imagesrcset="${attr(main, 'srcset')}" imagesizes="${attr(main, 'sizes') ?? '100vw'}"` : ''} fetchpriority="high">`]
     : [];
-  const hints = [...moved, ...styles, ...scripts, ...picture].join('');
-  if (!hints) continue;
+  const named = [...new Set([...moved, ...styles, ...scripts, ...picture])].join('');
+  if (!named) continue;
+  // the viewport goes ahead with them: read before it, a picture's sizes are worked out for a desktop-wide window and a phone fetches the biggest copy
+  const viewport = /<meta name="viewport"[^>]*>/.exec(head)?.[0] ?? '';
+  head = head.replace(viewport, '');
+  const hints = viewport + named;
   const at = head.indexOf(POLICY);
   html = head.slice(0, at) + hints + head.slice(at) + body;
   writeFileSync(path, html);
