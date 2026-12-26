@@ -22,6 +22,8 @@ import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
  * - the oldest light: the WMAP nine-year map, on a sphere 14.1 Gpc (46 billion light years) away.
  */
 
+import { pleiadesOff, PLEIADES_PC, PLEIADES_REACH } from '../../sky/pleiades';
+
 export const PC = 3.0856775814913673e16; // metres
 
 // typed handles on per-point data and on values passed from the vertex stage to the pixel stage
@@ -436,15 +438,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
    * fainter ones fill a ball 2.85 pc in radius, the reach of the stars gathered here. Brightness from the Sun is unchanged
    */
   const gatherPleiades = (f: Float32Array, from: number) => {
-    const c = radecToEngine(56.75, 24.12), REACH = THREE.MathUtils.degToRad(1.2);
     for (let i = from; i < f.length / 5; i++) {
       const o = i * 5, x = f[o], y = f[o + 1], z = f[o + 2], d = Math.hypot(x, y, z);
-      if (d < 95 || d > 150) continue;
-      const off = Math.acos(Math.min(1, (x * c[0] + y * c[1] + z * c[2]) / d));
-      if (off > REACH) continue;
+      const off = pleiadesOff(x, y, z);
+      if (off === null) continue;
       const u = (((Math.imul(i + 1, 0x9e3779b1) >>> 8) & 0xffff) / 0xffff) * 2 - 1; // the same on every visit
       const bright = f[o + 3] + 5 * Math.log10(d / 10) < 6;
-      const at = 136.2 + u * (bright ? 0.6 : 2.85 * Math.sqrt(Math.max(0.15, 1 - (off / REACH) ** 2)));
+      const at = PLEIADES_PC + u * (bright ? 0.6 : 2.85 * Math.sqrt(Math.max(0.15, 1 - (off / PLEIADES_REACH) ** 2)));
       const k = at / d;
       f[o] = x * k; f[o + 1] = y * k; f[o + 2] = z * k; f[o + 3] -= 5 * Math.log10(k);
     }

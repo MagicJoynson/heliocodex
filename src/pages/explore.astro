@@ -536,9 +536,10 @@ import { groups } from '../lib/nav';
       let focusId = '';
       let besideDisc = false; // a star is drawn as a disc beside you, so the path ends in its name however far out it is
       let starLy: Record<string, number | undefined> = {};
-      fetch('/v2/margin.json').then((r) => r.json()).then((j: { stars?: Record<string, [string, string, number?]> }) => { for (const [i, v] of Object.entries(j.stars ?? {})) starLy[`star:${i}`] = v[2]; }).catch(() => {});
+      const inCluster = new Set<string>(); // drawn at its cluster's distance, a few light years about it
+      fetch('/v2/margin.json').then((r) => r.json()).then((j: { stars?: Record<string, [string, string, number?, number?]> }) => { for (const [i, v] of Object.entries(j.stars ?? {})) { starLy[`star:${i}`] = v[2]; if (v[3] !== undefined) inCluster.add(`star:${i}`); } }).catch(() => {});
       /** metres from the Sun as shown: snapped to the cited figure when beside the star in focus */
-      const shown = (m: number) => { const c = starLy[focusId]; return c !== undefined && Math.abs(m / LY - c) < 0.06 ? c * LY : m; };
+      const shown = (m: number) => { const c = starLy[focusId]; return c !== undefined && Math.abs(m / LY - c) < (inCluster.has(focusId) ? 10 : 0.06) ? c * LY : m; };
       const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       // where a line is set in capitals, a planet's letter stays small: a capital B would mean a second star
       const cased = (el: HTMLElement, text: string) => {
@@ -1231,7 +1232,7 @@ import { groups } from '../lib/nav';
         ['solar-system', 'The whole Solar System', 'The planets, out to Neptune. Neptune is 30 times further from the Sun than we are. Sunlight takes about four hours to reach it.'],
         ['oort-cloud', 'The Oort cloud', 'About 100,000 times the Earth’s distance from the Sun. Light takes about a year and a half to get here. Comets are thought to wait in a huge shell out at this distance. Nobody has seen it.'],
         ['neighbourhood', 'Our neighbouring stars', 'Now the stars, each at its measured distance. The nearest, Proxima Centauri, is 4.25 light years from the Sun, so its light is over four years old.'],
-        ['pleiades', 'The Pleiades', 'A young cluster of stars, about 440 light years away, born together and still travelling together. The distance shown is to the Sun, from a point about 20 light years short of the cluster.'],
+        ['pleiades', 'The Pleiades', 'A young cluster of stars, about 444 light years away, born together and still travelling together. The distance shown is to the Sun, from a point about 20 light years short of the cluster.'],
         ['orion-nebula', 'The Orion Nebula', 'A cloud of gas where new stars are forming now. It is the middle of the sword, below the three stars of Orion’s belt. The cloud is a Hubble photograph, laid flat here at the nebula’s measured distance, so it has no depth. The stars around it are the catalogue’s.'],
         ['milky-way', 'The Milky Way', 'Our galaxy: roughly a hundred thousand light years across, with between 100 and 400 billion stars. The Sun is one of them.'],
         ['local-group', 'The Local Group', 'The galaxy’s neighbours. The great spiral Andromeda is about 2.5 million light years away, and is the furthest thing most people can see without a telescope.'],

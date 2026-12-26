@@ -24,7 +24,7 @@
   a img, li img { max-height: 60mm !important; }
   p, li { orphans: 3; widows: 3; }
   /* photographs and their credits stay together; so do list items and cards with a picture */
-  .onward, figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
+  .onward, .l-rest > section:last-child, figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
   /* the lesson's story photographs, drawn from the canvas by the page (LessonStory.astro) */
   .print-figs { display: block !important; margin: 0 0 5mm; }
   .print-figs:empty { display: none !important; }
