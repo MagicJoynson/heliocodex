@@ -1727,11 +1727,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const gc = ga ? scale(ga.p, PC) : null;
       // a star: stop on the side facing home, where it shows as a disc of its true size beside the Sun at the same scale
       const size = sp ? lookOf(starAim) : null;
-      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC * Math.max(1, 0.56 / camera.aspect), dir: () => {
-        // as tilted as it is seen from the Earth; on a tall narrow screen from a little more above, so that it stands taller
-        const home = norm(scale(gc, -1)), up = camera.aspect < 0.8 && ga.face ? 0.3 : 0;
-        return norm(add(scale(home, 1 - up), scale(ga.face ?? home, up)));
-      } } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
+      // (a tall screen shows Andromeda as we see it from the Earth, its long axis laid from corner to corner)
+      const corner = id === 'galaxy:Andromeda' && camera.aspect < 0.8;
+      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC * (corner ? 0.86 : Math.max(1, 0.56 / camera.aspect)), dir: () => norm(scale(gc, -1)) } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
       if (systems.has(id)) {
         const star = systems.starOf(id)!, isStar = star.id === id;
@@ -1783,8 +1781,16 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const to: Focus = len(c) < 1 ? sunFocus : size ? { centre: () => c, radius: size.radius, hold: size.radius } : { centre: () => c, radius: 0 };
         const endDir = P.dir();
         // a galaxy is not circled: you stay where its photograph is good. Andromeda sways from our own angle to edge on and back
-        const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face ? edgeOn(endDir, ga.face) * (camera.aspect < 0.8 ? 0.45 : 1) : 0; // a tall screen keeps to less of the swing: the whole disc would not fit across it
-        flight.startCruise({ to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway });
+        const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
+        let roll: number | undefined;
+        if (corner && ga?.long) {
+          const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
+          // how far the long axis rises from level, and the turn that lays it along the nearer diagonal
+          let at = Math.atan2(vdot(ga.long, up), vdot(ga.long, right));
+          at -= Math.PI * Math.round(at / Math.PI);
+          roll = at - (at < 0 ? -1 : 1) * Math.atan(1 / camera.aspect);
+        }
+        flight.startCruise({ to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;

@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { canHide, onDisc, type Disc } from './hidden';
-import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, attribute } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, attribute, normalize } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
 /**
@@ -708,7 +708,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         // a knot or two brighter among them, as star clouds are
         const knot = R.next() < 0.03 ? 4 : 1;
         put(pos, u, v, R.gauss() * half * 0.015, half * 0.0055);
-        col.push(px[o] / 255, px[o + 1] / 255, px[o + 2] / 255, 0.085 * knot);
+        // their colour a little deeper and warmer than the pixel's: added one on another they would wash out to grey
+        const r = px[o] / 255, gr = px[o + 1] / 255, bl = px[o + 2] / 255, mid = (r + gr + bl) / 3, deep = (v: number) => Math.max(0, mid + (v - mid) * 1.8);
+        col.push(deep(r) * 1.04, deep(gr) * 0.9, deep(bl) * 0.96, 0.085 * knot);
       }
       // dust: where the picture is darker than the ring round it
       for (let tries = 0; tries < 160_000 && dark.length < 4 * 11_000; tries++) {
@@ -735,7 +737,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   // ---- beside those four, a few far galaxies behind: drawn, not a survey, so that the black is not empty. Each a tiny soft
   // oval at its own angle, fixed on the sky all round
-  const farGain = u1(0);
+  const farGain = u1(0), companions = [uniform(new THREE.Vector3(0, -1, 0)), uniform(new THREE.Vector3(0, -1, 0))];
   {
     const R = rng(907), n = 260, pos = new Float32Array(n * 12), at = new Float32Array(n * 8), col = new Float32Array(n * 12), idx: number[] = [];
     for (let i = 0; i < n; i++) {
@@ -761,7 +763,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const q = attribute<'vec2'>('across', 'vec2'), r2 = dot(q, q);
     const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
     mat.positionNode = positionGeometry.mul(float(FAR));
-    mat.colorNode = vec4(attribute<'vec3'>('tint', 'vec3').mul(exp(r2.mul(-4.5))).mul(max(float(1).sub(r2), float(0))).mul(farGain), 1);
+    const away = (u: (typeof companions)[number]) => smoothstep(float(0.99), float(0.996), dot(normalize(positionGeometry), u)).oneMinus(); // none within 5° of it
+    mat.colorNode = vec4(attribute<'vec3'>('tint', 'vec3').mul(exp(r2.mul(-4.5))).mul(max(float(1).sub(r2), float(0))).mul(farGain).mul(away(companions[0])).mul(away(companions[1])), 1);
     const mesh = new THREE.Mesh(geo, mat);
     mesh.frustumCulled = false;
     mesh.renderOrder = -14;
@@ -1214,15 +1217,18 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const r: V3 = [x.g.p[0] - c[0], x.g.p[1] - c[1], x.g.p[2] - c[2]], d = len(r), to = norm(r);
       beside ||= d < 200_000;
       // how far the view has left our own angle on it, and how nearly edge on it is
-      const off = 1 - smooth(0.72, 0.975, vdot(to, x.home)), face = smooth(0.05, 0.36, Math.abs(vdot(to, x.normal)));
-      x.flat.value = lgGain.value * face * (1 - 0.3 * off);
+      const off = 1 - smooth(0.55, 0.99, vdot(to, x.home)), face = smooth(0.02, 0.55, Math.abs(vdot(to, x.normal)));
+      // (lifted on a phone, where the faint outer arms would be lost in daylight on a small screen)
+      x.flat.value = lgGain.value * face * (1 - 0.3 * off) * (view.widthPx < 600 ? 1.6 : 1);
       x.soft.value = 3.2 * off;
-      x.light.value = lgGain.value * (0.16 + 1.35 * off);
+      x.light.value = lgGain.value * (0.16 + 0.9 * off);
       x.dust.value = lgGain.value * off;
       x.glow?.(r);
-      if (view.widthPx >= 900 && d < 250_000) x.sharpen?.();
+      if (view.widthPx * (globalThis.devicePixelRatio || 1) >= 900 && d < 250_000) x.sharpen?.();
     }
     farGain.value = beside ? lgGain.value : 0;
+    // and none sits close beside one of the two companions that are named, or it would pass for a third
+    companions.forEach((u, i) => { const g = lg.find((x) => x.name === ['M32', 'NGC 205'][i]); if (g) u.value.set(...norm([g.p[0] - c[0], g.p[1] - c[1], g.p[2] - c[2]])); });
     unplacedGain.value = 1 - smooth(0.05, 0.5, dS);
     // the oldest light shows only from far outside everything else
     // on the pull back it first glows faintly all round us, and comes up in full once the camera has passed out through it
@@ -1411,10 +1417,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   /** how far out to stand from each, in parsecs, for its disc to fill a good part of the picture */
   const STANDS: Record<string, number> = { Andromeda: 60_000, Triangulum: 26_000, LMC: 15_000, SMC: 12_000 };
-  const galaxyAt = (name: string): { p: V3; stand: number; label: string; face?: V3 } | null => {
+  const galaxyAt = (name: string): { p: V3; stand: number; label: string; face?: V3; long?: V3 } | null => {
     const g = lg.find((x) => x.name === name);
-    const n = galDiscs.find((x) => x.g === g)?.normal; // its own face, the side towards us
-    return g ? { p: g.p, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
+    const disc = galDiscs.find((x) => x.g === g), n = disc?.normal; // its own face, the side towards us
+    return g ? { p: g.p, long: disc?.ex, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);

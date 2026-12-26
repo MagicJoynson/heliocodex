@@ -52,6 +52,8 @@ export interface Cruise {
   swingAt?: number;
   /** once there, never circle on by itself: sway slowly to this far round (radians, about the ecliptic pole) and back; 0 stays still */
   sway?: number;
+  /** turn the view about the line of sight as you arrive, radians; undone by the first touch of the controls */
+  roll?: number;
   /** the planet the place goes round, so that the way there never passes through it */
   host?: Focus;
   /** the planet of the moon being left, if it is one: the way out goes round it too */
@@ -120,6 +122,8 @@ export function createFlight(canvas: HTMLElement) {
   let mode: 'idle' | 'orbit' | 'cruise' | 'free' = 'idle';
   let drift = 0, driftPhase = 0;
   let sway: { az: number; t: number; at: number; over: boolean } | null = null; // see Cruise.sway
+  let roll = 0; // see Cruise.roll
+  const rollBy = (axis: V3, by: number) => { if (by) q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis), by)); };
   let speedMul = 1;
   let gear = 0; // 0 local, 1..GEARS.length the fixed speeds
   let onGear: ((g: number) => void) | null = null;
@@ -514,6 +518,7 @@ export function createFlight(canvas: HTMLElement) {
         if (wall > 1e-4) cruiseVel = [(p[0] - pos[0]) / wall, (p[1] - pos[1]) / wall, (p[2] - pos[2]) / wall];
         pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
         lookAlong(scale(at.dir, -1), UP);
+        rollBy(at.dir, roll * smooth(0.55, 1, u));
         if (cr.t >= cr.total || u >= 1) {
           focus = cr.to; dir = at.dir; dist = distGoal = at.d; cr = null; mode = 'orbit';
         }
@@ -606,6 +611,11 @@ export function createFlight(canvas: HTMLElement) {
       const p = add(focus.centre(), scale(dir, dist));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
       lookAlong(scale(dir, -1), UP);
+      if (roll) {
+        if (sway?.over) roll *= Math.exp(-wall * 3);
+        if (Math.abs(roll) < 0.002) roll = 0;
+        rollBy(dir, roll);
+      }
       // low over a world with a floor (a gas giant), the view leans up towards the horizon
       if (focus.floor) {
         const R = focus.radius + (focus.ground?.(dir) ?? 0), h = Math.max(1, dist - R);
@@ -817,7 +827,7 @@ export function createFlight(canvas: HTMLElement) {
     // face it now, so the blend knows how far round the view has to come and takes the time that needs
     lookAlong(scale(dir, -1), UP);
     mode = 'orbit';
-    sway = null;
+    sway = null; roll = 0;
   }
 
   return {
@@ -880,6 +890,7 @@ export function createFlight(canvas: HTMLElement) {
       else if (mode === 'free') startBlend(0.6);
       loCap = Infinity; calm = null;
       sway = c.sway === undefined ? null : { az: c.sway, t: -2, at: 0, over: false };
+      roll = c.roll ?? 0;
       if (c.path && c.secs !== 0 && !reduced) {
         const out1 = c.endDir ?? [0, 0, 1];
         // as long as it takes for the sky never to rush by: fly it once in steps first, and find the fastest turn
