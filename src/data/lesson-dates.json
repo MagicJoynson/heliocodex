@@ -380,13 +380,13 @@
    "the-physics": "2026-11-13"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-22",
    "lesson": "2026-12-22",
    "the-physics": "2026-12-23"
   },
   "seal": {
-   "first-look": "058f4a5ace49",
+   "first-look": "9ad0ba6feefe",
    "how-it-works": "2420613081cf",
    "lesson": "e89e5aee5447",
    "the-physics": "1afe89f91087"
@@ -479,12 +479,12 @@
   },
   "modified": {
    "first-look": "2026-12-26",
-   "how-it-works": "2026-12-23",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-11-15"
   },
   "seal": {
    "first-look": "68c1a75ab140",
-   "how-it-works": "bf75d7281104",
+   "how-it-works": "a98aaffbe561",
    "lesson": "1c6ef38f3264"
   }
  },
@@ -903,7 +903,7 @@
   },
   "seal": {
    "first-look": "7c1d7932d64a",
-   "how-it-works": "cae02df98bf0",
+   "how-it-works": "af6ce9a487fa",
    "lesson": "41d5bd96cbda",
    "the-physics": "105cdcac2a0d"
   }
@@ -1109,12 +1109,12 @@
   },
   "modified": {
    "first-look": "2026-12-22",
-   "how-it-works": "2026-12-23",
+   "how-it-works": "2026-12-26",
    "lesson": "2026-11-11"
   },
   "seal": {
    "first-look": "f3ed9b371af1",
-   "how-it-works": "71bbc379066f",
+   "how-it-works": "445c993df8b0",
    "lesson": "350d89841ae1"
   }
  },
@@ -1234,12 +1234,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-23",
    "lesson": "2026-12-22"
   },
   "seal": {
-   "first-look": "3efddbaf50d0",
+   "first-look": "fc5bad8769de",
    "how-it-works": "73ae988974c8",
    "lesson": "2137cde7302b"
   }
@@ -1385,13 +1385,13 @@
    "the-physics": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-22",
    "lesson": "2026-11-10",
    "the-physics": "2026-12-23"
   },
   "seal": {
-   "first-look": "fff87000cc3b",
+   "first-look": "eb47e014916c",
    "how-it-works": "c2a972659b13",
    "lesson": "36f82fd8a5b3",
    "the-physics": "e65f3ebed36c"
@@ -1561,7 +1561,7 @@
   },
   "seal": {
    "first-look": "c9ed08d44549",
-   "how-it-works": "85ca898853e6",
+   "how-it-works": "4023320cdcdc",
    "lesson": "d3ddba8cc744"
   }
  },
@@ -1645,12 +1645,12 @@
    "lesson": "2026-11-10"
   },
   "modified": {
-   "first-look": "2026-12-23",
+   "first-look": "2026-12-26",
    "how-it-works": "2026-12-26",
    "lesson": "2026-12-22"
   },
   "seal": {
-   "first-look": "726114dff20e",
+   "first-look": "8a4554161055",
    "how-it-works": "52c44a23dd23",
    "lesson": "6e4189a3db98"
   }
