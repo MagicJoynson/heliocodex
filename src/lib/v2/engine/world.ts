@@ -68,6 +68,7 @@ export interface Readout {
   why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
   illustrative?: boolean; viewing?: boolean; viewLine?: string; viewRun?: 'on' | 'again';
+  marks?: { name: string; x: number; y: number }[];
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
   /** metres from the Sun to the star, galaxy or nebula you are at, which is not the same as how far you are from it */
@@ -594,7 +595,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   let farLoaded = false;
   const loadFar = () => { if (farLoaded) return; farLoaded = true; deep.load(); };
-  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number } } | null = null;
+  let saturnShadows: { holder: THREE.Group; ball: THREE.Mesh; sunH: { value: THREE.Vector3 }; sunL: { value: THREE.Vector3 }; face: { value: number }; behind: (on: boolean) => void } | null = null;
   // Saturn's rings, from the inner C ring to the F ring, mapped by distance from the centre
   {
     const IN = 74_500_000, OUT = 140_220_000;
@@ -618,7 +619,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const sunL = uniform(new THREE.Vector3(0, 1, 0)) as any;
       // 1 when you look at the face of the rings the Sun shines on; down to 0.3 from the other side, where they are seen by the light that comes through
       const face = uniform(1) as any;
-      saturnShadows = { holder, ball, sunH, sunL, face };
+      // ---- with the Sun hidden right behind the planet (one saved view): the thin parts of the rings light up with what
+      // comes through them, the thick parts stay dark, and the planet's air makes a bright line round it
+      const back = uniform(0) as any;
+      const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
+      const edge = smoothstep(0, 0.23, (normalView as any).dot(positionViewDirection as any).abs()) as any;
+      rim.colorNode = vec4(vec3(1, 0.72, 0.42).mul(1.1), edge.mul(edge));
+      const halo = new THREE.Mesh(globeGeo, rim);
+      halo.scale.copy(ball.scale).multiplyScalar(1.028);
+      halo.visible = false; halo.frustumCulled = false;
+      holder.add(halo);
+      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; halo.visible = on; } };
       // a point of the rings, in the holder's frame, squashed so the planet becomes a sphere of radius A
       const pl = positionLocal as any;
       const P = vec3(pl.x, float(0), pl.y.negate()).mul(vec3(1, A / C, 1));
@@ -627,7 +638,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const miss = length(P.sub(sq.mul(along)));
       // lit unless the ray to the Sun passes through the planet, with a soft edge for the penumbra
       const litR = select(along.lessThan(0), smoothstep(A * 0.93, A * 1.07, miss), float(1));
-      ringMat.colorNode = (texture(tex) as any).mul(vec4(vec3(litR.mul(0.9).add(0.1).mul(face)), 1));
+      const grain = texture(tex) as any;
+      const through = vec3(1, 0.84, 0.62).mul(grain.a.mul(float(1).sub(grain.a)).mul(2.6).add(0.02)).mul(litR.mul(0.75).add(0.25));
+      ringMat.colorNode = vec4(mix(grain.rgb.mul(litR.mul(0.9).add(0.1).mul(face)), through, back), grain.a);
       // a point of the globe (unit sphere, before its scale), followed towards the Sun to the ring plane
       const gp = positionLocal as any;
       const t = gp.y.negate().div(select((sunL as any).y.abs().lessThan(1e-6), float(1e-6), (sunL as any).y));
@@ -1220,6 +1233,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (view?.lift) { setDim(view.at, 1); earth?.lift(1); }
       clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs;
       endSweep(); stood = null;
+    saturnShadows?.behind(false);
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1247,6 +1261,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         stood = { id: v.id, off: sub(s.eye, posOf(v.from)), look: s.look, up: s.up };
         if (!reduced && !reducedMotion) { sweepTo = system.timeMs; system.setTime(new Date(sweepTo - v.stand.run * 60_000).toISOString()); system.setRate(SWEEP_RATE); freshPlanets(); }
       }
+      saturnShadows?.behind(v.stand.kind === 'shade');
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
       entered = true;
@@ -1811,6 +1826,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
       viewLine: view?.line,
+      // where the points of light we came to see are on the screen, so that they can be named
+      marks: view?.stand.kind === 'shade' ? (['earth', 'mars'] as const).flatMap((id) => {
+        const v = new THREE.Vector3(...sub(where.pos(id), cam)).applyQuaternion(camera.quaternion.clone().invert()).applyMatrix4(camera.projectionMatrix);
+        return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id]!, x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
+      }) : undefined,
       // the shadow, stopped at its longest: it can be let run on, and seen again
       viewRun: view?.stand.kind === 'shadow' && !sweepTo && !reduced && !reducedMotion ? (system.timeMs < Date.parse(view.time!) + (view.stand.out - 1) * 60_000 ? 'on' as const : 'again' as const) : undefined,
       strayed,

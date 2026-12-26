@@ -27,6 +27,8 @@ export interface View {
     | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
     | { kind: 'spot'; height: number /* km straight above Jupiter's Great Red Spot */ }
     | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */; out: number /* and minutes after it that it can be run on for */ }
+    | { kind: 'transit' /* from beside the Earth, straight at the Sun */ }
+    | { kind: 'shade'; km: number /* out along the planet's shadow, looking back past it at the Sun and the Earth */ }
     | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
@@ -34,6 +36,8 @@ export const VIEWS: View[] = [
   { id: 'earthrise', line: 'Apollo 8, 24 December 1968', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'earth-sunrise', line: 'Sunrise, from space', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
   { id: 'eclipse-2027', line: 'Eclipse, 2 August 2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', aside: 'The shadow is drawn a little darker than life, and the clouds are not that day’s', stand: { kind: 'shadow', radii: 3.1, run: 90, out: 110 } },
+  { id: 'venus-transit', name: 'Transit of Venus', line: 'Transit of Venus, 2012', from: 'earth', at: 'sun', lens: 0.74, time: '2012-06-06T01:29:00Z', why: 'On 6 June 2012 Venus crossed the face of the Sun, and will not again until 2117. It looked this small: about a thirtieth of the Sun’s width', aside: 'The Sun is drawn plain, without the spots it had that day. Never look at the real Sun without proper eye protection', stand: { kind: 'transit' } },
+  { id: 'earth-smiled', name: 'The day the Earth smiled', line: 'Earth from Saturn, 2013', from: 'saturn', at: 'earth', lens: 17, time: '2013-07-19T21:27:00Z', why: 'On 19 July 2013 Cassini looked back past Saturn at the Earth, and people on it were asked to wave', aside: 'The place we stand is ours, not Cassini’s, and the light on Saturn is our drawing', stand: { kind: 'shade', km: 1_200_000 } },
   { id: 'great-red-spot', line: 'The Great Red Spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
   { id: 'saturn-rings', line: 'Under the rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', line: 'Seen from Io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
@@ -97,6 +101,16 @@ export function standAt(v: View, w: Where): Stand {
     const spot = miss < R ? sub(near, scale(d, Math.sqrt(R * R - miss * miss))) : near;
     const out = norm(sub(spot, from));
     return { eye: add(from, scale(out, R * s.radii)), look: scale(out, -1), up: square(w.north, out, w.north) };
+  }
+  if (s.kind === 'transit') {
+    const look = norm(sub(w.sun(), from));
+    return { eye: add(from, scale(look, w.radius(v.from) * 3)), look, up: square(w.north, look, w.north) };
+  }
+  if (s.kind === 'shade') {
+    const away = norm(sub(from, w.sun())), eye = add(from, scale(away, s.km * 1000));
+    // the planet in the middle, leaning a little to the Earth so that both are in the picture
+    const a = norm(sub(from, eye)), look = norm(add(a, scale(sub(norm(sub(at, eye)), a), 0.25)));
+    return { eye, look, up: square(w.ringPole(), look, w.north) };
   }
   if (s.kind === 'sunrise') {
     // over the night side, just far enough round that the Sun is coming past the edge

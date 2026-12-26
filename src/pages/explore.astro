@@ -595,7 +595,9 @@ import { groups } from '../lib/nav';
         if (!gearPinned) gearT = window.setTimeout(() => { if (!p.contains(document.activeElement) && !p.matches(':hover')) shutGear(); else openGear(); }, 2600);
       }
       function shutGear() { clearTimeout(gearT); gearPinned = false; const p = gearPanel(); if (!p) return; p.hidden = true; gearPill().setAttribute('aria-expanded', 'false'); body.classList.remove('gear-open'); }
-      function refreshBack() {
+      /** the note beside Back starts where the button ends, however long its words are */
+      function refreshBack() { nameBack(); body.style.setProperty('--back', `${$('step-back').offsetWidth}px`); }
+      function nameBack() {
         const chip = $('step-back') as HTMLButtonElement, place = trail.length >= 2;
         chip.disabled = !place && !origin && !strayed;
         if (strayed) {
@@ -787,6 +789,15 @@ import { groups } from '../lib/nav';
               const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               body.classList.toggle('viewing', !!r.viewing);
+              { // small names beside the points of light a view is about
+                const have = document.querySelectorAll<HTMLElement>('[data-mark]'), want = r.marks ?? [];
+                have.forEach((e, i) => { if (i >= want.length) e.remove(); });
+                want.forEach((m, i) => {
+                  let e = have[i];
+                  if (!e) { e = document.createElement('span'); e.dataset.mark = ''; e.style.cssText = 'position:fixed;left:0;top:0;pointer-events:none;font:400 .875rem/1 var(--mono);color:#ebe6db;text-shadow:0 0 6px #000;z-index:4'; document.body.append(e); }
+                  e.textContent = m.name; e.style.transform = `translate(${Math.round(m.x - e.offsetWidth / 2)}px,${Math.round(m.y + 16)}px)`;
+                });
+              }
               { const run = $('view-run'), label = r.viewRun === 'again' ? 'Watch again' : 'Let it run on';
                 if (run.hidden === !!r.viewRun || (r.viewRun && run.textContent !== label)) { run.hidden = !r.viewRun; run.textContent = label; phone?.sync(); } }
               showPull(r.pull);
@@ -2365,7 +2376,7 @@ import { groups } from '../lib/nav';
 
 
       /* ---- keeping things apart: the caption under the ribbon, the throttle clear of the pills, the pad clear of the Codex tab */
-      body:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 210px); } /* under Back, whose words ("Back to Saturn") can be any length */
+      body:has(.back-chip:not(:disabled)) .gen { left: calc(var(--gut) + var(--back, 92px) + 12px); right: calc(var(--gut) + 170px); }
       @media (min-width: 37.5625em) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
       body.tripping .coach, body.tripping .readout, body.tripping .hint { opacity: 0; pointer-events: none; }
       /* one thing at a time: the Fly here sheet, or the first-visit prompts, not both; and a sheet hides what it would cover */
