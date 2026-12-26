@@ -1,5 +1,6 @@
 // The last five controls: the turning sky, balance points, moons in step, things that hit the Earth, and the whole
 // spectrum. The sums are in ./tryit.
+import { SKY_STARS_FILE } from '../star-files';
 import { type Parts, type Control, whileSeen } from './tryit-more';
 import { hear } from './tryit-four';
 import { tint } from '../sky/star';
@@ -100,7 +101,7 @@ export function sky({ host, slider, value, presets, press, told }: Parts): Contr
     } else for (const [t, az] of [['N', 0], ['E', 90], ['S', 180], ['W', 270]] as const) g.fillText(t, cx - (R + 10) * Math.sin(az * RAD), cy - (R + 10) * Math.cos(az * RAD));
   };
   whenSeen(canvas, () => {
-    void fetch('/data/sky/stars.bin').then((r) => r.arrayBuffer()).then((buf) => {
+    void fetch(SKY_STARS_FILE).then((r) => r.arrayBuffer()).then((buf) => {
       const f = new Float32Array(buf);
       stars = [];
       for (let i = 0; i < f.length / 5; i++) {

@@ -1,3 +1,4 @@
+import { STARS, STARS_BRIGHT } from '../star-files';
 import * as THREE from 'three';
 
 /**
@@ -81,10 +82,10 @@ export function createStars(radius = 300): { group: THREE.Group; setFade(f: numb
   // A phone opens with the bright stars only (a file the page's small views use too); the rest are fetched once the
   // reader starts down the page, so a visit that only reads the top does not carry them.
   const phone = matchMedia('(max-width: 47.5em)').matches;
-  if (!phone || scrollY > innerHeight * 0.05) load('/data/stars.bin');
+  if (!phone || scrollY > innerHeight * 0.05) load(STARS);
   else {
-    load('/data/stars-bright.bin');
-    const more = () => { if (scrollY <= innerHeight * 0.05) return; removeEventListener('scroll', more); load('/data/stars.bin'); };
+    load(STARS_BRIGHT);
+    const more = () => { if (scrollY <= innerHeight * 0.05) return; removeEventListener('scroll', more); load(STARS); };
     addEventListener('scroll', more, { passive: true });
   }
 

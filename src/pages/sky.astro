@@ -1,4 +1,5 @@
 ---
+import { SKY_STARS_FILE } from '../lib/star-files';
 import { DEEP_SKY } from '../data/deep-sky';
 import PLACES from '../data/deep-sky-places.json';
 import CONTENTS from '../data/constellation-contents.json';
@@ -20,7 +21,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio
 <Base title="The sky tonight" path="/sky" description="The sky above you tonight: stars, planets, the Moon and constellations, worked out for where you are. Look up, and touch anything to find out what it is.">
   {/* asked for with the page itself, not after its scripts have run */}
   <link slot="head" rel="preload" as="fetch" href="/data/sky/names.json" crossorigin="anonymous" />
-  <link slot="head" rel="preload" as="fetch" href="/data/sky/stars.bin" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href={SKY_STARS_FILE} crossorigin="anonymous" />
   <link slot="head" rel="preload" as="fetch" href="/data/deep/stars.json" crossorigin="anonymous" />
   <link slot="head" rel="preload" as="fetch" href="/data/deep/constellations.json" crossorigin="anonymous" />
   <link slot="head" rel="preload" as="fetch" href="/data/stars-no-distance.json" crossorigin="anonymous" />

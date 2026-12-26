@@ -4,6 +4,7 @@ import { satteri } from '@astrojs/markdown-satteri';
 import { equations } from './src/lib/maths.mjs';
 import { charts } from './src/lib/charts.mjs';
 import { execFileSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 
 // <lastmod> for the sitemap: the date of the last commit that changed the files a page is made from. Where git
@@ -101,10 +102,18 @@ const writtenOut = (css) => Buffer.byteLength(css.toString()
   .replace(/var\(--mono\)/g, 'IBM Plex Mono,Plex Fallback,ui-monospace,monospace')
   .replace(/data-z[a-z0-9]{5}/g, 'data-astro-cid-xxxxxxxx'));
 
+// Versions for the star files' addresses (src/lib/star-files.ts): the file each is made from, and the code that cuts it.
+// Defined in the build, so a script that names one gets a new name of its own when the stars change.
+const version = (...files) => files.reduce((h, f) => h.update(readFileSync(f)), createHash('sha256')).digest('hex').slice(0, 8);
+const starVersions = {
+  all: version('public/data/stars.bin', 'src/pages/data/stars-bright.bin.ts'),
+  sky: version('public/data/deep/stars.bin', 'src/pages/data/sky/stars.bin.ts', 'src/lib/sky/chart.ts'),
+};
+
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
   // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
-  vite: { plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
+  vite: { define: { __STAR_VERSIONS__: JSON.stringify(starVersions) }, plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',
