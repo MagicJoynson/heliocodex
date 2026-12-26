@@ -268,7 +268,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const cloudLow = uniform(0);
   let cloudSpared = false;
   let simOn = '';
-  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; /** Jupiter's from low down, where its cloud shows height */ low?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown) => void }
+  interface Lit { sun: { value: THREE.Vector3 }; centre: { value: THREE.Vector3 }; sunTan: { value: number }; casters: { value: THREE.Vector4 }[]; dim: { value: number }; mat: THREE.MeshBasicNodeMaterial; close?: THREE.MeshBasicNodeMaterial; /** Jupiter's from low down, where its cloud shows height */ low?: THREE.MeshBasicNodeMaterial; paint: (extra?: unknown, glow?: (mu: unknown) => unknown) => void }
   const lits = new Map<string, Lit>();
   // the finer ground of a true shape: which way it faces, and whether that has arrived
   const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
@@ -281,7 +281,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const close = isGas(id) ? new THREE.MeshBasicNodeMaterial() : undefined;
     const low = id === 'jupiter' ? new THREE.MeshBasicNodeMaterial() : undefined;
     const fine = reliefs.get(id);
-    const paint = (extra?: unknown) => {
+    const paint = (extra?: unknown, glow?: (mu: unknown) => unknown) => {
       const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
       const mu0 = dot(facing, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
@@ -330,7 +330,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, eclipsed, onDay: () => dayIn.get(id)?.() });
         seen = earth.surface(base, lit);
       }
-      mat.colorNode = vec4(seen.mul(dim), 1);
+      mat.colorNode = vec4(glow ? seen.mul(dim).add(glow(mu) as any) : seen.mul(dim), 1);
       mat.needsUpdate = true;
       if (close && isGas(id)) {
         const H = HAZE[id];
@@ -622,14 +622,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // ---- with the Sun hidden right behind the planet (one saved view): the thin parts of the rings light up with what
       // comes through them, the thick parts stay dark, and the planet's air makes a bright line round it
       const back = uniform(0) as any;
-      const rim = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.BackSide, blending: THREE.AdditiveBlending });
-      const edge = smoothstep(0, 0.23, (normalView as any).dot(positionViewDirection as any).abs()) as any;
-      rim.colorNode = vec4(vec3(1, 0.72, 0.42).mul(1.1), edge.mul(edge));
-      const halo = new THREE.Mesh(globeGeo, rim);
-      halo.scale.copy(ball.scale).multiplyScalar(1.028);
-      halo.visible = false; halo.frustumCulled = false;
-      holder.add(halo);
-      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; halo.visible = on; } };
+      // Saturn's faintest wide ring, of ice grains from Enceladus: it shows only lit from behind, as a soft blue haze
+      const E_IN = 180_000_000, E_OUT = 420_000_000;
+      const haze = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+      const km = length(vec2((positionLocal as any).x, (positionLocal as any).y)) as any;
+      const away = km.sub(238_000_000).div(km.sub(238_000_000).greaterThan(0).select(float(70_000_000), float(28_000_000)));
+      haze.colorNode = vec4(vec3(0.3, 0.45, 0.8).mul(away.mul(away).negate().exp().mul(0.07)).mul(smoothstep(E_IN, E_IN + 12_000_000, km)), 1);
+      const outer = new THREE.Mesh(new THREE.RingGeometry(E_IN, E_OUT, 192, 8), haze);
+      outer.rotation.x = -Math.PI / 2;
+      outer.visible = false; outer.frustumCulled = false;
+      holder.add(outer);
+      saturnShadows = { holder, ball, sunH, sunL, face, behind: (on) => { back.value = on ? 1 : 0; outer.visible = on; } };
       // a point of the rings, in the holder's frame, squashed so the planet becomes a sphere of radius A
       const pl = positionLocal as any;
       const P = vec3(pl.x, float(0), pl.y.negate()).mul(vec3(1, A / C, 1));
@@ -639,8 +642,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // lit unless the ray to the Sun passes through the planet, with a soft edge for the penumbra
       const litR = select(along.lessThan(0), smoothstep(A * 0.93, A * 1.07, miss), float(1));
       const grain = texture(tex) as any;
-      const through = vec3(1, 0.84, 0.62).mul(grain.a.mul(float(1).sub(grain.a)).mul(2.6).add(0.02)).mul(litR.mul(0.75).add(0.25));
-      ringMat.colorNode = vec4(mix(grain.rgb.mul(litR.mul(0.9).add(0.1).mul(face)), through, back), grain.a);
+      // lit from behind, as Cassini saw them: the dense middle ring lets little through and is dark, the thin inner ring,
+      // the gap outside the middle one and the narrow outermost ring are bright
+      const r = length(vec2(pl.x, pl.y)) as any;
+      const band = (from: number, to: number) => smoothstep(from - 600_000, from + 600_000, r).mul(float(1).sub(smoothstep(to - 600_000, to + 600_000, r)));
+      const edge = r.sub(139_300_000).div(max(fwidth(r), float(450_000))); // (kept just inside the drawn disc, and never thinner than a dot)
+      const thread = edge.mul(edge).negate().exp() as any;
+      let share: any = mix(float(0.34), float(0.07), band(92_000_000, 117_580_000));
+      share = mix(share, float(0.55), band(117_580_000, 122_170_000));
+      share = mix(share, float(0.3), band(122_170_000, 136_775_000));
+      const fine = grain.r.mul(0.9).add(0.45);
+      const through = vec3(1, 0.82, 0.58).mul(share.mul(fine)).add(vec3(0.9, 0.95, 1).mul(thread.mul(1.1))).mul(litR.mul(0.6).add(0.4));
+      const cover = max(grain.a.mul(2.2).min(1), thread);
+      ringMat.colorNode = vec4(mix(grain.rgb.mul(litR.mul(0.9).add(0.1).mul(face)), through, back), mix(grain.a, cover, back));
       // a point of the globe (unit sphere, before its scale), followed towards the Sun to the ring plane
       const gp = positionLocal as any;
       const t = gp.y.negate().div(select((sunL as any).y.abs().lessThan(1e-6), float(1e-6), (sunL as any).y));
@@ -650,7 +664,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const inRing = t.greaterThan(0).and(u.greaterThan(0)).and(u.lessThan(1));
       const opacity = (texture(tex, vec2(u.clamp(0, 1), 0.5)) as any).a;
       const litG = select(inRing, float(1).sub(opacity.mul(0.85)), float(1));
-      lits.get('saturn')?.paint(litG);
+      // and the planet's air makes one bright line round it: on the globe itself, so that it cannot break into dashes
+      lits.get('saturn')?.paint(litG, (mu: any) => vec3(1, 0.86, 0.66).mul(pow(float(1).sub(mu), 7).mul(1.5)).mul(back));
     }
   }
 
@@ -1235,6 +1250,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       endSweep(); stood = null;
     saturnShadows?.behind(false);
     sky.paleEarth(false);
+    sky.plainSun(false);
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1264,6 +1280,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       }
       saturnShadows?.behind(v.stand.kind === 'shade');
       sky.paleEarth(v.stand.kind === 'craft');
+      sky.plainSun(v.stand.kind === 'transit');
+      for (const [id, dot] of sky.glints) dot.visible &&= v.stand.kind !== 'craft' || id === 'earth';
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
       entered = true;
@@ -1445,7 +1463,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     systems.update(cam, system.jd(), o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), renderer, wall * 1000);
     // the space layer
     const sunRel = sub(sunPos, cam);
-    sky.update(camera, sunRel, PLANETS.map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
+    sky.update(camera, sunRel, PLANETS.filter((p) => view?.stand.kind !== 'craft' || p === 'earth').map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
     const fromSunPc = len(cam) / PC;
     {
       const wide = (id: string) => (id === 'sun' ? 695_700_000 : radOf(id)) / Math.max(1, len(sub(id === 'sun' ? sunPos : posOf(id), cam)));
@@ -1794,7 +1812,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const home = systems.near(cam), sysAt = home ? (focusKey.startsWith(home.id) && flight.mode !== 'free' ? focusKey : home.id) : undefined;
       const clockMoved = Math.abs(system.timeMs - ctxClock) > 86_400_000;
       if (forceCtx || !lastCtx || lastCtx.system !== sysAt || lastCtx.near !== (far ? far.id : id) || lastCtx.band !== band || (lastCtx.star ?? -1) !== besideStar || (t - ctxAt > 1000 && (clockMoved || Math.abs(km - lastCtx.km) > lastCtx.km * 0.05))) {
-        lastCtx = { near: far ? far.id : id, band, km, timeIso: new Date(system.timeMs).toISOString(), ...(besideStar >= 0 ? { star: besideStar } : {}), ...(sysAt ? { system: sysAt } : {}) };
+        lastCtx = { near: far ? far.id : id, band, km, timeIso: new Date(system.timeMs).toISOString(), ...(view ? { view: { name: view.name, why: view.why, more: view.aside } } : {}), ...(besideStar >= 0 ? { star: besideStar } : {}), ...(sysAt ? { system: sysAt } : {}) };
         ctxAt = t; ctxClock = system.timeMs; forceCtx = false;
         for (const cb of contextCbs) guarded('context listener', () => cb(lastCtx!), () => contextCbs.delete(cb));
       }
@@ -1829,9 +1847,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       viewing: !!view,
       viewLine: view?.line,
       // where the points of light we came to see are on the screen, so that they can be named
-      marks: view?.stand.kind === 'shade' || view?.stand.kind === 'craft' ? (view.stand.kind === 'craft' ? ['earth'] : ['earth', 'mars']).flatMap((id) => {
+      marks: view?.stand.kind === 'shade' || view?.stand.kind === 'craft' ? (view.stand.kind === 'craft' ? ['earth', 'sun'] : ['earth', 'mars']).flatMap((id) => {
         const v = new THREE.Vector3(...sub(where.pos(id), cam)).applyQuaternion(camera.quaternion.clone().invert()).applyMatrix4(camera.projectionMatrix);
-        return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id]!, x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
+        return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id] ?? 'The Sun', x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
       }) : undefined,
       // the shadow, stopped at its longest: it can be let run on, and seen again
       viewRun: view?.stand.kind === 'shadow' && !sweepTo && !reduced && !reducedMotion ? (system.timeMs < Date.parse(view.time!) + (view.stand.out - 1) * 60_000 ? 'on' as const : 'again' as const) : undefined,
@@ -1852,7 +1870,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.aside ? `${view.why}. ${view.aside}` : view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }

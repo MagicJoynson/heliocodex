@@ -29,6 +29,8 @@ export interface Context {
   timeIso: string;
   /** Set while the camera is beside a catalogue star it flew to: its index in stars.bin (as in 'star:<n>'). */
   star?: number;
+  /** set while a saved view stands: its name, what it shows, and the longer word on what in it is ours */
+  view?: { name: string; why: string; more?: string };
 }
 
 /**
