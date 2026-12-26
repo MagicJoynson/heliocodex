@@ -21,6 +21,7 @@ const browser = await chromium.launch();
 let bad = 0;
 for (const width of [1440, 390]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
   for (const name of pages) {
     await page.goto(`${base}/atlas/${name}`);
     await page.waitForTimeout(1200);

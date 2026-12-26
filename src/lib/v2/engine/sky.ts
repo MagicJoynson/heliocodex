@@ -114,10 +114,11 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
   });
 
   // ---- the Sun: a disc of the right angular size, with limb darkening and a warm glare
-  const sunMat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true });
+  const sunMat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, sizeAttenuation: true });
   const sunDisc = uniform(0.05); // disc radius as a fraction of the sprite's half-width
   const sunBoost = uniform(1); // lifts a Sun too small to show as a disc, so it is still the brightest thing
   const sunBig = uniform(0); // 0 while the Sun is a small glare, 1 once it is a disc you can look at
+  const sunCore = uniform(1); // the disc stays whole while the drawn ball comes in over it, or the two half layers dim the middle
   {
     const d = sub(uv(), 0.5).mul(2);
     const r = d.length();
@@ -131,14 +132,18 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     const dark = float(1).sub(float(0.6).mul(float(1).sub(mu)));
     const glare = mix(vec3(1.0, 0.36, 0.12), vec3(1.0, 0.9, 0.7), pow(mu, 0.45)).mul(dark).mul(2.3);
     // as a disc it has the colours of the drawn surface that takes its place, not burnt out to white
-    const plain = mix(vec3(0.6, 0.19, 0.02), vec3(1.05, 0.7, 0.18), pow(mu, 0.55));
+    const plain = mix(vec3(0.6, 0.19, 0.02), vec3(1.02, 0.62, 0.11), pow(mu, 0.55));
     const disc = mix(glare, plain, sunBig).mul(edge);
     // glare: a warm corona hugging the limb, and a faint wider one, both gone before the sprite's edge
     const out = max(float(0), q.sub(1));
-    const corona = exp(out.mul(-3)).mul(mix(float(1.1), float(0.45), sunBig)).add(exp(out.mul(-0.7)).mul(0.05)).mul(float(1).sub(edge)).mul(float(1).sub(smoothstep(0.55, 1, r)));
+    const corona = exp(out.mul(mix(float(-3), float(-7), sunBig))).mul(mix(float(1.1), float(0.3), sunBig)).add(exp(out.mul(-0.7)).mul(mix(float(0.05), float(0.006), sunBig))).mul(float(1).sub(edge)).mul(float(1).sub(smoothstep(0.55, 1, r)));
     // a trace of noise on the glow, so its slow fade does not show as bands of colour
     const grain = fract(sin(dot(uv().mul(vec2(917.3, 541.7)), vec2(12.9898, 78.233))).mul(43758.5453)).sub(0.5).mul(2.2 / 255);
-    sunMat.colorNode = vec4(disc.add(vec3(1, 0.74, 0.46).mul(corona)).add(vec3(grain).mul(smoothstep(0, 0.02, corona))).mul(sunBoost).mul(sunFade), 1);
+    // once it is a disc it hides what is behind it: the light is laid over the stars, and the disc takes theirs away
+    const cover = edge.mul(sunBig).mul(sunCore);
+    const warmth = mix(vec3(1, 0.74, 0.46), vec3(1, 0.64, 0.24), sunBig);
+    const light = disc.mul(sunCore).add(warmth.mul(corona).mul(sunFade)).add(vec3(grain).mul(smoothstep(0, 0.02, corona).mul(sunFade).max(cover)));
+    sunMat.colorNode = vec4(light.mul(sunBoost), cover);
   }
   const sun = new THREE.Sprite(sunMat);
   sun.renderOrder = 5;
@@ -183,8 +188,10 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     sun.position.set(dir[0] * FAR, dir[1] * FAR, dir[2] * FAR);
     sun.scale.setScalar(2 * FAR * Math.tan(halo));
     // close up the ball takes over (sun-close.ts): a flat disc cannot match its outline there, so this one goes
-    sunFade.value *= 1 - sunHandOver(ds - 695_700_000);
-    sun.visible = sunFade.value > 0.001;
+    const over = sunHandOver(ds - 695_700_000);
+    sunCore.value = sunFade.value * (1 - smoothN(0.85, 1, over));
+    sunFade.value *= 1 - over;
+    sun.visible = sunCore.value > 0.001 || sunFade.value > 0.001;
     // never smaller than a couple of pixels, so from the edge of the system the Sun is still the
     // brightest thing in the sky rather than a faint smudge
     const spritePx = (Math.tan(halo) / Math.tan(THREE.MathUtils.degToRad(main.fov / 2))) * viewH;

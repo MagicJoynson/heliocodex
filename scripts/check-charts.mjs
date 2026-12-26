@@ -54,6 +54,7 @@ const JOBS = Math.max(1, Number(process.env.JOBS) || 3);
 const queue = [];
 for (const { W, face } of ROUNDS) {
   const ctx = await browser.newContext({ viewport: { width: W, height: 800 }, isMobile: true, hasTouch: true });
+  await ctx.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
   const at = face ? `${W} in ${face.name}` : W;
   if (face) await ctx.addInitScript(({ b64, sizeAdjust }) => {
     document.fonts.add(new FontFace('Check Standin', Uint8Array.from(atob(b64), (c) => c.charCodeAt(0)), { sizeAdjust }));

@@ -29,7 +29,12 @@ export function sunHandOver(height: number) {
 
 /** how far the ball has taken over from the sky's disc, 0 to 1, at a height above the surface */
 export function sunNear(height: number) {
-  return ready * (1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 5), Math.log(SUN_RADIUS * 14)));
+  return ready * sunReach(height);
+}
+
+/** how much of the view the Sun has taken at a height above the surface, 0 to 1, whether or not its surface is ready */
+export function sunReach(height: number) {
+  return 1 - THREE.MathUtils.smoothstep(Math.log(Math.max(height, 1)), Math.log(SUN_RADIUS * 5), Math.log(SUN_RADIUS * 14));
 }
 
 const CELLS = 32; // granules across one copy of the picture

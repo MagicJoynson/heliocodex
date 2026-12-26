@@ -9,7 +9,7 @@ import { createStarClose } from './star-close';
 import { createExo } from './exo';
 import { starLook, starLookOf, starRoom } from './star-size';
 import { createGasClouds, isGas, trueColour, gasNear, GAS, HAZE, GAS_NOTE } from './gas-clouds';
-import { createSunClose, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
+import { createSunClose, sunReach, SUN_FLOOR, SUN_NOTE, SUN_NOTE_STILL } from './sun-close';
 import { createEarth, EARTH_FROM_PX } from './earth';
 import { createDeep, PC, radecToEngine, GAL_CENTRE, GAL_X, GAL_Z, SUPERGAL_POLE, pcFromLy, CMB_PC } from './deep';
 import { createTerrain, marsTone } from './terrain';
@@ -1470,7 +1470,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const sunSide = nearId === 'sun' ? 1 : smooth(-0.25, 0.25, vdot(norm(nr), sunDir)); // 1 in daylight, 0 at night
       let target = (1 - closeness * (sunSide * 0.2 - (1 - sunSide) * 0.6)) * (1 - 0.12 * sunInView);
       // a phone's picture holds no light above 1, so dimming it for the Sun would leave the surface grey, not glowing
-      if (quality.tier < 2 && nearId === 'sun') target += (1 - target) * sunShown;
+      if (quality.tier < 2 && nearId === 'sun') target += (1 - target) * sunReach(len(sub(sunPos, cam)) - 695_700_000); // (the same before its surface is ready, so the plain disc is no dimmer)
       exposureNow += (target - exposureNow) * (1 - Math.exp(-wall / (target < exposureNow ? 0.5 : 2.2)));
       post.exposure.value = exposureNow;
       // on the pull back the galaxies are seen small and far: a glow would swallow their spirals in a grey halo
