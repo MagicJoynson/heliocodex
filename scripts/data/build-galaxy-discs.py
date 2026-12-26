@@ -16,7 +16,7 @@ OUT = 'public/textures/galaxy-%s.webp'
 # centre and half-length in the source's own pixels; turn: degrees the long axis rises to the right; flat: height to
 # width of the oval kept; spots: (x, y, radius) painted out
 GALAXIES = {
-    'm31': dict(src='public/img/open/andromeda-galaxy.webp', centre=(1620, 515), half=1500, turn=5.0, flat=0.36, spots=[(1204, 282, 75), (1722, 1150, 190)]),
+    'm31': dict(src='public/img/open/andromeda-galaxy.webp', centre=(1620, 515), half=1500, turn=5.0, flat=0.36, spots=[(1204, 282, 85), (1722, 1150, 200), (944, 301, 90), (300, 232, 100), (64, 979, 100), (1905, 155, 60), (3128, 217, 60)], bulge=0.32),
     'm33': dict(src='public/img/open/triangulum-galaxy.webp', centre=(1310, 1060), half=1180, turn=28.0, flat=0.68, spots=[]),
     'lmc': dict(src='public/img/learn/lmc-vista-eso.jpg', centre=(530, 600), half=500, turn=28.0, flat=0.82, spots=[]),
     'smc': dict(src='public/img/learn/smc-vista-eso.jpg', centre=(520, 470), half=400, turn=-40.0, flat=0.75, spots=[(960, 340, 80), (417, 90, 30)]),
@@ -55,6 +55,20 @@ def build(name, g, width, suffix=''):
         around = np.asarray(im.resize((im.width // 16, im.height // 16)).filter(ImageFilter.MedianFilter(9)).resize(im.size, Image.BICUBIC), np.float32)
         b = b * (1 - m) + around * m
     b = np.clip((b - sky) / (255 - sky), 0, 1) * 255
+    if g.get('bulge'):
+        # the round middle does not lie in the disc, so stretched out with it it would show as a long bar. It is taken back
+        # to the disc's own brightness here (the dust across it stays), and the 3D view draws it as a rounded glow of its own
+        yy, xx = np.mgrid[0:im.height, 0:im.width]
+        t = np.radians(g['turn'])
+        along = (xx - cx) * np.cos(t) - (yy - cy) * np.sin(t)
+        across = (xx - cx) * np.sin(t) + (yy - cy) * np.cos(t)
+        r = np.hypot(along, across / g['flat']) / work
+        level = b.mean(axis=2)
+        edges = np.linspace(0, g['bulge'], 41)
+        mid = np.array([np.median(level[(r >= edges[i]) & (r < edges[i + 1])]) for i in range(40)])
+        want = mid[-1]
+        ratio = np.minimum(1, want / np.maximum(mid, 1))
+        b = b * np.interp(r, (edges[:-1] + edges[1:]) / 2, ratio, right=1)[..., None]
     out = Image.fromarray(b.round().astype(np.uint8))
     out = out.rotate(-g['turn'], resample=Image.BICUBIC, center=(cx, cy))
     hw, hh = work, round(work * g['flat'])
