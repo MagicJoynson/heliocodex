@@ -36,6 +36,7 @@
     "test:names": "rolldown src/lib/v2/names-and-notes.test.ts --file node_modules/.cache/names-test.mjs --platform node --log-level warn && node node_modules/.cache/names-test.mjs",
     "test:phone-line": "rolldown src/lib/v2/phone-line.test.ts --file node_modules/.cache/phone-line-test.mjs --platform node --log-level warn && node node_modules/.cache/phone-line-test.mjs",
     "test:atlas": "rolldown src/lib/v2/atlas/chart.test.ts --file node_modules/.cache/atlas-test.mjs --platform node --log-level warn && node node_modules/.cache/atlas-test.mjs",
+    "test:worlds": "rolldown src/lib/world-words.test.ts --file node_modules/.cache/world-words-test.mjs --platform node --log-level warn && node node_modules/.cache/world-words-test.mjs",
     "test:keep": "rolldown src/lib/keep.test.ts --file node_modules/.cache/keep-test.mjs --platform node --log-level warn && node node_modules/.cache/keep-test.mjs",
     "test:credit": "rolldown src/lib/learn/credit.test.ts --file node_modules/.cache/credit-test.mjs --platform node --log-level warn && node node_modules/.cache/credit-test.mjs",
     "test:labels": "rolldown src/lib/v2/engine/hidden.test.ts --file node_modules/.cache/hidden-test.mjs --platform node --log-level warn && node node_modules/.cache/hidden-test.mjs",

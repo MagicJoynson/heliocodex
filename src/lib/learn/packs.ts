@@ -63,7 +63,7 @@ export const PACKS: Pack[] = [
     id: 'stars',
     name: 'Everything about stars',
     blurb: 'What a star is, how to read one from its light, the stars round us, and how they are born, live and die. Start at the top and each lesson sets up the next.',
-    photo: { src: `${P}omega-centauri-hubble.jpg`, width: 1100, height: 562, alt: 'A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.', caption: 'About 100,000 stars in the heart of the cluster Omega Centauri. These are not the colours your eye would see: the picture was made from ultraviolet and near-infrared light, with a colour given to each. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.' },
+    photo: { src: `${P}omega-centauri-hubble.jpg`, width: 1100, height: 562, alt: 'A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.', caption: 'About 100,000 stars in the heart of the cluster Omega Centauri. The colours were chosen, from ultraviolet and near infrared light. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.' },
     stages: [
       { title: 'What a star is', about: 'Begin with the one star we can see close up.', lessons: ['what-the-sun-is', 'what-a-star-is', 'how-the-sun-shines'] },
       { title: 'Reading a star', about: 'Colour, brightness and distance: how anything is known about a point of light.', lessons: ['colour-and-brightness', 'reading-starlight', 'measuring-distance'] },

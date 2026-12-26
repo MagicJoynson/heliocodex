@@ -6,7 +6,7 @@
   html { color-scheme: light !important; }
   html, body { background: #fff !important; color: #000 !important; }
   /* left off: furniture, canvases, motion, controls */
-  .skip-to, .site-header, header.top, .site-menu, .wmenu, .site-footer, .altitude, #journey, #haze, #shade, #topfade, #arrive,
+  .skip-to, .site-header, header.top, .site-menu, .wmenu, .site-footer, .altitude, #journey, .nogl, #haze, #shade, #topfade, #arrive,
   .story-stage, .tonight:not([data-tonight]), .tonight-how, .go3d, .go-see, .more-btn, .sky-hint, .sky-bar, .print-hide, 
   button, canvas, iframe, video, nav[aria-label='Main'], .play, figure.video .play { display: none !important; }
   /* the story figures that need the canvas have a still caption; keep the words */
@@ -26,7 +26,7 @@
   .aside.aside { color: #000 !important; }
   .scale, .scale-rule { break-inside: avoid; }
   /* photographs and their credits stay together; so do list items and cards with a picture */
-  .onward, .l-rest > section:last-child, figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
+  .onward, .l-rest > section:last-child, .look, .row:has(> .prose > figure), figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
   /* the lesson's story photographs, drawn from the canvas by the page (LessonStory.astro) */
   .print-figs { display: block !important; margin: 0 0 5mm; }
   .print-figs:empty { display: none !important; }
@@ -40,6 +40,16 @@
   /* the screen's text-beside-drawing columns leave half of each sheet empty on paper */
   .story .run { display: block !important; }
   .reading > .row:has(.prose):not(.onward) { display: block !important; }
+  /* a heading laid out in a grid is left behind at the foot of a sheet */
+  .rec .row, main .beat.wide, main .beat .copy { display: block !important; }
+  /* on paper a world's parts keep the order of the page: the story, then the drawings; and a close view has its title above it */
+  .world-record { display: block !important; }
+  .rec .look { display: flex !important; flex-direction: column; }
+  .rec .look .look-words { order: -1; }
+  main .beat .copy { break-inside: avoid; }
+  /* a page that opens on a drawing: the drawing stands above the words, not under them */
+  .op-path .op-band { height: auto !important; }
+  .opp-wide { position: static !important; width: 100% !important; height: auto !important; }
   .op-pic, .op-frame { margin-left: 0 !important; margin-right: 0 !important; width: auto !important; max-width: 100% !important; }
   .story .run .prose, .story-steps .prose { max-width: none !important; width: auto !important; }
   /* drawings wipe in as they are scrolled to; on paper each one is shown whole */
@@ -61,6 +71,7 @@
   img { max-width: 100% !important; max-height: 120mm !important; width: auto !important; height: auto !important; object-fit: contain; break-inside: avoid; filter: none !important; }
   /* drawings are made for a dark page: turned over so their pale lines print dark, hues kept */
   svg { filter: invert(1) hue-rotate(180deg); }
+  [data-body] { filter: invert(1); }
   svg:has(image) { filter: none; }
   figcaption { font-size: 9pt !important; }
   /* the address of each outside link, so a printed page can still be followed */

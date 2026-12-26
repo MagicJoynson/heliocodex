@@ -7,11 +7,11 @@ import { dataNote, checkNote } from '../../lib/data-note';
 import { body } from '../../data/bodies/index';
 import { fmt } from '../../lib/format';
 import type { Body } from '../../lib/v2/atlas/types';
-import { WORLD_PAGES } from '../../data/world-pages';
+import { WORLD_PAGES, DENSITY_SAYS } from '../../data/world-pages';
 import { allLessons, allFacts } from '../../lib/v2/margin/content';
 import { goFor, lessonsAbout } from '../../lib/objects';
 import { barHtml, chartFor } from '../../lib/object-home';
-import { sheet, head, ratio, sig, type Cell } from '../../lib/record';
+import { sheet, head, ratio, massBeside, sig, type Cell } from '../../lib/record';
 import { SHOW_OUTLINES, recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
 import { sunAu } from '../../lib/worlds';
@@ -20,7 +20,9 @@ import ScaleRail from '../../components/ScaleRail.astro';
 import { WORLD_SCALE } from '../../data/scale-subjects';
 import { kmAcross } from '../../lib/scale';
 import OpenPhoto from '../../components/OpenPhoto.astro';
+import WorldChapter from '../../components/WorldChapter.astro';
 import OpenPath from '../../components/OpenPath.astro';
+import { OUTLINES, TURNING } from '../../data/world-shapes';
 import { NO_PHOTO } from '../../data/no-photo';
 import { OPEN_PHOTOS } from '../../data/open-photos';
 import '../../styles/record.css';
@@ -43,13 +45,13 @@ const periodSays = periodDays < 2 ? `${fmt(periodDays * 24, 2)} hours` : periodD
 const outSays = round ? `${fmt(aAu, 3)} au from the Sun on average` : `${fmt(o.aKm)} km from ${nameOf(b.parent)} on average`;
 const MOON_KM = 1737.4;
 const sizeSays = b.meanRadiusKm ? `${fmt(b.meanRadiusKm * 2)} km across${b.kind === 'moon' && b.id !== 'moon' ? `, ${fmt((b.meanRadiusKm / MOON_KM) * 100, 2)} per cent of our Moon’s width` : ''}` : 'Size not well measured';
-const kindLine = b.kind === 'moon' ? `Moon of ${nameOf(b.parent)}` : kindName(b);
+// the data files call Arrokoth an asteroid; it is a Kuiper belt object
+const kindLine = b.id === 'arrokoth' ? 'Kuiper belt object' : b.kind === 'moon' ? `Moon of ${nameOf(b.parent)}` : kindName(b);
 const parentHref = b.parent && PLANET_PAGES.includes(b.parent) ? `/${b.parent}` : b.parent && b.parent !== 'sun' ? `/worlds/${b.parent}` : null;
 const chart = chartFor(b.id);
 const note = why(b.id);
 // the search snippet uses only measured figures from the record, trimmed to fit
-// the data files call Arrokoth an asteroid; it is a Kuiper belt object, so the search text says so
-const metaKind = b.id === 'arrokoth' ? 'Kuiper belt object' : kindLine;
+const metaKind = kindLine;
 const lowerKind = metaKind.replace(/^[A-Z](?!uiper)/, (c) => c.toLowerCase());
 // a long list of discoverers (the Pluto moons have nine) would stretch one cell: give the first name and the count
 const byShort = (by: string) => { const n = by.split(', '); return !by.includes('(') && n.length > 3 ? `${n[0]} and ${n.length - 1} others` : by; };
@@ -79,9 +81,9 @@ const cells: Cell[] = [
     : { key: 'distance', label: `From ${parentName.replace(/^the /, 'the ')}`, value: fmt(o.aKm), unit: 'km on average', note: `${parentName.replace(/^the /, 'The ').replace(/^./, (c) => c.toUpperCase())} is ${fmt(sunAu(b), 2)} au from the Sun.` },
   ...(dKm ? [{ key: 'size', label: 'Size', value: fmt(dKm), unit: 'km across', note: `${ratio(dKm / EARTH_KM, 'the Earth’s width')}.` } as Cell] : []),
   ...(page?.temperature ? [{ key: 'temperature', label: 'Temperature', value: page.temperature.value, note: page.temperature.note } as Cell] : []),
-  ...(massKg ? [(() => { const ex = Math.floor(Math.log10(massKg)); return { key: 'mass', label: 'Mass', value: `${(massKg / 10 ** ex).toFixed(2)} × 10${sup(ex)}`, unit: 'kg', note: `${ratio(massKg / EARTH_KG, 'the Earth’s')}.` } as Cell; })()] : []),
+  ...(massKg ? [(() => { const ex = Math.floor(Math.log10(massKg)); return { key: 'mass', label: 'Mass', ...massBeside(massKg / EARTH_KG), note: `${(massKg / 10 ** ex).toFixed(2)} × 10${sup(ex)} kg.` } as Cell; })()] : []),
   { key: 'orbit', label: 'Once round', value: periodSays.split(' ')[0], unit: `${periodSays.split(' ')[1]}, round ${round ? 'the Sun' : parentName}`, note: `Its path is ${pathWords}.` },
-  ...(b.densityGcm3 ? [{ key: 'density', label: 'Density', value: fmt(b.densityGcm3, 2), unit: 'times water', note: b.densityGcm3 < 0.92 ? 'Less dense than solid ice, so it must be full of empty space.' : b.densityGcm3 < 2.2 ? 'Light enough to be roughly half ice.' : b.densityGcm3 > 3 ? 'Dense enough to be mostly rock and metal.' : undefined } as Cell] : []),
+  ...(b.densityGcm3 ? [{ key: 'density', label: 'Density', value: fmt(b.densityGcm3, 2), unit: 'times water', note: DENSITY_SAYS[b.id] } as Cell] : []),
   ...(b.discovered ? [{ key: 'found', label: 'Found', value: String(b.discovered.year), note: `By ${byShort(b.discovered.by)}.` } as Cell] : []),
 ];
 const crumbs: [string, string][] = [['Solar System', '/worlds'], ...(b.parent && b.parent !== 'sun' ? [[nameOf(b.parent).replace(/^the /, 'The '), parentHref ?? '/worlds'] as [string, string]] : [])];
@@ -138,21 +140,40 @@ const bar = barHtml({ data: '#data', chart, go, sky: b.id === 'moon' ? '/sky?pic
 const opens = OPEN_PHOTOS[b.id]; // the photograph this page opens on, across the whole width
 const lead = page && !opens ? (page.globe ?? page.picture ?? null) : null;
 const closeup = page?.globe ? (page.picture ?? null) : null;
-const pathTop = !opens && !lead; // nobody has a photograph we can show: the page opens on the world's own path
+const storyFirst = !!page; // the first part of the story comes before the drawings
+const pathTop = !opens && !lead; // nobody has a photograph we can show: the page opens on the world's own path, or on its shape where that is known
+const pathAgain = !pathTop || !!TURNING[b.id]; // the path is drawn once: not again on a page that has just opened on it
 // on a phone the two drawings leave the top and stand after the chapters they go with, so the words are never one long run
 const chapterAt = (...names: RegExp[]) => { for (const n of names) { const i = page?.chapters.findIndex((c) => n.test(c.title)) ?? -1; if (i >= 0) return i; } return 0; };
 const sizeAfter = chapterAt(/made of/), pathAfter = chapterAt(/^Its path/, /found/);
 const oldGlobe = opens?.oldPhotoIn ? (page?.globe ?? page?.picture) : null; // the picture this page used to open on, when it is a different one
 // a body that is not a moon is drawn beside our Moon when it is big enough to compare, and beside a named length when it is not
-const sized = !isMoon && rMe > 0;
-const bigOne = sized && rMe >= 100;
-const D2 = rMe * 2;
+const outline = OUTLINES[b.id]; // a world that is not round is drawn as a plain outline of its measured length and width
+const sized = !isMoon && (rMe > 0 || !!outline);
+const D2 = outline?.long ?? rMe * 2;
+const bigOne = sized && D2 >= 200;
 const REF = D2 < 1.5 ? { name: 'The Shard, 310 m tall', km: 0.31, up: true } : D2 < 20 ? { name: 'Mount Everest, 8.8 km high', km: 8.8, up: true } : { name: 'Strait of Dover, 34 km', km: 34, up: false };
-const sk2 = bigOne ? 70 / Math.max(rMe, MOON_KM) : 70 / Math.max(rMe, REF.km / 2);
-const r2 = Math.max(1.2, rMe * sk2), c2 = 90;
+const sk2 = bigOne ? 70 / Math.max(D2 / 2, MOON_KM) : 70 / Math.max(D2 / 2, REF.km / 2);
+const r2 = Math.max(1.2, (D2 / 2) * sk2), c2 = 90;
 const refPx = REF.km * sk2;
 const bx = c2 + r2 + 70; // where the length or the Moon sits
 const moonR2 = MOON_KM * sk2;
+// how big it is, in words, beside the drawing on a page that has no second drawing to stand there
+const ofMoon = (isMoon ? rMe : D2 / 2) / MOON_KM;
+const PARTS: [number, string][] = [[.1, 'a tenth'], [.125, 'an eighth'], [1 / 6, 'a sixth'], [.2, 'a fifth'], [.25, 'a quarter'], [1 / 3, 'a third'], [.5, 'half'], [2 / 3, 'two-thirds']];
+const part = PARTS.find(([v]) => Math.abs(ofMoon / v - 1) < .07);
+const beside = isMoon || bigOne
+  ? `${b.name} is about ${part ? part[1] : `${Number((ofMoon * 100).toPrecision(2))} per cent`} as wide as our Moon.`
+  : `${b.name} is about ${Number((D2 / REF.km).toPrecision(2))} times ${REF.up ? 'the height of' : 'the width of the'} ${REF.name.replace(/^The /, 'the ').replace(/,.*$/, '')}.`;
+// one entry for each source: the page and the record often name the same paper, and the fuller name is kept
+const sources: { label: string; url: string }[] = [];
+for (const s of [...(page?.sources ?? []), ...b.sources]) {
+  const had = sources.find((t) => t.url === s.url);
+  if (!had) sources.push({ ...s });
+  else if (/Horizons/.test(s.label)) had.label = 'NASA/JPL Horizons, the orbit and size of this moon';
+  else if (/[(:]/.test(s.label) || s.label.length > had.label.length) had.label = s.label.replace(' et al.', ' and others');
+}
+const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString('en-GB')} m` : `${km.toLocaleString('en-GB')} km`);
 ---
 <Reading jsonld={recordLd({ path: `/worlds/${b.id}`, name: b.name, description: metaDesc, kind: metaKind, image: shareFor(`/worlds/${b.id}`, Astro.site).own ? shareFor(`/worlds/${b.id}`, Astro.site).src : undefined, trail: crumbs })} title={(b.kind === 'comet' && /comet/i.test(b.name) ? `${b.name}: orbit and facts` : `${b.name}: ${lowerKind}`).replace(/the Earth/g, 'Earth')} path={`/worlds/${b.id}`} description={metaDesc}>
   <article class="rec world-record" style={`--size-at:${sizeAfter * 10 + 15};--path-at:${pathAfter * 10 + 16}`}>
@@ -178,11 +199,12 @@ const moonR2 = MOON_KM * sk2;
         )}
       </div>
     </section>
+    {page && storyFirst && <WorldChapter c={page.chapters[0]} i={0} near={page.near} oldGlobe={oldGlobe} closeup={closeup} />}
     <section class="row wide wo-draw">
-      <div class="hang"><h2>{pathTop ? (isMoon || sized ? 'How it moves, and its size' : 'How it moves') : isMoon ? 'Its path and size' : 'Its path'}</h2></div>
+      <div class="hang"><h2>{!pathAgain ? (isMoon || sized ? 'How big it is' : 'How far out it is') : isMoon || sized ? 'Its path and size' : 'Its path'}</h2></div>
       <div class="wo-draw-in">
-      <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
-      <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
+      {(pathAgain || isMoon || sized) && <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
+      {pathAgain && <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
         <svg viewBox={`0 0 ${W} ${VH}`} role="img" aria-label={`The path of ${b.name} round ${round ? 'the Sun' : nameOf(b.parent)}, drawn to scale`}>
           <defs><clipPath id="frame"><rect x="0" y="0" width={W} height={VH} /></clipPath></defs>
           <g clip-path="url(#frame)">
@@ -196,7 +218,7 @@ const moonR2 = MOON_KM * sk2;
           <circle cx={ecx + erx} cy={fy} r="5" class="me" />
         </svg>
         <figcaption><b data-k="diagram">A diagram.</b> The path of {midName} round {round ? 'the Sun' : nameOf(b.parent)}, seen from above and drawn to scale. The white dot is {midName} itself, moving round once every 24 seconds; it starts at the nearest point, and if you have asked your device for less motion it stays there.{round && rings.length > 0 && (crossed.length > 0 ? <> It crosses the {crossed.length === 1 ? 'path' : 'paths'} of {and(crossed)}, drawn as dashed rings{uncrossed.length > 0 && <>; the plain {uncrossed.length === 1 ? 'ring is' : 'rings are'} {and(uncrossed)}</>}.</> : <> The faint rings are the paths of {and(rings.map((g) => g.name))}.</>)} Orbit from {b.sources[0]?.label}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-      </figure>
+      </figure>}
         {isMoon && (
           <figure class="wo-size">
             <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
@@ -220,7 +242,11 @@ const moonR2 = MOON_KM * sk2;
           <figure class="wo-size">
             <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
               <defs><radialGradient id="shade2" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient></defs>
-              <circle cx={c2} cy={scy} r={r2} fill="url(#shade2)" />
+              {!outline
+                ? <circle cx={c2} cy={scy} r={r2} fill="url(#shade2)" />
+                : outline.lobes
+                  ? outline.lobes.map(([l, w], n) => <ellipse cx={n ? c2 + r2 - (l * sk2) / 2 : c2 - r2 + (l * sk2) / 2} cy={scy} rx={(l * sk2) / 2} ry={(w * sk2) / 2} class="s-out" />)
+                  : <ellipse cx={c2} cy={scy} rx={r2} ry={(outline.other / 2) * sk2} class="s-out" />}
               {bigOne
                 ? <circle cx={bx + moonR2} cy={scy} r={moonR2} class="s-moon" />
                 : REF.up
@@ -231,45 +257,19 @@ const moonR2 = MOON_KM * sk2;
                 ? <text x={bx + moonR2} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>
                 : <text x={REF.up ? bx + 16 : bx} y={REF.up ? scy + 7 : scy + 34} text-anchor="start" class="s-t">{REF.name}</text>}
             </svg>
-            <figcaption><b data-k="diagram">A diagram.</b> {b.name} and {bigOne ? 'our Moon' : REF.name.replace(/^The /, 'the ').replace(/^Strait/, 'the Strait')}, drawn to one scale. {b.name} is drawn as a plain disc from its mean width, {D2 < 1 ? `${fmt(D2 * 1000)} m` : `${fmt(D2)} km`}{bigOne ? '' : ', although it is not round'}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+            <figcaption><b data-k="diagram">A diagram.</b> {b.name} and {bigOne ? 'our Moon' : REF.name.replace(/^The /, 'the ').replace(/^Strait/, 'the Strait')}, drawn to one scale. {outline ? <>{b.name} is a simple outline of its measured length and {outline.seen}, {len(outline.long)} by {len(outline.other)}, from {outline.from}.</> : <>{b.name} is drawn as a plain disc from its mean width, {D2 < 1 ? `${fmt(D2 * 1000)} m` : `${fmt(D2)} km`}.</>}<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
           </figure>
         )}
-      </div>
+        {!pathAgain && <p class="wo-beside" style="align-self:center;margin:0;font-size:1.35rem;max-width:24rem">{beside}</p>}
+      </div>}
       {dKm && <ScaleRail name={b.name} size={dKm >= 1e6 ? kmAcross(dKm) : `${fmt(dKm)} km across`} km={dKm} say={b.id === 'titan' ? 'About two fifths of the Earth’s width, and half as wide again as our Moon.' : undefined} />}
       {!dKm && (WORLD_SCALE[b.id]
         ? <ScaleRail {...WORLD_SCALE[b.id]} />
         : <ScaleRail name={b.name} size={round ? `${fmt(aAu, aAu < 10 ? 2 : 1)} au from the Sun on average` : `${fmt(o.aKm)} km from ${parentName} on average`} km={o.aKm} />)}
       </div>
     </section>
-    {page ? page.chapters.map((c, i) => (
-      <section class:list={['row', { 'with-side': i === 0 && page.near }]} style={`order:${i * 10 + 10}`}>
-        <div class="hang"><h2>{c.title}</h2></div>
-        {i === 0 && page.near && (
-          <figure class="side-pic" style={`--w:${page.near.width}px`}>
-            <img src={page.near.src} alt={page.near.alt} width={page.near.width} height={page.near.height} loading="lazy" />
-            <figcaption set:html={page.near.caption} />
-            <a class="pic-open" href={page.near.src} data-picture data-w={page.near.width} data-h={page.near.height}>See it full screen</a>
-          </figure>
-        )}
-        <div class="prose">
-          {i === 0 && oldGlobe && (
-            <figure class="closeup op-globe">
-              <img src={oldGlobe.src} alt={oldGlobe.alt} width={oldGlobe.width} height={oldGlobe.height} loading="lazy" />
-              <figcaption set:html={oldGlobe.caption} />
-              <a class="pic-open" href={oldGlobe.src} data-picture data-w={oldGlobe.width} data-h={oldGlobe.height}>See this picture full screen</a>
-            </figure>
-          )}
-          {i === 0 && closeup && (
-            <figure class="closeup">
-              <img src={closeup.src} alt={closeup.alt} width={closeup.width} height={closeup.height} loading="lazy" />
-              <figcaption set:html={closeup.caption} />
-            </figure>
-          )}
-          {c.paras.map((t) => <p>{t}</p>)}
-        </div>
-      </section>
-    )) : SHOW_OUTLINES && (
-      <section class="row small wo-later">
+    {page ? page.chapters.map((c, i) => (i > 0 || !storyFirst) && <WorldChapter c={c} i={i} near={page.near} oldGlobe={oldGlobe} closeup={closeup} />) : SHOW_OUTLINES && (
+      <section class="row small">
         <div class="hang"><h2>Being written</h2></div>
         <div class="prose"><p>{CHAPTERS[b.kind].join(' · ')}</p></div>
       </section>
@@ -285,13 +285,15 @@ const moonR2 = MOON_KM * sk2;
     )}
     <section class="row small last">
       <div class="hang"><h2>Where this comes from</h2></div>
-      <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{[...(page?.sources ?? []), ...b.sources].map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
+      <div class="prose"><p>{/* the mark sits inside the link: on a phone the link is a box of its own, and a mark after it would drop to the next line alone */}{sources.map((s, i, all) => <>{i > 0 && ' '}<a href={s.url} rel="noopener"><span>{s.label}{i < all.length - 1 ? ';' : '.'}</span></a></>)}</p></div>
     </section>
   </article>
-  {page?.near && <OpenPhotoViewer />}
+  {(page?.near || page?.chapters.some((c) => c.view)) && <OpenPhotoViewer />}
 </Reading>
 
 <script>
+  import { startTurning } from '../../lib/turning';
+  document.querySelectorAll<HTMLElement>('[data-turning]').forEach(startTurning);
   // The path draws itself once as it arrives; then the world moves round it at its true pace (Kepler's equation), one orbit
   // in 24 seconds, with a plain statement of how fast time is running. Reduced motion: the path is simply there, with the world at its nearest point.
   const fig = document.querySelector<HTMLElement>('.wo-orbit');
@@ -353,13 +355,13 @@ const moonR2 = MOON_KM * sk2;
 <style is:global>
   .draw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); align-items: start; }
   .draw-pair figure { margin: 0; }
-  .wo-later .prose p { color: var(--ink-faint); }
   /* a phone: the boxes round the drawings are opened up, and each drawing takes its place among the chapters */
   @media (max-width: 47.5em) {
     .world-record:has(.row[style]) { display: flex; flex-direction: column; }
     .world-record:has(.row[style]) :is(.wo-draw, .wo-draw-in, .draw-pair) { display: contents; }
     .world-record:has(.row[style]) .wo-draw > .hang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .world-record .wo-size { order: var(--size-at); }
+    .wo-beside { display: none; }
     .world-record .wo-orbit { order: var(--path-at); }
     .world-record .wo-size, .world-record .wo-orbit { margin: .4rem 0 2.2rem; }
     .world-record .last { order: 200; }
@@ -377,31 +379,28 @@ const moonR2 = MOON_KM * sk2;
   .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
   /* on paper a flex column split over two sheets lays a picture on the last line of the words before it */
   @media print { .world-record .with-side .prose, .world-record .prose:has(> .closeup) { display: block; } }
-  .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
-  .wo-orbit { margin: 0; }
+  .wo-data, .draw-pair figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
   .wo-rate button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
-  .wo-orbit svg { width: 100%; height: auto; display: block; }
+  .draw-pair svg { width: 100%; height: auto; display: block; }
   .wo-orbit .ring { fill: none; stroke: rgba(142,174,255,.18); }
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
   .wo-orbit { --u: .5; }
-  .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; }
+  .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
   /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
   .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
   .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(13px / var(--u))) var(--r-mono); fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
   .wo-orbit .me { fill: #ece7dc; }
-  .wo-size { margin: 0; }
   .draw-pair.one { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
-  .wo-size svg { width: 100%; height: auto; display: block; }
   .wo-size .s-par { fill: #2a2722; stroke: rgba(233,196,138,.45); }
   .wo-size .s-limb { fill: none; stroke: rgba(233,196,138,.6); stroke-width: 1.5; }
   /* the two drawings side by side, in boxes of one height */
   .draw-pair:not(.one) svg { height: clamp(12rem, 20vw, 18rem); }
   .wo-size .s-moon { fill: none; stroke: rgba(236,231,220,.55); stroke-dasharray: 3 4; }
+  .wo-size .s-out { fill: #a8a294; }
   .wo-size .s-bar line { stroke: rgba(236,231,220,.7); stroke-width: 1.5; }
   .wo-size .s-t { font: 400 20px var(--r-mono); fill: var(--ink-faint); }
   .wo-size .s-t.me { fill: var(--ink); }
-  .wo-size figcaption, .wo-orbit figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; }
 </style>

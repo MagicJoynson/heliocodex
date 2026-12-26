@@ -1,7 +1,8 @@
 ---
-import Crumbs from '../../../components/Crumbs.astro';
+import OpenPhoto from '../../../components/OpenPhoto.astro';
 import { PLANNED_LESSONS } from '../../../data/plan';
 import Reading from '../../../layouts/Reading.astro';
+import { SUBJECT_OPENINGS, FIRST_PICTURES } from '../../../data/open-photos';
 import { PLACES, IDEAS, TICKS, SUBJECT_ORDER, along, thumb } from '../../../lib/learn/map';
 import { PACKS, packLessons } from '../../../lib/learn/packs';
 import { supText as sup } from '../../../lib/record';
@@ -27,39 +28,78 @@ const levelsOf = (l: Lesson) => l.levels.map((lv) => LEVEL_NAMES[levelOf(lv)]?.n
 const ids = new Set(mine.map((l) => l.id));
 const routes = PACKS.map((p) => ({ p, n: packLessons(p).filter((id) => ids.has(id)).length })).filter((r) => r.n > 0).sort((a, b) => b.n - a.n).slice(0, 4);
 const words = (await allTerms()).filter((t) => t.lesson && ids.has(t.lesson)).slice(0, 10);
-const intro = isIdea
-  ? 'One of the ideas that runs through every place the lessons go.'
-  : `On the scale of light: ${place!.reach.charAt(0).toLowerCase()}${place!.reach.slice(1)}.`;
+// one line that says how far away the subject is, or, for an idea, why to start
+const LINES: Record<string, string> = {
+  'finding-your-way': 'All of this starts from where you stand, on the ground.',
+  moons: 'Our own Moon is 1.3 light seconds away. The moons of Neptune are about 4 light hours off.',
+  'the-sun': 'The Sun is 8 light minutes and 19 seconds away.',
+  planets: 'The planets are between 2 light minutes and 4 light hours away.',
+  'small-bodies': 'The comets are thought to reach out about 1.6 light years, more than a third of the way to the next star.',
+  stars: 'The nearest star after the Sun is 4.25 light years away.',
+  'other-worlds': 'The nearest known planet of another star is 4.25 light years away.',
+  'stellar-remnants': 'The nearest white dwarf is 8.6 light years away, beside Sirius.',
+  'the-galaxy': 'The middle of our galaxy is 26,700 light years away.',
+  galaxies: 'One of the nearest galaxies, the Large Magellanic Cloud, is about 163,000 light years away.',
+  'the-universe': 'The oldest light we can see has been travelling for 13.8 billion years.',
+  'gravity-and-orbits': 'The same pull that drops an apple holds the Moon in its orbit.',
+  light: 'Dark lines in sunlight told us what the Sun is made of, from 150 million km away.',
+  'what-everything-is-made-of': 'The gold in a wedding ring was made before the Earth was.',
+  life: 'If something lived on another world, how would we ever know?',
+  'exploring-space': 'The first person to leave the Earth was gone for 108 minutes.',
+  'how-we-found-out': 'Nobody can feel the Earth moving. People worked it out anyway.',
+};
+const intro = LINES[strand];
+if (!intro) throw new Error(`The subject ${strand} needs its opening line`);
+const opens = SUBJECT_OPENINGS[strand];
+const trail: [string, string][] = [['Learn', '/learn'], [isIdea ? 'Ideas that run through all of it' : 'Outward from here', '/learn/all']];
+const count = `${mine.length} ${mine.length === 1 ? 'lesson so far' : 'lessons, in the order to read them'}`;
+// how far off the subject is, on a line from here to the oldest light
+const scale = place ? `<div class="where" aria-hidden="true"><span class="w-track">${TICKS.filter((t) => t.s > 1).map((t) => `<i style="--x:${along(t.s)}"><b>${t.label}</b></i>`).join('')}${others.map((o) => `<span class="w-other" style="--x:${(along(o.from) + along(o.to)) / 2}"></span>`).join('')}<span class="w-me${along(place.to) - along(place.from) < 0.012 ? ' dot' : ''}" style="--a:${along(place.from)};--b:${along(place.to)}"></span></span><span class="w-ends"><span>Here</span><span>The oldest light</span></span></div>` : '';
+// the first lesson stands large above the rest
+const pic = FIRST_PICTURES[strand];
+if (!opens || !pic) throw new Error(`The subject ${strand} needs its opening picture and its first lesson's picture`);
+const [first, ...rest] = mine;
+// no picture stands twice on the page: each lesson takes one that the lessons above it have not, and these have only the one between them
+const OWN: Record<string, string> = {
+  'spiral-arms': '/img/learn/m74-galaxy-hubble.jpg',
+  'how-we-know-there-was-a-big-bang': '/img/learn/ngc-1300-hubble.jpg',
+  'the-history-of-the-universe': '/img/open/pillars-of-creation.webp',
+  'how-big-is-the-universe': '/img/open/stephans-quintet-tall.webp',
+  'the-people-who-changed-the-picture': '/img/learn/vera-rubin-measuring-spectra-1974.jpg',
+};
+const shown = new Set([pic.src]);
+const thumbs = rest.map((l) => { const t = OWN[l.id] ? { src: OWN[l.id], face: false } : thumb(l, shown); if (t) shown.add(t.src); return t; });
 ---
 <Reading title={`${name}: all the lessons`} path={`/learn/subject/${strand}`} description={`${mine.length} short lessons on ${name.toLowerCase()}, in the order to read them.`}>
-  <header class="subject-head">
-    <Crumbs trail={[['Learn', '/learn'], [isIdea ? 'Ideas that run through all of it' : 'Outward from here', '/learn/all'], [name, null]]} />
-    <h1>{name}</h1>
-    <p class="lead">{intro} {mine.length} {mine.length === 1 ? 'lesson' : 'lessons'}, in the order to read them.</p>
-    {place && (
-      <div class="where" aria-hidden="true">
-        <span class="w-track">
-          {TICKS.filter((t) => t.s > 1).map((t) => <i style={`--x:${along(t.s)}`}><b>{t.label}</b></i>)}
-          {others.map((o) => <span class="w-other" style={`--x:${(along(o.from) + along(o.to)) / 2}`} />)}
-          <span class:list={['w-me', { dot: along(place.to) - along(place.from) < 0.012 }]} style={`--a:${along(place.from)};--b:${along(place.to)}`} />
-        </span>
-        <span class="w-ends"><span>Here</span><span>The oldest light</span></span>
-      </div>
-    )}
-  </header>
+  <OpenPhoto id={opens.id} photo={opens.photo} crumbs={trail} name={name} kind={count}>
+    <p>{intro}</p>
+    {place && <Fragment set:html={scale} />}
+  </OpenPhoto>
+
+  <div class="sj-first">
+    <a href={`/learn/${first.id}`}>
+      <span class:list={['sj-fp', pic.fit && `sj-${pic.fit}`]}><img src={pic.src} alt="" decoding="async" loading="lazy" /></span>
+      <span class="c-words">
+        <span class="c-first">Start here</span>
+        <span class="c-title">{first.data.title}</span>
+        <span class="c-line">{first.data.summary}</span>
+        <span class="c-levels">{levelsOf(first).join(' · ')}</span>
+      </span>
+    </a>
+    <p class="sj-credit">{pic.says} Credit: {pic.credit}{pic.credit.includes('CC BY') ? ', cropped' : ''}.</p>
+  </div>
 
   <div class="sj-cols">
   <div>
-  <ol class="contents">
-    {mine.map((l, i) => {
-      const t = thumb(l);
+  <ol class:list={["contents", 'on']} start={2}>
+    {rest.map((l, i) => {
+      const t = thumbs[i];
       return (
         <li>
           <a href={`/learn/${l.id}`}>
             <span class="c-stop" aria-hidden="true" />
-            <span class="c-pic">{t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" sizes="(max-width: 760px) 160px, 240px" loading={i < 4 ? 'eager' : 'lazy'} decoding="async" /> : null}</span>
+            <span class="c-pic">{t ? <img src={t.src} class:list={[{ face: t.face }]} alt="" sizes="(max-width: 760px) 160px, 240px" loading="lazy" decoding="async" /> : null}</span>
             <span class="c-words">
-              {i === 0 && <span class="c-first">Start here</span>}
               <span class="c-title">{l.data.title}</span>
               <span class="c-line">{l.data.summary}</span>
               <span class="c-levels">{levelsOf(l).join(' · ')}</span>
@@ -107,12 +147,11 @@ const intro = isIdea
 </Reading>
 
 <style is:global>
-  .subject-head { max-width: 52rem; margin: 0 0 clamp(36px, 5vw, 64px); }
-  .subject-head .label { margin-bottom: 1.2rem; }
-  .subject-head h1 { font: 300 clamp(2.5rem, 6vw, 4.4rem)/1.02 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
-  .subject-head .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
 
   .where { margin-top: 2.2rem; max-width: 46rem; }
+  .op-lead .where { margin-top: 1.6rem; }
+  .op-lead .w-track i:nth-child(even) b { display: none; }
+  @media print { .where { display: none; } .sj-first { break-inside: avoid; } .sj-whole img, .sj-dark img { mix-blend-mode: normal !important; } }
   .w-track { display: block; position: relative; height: 2.4rem; margin: 0 10px; }
   .w-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--rule); }
   .w-track i { position: absolute; left: calc(var(--x) * 100%); top: 0; bottom: 0; width: 1px; font-style: normal; }
@@ -122,6 +161,24 @@ const intro = isIdea
   .w-me { position: absolute; top: 50%; left: calc(var(--a) * 100%); width: max(calc((var(--b) - var(--a)) * 100%), 14px); height: 6px; margin-top: -3px; border-radius: 3px; background: var(--accent); box-shadow: 0 0 16px rgba(233,196,138,.5); }
   .w-me.dot { width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; }
   .w-ends { display: flex; justify-content: space-between; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); margin-top: .3rem; }
+
+  /* the first lesson, large, with its words beside the picture */
+  .sj-first { margin: 0 0 clamp(1.6rem, 3vw, 2.8rem); }
+  .sj-first a { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 1.4rem clamp(1.6rem, 4vw, 4rem); align-items: center; color: var(--ink); text-decoration: none; }
+  .sj-fp { display: block; overflow: hidden; background: #0b0b0c; aspect-ratio: 16 / 10; }
+  .sj-fp img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .sj-whole img { object-fit: contain; }
+  /* a black sky takes the colour of the page, so that the picture has no edge */
+  .sj-whole img, .sj-dark img { mix-blend-mode: lighten; }
+  @media (forced-colors: active) { .sj-whole img, .sj-dark img { mix-blend-mode: normal; } }
+  .sj-foot img { object-position: 50% 100%; }
+  .sj-zoom img { transform: scale(2.6); transform-origin: 62% 52%; }
+  .sj-credit { overflow-wrap: anywhere; margin: .6rem 0 0; font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-soft); max-width: calc(58.33% - 2rem); }
+  .sj-first .c-title { text-wrap: balance; font: 300 clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)/1.12 var(--r-serif); }
+  .sj-first .c-line { font-size: clamp(1.1rem, 1rem + .3vw, 1.3rem); }
+  .sj-first a:hover .c-title { color: var(--accent); }
+  .sj-first a:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; }
+  .contents.on li:first-child .c-stop { background: var(--paper, #0b0b0c); box-shadow: none; }
 
   /* the lessons as stops on one route, read from the top: a thread runs down the left and each lesson hangs off it */
   .contents { list-style: none; margin: 0; padding: 0; position: relative; }
@@ -180,6 +237,12 @@ const intro = isIdea
   .l-title { font: 400 1.18rem/1.25 var(--r-serif); color: var(--ink-soft); }
   .l-holds { grid-column: 2; font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); }
   @media (max-width: 47.5em) {
+    .sj-first { margin-top: 1.6rem; display: flex; flex-direction: column; }
+    .sj-first a { grid-template-columns: minmax(0, 1fr); }
+    .sj-credit { max-width: none; }
+    .sj-first .c-words { grid-area: auto; }
+    .op-lead .where { display: none; }
+    .sj-fp { margin-inline: calc(var(--gutter) * -1); }
     .contents a { grid-template-columns: 1.5rem minmax(0, 1fr) 6.5rem; grid-template-areas: 'stop words pic'; gap: .9rem; padding: 1.1rem 0; }
     .c-stop { grid-area: stop; align-self: start; margin-top: .35rem; }
     .later li { grid-template-columns: 1.5rem minmax(0, 1fr); column-gap: .9rem; }

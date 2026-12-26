@@ -60,13 +60,9 @@ export const PLANNED_LESSONS: Record<string, Planned[]> = {
     { title: 'Signs of life from far away', holds: 'What a living planet would look like to a distant telescope.' },
   ],
   'exploring-space': [
-    { title: 'Back to the Moon', holds: 'The plans to return people to the Moon, and why.' },
-    { title: 'On to Mars', holds: 'What it would take to send people to Mars and bring them home.' },
     { title: 'Where spacecraft are parked', holds: 'The orbits and balance points that missions use, and why.' },
   ],
   'how-we-found-out': [
-    { title: 'The people who changed the picture', holds: 'The astronomers behind the biggest changes in what we know.' },
-    { title: 'Finding Neptune', holds: 'The planet found by sums before anyone saw it.' },
     { title: 'How old is the Earth?', holds: 'How the age of the Earth and the Sun was worked out.' },
     { title: 'The debate about galaxies', holds: 'How astronomers settled whether the spiral nebulae were other galaxies.' },
   ],

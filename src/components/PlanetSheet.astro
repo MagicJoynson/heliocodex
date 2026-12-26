@@ -41,7 +41,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet-src a { color: var(--accent); }
   /* long values (a temperature range, "About 5,500 degrees") wrap inside their cell instead of running into the next */
   .psheet :global(.rec-sheet dd) { font-size: clamp(1.3rem, 1.05rem + .55vw, 1.55rem); overflow-wrap: anywhere; }
-  .psheet :global(.rec-sheet dd > span) { white-space: nowrap; font-size: max(13px, .62em); }
+  .psheet :global(.rec-sheet dd > span) { display: inline-block; max-width: 100%; font-size: max(13px, .62em); }
   .psheet :global(.rec-sheet dd sup) { font-size: max(13px, .6em); }
   .psheet :global(.rec-sheet dd b) { white-space: normal; }
   /* the open source panel reads as plain labelled lines, whatever the world's own sheet style */
@@ -137,4 +137,9 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   @media (max-width: 43.75em) { .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { grid-template-columns: minmax(0, 1fr); margin-inline: -1rem; }
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc:nth-child(n)) { padding-inline: 1rem; border-left: 0; } .psheet[data-world='jupiter'] :global(.rec-sheet .rc > *) { grid-column: 1 !important; grid-row: auto !important; } }
   @media (max-width: 35em) { .psheet :global(.rec-sheet .rc) { padding-right: .6rem; } .psheet :global(.rec-sheet .rc:nth-child(even)) { padding-left: .8rem; } }
+  /* large text on a phone: one figure to a row, so that no number is broken in two */
+  @media (max-width: 19em) {
+    .psheet[data-world] :global(.rec-sheet) { grid-template-columns: minmax(0, 1fr); }
+    .psheet[data-world] :global(.rec-sheet > .rc) { padding-inline: 0; border-left: 0; }
+  }
 </style>

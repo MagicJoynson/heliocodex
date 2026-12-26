@@ -3,6 +3,8 @@
 import { bylineHtml } from '../lib/byline';
 import { drawPath } from '../lib/open-path';
 import { nameOf } from '../lib/worlds';
+import { TURNING } from '../data/world-shapes';
+import TurningWorld from './TurningWorld.astro';
 import type { Body } from '../lib/v2/atlas/types';
 import '../styles/crumbs.css';
 import '../styles/open-photo.css';
@@ -13,6 +15,7 @@ const wide = drawPath(b, 1100, 640, 24, 19, true), tall = drawPath(b, 390, 300, 
 const and = (l: string[]) => l.join(', ').replace(/, ([^,]*)$/, ' and $1');
 const epoch = new Date((((b.orbit as { epochJd: number }).epochJd) - 2440587.5) * 864e5).toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 const rings = wide.named;
+const shaped = TURNING[b.id], SECS = 16; // a world whose shape is known opens on that, not on its path
 // the orbit is JPL's unless a paper is named for it
 const src = b.sources[0]?.label ?? '', paper = /^(\S+) (?:et al\.|and others) (\d{4})/.exec(src);
 const from = paper ? `the orbit in ${paper[1]} and others (${paper[2]})` : 'JPL’s orbit';
@@ -28,23 +31,23 @@ const says = [
 <header class="op op-path">
   <figure class="op-fig">
     <div class="op-band op-ball" style="--shape:1">
-      <div class="opp" role="img" aria-label={`A diagram of the path of ${mid} round ${sun ? 'the Sun' : of}, drawn to scale`}>
+      {shaped ? <TurningWorld t={shaped} name={b.name} secs={SECS} /> : <div class="opp" role="img" aria-label={`A diagram of the path of ${mid} round ${sun ? 'the Sun' : of}, drawn to scale`}>
         {[wide, tall].map((d, n) => (
           <svg viewBox={n ? `0 ${d.y0.toFixed(1)} ${d.w} ${(d.y1 - d.y0).toFixed(1)}` : `0 0 ${d.w} ${d.h}`} class={n ? 'opp-tall' : 'opp-wide'} aria-hidden="true">
             <defs><radialGradient id={`glow${n}`}><stop offset="0" stop-color="#ffd9a0" stop-opacity=".9" /><stop offset=".25" stop-color="#ffb347" stop-opacity=".35" /><stop offset="1" stop-color="#ffb347" stop-opacity="0" /></radialGradient></defs>
-            {d.rings.map((g) => <path d={g.d} class="opp-ring" />)}
-            {d.stems && <path d={d.stems} class="opp-stem" />}
-            <path d={d.under} class="opp-under" />
+            {d.rings.map((g) => <path d={g.d} stroke="rgba(170, 186, 214, .42)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />)}
+            {d.stems && <path d={d.stems} stroke="rgba(255, 179, 71, .26)" stroke-width="1" fill="none" vector-effect="non-scaling-stroke" />}
+            <path d={d.under} stroke="#a9763a" stroke-width="1.8" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke" />
             {d.centre.sun
-              ? <><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r * 5} fill={`url(#glow${n})`} /><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} class="opp-sun" /></>
-              : <circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} class="opp-parent" />}
-            {d.earth && <circle cx={d.earth.x} cy={d.earth.y} r={d.earth.r} class="opp-earth" />}
-            <path d={d.over} class="opp-over" />
-            <circle cx={d.me.x} cy={d.me.y} r={d.me.r} class="opp-me" />
+              ? <><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r * 5} fill={`url(#glow${n})`} /><circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} fill="#fff0d6" /></>
+              : <circle cx={d.centre.x} cy={d.centre.y} r={d.centre.r} fill="#8d8578" />}
+            {d.earth && <circle cx={d.earth.x} cy={d.earth.y} r={d.earth.r} fill="#16233a" stroke="#6f8fbf" stroke-width="1" vector-effect="non-scaling-stroke" />}
+            <path d={d.over} stroke="#ffb347" stroke-width="2.4" stroke-linejoin="round" fill="none" vector-effect="non-scaling-stroke" />
+            <circle cx={d.me.x} cy={d.me.y} r={d.me.r} fill="#fff" />
             {d.labels.map((l) => <text x={l.x} y={l.y} text-anchor={l.anchor} class={l.own ? 'own' : undefined}>{l.text}</text>)}
           </svg>
         ))}
-      </div>
+      </div>}
       <div class="op-words">
         <nav class="crumbs" aria-label="Breadcrumb"><ol>
           {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
@@ -55,7 +58,9 @@ const says = [
       </div>
     </div>
     {lead && <p class="rec-lead op-lead">{lead}</p>}
-    <figcaption><b data-k="diagram">A diagram, not a photograph.</b> {says} <span class="op-credit">Credit: drawn by Heliocodex from {from}.</span></figcaption>
+    {shaped
+      ? <figcaption><b data-k="diagram">A drawing, not a photograph.</b> {shaped.says} It turns once in {shaped.hours} hours; here that takes {SECS} seconds. <span class="op-credit">Credit: <Fragment set:html={shaped.credit} />.</span></figcaption>
+      : <figcaption><b data-k="diagram">A diagram, not a photograph.</b> {says} <span class="op-credit">Credit: drawn by Heliocodex from {from}.</span></figcaption>}
   </figure>
   <div class="op-under">
     <Fragment set:html={bylineHtml()} />
@@ -63,19 +68,11 @@ const says = [
   </div>
 </header>
 
-<style>
+<style is:global>
   .opp svg { display: block; overflow: visible; }
   .opp-wide { position: absolute; top: 0; right: max(0px, (100vw - 150rem) / 2); height: 100%; width: min(70vw, 108rem); }
   .opp-tall { display: none !important; }
-  .opp path { fill: none; vector-effect: non-scaling-stroke; }
-  .opp-ring { stroke: rgba(170, 186, 214, .42); stroke-width: 1; }
-  .opp-stem { stroke: rgba(255, 179, 71, .26); stroke-width: 1; }
-  .opp-over { stroke: #ffb347; stroke-width: 2.4; stroke-linejoin: round; }
-  .opp-under { stroke: #a9763a; stroke-width: 1.8; stroke-linejoin: round; }
-  .opp-sun { fill: #fff0d6; }
-  .opp-parent { fill: #8d8578; }
-  .opp-earth { fill: #16233a; stroke: #6f8fbf; stroke-width: 1; vector-effect: non-scaling-stroke; }
-  .opp-me { fill: #fff; }
+  .op-pause { background: none; cursor: pointer; }
   .opp text { font: 400 17px var(--serif); fill: #b9bfcc; paint-order: stroke; stroke: #000; stroke-width: 4px; stroke-linejoin: round; }
   .opp text.own { fill: #fff; }
   /* on a tablet the drawing is smaller, so its lettering is larger in proportion; upright, it takes the whole width above the name */

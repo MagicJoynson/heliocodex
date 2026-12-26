@@ -14,6 +14,8 @@ const nebulae = DEEP_SKY.filter((d) => d.id !== FIRST && !galaxies.includes(d) &
 // a large tile for an object known by a name and with a picture that can carry it; the rest of the catalogue is a compact list
 const large = (d: (typeof DEEP_SKY)[number]) => !/^Messier \d/.test(d.name) && (!!OPEN_PHOTOS[d.id] || !d.id.startsWith('messier-'));
 const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters and clouds', clusters]] as const;
+// these two end a row on many screens and grow wider than their share, so a larger copy is asked for
+const GROWS = ['sagittarius-a-star', 'messier-45'];
 // Every picture keeps its own shape: a row is as many as fit at about one height, so a picture's width follows its shape.
 // an object whose page opens on a large photograph shows that one here too, because the older pictures are often a detail of it
 const tile = (d: (typeof DEEP_SKY)[number]) => {
@@ -21,7 +23,7 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
   const a = p.width / p.height;
   // the words and the credit under it in the full window
   const cap = o ? `<b data-k="${o.kind}">${o.kindSays}</b> ${o.caption} Credit: <a href="${o.source}" rel="noopener">${o.credit.replace(/&/g, '&amp;')}</a>${o.changed ? `, ${o.changed}` : ', cut down in size'}.` : d.photo.caption;
-  return { a: a.toFixed(3), cap, w: p.width, h: p.height, img: { src: p.src, width: p.width, height: p.height, alt: (o ?? d.photo).alt, sizes: `(max-width: 760px) ${Math.min(92, Math.round(34 * a))}vw, ${Math.min(94, Math.round(31 * a))}vw` } };
+  return { a: a.toFixed(3), cap, w: p.width, h: p.height, img: { src: p.src, width: p.width, height: p.height, alt: (o ?? d.photo).alt, sizes: GROWS.includes(d.id) ? `(max-width: 47.5em) 92vw, ${Math.min(94, Math.round(50 * a))}vw` : `(max-width: 47.5em) ${Math.min(92, Math.round(34 * a))}vw, ${Math.min(94, Math.round(31 * a))}vw` } };
 };
 ---
 <Reading title="Galaxies and nebulae" path="/deep-sky" description="Pages on single galaxies and nebulae: the Andromeda Galaxy, the Crab and Orion nebulae, the Pillars of Creation, the Large Magellanic Cloud and the Whirlpool Galaxy.">

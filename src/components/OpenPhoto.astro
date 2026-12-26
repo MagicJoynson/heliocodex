@@ -12,15 +12,15 @@ interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; nam
 const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
-const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
 type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; mid?: boolean };
 // names over a photograph stand under their stars, with no lines
 const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
 const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
 ---
-<header class:list={['op', { 'op-section': !bar }]}>
+<header class:list={['op', { 'op-section': !bar, 'op-subject': p.more }]}>
   <figure class="op-fig">
-    <div class:list={['op-band', { 'op-ball': p.ball }]} style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--shift:${(p.shift ?? 0) * 100}vw;--shade:${p.shade ?? (p.shift ? .5 : 1)};${p.reach ? `--reach:${p.reach};` : ''}--pic:${p.under ? (100 / (1 + p.under)).toFixed(1) : 126}%;--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
+    <div class:list={['op-band', p.words && `op-at op-${p.words}`, { 'op-ball': p.ball, 'op-over': p.phoneTop }]} style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--shift:${(p.shift ?? 0) * 100}vw;--shade:${p.shade ?? (p.shift ? .5 : 1)};${p.reach ? `--reach:${p.reach};` : ''}--pic:${p.under ? (100 / (1 + p.under)).toFixed(1) : 126}%;--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
       <picture>
         <source media="(max-width: 760px)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
@@ -28,10 +28,11 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
       {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (
         <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? 'xMidYMid slice' : 'xMidYMin meet'} aria-hidden="true" focusable="false">
           {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} /></>}
-          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{name}</text>
+          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{p.first ?? name}</text>
           {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
         </svg>
       ); })}
+      <slot name="inset" />
       <div class="op-words">
         {crumbs && <nav class="crumbs" aria-label="Breadcrumb"><ol>
           {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}

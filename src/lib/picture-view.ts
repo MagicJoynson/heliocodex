@@ -41,7 +41,7 @@ function build(): HTMLDialogElement {
     from = null;
     if (Math.abs(x) > 50 && Math.abs(x) > 2 * Math.abs(y)) { if (e.cancelable) e.preventDefault(); step(x < 0 ? 1 : -1); }
   });
-  d.addEventListener('close', () => { document.documentElement.classList.remove('pv-on'); d.querySelector('img')!.removeAttribute('src'); });
+  d.addEventListener('close', () => { if (now && set.includes(now)) now.focus(); document.documentElement.classList.remove('pv-on'); d.querySelector('img')!.removeAttribute('src'); });
   // the last line of a long caption fades while there is more below it
   const cap = d.querySelector('.pv-cap')!, more = () => { cap.classList.toggle('pv-more', cap.scrollHeight - cap.scrollTop - cap.clientHeight > 4); };
   cap.addEventListener('scroll', more, { passive: true });
@@ -73,7 +73,7 @@ function show(a: HTMLAnchorElement) {
   now = a;
   if (box.classList.contains('pv-big')) box.querySelector<HTMLButtonElement>('.pv-zoom')!.click();
   const img = box.querySelector('img')!, wait = box.querySelector<HTMLElement>('.pv-wait')!;
-  const alt = fig.querySelector('img')?.alt ?? '';
+  const alt = (a.querySelector('img') ?? fig.querySelector('img'))?.alt ?? '';
   img.alt = alt;
   img.width = Number(a.dataset.w); img.height = Number(a.dataset.h);
   box.dataset.middle = a.dataset.middle ?? '';
@@ -82,7 +82,7 @@ function show(a: HTMLAnchorElement) {
   img.onload = () => { wait.hidden = true; };
   img.onerror = () => { wait.textContent = 'The picture could not be loaded.'; };
   img.src = names(fig, img, a);
-  box.querySelector('.pv-cap')!.innerHTML = (fig.querySelector('[data-cap]') ?? fig.querySelector('figcaption'))?.innerHTML ?? '';
+  box.querySelector('.pv-cap')!.innerHTML = a.dataset.say ?? (fig.querySelector('[data-cap]') ?? fig.querySelector('figcaption'))?.innerHTML ?? '';
   box.querySelector('.pv-cap')!.scrollTop = 0;
   const i = set.indexOf(a);
   box.querySelector<HTMLElement>('.pv-go')!.hidden = i < 0;

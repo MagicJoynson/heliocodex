@@ -208,7 +208,7 @@ export const EPISODES: Episode[] = [
     cells: [
       { key: 'found', label: 'When', value: '29 May 1919', note: 'The day of the eclipse. The results were read to the Royal Society on 6 November 1919.' },
       { key: 'size', label: 'Where', value: 'Sobral and Príncipe', note: 'A town in the north of Brazil, and an island off West Africa.' },
-      { key: 'type', label: 'Einstein’s figure', value: '1.75', unit: 'seconds of arc', note: 'For a star at the very edge of the Sun. Newton’s law of gravity gives half, 0.87.' },
+      { key: 'type', label: 'Einstein’s figure', value: '1.75', unit: 'seconds of arc', note: 'For a star at the very edge of the Sun. It is how wide a one pound coin looks from about 2.8 km. Newton’s law of gravity gives half, 0.87.' },
       { key: 'seen', label: 'Measured at Sobral', value: '1.98 ± 0.12', unit: 'seconds of arc', note: 'With the 4-inch lens. Príncipe gave 1.61 ± 0.30. Both are the paper’s own “probable errors”.' },
     ],
     chapters: [
@@ -242,7 +242,7 @@ export const EPISODES: Episode[] = [
     cells: [
       { key: 'found', label: 'When', value: '1929', note: 'The paper, in volume 15 of the Proceedings of the National Academy of Sciences, says it was communicated on 17 January 1929.' },
       { key: 'type', label: 'Distances measured', value: '24 nebulae', note: 'The paper says that individual distances were estimated for only 24 of the 46 nebulae with known velocities.' },
-      { key: 'seen', label: 'The rule', value: '500', unit: 'km/s per megaparsec', note: 'He took this round number from his two solutions, which gave 465 ± 50 and 513 ± 60.' },
+      { key: 'seen', label: 'The rule', value: '500', unit: 'km/s per megaparsec', note: 'For every 3.26 million light years of distance, a galaxy moves away 500 km a second faster. He took this round number from his two solutions, which gave 465 ± 50 and 513 ± 60.' },
       { key: 'size', label: 'Where', value: 'Mount Wilson Observatory', note: 'The paper gives the Mount Wilson Observatory of the Carnegie Institution of Washington. NASA says Hubble worked with the 100-inch Hooker telescope there.' },
     ],
     chapters: [

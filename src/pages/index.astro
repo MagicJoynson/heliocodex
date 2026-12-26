@@ -9,7 +9,8 @@ import { STRAND_ORDER } from '../lib/v2/margin/content';
 import { WORLD_PAGES } from '../data/world-pages';
 import { body } from '../data/bodies/index';
 import { PACKS } from '../lib/learn/packs';
-import { cover } from '../lib/learn/map';
+import { cover, SUBJECT_ORDER } from '../lib/learn/map';
+import { SUBJECT_OPENINGS } from '../data/open-photos';
 
 const lessons = await allLessons();
 // what the site holds, shown by name: ways into the lessons and every subject, and the moons with full pages (with their pictures)
@@ -25,9 +26,14 @@ function homeCover(l: (typeof lessons)[number]) {
 // three lessons from across the range, each with a picture of its own: the first three of these that have one
 const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: homeCover(l!) }));
 import { plainCredit, oneLineCredit as oneLine } from '../lib/learn/credit';
-// every subject with the picture of the first lesson in it that has one, so the subjects can be browsed by eye
-const usedPics = new Set<string>(picks.filter((p) => p.pic).map((p) => p.pic!.src));
-const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => { const c = homeCover(l); return c && !usedPics.has(c.src); }); const pic = withPic ? homeCover(withPic) : undefined; if (pic) usedPics.add(pic.src); return { ...g, pic: pic ?? undefined, credit: pic ? oneLine(pic.caption) : '' }; });
+// every subject with the picture its own page opens on, from here outwards and then the ideas; a phone shows the six in SIX
+const SIX = ['planets', 'the-sun', 'moons', 'stars', 'stellar-remnants', 'galaxies'];
+// two pictures whose subject would be too small or cut off in a tile
+const TILES: Record<string, { src: string; w: number; h: number; at?: string }> = {
+  'exploring-space': { src: '/img/open/free-flight-tile.webp', w: 960, h: 600 },
+  'small-bodies': { src: '/img/open/comet-mcnaught-tall.webp', w: SUBJECT_OPENINGS['small-bodies'].photo.tallWidth, h: SUBJECT_OPENINGS['small-bodies'].photo.tallHeight, at: '50% 88%' },
+};
+const strandCards = SUBJECT_ORDER.map((id) => strands.find((g) => g.strand === id)).filter((g) => g !== undefined).map((g) => { const o = SUBJECT_OPENINGS[g.strand]; return { ...g, ...(TILES[g.strand] ?? { src: `/img/open/${o.id}-tall.webp`, w: o.photo.tallWidth, h: o.photo.tallHeight }), credit: o.photo.credit, six: SIX.includes(g.strand) }; });
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 // every picture is sized so that its disc is (diameter ÷ Jupiter's) × --j across
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));
@@ -173,11 +179,12 @@ const ways: { name: string; text: string; href: string }[] = [
             ))}
           </ul>
         </div>
-        <p class="b-k">Or choose a subject</p>
+        <p class="b-k b-subj-k">Or choose a subject</p>
         <ul class="b-subj">
-          {strandCards.map((g) => <li><a href={`/learn/subject/${g.strand}`}>{g.pic && <img src={g.pic.src} alt="" width="320" height="180" sizes="(max-width: 600px) 40vw, 320px" loading="lazy" decoding="async" />}<span>{g.name}</span></a>{g.credit && <small class="b-cr">{g.credit}</small>}</li>)}
-          <li class="b-subj-all"><a href="/learn"><span>All {lessons.length} lessons</span><small class="b-cr">Every subject, in order</small></a></li>
+          {strandCards.map((g) => <li class:list={{ more: !g.six }}><a href={`/learn/subject/${g.strand}`}><img src={g.src} style={g.at && `object-position:${g.at}`} alt="" width={g.w} height={g.h} data-steps="320 510 640" sizes="(max-width: 600px) 43vw, 300px" loading="lazy" decoding="async" /><span>{g.name}</span></a></li>)}
+          <li class="b-subj-all"><a href="/learn/all"><span>All seventeen subjects</span></a></li>
         </ul>
+        <p class="b-cr b-subj-cr">Pictures. {strandCards.map((g) => <span class:list={{ more: !g.six }}>{g.name}: {g.credit}. </span>)}</p>
       </div>
     </section>
 
@@ -370,14 +377,15 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-cr { overflow-wrap: anywhere; display: block; margin-top: .3rem; font: 400 .875rem/1.35 var(--r-mono); letter-spacing: .01em; color: var(--ink-soft); }
   .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem 1.1rem; }
   .b-subj a { display: grid; gap: .45rem; color: var(--ink); text-decoration: none; font: 400 1.02rem/1.3 var(--r-serif); }
-  .b-subj img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 2px; display: block; opacity: .92; background: #0b0c12; }
+  .b-subj img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: 2px; display: block; opacity: .92; background: #000; }
   .b-subj-all a { align-content: center; justify-items: start; min-height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); color: var(--accent); }
   .b-subj-all a span::after { content: ' →'; }
   .b-subj a:hover, .b-subj a:focus-visible { color: var(--accent); }
   .b-subj a:hover img, .b-subj a:focus-visible img { opacity: 1; }
   /* 18 cards: three or six across fill every row; four or five would leave a ragged last row */
-  @media (min-width: 106.25em) { .b-subj { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
-  @media (max-width: 37.5em) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
+  @media (min-width: 106.25em) { .b-subj, .b-subj-k, .b-subj-cr { margin-left: -16rem; } .b-subj { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 1.4rem; } }
+  .b-subj-cr { margin-top: 1.1rem; }
+  @media (max-width: 37.5em) { .b-subj .more, .b-subj-cr .more { display: none; } .b-subj-all { grid-column: 1 / -1; } .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
   @media (max-width: 53.75em) { .b-learn { grid-template-columns: minmax(0, 1fr); } .b-lead img { height: 11rem; } }
   .b-moons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .9rem .8rem; }
   @media (max-width: 68.75em) { .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -25,6 +25,19 @@ body:has(.op) { overflow-x: clip; }
 .op-words .crumbs { margin: 0 0 .3rem; }
 .op-words h1 { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0; color: var(--ink); max-width: 13em; text-wrap: balance; }
 .op-kind { font: 400 clamp(1.05rem, 1rem + .3vw, 1.3rem)/1.35 var(--r-serif); color: var(--accent); margin: .5rem 0 0; }
+/* a picture whose dark part is not at its lower left has the name there instead */
+@media screen and (min-width: 47.5625em) {
+  .op-at { --sx: calc(50vw - min(50vw, var(--page) / 2) + 14rem); --sy: 50%; }
+  .op-top-left { --sy: 0%; }
+  .op-bottom-right { --sy: 100%; }
+  .op-bottom-right, .op-middle-right { --sx: calc(50vw + min(50vw, var(--page) / 2) - 14rem); }
+  .op-at .op-words { top: 0; display: flex; flex-direction: column; justify-content: center; padding-block: clamp(1.6rem, 4vw, 3.4rem); }
+  .op-top-left .op-words { justify-content: flex-start; }
+  .op-bottom-right .op-words { justify-content: flex-end; }
+  .op-bottom-right .op-words > * { margin-left: calc(100% - 31rem); }
+  .op-middle-right .op-words > * { margin-left: calc(100% - 34rem); }
+  .op-at .op-words::before { inset: 0 calc(50% - 50vw); margin: 0; background: radial-gradient(ellipse max(36vw, 36rem) 70% at var(--sx) var(--sy), rgba(0, 0, 0, .86), rgba(0, 0, 0, .7) 45%, rgba(0, 0, 0, .3) 75%, rgba(0, 0, 0, 0)); }
+}
 /* on a section's page the line names the picture and leads to it */
 .op-kind a { display: inline-flex; align-items: center; min-height: 44px; margin: -.5rem 0; color: inherit; text-underline-offset: .2em; }
 .op-lead p { margin: 0; }
@@ -34,7 +47,9 @@ body:has(.op) { overflow-x: clip; }
 .op-open { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; margin-top: .8rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; box-sizing: border-box; font: 400 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
 .op-open:hover { border-color: var(--accent); color: var(--accent); }
 .op a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.op-fig figcaption, .op-second figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 62rem !important; }
+.op-credit { overflow-wrap: anywhere; }
+@media (forced-colors: active) { .opp text { stroke: none !important; fill: CanvasText !important; } }
+.op .op-fig figcaption, .op-second figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 62rem !important; }
 .op-how summary { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .6); text-underline-offset: .25em; cursor: pointer; list-style: none; }
 .op-how summary::-webkit-details-marker { display: none; }
 .op-how summary::after { content: '+'; margin-left: .5em; }
@@ -46,6 +61,12 @@ body:has(.op) { overflow-x: clip; }
 .op-under { margin: .9rem 0 0; }
 .op-fig .op-lead { grid-column: 1 / -1; grid-row: 3; font-size: clamp(1.2rem, 1.05rem + .55vw, 1.55rem); line-height: 1.45; margin: clamp(1.1rem, 2vw, 1.8rem) 0 0; max-width: 48rem; color: var(--ink); }
 .op-fig figcaption { grid-column: 1; grid-row: 2; }
+/* a subject's page: the caption and the scale of distance side by side, so that the first lesson comes up sooner */
+@media (min-width: 62.5em) {
+  .op-subject .op-fig { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; column-gap: clamp(2rem, 3.4vw, 5rem); }
+  .op-subject .op-open { grid-column: 3; }
+  .op-subject .op-lead { grid-area: 2 / 2; margin-top: .75rem; font-size: 1.15rem; }
+}
 @media (max-width: 68.75em) { .op-words::before { opacity: calc(var(--shade) * .6 + .4); } }
 @media (max-width: 760px) {
   .op-fig { display: block; }
@@ -63,6 +84,16 @@ body:has(.op) { overflow-x: clip; }
   .op-ball .op-img { height: auto; max-height: max(12rem, 100svh - 17rem); }
   .op-ball .op-words { position: relative; padding-top: .2rem; }
   .op-ball picture::after, .op-ball .op-words::before { display: none; }
+  /* a picture with an empty sky has its name across the top, and the subject stands clear under it */
+  .op-over .op-words { bottom: auto; top: 0; padding: 1rem var(--gutter) 3rem; }
+  .op-over .op-words::before { background: linear-gradient(to bottom, rgba(0, 0, 0, .8), rgba(0, 0, 0, .5) 65%, rgba(0, 0, 0, 0)); inset: 0 calc(50% - 50vw); }
+  .op-over picture::after { display: none; }
+  /* a subject's page: how far off, then the caption, with the button beside "More about this picture" */
+  .op-subject .op-fig { position: relative; }
+  .op-subject .op-lead { margin-top: 1rem; }
+  .op-subject figcaption { margin-top: .5rem; }
+  .op-subject .op-open { position: absolute; right: 0; bottom: 0; margin: 0; }
+  .op-subject .op-fig:has(.op-how[open]) { padding-bottom: 3.2rem; }
   /* the trail stops before the name, which stands right under it */
   .op-words .crumbs li:last-child, .op-words .crumbs li:nth-last-child(2) .sep { display: none; }
   /* the button sits under the picture, so nothing but the name covers the photograph */

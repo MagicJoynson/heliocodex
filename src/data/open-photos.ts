@@ -31,6 +31,12 @@ export interface OpenPhoto {
   kind: 'photograph' | 'composite' | 'measured' | 'diagram';
   kindSays: string;
   caption: string;
+  /** where the name stands on a wide window, if not at the lower left */
+  words?: 'middle-left' | 'top-left' | 'bottom-right' | 'middle-right';
+  /** on a phone the name stands over the top of the picture, not under it */
+  phoneTop?: boolean;
+  /** the rest of what there is to say about the picture, behind a line that opens */
+  more?: string;
   /** how a drawing was made, behind a line that opens */
   how?: string;
   credit: string;
@@ -41,6 +47,8 @@ export interface OpenPhoto {
   /** a sky drawn by scripts/build-star-skies.py: its lines and names, by id in src/data/star-skies.json, are laid over it */
   sky?: string;
   /** names laid over a photograph: the page's own star first, each as [name, x, y] with its middle there, in the pixels of the wide and the phone picture */
+  /** the word at the first of the `labels`, where it is not the page's own name */
+  first?: string;
   labels?: { wide: [string, number, number][]; tall: [string, number, number][] };
   /** the chapter that takes the picture the page used to open on, when that is a different photograph ('*' is the first chapter, on a world's page) */
   oldPhotoIn?: string;
@@ -53,7 +61,6 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The Orion Nebula in visible light and near infrared, from ESO’s VLT Survey Telescope in Chile. The small round cloud above the bright centre is Messier 43.',
     credit: 'ESO/G. Beccari, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1723a/', licenceRead: '2026-12-25',
-    oldPhotoIn: 'What you are looking at',
   },
   'andromeda-galaxy': {
     width: 3200, height: 1163, tallWidth: 1170, tallHeight: 1462, widest: 2.75, shape: 2.1, under: .14, at: '46% 50%', middle: [.505, .45],
@@ -75,7 +82,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The galaxy as a survey called SMASH saw it, from the Blanco telescope in Chile. The pink patches are clouds where stars are being born. The biggest, at the upper left, is the Tarantula Nebula.',
     credit: 'CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2030a/', licenceRead: '2026-12-25',
-    changed: 'cropped at the bottom, cut down in size and its finest grain softened', oldPhotoIn: 'What it is',
+    changed: 'cropped at the bottom, cut down in size and its finest grain softened',
   },
   'small-magellanic-cloud': {
     width: 2100, height: 1575, tallWidth: 1170, tallHeight: 929, widest: 2.4, under: .3, at: '50% 42%', middle: [.5, .46],
@@ -128,15 +135,15 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The Cigar Galaxy, a mosaic from the Hubble Space Telescope. The red plumes are glowing hydrogen, blown out from the centre, where stars are forming fast.',
     credit: 'NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0', source: 'https://esahubble.org/images/heic0604a/', licenceRead: '2026-12-25',
-    oldPhotoIn: 'What stands out',
+    oldPhotoIn: 'The same middle, without the stars',
   },
   'southern-pinwheel': {
     width: 2560, height: 1665, tallWidth: 1170, tallHeight: 1228, widest: 3, under: .22, at: '50% 50%', middle: [.47, .51],
     alt: 'A spiral galaxy filling the frame, with a yellow-white core and curving arms full of pink clouds, blue stars and dark dust.',
-    kind: 'photograph', kindSays: 'A photograph.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
     caption: 'The Southern Pinwheel Galaxy, Messier 83, from the Hubble Space Telescope. The pink patches are clouds where stars are forming.',
     credit: 'NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0', source: 'https://esahubble.org/images/heic1403a/', licenceRead: '2026-12-25',
-    oldPhotoIn: 'What stands out',
+    oldPhotoIn: 'What it is',
   },
   'triangulum-galaxy': {
     width: 2560, height: 2147, tallWidth: 1170, tallHeight: 1115, widest: 3, under: .34, at: '50% 47%', middle: [.51, .5],
@@ -159,7 +166,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'The Lagoon Nebula and the stars round it, from the MPG/ESO 2.2-metre telescope at La Silla in Chile.',
     credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0936a/', licenceRead: '2026-12-25',
-    oldPhotoIn: 'What stands out',
+    oldPhotoIn: 'The brightest part',
   },
   'omega-nebula': {
     width: 2560, height: 2560, tallWidth: 1170, tallHeight: 1263, widest: 3, under: .18, at: '50% 46%', middle: [.52, .5],
@@ -237,7 +244,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
   'black-eye-galaxy': {
     width: 2560, height: 2211, tallWidth: 1170, tallHeight: 1263, widest: 3, under: .2, at: '50% 46%', middle: [.49, .47],
     alt: 'A tilted spiral galaxy with a bright golden heart, a thick dark brown band of dust curling round one side of it, and smooth blue-grey arms outside.',
-    kind: 'photograph', kindSays: 'A photograph.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
     caption: 'The Black Eye Galaxy from the Hubble Space Telescope, in visible and ultraviolet light. The dark band is dust in front of the bright middle.',
     credit: 'ESA/Hubble & NASA, J. Lee and the PHANGS-HST Team. Acknowledgement: Judy Schmidt, CC BY 4.0', source: 'https://esahubble.org/images/potw2108a/', licenceRead: '2026-12-25',
   },
@@ -313,7 +320,7 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     caption: 'The Trifid Nebula by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla in Chile. The name means split in three, after the dark lanes of dust.',
     credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0930a/', licenceRead: '2026-12-25',
     changed: 'cropped and cut down in size',
-    oldPhotoIn: 'What stands out',
+    oldPhotoIn: 'A cloud being worn away',
   },
   'messier-78': {
     width: 2560, height: 2481, tallWidth: 1170, tallHeight: 1346, widest: 3, under: .16, at: '50% 62%', middle: [.47, .52],
@@ -329,12 +336,11 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
     caption: 'The Pillars of Creation from the Hubble Space Telescope, in light from oxygen, hydrogen and sulphur, each given a colour of its own.',
     credit: 'NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0', source: 'https://esahubble.org/images/heic1501a/', licenceRead: '2026-12-25',
-    oldPhotoIn: 'What they are',
   },
   'messier-45': {
     width: 2560, height: 1869, tallWidth: 1170, tallHeight: 971, widest: 3, under: .3, at: '50% 50%', middle: [.52, .6],
     alt: 'A handful of brilliant blue-white stars wrapped in soft blue haze, with small orange stars scattered between them.',
-    kind: 'photograph', kindSays: 'A photograph.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours chosen.',
     caption: 'The Pleiades from the WIYN 0.9-metre telescope at Kitt Peak in Arizona. The blue haze is dust, lit by the stars.',
     credit: 'NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-m45/', licenceRead: '2026-12-25',
   },
@@ -580,6 +586,22 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with the faint grey of the empty sky taken to black and black added round the edge. This version is under the same licence',
     oldPhotoIn: '*',
   },
+  deimos: {
+    width: 802, height: 617, tallWidth: 1170, tallHeight: 1102, widest: 1.3, under: 0.2, at: '50% 50%', middle: [0.5, 0.5], shift: 0.13, ball: true,
+    alt: 'A small, smooth, cream-coloured moon shaped like a pebble, with a few shallow craters and a dip along its lower side.',
+    kind: 'photograph', kindSays: 'A photograph, with processed colour.',
+    caption: 'Deimos on 21 February 2009, from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter. The colours come from near-infrared, red and blue-green light and are stronger than an eye would see.',
+    credit: 'NASA/JPL-Caltech/University of Arizona', source: 'https://science.nasa.gov/photojournal/martian-moon-deimos-in-high-resolution/', licenceRead: '2026-12-26',
+    changed: 'one of a pair, with black added round the edge',
+  },
+  bennu: {
+    width: 1413, height: 1087, tallWidth: 1170, tallHeight: 1193, widest: 1.3, under: 0.2, at: '50% 50%', middle: [0.5, 0.5], shift: 0.13, ball: true,
+    alt: 'A dark grey asteroid shaped like a spinning top, its whole surface rough with rocks, and one large boulder standing out at the lower right.',
+    kind: 'photograph', kindSays: 'A photograph, put together from twelve.',
+    caption: 'Bennu on 2 December 2018, from NASA’s OSIRIS-REx spacecraft, 24 km away, the day before it arrived.',
+    credit: 'NASA/Goddard/University of Arizona', source: 'https://science.nasa.gov/resource/bennu-mosaic/', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
   hyperion: {
     width: 1210, height: 931, tallWidth: 1170, tallHeight: 1278, widest: 1.3, under: 0.28, at: '50% 50%', middle: [0.5, 0.45], shift: 0.13, ball: true,
     alt: 'A lumpy, tan-coloured moon packed with deep, dark-floored pits like a sponge, with one huge shallow bowl facing us.',
@@ -778,6 +800,66 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
 };
 
 /** The photographs that whole sections open on, by the id of the file. Each opens on a picture that no other page opens on, but Galaxies and nebulae, which opens on its first galaxy, cut square on a phone so that the list is near. */
+/** The pictures the spacecraft pages open on, each taken by the craft itself: by the craft's id, with the picture's file name. */
+export const CRAFT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = {
+  'cassini-huygens': { id: 'cassini-last-look', photo: {
+    name: 'Cassini’s last view of Saturn', width: 3200, height: 1449, tallWidth: 1170, tallHeight: 1123, widest: 2.6, shape: 2.2, under: .1, at: '50% 40%', middle: [.5, .4], shade: .5,
+    alt: 'Saturn from its night side: a thin bright arc of sunlight over a black globe, with dim golden rings stretched wide round it.',
+    kind: 'photograph', kindSays: 'A photograph, joined from many.',
+    caption: 'Cassini’s last whole view of Saturn, in natural colour, made from 42 pictures it took two days before it was flown into the planet in September 2017.',
+    credit: 'NASA/JPL-Caltech/Space Science Institute', source: 'https://science.nasa.gov/photojournal/a-farewell-to-saturn/', licenceRead: '2026-12-26',
+    changed: 'its empty edges cropped and cut down in size',
+  } },
+  'voyager-1': { id: 'voyager-1-pale-blue-dot', photo: {
+    name: 'The Pale Blue Dot, by Voyager 1', width: 3200, height: 1454, tallWidth: 1170, tallHeight: 1112, widest: 2.6, shape: 2.2, under: .1, at: '50% 40%', middle: [.595, .483], shade: .7,
+    first: 'The Earth', labels: { wide: [['The Earth', 1903, 800]], tall: [['The Earth', 658, 560]] },
+    alt: 'Dark blue-grey space crossed by faint slanting bands of light. In the brightest band is one tiny pale speck.',
+    kind: 'photograph', kindSays: 'A photograph, reprocessed in 2020.',
+    caption: 'The Earth is the speck in the band of light, seen by Voyager 1 from 6 billion km away on 14 February 1990. The bands are sunlight scattered inside the camera.',
+    credit: 'NASA/JPL-Caltech', source: 'https://science.nasa.gov/photojournal/pale-blue-dot-revisited/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'voyager-2': { id: 'voyager-2-crescents', photo: {
+    name: 'Neptune and Triton, by Voyager 2', width: 2560, height: 1160, tallWidth: 1170, tallHeight: 1100, widest: 2.6, shape: 2.2, under: .1, at: '0% 0%', middle: [.2, .3], shade: .3,
+    alt: 'The thin bright edge of a large globe curving in from the top left, with the small thin crescent of a moon below it, on black.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Voyager 2 looking back at Neptune, with its moon Triton below, three days after it passed them in August 1989. No spacecraft has been there since.',
+    credit: 'NASA/JPL', source: 'https://science.nasa.gov/photojournal/crescents-of-neptune-and-triton/', licenceRead: '2026-12-26',
+    changed: 'enlarged, with black space added to the right and below',
+  } },
+  galileo: { id: 'galileo-europa', photo: {
+    name: 'The ice of Europa, by Galileo', width: 2360, height: 1080, tallWidth: 1170, tallHeight: 1102, widest: 2.6, shape: 2.18, under: .1, at: '50% 40%', middle: [.35, .45],
+    alt: 'Pale blue ice covered in fine cracks and ridges. Two broad red-brown ridges cross in an X, and red-brown spots are scattered to the right.',
+    kind: 'photograph', kindSays: 'Photographs combined, with the colours strengthened.',
+    caption: 'The cracked ice of Jupiter’s moon Europa, from pictures Galileo took in 1996 and 1998. The spots are about 10 km across, and may be where warmer ice has risen from below.',
+    credit: 'NASA/JPL/University of Arizona/University of Colorado', source: 'https://science.nasa.gov/photojournal/ruddy-freckles-on-europa/', licenceRead: '2026-12-26',
+    changed: 'cropped',
+  } },
+  'new-horizons': { id: 'new-horizons-sunset', photo: {
+    name: 'Sunset on Pluto, by New Horizons', width: 3200, height: 1367, tallWidth: 1170, tallHeight: 1123, widest: 2.6, shape: 2.25, under: .1, at: '50% 30%', middle: [.6, .3], shade: .4,
+    alt: 'The curved edge of Pluto in low sunlight: jagged mountains casting long shadows, a smooth plain beside them, and thin layers of haze above.',
+    kind: 'photograph', kindSays: 'A photograph, in black and white.',
+    caption: 'New Horizons looked back at Pluto on 14 July 2015, 15 minutes after its closest approach. The mountains are up to 3,500 metres high, and layers of haze hang above them.',
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/plutos-majestic-mountains-frozen-plains-and-foggy-hazes/', licenceRead: '2026-12-26',
+    changed: 'cut down in size',
+  } },
+  juno: { id: 'juno-north-pole', photo: {
+    name: 'Storms near Jupiter’s north pole, by Juno', width: 2077, height: 950, tallWidth: 1170, tallHeight: 1126, widest: 2.6, shape: 2.18, under: .1, at: '50% 40%', middle: [.65, .5],
+    alt: 'Blue-grey cloud filled with round swirling storms of many sizes, some with ragged white edges, fading into shadow at the lower right.',
+    kind: 'photograph', kindSays: 'A photograph, with the colours and contrast strengthened.',
+    caption: 'Storms near Jupiter’s north pole, taken by Juno on 5 July 2022 from about 25,100 km above the clouds. The bigger ones are hundreds of kilometres across.',
+    credit: 'NASA/JPL-Caltech/SwRI/MSSS, processed by Brian Swift, CC BY', source: 'https://science.nasa.gov/photojournal/nasas-juno-mission-spies-vortices-near-jupiters-north-pole/', licenceRead: '2026-12-26',
+    changed: 'cropped',
+  } },
+  'parker-solar-probe': { id: 'parker-streamer', photo: {
+    name: 'A streamer in the Sun’s atmosphere, by Parker Solar Probe', width: 2040, height: 930, tallWidth: 1170, tallHeight: 1120, widest: 2.6, shape: 2.19, under: .1, at: '0% 40%', middle: [.3, .45],
+    alt: 'Glowing orange space with a bright ray fanning out from the left edge and one bright white dot below it.',
+    kind: 'photograph', kindSays: 'A photograph, with the colour added.',
+    caption: 'A stream of gas flowing out from the Sun, which is off to the left, taken by Parker Solar Probe on 8 November 2018 from about 27 million km away. The bright dot is Mercury. The dark spots were left by the processing.',
+    credit: 'NASA/Naval Research Laboratory/Parker Solar Probe', source: 'https://science.nasa.gov/resource/parker-solar-probe-spots-coronal-streamer/', licenceRead: '2026-12-26',
+    changed: 'cropped',
+  } },
+};
 export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
   'andromeda-galaxy': { ...OPEN_PHOTOS['andromeda-galaxy'], tall: '/img/open/andromeda-galaxy-square.webp', tallWidth: 1170, tallHeight: 1170, under: .2 },
   'milky-way': {
@@ -820,6 +902,184 @@ export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
   },
 };
 
+/** The photograph a subject's page of lessons opens on: the picture file's id, and how it is shown there. */
+/** The large picture of the first lesson on a subject's page, chosen to say what that lesson is about, with its own credit.
+ *  `fit`: whole and fading into the page (`whole`, `dark`), or how it is cut to the frame. */
+export const FIRST_PICTURES: Record<string, { src: string; says: string; credit: string; fit?: string }> = {
+  'planets': { src: '/img/learn/three-planets-true-size.webp', says: 'The Earth, Neptune and Jupiter, at their true sizes beside each other. Neptune is a paler blue than this.', credit: 'NASA, NASA/JPL and NASA/JPL/Space Science Institute', fit: 'dark' },
+  'finding-your-way': { src: '/img/learn/pale-blue-dot-voyager.jpg', says: 'The Earth, a speck in a band of light, from 6 billion km away.', credit: 'NASA/JPL-Caltech', fit: 'zoom' },
+  'moons': { src: '/img/learn/phobos-mro-2008.jpg', says: 'Phobos, a moon of Mars about 27 km long.', credit: 'NASA/JPL-Caltech/University of Arizona', fit: 'whole' },
+  'the-sun': { src: '/img/learn/sun-sunspots-sdo.jpg', says: 'The Sun in October 2014.', credit: 'NASA/SDO', fit: 'whole' },
+  'small-bodies': { src: '/img/learn/vesta-dawn-2011.jpg', says: 'The asteroid Vesta, 525 km across.', credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA', fit: 'whole' },
+  'stars': { src: '/img/learn/omega-centauri-hubble.jpg', says: 'Stars in the cluster Omega Centauri. The colours were chosen, from ultraviolet and near infrared light: blue marks the hottest.', credit: 'NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0' },
+  'other-worlds': { src: '/img/learn/tyc-8998-two-planets-vlt.webp', says: 'Two giant planets, marked by arrows, near the star TYC 8998-760-1, whose own light is masked. The colours were chosen, and the other dots are stars behind.', credit: 'ESO/Bohn et al., CC BY 4.0', fit: 'dark' },
+  'stellar-remnants': { src: '/img/learn/helix-nebula-hubble.jpg', says: 'The Helix Nebula, with a new white dwarf at its centre, in chosen colours.', credit: 'NASA, ESA, C. R. O\'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI)' },
+  'the-galaxy': { src: '/img/learn/ngc-6744-eso.jpg', says: 'NGC 6744, another spiral galaxy: nobody has seen ours from outside.', credit: 'ESO, CC BY 4.0' },
+  'galaxies': { src: '/img/learn/whirlpool-m51-hubble.jpg', says: 'The Whirlpool, a spiral galaxy.', credit: 'NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0' },
+  'the-universe': { src: '/img/learn/hubble-ultra-deep-field.jpg', says: 'The Hubble Ultra Deep Field: nearly every speck is a galaxy.', credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0' },
+  'gravity-and-orbits': { src: '/img/learn/hubble-in-orbit-2009.jpg', says: 'The Hubble Space Telescope in orbit, 19 May 2009.', credit: 'NASA', fit: 'dark' },
+  'light': { src: '/img/open/andromeda-galaxy.webp', says: 'The Andromeda Galaxy: this light set out about 2.5 million years ago.', credit: 'KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0' },
+  'what-everything-is-made-of': { src: '/img/learn/gold-atoms-stm.jpg', says: 'Single atoms of gold, mapped by a scanning microscope. The colour was chosen.', credit: 'Erwin Rossen, public domain' },
+  'life': { src: '/img/learn/grand-prismatic-spring-nps.jpg', says: 'Grand Prismatic Spring in Yellowstone: the orange is living microbes.', credit: 'Jim Peaco, US National Park Service, public domain' },
+  'exploring-space': { src: '/img/learn/apollo-11-launch-1969.jpg', says: 'Apollo 11 leaving for the Moon, 16 July 1969.', credit: 'NASA', fit: 'foot' },
+  'how-we-found-out': { src: '/img/learn/copernicus-sun-centred-diagram-1543.jpg', says: 'The Sun at the centre, from the book Copernicus published in 1543.', credit: 'Public domain, by way of Wikimedia Commons' },
+};
+export const SUBJECT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = {
+  'finding-your-way': { id: 'star-trails', photo: {
+    name: 'Star trails over the Atacama Desert', width: 1920, height: 1107, tallWidth: 860, tallHeight: 972, widest: 2.4, at: '50% 20%', middle: [.63, .2],
+    alt: 'Hundreds of thin curved lines of starlight ring one point high in the sky, over dark red hills.',
+    kind: 'photograph', kindSays: 'A photograph, one long exposure.',
+    caption: 'The stars turning round the south pole of the sky, over the hills near La Silla in Chile.',
+    more: 'It is the Earth that turns. The camera turned with it while the shutter stayed open, so each star drew part of a circle, and the point that every circle shares is straight above the Earth’s axis.',
+    credit: 'Zdeněk Bardon/ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/potw2150a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  planets: { id: 'webb-jupiter', photo: {
+    name: 'Jupiter, its ring and two moons, by Webb', width: 1920, height: 1107, tallWidth: 1170, tallHeight: 1053, widest: 2.3, under: .28, at: '50% 40%', middle: [.71, .5], shade: .4, reach: '34vw',
+    alt: 'Jupiter at the right on black, banded in grey, brown and cream, with bright blue light at both poles and a white oval storm. A thin faint ring and a bright dot, a moon, lie to its left.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'Jupiter by the James Webb Space Telescope on 27 July 2022.',
+    more: 'The blue light at the poles is its aurora, and the white oval is the Great Red Spot. The wide picture also takes in Jupiter’s ring, a faint line to the left, and the moon Amalthea, a bright dot in line with it.',
+    credit: 'NASA, ESA, Jupiter ERS Team; image processing by Ricardo Hueso (UPV/EHU) and Judy Schmidt, CC BY 4.0', source: 'https://esawebb.org/images/jupiter-auroras2/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'moons': { id: 'moon-over-earth', photo: {
+    name: 'The Moon crossing the face of the Earth', width: 2048, height: 2048, tallWidth: 1000, tallHeight: 978, widest: 1, at: '50% 50%', shift: -.16, ball: true, shade: .5, words: 'bottom-right', middle: [.5, .5],
+    alt: 'The whole Earth, blue and white, with the smaller grey Moon in front of its lower left side, both fully lit on black.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The Moon crossing in front of the Earth, seen from a million miles away in 2015.',
+    more: 'The DSCOVR spacecraft took it from the side towards the Sun, so both worlds are fully lit. The side of the Moon in view is the far side, which never faces the Earth.',
+    credit: 'NASA/NOAA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000670', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'the-sun': { id: 'eclipse-2019', photo: {
+    name: 'The Sun’s corona at the eclipse of July 2019', width: 2560, height: 1746, tallWidth: 1170, tallHeight: 1228, widest: 2.4, under: .12, at: '50% 48%', shade: .7, words: 'middle-left', middle: [.56, .49],
+    alt: 'The black disc of the Moon with a bright white edge, and pale streamers spreading from it across a grey sky.',
+    kind: 'composite', kindSays: 'Many exposures put together.',
+    caption: 'The Sun’s outer air, the corona, with the Moon covering the Sun on 2 July 2019.',
+    more: 'The corona is far fainter than the Sun’s face, so from the ground it is seen by eye only when the Moon hides that face. Its streamers follow the Sun’s magnetic field. The picture was made at La Silla in Chile from a series of different exposures.',
+    credit: 'P. Horálek/ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1912z/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'small-bodies': { id: 'comet-mcnaught', photo: {
+    name: 'Comet McNaught over the Pacific', width: 2560, height: 1706, tallWidth: 1000, tallHeight: 1190, widest: 2.4, at: '50% 88%', shade: .7, words: 'top-left', phoneTop: true, middle: [.24, .8],
+    alt: 'A comet low over a dark sea after sunset, its bright head near the orange horizon and a broad pale tail fanning up and to the right.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Comet McNaught over the Pacific Ocean in January 2007, from Paranal in Chile.',
+    more: 'The head is the small bright point near the horizon. The tail above it is dust from the comet, lit by the Sun and spread into separate streaks.',
+    credit: 'S. Deiries/ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/mc_naught34/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'stars': { id: 'corona-australis', photo: {
+    name: 'Young stars in Corona Australis', width: 2560, height: 1946, tallWidth: 1170, tallHeight: 1407, widest: 2.4, under: .08, at: '50% 40%', middle: [.6, .3],
+    alt: 'Two bright blue-white stars glow through dust at the right, with a dark brown cloud and hundreds of small stars around them.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Young stars lighting the dust they formed in, in the constellation Corona Australis.',
+    more: 'The dust round the bright stars shines blue because it scatters their blue light best. Where it is thick it hides the stars behind it, which leaves the dark patch at the left. The view is about as wide as the full Moon.',
+    credit: 'ESO, CC BY 4.0', source: 'https://www.eso.org/public/images/eso1027a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'other-worlds': { id: 'pds-70', photo: {
+    name: 'The newborn planet PDS 70 b', width: 2000, height: 1692, tallWidth: 1170, tallHeight: 1083, widest: 1.18, under: .26, at: '50% 50%', shift: .13, shade: .5, words: 'top-left', middle: [.56, .52],
+    alt: 'An orange ring of dust glowing on black, with a black spot at its middle and a bright round dot beside the spot.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'A planet caught while it forms: the bright dot beside the black spot.',
+    more: 'The black spot is a mask, put there to block the glare of the star PDS 70. The orange ring is dust left over from the making of the star, and the planet sits in a gap inside it. The Very Large Telescope took the picture, published in 2018.',
+    credit: 'ESO/A. Müller et al., CC BY 4.0', source: 'https://www.eso.org/public/images/eso1821a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'stellar-remnants': { id: 'southern-ring', photo: {
+    name: 'The Southern Ring Nebula by Webb', width: 1988, height: 1857, tallWidth: 1170, tallHeight: 1185, widest: 1.07, under: .3, at: '50% 50%', shift: -.2, shade: .5, words: 'middle-right', middle: [.5, .46],
+    alt: 'An oval shell of blue gas with a rust-red ragged cloud round it, and two stars close together at the centre.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'The Southern Ring Nebula: gas thrown off by a dying star, once nearly three times as heavy as the Sun.',
+    more: 'Two stars sit at the centre. The fainter one threw off the gas and is now a white dwarf, the small hot core that was left. The brighter one is still burning. Webb took the picture in 2022.',
+    credit: 'NASA, ESA, CSA, STScI, and the Webb ERO Production Team, CC BY 4.0', source: 'https://esawebb.org/images/weic2207a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'the-galaxy': { id: 'milky-way-heart', photo: {
+    name: 'Towards the middle of the Milky Way', width: 2200, height: 1260, tallWidth: 860, tallHeight: 985, widest: 2.4, under: .08, at: '50% 45%', words: 'bottom-right', middle: [.35, .5],
+    alt: 'A bright bank of countless stars crossed by brown lanes of dust, with a group of coloured clouds at the right.',
+    kind: 'photograph', kindSays: 'A photograph, joined from many.',
+    caption: 'The view towards the middle of our galaxy, from Paranal in Chile.',
+    more: 'The brown lanes are dust between us and the stars behind, and they hide the centre itself. The coloured clouds at the right surround the star Antares and its neighbours, which are far nearer to us. About 1,200 pictures went into it, with 200 hours of light.',
+    credit: 'ESO/S. Guisard, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0934a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'galaxies': { id: 'stephans-quintet', photo: {
+    name: 'Stephan’s Quintet by Webb', width: 2560, height: 2454, tallWidth: 1000, tallHeight: 1110, widest: 1.043, under: .14, at: '50% 50%', shift: .14, shade: .5, words: 'middle-left', middle: [.52, .42],
+    alt: 'Five galaxies among many small distant ones: four close together with red and gold streaks between them, and one lower down.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'Stephan’s Quintet: five galaxies in one view, four of them caught in each other’s pull.',
+    more: 'The one furthest to the left is not with the others: it is about 40 million light years away, and they are about 290 million. The red and gold between them is gas and dust struck by a galaxy falling through the group. Webb took the picture in 2022.',
+    credit: 'NASA, ESA, CSA, and STScI, CC BY 4.0', source: 'https://esawebb.org/images/weic2208a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'the-universe': { id: 'webb-deep-field', photo: {
+    name: 'Webb’s first deep field', width: 2560, height: 1776, tallWidth: 1170, tallHeight: 1359, widest: 2.4, under: .08, at: '50% 42%', words: 'bottom-right', middle: [.48, .45],
+    alt: 'A black sky filled with hundreds of small galaxies, white, orange and red, some stretched into arcs, and one bright star with long spikes.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'Thousands of galaxies in one small patch of sky, by the Webb telescope in 2022.',
+    more: 'The white galaxies near the middle belong to one cluster, SMACS 0723. Its gravity bends and magnifies the light of galaxies far behind it, which is why some of them are drawn out into thin arcs. The points with long spikes are stars in our own galaxy.',
+    credit: 'NASA, ESA, CSA, and STScI, CC BY 4.0', source: 'https://esawebb.org/images/weic2209a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'gravity-and-orbits': { id: 'einstein-ring', photo: {
+    name: 'An Einstein ring by Webb and Hubble', width: 1146, height: 1146, tallWidth: 848, tallHeight: 1031, widest: 1, under: .2, at: '50% 50%', shift: .15, shade: .5, middle: [.5, .48],
+    alt: 'A smooth pale galaxy with the light of another galaxy wrapped round it in blue and red rings, on black.',
+    kind: 'photograph', kindSays: 'A photograph in visible and infrared light, with the colours chosen.',
+    caption: 'One galaxy’s light bent into a ring by the gravity of another in front of it.',
+    more: 'The smooth pale glow at the centre is the nearer galaxy. The ring round it is a single spiral galaxy much further away. The two line up so closely that its light reaches us round every side. The picture joins views from the Webb and Hubble telescopes.',
+    credit: 'ESA/Webb, NASA & CSA, G. Mahler. Acknowledgement: M. A. McDonald, CC BY 4.0', source: 'https://esawebb.org/images/potm2503a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'light': { id: 'sun-spectrum', photo: {
+    name: 'The spectrum of the Sun', width: 2560, height: 1572, tallWidth: 1170, tallHeight: 1663, widest: 2.4, at: '50% 100%', reach: '160vw', middle: [.5, .5],
+    alt: 'Fifty strips of colour stacked from red at the top to violet at the foot, crossed by hundreds of thin dark lines.',
+    kind: 'measured', kindSays: 'Drawn from measurements.',
+    caption: 'Sunlight spread into its colours and cut into fifty strips. Each dark line is a colour that is missing.',
+    more: 'Atoms in the Sun’s outer layers take out exact colours on the way, and each kind of atom has its own set. That is how we know what the Sun is made of. The light was measured at Kitt Peak in Arizona, and the picture was drawn from those figures.',
+    credit: 'N.A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0', source: 'https://noirlab.edu/public/images/noao-sun/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'what-everything-is-made-of': { id: 'cassiopeia-a', photo: {
+    name: 'The supernova remnant Cassiopeia A by Webb', width: 2560, height: 1642, tallWidth: 1170, tallHeight: 1279, widest: 2.4, under: .08, at: '50% 50%', middle: [.5, .5],
+    alt: 'A great broken shell of pink, orange and white threads of gas, fine as splintered glass, against a sky of blue stars.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'Cassiopeia A, the wreck of a star that blew up and threw out the elements it had made.',
+    more: 'The oxygen we breathe and the iron in our blood were made in stars, and explosions like this one scattered such elements into space. The pink and orange threads are gas from the star itself.',
+    credit: 'NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0', source: 'https://esawebb.org/images/weic2330a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'life': { id: 'barents-bloom', photo: {
+    name: 'A plankton bloom in the Barents Sea', width: 2560, height: 1792, tallWidth: 1000, tallHeight: 1182, widest: 2.4, under: .08, at: '50% 45%', middle: [.55, .5],
+    alt: 'Swirls of turquoise and green in a dark blue sea, ringed by white cloud, seen from above.',
+    kind: 'photograph', kindSays: 'A photograph in natural colour.',
+    caption: 'Life seen from space: the turquoise is plankton, in the Barents Sea on 31 August 2010.',
+    more: 'The colour comes from huge numbers of tiny living things drifting near the surface. The brightest blue is probably a kind with a chalky shell, which reflects the light. Such blooms come to the Barents Sea each August.',
+    credit: 'NASA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e001985', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'exploring-space': { id: 'free-flight', photo: {
+    name: 'Bruce McCandless in free flight, 1984', width: 2560, height: 1664, tallWidth: 1170, tallHeight: 1606, widest: 2.4, at: '50% 30%', shade: .45, words: 'top-left', phoneTop: true, middle: [.66, .3],
+    alt: 'A tiny astronaut in a white suit alone against black space, high above the blue curve of the Earth and its clouds.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Bruce McCandless on 7 February 1984, the first person to fly in space with no line to the ship.',
+    more: 'McCandless steered with small gas jets on a backpack, and turned back towards the Space Shuttle Challenger soon after this picture. A crewmate took it from the cabin.',
+    credit: 'NASA', source: 'https://images.nasa.gov/details/S84-27031', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  'how-we-found-out': { id: 'galileo-moons', photo: {
+    name: 'Galileo’s two drawings of the half Moon', width: 2560, height: 1280, tallWidth: 1000, tallHeight: 863, widest: 2.0, under: .32, at: '100% 50%', shade: .3, words: 'middle-left', middle: [.66, .28],
+    alt: 'Two round engravings of the half Moon on black, each with hills and hollows along a ragged edge between light and dark.',
+    kind: 'diagram', kindSays: 'Drawings, not photographs.',
+    caption: 'The Moon as Galileo drew it in 1610, from what he saw through his telescope.',
+    more: 'The edge between day and night is ragged, and bright points stand out beyond it in the dark. Galileo took them for mountain tops catching the sunlight, and so the Moon was a world with hills on it. The two drawings are from one page of his book.',
+    credit: 'Smithsonian Libraries and Archives, CC0', source: 'https://library.si.edu/digital-library/book/sidereusnuncius00gali', licenceRead: '2026-12-26',
+    changed: 'cut out of the page and set side by side on black',
+  } },
+};
+
 /** `inside` says what to look for in that star's own sky. How the drawings were made is the same for all, and stands behind a line that opens. */
 const drawnSky = (name: string, constellation: string, alt: string, inside: string): OpenPhoto => ({
   name: `The sky round ${name}`, width: 2560, height: 1240, tallWidth: 1170, tallHeight: 1330, widest: 2.0645, under: .12, at: '50% 50%', middle: [.62, .46], shade: .8, reach: '40vw',
@@ -840,7 +1100,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with the background darkened to black',
   },
   'sirius': {
-    name: 'Sirius and Sirius B', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: 0.3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    name: 'Sirius and Sirius B', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
     alt: 'A brilliant star with four long spikes of light in a deep blue haze, and a tiny dot beside it at lower left.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Sirius by the Hubble Space Telescope on 15 October 2003. The tiny dot at lower left is its companion, Sirius B, a white dwarf. The spikes are made inside the telescope. It was taken through one near-infrared filter, so the blue was added in processing: Sirius itself looks white.',
@@ -848,7 +1108,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'cut down in size, with the background darkened to black',
   },
   'antares': {
-    name: 'The face of Antares', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: 0.3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    name: 'The face of Antares', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
     alt: 'A blurred orange disc with lighter and darker patches, on black.',
     kind: 'measured', kindSays: 'A picture made from several telescopes’ light.',
     caption: 'The face of Antares, worked out from light gathered by several telescopes of the European Southern Observatory together, and released in 2017.',
@@ -856,7 +1116,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'enlarged, with the background darkened to black',
   },
   'mira': {
-    name: 'The surface of Mira A', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: 0.3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    name: 'The surface of Mira A', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
     alt: 'A lumpy orange and yellow glow on black, with a bright spot below it and a curving arc of light round the upper right.',
     kind: 'measured', kindSays: 'A picture made with radio telescopes.',
     caption: 'The lumpy glowing patch at the centre is the surface of the red giant Mira A. Round it is material the star has thrown off, including a great loop. Seen by the ALMA telescopes in Chile, in millimetre waves, which the eye cannot see, so the colours were chosen.',
@@ -864,7 +1124,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'enlarged, with the background darkened to black',
   },
   'proxima-centauri': {
-    name: 'Proxima Centauri', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: 0.3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    name: 'Proxima Centauri', width: 2560, height: 1969, tallWidth: 1170, tallHeight: 1170, widest: 1.3, under: .3, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
     alt: 'A bright white star with four long spikes of light, on a black sky with a scattering of faint stars.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Proxima Centauri by the Hubble Space Telescope. Even to Hubble it is a point of light: the spikes are made inside the telescope. It was taken through a red filter and an infrared one, so the white is not the star’s own colour, which is red.',
@@ -873,7 +1133,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
   },
   'rigil-kentaurus': {
     labels: { wide: [['Rigil Kentaurus', 1250, 1110], ['Toliman', 2060, 1140]], tall: [['Rigil Kentaurus', 468, 760], ['Toliman', 900, 770]] },
-    name: 'Alpha Centauri A and B, with A in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.49, .48], shift: .1, ball: true,
+    name: 'Alpha Centauri A and B, with A in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: .3, at: '50% 50%', middle: [.49, .48], shift: .1, ball: true,
     alt: 'Two brilliant stars side by side on black, each with four long spikes of light.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Rigil Kentaurus, also called Alpha Centauri A, by the Hubble Space Telescope, with its companion Toliman to the right. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
@@ -882,7 +1142,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
   },
   'toliman': {
     labels: { wide: [['Toliman', 1310, 1140], ['Rigil Kentaurus', 540, 1110]], tall: [['Toliman', 702, 770], ['Rigil Kentaurus', 270, 760]] },
-    name: 'Alpha Centauri A and B, with B in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.51, .5], shift: .1, ball: true,
+    name: 'Alpha Centauri A and B, with B in the middle', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 1000, widest: 1.546, under: .3, at: '50% 50%', middle: [.51, .5], shift: .1, ball: true,
     alt: 'Two brilliant stars side by side on black, each with four long spikes of light.',
     kind: 'photograph', kindSays: 'A photograph.',
     caption: 'Toliman, also called Alpha Centauri B, by the Hubble Space Telescope, with its larger companion Rigil Kentaurus to the left. The spikes are made inside the telescope. It was taken through a blue filter and an infrared one, so the colours are not quite what an eye would see.',
@@ -890,7 +1150,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'enlarged, with the background darkened to black',
   },
   'fomalhaut': {
-    name: 'Fomalhaut and its ring', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 820, widest: 1.546, under: 0.3, at: '50% 50%', middle: [.46, .5], shift: .1, ball: true,
+    name: 'Fomalhaut and its ring', width: 2560, height: 1656, tallWidth: 1170, tallHeight: 820, widest: 1.546, under: .3, at: '50% 50%', middle: [.46, .5], shift: .1, ball: true,
     alt: 'A thin tilted orange ring on black, with a small bright oval inside it.',
     kind: 'measured', kindSays: 'A picture made with radio telescopes.',
     caption: 'Fomalhaut, the bright spot, and the ring of dust from colliding comets round it, seen by the ALMA telescopes in Chile. ALMA sees millimetre waves, which the eye cannot, so the colours were chosen.',
@@ -898,7 +1158,7 @@ export const STAR_OPENINGS: Record<string, OpenPhoto> = {
     changed: 'cut down in size',
   },
   'zeta-ophiuchi': {
-    name: 'Zeta Ophiuchi and the arc beside it', width: 2560, height: 1240, tallWidth: 1170, tallHeight: 1330, widest: 2.0645, under: 0.12, at: '50% 50%', middle: [.53, .5], shade: .9, reach: '38vw',
+    name: 'Zeta Ophiuchi and the arc beside it', width: 2560, height: 1240, tallWidth: 1170, tallHeight: 1330, widest: 2.0645, under: .12, at: '50% 50%', middle: [.53, .5], shade: .9, reach: '38vw',
     alt: 'A bright blue star beside a great curved arc of red and white dust, among faint green clouds and small stars.',
     kind: 'composite', kindSays: 'An infrared picture.',
     caption: 'Zeta Ophiuchi, the bright star beside the curve, and the dust round it, by NASA’s Spitzer Space Telescope. The star is sending a shock through the dust. Infrared light cannot be seen by eye, so the colours were chosen.',

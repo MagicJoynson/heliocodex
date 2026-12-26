@@ -1,3 +1,4 @@
+import type { CloseView } from './deep-sky';
 // Full pages for worlds that began as outlines. Each chapter matches a heading in CHAPTERS (src/lib/worlds.ts).
 // Every figure is from the sources listed with it. Counts carry their date. No first person.
 export interface WorldPage {
@@ -10,7 +11,8 @@ export interface WorldPage {
   /** A spacecraft close view of the ground, set beside the first chapter. */
   near?: { src: string; alt: string; caption: string; width: number; height: number };
   globe?: { src: string; alt: string; caption: string; width: number; height: number };
-  chapters: { title: string; paras: string[] }[];
+  /** `view`: a close picture of the place this part describes. */
+  chapters: { title: string; paras: string[]; view?: CloseView }[];
   sources: { label: string; url: string }[];
 }
 
@@ -381,7 +383,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Clyde Tombaugh found it on 18 February 1930 at the Lowell Observatory in Arizona, by comparing photographic plates taken a few nights apart in January and spotting a dot that had moved. Astronomers had been searching for a ninth planet, and for 76 years Pluto was counted as one.',
         'The name was suggested in March 1930 by Venetia Burney, an 11-year-old schoolgirl in Oxford, after the Roman god of the underworld. In 2006 the International Astronomical Union put Pluto in a new class, dwarf planets, because it is smaller than the Moon, shares its region with many similar bodies and has not cleared them from its path.',
       ] },
-      { title: 'Its moons, if any', paras: [
+      { title: 'Its five moons', paras: [
         'Pluto has five known moons. Charon, found in 1978, is about half its width, so large that the two circle a point in the space between them and not a point inside Pluto. The others are small and irregular: Styx, Nix, Kerberos and Hydra.',
       ] },
       { title: 'What is still unknown', paras: [
@@ -452,15 +454,15 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Its surprises are the bright spots. The brightest are in Occator crater, which is about 92 km wide. Dawn found that they are mostly sodium carbonate, a salt related to washing soda, left when salty water from below reached the surface and the water evaporated. Ahuna Mons, a mountain about 4 km high with steep sides, is thought to be a volcano that erupted slush and brine, and not molten rock.',
       ] },
       { title: 'What it is made of', paras: [
-        'Ceres is about 950 km across and round, which is what puts it among the dwarf planets. It holds nearly two fifths of all the mass in the asteroid belt, though estimates differ because the belt’s total is uncertain. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
+        'Ceres is about 940 km across and round, which is what puts it among the dwarf planets. It holds nearly two fifths of all the mass in the asteroid belt, though estimates differ because the belt’s total is uncertain. It is a mix of rock and ice, with clay-like minerals that need water to form, and it has ice just under the surface and in craters at the poles that never see the Sun.',
         'It takes 4.6 years to go round the Sun, in a path only slightly stretched, in the middle of the belt.',
       ] },
       { title: 'How it was found and named', paras: [
         'The Italian astronomer Giuseppe Piazzi found it on 1 January 1801 from Palermo in Sicily. Astronomers had been looking for a missing planet between Mars and Jupiter, and Ceres was in the right place. It was called a planet for about fifty years, until many more bodies were found in the same region and it was reclassed as an asteroid. In 2006 it was given a new label, dwarf planet.',
         'Piazzi named it after Ceres, the Roman goddess of grain and harvests, who was the patron of Sicily.',
       ] },
-      { title: 'Its moons, if any', paras: [
-        'It has none that have been found.',
+      { title: 'Moons', paras: [
+        'None has been found.',
       ] },
       { title: 'What is still unknown', paras: [
         'NASA’s Dawn spacecraft entered orbit round Ceres on 6 March 2015, and its fuel ran out in 2018. It is still there, and will stay in orbit for at least 20 years. How much brine remains below the surface, how far down it lies, and whether it is warm and salty enough to be of interest in the search for life are all still being worked out from Dawn’s measurements.',
@@ -521,10 +523,23 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph, with processed colour.</b> Phobos on 23 March 2008, from the HiRISE camera on NASA’s Mars Reconnaissance Orbiter at a distance of about 5,800 km. The colours come from three bands of light and are not exactly what an eye would see. The big crater is Stickney. Credit: NASA/JPL-Caltech/University of Arizona.',
     },
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Phobos is shaped like a potato, about 27 km by 22 km by 18 km, and covered in craters. The largest, Stickney, is about 9 km wide, nearly half the moon’s width, and the impact that made it must almost have broken Phobos apart. Across the surface run long shallow grooves, and what made them is still argued: cracks from the force of that impact, or the pull of Mars, or lines of debris thrown up when rocks hit Mars itself.',
+      { title: 'The crater that nearly broke it', paras: [
+        'Phobos is shaped like a potato, about 27 km by 22 km by 18 km. The crater Stickney is about 9 km wide, nearly half the moon’s width, and the impact that made it must almost have broken Phobos apart. The streaks down its walls are landslides, although gravity here is less than a thousandth of the Earth’s.',
+      ], view: {
+        src: '/img/learn/phobos-stickney-2008.jpg', width: 2300, height: 1095,
+        marks: [[69.5, 17, 'Limtoc'], [60, 60, 'Stickney'], [37, 20, 'Grooves']],
+        alt: 'One end of a grey, battered moon against black space. A wide, shallow crater with streaked walls takes up the right-hand side, with a smaller, brighter crater inside it. Long parallel grooves run towards it from the left.',
+        caption: '<b data-k="photograph">A photograph.</b> Stickney on 23 March 2008, from about 5,800 km away. The bright crater inside it is Limtoc. The smallest things to be seen are about 15 m across. Credit: <a href="https://science.nasa.gov/photojournal/phobos-from-5800-kilometers/">NASA/JPL-Caltech/University of Arizona</a>, cropped, with black added at the right.',
+      } },
+      { title: 'The grooves', paras: [
+        'Long shallow grooves run across the moon, some of them lines of small craters. Many seem to lead back to Stickney, but close study by the Mars Express spacecraft suggests that they have nothing to do with it.',
+        'What made them is still argued. They may be cracks opened by the pull of Mars, or the marks of debris thrown up when rocks hit Mars itself.',
         'Phobos is dark, reflecting only about 7 per cent of the light that falls on it.',
-      ] },
+      ], view: {
+        src: '/img/learn/phobos-grooves-2008.jpg', width: 1600, height: 1200,
+        alt: 'The upper edge of a grey moon in low sunlight. Bands of deep parallel grooves run diagonally down from the dark horizon, crossed by small round craters.',
+        caption: '<b data-k="photograph">A photograph.</b> Another part of the same picture, where the Sun is low and the grooves fill with shadow. Credit: <a href="https://science.nasa.gov/photojournal/phobos-from-5800-kilometers/">NASA/JPL-Caltech/University of Arizona</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'Its density is 1.87 times that of water, too low for solid rock. It is probably a loose pile of rubble, with a good deal of empty space inside.',
         'Phobos is only about 6,000 km above Mars’s surface, closer to its planet than any other moon in the Solar System. It goes round in 7 hours and 39 minutes, faster than Mars turns, so from Mars it rises in the west and sets in the east, and does so about three times in a Martian day.',
@@ -559,7 +574,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Deimos is about 15 km by 12 km by 10 km, roughly half the size of Phobos, with a smoother look. It has craters, but many are half-buried. A blanket of dust and loose rock, perhaps tens of metres deep, seems to have filled them in.',
-      ] },
+        'In this picture rims stand out of the dust like rings, and boulders 10 to 30 m across lie where they came to rest.',
+      ], view: {
+        src: '/img/learn/deimos-viking-1977.jpg', width: 1060, height: 986,
+        alt: 'Smooth grey ground with the faint rings of buried craters, a few sharp small craters, and scattered boulders with black shadows.',
+        caption: '<b data-k="photograph">A photograph.</b> The ground on Deimos on 15 October 1977, from NASA’s Viking 2 orbiter, 30 km away. It is about 1.5 km across. The rows of small black dots are marks made by the camera. Credit: <a href="https://nssdc.gsfc.nasa.gov/imgcat/html/object_page/vo2_423b63.html">NASA</a>.',
+      } },
       { title: 'What it is made of', paras: [
         'Its density, 1.47 times that of water, is lower than Phobos’s, so it is probably loose rubble held together by weak gravity, with more empty space than rock.',
         'It circles Mars at 23,500 km, taking 30.3 hours for each trip. That is only a little longer than a Martian day, so from the ground Deimos moves very slowly. It takes about two and a half days to cross the sky from rising in the east to setting in the west, and from Mars it looks like a bright star, not a disc.',
@@ -756,7 +776,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'What it looks like up close', paras: [
         'Titania is covered in craters, with a few big ones, and cut by canyons. The longest, Messina Chasmata, runs for about 1,500 km, which shows that the crust has stretched and cracked as the inside changed.',
-      ] },
+        'This is the sharpest picture of Titania there is. Low sunlight picks out the valleys.',
+      ], view: {
+        src: '/img/learn/titania-valleys-1986.jpg', width: 600, height: 700,
+        alt: 'The sunlit half of a grey, cratered moon. Near the edge of the night side, branching valleys with bright walls run down it.',
+        caption: '<b data-k="photograph">A photograph.</b> Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft. Credit: <a href="https://images.nasa.gov/details/PIA00039">NASA/JPL</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'Titania is 1,578 km across, a little under half the width of our Moon, and the eighth largest moon in the Solar System. Its density, 1.65 times that of water, says it is about half ice and half rock.',
         'It goes round Uranus in 8.7 days at 436,000 km.',
@@ -795,7 +820,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'William Herschel found it on 11 January 1787, on the same night as Titania. John Herschel named it in 1852 after the king of the fairies in A Midsummer Night’s Dream.',
       ] },
       { title: 'Spacecraft that have seen it', paras: [
-        'Only Voyager 2, on 24 January 1986, which photographed it from about 470,000 km.',
+        'Only Voyager 2, on 24 January 1986, which photographed it from about 470,000 km. The picture on this page is from its closest approach. Nobody has seen Oberon any better since.',
       ] },
       { title: 'What is still unknown', paras: [
         'What the dark material on the crater floors is, and whether it came from inside Oberon or from outside it. The northern half has never been seen.',
@@ -815,10 +840,21 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph, with the colours changed.</b> Hyperion from NASA’s Cassini spacecraft on 26 September 2005, from about 62,000 km. The moon’s reddish colour was toned down and small differences in colour made stronger. Credit: NASA/JPL/Space Science Institute.',
     },
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Hyperion is the most unusual-looking moon of Saturn. It is not round, but lumpy, about 360 km by 260 km by 205 km, and covered in deep, sharp-edged craters that give it the look of a sea sponge. Dark material has collected on the crater floors.',
-        'The reason for the sponge look is the moon’s make-up. It is so loose, and so full of empty space, that a falling rock does not throw out much debris. It punches in and packs the material down, leaving a deep hole.',
-      ] },
+      { title: 'A moon like a sponge', paras: [
+        'Hyperion is the most unusual-looking moon of Saturn. It is not round, but lumpy, about 360 km by 260 km by 205 km, and covered in deep, sharp-edged craters that give it the look of a sea sponge.',
+      ], view: {
+        src: '/img/learn/hyperion-pits-2005.jpg', width: 2560, height: 1219, marks: [[58, 55, 'Dark floor'], [40, 38, 'Bright rim']],
+        alt: 'Pale, smoothly folded ground covered in shallow bowls joined by thin bright ridges, with black patches in the bottoms of some. The edge of the moon curves away into black space at the left.',
+        caption: '<b data-k="photograph">A photograph.</b> Hyperion on 26 September 2005, the day NASA’s Cassini spacecraft passed about 500 km above it. It is part of a mosaic of five. Credit: <a href="https://science.nasa.gov/photojournal/hyperions-unusual-craters/">NASA/JPL/Space Science Institute</a>, cropped and reduced in size.',
+      } },
+      { title: 'Why it has holes', paras: [
+        'The moon is so loose, and so full of empty space, that a falling rock does not throw out much debris. It punches in and packs the material down, leaving a deep hole.',
+        'Dark material has collected on the crater floors. It may be only tens of metres deep, because small craters in it have dug down to brighter ground.',
+      ], view: {
+        src: '/img/learn/hyperion-dark-floors-2005.jpg', width: 985, height: 940, flip: true,
+        alt: 'Pale ground with two large rough-walled craters in the middle and, below them, several craters with flat black floors.',
+        caption: '<b data-k="photograph">A photograph.</b> Another part of the same mosaic. Credit: <a href="https://science.nasa.gov/photojournal/hyperions-unusual-craters/">NASA/JPL/Space Science Institute</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'Hyperion’s density, 0.54 times that of water, is lower than ice. It must therefore be mostly ice with a great deal of empty space inside, perhaps two-fifths of its volume.',
         'It tumbles. Its axis of spin wobbles chaotically, so that nobody can predict which way it will be pointing years ahead. It was the first moon found to behave like this. It goes round Saturn every 21.3 days at 1.48 million km, in a path stretched enough that its distance changes by about a tenth, locked in step with Titan: it goes round three times for every four of Titan’s trips.',
@@ -849,8 +885,15 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'What it looks like', paras: [
         'Eros is shaped like a bent loaf, about 34 km long and 11 km wide, and it turns end over end every five hours and 16 minutes. A broad dip, the saddle, bends it in the middle. The surface is covered in craters, the largest, Himeros, about 11 km across, and in loose boulders and a layer of fine dust.',
-        'NEAR Shoemaker also found that the dust is not evenly spread. It has settled in pools in the low places, with flat floors, and the high ground is scoured clean.',
       ] },
+      { title: 'Boulders and dust', paras: [
+        'From 700 m up the ground is dust and broken rock. The large rock with the long shadow is 7.4 m across.',
+        'NEAR Shoemaker found that the dust is not evenly spread. It has settled in pools in the low places, with flat floors, and the high ground is scoured clean.',
+      ], view: {
+        src: '/img/learn/eros-700m-2001.jpg', width: 492, height: 362,
+        alt: 'Grey gravelly ground scattered with angular rocks. Two large boulders near the lower left throw black shadows.',
+        caption: '<b data-k="photograph">A photograph.</b> About 33 m of Eros on 12 February 2001, from NASA’s NEAR Shoemaker spacecraft on its way down. Credit: <a href="https://science.nasa.gov/photojournal/final-eros-images-range-700-meters-2300-feet/">NASA/JPL/JHUAPL</a>.',
+      } },
       { title: 'What it is made of', paras: [
         'Eros is made of rock, a stony asteroid of the kind that is common among the near-Earth asteroids. It is one of the largest of them. It is not a pile of rubble, as some asteroids are: its ridges and grooves run across the whole body, which suggests that it is one solid piece, cracked but not shattered.',
         'It takes 1.76 years to go round the Sun, at an average of 1.46 au, in a path stretched enough to take it from just outside the Earth’s orbit to a little beyond Mars’s.',
@@ -861,7 +904,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
       { title: 'Spacecraft that have visited', paras: [
         'NASA’s NEAR Shoemaker spacecraft flew past Eros in December 1998, went into orbit round it on 14 February 2000, and spent a year mapping it. On 12 February 2001 it came down gently on the surface, though it was never designed to land, and went on sending signals for about two weeks. It was the first landing on an asteroid.',
-      ] },
+        'This is the last picture it sent, from 120 m up. The lines at the bottom are where the signal stopped, as the spacecraft touched the ground.',
+      ], view: {
+        src: '/img/learn/eros-last-picture-2001.jpg', width: 492, height: 392, flip: true,
+        alt: 'Close view of grey dust and pebbles below part of a large rock. The bottom quarter of the picture is only vertical streaks.',
+        caption: '<b data-k="photograph">A photograph.</b> About 6 m of Eros on 12 February 2001. The part of the rock that shows at the top is 4 m across. Credit: <a href="https://science.nasa.gov/photojournal/final-eros-images-last-closest-image-of-eros/">NASA/JPL/JHUAPL</a>.',
+      } },
       { title: 'Could it hit the Earth?', paras: [
         'Not in the foreseeable future. Eros’s orbit does not cross the Earth’s, and it never comes closer than about 22 million km, which is about 57 times the distance to the Moon.',
       ] },
@@ -914,7 +962,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     },
     chapters: [
       { title: 'What it looks like', paras: [
-        'Gaspra is about 18 km long and 9 km wide, and angular, with flat faces and a few shallow dents. It has fewer craters than Ida, which means that it is younger, perhaps tens to a few hundred million years old. Grooves and ridges run across it.',
+        'Gaspra is about 18 km long and 10 km wide, and angular, with flat faces and a few shallow dents. It has fewer craters than Ida, which means that it is younger, perhaps tens to a few hundred million years old. Grooves and ridges run across it.',
       ] },
       { title: 'What it is made of', paras: [
         'Gaspra is a stony asteroid and is thought to belong to the Flora family. It goes round the Sun in 3.3 years at 2.2 au, in the inner part of the main belt, in a path that is noticeably stretched.',
@@ -936,7 +984,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   },
 
   mathilde: {
-    lead: 'A very dark, very light-weight asteroid, 52 km across, which has been hit by craters nearly as large as itself and has not broken.',
+    lead: 'A very dark, very light-weight asteroid, 53 km across, which has been hit by craters nearly as large as itself and has not broken.',
     picture: {
       src: '/img/learn/mathilde-near-1997.jpg', width: 640, height: 398,
       alt: 'Two views of a dark, rounded and craggy rock, the left one partly in shadow and the right one lit from the left.',
@@ -1139,8 +1187,19 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'What it looks like', paras: [
         'Bennu is about 490 m across, roughly as tall as the Empire State Building, round at its middle and narrowing to the poles, like a spinning top. It turns once every 4.3 hours. Its surface is very dark and strewn with boulders, some as big as a house, with a few ponds of finer material.',
+      ], view: {
+        src: '/img/learn/bennu-ground-2019.jpg', width: 2300, height: 1095, marks: [[36.5, 45, 'Boulder, about 13 m', 'right']],
+        alt: 'Dark rubble seen from straight above: thousands of rocks of every size, with one much larger black boulder at the left.',
+        caption: '<b data-k="photograph">A photograph.</b> About 115 m of Bennu on 25 February 2019, from NASA’s OSIRIS-REx spacecraft, 1.8 km up. We worked out the size of the boulder from the picture’s scale. Credit: <a href="https://images.nasa.gov/details/2019-02-25_regolith_image_compilation">NASA/Goddard/University of Arizona</a>, cropped and reduced in size.',
+      } },
+      { title: 'Rougher than anyone expected', paras: [
+        'The large boulder here is about 15 m long, the size of a humpback whale. The ground was much rougher than the team had expected.',
         'OSIRIS-REx also saw Bennu throw off small particles in 2019, the first time a spacecraft watched an asteroid do so.',
-      ] },
+      ], view: {
+        src: '/img/learn/bennu-boulder-2019.jpg', width: 1400, height: 1388, flip: true,
+        alt: 'A pointed dark boulder stands among smaller broken rocks, with sunlight catching its upper edge.',
+        caption: '<b data-k="photograph">A photograph.</b> About 31 m of the same region, from the spacecraft’s sharpest camera on the same day. Credit: <a href="https://images.nasa.gov/details/2019-02-25_regolith_image_compilation">NASA/Goddard/University of Arizona</a>, cut from a set of three and reduced in size.',
+      } },
       { title: 'What it is made of', paras: [
         'Bennu is a loose pile of rubble, held together by its weak gravity, made of dark, carbon-rich rock. It takes 1.2 years to go round the Sun, in a path that crosses the Earth’s.',
         'The sample was studied by many laboratories. It contained clays that hold water, carbon-rich compounds, salts left by water that once evaporated, and 14 of the 20 amino acids that living things use. These are ingredients of life; they are not life, and they are made without it.',
@@ -1174,7 +1233,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Hale-Bopp’s nucleus is one of the largest comets seen in modern times, possibly 60 km across, several times the size of the nucleus of Halley’s comet. That is why it was so bright, and why it was visible for so long. At its best it had two tails, a long curving tail of dust and a straight, blue tail of gas, and a third, a faint tail of sodium, which had not been seen before in a comet.',
       ] },
       { title: 'Its path round the Sun', paras: [
-        'Its path is a very long oval, tilted nearly at right angles to the planets’. Its last visit was about 4,200 years ago, and it will not return for about 2,500 years. Its nearest approach to the Sun was 0.91 au on 1 April 1997, and its nearest to the Earth was 1.3 au on 22 March 1997, about 200 million km.',
+        'Its path is a very long oval, tilted nearly at right angles to the planets’. Its last visit was about 4,200 years ago, and it will not return for about 2,300 years. Its nearest approach to the Sun was 0.91 au on 1 April 1997, and its nearest to the Earth was 1.3 au on 22 March 1997, about 200 million km.',
         'A pass near Jupiter in 1996 shortened its period, from about 4,200 years to about 2,500.',
       ] },
       { title: 'How it was found', paras: [
@@ -1367,12 +1426,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'No spacecraft has been near it, so all that is known comes from telescopes. Makemake is about 1,430 km across, measured when it passed in front of a star in 2011. It probably turns once in about 23 hours. It is very bright and has a reddish-brown colour.',
       ] },
       { title: 'What it is made of', paras: [
-        'Its surface is covered in frozen methane, with some ethane and probably other ices. The 2011 observation also showed that it has no thick air like Pluto’s, although a thin one cannot be ruled out. On average it is about 45 times further from the Sun than the Earth is.',
+        'Its surface is covered in frozen methane, with some ethane and probably other ices. The 2011 observation also showed that it has no thick air like Pluto’s, although a thin one cannot be ruled out. On average it is about 46 times further from the Sun than the Earth is.',
       ] },
       { title: 'How it was found and named', paras: [
         'Mike Brown, Chad Trujillo and David Rabinowitz found it in pictures taken on 31 March 2005 at the Palomar Observatory in California, and announced it that July. In 2008 the International Astronomical Union named it a dwarf planet. The name is that of the creator god of the Rapa Nui, the people of Easter Island, because it was found soon after Easter.',
       ] },
-      { title: 'Its moons, if any', paras: [
+      { title: 'Its moon', paras: [
         'One, found in Hubble pictures taken in April 2015 and announced in 2016. It is nicknamed MK 2 and is about 160 km wide. It is about 1,300 times fainter than Makemake, and it goes round at roughly 21,000 km, a distance that is still known only roughly.',
       ] },
       { title: 'What is still unknown', paras: [
@@ -1388,9 +1447,15 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   eris: {
     lead: 'The most massive dwarf planet known, a little smaller than Pluto across but about a quarter heavier, with one moon.',
     chapters: [
-      { title: 'What it looks like', paras: [
-        'No spacecraft has been near it, so all that is known comes from telescopes. Eris is about 2,330 km across, a size measured well when it passed in front of a star in 2010. Its surface is very bright, reflecting nearly all the light that falls on it.',
-      ] },
+      { title: 'A dot, and a smaller one', paras: [
+        'Nobody has seen Eris close up. No spacecraft has been near it, and even the Hubble Space Telescope shows only a dot, with its moon Dysnomia as a fainter one beside it.',
+        'Eris is about 2,330 km across, a size measured well when it passed in front of a star in 2010. Its surface is very bright, reflecting nearly all the light that falls on it.',
+      ], view: {
+        src: '/img/learn/eris-dysnomia-hubble-2006.jpg', width: 1380, height: 657,
+        beside: true, marks: [[36.4, 61, 'Dysnomia'], [50, 36, 'Eris', 'up']],
+        alt: 'A white blob with a ragged orange edge on dark red, and one small orange dot to its lower left.',
+        caption: '<b data-k="photograph">A photograph, in added colour.</b> Eris and Dysnomia on 30 August 2006, from the Hubble Space Telescope. The bright blob is light spread out by the telescope; Eris itself would be far smaller here. Credit: <a href="https://esahubble.org/images/opo0724a/">NASA, ESA, and M. Brown (California Institute of Technology)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'It is heavy for its size, so it must be mostly rock with an icy coat. The surface is frozen methane, which may form a thin frost as Eris moves away from the Sun. Its mass is about 27 per cent more than Pluto’s.',
       ] },
@@ -1401,7 +1466,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'One, Dysnomia, found in 2005 with the Keck telescope in Hawaii. It is named for the daughter of Eris, the spirit of lawlessness.',
       ] },
       { title: 'What is still unknown', paras: [
-        'How the surface can stay so bright, and what lies under it. Eris takes about 559 years to go round the Sun, on a path tilted about 44 degrees from the plane of the planets, and nothing is on its way there.',
+        'How the surface can stay so bright, and what lies under it. Eris takes about 560 years to go round the Sun, on a path tilted about 44 degrees from the plane of the planets, and nothing is on its way there.',
       ] },
     ],
     sources: [
@@ -1421,7 +1486,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       { title: 'How it was found and named', paras: [
         'It was announced in July 2005, and two teams claim to have found it. One was led by Mike Brown in the United States and the other by José Luis Ortiz in Spain, and the credit is still discussed. In 2008 the International Astronomical Union named it a dwarf planet, after the Hawaiian goddess of childbirth.',
       ] },
-      { title: 'Its moons, if any', paras: [
+      { title: 'Its moons and ring', paras: [
         'Two moons, Hi’iaka and Namaka, found in 2005 and named for children of the goddess. It also has a ring, found in 2017 when Haumea passed in front of a star and the star blinked before and after the body itself. It is the first ring found round a dwarf planet. Several icy bodies on similar paths are thought to be pieces knocked off Haumea long ago.',
       ] },
       { title: 'What is still unknown', paras: [
@@ -1436,20 +1501,25 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   sedna: {
     lead: 'A small, very red world on a path so long that it takes about 12,700 years to go round the Sun once.',
     chapters: [
-      { title: 'What it looks like', paras: [
-        'No spacecraft has been near it, and it is too small and far away to show anything but a dot. Sedna is about 1,000 km across. It is among the reddest things in the Solar System.',
-      ] },
+      { title: 'One dot of light', paras: [
+        'Nobody has seen Sedna close up. No spacecraft has been near it, and it is too small and far away to show anything but a dot. This is about as well as the Hubble Space Telescope could do in 2004.',
+        'Sedna is about 1,000 km across. It is among the reddest things in the Solar System.',
+      ], view: {
+        src: '/img/learn/sedna-hubble-2004.jpg', width: 920, height: 450,
+        alt: 'A small white and grey dot, a few squares wide, on a dark, grainy ground.',
+        caption: '<b data-k="photograph">A photograph, in black and white.</b> Sedna in March 2004, from the Hubble Space Telescope, about 13 billion km away. Each little square is one dot of the camera. Credit: <a href="https://esahubble.org/images/opo0414a/">NASA, ESA and M. Brown (Caltech)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'Its surface probably has a coating of dark, reddish material made from ices changed by sunlight over billions of years, but this is not well known.',
       ] },
       { title: 'How it was found and named', paras: [
         'Mike Brown, Chad Trujillo and David Rabinowitz found it in pictures taken on 14 November 2003 at the Palomar Observatory in California, and announced it in March 2004. It is named for the Inuit goddess of the sea, who is said to live in the cold ocean depths.',
       ] },
-      { title: 'Its moons, if any', paras: [
+      { title: 'Moons', paras: [
         'None has been found.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Why it is where it is. Its path takes it from about 76 times the Earth’s distance from the Sun at its closest, a point it will reach in about 2076, to roughly 900 times as far at its furthest. No known planet can have put it there. One idea is that a passing star pulled it out when the Sun was young, and another is that an unseen planet did. The International Astronomical Union has not formally named it a dwarf planet.',
+        'Why it is where it is. Its path takes it from about 76 times the Earth’s distance from the Sun at its closest, a point it will reach in about 2076, to about 1,000 times as far at its furthest. No known planet can have put it there. One idea is that a passing star pulled it out when the Sun was young, and another is that an unseen planet did. The International Astronomical Union has not formally named it a dwarf planet.',
       ] },
     ],
     sources: [
@@ -1462,7 +1532,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'Its tail and its head', paras: [
         'The solid part is about 15 km long and 8 km across, shaped like a peanut, and it is as dark as coal. When it is near the Sun, jets of gas and dust boil off from patches of its surface and make the head and the tail, which can stretch millions of kilometres.',
-      ] },
+      ], view: {
+        src: '/img/learn/halley-tail-1986.jpg', width: 1400, height: 1826, short: 'bottom',
+        alt: 'A brilliant white comet head at the bottom with a broad pink and violet tail streaming upwards, among short coloured streaks that are stars.',
+        caption: '<b data-k="photograph">A photograph, in colours put together from three plates.</b> Halley in 1986, from ESO’s La Silla observatory in Chile. The stars are streaks because the telescope followed the comet. Credit: <a href="https://www.eso.org/public/images/halley_gpo_1386002-cc/">ESO, CC BY 4.0</a>, cropped and reduced in size.',
+      } },
       { title: 'Its path round the Sun', paras: [
         'It goes round the Sun about every 76 years, a little less or more each time because of the pull of the giant planets. It goes round the Sun the opposite way to the planets, and at its furthest it is beyond Neptune. It last passed closest to the Sun on 9 February 1986 and will do so again in July 2061.',
       ] },
@@ -1474,7 +1548,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
       { title: 'When to see it', paras: [
         'It is nowhere near now. It will be back in 2061, and again in about 2134.',
-      ] },
+        'This is how it looked on its last visit, crossing the sky beside the Milky Way.',
+      ], view: {
+        src: '/img/learn/halley-milky-way-1986.jpg', width: 2000, height: 1408, flip: true,
+        alt: 'A small comet with a short straight tail at the left, in a sky full of stars, with the reddish clouds of the Milky Way at the right.',
+        caption: '<b data-k="photograph">A photograph.</b> Halley on 21 March 1986. Credit: <a href="https://www.eso.org/public/images/comethalley-1986/">ESO, CC BY 4.0</a>, cropped and reduced in size.',
+      } },
     ],
     sources: [
       { label: 'NASA, 1P/Halley', url: 'https://science.nasa.gov/solar-system/comets/1p-halley/' },
@@ -1506,11 +1585,19 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
   },
   arrokoth: {
-    lead: 'A small icy world in the Kuiper belt, shaped like two joined balls, the most distant place a spacecraft has looked at closely.',
+    lead: 'A small icy world in the Kuiper belt, made of two lobes joined at a narrow neck, the most distant place a spacecraft has looked at closely.',
     chapters: [
       { title: 'What it looks like', paras: [
-        'It is about 36 km long and is made of two lobes joined at a narrow neck, like a snowman or a peanut. The larger lobe is about one and a half times as long as the smaller. It is red, with brighter patches near the neck.',
+        'It is about 35 km long and is made of two lobes joined at a narrow neck, like a snowman or a peanut. The larger lobe is about a third longer than the smaller. It is red, with brighter patches near the neck.',
       ] },
+      { title: 'Flatter than it first looked', paras: [
+        'The first pictures showed what looked like two balls. Ten minutes after New Horizons went past, it looked back and saw this thin sunlit edge.',
+        'The dark side showed too, as a gap where no stars could be seen. At first the larger lobe was thought to be as flat as a pancake. A study in 2026, using every picture, found it thicker than that, about 20 km wide and 14 km thick, and the smaller lobe nearly round.',
+      ], view: {
+        src: '/img/learn/arrokoth-crescent-2019.jpg', width: 749, height: 680,
+        alt: 'Two thin, broken arcs of light joined at a bright point, on black.',
+        caption: '<b data-k="photograph">A photograph.</b> Arrokoth on 1 January 2019 from the far side, 8,862 km away. It is made from ten pictures, with the blur taken out. Credit: <a href="https://www.nasa.gov/missions/new-horizons-evocative-farewell-glance-at-ultima-thule/">NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute/National Optical Astronomy Observatory</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'It is made of ice and dark material rich in carbon, and the red colour probably comes from methanol ice changed by sunlight. It has barely changed since it formed.',
       ] },
@@ -1527,6 +1614,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     sources: [
       { label: 'NASA, New Horizons', url: 'https://science.nasa.gov/mission/new-horizons/' },
       { label: 'McKinnon and others 2020, Science 367', url: 'https://doi.org/10.1126/science.aay6620' },
+      { label: 'Porter and others 2026, The Shape of (486958) Arrokoth', url: 'https://arxiv.org/abs/2605.30069' },
     ],
   },
   itokawa: {
@@ -1580,9 +1668,14 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   gonggong: {
     lead: 'A reddish, slowly turning world beyond Neptune, about half as wide as Pluto, with one moon.',
     chapters: [
-      { title: 'What it looks like', paras: [
-        'No spacecraft has been near it, so all that is known comes from telescopes. Gonggong is about 1,230 km across and turns slowly, once in about 22 hours. It is clearly red.',
-      ] },
+      { title: 'A blur, and a dot that moved', paras: [
+        'Nobody has seen Gonggong close up, and no spacecraft has been near it. In these two pictures it is only a blur. But the faint dot beside it had moved round it from one to the next, and that gave away its moon, Xiangliu.',
+        'Gonggong is about 1,230 km across and turns slowly, once in about 22 hours. It is clearly red.',
+      ], view: {
+        src: '/img/learn/gonggong-hubble-2009-2010.jpg', width: 1440, height: 720,
+        alt: 'Two dark blue, blotchy pictures side by side, dated 6 Nov 2009 and 18 Sept 2010. Each has a white blob in the middle, and an arrow to a small, faint dot: below it in the first, to its upper right in the second.',
+        caption: '<b data-k="photograph">Two photographs, in added colour.</b> Gonggong on 6 November 2009 and 18 September 2010, from the Hubble Space Telescope. The arrows point to Xiangliu. Credit: <a href="https://esahubble.org/images/opo1718a/">NASA, ESA, C. Kiss (Konkoly Observatory), and J. Stansberry (STScI)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',
+      } },
       { title: 'What it is made of', paras: [
         'Its surface has water ice, and the red colour is probably from methane ice changed by sunlight over a very long time. Gonggong is far enough from the Sun, and big enough, that it may once have held methane that has since leaked away.',
       ] },
@@ -1604,9 +1697,14 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   quaoar: {
     lead: 'A dark, icy world in the Kuiper belt about a third as wide as our Moon, with a moon and two rings.',
     chapters: [
-      { title: 'What it looks like', paras: [
-        'No spacecraft has been near it. Quaoar is about 1,110 km across, and in 2004 it was one of the first bodies in the Kuiper belt for which the Hubble Space Telescope could measure a size directly. Its surface is dark and slightly red.',
-      ] },
+      { title: 'A few dots wide', paras: [
+        'Nobody has seen Quaoar close up, and no spacecraft has been near it. In 2002 the Hubble Space Telescope could just make out that it is a disc and not a point, but nothing on its surface.',
+        'Quaoar is about 1,110 km across. It was one of the first bodies in the Kuiper belt whose size Hubble could measure directly. Its surface is dark and slightly red.',
+      ], view: {
+        src: '/img/learn/quaoar-hubble-2002.jpg', width: 1370, height: 653,
+        alt: 'A white shape about six squares wide, blurred at its edges, on black.',
+        caption: '<b data-k="photograph">A photograph, put together from 16.</b> Quaoar in July and August 2002, from the Hubble Space Telescope, about 6.5 billion km away. Each square is one dot of the picture. Credit: <a href="https://esahubble.org/images/opo0217e/">NASA/ESA and M. Brown (Caltech)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'It is a mix of rock and ice, and its surface has frozen water in a crystalline form, and probably some methane. Its density is about 1.7 times that of water.',
       ] },
@@ -1629,7 +1727,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     lead: 'A dwarf-planet-sized world beyond Neptune with a large moon, on a path that mirrors Pluto’s.',
     chapters: [
       { title: 'What it looks like', paras: [
-        'No spacecraft has been near it. Orcus is about 900 to 950 km across, and it is grey rather than red, unlike many of its neighbours.',
+        'No spacecraft has been near it. Orcus is about 920 km across, and it is grey rather than red, unlike many of its neighbours.',
       ] },
       { title: 'What it is made of', paras: [
         'Its surface has water ice, probably in a crystalline form, and a little of other ices. It is about 1.5 times as dense as water, so is a mix of ice and rock.',
@@ -1641,7 +1739,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'One large moon, Vanth, found in 2005 in pictures from the Hubble Space Telescope. It is about half as wide as Orcus, and the two probably always show the same face to each other. Vanth is named for an Etruscan spirit that guides the dead.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Where Orcus came from, and why it is grey. Like Pluto it goes round the Sun twice for every three orbits of Neptune, and tends to be on roughly the opposite side of the Sun from Pluto. It takes about 245 years for one trip round.',
+        'Where Orcus came from, and why it is grey. Like Pluto it goes round the Sun twice for every three orbits of Neptune, and tends to be on roughly the opposite side of the Sun from Pluto. It takes about 247 years for one trip round.',
       ] },
     ],
     sources: [
@@ -1650,10 +1748,10 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
   },
   juno: {
-    lead: 'One of the first asteroids found, a stony body about 250 km across in the main belt.',
+    lead: 'One of the first asteroids found, a stony body about 247 km across in the main belt.',
     chapters: [
       { title: 'What it looks like', paras: [
-        'It is about 245 km across and irregular in shape. No spacecraft has been near it, so it is known from telescopes and radar. It is brighter than most big asteroids.',
+        'It is about 247 km across and irregular in shape. No spacecraft has been near it, so it is known from telescopes and radar. It is brighter than most big asteroids.',
       ] },
       { title: 'What it is made of', paras: [
         'It is stony rock, of the kind called S-type.',
@@ -1818,9 +1916,14 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
   dysnomia: {
     lead: 'The only known moon of Eris, a dark world several hundred kilometres wide.',
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'It is thought to be about 600 km across, but it has only been seen as a dot in telescopes. It is dark, much darker than Eris, whose surface is brighter than fresh snow.',
-      ] },
+      { title: 'A dot beside a brighter one', paras: [
+        'Nobody has seen Dysnomia close up. It has only ever been a dot in telescopes. The newest measurement, from 2023, makes it about 615 km across; the 700 km above is an older estimate. It is dark, much darker than Eris, whose surface is brighter than fresh snow.',
+      ], view: {
+        src: '/img/learn/eris-dysnomia-hubble-2006.jpg', width: 1380, height: 657,
+        beside: true, marks: [[36.4, 61, 'Dysnomia'], [50, 36, 'Eris', 'up']],
+        alt: 'A white blob with a ragged orange edge on dark red, and one small orange dot to its lower left.',
+        caption: '<b data-k="photograph">A photograph, in added colour.</b> Eris and Dysnomia on 30 August 2006, from the Hubble Space Telescope. The bright blob is light spread out by the telescope; Eris itself would be far smaller here. Credit: <a href="https://esahubble.org/images/opo0724a/">NASA, ESA, and M. Brown (California Institute of Technology)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped.',
+      } },
       { title: 'What it is made of', paras: [
         'Not well known. Its density is poorly measured, and it leans towards being mostly ice.',
       ] },
@@ -1836,6 +1939,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
     sources: [
       { label: 'NASA, Eris', url: 'https://science.nasa.gov/dwarf-planets/eris/' },
+      { label: 'Brown and Butler 2023, Planetary Science Journal 4, 193', url: 'https://arxiv.org/abs/2307.04848' },
       { label: 'JPL Small-Body Database, Eris', url: 'https://ssd.jpl.nasa.gov/tools/sbdb_lookup.html#/?sstr=136199' },
     ],
   },
@@ -1933,10 +2037,22 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       caption: '<b data-k="photograph">A photograph, a mosaic of several.</b> Rhea, put together from 21 pictures taken by NASA’s Cassini spacecraft and released in 2005. The great basin Tirawa is just above and to the right of the middle. Credit: NASA/JPL/Space Science Institute. Reduced in size.',
     },
     chapters: [
-      { title: 'What it looks like up close', paras: [
-        'Rhea is covered with craters of all sizes, many overlapping, and has not changed much for billions of years. The great Tirawa basin is one of two very old impact scars, each itself pitted with many smaller craters. A bright ray crater about 40 km wide is one of the youngest marks on the moon.',
-        'The side that trails as it circles Saturn has pale streaks like those on Dione.',
-      ] },
+      { title: 'Cliffs of clean ice', paras: [
+        'From far off, one side of Rhea has pale, wispy streaks. Close to, they are cracks in the ground, some of them canyons several hundred metres deep. Darker material falls from the steep walls and leaves clean, bright ice showing.',
+      ], view: {
+        src: '/img/learn/rhea-ice-cliffs-2010.jpg', width: 2560, height: 1219,
+        marks: [[60, 55, 'Bright ice walls', 'left']],
+        alt: 'Dark grey ground crowded with craters, seen from above. Several bright white, jagged lines run from top to bottom across it, cutting through the craters.',
+        caption: '<b data-k="photograph">A photograph, a mosaic of six.</b> Part of Rhea about 290 km across, from NASA’s Cassini spacecraft on 2 March 2010, half an hour after it passed 100 km above the moon. Credit: <a href="https://science.nasa.gov/photojournal/rheas-western-wisps/">NASA/JPL/Space Science Institute</a>, cropped and reduced in size.',
+      } },
+      { title: 'Craters, old and young', paras: [
+        'Rhea is covered with craters of all sizes, many overlapping, and has not changed much for billions of years. The great Tirawa basin is one of two very old impact scars, each itself pitted with many smaller craters.',
+        'One of the youngest marks is a crater about 50 km wide with bright rays spread round it. This is its rim. The crater floor is on the left, the bright band is its wall, and the rumpled ground on the right is ice thrown out when it was made.',
+      ], view: {
+        src: '/img/learn/rhea-crater-rim-2005.jpg', width: 1020, height: 1020, flip: true,
+        alt: 'A bright, steep, winding crater wall runs down the left of the picture. To its right the ground is rumpled and swirled, with black shadows and many small sharp craters.',
+        caption: '<b data-k="photograph">A photograph.</b> About 35 km of Rhea from 511 km up, taken by Cassini on 26 November 2005. Credit: <a href="https://science.nasa.gov/photojournal/catch-that-crater/">NASA/JPL/Space Science Institute</a>.',
+      } },
       { title: 'What it is made of', paras: [
         'Rhea is about 1,527 km across, bigger than Pluto’s moon Charon, and second only to Titan among Saturn’s moons. It is about 1.2 times as dense as water, so about three-quarters of it is water ice and the rest rock.',
         'It goes round Saturn every 4.5 days at about 527,000 km, showing the same face to the planet. Cassini found a very thin atmosphere, with oxygen and carbon dioxide, much too thin to feel.',
@@ -1945,7 +2061,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Giovanni Cassini found it on 23 December 1672, the second of the four moons that he found, after Iapetus. John Herschel proposed the name in 1847, for the Titaness Rhea of Greek myth, the mother of Zeus.',
       ] },
       { title: 'Spacecraft that have seen it', paras: [
-        'Voyager 1 and 2 passed in 1980 and 1981. Cassini made targeted flybys between 2005 and 2013, passing within about 100 km in March 2010. The mosaic above was made from pictures taken in 2005.',
+        'Voyager 1 and 2 passed in 1980 and 1981. Cassini made targeted flybys between 2005 and 2013, passing within about 100 km in March 2010. The picture at the top of this page was made from photographs taken in 2005.',
       ] },
       { title: 'What is still unknown', paras: [
         'Whether it has a ring. In 2008 Cassini’s instruments seemed to show that matter was blocking particles near the moon, which suggested rings, but later pictures taken to look for them showed none. How much of its inside has separated into rock and ice is also not settled.',
@@ -2091,7 +2207,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Voyager 2, in August 1989, which took the only close pictures.',
       ] },
       { title: 'What is still unknown', paras: [
-        'What it is made of, and how it came to be where it is. It goes round Neptune at about 73,500 km every 13 hours, very close to the planet, and its orbit is likely to shrink over time.',
+        'What it is made of, and how it came to be where it is. It goes round Neptune at about 73,600 km every 13 hours, very close to the planet, and its orbit is likely to shrink over time.',
       ] },
     ],
     sources: [
@@ -2114,7 +2230,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'New Horizons, which flew past Pluto on 14 July 2015 and took the first and only close pictures.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Why it tumbles. It does not spin at a steady rate, because of the pull of Pluto and Charon, so its days are never the same length. It goes round Pluto in about 25 days, at about 48,700 km.',
+        'Why it tumbles. It does not spin at a steady rate, because of the pull of Pluto and Charon, so its days are never the same length. It goes round Pluto in about 25 days, at about 49,300 km.',
       ] },
     ],
     sources: [
@@ -2194,7 +2310,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     lead: 'The largest of the small inner moons of Uranus, found by Voyager 2 in 1985.',
     chapters: [
       { title: 'What it looks like up close', paras: [
-        'It is about 150 km across, smaller than the five big moons of Uranus, which are each more than 400 km across. Voyager 2 took the only close pictures, in January 1986.',
+        'It is about 162 km across, smaller than the five big moons of Uranus, which are each more than 400 km across. Voyager 2 took the only close pictures, in January 1986.',
       ] },
       { title: 'How it was found', paras: [
         'It turned up in December 1985 in pictures sent back by Voyager 2 as it approached Uranus, and was first called S/1985 U1. It is named for a mischievous sprite in Shakespeare’s play A Midsummer Night’s Dream.',
@@ -2223,7 +2339,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'None. It has only been seen from the Earth, with large telescopes, and from space telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its exact size and shape, and how it formed. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,500 km.',
+        'Its exact size and shape, and how it formed. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,400 km.',
       ] },
     ],
     sources: [
@@ -2272,7 +2388,11 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     chapters: [
       { title: 'How it was found', paras: [
         'Csaba Kiss, Gábor Marton and their colleagues found it in Hubble Space Telescope pictures taken in 2009 and 2010. It is named for Xiangliu, a nine-headed snake that served the water god Gonggong in Chinese myth.',
-      ] },
+      ], view: {
+        src: '/img/learn/gonggong-hubble-2009-2010.jpg', width: 1440, height: 720,
+        alt: 'Two dark blue, blotchy pictures side by side, dated 6 Nov 2009 and 18 Sept 2010. Each has a white blob in the middle, and an arrow to a small, faint dot: below it in the first, to its upper right in the second.',
+        caption: '<b data-k="photograph">Two photographs, in added colour.</b> Gonggong on 6 November 2009 and 18 September 2010, from the Hubble Space Telescope. The arrows point to Xiangliu. Credit: <a href="https://esahubble.org/images/opo1718a/">NASA, ESA, C. Kiss (Konkoly Observatory), and J. Stansberry (STScI)</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.',
+      } },
       { title: 'Spacecraft that have seen it', paras: [
         'None. It has been seen only by telescopes.',
       ] },
@@ -2284,4 +2404,17 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       { label: 'Kiss and others, Icarus, 2019', url: 'https://doi.org/10.1016/j.icarus.2019.03.013' },
     ],
   },
+};
+
+/** What a world's density says about it. The figure alone cannot tell ice from rubble, so each line follows what that world's own page says, with its sources. A world whose density is not well measured says so; one that is not here gets no line. */
+const say = (note: string, ...ids: string[]) => Object.fromEntries(ids.map((id) => [id, note]));
+export const DENSITY_SAYS: Record<string, string | undefined> = {
+  ...say('Less dense than solid ice, so it must be full of empty space.', 'epimetheus', 'hyperion', 'janus', 'pandora', 'prometheus'),
+  ...say('So light that it must be mostly ice.', 'iapetus', 'mimas', 'miranda', 'rhea', 'tethys'),
+  ...say('Light enough to be roughly half ice.', 'ariel', 'callisto', 'charon', 'ganymede', 'oberon', 'titan', 'titania', 'umbriel'),
+  ...say('A mixture of rock and ice.', 'dione', 'enceladus', 'phoebe', 'triton'),
+  ...say('Lighter than solid rock, so part of it may be empty space.', 'deimos', 'phobos'),
+  ...say('About as light as water, so it cannot be solid rock.', 'amalthea'),
+  ...say('Dense enough to be mostly rock and metal.', 'europa', 'io', 'moon'),
+  ...say('Not well measured.', 'himalia', 'larissa', 'thebe'),
 };
