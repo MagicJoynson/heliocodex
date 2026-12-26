@@ -418,5 +418,26 @@
   "width": 960,
   "height": 1100,
   "caption": "<b data-k=\"photograph\">A photograph.</b> Cassiopeia A in infrared light, by the James Webb Space Telescope. It is the youngest known wreck of an exploded heavy star in our galaxy, and it is about 10 light years across. The pink and orange knots are sulphur, oxygen, argon and neon from inside the star. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0."
+ },
+ "ocean-moons/how-it-works": {
+  "src": "/img/learn/ganymede-juno-2021.jpg",
+  "alt": "Part of a large grey globe with dark old ground, paler grooved bands and bright craters with rays.",
+  "width": 898,
+  "height": 1050,
+  "caption": "<b data-k=\"photograph\">A photograph.</b> Ganymede, the largest moon of all, from NASA's Juno spacecraft on 7 June 2021. It was taken through one filter, so it is in black and white. Ganymede is 5,262 km across, wider than Mercury. Credit: NASA/JPL-Caltech/SwRI/MSSS."
+ },
+ "the-first-minutes/the-physics": {
+  "src": "/img/learn/hubble-ultra-deep-field.jpg",
+  "alt": "A black square crowded with thousands of small galaxies of every shape and colour: spirals, ovals, and many tiny red and blue specks.",
+  "width": 1100,
+  "height": 1100,
+  "caption": "<b data-k=\"photograph\">A photograph.</b> The Hubble Ultra Deep Field. Nearly everything in it is a galaxy. Credit: NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0."
+ },
+ "white-dwarfs/the-physics": {
+  "src": "/img/learn/m4-globular-cluster-hubble.jpg",
+  "alt": "A field of many white and blue stars, with a few bright orange stars at the lower left.",
+  "width": 1100,
+  "height": 1091,
+  "caption": "<b data-k=\"photograph\">A photograph.</b> The star cluster Messier 4,, cut down in size. Credit: ESA/Hubble &amp; NASA. CC BY 4.0."
  }
 }

@@ -10,6 +10,7 @@ sources:
   - { label: "University of California, Santa Cruz, on the DESI results of 19 March 2025", url: "https://news.ucsc.edu/2025/03/desi-dark-energy-evolve/" }
   - { label: "Sawala and others, on whether the Milky Way and Andromeda will collide (2024)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2025)", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
+  - { label: "DESI Collaboration, DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (arXiv, 2025)", url: "https://arxiv.org/abs/2503.14738" }
 questions:
   - kind: recall
     q: "About how long can the longest-lived stars keep shining?"
@@ -24,7 +25,10 @@ questions:
     a: "No. Both are predictions, and the far future sketch grows less certain the further it reaches."
     why: "Both are predictions from theory that are far too slow or faint to test, so the further the sketch reaches the less sure it is."
 ---
-**Why "powers of ten" are needed.** The times in this lesson are too long for ordinary words. Each step in the table is ten times longer than a line that reads one power lower, so the gap between two rows is far greater than everything above them put together.
+<figure class="photo">
+  <img src="/img/learn/charts/the-ages-to-come.svg" alt="A tall scale of years written as powers of ten. The age of stars is a short band at the top. Below it, a longer age of dead stars and planets, then a far longer age of black holes, then a thin haze." width="800" height="1000" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> The ages to come. The scale counts powers of ten, so each age is far longer than everything above it put together, more than the drawing can show. The step to only black holes, near 10 to the 37 years, depends on protons decaying, which nobody has seen. This is one possible future. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
 
 | When (years from the beginning) | What |
 |---|---|
@@ -36,15 +40,15 @@ questions:
 | 10 to the power 38 up to 10 to the power 100 | Only black holes, slowly leaking away |
 | After 10 to the power 100 | A thin haze of light and stray particles |
 
-The last four rows are from Fred Adams and Gregory Laughlin's paper of 1997, which is still the standard sketch of the far future. They said themselves that it grows less certain the further it reaches. Nobody has ever seen the particles in an atom break down, and nobody has seen a black hole leak. Both are predictions.
+The last four rows are from Fred Adams and Gregory Laughlin's paper of 1997, which is still the standard sketch of the far future.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9701131" aria-label="Source: Adams and Laughlin, A dying universe: the long-term fate and evolution of astrophysical objects (1997)"></a> They said themselves that it grows less certain the further it reaches. Nobody has ever seen the particles in an atom break down, and nobody has seen a black hole leak. Both are predictions.
 
-**Two small sums.** The Sun is 4.57 billion years old and becomes a red giant at 10 to 11 billion, so that is 5.4 to 6.4 billion years away. And 14 trillion years is about 1,000 times 13.8 billion. Both worked out here.
+**Two small sums.** The Sun is 4.57 billion years old and becomes a red giant at 10 to 11 billion&#8288;<a class="src" href="https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun" aria-label="Source: ESA, Gaia reveals the past and future of the Sun (11 August 2022)"></a>, so that is 5.4 to 6.4 billion years away. And 14 trillion years is about 1,000 times 13.8 billion.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/types/" aria-label="Source: NASA, Types of stars"></a> Both worked out here.
 
-**Andromeda, more carefully.** The study was led by Till Sawala of the University of Helsinki and published in Nature Astronomy on 2 June 2025. It used measurements from the Hubble and Gaia spacecraft and ran the future many times over, each run starting from slightly different values within the errors of measurement. In about half the runs the two galaxies swing past each other, slow down and later merge. In most of the others they never come near enough. A head-on crash within 4 to 5 billion years, once thought certain, came out at about 2 in 100.
+**Andromeda, more carefully.** The study was led by Till Sawala of the University of Helsinki and published in Nature Astronomy on 2 June 2025.&#8288;<a class="src" href="https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" aria-label="Source: NASA, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2025)"></a> It used measurements from the Hubble and Gaia spacecraft and ran the future many times over, each run starting from slightly different values within the errors of measurement. In about half the runs the two galaxies swing past each other, slow down and later merge. In most of the others they never come near enough.&#8288;<a class="src" href="https://arxiv.org/abs/2408.00064" aria-label="Source: Sawala and others, on whether the Milky Way and Andromeda will collide (2024)"></a> A head-on crash within 4 to 5 billion years, once thought certain, came out at about 2 in 100.&#8288;<a class="src" href="https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" aria-label="Source: NASA, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2025)"></a>
 
-**What the Big Rip needs.** The idea was set out by Robert Caldwell, Marc Kamionkowski and Nevin Weinberg in 2003. It needs dark energy of a kind whose strength grows as space expands. Measurements so far do not call for that.
+**What the Big Rip needs.** The idea was set out by Robert Caldwell, Marc Kamionkowski and Nevin Weinberg in 2003.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/0302506" aria-label="Source: Caldwell, Kamionkowski and Weinberg, Phantom energy and cosmic doomsday (2003)"></a> It needs dark energy of a kind whose strength grows as space expands. Measurements so far do not call for that.
 
-**What was found in 2025.** The Dark Energy Spectroscopic Instrument in Arizona measured the distances of nearly 15 million galaxies and quasars. Put together with other measurements, its results fit better if dark energy has been getting weaker than if it has stayed the same. Physicists count a result as a discovery when the odds of a fluke are below about one in 3.5 million, which they call "5 sigma". These results reach between 2.8 and 4.2 sigma, depending on which other measurements are added.
+**What was found in 2025.** The Dark Energy Spectroscopic Instrument in Arizona measured the distances of nearly 15 million galaxies and quasars. Put together with other measurements, its results fit better if dark energy has been getting weaker than if it has stayed the same. Physicists count a result as a discovery when the odds of a fluke are below about one in 3.5 million, which they call "5 sigma". These results reach between 2.8 and 4.2 sigma, depending on which other measurements are added.&#8288;<a class="src" href="https://arxiv.org/abs/2503.14738" aria-label="Source: DESI Collaboration, DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (arXiv, 2025)"></a>
 
 <figure class="photo">
   <img src="/img/learn/andromeda-hubble-mosaic.jpg" alt="A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars." width="2000" height="373" loading="lazy" />

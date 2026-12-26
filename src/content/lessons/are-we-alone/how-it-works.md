@@ -35,6 +35,11 @@ This lesson has more open questions than any other on the site. It sets out what
 
 **One example.** Everything we know about life comes from a single case. All living things on Earth are related, built from the same few chemical elements, and dependent on liquid water. The oldest widely accepted fossils, layered mats made by microbes, are about 3.5 billion years old, and there are chemical hints older still. So life appeared within the first billion years of a 4.5 billion year old planet. For most of the time since, it has been microbes only. Animals are a late arrival, in the last 600 million years or so.
 
+<figure class="photo">
+  <img src="/img/learn/charts/life-on-earth.svg" alt="A bar for the age of the Earth. Fossils of microbes appear about 3.5 billion years ago, and animals only in the last small piece at the end." width="800" height="420" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> The history of life on the one planet where we know it. Dates are rounded. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 Two lessons are usually drawn. Life may start readily where conditions allow, though one example cannot prove it. And if life elsewhere is like life here, most of it will be microscopic.
 
 **What to look for.** The search is guided by what life here needs: liquid water, a supply of energy, and the right chemical ingredients, carbon above all. Where all three are found together, a place is called habitable. That means life could survive there. It does not mean anything lives there.
@@ -43,10 +48,10 @@ Two lessons are usually drawn. Life may start readily where conditions allow, th
 
 | Place | Why | What is happening |
 |---|---|---|
-| Mars | Had lakes and rivers more than 3 billion years ago. Now cold and dry, with ice below ground | The Perseverance rover has explored an ancient lake bed since 2021 and has set aside rock samples. In 2024 it found a rock with chemical patterns that on Earth are often, but not always, made by microbes. Settling it needs the samples in a laboratory, and there is at present no agreed plan to bring them back |
-| Europa (moon of Jupiter) | A salt water ocean under the ice, thought to hold about twice the water of all the Earth's oceans | Europa Clipper, launched in 2024, arrives in 2030. Europe's Juice mission arrives at Jupiter in 2031 |
-| Enceladus (moon of Saturn) | Sprays its ocean into space through cracks. The Cassini spacecraft flew through the spray and found salts, carbon compounds, hydrogen and phosphates | No mission on its way yet |
-| Titan (moon of Saturn) | Thick air, lakes of liquid methane, and rich carbon chemistry | Dragonfly, a flying lander, is due to launch in 2028 and arrive in 2034 |
+| Mars | Had lakes and rivers more than 3 billion years ago.&#8288;<a class="src" href="https://science.nasa.gov/mars/facts/" aria-label="Source: NASA, Mars facts"></a> Now cold and dry, with ice below ground | The Perseverance rover has explored an ancient lake bed since 2021 and has set aside rock samples. In 2024 it found a rock with chemical patterns that on Earth are often, but not always, made by microbes.&#8288;<a class="src" href="https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/" aria-label="Source: NASA news release, potential biosignature found by Perseverance"></a> Settling it needs the samples in a laboratory, and there is at present no agreed plan to bring them back |
+| Europa (moon of Jupiter) | A salt water ocean under the ice, thought to hold about twice the water of all the Earth's oceans | Europa Clipper, launched in 2024, arrives in 2030.&#8288;<a class="src" href="https://science.nasa.gov/mission/europa-clipper/" aria-label="Source: NASA, Europa Clipper"></a> Europe's Juice mission arrives at Jupiter in 2031&#8288;<a class="src" href="https://science.nasa.gov/mission/juice/" aria-label="Source: NASA, Juice"></a> |
+| Enceladus (moon of Saturn) | Sprays its ocean into space through cracks. The Cassini spacecraft flew through the spray and found salts, carbon compounds, hydrogen and phosphates&#8288;<a class="src" href="https://science.nasa.gov/saturn/moons/enceladus/" aria-label="Source: NASA, Enceladus"></a> | No mission on its way yet |
+| Titan (moon of Saturn) | Thick air, lakes of liquid methane, and rich carbon chemistry | Dragonfly, a flying lander, is due to launch in 2028 and arrive in 2034&#8288;<a class="src" href="https://science.nasa.gov/mission/dragonfly/" aria-label="Source: NASA, Dragonfly"></a> |
 
 None of these missions is designed to find life outright. They are designed to find out whether each place could support it.
 
@@ -59,9 +64,9 @@ None of these missions is designed to find life outright. They are designed to f
 
 Reading the air of a small rocky planet is at the edge of what the Webb telescope can do, and no biosignature has been confirmed. There have been claims: a gas called phosphine on Venus in 2020, and a sulphur compound on the planet K2-18 b in 2025. Other teams looking at the same or newer data did not agree, and neither claim is accepted.
 
-**Listening.** Since 1960, radio telescopes have listened for signals from other civilisations, a search known as SETI. Nothing confirmed has been heard. The search so far has covered a tiny part of the sky, of the radio dial and of time, so silence does not yet tell us much.
+**Listening.** Since 1960, radio telescopes have listened for signals from other civilisations, a search known as SETI.&#8288;<a class="src" href="https://www.seti.org/research/seti-101/project-ozma/" aria-label="Source: SETI Institute, Project Ozma"></a> Nothing confirmed has been heard. The search so far has covered a tiny part of the sky, of the radio dial and of time, so silence does not yet tell us much.
 
-**Have they visited us?** Some people think so, and point to things seen in the sky that nobody could identify. In 2023 a team set up by NASA studied those reports. It found no reason to conclude that they come from beyond the Earth, and said that the scientific journals hold no conclusive evidence that any of them do. It also said what it could not settle. A small handful of sightings cannot be identified, and the information needed to explain them often does not exist. Its advice was to collect better information.
+**Have they visited us?** Some people think so, and point to things seen in the sky that nobody could identify. In 2023 a team set up by NASA studied those reports. It found no reason to conclude that they come from beyond the Earth, and said that the scientific journals hold no conclusive evidence that any of them do.&#8288;<a class="src" href="https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf" aria-label="Source: NASA, Unidentified Anomalous Phenomena Independent Study Team report (2023)"></a> It also said what it could not settle. A small handful of sightings cannot be identified, and the information needed to explain them often does not exist. Its advice was to collect better information.
 
 **How to read a headline.** A claim of life elsewhere has to pass several tests. Is the measurement real, and has another instrument repeated it? Could anything that is not alive produce the same result? Volcanoes, sunlight and ordinary chemistry can make many of the same gases and patterns. So far every claim has stopped at one of these steps. Scientists in this field expect the first true discovery to arrive not as one announcement but as years of evidence adding up.
 

@@ -81,5 +81,5 @@ The strongest magnetar field is about two thousand million million times the Ear
 
 <figure class="photo">
   <img src="/img/learn/kilonova-ngc4993-hubble.jpg" alt="A fuzzy yellow galaxy on black, with a small box marking a dot near it, and three small panels showing the dot fading." width="1100" height="1175" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. The boxed dot is the glow left by two neutron stars that collided, fading over six days in August 2017. Credit: NASA and ESA. Acknowledgment: A.J. Levan, N.R. Tanvir, A. Fruchter and O. Fox, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. The boxed dot is the glow left by two neutron stars that collided, fading over six days in August 2017. Credit: NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI), CC BY 4.0.</figcaption>
 </figure>

@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix, smoothstep, positionLocal, normalView, positionViewDirection } from 'three/tsl';
+import { cameraPosition, instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix, smoothstep, positionLocal, normalView, positionViewDirection, positionWorld, step } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -149,14 +149,14 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const pmat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
   pmat.positionNode = instancedBufferAttribute(posAttr);
   const c = instancedBufferAttribute(lookAttr) as unknown as ReturnType<typeof vec4>;
-  pmat.sizeNode = c.w;
+  pmat.sizeNode = c.w.abs(); // (a size below nought asks for the small flat disc of a moon that is crossing its planet)
   const d = sub(uv(), 0.5);
   const r2 = dot(d, d).mul(4);
   const fall = exp(r2.mul(-5)).add(exp(r2.mul(-1.2)).mul(0.25)).mul(max(float(0), float(1).sub(r2)));
   // beside a great planet seen large, soft points read as blurred stars: there they are drawn as small sharp discs
   const crisp = uniform(0);
   const disc = max(float(0), float(1).sub(r2)).mul(3).min(1);
-  pmat.colorNode = vec4(c.xyz.mul(mix(fall, disc, crisp)), 1);
+  pmat.colorNode = vec4(c.xyz.mul(mix(fall, disc, max(crisp, step(c.w, 0)))), 1);
   const points = new THREE.Sprite(pmat);
   points.count = n;
   points.frustumCulled = false;
@@ -235,12 +235,14 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     // yellow in the south and middle, warmer across the northern half, with the darker hood over the pole. The edge
     // only darkens and turns a little brown, as in Cassini's picture
     const warm = smoothstep(-0.4, 0.45, north);
-    const tone = mix(mix(vec3(0.84, 0.68, 0.145), vec3(1.05, 0.5, 0.1), warm), vec3(0.6, 0.3, 0.08), smoothstep(0.8, 0.99, north));
+    const tone = mix(mix(vec3(0.95, 0.57, 0.12), vec3(1.05, 0.47, 0.09), warm), vec3(0.6, 0.3, 0.08), smoothstep(0.8, 0.99, north));
     const brown = mix(vec3(0.82, 0.72, 0.68), vec3(1, 1, 1), smoothstep(0.15, 0.75, facing));
     // the thick air carries the light a little way past the line between day and night, fading slowly into it
     const day = smoothstep(-0.3, 0.8, dot(normalWorld, sunDir)).mul(shadeHere);
     const limb = smoothstep(0, 0.85, facing).mul(0.6).add(0.4);
-    hazeMat.colorNode = tone.mul(brown).mul(day.mul(limb).add(0.003)) as any;
+    // (seen from the night side the sliver of day scatters the light forward: a clear crescent, not a dim one)
+    const forward = smoothstep(0.35, 0.75, dot((positionWorld as any).sub(cameraPosition).normalize(), sunDir)).mul(smoothstep(-0.12, 0.3, dot(normalWorld, sunDir))).mul(shadeHere);
+    hazeMat.colorNode = tone.mul(brown).mul(day.mul(limb).add(forward.mul(0.8)).add(0.003)) as any;
     hazeMat.opacityNode = smoothstep(0, 0.52, facing);
   }
   // the blue layer: a thin, faint line just outside the haze wherever sunlight reaches, fading to black on the outside
@@ -252,7 +254,10 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const beyond = float(1).sub(smoothstep(0.992, RIM, out));
     const veil = smoothstep(0.95, 0.992, out).mul(beyond.mul(beyond));
     const day = smoothstep(-0.35, 0.45, (normalWorld as any).dot(sunDir)).mul(shadeHere);
-    rimMat.colorNode = vec4(vec3(0.013, 0.034, 0.068).mul(veil).mul(day), 1);
+    // from behind, the haze throws the sunlight forward and the whole edge lights up, as Cassini saw it
+    const behind = smoothstep(0.45, 0.82, dot((positionWorld as any).sub(cameraPosition).normalize(), sunDir));
+    const glow = mix(vec3(0.9, 0.42, 0.1), vec3(0.45, 0.62, 0.85), smoothstep(0.975, 1.01, out)).mul(smoothstep(0.93, 0.975, out).mul(beyond)).mul(behind).mul(shadeHere);
+    rimMat.colorNode = vec4(vec3(0.013, 0.034, 0.068).mul(veil).mul(day).add(glow.mul(0.85)), 1);
   }
   const titan = balls.get('titan');
   const rim = new THREE.Mesh(ballGeo, rimMat);
@@ -412,6 +417,12 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
       b = Math.min(b, 40);
       look[q + 3] = (Math.min(8, Math.max(1.6, 1.6 + Math.sqrt(b) * 2.6)) * 2.2) / px;
       if (crisp.value) look[q + 3] = Math.min(6, Math.max(3, 3 + Math.sqrt(b))) / px;
+      // one passing in front of its planet is a small lit body against it, not a star shining through
+      const off2 = Math.hypot(pr[0], pr[1], pr[2]);
+      if (dist < off2 && Math.acos(Math.min(1, (x * pr[0] + y * pr[1] + z * pr[2]) / (dist * off2))) < Math.asin(Math.min(1, (parentR.get(m.parent) ?? 0) / off2))) {
+        const dim = Math.min(1, 0.5 / Math.max(alpha, 1e-6));
+        look[q] *= dim; look[q + 1] *= dim; look[q + 2] *= dim; look[q + 3] = -4 / px;
+      }
       if (hush) { look[q] *= 0.5; look[q + 1] *= 0.5; look[q + 2] *= 0.5; look[q + 3] *= 0.55; }
       if (ball) {
         ball.visible = asBall > 0;

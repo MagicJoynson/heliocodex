@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-25
 sources:
   - { label: "JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "E. C. Stone and others, Cosmic ray measurements from Voyager 2 as it crossed into interstellar space (Nature Astronomy, 2019)", url: "https://www.nature.com/articles/s41550-019-0928-3" }
@@ -26,6 +26,8 @@ sources:
   - { label: "NASA Genesis, the solar wind", url: "https://solarsystem.nasa.gov/genesismission/gm2/science/solarmax_modules/solarwind.htm" }
   - { label: "NASA, Solar probe renamed for Eugene Parker", url: "https://www.nasa.gov/centers-and-facilities/goddard/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker/" }
   - { label: "University of Chicago, Eugene Parker obituary", url: "https://news.uchicago.edu/story/eugene-parker-legendary-figure-solar-science-and-namesake-parker-solar-probe-1927-2022" }
+  - { label: "NASA, the solar wind", url: "https://pwg.gsfc.nasa.gov/Education/wsolwind.html" }
+  - { label: "Voyager 2 crossing the heliopause (Nature Astronomy, 2019)", url: "https://arxiv.org/abs/1912.02476" }
 questions:
   - kind: recall
     q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"
@@ -40,45 +42,45 @@ questions:
     a: "No. There is the thin gas between the stars."
     why: "Voyager 1 found that gas to be denser and colder than the solar wind it had left."
 ---
-**Why there is a wind.** The Sun's outer atmosphere, the corona, is so hot that the Sun's gravity cannot hold on to it. It boils away into space all the time. This is the solar wind: mostly protons and electrons, carrying some of the Sun's magnetic field along with them.
+**Why there is a wind.** The Sun's outer atmosphere, the corona, is so hot that the Sun's gravity cannot hold on to it. It boils away into space all the time. This is the solar wind: mostly protons and electrons, carrying some of the Sun's magnetic field along with them.&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/solar-wind" aria-label="Source: NOAA Space Weather Prediction Center, Solar wind"></a>
 
 | The solar wind | |
 |---|---|
 | Speed | About 400 km a second in the slow wind, and 500 to 800 in the fast streams |
-| Time to reach the Earth | Two to four days |
-| How thin | A few particles in each cubic centimetre by the time it gets here: far emptier than the best vacuum made in a laboratory |
-| What the Sun loses to it | More than a million tonnes every second |
+| Time to reach the Earth | Two to four days&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/solar-wind" aria-label="Source: Our own sum: 150 million km at NOAA's 800 and 400 km a second is 2.2 to 4.3 days"></a> |
+| How thin | A few particles in each cubic centimetre by the time it gets here: far emptier than the best vacuum made in a laboratory&#8288;<a class="src" href="https://pwg.gsfc.nasa.gov/Education/wsolwind.html" aria-label="Source: NASA, the solar wind"></a> |
+| What the Sun loses to it | More than a million tonnes every second&#8288;<a class="src" href="https://arxiv.org/abs/2507.13460" aria-label="Source: Solar wind origin (2025): about a billion kilograms a second"></a> |
 
 That loss sounds enormous and is not. Over its whole life so far the Sun has shed only about a hundredth of one per cent of its mass this way.
 
-**What it does to planets.** The Earth has a strong magnetic field, which turns the wind aside well above the atmosphere. Mars has none to speak of. Measurements by NASA's MAVEN spacecraft show the wind stripping gas from the top of Mars's atmosphere today, and over billions of years this is thought to be a large part of how Mars lost the thick air it once had.
+**What it does to planets.** The Earth has a strong magnetic field, which turns the wind aside well above the atmosphere. Mars has none to speak of.&#8288;<a class="src" href="https://science.nasa.gov/mars/facts/" aria-label="Source: NASA, Mars facts"></a> Measurements by NASA's MAVEN spacecraft show the wind stripping gas from the top of Mars's atmosphere today, and over billions of years this is thought to be a large part of how Mars lost the thick air it once had.&#8288;<a class="src" href="https://www.nasa.gov/press-release/nasas-maven-reveals-most-of-mars-atmosphere-was-lost-to-space" aria-label="Source: NASA, NASA's MAVEN Reveals Most of Mars' Atmosphere Was Lost to Space"></a>
 
 **Where it stops.** Space between the stars is not quite empty. It holds a very thin gas of its own, and the solar wind has to push against it. The wind thins out as it spreads, and at about 90 times the Earth's distance from the Sun it abruptly slows. Further out, at about 120 times, it stops altogether. That boundary is the heliopause, and everything inside it is the heliosphere.
 
-Two spacecraft have crossed it.
+Two spacecraft have crossed it.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/" aria-label="Source: NASA, Voyager"></a>
 
 | | Crossed the heliopause | At a distance of (Earth = 1) |
 |---|---|---|
 | Voyager 1 | August 2012 | 122 |
-| Voyager 2 | November 2018 | 119 |
+| Voyager 2 | November 2018 | 119&#8288;<a class="src" href="https://arxiv.org/abs/1912.02476" aria-label="Source: Voyager 2 crossing the heliopause (Nature Astronomy, 2019)"></a> |
 
 Both found the same things on the far side: the Sun's particles fell away, and the gas became denser and colder. Voyager 1 is now about 170 times as far from the Sun as the Earth is, and its radio signals take just over a day to arrive.
 
-**What the bubble does for us.** The galaxy is full of cosmic rays, fast and damaging particles from exploded stars. The heliosphere turns a large share of them away before they reach the planets.
+**What the bubble does for us.** The galaxy is full of cosmic rays, fast and damaging particles from exploded stars. The heliosphere turns a large share of them away before they reach the planets.&#8288;<a class="src" href="https://arxiv.org/abs/1705.07197" aria-label="Source: Usoskin and others, Heliospheric modulation of cosmic rays"></a>
 
-**What is not known.** Only two spacecraft have sampled the boundary, at two points, so its overall shape is uncertain. It may trail a long tail like a comet, or be more rounded. NASA's IMAP spacecraft, launched in 2025, is mapping it from near the Earth.
+**What is not known.** Only two spacecraft have sampled the boundary, at two points, so its overall shape is uncertain. It may trail a long tail like a comet, or be more rounded. NASA's IMAP spacecraft, launched in 2025, is mapping it from near the Earth.&#8288;<a class="src" href="https://science.nasa.gov/mission/imap/" aria-label="Source: NASA, IMAP mission"></a>
 
-**A prediction that was laughed at.** In 1958 a young American physicist, Eugene Parker, worked out that the corona is too hot to stay put and must flow outwards faster than sound, filling the whole Solar System. The paper was nearly rejected, and many astronomers thought the idea absurd. Four years later the Mariner 2 spacecraft, on its way to Venus, measured the wind and found it as he had described. In 2017 NASA named its new probe to the Sun, launched the next year, after him. It was the first time the agency had named a spacecraft after a living person.
+**A prediction that was laughed at.** In 1958 a young American physicist, Eugene Parker, worked out that the corona is too hot to stay put and must flow outwards faster than sound, filling the whole Solar System. The paper was nearly rejected, and many astronomers thought the idea absurd. Four years later the Mariner 2 spacecraft, on its way to Venus, measured the wind and found it as he had described.&#8288;<a class="src" href="https://news.uchicago.edu/story/eugene-parker-legendary-figure-solar-science-and-namesake-parker-solar-probe-1927-2022" aria-label="Source: University of Chicago, Eugene Parker obituary"></a> In 2017 NASA named its new probe to the Sun, launched the next year, after him. It was the first time the agency had named a spacecraft after a living person.&#8288;<a class="src" href="https://www.nasa.gov/feature/goddard/2017/nasa-renames-solar-probe-mission-to-honor-pioneering-physicist-eugene-parker" aria-label="Source: NASA, NASA Renames Solar Probe Mission to Honor Pioneering Physicist Eugene Parker"></a>
 
-**A worked example: how much the Sun loses.** The wind carries off about one and a half million tonnes a second. The Sun's light, by comparison, costs it about four million tonnes a second. Keep up the wind's rate for 4.6 billion years and the total is about one part in 10,000 of the Sun's mass (a sum), which is where the figure above comes from.
+**A worked example: how much the Sun loses.** The wind carries off about one and a half million tonnes a second.&#8288;<a class="src" href="https://www.nasa.gov/science-research/heliophysics/nasa-rockets-study-why-tech-goes-haywire-near-poles/" aria-label="Source: NASA, rockets study why technology fails near the poles"></a> The Sun's light, by comparison, costs it about four million tonnes a second. Keep up the wind's rate for 4.6 billion years and the total is about one part in 10,000 of the Sun's mass (a sum), which is where the figure above comes from.
 
-**Why the field is a spiral.** The wind drags the Sun's magnetic field out with it. The Sun turns once in about 27 days as seen from the Earth, so the field is wound into a spiral, like the jets of water from a spinning garden sprinkler. Each drop of the sprinkler's water flies straight outwards, and yet the pattern is a spiral. By the Earth's distance the field lies at about 45 degrees to the line from the Sun. Fast particles from solar storms follow these curved lines, which is why a storm on the western side of the Sun's face is the one most likely to reach us.
+**Why the field is a spiral.** The wind drags the Sun's magnetic field out with it. The Sun turns once in about 27 days as seen from the Earth, so the field is wound into a spiral, like the jets of water from a spinning garden sprinkler.&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/solar-wind" aria-label="Source: NOAA Space Weather Prediction Center, Solar wind"></a> Each drop of the sprinkler's water flies straight outwards, and yet the pattern is a spiral. By the Earth's distance the field lies at about 45 degrees to the line from the Sun. Fast particles from solar storms follow these curved lines, which is why a storm on the western side of the Sun's face is the one most likely to reach us.
 
-**The bubble breathes.** Before each Voyager reached the outer edge, it crossed the inner boundary where the wind slows abruptly. Voyager 1 crossed it in December 2004 at 94 times the Earth's distance. Voyager 2, leaving in a different direction, crossed it in 2007 at 84 times. The boundary is not a fixed sphere. It moves in and out as the Sun's wind strengthens and weakens over the eleven-year cycle, and it seems to be pushed in on one side.
+**The bubble breathes.** Before each Voyager reached the outer edge, it crossed the inner boundary where the wind slows abruptly. Voyager 1 crossed it in December 2004 at 94 times the Earth's distance. Voyager 2, leaving in a different direction, crossed it in 2007 at 84 times.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/interstellar-mission" aria-label="Source: NASA, Voyager Interstellar Mission"></a> The boundary is not a fixed sphere. It moves in and out as the Sun's wind strengthens and weakens over the eleven-year cycle, and it seems to be pushed in on one side.
 
-**The cycle shows up on the ground.** Detectors on the Earth have counted cosmic rays since the 1950s. The count goes down when the Sun is active and up when it is quiet, a few months behind the sunspots. The active Sun blows a stronger, more tangled wind, and fewer cosmic rays get through it. Outside the bubble, Voyager 1 found the cosmic rays markedly more plentiful than they are near the Earth.
+**The cycle shows up on the ground.** Detectors on the Earth have counted cosmic rays since the 1950s. The count goes down when the Sun is active and up when it is quiet, a few months behind the sunspots.&#8288;<a class="src" href="https://arxiv.org/abs/1707.06916" aria-label="Source: N. Tomassetti and others, Evidence for a time lag in solar modulation of galactic cosmic rays"></a> The active Sun blows a stronger, more tangled wind, and fewer cosmic rays get through it. Outside the bubble, Voyager 1 found the cosmic rays markedly more plentiful than they are near the Earth.
 
-**The Sun is moving too.** The Sun is travelling through the thin gas between the stars at about 26 km a second. So the bubble is squashed on the side facing forwards and may be drawn out behind. Other stars have been seen to do the same thing: where a star with a strong wind moves through a gas cloud, telescopes show a curved bow of glowing gas ahead of it.
+**The Sun is moving too.** The Sun is travelling through the thin gas between the stars at about 26 km a second.&#8288;<a class="src" href="https://arxiv.org/abs/2201.05463" aria-label="Source: Swaczyna and others, Very Local Interstellar Medium Revealed by Complete Solar Cycle of Interstellar Neutral Helium Observations with IBEX"></a> So the bubble is squashed on the side facing forwards and may be drawn out behind. Other stars have been seen to do the same thing: where a star with a strong wind moves through a gas cloud, telescopes show a curved bow of glowing gas ahead of it.
 
 **Common mistakes.**
 

@@ -28,7 +28,7 @@ questions:
     a: "No. Moons such as Europa and Enceladus have seas under ice, kept liquid by heat from being squeezed by their giant planets."
     why: "Tidal squeezing, not starlight, can warm an ocean, so seas under ice can exist far outside a zone that counts only starlight."
 ---
-**Where the edges come from.** Nobody has measured a habitable zone. The edges are worked out with a model of a planet's air. At the inner edge, so much water evaporates that it climbs to the top of the air, where sunlight breaks it up and the hydrogen leaks away to space. Over time the planet loses its seas. At the outer edge, even the thickest blanket of carbon dioxide can no longer keep the ground above freezing. The estimate used in this lesson was published in 2013 and puts those two edges at 0.99 and 1.70 times the Earth's distance for the Sun.
+**Where the edges come from.** Nobody has measured a habitable zone. The edges are worked out with a model of a planet's air. At the inner edge, so much water evaporates that it climbs to the top of the air, where sunlight breaks it up and the hydrogen leaks away to space. Over time the planet loses its seas. At the outer edge, even the thickest blanket of carbon dioxide can no longer keep the ground above freezing. The estimate used in this lesson was published in 2013 and puts those two edges at 0.99 and 1.70 times the Earth's distance for the Sun.&#8288;<a class="src" href="https://arxiv.org/abs/1301.6674" aria-label="Source: Kopparapu and others 2013, Habitable zones around main-sequence stars: new estimates"></a>
 
 | | Distance from the Sun (Earth = 1) | In the zone? | Average at the ground |
 |---|---|---|---|
@@ -59,17 +59,22 @@ questions:
 | Proxima Centauri | 0.0016 | 0.04 to 0.07 |
 | TRAPPIST-1 | 0.0006 | 0.024 to 0.040 |
 
+<figure class="photo">
+  <img src="/img/learn/charts/habitable-zones.svg" alt="Four stars and the band round each where water could stay liquid, on a scale where each line is ten times further out. Sirius has the widest, far out. The Sun has one that holds the Earth and Mars. Proxima Centauri and TRAPPIST-1 have thin bands very close in." width="800" height="760" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> The bands in the table. Each grid line is ten times further from the star than the one before. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 These are sums from each star's measured output, and they are rough, because the colour of the star's light shifts the edges as well. A dim red star shines mostly in infrared, which a planet soaks up more readily, so its real zone reaches somewhat further out than the simple sum says. The fuller reckoning puts three of TRAPPIST-1's planets in the zone. The sums still show the main thing. Round a dim red star the zone is tiny and close in. Proxima's planet b, at 0.0485 of the Earth's distance, has a year of 11.2 days and lies inside the zone. Mercury, by comparison, is at 0.39.
 
-**The idea has a history.** The astrophysicist Su-Shu Huang worked out the modern idea in a series of papers in the 1950s and 1960s. The nickname "Goldilocks zone" came later, from the story of the porridge that was neither too hot nor too cold.
+**The idea has a history.** The astrophysicist Su-Shu Huang worked out the modern idea in a series of papers in the 1950s and 1960s.&#8288;<a class="src" href="https://ntrs.nasa.gov/citations/19980227746" aria-label="Source: Huang, Limiting sizes of the habitable planets (NASA Technical Note D-499, 1960)"></a> The nickname "Goldilocks zone" came later, from the story of the porridge that was neither too hot nor too cold.
 
-**The zone moves.** When the Earth was young the Sun gave out only about 70 per cent of the light it does now. By the simple reckoning the whole Earth should have been frozen, yet rocks from that time show that there was liquid water. The likeliest answer is a stronger greenhouse effect in the early air, though the details are still argued over. It is called the faint young Sun problem.
+**The zone moves.** When the Earth was young the Sun gave out only about 70 per cent of the light it does now. By the simple reckoning the whole Earth should have been frozen, yet rocks from that time show that there was liquid water. The likeliest answer is a stronger greenhouse effect in the early air, though the details are still argued over. It is called the faint young Sun problem.&#8288;<a class="src" href="https://arxiv.org/abs/1204.4449" aria-label="Source: Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)"></a>
 
 The Sun is still brightening, by about one per cent every hundred million years. The inner edge of the zone is creeping outwards towards us. In something like a billion years the Earth will be too close, and its seas will begin to be lost in the way described above.
 
 **Venus and Mars as warnings.** Mars has dry river valleys and the beds of old lakes, so it once had running water, and it lies inside the zone now. Venus may have had seas when the Sun was fainter. Both show that being in the zone is neither enough nor permanent.
 
-**How common are such planets?** In 2014 the Kepler space telescope found Kepler-186f, the first planet close to the Earth's size in the habitable zone of another star. A study of all of Kepler's results, published in 2020, estimated that about half of the stars like the Sun could have a rocky planet in the zone. With so many stars in the Galaxy, that would mean hundreds of millions of such planets, though the margin on the estimate is wide.
+**How common are such planets?** In 2014 the Kepler space telescope found Kepler-186f, the first planet close to the Earth's size in the habitable zone of another star. A study of all of Kepler's results, published in 2020, estimated that about half of the stars like the Sun could have a rocky planet in the zone.&#8288;<a class="src" href="https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" aria-label="Source: NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)"></a> With so many stars in the Galaxy, that would mean hundreds of millions of such planets, though the margin on the estimate is wide.
 
 **Checking a real one.** The zone only says where to look. Whether a planet there has air at all has to be measured. In 2023 the Webb telescope took the temperature of the two innermost planets of TRAPPIST-1, which lie just inside the zone's inner edge, by catching their faint heat. Both turned out to be about as hot as bare rock would be, which means they have little or no air to spread the heat round. The planets further out, inside the zone, are harder to measure and are being watched now.
 

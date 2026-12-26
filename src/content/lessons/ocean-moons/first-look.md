@@ -37,7 +37,7 @@ At Saturn, the small moon Enceladus gives its ocean away. Jets of water vapour a
 
 <figure class="photo">
   <img src="/img/learn/enceladus-jets-cassini.jpg" alt="The dark edge of a moon with thin bright jets spraying up from it into black space." width="1100" height="680" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The jets of Enceladus, lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, two pictures joined.</b> The jets of Enceladus, lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
 </figure>
 
 Where there is liquid water there might be life, so these moons are some of the most interesting places we know.

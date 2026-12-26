@@ -7,6 +7,11 @@ sources:
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
   - { label: "ESO, First confirmed image of a newborn planet caught with the VLT (2018)", url: "https://www.eso.org/public/news/eso1821/" }
+  - { label: "Fulton and others, A gap in the radius distribution of small planets (2017)", url: "https://arxiv.org/abs/1703.10375" }
+  - { label: "Demory and others, A map of the super-Earth 55 Cancri e (2016)", url: "https://arxiv.org/abs/1604.05725" }
+  - { label: "Mercier and others, Revisiting the Spitzer phase curve of 55 Cancri e (2022)", url: "https://arxiv.org/abs/2209.02090" }
+  - { label: "Hu and others, A secondary atmosphere on 55 Cancri e (2024)", url: "https://arxiv.org/abs/2405.04744" }
+  - { label: "Patel and others, Webb and the changing day side of 55 Cancri e (2024)", url: "https://arxiv.org/abs/2407.12898" }
 questions:
   - kind: recall
     q: "What does NASA mean by a super-Earth?"
@@ -27,9 +32,9 @@ Both scales are stretched so that each step is ten times the one before. Without
 
 | Kind | What NASA means by it |
 |---|---|
-| Gas giant | As big as Saturn or Jupiter, or much bigger. Mostly hydrogen and helium |
+| Gas giant | As big as Saturn or Jupiter, or much bigger. Mostly hydrogen and helium&#8288;<a class="src" href="https://science.nasa.gov/exoplanets/planet-types/" aria-label="Source: NASA, Exoplanet types"></a> |
 | Neptune-like | About the size of Neptune or Uranus |
-| Super-Earth | Bigger than the Earth and smaller than Neptune, up to about 10 times the Earth's mass. The name is about size only. It does not mean the planet is like the Earth |
+| Super-Earth | Bigger than the Earth and smaller than Neptune, up to about 10 times the Earth's mass. The name is about size only. It does not mean the planet is like the Earth&#8288;<a class="src" href="https://science.nasa.gov/exoplanets/super-earth/" aria-label="Source: NASA, Super-Earths"></a> |
 | Terrestrial | The size of the Earth or smaller |
 
 <figure class="photo">
@@ -51,13 +56,13 @@ Both scales are stretched so that each step is ten times the one before. Without
 
 **Why the chart is lopsided.** About 99 in every 100 of these planets were found by watching for a star to dim as a planet crosses in front of it, because that is what gives a planet's width. That way favours big planets on tight orbits. A planet with a ten-year orbit has to be watched for ten years just to see it come round once. So the empty right-hand side of the chart mostly shows what has not been looked for long enough yet.
 
-**The first hot Jupiter** was 51 Pegasi b, about 50 light years away, found in 1995. It was the first planet found round a star like the Sun. Some hot Jupiters go round in as little as 18 hours. One idea is that they form far out, where there is ice to build with, and drift inward while the star still has its disc of gas. Another is that the pull of other planets throws them in later. Both may happen.
+**The first hot Jupiter** was 51 Pegasi b, about 50 light years away, found in 1995. It was the first planet found round a star like the Sun.&#8288;<a class="src" href="https://science.nasa.gov/exoplanets/gas-giant/" aria-label="Source: NASA, Gas giants and hot Jupiters"></a> Some hot Jupiters go round in as little as 18 hours.&#8288;<a class="src" href="https://science.nasa.gov/exoplanets/gas-giant/" aria-label="Source: NASA, Gas giants and hot Jupiters"></a> One idea is that they form far out, where there is ice to build with, and drift inward while the star still has its disc of gas. Another is that the pull of other planets throws them in later. Both may happen.
 
-**A gap in the sizes.** Planets between about 1.5 and 2 times the width of the Earth are rarer than those a little smaller or a little larger. It was found in the data from the Kepler space telescope and is sometimes called the radius valley.
+**A gap in the sizes.** Planets between about 1.5 and 2 times the width of the Earth are rarer than those a little smaller or a little larger. It was found in the data from the Kepler space telescope and is sometimes called the radius valley.&#8288;<a class="src" href="https://arxiv.org/abs/1703.10375" aria-label="Source: Fulton and others, A gap in the radius distribution of small planets (2017)"></a>
 
-**55 Cancri e.** The hottest part of its day side is at nearly 2,700 kelvin (about 2,400 °C) and the night side at about 1,400 kelvin, from 80 hours of watching by the Spitzer Space Telescope. Flowing lava is one explanation that has been offered for the way its heat is spread. Nobody has seen its surface.
+**55 Cancri e.** How hot this world is has been argued over. In 2016, 80 hours of watching by the Spitzer Space Telescope put the hottest part of the day side at nearly 2,700 kelvin (about 2,400 °C) and the night side at about 1,400 kelvin.&#8288;<a class="src" href="https://arxiv.org/abs/1604.05725" aria-label="Source: Demory and others, A map of the super-Earth 55 Cancri e (2016)"></a> In 2022 a second reading of the same data gave a day side of about 3,770 kelvin (about 3,500 °C).&#8288;<a class="src" href="https://arxiv.org/abs/2209.02090" aria-label="Source: Mercier and others, Revisiting the Spitzer phase curve of 55 Cancri e (2022)"></a> The Webb telescope has looked since. One measurement, published in 2024, gave about 1,800 kelvin (about 1,500 °C).&#8288;<a class="src" href="https://arxiv.org/abs/2405.04744" aria-label="Source: Hu and others, A secondary atmosphere on 55 Cancri e (2024)"></a> Another found the day side changing from one visit to the next, from about 900 to 2,300 kelvin.&#8288;<a class="src" href="https://arxiv.org/abs/2407.12898" aria-label="Source: Patel and others, Webb and the changing day side of 55 Cancri e (2024)"></a> These looks were not all taken in the same infrared colours, which may be part of the story. Molten rock and a thick atmosphere have both been suggested. Nobody has seen its surface.
 
-**The picture of a planet forming.** The star is PDS 70. The planet, PDS 70b, is about 3 billion km from it, roughly as far as Uranus is from the Sun, and is at about 1,000 °C. The picture was taken in infrared light by the SPHERE instrument on the Very Large Telescope in Chile and published in 2018. It was the first clear picture of a planet caught while still forming.
+**The picture of a planet forming.** The star is PDS 70. The planet, PDS 70b, is about 3 billion km from it, roughly as far as Uranus is from the Sun, and is at about 1,000 °C.&#8288;<a class="src" href="https://www.eso.org/public/news/eso1821/" aria-label="Source: ESO, first confirmed image of a newborn planet"></a> The picture was taken in infrared light by the SPHERE instrument on the Very Large Telescope in Chile and published in 2018. It was the first clear picture of a planet caught while still forming.&#8288;<a class="src" href="https://www.eso.org/public/news/eso1821/" aria-label="Source: ESO, first confirmed image of a newborn planet"></a>
 
 
 <figure class="photo">

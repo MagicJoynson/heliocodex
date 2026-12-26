@@ -337,9 +337,11 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
     },
     /**
      * The way from where you are to a planet of this system: in past the star, close enough for it to fill part of the
-     * view, then away to the planet, settling `dist` from it on the side `out`.
+     * view, then away to the planet, settling `dist` from it on the side `out`. Set out from another system and it is all one
+     * flight (`far`): in across the light years, slowing among the planets so the family is seen going by. `far.solid` is the
+     * world being left, so the way out goes round it.
      */
-    route(id: string, from: V3, out: V3, dist: number, jd: () => number) {
+    route(id: string, from: V3, out: V3, dist: number, jd: () => number, far?: { solid?: { c: V3; r: number } }) {
       going = id; // the world you are flying to is never smaller than a few pixels, so the way there is not empty sky
       const { s, i } = ref(id)!;
       const R = s.f.star.radiusSun * SUN_R, S = s.centre;
@@ -347,7 +349,9 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
       const a0 = sub(from, S), r0 = len(a0), d0 = norm(a0);
       // a point just past the star from the planet, a little to one side: from there both lie ahead
       const beside = norm(cross(s.n, u));
-      const toN = sub(scale(beside, R * 5), scale(u, R * 8)), rN = len(toN), nearer = norm(toN);
+      // (a pulsar is ten kilometres across: from another system the run in still ends out among its orbits)
+      const Rn = far ? Math.max(R, Math.max(...s.f.planets.map((p) => p.aAu * AU)) / 400) : R;
+      const toN = sub(scale(beside, Rn * 5), scale(u, Rn * 8)), rN = len(toN), nearer = norm(toN);
       const N = add(S, toN);
       const turn = (p: V3, q: V3, k: number): V3 => {
         const c = Math.max(-1, Math.min(1, dot(p, q))), th = Math.acos(c);
@@ -380,10 +384,53 @@ export function createPlanetSystems(o: { scene: THREE.Scene; sharp: boolean; sti
         const lift = add(rel, scale(s.n, (2 * b.m - d) * 0.6));
         return add(c, scale(norm(lift), b.m + (d * d) / (4 * b.m)));
       }, p);
-      const SPLIT = 0.45;
+      let across: ((t: number) => { p: V3; look: V3 }) | null = null, secs = 9, SPLIT = 0.45;
+      if (far && r0 > rN * 100) {
+        // the way is measured by powers of ten at both ends (as other journeys are): u runs from setting out to beside the
+        // star, and what is left to go there is (r0 + h) / (1 + e^u)
+        const solid = far.solid, h = Math.max(1e5, Math.min(solid ? len(sub(from, solid.c)) : r0 / 4, r0 / 4));
+        const u0 = Math.log(h / r0), u1 = Math.log((r0 - rN + h) / rN);
+        const reach = Math.max(...s.f.planets.map((p) => p.aAu * AU));
+        const uMid = Math.log((r0 + h) / Math.min(reach * 2.5, r0 / 8) - 1); // where the orbits begin to open
+        // fast across the gap, then a slow run in among the planets, then easing off beside the star
+        const SLOW = 1.3, T = 6 + Math.max(2.5, (u1 - uMid) / SLOW) + 0.4;
+        const fast = (t: number) => THREE.MathUtils.smoothstep(t, 0, 1.4) * (1 - THREE.MathUtils.smoothstep(t, 4, 6.4));
+        const slow = (t: number) => THREE.MathUtils.smoothstep(t, 4, 6.4) * (1 - 0.9 * THREE.MathUtils.smoothstep(t, T - 1.2, T));
+        const N_ = 400, dt = T / N_;
+        let a = 0, b = 0;
+        for (let k = 0; k < N_; k++) { a += fast((k + 0.5) * dt) * dt; b += slow((k + 0.5) * dt) * dt; }
+        const vFast = Math.max(0, (u1 - u0 - SLOW * b) / a);
+        const gone = [u0];
+        for (let k = 0; k < N_; k++) gone.push(gone[k] + (vFast * fast((k + 0.5) * dt) + SLOW * slow((k + 0.5) * dt)) * dt);
+        const scaleTo = (u1 - u0) / (gone[N_] - u0);
+        const above = norm(add(scale(s.n, dot(s.n, d0) < 0 ? -0.55 : 0.55), scale(d0, 0.84)));
+        // a push to one side, so that the way out never goes through the world being left
+        let bow: { n: V3; by: number; at: number } | null = null;
+        if (solid) {
+          const way = scale(d0, -1), rel = sub(solid.c, from), at = dot(rel, way), side = sub(scale(way, at), rel), miss = len(side);
+          if (at > 0 && miss < solid.r * 1.2) bow = { n: miss > solid.r * 1e-3 ? scale(side, 1 / miss) : norm(cross(way, [0, 1, 0])), by: solid.r * 1.4 - miss, at: Math.max(at, solid.r * 0.3) };
+        }
+        secs = T + 4.6;
+        SPLIT = T / secs;
+        across = (t) => {
+          const x = Math.min(1, t / SPLIT) * N_, k = Math.min(N_ - 1, Math.floor(x));
+          const u = u0 + (gone[k] + (gone[k + 1] - gone[k]) * (x - k) - u0) * scaleTo;
+          const left = (r0 + h) / (1 + Math.exp(u));
+          // in from above the orbits, so that they open out as rings with a world on each, then down past the star. The turns
+          // go by the clock, so that they are never hurried where the orbits are small
+          const at = t * secs, high = round(d0, above, THREE.MathUtils.smoothstep(at, 0.8, 5.5));
+          let p = add(S, scale(round(high, nearer, THREE.MathUtils.smoothstep(at, T - 3.6, T)), left));
+          if (bow) { const g = ((r0 - left) / bow.at) ** 2; if (g < 40) p = add(p, scale(bow.n, bow.by * g * Math.exp(1 - g))); }
+          p = clear(p);
+          return { p, look: ahead(p, THREE.MathUtils.smoothstep(u, uMid - 1, u1)) };
+        };
+      }
       return {
-        secs: 9,
+        secs,
+        /** this way crosses the gap between stars: it heads for its end, so the distance left can be told */
+        far: !!across,
         at(t: number): { p: V3; look: V3 } {
+          if (t < SPLIT && across) return across(t);
           if (t < SPLIT) {
             const e = THREE.MathUtils.smoothstep(t, 0, SPLIT);
             const p = clear(add(S, scale(round(d0, nearer, e), Math.exp(Math.log(r0) + Math.log(rN / r0) * e))));

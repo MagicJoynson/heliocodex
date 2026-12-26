@@ -261,6 +261,8 @@ function discAxes(ra: number, dec: number, paDeg: number, inclDeg: number): [V3,
 export interface DeepView {
   /** no constellation figures or their names: a pull straight out is not a look at the night sky */
   pulling?: boolean;
+  /** 0 to 1: on a trip the figures and the marks of planet hosts stand aside, so that only real things go by */
+  hush?: number;
   /** strips of the screen something else has written on (the pull back's ring names): no name is put across one */
   keep?: { left: number; right: number; top: number; bottom: number }[];
   /** the camera, metres from the Sun */
@@ -403,6 +405,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const upTo = (k: keyof typeof landed) => (landed[k] ? smooth(0, 1000, performance.now() - landed[k]) : 0);
   let stars: THREE.Sprite | null = null;
   let starNames: { i: number; name: string; p: V3; M: number }[] = [];
+  // only the best-known stars come with their names; the whole list of names is fetched when another is flown to
+  let otherNames: Map<number, string> | null = null, namesAsked: Promise<void> | null = null;
+  const allNames = () => (namesAsked ??= fetch('/data/deep/stars-meta.json').then((r) => r.json()).then((j: { stars: [number, string, string, number, number, string][] }) => {
+    // (as the search shows them: the proper name, else the Bayer name without its pair's number, else the Henry Draper number)
+    otherNames = new Map(j.stars.filter((r) => r[1] || r[2] || r[4]).map((r) => [r[0], r[1] || r[2]?.replace(/-\d+(?= )/, '') || `HD ${r[4]}`]));
+  }).catch(() => { namesAsked = null; }));
   let starF: Float32Array | null = null;
   const ready: Promise<unknown>[] = [];
   // nothing beyond the Solar System is fetched until the page asks (when you go in), so the first view
@@ -1145,7 +1153,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       if (to) {
         // once the name has a side it stays on it
         const sides = SLOTS.map((_, i) => i).filter((i) => tripSlot < 0 || (SLOTS[i][0] < 0) === (SLOTS[tripSlot][0] < 0));
-        if (put(to, tripSlot < 0 ? sides : [tripSlot, ...sides])) tripSlot = slotOf.get(to.e.text)!;
+        // (but where the trip card has grown over that side, the other is better than no name)
+        if (put(to, tripSlot < 0 ? sides : [tripSlot, ...sides]) || put(to, SLOTS.map((_, i) => i))) tripSlot = slotOf.get(to.e.text)!;
       }
       // and no name near where we are going, or once its globe has taken over the view: it would be read as that world's
       if (to || !at) for (const it of list) if (it !== to && (!at || Math.hypot(at[0] - it.p[0], at[1] - it.p[1]) > 90) && list.every((o) => o === it || Math.hypot(o.p[0] - it.p[0], o.p[1] - it.p[1]) > 90)) put(it, [0]);
@@ -1272,6 +1281,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     figGain.value *= 1 - Math.min(1, oortGain.value);
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
     if (view.discs?.length || view.pulling) figGain.value = 0;
+    figGain.value *= 1 - (view.hush ?? 0);
     if (figures) figures.visible = figGain.value > 0.002;
     if (view.pulling) {
       // one unbroken pull back (pull-back.ts) shows the same things differently, so that nothing misleads or burns out:
@@ -1329,6 +1339,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       const r = 92_000 / 206_264.806;
       tag('The Oort cloud', [c0[0] + side[0] * r, c0[1] + side[1] * r, c0[2] + side[2] * r], oortGain.value * smooth(0.3, 0.7, dS), view, 'belt');
     }
+    const tripStar = view.trip?.startsWith('star:') ? Number(view.trip.slice(5)) : -1; // named with the worlds, above
     // the Sun's neighbours by name, faint or not, while you are among them
     const neighbours = smooth(0.3, 1.5, dS) * (1 - smooth(60, 150, dS));
     const reach = Math.max(4, dS * 0.9);
@@ -1336,7 +1347,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const crowded = !!view.quiet && (view.widthPx <= 600 || view.heightPx <= 500);
     if (neighbours > 0.01 && starNames.length && !crowded) {
       const near = starNames.filter((s) => len(s.p) < reach).sort((a, b) => len(a.p) - len(b.p)).slice(0, 14);
-      for (const s of near) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, rel(s.p), neighbours, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
+      for (const s of near) if (s.i !== hidden.value && s.i !== tripStar && !view.skip?.includes(s.i)) tag(s.name, rel(s.p), neighbours, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // otherwise the brightest named stars, once you are out among them
     const starsOn = smooth(0.02, 0.2, dS) * (1 - smooth(3000, 8000, dS)) * (1 - neighbours);
@@ -1349,10 +1360,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         if (m < 2.2 && s.i !== hidden.value) scored.push({ name: s.name, d: r, p: s.p, m, i: s.i });
       }
       scored.sort((a, b) => a.m - b.m);
-      for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
+      for (const s of scored.slice(0, 12)) if (s.i !== hidden.value && s.i !== tripStar && !view.skip?.includes(s.i)) tag(s.name, s.d, starsOn * (1 - smooth(0.5, 2.2, s.m)) + 0.25 * starsOn, view, view.planets?.(s.p) ? 'host' : 'star', `star:${s.i}`);
     }
     // the constellations' names, while the figures still look like themselves
-    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS)) * (1 - Math.min(1, oortGain.value));
+    const figOn = view.discs?.length || view.pulling ? 0 : smooth(150 * AUpc, 2000 * AUpc, dS) * (1 - smooth(1, 4, dS)) * (1 - Math.min(1, oortGain.value)) * (1 - (view.hush ?? 0));
     if (figOn > 0.02 && figNames.length) {
       for (const fg of figNames) {
         let x = 0, y = 0, z = 0;
@@ -1446,7 +1457,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);
-  return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name, starIndex: (name: string) => starNames.find((s) => s.name === name)?.i ?? -1, load: () => open() };
+  return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name ?? otherNames?.get(i), allNames, namesHere: () => !!otherNames, starIndex: (name: string) => starNames.find((s) => s.name === name)?.i ?? -1, load: () => open() };
 }
 
 function smooth(a: number, b: number, x: number) {

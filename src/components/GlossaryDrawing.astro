@@ -1,0 +1,310 @@
+---
+// A small moving drawing for a glossary word that a photograph cannot show. Motion is the meaning, so it can be paused,
+// and a reader who has asked for less motion gets a still that says the same thing. Styles stay inline, off the shared sheet.
+interface Props { id: string }
+const { id } = Astro.props;
+export const DRAWN: Record<string, { label: string; says: string }> = {
+  parallax: {
+    label: 'The Earth moves from one side of the Sun to the other, and a near star seems to shift against far stars.',
+    says: 'As the Earth goes round the Sun, a near star seems to move against the stars far behind it. The smaller the shift, the farther away the star is. The figure quoted for a star, its parallax, is half of the whole swing drawn here from January to July. Not to scale.',
+  },
+  barycentre: {
+    label: 'A large body and a small one circle the same point, which lies close to the large one.',
+    says: 'Neither body circles the other. Both go round their shared balance point, marked with a cross, and the heavier one stays much closer to it. Not to scale.',
+  },
+  redshift: {
+    label: 'Hydrogen’s four dark lines in the light from a distant galaxy sit at longer, redder wavelengths than the same lines measured at rest, and the red line has moved furthest.',
+    says: 'Hydrogen leaves dark lines at 410, 434, 486 and 656 nanometres. In light from a distant galaxy each turns up at a longer wavelength, because the light has been stretched on the way. All are stretched by the same factor, here one tenth, so the red line moves furthest.',
+  },
+  ellipse: {
+    label: 'A body goes round an oval orbit with the Sun at one of its two foci, faster when near. Below, three orbit shapes: eccentricity 0 is a circle, 0.5 an oval, 0.9 long and thin.',
+    says: 'The Sun sits at one focus of the ellipse, not in the middle, and the other focus is empty. The body moves fastest when it is nearest. Eccentricity says how stretched the shape is: 0 is a circle, and the nearer to 1 the longer and thinner. Not to scale.',
+  },
+  opposition: {
+    label: 'The Sun, the Earth and an outer planet in one line. At opposition the Earth is between the planet and the Sun. At conjunction the planet is beyond the Sun.',
+    says: 'For a planet farther out than the Earth. At opposition it is on the far side of the Earth from the Sun, so it is up all night and near its closest. At conjunction it is on the far side of the Sun, lost in the glare. Mercury and Venus, closer to the Sun than we are, are never at opposition. Not to scale.',
+  },
+  'tidal-locking': {
+    label: 'Two moons going round planets. The first turns once each orbit, so its marked side always faces its planet. The second does not turn, so the planet sees every side.',
+    says: 'A tidally locked moon turns once for each orbit, so the same side (marked) always faces its planet. A moon that did not turn at all would show the planet every side in turn. Not to scale.',
+  },
+  retrograde: {
+    label: 'Three bodies go round one way and a fourth goes round the other way.',
+    says: 'Most things in a system go round the same way, called prograde. One that goes the opposite way is retrograde. The word is also used when a planet such as Mars seems to loop backwards in our sky for some weeks, as the Earth overtakes it. Not to scale.',
+  },
+  'roche-limit': {
+    label: 'A moon drifts towards a planet. Once inside a dashed circle, the Roche limit, it comes apart and its pieces spread round into a ring.',
+    says: 'Outside the Roche limit, a moon held together by its own gravity survives. Inside it, the planet pulls the near side so much harder than the far side that the moon comes apart, and the pieces spread into a ring. Not to scale.',
+  },
+  'inverse-square-law': {
+    label: 'Light from one source crosses one square at one step away, four squares at two steps and nine squares at three.',
+    says: 'The same light is spread over four times the area at twice the distance, and nine times the area at three times the distance. So each square gets a quarter as much, then a ninth.',
+  },
+  'transfer-orbit': {
+    label: 'A spacecraft leaves the Earth on half an oval path and meets Mars on the other side of the Sun.',
+    says: 'A craft leaves the Earth on half an ellipse that just touches the orbit of Mars, and coasts. It sets off when Mars is the right way ahead, so that both reach the meeting point together, about 259 days later. Sizes not to scale.',
+  },
+  resonance: {
+    label: 'Three moons circle Jupiter. The inner one goes round four times and the middle one twice while the outer one goes round once.',
+    says: 'While Ganymede goes round Jupiter once, Europa goes round twice and Io four times. So they pass each other at the same places again and again, and each tug adds to the last. Sizes and distances not to scale.',
+  },
+};
+const key = ({ eccentricity: 'ellipse', conjunction: 'opposition' } as Record<string, string>)[id] ?? id;
+const d = DRAWN[key];
+const moves = !['opposition', 'inverse-square-law'].includes(key);
+
+// Orbits drawn with the right speeds: Kepler's equation solved at equal steps of time, and written out as keyframes.
+const eccentric = (M: number, e: number) => { let E = M; for (let i = 0; i < 30; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E)); return E; };
+const frames = (name: string, at: (t: number) => [number, number]) =>
+  `@keyframes ${name}{${Array.from({ length: 41 }, (_, i) => { const [x, y] = at(i / 40); return `${i * 2.5}%{transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)}`; }).join('')}}`;
+// ellipse: a = 90, e = 0.6, the Sun at the right-hand focus (234, 84)
+const onEllipse = (t: number): [number, number] => { const E = eccentric(2 * Math.PI * t, 0.6); return [180 + 90 * Math.cos(E), 84 - 72 * Math.sin(E)]; };
+// transfer: the Earth at 1, Mars at 1.524; half an ellipse of a = 1.262 in 259 days, the Sun at (180, 128), 62 px to the Earth's orbit
+const AU = 62, a = 1.262, e = 1 - 1 / a;
+const craft = (t: number): [number, number] => { const E = eccentric(Math.PI * Math.min(t / 0.85, 1), e); return [180 + AU * a * (Math.cos(E) - e), 128 - AU * a * Math.sqrt(1 - e * e) * Math.sin(E)]; };
+const round = (r: number, from: number, sweep: number) => (t: number): [number, number] => { const th = ((from + sweep * Math.min(t / 0.85, 1)) * Math.PI) / 180; return [180 + r * Math.cos(th), 128 - r * Math.sin(th)]; };
+const earth = round(AU, 0, (360 * 259) / 365.25), mars = round(AU * 1.524, 180 - (360 * 259) / 687, (360 * 259) / 687);
+const orbits = key === 'ellipse' ? frames('gd-ell', onEllipse)
+  : key === 'transfer-orbit' ? frames('gd-craft', craft) + frames('gd-mars', mars) + frames('gd-earthward', earth) : '';
+const px = ([x, y]: [number, number]) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+const shape = (ecc: number) => ({ rx: 42, ry: 42 * Math.sqrt(1 - ecc * ecc) });
+const ROCK = [0, 18, 33, 47, 66, 79, 96, 110, 131, 148, 160, 177, 190, 214, 228, 241, 263, 279, 292, 311, 327, 344];
+// a corner (y down, z towards the reader) of a square n steps from the source at (20, 130); straight in n, so the rays are straight
+const face = (n: number, y: number, z: number) => `${(20 + n * (90 + 0.45 * z)).toFixed(1)} ${(130 + n * (y - 0.3 * z)).toFixed(1)}`;
+const BACK = [[24, 30], [58, 16], [97, 36], [131, 14], [228, 20], [262, 38], [301, 14], [338, 32], [46, 46], [316, 48]];
+// hydrogen's four visible lines, in nanometres, on an even scale from 390 to 750; a redshift of 0.1 multiplies each by 1.1
+const at = (nm: number) => 20 + ((nm - 390) / 360) * 320;
+const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - at(nm) }));
+---
+{d && (
+  <figure class="gd">
+    <svg viewBox={`0 0 360 ${({ redshift: 188, ellipse: 296, 'tidal-locking': 208, retrograde: 286, 'inverse-square-law': 290, 'transfer-orbit': 260, resonance: 282 } as Record<string, number>)[key] ?? 250}`} role="img" aria-label={d.label}>
+      {key === 'parallax' && (
+        <Fragment>
+          {BACK.map(([x, y]) => <circle class="gd-far" cx={x} cy={y} r="1.8" />)}
+          <text x="16" y="66" class="gd-dim">far stars</text>
+          <ellipse class="gd-path" cx="180" cy="198" rx="86" ry="14" />
+          <circle cx="180" cy="198" r="10" class="gd-sun" />
+          <path class="gd-ghost" d="M94 198 L241 30 M266 198 L119 30" />
+          {/* the line of sight turns about the near star: a skew about that point moves both its ends as the geometry does */}
+          <g class="gd-sight"><path class="gd-line" d="M180 198 L180 30" /></g>
+          <g class="gd-earth"><circle cx="180" cy="198" r="6" class="gd-blue" /></g>
+          <g class="gd-seen"><circle cx="180" cy="30" r="5" class="gd-mark" /></g>
+          <g class="gd-still">{[[94, 241], [266, 119]].map(([e, s]) => <Fragment><circle cx={e} cy="198" r="6" class="gd-blue" /><circle cx={s} cy="30" r="5" class="gd-mark" /></Fragment>)}</g>
+          <circle cx="180" cy="100" r="6" class="gd-near" />
+          <text x="196" y="105">near star</text>
+          <text x="94" y="234" text-anchor="middle">January</text>
+          <text x="266" y="234" text-anchor="middle">July</text>
+        </Fragment>
+      )}
+      {key === 'barycentre' && (
+        <Fragment>
+          <circle class="gd-path" cx="180" cy="115" r="28" />
+          <circle class="gd-path" cx="180" cy="115" r="105" />
+          <g class="gd-turn">
+            <circle cx="152" cy="115" r="21" class="gd-sun" />
+            <circle cx="285" cy="115" r="8" class="gd-blue" />
+          </g>
+          <path class="gd-cross" d="M173 108 L187 122 M187 108 L173 122" />
+          <text x="180" y="243" text-anchor="middle">× the barycentre</text>
+        </Fragment>
+      )}
+      {key === 'redshift' && (
+        <Fragment>
+          <defs><linearGradient id="gd-light"><stop offset="0" stop-color="#4a36a0" /><stop offset=".17" stop-color="#3552c4" /><stop offset=".28" stop-color="#2aa6b5" /><stop offset=".39" stop-color="#57a84a" /><stop offset=".53" stop-color="#d9c33c" /><stop offset=".61" stop-color="#d9772b" /><stop offset=".72" stop-color="#b8321f" /><stop offset="1" stop-color="#5e1a16" /></linearGradient></defs>
+          <text x="20" y="18">Hydrogen, measured at rest</text>
+          <rect x="20" y="28" width="320" height="42" fill="url(#gd-light)" />
+          {LINES.map((l) => <rect x={l.x - 2} y="28" width="4" height="42" class="gd-dark" />)}
+          <path class="gd-ghost" d={LINES.map((l) => `M${l.x} 70 V112`).join(' ')} />
+          <rect x="20" y="112" width="320" height="42" fill="url(#gd-light)" />
+          <g>{LINES.map((l) => <rect x={l.x - 2} y="112" width="4" height="42" class="gd-dark gd-slide" style={`--d:${l.d.toFixed(1)}px`} />)}</g>
+          <text x="180" y="176" text-anchor="middle">From a distant galaxy</text>
+          <text x="20" y="176" class="gd-dim">blue</text>
+          <text x="340" y="176" class="gd-dim" text-anchor="end">red</text>
+        </Fragment>
+      )}
+      {key === 'ellipse' && (
+        <Fragment>
+          <ellipse class="gd-path" style="stroke-dasharray:none" cx="180" cy="84" rx="90" ry="72" />
+          <circle cx="234" cy="84" r="9" class="gd-sun" />
+          <text x="234" y="108" text-anchor="middle">Sun</text>
+          <path class="gd-cross" d="M121 79 L131 89 M131 79 L121 89" />
+          <text x="146" y="66" text-anchor="middle" class="gd-dim">empty focus</text>
+          <circle r="6" class="gd-blue gd-run" style={`--at:${px(onEllipse(0.12))};animation:gd-ell 6s linear infinite`} />
+          {[0, 0.5, 0.9].map((ecc, i) => (
+            <Fragment>
+              <ellipse class="gd-line" cx={66 + i * 114} cy="204" rx={shape(ecc).rx} ry={shape(ecc).ry} />
+              <circle cx={66 + i * 114 + 42 * ecc} cy="204" r="3.5" class="gd-sun" />
+              <text x={66 + i * 114} y="264" text-anchor="middle">{ecc}</text>
+            </Fragment>
+          ))}
+          <text x="180" y="288" text-anchor="middle" class="gd-dim">eccentricity</text>
+        </Fragment>
+      )}
+      {key === 'opposition' && (
+        <Fragment>
+          <circle class="gd-path" cx="180" cy="120" r="46" />
+          <circle class="gd-path" cx="180" cy="120" r="94" />
+          <path class="gd-ghost" d="M86 120 H274" />
+          <circle cx="180" cy="120" r="11" class="gd-sun" />
+          <text x="180" y="146" text-anchor="middle">Sun</text>
+          <circle cx="226" cy="120" r="6" class="gd-blue" />
+          <text x="226" y="106" text-anchor="middle">Earth</text>
+          <circle cx="274" cy="120" r="7" class="gd-red" />
+          <circle cx="86" cy="120" r="7" class="gd-red" />
+          <text x="348" y="236" text-anchor="end">Opposition</text>
+          <path class="gd-ghost" d="M306 222 L277 130" />
+          <text x="12" y="236">Conjunction</text>
+          <path class="gd-ghost" d="M54 222 L83 130" />
+        </Fragment>
+      )}
+      {key === 'tidal-locking' && (
+        <Fragment>
+          {[0, 1].map((i) => {
+            const cx = 90 + i * 180;
+            return (
+              <Fragment>
+                <circle class="gd-path" cx={cx} cy="100" r="62" />
+                <circle cx={cx} cy="100" r="20" class="gd-planet" />
+                {i === 0 ? (
+                  <g class="gd-orbit" style="transform-origin:90px 100px"><circle cx="152" cy="100" r="13" class="gd-moon" /><circle cx="143" cy="100" r="4" class="gd-mark-fill" /></g>
+                ) : (
+                  <g class="gd-orbit" style="transform-origin:270px 100px"><g class="gd-unturn" style="transform-origin:332px 100px"><circle cx="332" cy="100" r="13" class="gd-moon" /><circle cx="323" cy="100" r="4" class="gd-mark-fill" /></g></g>
+                )}
+                <g class="gd-still">{[[0, -62], [-62, 0], [0, 62]].map(([dx, dy]) => <Fragment><circle cx={cx + dx} cy={100 + dy} r="13" class="gd-moon" /><circle cx={cx + dx + (i === 0 ? -dx * 9 / 62 : -9)} cy={100 + dy + (i === 0 ? -dy * 9 / 62 : 0)} r="4" class="gd-mark-fill" /></Fragment>)}</g>
+                <text x={cx} y="194" text-anchor="middle">{i === 0 ? 'Locked' : 'Not turning'}</text>
+              </Fragment>
+            );
+          })}
+        </Fragment>
+      )}
+      {key === 'retrograde' && (
+        <Fragment>
+          {[36, 62, 88, 114].map((r) => <circle class="gd-path" cx="180" cy="125" r={r} />)}
+          <circle cx="180" cy="125" r="12" class="gd-sun" />
+          {[[36, 40, 6], [62, 160, 9], [88, 285, 14]].map(([r, from, s]) => (
+            <g class="gd-orbit gd-ccw" style={`transform-origin:180px 125px;animation-duration:${s}s`}><g style={`transform:rotate(${from}deg);transform-origin:180px 125px`}><circle cx={180 + r} cy="125" r="6" class="gd-blue" /><path class="gd-head" d={`M${180 + r} 102 l-5 10 h10 z`} /></g></g>
+          ))}
+          <g class="gd-orbit gd-cw" style="transform-origin:180px 125px;animation-duration:12s"><circle cx="294" cy="125" r="7" class="gd-mark-fill" /><path class="gd-head gd-odd" d="M294 148 l-5 -10 h10 z" /></g>
+          <circle cx="14" cy="270" r="5" class="gd-blue" /><text x="26" y="275">prograde</text>
+          <circle cx="262" cy="270" r="6" class="gd-mark-fill" /><text x="274" y="275">retrograde</text>
+        </Fragment>
+      )}
+      {key === 'roche-limit' && (
+        <Fragment>
+          <circle cx="130" cy="130" r="36" class="gd-planet" />
+          <circle class="gd-limit" cx="130" cy="130" r="88" />
+          <text x="130" y="236" text-anchor="middle" class="gd-warm">Roche limit</text>
+          <g class="gd-fall"><circle cx="300" cy="130" r="14" class="gd-moon" /></g>
+          <g class="gd-ring">{ROCK.map((deg, i) => <circle cx={130 + (64 + (i % 3) * 5) * Math.cos((deg * Math.PI) / 180)} cy={130 + (64 + (i % 3) * 5) * Math.sin((deg * Math.PI) / 180)} r={2 + (i % 4) * 0.6} class="gd-moon" />)}</g>
+          <text x="300" y="164" text-anchor="middle" class="gd-fall-name">moon</text>
+        </Fragment>
+      )}
+      {key === 'inverse-square-law' && (
+        <Fragment>
+          <path class="gd-ghost" d={[[-1, -1], [-1, 1], [1, -1], [1, 1]].map(([y, z]) => `M20 130 L${face(3.25, y * 20, z * 20)}`).join(' ')} />
+          <circle cx="20" cy="130" r="9" class="gd-sun" />
+          {[1, 2, 3].map((n) => (
+            <Fragment>
+              {Array.from({ length: n * n }, (_, i) => {
+                const y = -20 * n + Math.floor(i / n) * 40, z = -20 * n + (i % n) * 40;
+                return <polygon class="gd-cell" style={`fill-opacity:${(0.9 / (n * n)).toFixed(2)}`} points={[[y, z], [y, z + 40], [y + 40, z + 40], [y + 40, z]].map(([py, pz]) => `${(20 + 90 * n + 0.45 * pz).toFixed(1)},${(130 + py - 0.3 * pz).toFixed(1)}`).join(' ')} />;
+              })}
+              <text x={20 + 90 * n} y="258" text-anchor="middle">{n} away</text>
+              <text x={20 + 90 * n} y="280" text-anchor="middle" class="gd-dim">{n * n} {n === 1 ? 'square' : 'squares'}</text>
+            </Fragment>
+          ))}
+        </Fragment>
+      )}
+      {key === 'transfer-orbit' && (
+        <Fragment>
+          <circle class="gd-path" cx="180" cy="128" r={AU} />
+          <circle class="gd-path" cx="180" cy="128" r={AU * 1.524} />
+          <path class="gd-line" d={`M${Array.from({ length: 41 }, (_, i) => craft((i / 40) * 0.85).map((v) => v.toFixed(1)).join(' ')).join(' L')}`} />
+          <circle cx="180" cy="128" r="10" class="gd-sun" />
+          <text x={180 + AU * 1.524 + 6} y="120">launch</text>
+          <text x={180 - AU * 1.524 - 6} y="120" text-anchor="end">arrival</text>
+          <g class="gd-still"><circle cx={mars(0)[0]} cy={mars(0)[1]} r="6" class="gd-mark" /><text x={mars(0)[0] + 10} y={mars(0)[1] - 6}>Mars at launch</text></g>
+          <circle r="6" class="gd-blue gd-run" style={`--at:${px(earth(0))};animation:gd-earthward 7s linear infinite`} />
+          <circle r="6" class="gd-red gd-run" style={`--at:${px(mars(0.85))};animation:gd-mars 7s linear infinite`} />
+          <path d="M-7 0 L0 -5 L7 0 L0 5 Z" class="gd-craft gd-run" style={`--at:${px(craft(0.4))};animation:gd-craft 7s linear infinite`} />
+          <circle cx="14" cy="246" r="5" class="gd-blue" /><text x="24" y="251">Earth</text>
+          <circle cx="86" cy="246" r="5" class="gd-red" /><text x="96" y="251">Mars</text>
+          <path d="M150 246 l7 -5 l7 5 l-7 5 Z" class="gd-craft" /><text x="170" y="251">spacecraft</text>
+        </Fragment>
+      )}
+      {key === 'resonance' && (
+        <Fragment>
+          {[46, 76, 116].map((r) => <circle class="gd-path" cx="180" cy="128" r={r} />)}
+          <circle cx="180" cy="128" r="22" class="gd-planet" />
+          {/* the three are never in one line: Ganymede starts a quarter turn from the other two */}
+          {[[46, 3, 0, 'Io'], [76, 6, 0, 'Europa'], [116, 12, 90, 'Ganymede']].map(([r, s, from, name]) => (
+            <g class="gd-orbit gd-ccw" style={`transform-origin:180px 128px;animation-duration:${s}s`}><g style={`transform:rotate(${-Number(from)}deg);transform-origin:180px 128px`}><circle cx={180 + Number(r)} cy="128" r="7" class={name === 'Io' ? 'gd-sun' : name === 'Europa' ? 'gd-blue' : 'gd-moon'} /></g></g>
+          ))}
+          <circle cx="40" cy="266" r="5" class="gd-sun" /><text x="50" y="271">Io</text>
+          <circle cx="112" cy="266" r="5" class="gd-blue" /><text x="122" y="271">Europa</text>
+          <circle cx="220" cy="266" r="5" class="gd-moon" /><text x="230" y="271">Ganymede</text>
+        </Fragment>
+      )}
+    </svg>
+    {moves && <label class="gd-pause"><input type="checkbox" /> Pause</label>}
+    <figcaption><b data-k="diagram">A diagram.</b> {d.says} <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+)}
+
+{d && orbits && <style is:inline set:html={orbits} />}
+
+<style is:inline>
+  .gd { margin: 1.6rem 0; max-width: 34rem; }
+  .gd svg { display: block; width: 100%; height: auto; background: #0c0e15; border-radius: 4px; }
+  .gd text { fill: #ebe6db; font: 400 15px Spectral, Georgia, serif; }
+  .gd .gd-dim { fill: #a9a59c; }
+  .gd figcaption { margin-top: .5rem; font-size: 1rem; line-height: 1.5; }
+  .gd-pause { display: inline-flex; gap: .45rem; align-items: center; min-height: 44px; font-size: 1rem; cursor: pointer; }
+  .gd-pause input { width: 1.1rem; height: 1.1rem; accent-color: #ffb347; }
+  .gd-still { display: none; }
+  .gd-far { fill: #cfd3dc; } .gd-near { fill: #ffe2ae; } .gd-sun { fill: #ffb347; } .gd-blue { fill: #7fb2ff; }
+  .gd-mark { fill: none; stroke: #ffb347; stroke-width: 2; }
+  .gd-path { fill: none; stroke: #ebe6db55; stroke-dasharray: 3 5; }
+  .gd-line { stroke: #ffb347; stroke-width: 1.5; fill: none; }
+  .gd-ghost { stroke: #ebe6db55; stroke-dasharray: 2 4; fill: none; }
+  .gd-cross { stroke: #ebe6db; stroke-width: 2; }
+  .gd-dark { fill: #07080d; }
+  .gd-planet { fill: #c9a06a; } .gd-moon { fill: #cfd3dc; } .gd-red { fill: #e07a55; } .gd-mark-fill { fill: #ff8a5c; } .gd-craft { fill: #ebe6db; }
+  .gd .gd-warm { fill: #ff9d7a; }
+  .gd-limit { fill: none; stroke: #ff9d7a; stroke-dasharray: 5 5; }
+  .gd-cell { fill: #ffb347; stroke: #ebe6db88; }
+  .gd-head { fill: #7fb2ff; } .gd-odd { fill: #ff8a5c; }
+  .gd-run { transform: var(--at); }
+  .gd-orbit { transform-box: view-box; animation: gd-turn 9s linear infinite; }
+  .gd-ccw { animation-name: gd-ccw; } .gd-cw { animation-name: gd-turn; }
+  .gd-orbit g { transform-box: view-box; }
+  .gd-unturn { animation: gd-ccw 9s linear infinite; }
+  @keyframes gd-ccw { to { transform: rotate(-360deg); } }
+  /* Roche: the moon falls in, breaks at the dashed circle, and its pieces make a ring */
+  .gd-fall { animation: gd-fall 7s ease-in infinite; }
+  .gd-fall-name { animation: gd-name 7s linear infinite; }
+  @keyframes gd-name { 0%, 8% { opacity: 1; } 20%, 96% { opacity: 0; } 100% { opacity: 1; } }
+  .gd-ring { opacity: 1; transform-origin: 130px 130px; transform-box: view-box; animation: gd-ring 7s linear infinite; }
+  @keyframes gd-fall { 0%, 8% { transform: translateX(0); opacity: 1; } 48% { transform: translateX(-82px); opacity: 1; } 54%, 96% { transform: translateX(-92px); opacity: 0; } 100% { transform: translateX(0); opacity: 1; } }
+  @keyframes gd-ring { 0%, 46% { opacity: 0; transform: rotate(0deg); } 56% { opacity: 1; } 94% { opacity: 1; transform: rotate(150deg); } 100% { opacity: 0; } }
+  /* the sight line leans 86 across for 98 down (41.3 degrees); its ends move 86 at the Earth and 61 at the far stars */
+  .gd-sight { transform-origin: 180px 100px; transform-box: view-box; animation: gd-sight 4s ease-in-out infinite alternate; }
+  .gd-earth { animation: gd-earth 4s ease-in-out infinite alternate; }
+  .gd-seen { animation: gd-seen 4s ease-in-out infinite alternate; }
+  @keyframes gd-sight { from { transform: skewX(-41.27deg); } to { transform: skewX(41.27deg); } }
+  @keyframes gd-earth { from { transform: translateX(-86px); } to { transform: translateX(86px); } }
+  @keyframes gd-seen { from { transform: translateX(61px); } to { transform: translateX(-61px); } }
+  .gd-turn { transform-origin: 180px 115px; transform-box: view-box; animation: gd-turn 9s linear infinite; }
+  @keyframes gd-turn { to { transform: rotate(360deg); } }
+  .gd-slide { transform: translateX(var(--d)); animation: gd-slide 5s ease-in-out infinite; }
+  @keyframes gd-slide { 0%, 12% { transform: translateX(0); } 60%, 100% { transform: translateX(var(--d)); } }
+  .gd:has(.gd-pause input:checked) svg * { animation-play-state: paused !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .gd svg * { animation: none !important; }
+    .gd-pause, .gd-sight, .gd-earth, .gd-seen { display: none; }
+    .gd-ghost { stroke: #ffb347; }
+    .gd-still { display: inline; }
+  }
+  @media print { .gd svg * { animation: none !important; } .gd-pause { display: none; } }
+</style>

@@ -140,11 +140,11 @@ export function createExo(o: {
   }
 
   /** each frame, after the other names have taken their places */
-  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[]; /** inside a planet system: the markers stand well back and go unnamed, so none is taken for one of its worlds */ quiet?: boolean; /** beside something else to look at: the glints stand right back, with no rings or names of their own */ aside?: boolean }) {
+  function update(u: { cam: V3; quaternion: THREE.Quaternion; fovDeg: number; widthPx: number; heightPx: number; /** worlds and stars drawn as discs: no ring or name is written over one */ discs?: { dir: V3; ang: number }[]; /** inside a planet system: the markers stand well back and go unnamed, so none is taken for one of its worlds */ quiet?: boolean; /** beside something else to look at: the glints stand right back, with no rings or names of their own */ aside?: boolean; /** 0 to 1: how far the markers have stood aside for a trip */ hush?: number }) {
     const c: V3 = [u.cam[0] / 3.0856775814913673e16, u.cam[1] / 3.0856775814913673e16, u.cam[2] / 3.0856775814913673e16];
     const dS = Math.hypot(...c);
     if (on && dS > 0.3 && dS < 2e4) load();
-    gain = on && data ? smooth(0.3, 1.5, dS) * (1 - smooth(8000, 20000, dS)) : 0;
+    gain = on && data ? smooth(0.3, 1.5, dS) * (1 - smooth(8000, 20000, dS)) * (1 - (u.hush ?? 0)) : 0;
     camPc.value.set(c[0], c[1], c[2]);
     const back = u.aside ? 0.2 : u.quiet ? 0.28 : 1;
     glow.value = gain * back;

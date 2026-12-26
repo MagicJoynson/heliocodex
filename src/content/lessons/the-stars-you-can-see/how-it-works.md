@@ -1,10 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-25
 sources:
   - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
-  - { label: "Schiller and Przybilla, Quantitative spectroscopy of Deneb (Proceedings of Science, NIC IX): 761 ± 63 parsecs", url: "https://pos.sissa.it/028/174/pdf" }
+  - { label: "Schiller and Przybilla 2008, Quantitative spectroscopy of Deneb (arXiv 0712.0040): 802 ± 66 parsecs", url: "https://arxiv.org/abs/0712.0040" }
+  - { label: "Joyce and others 2020, Betelgeuse’s mass and distance (arXiv 2006.09837)", url: "https://arxiv.org/abs/2006.09837" }
 questions:
   - kind: recall
     q: "Of the 4,966 stars to magnitude 6 with a usable distance, how many lie within 100 light years?"
@@ -34,7 +35,7 @@ What the eye can see is a sample of the galaxy, but a very unfair one. This leve
 
 The further away a star is, the less sure its distance. Figures of a few hundred light years are good. Figures in the thousands can be wrong by a large part.
 
-**Some familiar stars.**
+**Some familiar stars.** Betelgeuse’s distance is from a 2020 study, and the catalogue has about 500.&#8288;<a class="src" href="https://arxiv.org/abs/2006.09837" aria-label="Source: Joyce and others 2020, Betelgeuse’s mass and distance"></a> The other distances are the catalogue’s, rounded.&#8288;<a class="src" href="https://codeberg.org/astronexus/hyg" aria-label="Source: HYG star database v4.4, David Nash"></a>
 
 | Star | Distance in light years | Magnitude |
 |---|---|---|
@@ -45,18 +46,18 @@ The further away a star is, the less sure its distance. Figures of a few hundred
 | Polaris, the Pole Star | 430 | 2.0 |
 | Betelgeuse | 550 | 0.5 |
 | Rigel | 860 | 0.2 |
-| Deneb | At least 1,400, perhaps nearer 2,600 | 1.3 |
+| Deneb | At least 1,400, perhaps nearer 2,600&#8288;<a class="src" href="https://arxiv.org/abs/0712.0040" aria-label="Source: Schiller and Przybilla 2008, Quantitative spectroscopy of Deneb"></a> | 1.3 |
 
 Canopus looks only a little fainter than Sirius from more than thirty times further off. Light spreads out with the square of distance, so Canopus has to be giving out hundreds of times more light to manage that.
 
 **Why the sample is unfair.** The nearest-stars lesson showed that the typical star is a small red one, too dim to see even from next door. The night sky is the opposite selection. A star that gives out thousands of times the Sun's light can be seen from a thousand light years away, so powerful stars are collected from a huge volume of space. Dim stars are collected only from very close by. The result is a sky full of rare giants, with the ordinary stars left out. The Sun itself would drop out of sight by eye from only about 55 light years away.
 
-**Patterns, not groups.** A constellation is an area of sky, and there are 88 official ones. The stars in one usually have nothing to do with each other.
+**Patterns, not groups.** A constellation is an area of sky, and there are 88 official ones.&#8288;<a class="src" href="https://spaceplace.nasa.gov/constellations/en/" aria-label="Source: NASA Space Place, What are constellations?"></a> The stars in one usually have nothing to do with each other.
 
 | Pattern | Distances of its stars |
 |---|---|
 | Orion's Belt | Mintaka about 690 light years, Alnitak about 740, Alnilam given as nearly 2,000 |
-| The Plough | Five stars between 80 and 86 light years, with Dubhe at 123 and Alkaid at 104 |
+| The Plough | Five stars between 80 and 86 light years, with Dubhe at 123 and Alkaid at 104&#8288;<a class="src" href="https://codeberg.org/astronexus/hyg" aria-label="Source: HYG star database v4.4, David Nash"></a> |
 
 The Plough is the exception that shows what a real group looks like: its five middle stars are at nearly the same distance. Orion's Belt is the usual case.
 

@@ -26,17 +26,17 @@ questions:
 
 | The test | What was found |
 |---|---|
-| Mercury's orbit | It turns by 43 seconds of arc a century more than the other planets can explain. A second of arc is one 3,600th of a degree. Einstein's theory gives 43 |
-| Starlight passing the Sun, 1919 | Stars near the Sun's edge were shifted by roughly the amount predicted, about twice what Newton's gravity would give |
-| Two clocks, 33 cm apart in height, 2010 | The higher one ran faster. Over a life of 79 years the difference would come to about 90 billionths of a second |
-| Clocks on navigation satellites | Fast by 45 millionths of a second a day from being higher up, and slow by 7 from their speed. Left alone, positions would drift by about 10 km a day |
+| Mercury's orbit | It turns by 43 seconds of arc a century more than the other planets can explain. A second of arc is one 3,600th of a degree. Einstein's theory gives 43&#8288;<a class="src" href="https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm" aria-label="Source: Lawrence Berkeley National Laboratory, the orbit of Mercury"></a> |
+| Starlight passing the Sun, 1919 | Stars near the Sun's edge were shifted by roughly the amount predicted, about twice what Newton's gravity would give&#8288;<a class="src" href="https://arxiv.org/abs/0709.0685" aria-label="Source: Our own sum from Kennefick's two values, 0.87 and 1.75 seconds of arc"></a> |
+| Two clocks, 33 cm apart in height, 2010 | The higher one ran faster. Over a life of 79 years the difference would come to about 90 billionths of a second&#8288;<a class="src" href="https://www.nist.gov/news-events/news/2010/09/nist-pair-aluminum-atomic-clocks-reveal-einsteins-relativity-personal-scale" aria-label="Source: NIST, atomic clocks and relativity"></a> |
+| Clocks on navigation satellites | Fast by 45 millionths of a second a day from being higher up, and slow by 7 from their speed.&#8288;<a class="src" href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" aria-label="Source: Richard Pogge, relativity and GPS"></a> Left alone, positions would drift by about 10 km a day |
 
 <figure class="photo">
   <img src="/img/learn/charts/satellite-clocks-fast-and-slow.svg" alt="A bar chart: being higher up makes a satellite clock run fast by 45 millionths of a second a day, moving makes it run slow by 7, leaving it 38 fast" width="800" height="390" loading="lazy" />
   <figcaption><b data-k="diagram">A diagram.</b> What happens to a clock on a navigation satellite each day. The 38 is the sum of the other two, and the system is built to allow for it. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**The 1919 expeditions.** Two teams from Britain went to watch the eclipse, one to the island of Príncipe off West Africa and one to Sobral in Brazil. The Sun was hidden for about five minutes at each place. They photographed the stars round the darkened Sun and compared the plates with the same stars photographed at night. The original glass plates are lost. The measurements were printed in 1920, and the drawing of the seven stars in this lesson is made from them. [How we found out](/history/eclipse-1919) tells the story.
+**The 1919 expeditions.** Two teams from Britain went to watch the eclipse, one to the island of Príncipe off West Africa and one to Sobral in Brazil.&#8288;<a class="src" href="https://arxiv.org/abs/0709.0685" aria-label="Source: Kennefick, the 1919 eclipse expedition"></a> The Sun was hidden for about five minutes at each place. They photographed the stars round the darkened Sun and compared the plates with the same stars photographed at night. The original glass plates are lost.&#8288;<a class="src" href="https://www.eso.org/public/images/potw1926a/" aria-label="Source: ESO, the 1919 solar eclipse"></a> The measurements were printed in 1920, and the drawing of the seven stars in this lesson is made from them. [How we found out](/history/eclipse-1919) tells the story.
 
 **What came out of it.** Black holes, the expansion of the universe, the bending of light by galaxies and waves in space itself were all found first in Einstein's equations and only later in the sky. Each has a lesson of its own.
 

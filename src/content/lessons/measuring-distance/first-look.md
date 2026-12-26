@@ -30,7 +30,7 @@ You would not give the distance from Manchester to Sydney in millimetres. Space 
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band." width="1100" height="1088" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Earth from 40 au away. Voyager 1 took this on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, made from three taken through colour filters.</b> The Earth from 40 au away. Voyager 1 took this on 14 February 1990 from beyond Neptune, 6 billion km out. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>
 
 **Light years** work for the stars. A light year is how far light goes in a year, about 9.5 million million km. The nearest star beyond the Sun is 4.25 light years away.

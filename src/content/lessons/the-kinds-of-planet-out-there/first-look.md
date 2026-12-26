@@ -7,6 +7,9 @@ sources:
   - { label: "NASA, Gas giants and hot Jupiters", url: "https://science.nasa.gov/exoplanets/gas-giant/" }
   - { label: "NASA, Super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
   - { label: "ESO, First confirmed image of a newborn planet caught with the VLT (2018)", url: "https://www.eso.org/public/news/eso1821/" }
+  - { label: "Demory and others, A map of the super-Earth 55 Cancri e (2016)", url: "https://arxiv.org/abs/1604.05725" }
+  - { label: "Mercier and others, Revisiting the Spitzer phase curve of 55 Cancri e (2022)", url: "https://arxiv.org/abs/2209.02090" }
+  - { label: "Patel and others, Webb and the changing day side of 55 Cancri e (2024)", url: "https://arxiv.org/abs/2407.12898" }
 questions:
   - kind: recall
     q: "What kind of planet is the commonest found so far, and what is odd about it?"
@@ -35,7 +38,7 @@ There is a puzzling gap in the middle of this band. Data from NASA's Kepler spac
 
 The way the first hot Jupiters were found is worth knowing. A giant that close in tugs its star to and fro, and the starlight shifts slightly in colour as it moves. That shift could be measured in the early days of planet hunting, so these planets were found first. Some go round their stars in as few as 18 hours. It is still an open question whether they are born close in or form further out and move inward. If giants do migrate, that may say something about the early history of our own giants.
 
-Some are stranger still. A planet called 55 Cancri e, 41 light years away, goes round its star in 18 hours. It always keeps the same face to the star. That side is at about 2,400 degrees, hot enough for the rock to be molten.
+Some are stranger still. A planet called 55 Cancri e, 41 light years away, goes round its star in 18 hours. It always keeps the same face to the star. How hot that side gets is argued over. Readings run from about 600 to 3,500 degrees, and the Webb telescope has seen it change from one visit to the next.
 
 The chart also shows how little is certain. A super-Earth, NASA says, can be made of gas, rock, or a mixture of the two, and it can be up to about twice the size of the Earth and up to 10 times its mass. Two planets of the same size can be quite different inside. Telling them apart will take measurements of their air, and the chart can give none of that.
 

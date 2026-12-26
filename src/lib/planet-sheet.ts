@@ -34,7 +34,7 @@ function sci(kg: number) { const ex = Math.floor(Math.log10(kg)); return `${(kg 
 const ORDINAL = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 const DENSITY_SAYS: Record<string, string> = {
   mercury: 'Rock round a very large core of iron.', venus: 'Rock round a core of iron, much like the Earth.', earth: 'Rock round a core of iron: the densest planet.', mars: 'Rock round a smaller core of iron.',
-  jupiter: 'Mostly hydrogen and helium.', saturn: 'Less than water: mostly hydrogen and helium.', uranus: 'Mostly water, ammonia and methane under hydrogen and helium air.', neptune: 'Mostly water, ammonia and methane under hydrogen and helium air.',
+  jupiter: 'Mostly hydrogen and helium.', saturn: 'Less than water: mostly hydrogen and helium.', uranus: 'Usually said to be mostly water, ammonia and methane; one 2025 study allows mostly rock.', neptune: 'Usually said to be mostly water, ammonia and methane; one 2025 study allows mostly rock.',
 };
 // When each NASA NSSDC fact sheet says it was last updated, read from the page itself on the day the figures were checked.
 const SHEET_UPDATED: Record<string, string> = { sun: '9 May 2024', mercury: '11 January 2024', venus: '11 January 2024', earth: '15 November 2024', mars: '19 May 2025', jupiter: '2 October 2024', saturn: '18 March 2025', uranus: '2 October 2024', neptune: '3 October 2024' };

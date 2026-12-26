@@ -37,7 +37,7 @@ interface Spec {
   /** the moment shown when the date in hand has no such craft to show */
   day?: string;
 }
-const voyager = { draw: drawVoyager, radius: 3, stand: [13, 11] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
+const voyager = { draw: drawVoyager, radius: 3, stand: [13, 12.6] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
 const CRAFT: Record<string, Spec> = {
   'craft:voyager-1': { name: 'Voyager 1', about: 'The farthest thing people have made. Our own drawing from published sizes, where JPL says it is', launched: '1977-09-05', ...voyager },
   'craft:voyager-2': { name: 'Voyager 2', about: 'The only craft to have visited Uranus and Neptune. Our own drawing from published sizes, where JPL says it is', launched: '1977-08-20', ...voyager },
@@ -307,7 +307,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       // the Sun beyond the craft: above and a little to the right on a phone, further to the right on a wide screen
       return framed(axes(id, jd)[2], tall ? 0.14 : 0.52, tall ? 0.5 : 0.2);
     },
-    update(cam: V3, pxPerRad: number, jd: number, focus: string) {
+    update(cam: V3, pxPerRad: number, jd: number, focus: string, /** on a trip to it */ coming = false) {
       if (focus && isCraftId(focus) && focus in CRAFT) draw(focus);
       // (the path shows on the way in, and whenever the view stands well back from the craft near Saturn)
       const off = focus === 'craft:cassini' && flying(focus, jd) ? len(sub(placeAt(focus, jd), cam)) : 0;
@@ -333,7 +333,11 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
           g.name.scale.set((96 / pxPerRad) * D, (24 / pxPerRad) * D, 1);
           g.name.center.set(0.5, 1.9);
         }
-        const px = (CRAFT[id].radius / far) * pxPerRad;
+        // a few metres across, it would be a speck until the last moment: from when the card says "Arriving" it is drawn
+        // big enough to be seen, growing steadily until its true size takes over
+        const real = (CRAFT[id].radius / far) * pxPerRad;
+        const px = coming && id === focus && far < 1e5 ? Math.max(real, 18 + 10 * Math.log10(1e5 / far)) : real;
+        g.model.scale.setScalar(px / real);
         g.model.visible = px > 1 && flying(id, jd);
         g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
         if (CRAFT[id].atSaturn) { g.size.value *= 1 - fx.fade; if (fx.fade > 0.6) g.model.visible = false; }

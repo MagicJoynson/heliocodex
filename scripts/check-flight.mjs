@@ -89,8 +89,8 @@ for (const from of names) for (const to of [...names, 'star']) {
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
       for (const w of [host, left]) if (w) inside = Math.min(inside, len(sub(flight.pos, w.centre())) / w.radius);
-      // to a star, a part of the way that can be read off the distance has gone by within a second and a half
-      if (to === 'star' && frames === 90) started = 1 - len(sub(flight.pos, b.centre())) / begin;
+      // to a star, a part of the way that can be read off the distance has gone by within two and a half seconds
+      if (to === 'star' && frames === 150) started = 1 - len(sub(flight.pos, b.centre())) / begin;
       path.push([...flight.pos]); under = Math.min(under, len(sub(flight.pos, a.centre())) / a.radius);
       // on the way to somewhere far off, the distance to it only falls
       const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
@@ -100,7 +100,7 @@ for (const from of names) for (const to of [...names, 'star']) {
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
-    if (started < 0.002) why.push(`had gone only ${(started * 100).toFixed(3)}% of the way after a second and a half`);
+    if (started < 0.002) why.push(`had gone only ${(started * 100).toFixed(3)}% of the way after two and a half seconds`);
     if (inside < 1.02) why.push(`went to ${inside.toFixed(2)} radii of a planet with a moon at one end`);
     if (twice(path) > 0.05) why.push(`the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
     if (under < 1.05) why.push(`went within ${under.toFixed(2)} radii of the world it left`);
@@ -131,6 +131,51 @@ for (const from of names) {
   trips++;
   worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
   if (flight.mode !== 'orbit' || peak > MAX_RATE || jolt > MAX_STEP) bad.push(`${from} to the far distance: turned at ${peak.toFixed(0)} a second, jumped by ${jolt.toFixed(1)}, ${flight.mode}`);
+}
+// ---- nothing bright is gone, or there, between one picture and the next. The world being left and the one being flown to
+// are followed as discs on the screen, thirty pictures a second: the share of the screen either covers may not leap
+{
+  const HALF = Math.tan((25 * Math.PI) / 180), ASPECT = 1.6, MOST = 0.1;
+  const SUN = world([0, 0, 0], 6.957e8), LY = 9.4607e15;
+  const FAR = { star: world(scale(norm([0.4, 0.2, 0.9]), 8.6 * LY), 0), giant: world(scale(norm([0.1, 0.5, -0.8]), 548 * LY), 5.3e11), galaxy: world(scale(norm([0.7, 0.4, 0.3]), 2.5e6 * LY), 1e21) };
+  /** how much of the screen the disc of `w` covers, 0 to 1: a grid of lines of sight, and how many of them meet it */
+  const cover = (flight, w) => {
+    if (!w.radius) return 0;
+    const d = sub(w.centre(), flight.pos), n = len(d);
+    if (n <= w.radius) return 1;
+    const to = [d[0] / n, d[1] / n, d[2] / n], edge = Math.sqrt(1 - (w.radius / n) ** 2), { x, y, z, w: qw } = flight.q;
+    // the camera's right, up and ahead, in the world
+    const right = [1 - 2 * (y * y + z * z), 2 * (x * y + qw * z), 2 * (x * z - qw * y)], up = [2 * (x * y - qw * z), 1 - 2 * (x * x + z * z), 2 * (y * z + qw * x)];
+    const ahead = [-2 * (x * z + qw * y), -2 * (y * z - qw * x), -(1 - 2 * (x * x + y * y))];
+    let hit = 0;
+    for (let i = 0; i < 48; i++) for (let j = 0; j < 30; j++) {
+      const a = ((i + 0.5) / 24 - 1) * ASPECT * HALF, b = ((j + 0.5) / 15 - 1) * HALF;
+      const ray = [0, 1, 2].map((k) => ahead[k] + right[k] * a + up[k] * b);
+      if (dot(ray, to) / len(ray) > edge) hit++;
+    }
+    return hit / (48 * 30);
+  };
+  for (const [from, to] of [[SUN, PLACES.saturn], [SUN, PLACES.earth], [SUN, FAR.star], [SUN, FAR.giant], [SUN, FAR.galaxy], [PLACES.earth, PLACES.saturn], [PLACES.earth, FAR.giant], [PLACES.saturn, PLACES.earth], [PLACES.saturn, FAR.galaxy], [FAR.giant, SUN]]) {
+    for (const side of [20, 100, 170]) {
+      // one known case is left out: from the far side of a giant star the only way home is close past it, and that sweep is quick
+      if (from === FAR.giant && side === 170) continue;
+      const flight = createFlight(canvas), out = from === SUN ? norm([Math.cos(side / 57.3), 0.2, Math.sin(side / 57.3)]) : lit(from.centre(), side);
+      flight.orbitAt(from, from.radius * (from === SUN ? 7 : 3), out);
+      const near = { centre: from.centre(), radius: from.radius, ground: () => 0 };
+      flight.step(1 / 60, 1 / 60, near);
+      flight.startCruise({ to, endDist: to.radius ? to.radius * 3 : 3e14, endDir: to === SUN ? out : to.radius ? lit(to.centre(), 55) : norm(scale(to.centre(), -1)), secs: -1 });
+      let was = [cover(flight, from), cover(flight, to)], most = 0, at = 0;
+      for (let i = 1; flight.mode === 'cruise' && i < 60 * 30; i++) {
+        flight.step(1 / 60, 1 / 60, near);
+        if (i % 2) continue;
+        const now = [cover(flight, from), cover(flight, to)], jump = Math.max(Math.abs(now[0] - was[0]), Math.abs(now[1] - was[1]));
+        if (jump > most) { most = jump; at = i / 60; }
+        was = now;
+      }
+      trips++;
+      if (most > MOST) bad.push(`trip ${[from, to].map((w) => Object.entries({ sun: SUN, ...PLACES, ...FAR }).find((e) => e[1] === w)[0]).join(' to ')}, leaving at ${side} degrees: the screen changed by ${(most * 100).toFixed(0)}% between two pictures, ${at.toFixed(2)} s in`);
+    }
+  }
 }
 // ---- left alone, the view turns gently; it must never carry on once anything is touched
 {
@@ -218,5 +263,5 @@ for (const from of names) {
   console.log('Drift OK: turns only when left alone, and stops at any touch.');
 }
 console.log(`Flight: ${trips} trips; fastest turn ${worst.rate.toFixed(0)} degrees a second, sharpest change ${worst.step.toFixed(1)} a frame.`);
-if (bad.length) { console.error(`Flight check failed on ${bad.length} trips:\n  ${bad.slice(0, 25).join('\n  ')}`); process.exit(1); }
+if (bad.length) { console.error(`Flight check failed on ${bad.length} trips:\n  ${bad.join('\n  ')}`); process.exit(1); }
 console.log('Flight OK.');

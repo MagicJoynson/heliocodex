@@ -70,7 +70,7 @@ export interface Engine {
    * replaces it, or a plain Error when there is no such place, in which case the flight in progress
    * carries on. opts.secs of 0 arrives at once.
    */
-  flyTo(view: View, opts?: { secs?: number }): Promise<void>;
+  flyTo(view: View, opts?: { secs?: number; /** the names have been asked for */ named?: boolean }): Promise<void>;
   /** Go to one of the composed views worth seeing. False if there is none of that name. */
   showView(id: string): boolean;
   /** "How big is it all": stand at its start (or leave it where it is); then move along it, or let it run */

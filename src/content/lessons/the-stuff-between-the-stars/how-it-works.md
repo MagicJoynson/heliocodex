@@ -69,9 +69,9 @@ The dust took longer. In 1930 Robert Trumpler compared the sizes of star cluster
 
 - *Space is a perfect vacuum.* It is a far better vacuum than any on the Earth, but it is not empty.
 - *A dark nebula is a hole in the stars.* William Herschel thought so when he first saw one. It is a cloud in front of them.
-- *The colours of nebulae in photographs are what you would see.* The eye sees the brightest ones as grey-green at best. The colours are real light, but too faint to trigger colour vision.
+- *The colours of nebulae in photographs are what you would see.* The eye sees the brightest ones as grey-green at best. Some pictures record real colours too faint for the eye to see in colour. Others give colours to light that the eye cannot see, or to the light of one kind of atom.
 
 <figure class="photo">
   <img src="/img/learn/barnard-68-visible-vlt.jpg" alt="A field crowded with stars, with a large rounded patch in the middle that is completely black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The dark cloud Barnard 68, taken in visible light with the Very Large Telescope in Chile in March 1999. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with infrared light shown as red.</b> The dark cloud Barnard 68, taken with the Very Large Telescope in Chile in March 1999 through blue, green and near-infrared filters. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>

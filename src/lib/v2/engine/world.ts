@@ -3,7 +3,7 @@ import { createFrameAverage } from './governor';
 import { frameAt, sAt, FROM, TO, type Way, onward, RINGS } from './pull-back';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, smoothstep, select, modelWorldMatrix, normalize, fwidth, max } from 'three/tsl';
 import { createSky, GLINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
 import { createExo } from './exo';
@@ -55,6 +55,8 @@ export interface Readout {
   dist: number; // height above the surface of what you are circling, or would circle, metres
   of?: string; // flying yourself: the name of that
   solid?: boolean; // it has a surface
+  /** the name of the place you came to, once you have gone so far from it that it is all but lost: Back leads there */
+  strayed?: string;
   /** beside a catalogue star drawn as a disc: whether its size is measured or worked out */
   starDisc?: 'measured' | 'estimated';
   starMottled?: boolean; // and it carries a drawn mottling
@@ -279,10 +281,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const mu0 = dot(facing, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       // (Earth's air carries the light a good way past the edge of day: about 7 degrees of dusk)
-      const tw = id === 'mars' ? 0.02 : id === 'earth' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
+      const tw = id === 'mars' ? 0.02 : id === 'earth' || id === 'neptune' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
       // Venus has a deep hazy cloud: in real pictures its day side fades into the night over a wide soft band, and darkens towards
       // the edge
-      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : plain;
+      const plain = mu0.add(tw).div(1 + tw).max(0), lambert = id === 'venus' ? pow(plain, 0.65).mul(smoothstep(0, 0.3, plain)).mul(pow(mu, 0.5).mul(0.38).add(0.77)) : id === 'neptune' ? plain.mul(smoothstep(0, 0.55, plain)).mul(1.15) : plain; // (and Neptune's deep air softens its edge of night too)
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
@@ -466,6 +468,95 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const f = FACE[id];
     return f ? onGround(id, f[0], f[1]) : null;
   }
+  /**
+   * The best side of a world, for arriving: where to stand (the way out from its centre) and how far, in its radii. Only the
+   * camera moves: the worlds turn and the Sun stands as they do now, so where the best feature is in the dark the next is used.
+   */
+  function portraitOf(id: string, toS: V3, tall: boolean): { dir: V3; far: number } | null {
+    /** the way out that is `deg` from the Sun's line, towards `f` */
+    const towards = (f: V3, deg: number): V3 => {
+      let w = sub(f, scale(toS, vdot(f, toS)));
+      if (len(w) < 1e-3) w = cross(toS, north);
+      const a = THREE.MathUtils.degToRad(deg);
+      return norm(add(scale(toS, Math.cos(a)), scale(norm(w), Math.sin(a))));
+    };
+    const angle = (f: V3) => THREE.MathUtils.radToDeg(Math.acos(Math.max(-1, Math.min(1, vdot(f, toS)))));
+    /** a way out that has the world in front and that moon beyond it, a little to one side (above, on an upright screen) */
+    const beyond = (moon: string, apart: number, lit: number): V3 | null => {
+      const at = system.pos(id), m = system.pos(moon);
+      if (!at || !m) return null;
+      const away = norm(sub(at, m)), a = THREE.MathUtils.degToRad(apart);
+      const up = norm(sub(north, scale(away, vdot(north, away)))), side = norm(cross(away, up));
+      const ways = (tall ? [up, scale(up, -1)] : [side, scale(side, -1)]).map((w) => norm(add(scale(away, Math.cos(a)), scale(w, Math.sin(a)))));
+      const best = ways.reduce((x, y) => (Math.abs(vdot(y, toS) - lit) < Math.abs(vdot(x, toS) - lit) ? y : x));
+      return vdot(best, toS) > -0.35 ? best : null;
+    };
+    if (id === 'mars') {
+      // the great canyons; in their night, whichever polar cap the Sun is on; and failing that the dark plain of Syrtis Major
+      const canyon = onGround(id, -10, 290), north1 = onGround(id, 82, 0), south = onGround(id, -82, 0);
+      const cap = vdot(north1, toS) > vdot(south, toS) ? north1 : south;
+      const f = vdot(canyon, toS) > 0.35 ? canyon : vdot(cap, toS) > 0.2 ? cap : onGround(id, 8, 70);
+      return { dir: towards(f, THREE.MathUtils.clamp(angle(f), 25, 55)), far: tall ? 2.9 : 3.1 };
+    }
+    if (id === 'earth') {
+      // low over the line between day and night, along whichever stretch of it has the most town lights in view just now:
+      // the great clusters of lights, each with a rough weight
+      const towns = ([[40, -77, 3], [41, -88, 2], [35, -119, 1], [20, -99, 1], [-23, -46, 1.5], [-35, -58, 0.7], [50, 6, 3], [52, -1, 1.5], [43, 12, 1.5], [55, 38, 1.5], [30, 31, 1.5], [25, 50, 1], [7, 4, 0.7], [-27, 28, 0.7], [28, 77, 3], [15, 78, 2], [31, 73, 1.5], [32, 118, 3], [38, 115, 2], [23, 113, 2], [36, 138, 2.5], [37, 127, 1.5], [-7, 110, 1.5], [14, 101, 1], [-34, 150, 0.7]] as const).map(([la, lo, w]) => ({ at: onGround(id, la, lo), w }));
+      const dark = towns.map((t) => ({ ...t, w: t.w * THREE.MathUtils.smoothstep(-vdot(t.at, toS), 0, 0.15) }));
+      const start = towards(north, 102), seen = (d: V3) => dark.reduce((sum, t) => sum + t.w * Math.max(0, vdot(t.at, d) - 0.55) ** 2, 0);
+      let best = start;
+      for (let deg = 5; deg < 360; deg += 5) { const c = turnedAbout(start, toS, deg); if (seen(c) > seen(best)) best = c; }
+      return { dir: best, far: tall ? 2.9 : 1.9 };
+    }
+    if (id === 'uranus') {
+      // the rings open and the tilt plain: a third of the way up from their plane, lit from over the shoulder
+      const pole = poleOf(id).toArray() as V3, start = towards(north, 45);
+      const short = (d: V3) => Math.abs(Math.abs(vdot(d, pole)) - 0.5);
+      let best = start;
+      for (let deg = 5; deg < 360; deg += 5) { const c = turnedAbout(start, toS, deg); if (short(c) < short(best)) best = c; }
+      return { dir: best, far: tall ? 5.6 : 5.2 };
+    }
+    if (id === 'jupiter') {
+      // the Great Red Spot, when it is in daylight
+      const f = where.spot();
+      if (vdot(f, toS) > 0.35) return { dir: towards(f, THREE.MathUtils.clamp(angle(f), 25, 55)), far: tall ? 3.6 : 3.15 };
+      // in its night: one of the four big moons beyond the planet instead, the nearest that leaves the planet well lit
+      for (const [moon, apart] of [['io', 38], ['europa', 31], ['ganymede', 28], ['callisto', 26]] as const) {
+        const d = beyond(moon, apart, 0.55);
+        if (d && vdot(d, toS) > 0.25) return { dir: d, far: tall ? 5 : 3.4 };
+      }
+      return null;
+    }
+    if (id === 'moon') {
+      // close along the line of dawn, on the side turned to the Earth and towards the crowded southern highlands
+      const e = norm(sub(posOf('earth'), posOf('moon')));
+      return { dir: towards(add(e, scale(north, -0.8)), 80), far: tall ? 3 : 2.9 };
+    }
+    // a thin crescent, the cloud tops lit round the edge
+    if (id === 'venus') return { dir: towards(cross(north, toS), 132), far: tall ? 3.6 : 3 };
+    if (id === 'mercury') {
+      // north up, with the edge of night running from top to bottom; turned towards the side the great Caloris basin is on
+      const across = norm(cross(north, toS)), side = vdot(onGround(id, 31, 163), across) < 0 ? scale(across, -1) : across;
+      return { dir: towards(side, 80), far: tall ? 3 : 2.9 };
+    }
+    if (id === 'io') {
+      // one of its great volcanoes, Pele or Loki, whichever the Sun is on, seen well round the side
+      const f = [onGround(id, -19, 105), onGround(id, 13, 51)].reduce((a, b) => (vdot(b, toS) > vdot(a, toS) ? b : a));
+      return vdot(f, toS) > 0.2 ? { dir: towards(f, THREE.MathUtils.clamp(angle(f) + 45, 55, 90)), far: tall ? 3.2 : 3.1 } : null;
+    }
+    if (id === 'pluto') {
+      // the pale heart, with Charon beyond (the heart is on the side that never sees it)
+      const d = beyond('charon', 24, 0.5);
+      return d && { dir: d, far: tall ? 5 : 4 };
+    }
+    if (id === 'neptune') {
+      const d = beyond('triton', 24, 0.1);
+      return d && { dir: d, far: tall ? 5 : 4 };
+    }
+    // from the night side, a thin crescent of orange and the haze lit all round the edge, as it is when the Sun is almost behind
+    if (id === 'titan' && !titanBare) return { dir: towards(cross(north, toS), 136), far: tall ? 3.8 : 3.3 };
+    return null;
+  }
   /** the way out from a world's centre through that latitude and longitude, now */
   function onGround(id: string, latDeg: number, lonDeg: number): V3 {
     const lat = THREE.MathUtils.degToRad(latDeg), lon = THREE.MathUtils.degToRad(lonDeg);
@@ -534,6 +625,28 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const litG = select(inRing, float(1).sub(opacity.mul(0.85)), float(1));
       lits.get('saturn')?.paint(litG);
     }
+  }
+
+  // ---- Uranus's rings: nine narrow ones, at their measured distances. They are as dark as soot, so they are drawn far
+  // brighter and a little wider than the eye would find them, and the line about the planet says so
+  {
+    const holder = globes.get('uranus');
+    // (worked out for each pixel: none is ever drawn thinner than a clear line, a ring that would be is fainter instead, and on
+    // a narrow screen, where the inner eight cannot be told apart, they are one soft band)
+    const narrow = uniform(0), r = length(positionLocal.xy), px = fwidth(r);
+    const line = (km: number, wide: number, strength: number) => {
+      const w = float(wide * 1000), drawn = max(w, px.mul(1.4));
+      return float(1).sub(smoothstep(drawn.sub(px).mul(0.5), drawn.add(px).mul(0.5), r.sub(km * 1000).abs())).mul(w.div(drawn)).mul(strength);
+    };
+    const inner = ([[41_837, 130, 0.3], [42_234, 130, 0.3], [42_571, 130, 0.3], [44_718, 220, 0.45], [45_661, 220, 0.45], [47_176, 130, 0.3], [47_627, 150, 0.35], [48_300, 170, 0.4]] as const).map(([km, wide, strength]) => line(km, wide, strength)).reduce((a, b) => a.add(b));
+    const band = smoothstep(41_000_000, 43_000_000, r).mul(float(1).sub(smoothstep(47_300_000, 49_000_000, r))).mul(0.012);
+    const rings = new THREE.MeshBasicNodeMaterial({ color: 0x9a968f, transparent: true, side: THREE.DoubleSide, depthWrite: false });
+    rings.opacityNode = mix(inner, band, narrow).add(line(51_149, 520, 0.75));
+    const ring = new THREE.Mesh(new THREE.RingGeometry(40_500_000, 52_500_000, 256, 1), rings);
+    ring.rotation.x = -Math.PI / 2;
+    ring.frustumCulled = false;
+    ring.onBeforeRender = () => { narrow.value = o.canvas.clientWidth < 600 ? 1 : 0; };
+    holder?.add(ring);
   }
 
   // ---- the thin glow of an atmosphere round each planet's edge, brighter on the sunlit side. Drawn for effect:
@@ -611,6 +724,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const fwdOf = (): V3 => { const v = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
   // a click or tap on a body (or its name) goes there
   /** the body (or moon) under a point of the screen, if any */
+  // how far the sky's lines and marks have stood aside for a trip
+  let hush = 0, hushAt = 0;
   /** Saturn's A and B rings, which hide what is behind them */
   const SATURN_RINGS = { inner: 92_000_000, outer: 137_000_000 };
   const pickAt = (x: number, y: number): string => {
@@ -756,6 +871,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const sysFloor = (id: string) => (!systems.has(id) ? undefined : id.includes('.') ? radOf(id) * 0.8 : systems.pulsarView(id) ? radOf(id) * 2 : undefined);
   const mapFloor = (id: string) => (// (Titan's map is joined from passes that do not quite match, so you stop before a join fills the screen)
     id === 'titan' ? radOf(id) * 1.75 : SHAPE_MODELS[id] ? radOf(id) * SHAPE_MODELS[id].low : id === 'earth' ? (radOf(id) * 3000) / 6371 : id === 'mercury' || id === 'moon' ? (radOf(id) * 2 * Math.PI * 200) / (quality.tier === 3 ? 4096 : 2048) : isCraftId(id) ? 2 : MAPPED.has(id) ? (radOf(id) * 2 * Math.PI * 200) / (NARROW.has(id) ? 1024 : 2048) : isBare(id) ? radOf(id) * 0.8 : sysFloor(id));
+  /** a direction turned `deg` degrees about an axis */
+  const turnedAbout = (d: V3, axis: V3, deg: number): V3 => { const v = new THREE.Vector3(...d).applyAxisAngle(new THREE.Vector3(...axis), THREE.MathUtils.degToRad(deg)); return [v.x, v.y, v.z]; };
   /** the radius a body is framed and circled by: for one with a true shape, out to its furthest point */
   const boundOf = (id: string) => radOf(id) * (SHAPE_MODELS[id]?.reach ?? 1);
   /** the ground under a direction from a body with a true shape, as the globe stands and turns now */
@@ -1007,6 +1124,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
    * another looks a quarter bigger, so the choice cannot flicker on the line between two.
    */
   let nearNow = bodySlug;
+  let homed: { key: string; centre: () => V3; far: number } | null = null;
   let focusHold = 0; // within this distance of the place flown to, it stays the near body whatever its size
   function nearest(cam: V3) {
     if (focusId && len(sub(posOf(focusId), cam)) < focusHold) return (nearNow = focusId);
@@ -1240,8 +1358,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     lastSpeed = f.speed; lastCoasting = !!f.coasting;
     // a cruise has ended (even one so short it started and finished within this frame)
     nearest(flight.pos); // for next frame
-    if (cruising && f.mode !== 'cruise' && afterLeg) { const go = afterLeg; afterLeg = null; go(); }
-    else if (cruising && f.mode !== 'cruise') { cruising = false; forceCtx = true; o.onFocus?.(focusKey, focusName); if (pendingFly) { pendingFly.resolve(); pendingFly = null; } o.onTripEnd?.(); }
+    if (cruising && f.mode !== 'cruise') { cruising = false; forceCtx = true; o.onFocus?.(focusKey, focusName); if (pendingFly) { pendingFly.resolve(); pendingFly = null; } o.onTripEnd?.(); }
     lastMode = f.mode;
     // still standing in the view (anything else that moves the camera ends it): the worlds move, and the frame with them
     showPending();
@@ -1259,6 +1376,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     camera.near = THREE.MathUtils.clamp(f.alt * 0.02, 0.05, 2e5);
     // in the dive the camera stands by the craft, not on any ground: nothing of it may be cut off
     if (dive) camera.near = THREE.MathUtils.clamp(len(sub(craft.pos('craft:cassini', system.jd()), cam)) * 0.2, 0.05, 2e5);
+    // nor on the way in to a craft: the nearest world is far off, and its height would clip the craft away until the last moment
+    else if (isCraftId(focusKey)) { const d = len(sub(craft.pos(focusKey, system.jd()), cam)); if (d < 1e6) camera.near = Math.min(camera.near, Math.max(0.05, d * 0.2)); }
     // about 67 au, or more from far out so the orbits fit: reversed-z and log depth both keep precision across it
     camera.far = Math.max(1e13, len(cam) * 3);
     camera.updateProjectionMatrix();
@@ -1266,7 +1385,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
     const near = isCraftId(focusKey) && len(sub(craft.pos(focusKey, system.jd()), cam)) < 200;
     if (near !== fine) { fine = near; ratio = ratioCap(); resize(); }
-    craft.update(cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd(), focusKey);
+    craft.update(cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd(), focusKey, flight.mode === 'cruise');
     systems.update(cam, system.jd(), o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), renderer, wall * 1000);
     // the space layer
     const sunRel = sub(sunPos, cam);
@@ -1356,6 +1475,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     ];
     // beside a spacecraft the sky is left bare but for the Sun, which it names itself: how far from anything it is
     if (fine) for (const x of extra) x.alpha = 0;
+    // once you have arrived, the only names are the world's own and its moons': a planet far behind it is a stray word
+    if (!cruising && !view && flight.mode === 'orbit' && (PLANETS.includes(focusKey) || system.body(focusKey)) && (radOf(focusKey) / len(sub(posOf(focusKey), cam))) * pxPerRad0 > 30) for (const x of extra) if (x.go !== focusKey) x.alpha = 0;
     // the place a trip is for keeps its name until its own globe can be seen: a far world, and a moon most of all, is
     // too faint a dot to find otherwise
     const toMoon = cruising && !PLANETS.includes(focusKey) && focusKey !== 'sun' && !!system.body(focusKey);
@@ -1368,6 +1489,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (own) { own.alpha = seen ? 0 : 0.9; own.pad = disc; }
       else if (toMoon && !seen) extra.push({ text: system.body(focusKey)!.name, go: focusKey, dir: tripAt, hot: true, alpha: 0.9, ...{ pad: disc } });
     } else if (cruising && focusKey === 'sun') tripAt = sunRel;
+    else if (cruising && focusKey.startsWith('star:')) {
+      // a star being flown to is named the whole way: brighter ones passing would otherwise push it off the list
+      const at = starOf(focusKey);
+      if (at) tripAt = sub(at, cam);
+      if (tripAt && len(tripAt) > 100 * AU) extra.push({ text: focusName, go: focusKey, dir: tripAt, hot: true, alpha: 0.9 });
+    }
     { // another system: its worlds are named by their letters, each a way to fly there
       const here = systems.near(cam);
       if (here) for (const id of systems.ids()) {
@@ -1404,10 +1531,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     })();
     const faces = [...starFaces, ...worldFaces];
     rings = pb ? ringsNow(cam) : [];
-    deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) ? undefined : exo.holds, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
+    { const now = performance.now(); hush += ((cruising ? 1 : 0) - hush) * (1 - Math.exp(-Math.min(0.1, (now - hushAt) / 1000) / 0.25)); hushAt = now; if (hush < 0.01) hush = 0; }
+    deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) || hush > 0.5 ? undefined : exo.holds, hush, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
       discs: faces });
-    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam), aside: len(sub(HAZE_AT, cam)) < 30 * PC });
+    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam), aside: len(sub(HAZE_AT, cam)) < 30 * PC, hush });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera
@@ -1605,6 +1733,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     const drawnNote = (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined);
     readoutAt = now;
+    // where we came to rest at the place we flew to, so that we can say when we have left it far behind
+    if (f.mode === 'cruise' || view) homed = null;
+    else if (f.mode === 'orbit' && homed?.key !== focusKey) { const c = flight.target.centre; homed = { key: focusKey, centre: c, far: len(sub(c(), cam)) * 5 }; }
+    const strayed = !view && homed?.key === focusKey && len(sub(homed.centre(), cam)) > homed.far ? focusName : undefined;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
     const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
@@ -1612,12 +1744,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       ...(pb ? { pull: { ...pb, rings } } : {}),
       // (out among the places the readout says how far you are from the Sun, whatever else happens to be nearest)
       alt: farNow && f.mode !== 'cruise' ? len(sub(cam, sunPos)) : f.alt, speed: f.speed, closing: f.closing, coasting: f.coasting, gear: flight.gear, mode: f.mode, arriving: f.arriving, secsLeft: f.secsLeft,
-      turning: f.turning, toGo: f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
+      turning: f.turning, // to a galaxy the figure is how far off the galaxy is, from the same record the pages take it from
+      toGo: f.mode === 'cruise' && galaxyOf(focusKey) ? len(sub(scale(galaxyOf(focusKey)!.p, PC), cam)) : f.toGo, winding: f.winding, gone: f.gone, endFromSun: f.endFromSun,
       target: farNow ? PLACE_NAMES[farNow.id] : systems.name(nearId) ?? craft.name(nearId) ?? system.body(nearId)?.name ?? nearId,
       // measured to the surface that is drawn (hills, or a flattened globe), so it reads the same circling as flying
       // in a view the reading is how far off the thing we came to see is
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
+      strayed,
       own: f.mode === 'cruise' ? undefined : (() => {
         const ga = galaxyOf(focusKey);
         if (ga) return ownDistance(scale(ga.p, PC), sunPos, cam, 5 * ga.stand * PC);
@@ -1747,7 +1881,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const galaxyOf = (id: string) => (id.startsWith('galaxy:') ? deep.galaxyAt(id.slice(7)) : null);
   // a star beyond the first, bright part of the catalogue is there to be had, and is fetched when someone asks to go
   const starToCome = (id: string) => { const m = /^star:(\d+)$/.exec(id); return !!m && deep.starLater(Number(m[1])); };
-  let afterLeg: null | (() => void) = null; // the second half of a trip made in two
   // on a short phone the planet is seen from further off, so the buttons do not lie over it
   let pull: { id: string; at: number } | null = null;
   for (const e of ['pointerdown', 'wheel', 'keydown']) addEventListener(e, () => { pull = null; }, { passive: true });
@@ -1796,6 +1929,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // the galaxies' places may not be here yet: fetch them, then set off
       if (id.startsWith('galaxy:') && !galaxyOf(id)) { deep.load(); return deep.ready.then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : galaxyOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the galaxies did not load`)))); }
       if (starToCome(id)) return deep.moreStars().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : starOf(id) ? engine.flyTo(view, opts) : Promise.reject(new Error(`cannot fly to ${id}: the stars did not load`))));
+      // the card names the star as the trip starts: fetch the names first if this one's is not here (without them it goes all the same)
+      { const m = /^star:(\d+)$/.exec(id); if (m && !deep.starName(Number(m[1])) && !deep.namesHere() && !opts?.named) return deep.allNames().then(() => (mine !== asked ? Promise.reject(abort('replaced by another flight')) : engine.flyTo(view, { ...opts, named: true }))); }
       // a star that has its planets here is flown to as that system
       { const m = /^star:(\d+)$/.exec(id), own = m && systems.ofStar(deep.starName(Number(m[1])) ?? ''); if (own) return engine.flyTo({ ...view, target: own }, opts); }
       // only now, with somewhere to go, does the flight in progress give way
@@ -1804,7 +1939,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       leaveView(); giveBackDate(); // before the way is worked out: it is worked out from where the worlds are
       pull = null;
       looking = false;
-      afterLeg = null;
       if (pendingFly) { pendingFly.reject(abort('replaced by another flight')); pendingFly = null; }
       if (view.timeIso) system.setTime(view.timeIso);
       // a craft that has gone is shown on a day when it was there, and the reader's date is given back on leaving
@@ -1840,19 +1974,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           const off = systems.standOff(id, camera.aspect <= 1);
           if (off) { endDist = off; focusHold = off * 30; if (secs !== 0) pull = { id, at: 0 }; }
         }
-        const go = () => {
-          focusName = systems.name(id)!;
-          // in past the star and on to the planet; from further out, the trip to the system comes first
-          if (!isStar) flight.startCruise({ to, endDist, endDir, secs, path: systems.route(id, [flight.pos[0], flight.pos[1], flight.pos[2]], endDir, endDist, () => system.jd()) });
-          else flight.startCruise({ to, endDist, endDir, secs });
-        };
-        afterLeg = null;
-        if (!isStar && secs !== 0 && !reduced && systems.near(flight.pos)?.id !== star.id) {
-          const view = systems.overview(star.id, system.jd());
-          focusName = systems.name(star.id)!; // the first half of the way is to the system, and the card says so
-          flight.startCruise({ to: { centre: () => star.centre, radius: radOf(star.id) }, endDist: view.reach * 2.6, endDir: view.dir, secs });
-          afterLeg = go;
-        } else go();
+        // in past the star and on to the planet; from another system it is all one flight, the sister planets going by
+        const from: V3 = [flight.pos[0], flight.pos[1], flight.pos[2]];
+        const left = radOf(nearNow) > 0 && !systems.has(nearNow) ? { c: posOf(nearNow), r: radOf(nearNow) } : undefined;
+        const far = !isStar && secs !== 0 && !reduced && systems.near(flight.pos)?.id !== star.id ? { solid: left } : undefined;
+        if (!isStar) flight.startCruise({ to, endDist, endDir, secs, path: systems.route(id, from, endDir, endDist, () => system.jd(), far) });
+        else flight.startCruise({ to, endDist, endDir, secs });
         cruising = true;
         if (reduced) o.onJump?.();
         return new Promise<void>((resolve, reject) => { pendingFly = { resolve, reject }; });
@@ -1894,7 +2021,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (id === 'earth') earth?.load();
         layers.forEach((l) => l.want?.(id)); // the moons' own maps
         // a body with no measured size: stand off 200 km, since nobody knows how big it is
-        const endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? craft.stand(id, camera.aspect < 1) : measured ? r * (id === 'sun' ? (camera.aspect < 1 ? 4.6 : 4) : id === 'saturn' ? 4.6 : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : id === 'titan' && !titanBare && camera.aspect < 1 ? 3.4 : 3) : 200_000; // (a long body is kept clear of the words round the edges, and Titan's haze of a phone's)
+        let endDist = view.distanceKm ? view.distanceKm * 1000 : isCraftId(id) ? craft.stand(id, camera.aspect < 1) : measured ? r * (id === 'sun' ? (camera.aspect < 1 ? 4.6 : 4) : id === 'saturn' ? (camera.aspect < 1 ? 7.4 : 5.2) : (SHAPE_MODELS[id]?.reach ?? 1) > 1.2 ? 3.6 : id === 'titan' && !titanBare && camera.aspect < 1 ? 3.4 : 3) : 200_000; // (a long body is kept clear of the words round the edges, and Titan's haze of a phone's)
         focusHold = endDist * 4;
         focusKey = id; focusName = id === 'sun' ? 'the Sun' : craft.name(id) ?? system.body(id)?.name ?? PLANET_NAMES[id] ?? id;
         // arrive from the side you are looking from, unless that side is in shadow: then turn only as far as it takes to see it lit
@@ -1925,23 +2052,23 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (vdot(norm(slerp(now, lit, m)), toS) < 0.3) lo = m; else hi = m; }
           endDir = norm(slerp(now, lit, hi));
         }
-        // Saturn: arrive on the face of the rings the Sun lights (it changes with the date), at least about ten degrees clear of their plane.
-        // Turn round the Sun's line, the smallest turn that gets there, so the angle off the Sun stays as it was.
+        // Saturn: arrive on the face of the rings the Sun lights (it changes with the date), with the rings well open: about twenty
+        // degrees above their plane if the Sun's place allows it. Turn round the Sun's line, the smallest turn that gets there, so
+        // the angle off the Sun stays as it was. (Where the Earth sees them edge on, that stays true: it is where you stand that moves.)
+        let clearOfRings: ((d: V3) => number) | null = null;
         if (id === 'saturn' && saturnShadows && len(toS) > 0) {
           const pq = new THREE.Vector3(0, 1, 0).applyQuaternion(saturnShadows.holder.getWorldQuaternion(new THREE.Quaternion()));
           const sgn = pq.x * toS[0] + pq.y * toS[1] + pq.z * toS[2] >= 0 ? 1 : -1;
-          const lift = (d: THREE.Vector3) => (d.x * pq.x + d.y * pq.y + d.z * pq.z) * sgn;
-          const axis = new THREE.Vector3(toS[0], toS[1], toS[2]);
-          const e0 = new THREE.Vector3(endDir[0], endDir[1], endDir[2]);
-          if (lift(e0) < 0.17) {
-            let best: THREE.Vector3 | null = null;
-            for (let deg = 2; deg <= 180 && !best; deg += 2) {
-              for (const sg of [1, -1]) {
-                const c = e0.clone().applyAxisAngle(axis, sg * deg * Math.PI / 180);
-                if (lift(c) >= 0.17) { best = c; break; }
-              }
+          const lift = (d: V3) => (d[0] * pq.x + d[1] * pq.y + d[2] * pq.z) * sgn;
+          clearOfRings = lift;
+          // how far from well open: nothing between 0.28 and 0.45, and under 0.17 is no good at all
+          const short = (d: V3) => { const l = lift(d); return l < 0.17 ? 10 - l : l < 0.28 ? 0.28 - l : l > 0.45 ? l - 0.45 : 0; };
+          if (short(endDir) > 0) {
+            let best = endDir, least = short(endDir);
+            for (let deg = 2; deg <= 180 && least > 0; deg += 2) {
+              for (const sg of [1, -1]) { const c = turnedAbout(endDir, toS, sg * deg); if (short(c) < least) { least = short(c); best = c; } }
             }
-            if (best) endDir = norm([best.x, best.y, best.z] as V3);
+            endDir = best;
           }
         }
         // a world with a face it is known for: arrive over it, turned towards the Sun as far as it takes for it to be lit,
@@ -1950,12 +2077,34 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (face && len(toS) > 0) {
           const off = Math.acos(Math.max(-1, Math.min(1, vdot(face, toS))));
           // (Pluto may be turned a little further from the Sun: its heart is pale enough to read in low light, and wide enough to be lost near the edge)
-          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(id === 'eros' ? 55 : 28), THREE.MathUtils.degToRad(id === 'pluto' || id === 'eros' ? 70 : 55)); // (Eros with the Sun low, so its craters throw shadows)
+          const goal = THREE.MathUtils.clamp(off, THREE.MathUtils.degToRad(id === 'eros' ? 55 : 40), THREE.MathUtils.degToRad(id === 'pluto' || id === 'eros' ? 70 : 55)); // (Eros with the Sun low, so its craters throw shadows)
           let w = sub(face, scale(toS, vdot(face, toS)));
           if (len(w) < 1e-3) w = cross(toS, north);
           endDir = norm(add(scale(toS, Math.cos(goal)), scale(norm(w), Math.sin(goal))));
         }
+        const best = view.distanceKm === undefined && len(toS) > 0 ? portraitOf(id, toS, camera.aspect < 1) : null;
+        if (best) { endDir = best.dir; endDist = r * best.far; focusHold = endDist * 4; }
         if (isCraftId(id)) endDir = craft.arrival(id, system.jd(), camera.aspect < 1);
+        // and with one of its moons in the picture, where a small turn about the Sun's line finds one: the light stays the same
+        else if (PLANETS.includes(id) && len(toS) > 0 && view.distanceKm === undefined && (!best || id === 'jupiter')) {
+          const moons = allBodies.filter((b) => b.kind === 'moon' && b.parent === id && (b.meanRadiusKm ?? 0) > 150 && system.pos(b.id)).map((b) => posOf(b.id));
+          const half = Math.tan(THREE.MathUtils.degToRad(55 / Math.min(1, camera.aspect * 1.3) > 78 ? 39 : 55 / Math.min(1, camera.aspect * 1.3) / 2));
+          const disc = Math.asin(Math.min(1, r / endDist)) * 1.25;
+          // whether a moon shows from this side: well inside the frame, and clear of the planet's face
+          const shows = (d: V3) => {
+            const cam = add(tg, scale(d, endDist)), fwd = scale(d, -1), right = norm(cross(fwd, north)), up = cross(right, fwd);
+            return moons.some((m) => {
+              const to = sub(m, cam), far = len(to), z = vdot(to, fwd);
+              if (z <= 0 || Math.acos(Math.min(1, z / far)) < disc) return false;
+              return Math.abs(vdot(to, right) / z) < half * camera.aspect * 0.8 && Math.abs(vdot(to, up) / z) < half * 0.65;
+            });
+          };
+          const fits = (d: V3) => shows(d) && (!clearOfRings || clearOfRings(d) >= 0.2);
+          for (let deg = 0; deg <= (best ? 27 : 60); deg += 3) {
+            const found = [deg, -deg].map((x) => turnedAbout(endDir, toS, x)).find(fits);
+            if (found) { endDir = found; break; }
+          }
+        }
         // a moon is swung round well inside its distance from its planet, so the planet is never flown through or past close
         const swingAt = host ? Math.min(endDist * 40, len(sub(tg, posOf(host))) * 0.4) : undefined;
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
@@ -1981,7 +2130,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         return;
       }
       pendingView = null; leaveView(); if (flight.mode === 'cruise') flight.stop();
-      cruising = false; afterLeg = null; asked++;
+      cruising = false; asked++;
       earth?.load(); deep.load(); lazyMaps.get('earth')?.(); lazyMaps.delete('earth');
       entered = true; forceCtx = true;
       pb = { s: 0, playing: false, metres: 10 ** FROM, waiting: false };
@@ -1998,7 +2147,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const v = VIEWS.find((x) => x.id === id);
       if (!v) return false;
       loadFar();
-      riding = false; ++asked; pull = null; looking = false; afterLeg = null; cruising = false;
+      riding = false; ++asked; pull = null; looking = false; cruising = false;
       if (pendingFly) { pendingFly.reject(abort('replaced by a view')); pendingFly = null; }
       for (const w of [v.from, v.at]) {
         // a dwarf planet's globe is made the first time it is wanted: make it now, so that its map can be waited for
@@ -2157,7 +2306,6 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     /** brake at once, mid-trip: you stay where you are, flying free, and the place named is the one nearest */
     stop() {
       if (flight.mode !== 'cruise') return;
-      afterLeg = null;
       const id = nearNow;
       focusId = PLANETS.includes(id) || id === 'sun' ? '' : id;
       focusKey = id; focusName = id === 'sun' ? 'the Sun' : systems.name(id) ?? craft.name(id) ?? system.body(id)?.name ?? PLANET_NAMES[id] ?? id;
@@ -2232,6 +2380,33 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get view() { return view?.id ?? null; },
     /** what "circle" would circle from here */
     get circleName() { return circleTarget().name; },
+    /** the place you came to rest at, when it is wholly off the screen in free flight: its name and which way it lies (screen x right, y down) */
+    lost(): { name: string; x: number; y: number } | null {
+      const at = flight.mode === 'free' && !dive && !pb && homed?.key === focusKey ? homed : null;
+      if (!at) return null;
+      // (how big a thing looks from where you are: its own size, or for a galaxy or a nebula a share of the distance we framed it from)
+      const size = flight.focus.radius > 0 ? radOf(at.key) || flight.focus.radius : at.far / 25;
+      const see = (p: V3, r: number) => {
+        const v = new THREE.Vector3(...sub(p, flight.pos)), d = v.length(); v.applyQuaternion(camera.quaternion.clone().invert());
+        const ty = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), tx = ty * camera.aspect;
+        const ahead = v.z < 0, sx = ahead ? v.x / -v.z / tx : 0, sy = ahead ? v.y / -v.z / ty : 0;
+        const inside = ahead && Math.abs(sx) <= 1 && Math.abs(sy) <= 1;
+        // the ray of the screen nearest to it: if even that misses the thing, none of it is in view
+        const flat = Math.hypot(v.x / tx, v.y / ty) || 1, out = ahead ? Math.max(Math.abs(sx), Math.abs(sy)) : Math.max(Math.abs(v.x / tx), Math.abs(v.y / ty)) / flat;
+        const ex = ahead ? sx / out : v.x / tx / flat / (out || 1), ey = ahead ? sy / out : v.y / ty / flat / (out || 1);
+        const off = inside ? 0 : new THREE.Vector3(ex * tx, ey * ty, -1).angleTo(v);
+        const ang = Math.asin(Math.min(1, r / d));
+        return { seen: inside || off <= ang, ang, x: v.x, y: -v.y };
+      };
+      const home = see(at.centre(), size);
+      if (home.seen) return null;
+      // another world big in front of you is what you are looking at now: the one you left is not "lost"
+      const other = circleTarget();
+      if (other.id !== at.key) { const o2 = see(other.focus.centre(), other.focus.radius); if (o2.seen && o2.ang > 0.05) return null; }
+      const n = Math.hypot(home.x, home.y);
+      return { name: focusName, x: n > 1e-9 ? home.x / n : 0, y: n > 1e-9 ? home.y / n : 1 };
+    },
+    turnBack() { if (homed?.key === focusKey) flight.faceTo(homed.centre); },
     get mode() { return flight.mode; },
     get focus() { return { id: focusKey, name: focusName }; },
     get looking() { return looking; },

@@ -38,7 +38,7 @@ That changed in April 2026, when the four people of Artemis II flew round the fa
 
 <figure class="photo">
   <img src="/img/learn/moon-south-pole-clementine.jpg" alt="A grey cratered landscape seen from straight above, with crater floors near the middle filled with black shadow." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Moon's south pole from straight above, built from about 1,500 pictures taken by the Clementine spacecraft in 1994. The pole is at the centre. The Sun only ever skims the horizon here, so the black crater floors are always in shadow. Credit: NASA/JPL/USGS.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> The Moon's south pole from straight above, built from about 1,500 pictures taken by the Clementine spacecraft in 1994. The pole is at the centre. The Sun only ever skims the horizon here, so the black crater floors are always in shadow. Credit: NASA/JPL/USGS.</figcaption>
 </figure>
 
 In October 2009 a spacecraft called LCROSS fired a spent rocket stage into one of those craters, Cabeus, and flew through the cloud it threw up. The cloud held water. Other spacecraft have since found the signs of ice on the surface in the shadows round both poles.

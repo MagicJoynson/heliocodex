@@ -82,7 +82,7 @@ const forces: Scene = {
 
 const sunPhoto = photoScene({
   src: '/img/learn/sun-sunspots-sdo.jpg',
-  caption: 'A real photograph: the Sun in ordinary light in October 2014, by NASA’s Solar Dynamics Observatory. The dark patches are sunspots. Credit: NASA/SDO.',
+  caption: 'A real photograph: the Sun in ordinary light in October 2014, by NASA’s Solar Dynamics Observatory. The orange colour is added. The dark patches are sunspots. Credit: NASA/SDO.',
   say: ['A tug of war between the forces', 'Hydrogen becomes helium, and mass becomes light'], zoom: [0.9, 1.05], focus: [0.5, 0.5],
 });
 

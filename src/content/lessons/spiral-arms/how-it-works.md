@@ -39,5 +39,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/ngc-6744-eso.jpg" alt="A large spiral galaxy seen nearly face-on: a small yellow oval centre and many loose, ragged blue arms dotted with pink, spread across a field of foreground stars." width="1100" height="926" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The spiral galaxy NGC 6744, taken with the 2.2-metre telescope at La Silla in Chile through four filters. The red marks glowing hydrogen gas. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, made from pictures through four filters.</b> The spiral galaxy NGC 6744, taken with the 2.2-metre telescope at La Silla in Chile through four filters. The red marks glowing hydrogen gas. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-25
 sources:
   - { label: "NASA, From Stargazers to Starships: the celestial sphere", url: "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" }
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }
@@ -20,7 +20,7 @@ questions:
     a: "No. It takes 23 hours 56 minutes 4 seconds."
     why: "In that time the Earth has moved on about one degree round its orbit, so it must turn nearly four minutes more to face the Sun again."
 ---
-Astronomers still talk about the sky as the ancients saw it: a great hollow ball with the stars fixed to the inside, turning round us once a day. Nobody believes in the ball any more, but it is a very handy way of saying where things are. It is called the celestial sphere.
+Astronomers still talk about the sky as the ancients saw it: a great hollow ball with the stars fixed to the inside, turning round us once a day. Nobody believes in the ball any more, but it is a very handy way of saying where things are. It is called the celestial sphere.&#8288;<a class="src" href="https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" aria-label="Source: NASA, From Stargazers to Starships: the celestial sphere"></a>
 
 | On the Earth | In the sky |
 |---|---|
@@ -50,8 +50,8 @@ The southern pole has no bright star near it now, as the photograph shows.
 | Cairo, 30 degrees north | 30 degrees up | Fewer never set, and more of the southern sky comes into view. |
 | The equator | On the horizon | Every star rises straight up and sets straight down. You can see the whole sky over a year. |
 
-The rule is simple. The height of the pole above your horizon, in degrees, equals your latitude. A navigator who measured the height of Polaris had the ship's latitude to within a degree.
+The rule is simple. The height of the pole above your horizon, in degrees, equals your latitude.&#8288;<a class="src" href="https://arxiv.org/abs/2206.07491" aria-label="Source: Polaris: the mathematics of navigation (2022)"></a> A navigator who measured the height of Polaris had the ship's latitude to within a degree.
 
-**Two kinds of day.** Measured against the stars, the Earth turns once in 23 hours, 56 minutes and 4 seconds. That is called the sidereal day. But in that time the Earth has also moved on round its orbit, by about one degree. The Sun is no longer in quite the same direction, and the Earth has to turn for nearly four minutes more to bring it back to the same place in the sky. That makes the 24 hours on the clock.
+**Two kinds of day.** Measured against the stars, the Earth turns once in 23 hours, 56 minutes and 4 seconds.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA, Earth fact sheet"></a> That is called the sidereal day. But in that time the Earth has also moved on round its orbit, by about one degree. The Sun is no longer in quite the same direction, and the Earth has to turn for nearly four minutes more to bring it back to the same place in the sky. That makes the 24 hours on the clock.
 
 Four minutes a day is two hours a month and 24 hours a year. So after exactly one year the stars are back where they began.

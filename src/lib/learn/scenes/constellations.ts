@@ -25,7 +25,7 @@ const figure = (ctx: CanvasRenderingContext2D, pts: [number, number, string?][],
 
 // ---- 1. join the dots (the hero)
 // the opening is a photograph; the drawing that stood there is still the first picture of the story
-export const lens = photoScene({ src: '/img/learn/orion-over-alma-eso.jpg', caption: 'A real photograph: Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky. The colours are real. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.', say: ['', ''], hero: true, focus: [0.6, 0.45] });
+export const lens = photoScene({ src: '/img/learn/orion-over-alma-eso.jpg', caption: 'A real photograph: Orion above the ALMA telescopes in Chile, seen upside down from the south. Betelgeuse is the orange star in the middle of the sky. Credit: ESO/B. Tafreshi (twanight.org), CC BY 4.0.', say: ['', ''], hero: true, focus: [0.6, 0.45] });
 
 const drawing: Scene = {
   caption: 'Join-the-dots, a drawing of the idea: a hunter, picked out of the stars. The star positions are only roughly drawn. People everywhere have done this, and different peoples saw different pictures in the same stars.',
