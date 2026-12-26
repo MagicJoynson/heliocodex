@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Makes the pictures the 3D view lays on the discs of Andromeda, Triangulum and the Magellanic Clouds.
+
+Each comes from a photograph the site already holds (all CC BY 4.0, see /sources): the separate stars, which are mostly
+in our own galaxy, are taken out, the sky is taken back to black, the galaxy is turned so its long axis lies across,
+and its edge is faded away. The companions beside it are painted out.
+
+Run from the repository root: python3 scripts/data/build-galaxy-discs.py
+"""
+from PIL import Image, ImageFilter, ImageDraw
+import numpy as np
+
+Image.MAX_IMAGE_PIXELS = None
+OUT = 'public/textures/galaxy-%s.webp'
+# centre and half-length in the source's own pixels; turn: degrees the long axis rises to the right; flat: height to
+# width of the oval kept; spots: (x, y, radius) painted out
+GALAXIES = {
+    'm31': dict(src='public/img/open/andromeda-galaxy.webp', centre=(1620, 515), half=1500, turn=5.0, flat=0.36, spots=[(1204, 282, 75), (1722, 1150, 190)]),
+    'm33': dict(src='public/img/open/triangulum-galaxy.webp', centre=(1310, 1060), half=1180, turn=28.0, flat=0.68, spots=[]),
+    'lmc': dict(src='public/img/learn/lmc-vista-eso.jpg', centre=(530, 600), half=500, turn=28.0, flat=0.82, spots=[]),
+    'smc': dict(src='public/img/learn/smc-vista-eso.jpg', centre=(520, 470), half=400, turn=-40.0, flat=0.75, spots=[(960, 340, 80), (417, 90, 30)]),
+}
+
+
+def smooth(a, b, x):
+    t = np.clip((x - a) / (b - a), 0, 1)
+    return t * t * (3 - 2 * t)
+
+
+for name, g in GALAXIES.items():
+    im = Image.open(g['src']).convert('RGB')
+    cx, cy = g['centre']
+    half = g['half']
+    scale = 640 / half  # the galaxy 1,280 across while it is worked on
+    im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
+    cx, cy = cx * scale, cy * scale
+    # the sky's own colour, from the darkest parts of the frame
+    a = np.asarray(im, np.float32)
+    dark = a.reshape(-1, 3)
+    sky = np.percentile(dark, 12, axis=0)
+    # stars out: the middle value of each patch, used wherever the picture stands well above it
+    med = im.filter(ImageFilter.MedianFilter(5))
+    b = np.asarray(med, np.float32)
+    wide = np.asarray(im.resize((im.width // 4, im.height // 4)).filter(ImageFilter.MedianFilter(9)).resize(im.size, Image.BICUBIC), np.float32)
+    star = smooth(14, 45, (b - wide).max(axis=2))[..., None]
+    core = smooth(55, 20, np.hypot(*np.meshgrid(np.arange(im.width) - cx, np.arange(im.height) - cy)))[..., None]
+    b = b * (1 - star * (1 - core)) + wide * (star * (1 - core))
+    for (x, y, r) in g['spots']:
+        m = Image.new('L', im.size, 0)
+        ImageDraw.Draw(m).ellipse([(x - r) * scale, (y - r) * scale, (x + r) * scale, (y + r) * scale], fill=255)
+        m = np.asarray(m.filter(ImageFilter.GaussianBlur(r * scale / 4)), np.float32)[..., None] / 255
+        around = np.asarray(im.resize((im.width // 16, im.height // 16)).filter(ImageFilter.MedianFilter(9)).resize(im.size, Image.BICUBIC), np.float32)
+        b = b * (1 - m) + around * m
+    b = np.clip((b - sky) / (255 - sky), 0, 1) * 255
+    out = Image.fromarray(b.round().astype(np.uint8))
+    out = out.rotate(-g['turn'], resample=Image.BICUBIC, center=(cx, cy))
+    hw, hh = 640, round(640 * g['flat'])
+    out = out.crop((round(cx - hw), round(cy - hh), round(cx + hw), round(cy + hh)))
+    x, y = np.meshgrid((np.arange(out.width) + 0.5) / hw - 1, (np.arange(out.height) + 0.5) / hh - 1)
+    edge = smooth(1.0, 0.62, np.hypot(x, y))[..., None]
+    out = Image.fromarray((np.asarray(out, np.float32) * edge).round().astype(np.uint8))
+    out = out.resize((1024, round(1024 * g['flat'])), Image.LANCZOS)
+    out.save(OUT % name, quality=86, method=6)
+    print(name, out.size)

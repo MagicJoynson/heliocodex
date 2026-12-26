@@ -1,6 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { canHide, onDisc, type Disc } from './hidden';
-import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int } from 'three/tsl';
+import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, abs } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
 
 /**
@@ -614,34 +614,62 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const lgGain = u1(0);
   type LG = { name: string; type: string | null; p: V3; ra: number; dec: number; kpc: number; mv?: number; rh?: number; pa?: number; ell?: number };
   let lg: LG[] = [];
+  /**
+   * A galaxy's own photograph on a flat disc. `half` is half the picture's width in parsecs and `flat` its height to
+   * width: the height is stretched out on the disc by the tilt, so that from the Earth it falls back into place.
+   */
+  function disc(name: string, g: LG, half: number, paDeg: number, inclDeg: number, flat: number) {
+    const [ex, ey] = discAxes(g.ra, g.dec, paDeg, inclDeg);
+    const home = radecToEngine(g.ra, g.dec), normal = norm(cross(ex, ey));
+    // as seen from the Earth, with the far side at the top: which way along the long axis is then to the right
+    const across = cross(home, ey);
+    const right = Math.sign(across[0] * ex[0] + across[1] * ex[1] + across[2] * ex[2]) || 1;
+    const tall = (half * flat) / Math.max(Math.cos((inclDeg * Math.PI) / 180), flat * 0.75);
+    const geo = new THREE.PlaneGeometry(2, 2, 24, 24);
+    const at = geo.attributes.position, rel = new Float32Array(at.count * 3);
+    for (let i = 0; i < at.count; i++) {
+      const x = at.getX(i) * half * right, y = at.getY(i) * tall;
+      for (let k = 0; k < 3; k++) rel[i * 3 + k] = ex[k] * x + ey[k] * y;
+    }
+    geo.setAttribute('position', new THREE.BufferAttribute(rel, 3));
+    const picture = new THREE.Texture();
+    picture.colorSpace = THREE.SRGBColorSpace;
+    void farGate.then(() => new THREE.TextureLoader().loadAsync(`/textures/galaxy-${name}.webp`)).then((t) => { picture.image = t.image; picture.needsUpdate = true; }).catch((e) => console.error(`the picture of ${g.name} did not load`, e));
+    const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+    const toMid = uniform(new THREE.Vector3(...g.p)).sub(camPc);
+    const toPoint = positionGeometry.add(toMid);
+    mat.positionNode = toPoint.mul(float(FAR).div(max(length(toMid), float(half))));
+    // edge on, a flat picture would thin to a bright line: it gives way there
+    const facing = abs(dot(toPoint.normalize(), vec3(...normal)));
+    mat.colorNode = vec4(texture(picture, uv()).rgb.mul(1.35).mul(lgGain).mul(smoothstep(0.02, 0.3, facing).mul(0.85).add(0.15)), 1);
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.frustumCulled = false;
+    mesh.renderOrder = -13;
+    gated.push({ s: mesh as unknown as THREE.Sprite, g: lgGain });
+    mesh.visible = false;
+    root.add(mesh);
+  }
+
   ready.push(later('/data/deep/local-group.json').then((r) => r.json()).then((j: { galaxies: LG[] }) => {
     lg = j.galaxies;
     const by = (n: string) => lg.find((g) => g.name === n);
     const pos: number[] = [], col: number[] = [];
     const add4 = (a: Float32Array, c: number[]) => { for (let i = 0; i < a.length; i++) { pos.push(a[i]); col.push(c[i]); } };
-    // Andromeda (M31): position angle 38°, tilted 77° (Walterbos and Kennicutt 1987); larger than ours, with its ring of stars at 10 kpc
-    const m31 = by('Andromeda');
-    if (m31) {
-      const sp = makeSpiral({ seed: 31, n: Math.round(nMW * 0.45), scaleLen: 5300, rMax: 26000, height: 400, pitchDeg: 7, armWidth: 700,
-        arms: [{ theta0: 0, r0: 5000, rMax: 24000, weight: 1 }, { theta0: Math.PI, r0: 5000, rMax: 24000, weight: 1 }],
-        bulge: 1500, bulgeShare: 0.2 });
-      const [ex, ey] = discAxes(m31.ra, m31.dec, 38, 77);
-      const a = place(sp.light, ex, ey, m31.p);
-      add4(a, sp.light.col);
+    // Andromeda, Triangulum and the Magellanic Clouds are drawn from photographs of them, laid on a disc at their real
+    // place and tilt (scripts/data/build-galaxy-discs.py), so from the Earth they look as they do to a camera.
+    // Andromeda: position angle 38°, tilted 77° (Walterbos and Kennicutt 1987); Triangulum: tilt from its ellipticity
+    const m31 = by('Andromeda'), m33 = by('Triangulum'), lmc = by('LMC'), smc = by('SMC');
+    if (m31) disc('m31', m31, 25_000, 38, 77, 0.36);
+    if (m33) disc('m33', m33, 9_500, m33.pa ?? 23, (Math.acos(1 - (m33.ell ?? 0.41)) * 180) / Math.PI, 0.68);
+    if (lmc) disc('lmc', lmc, 5_000, 170, 30, 0.82);
+    if (smc) disc('smc', smc, 3_500, 45, 60, 0.75);
+    // a round heart for Andromeda, which a flat picture loses when seen edge on
+    const R = rng(31);
+    if (m31) for (let i = 0; i < 700; i++) {
+      const g = () => R.gauss() * 500;
+      pos.push(m31.p[0] + g(), m31.p[1] + g(), m31.p[2] + g(), 160);
+      col.push(1, 0.82, 0.6, 0.012);
     }
-    // Triangulum (M33): position angle 23°, tilt from its ellipticity
-    const m33 = by('Triangulum');
-    if (m33) {
-      const sp = makeSpiral({ seed: 33, n: Math.round(nMW * 0.12), scaleLen: 1600, rMax: 8000, height: 200, pitchDeg: 20, armWidth: 350,
-        arms: [{ theta0: 0, r0: 900, rMax: 8000, weight: 1 }, { theta0: Math.PI, r0: 900, rMax: 8000, weight: 1 }],
-        bulge: 300, bulgeShare: 0.05 });
-      const [ex, ey] = discAxes(m33.ra, m33.dec, m33.pa ?? 23, (Math.acos(1 - (m33.ell ?? 0.41)) * 180) / Math.PI);
-      add4(place(sp.light, ex, ey, m33.p), sp.light.col);
-    }
-    // the Magellanic Clouds: lumpy, barred
-    const lmc = by('LMC'), smc = by('SMC');
-    if (lmc) { const [ex, ey] = discAxes(lmc.ra, lmc.dec, 170, 30); const c = makeIrregular(51, Math.round(nMW * 0.06), 2800, 900); add4(place(c, ex, ey, lmc.p), c.col); }
-    if (smc) { const [ex, ey] = discAxes(smc.ra, smc.dec, 45, 60); const c = makeIrregular(64, Math.round(nMW * 0.025), 1600, 500); add4(place(c, ex, ey, smc.p), c.col); }
     // the rest, one soft glow each: as wide as twice their half-light radius, as bright as measured
     for (const g of lg) {
       if (['Andromeda', 'Triangulum', 'LMC', 'SMC'].includes(g.name) || g.mv === undefined) continue;
@@ -1240,15 +1268,10 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   /** how far out to stand from each, in parsecs, for its disc to fill a good part of the picture */
-  const STANDS: Record<string, number> = { Andromeda: 75_000, Triangulum: 24_000, LMC: 13_000, SMC: 8_000 };
-  const galaxyAt = (name: string): { p: V3; stand: number; label: string; from: V3 } | null => {
+  const STANDS: Record<string, number> = { Andromeda: 68_000, Triangulum: 26_000, LMC: 15_000, SMC: 12_000 };
+  const galaxyAt = (name: string): { p: V3; stand: number; label: string } | null => {
     const g = lg.find((x) => x.name === name);
-    if (!g) return null;
-    // seen from between its own face and the way home, so that the disc shows its shape
-    const [pa, tilt] = name === 'Andromeda' ? [38, 77] : name === 'Triangulum' ? [g.pa ?? 23, (Math.acos(1 - (g.ell ?? 0.41)) * 180) / Math.PI] : name === 'LMC' ? [170, 30] : [45, 60];
-    const [ex, ey] = discAxes(g.ra, g.dec, pa, tilt), home = norm(scale(add(GAL_CENTRE, g.p), -1)), n = norm(cross(ex, ey));
-    const face = vdot(n, home) < 0 ? scale(n, -1) : n;
-    return { p: g.p, stand: STANDS[name] ?? 60_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name, from: norm(add(scale(face, 0.85), scale(home, 0.45))) };
+    return g ? { p: g.p, stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);
