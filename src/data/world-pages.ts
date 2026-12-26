@@ -117,7 +117,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     near: {
       src: '/img/learn/io-tupan-patera-galileo-2001.jpg', width: 736, height: 680,
       alt: 'A volcanic crater seen from above, its floor patched in bright orange, red and dark green, set in pale yellow ground.',
-      caption: '<b data-k="photograph">A photograph.</b> Tupan Patera, a volcanic crater on Io about 75 km across, taken by NASA’s Galileo spacecraft in October 2001. The colours are only a little stronger than the eye would see, and the red includes some infrared light. Credit: NASA/JPL/University of Arizona.',
+      caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Tupan Patera, a volcanic crater on Io about 75 km across, taken by NASA’s Galileo spacecraft in October 2001. The colours are only a little stronger than the eye would see, and the red includes some infrared light. Credit: NASA/JPL/University of Arizona.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -676,7 +676,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     near: {
       src: '/img/learn/miranda-verona-voyager2-1986.jpg', width: 1016, height: 1002,
       alt: 'Ridges, grooves and a great bright cliff face falling into black shadow.',
-      caption: '<b data-k="photograph">A photograph.</b> Verona Rupes, the great cliff below and right of centre, taken by NASA’s Voyager 2 on 24 January 1986 from 36,250 km. This is the only view of it, at a slant, so its height is not well known: estimates run from 5 to 20 km. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph in black and white.</b> Verona Rupes, the great cliff below and right of centre, taken by NASA’s Voyager 2 on 24 January 1986 from 36,250 km. This is the only view of it, at a slant, so its height is not well known: estimates run from 5 to 20 km. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -771,7 +771,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/titania-voyager2-1986.jpg', width: 784, height: 560,
       alt: 'A pale grey, round moon with bright streaks and many circular craters, and a long curved valley near its right edge.',
-      caption: '<b data-k="photograph">A photograph.</b> Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft at a distance of about 500,000 km. A long canyon curves near the right-hand edge. Credit: NASA/JPL.',
+      caption: '<b data-k="photograph">A photograph in black and white.</b> Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft at a distance of about 500,000 km. A long canyon curves near the right-hand edge. Credit: NASA/JPL.',
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
@@ -1358,7 +1358,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/hygiea-sphere-eso-2019.jpg', width: 1280, height: 824,
       alt: 'A fuzzy, nearly round grey ball with faint lighter and darker patches against black.',
-      caption: '<b data-k="photograph">A photograph.</b> Hygiea, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. It is blurred because Hygiea is far away and small. Credit: ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="photograph">A photograph in black and white.</b> Hygiea, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. It is blurred because Hygiea is far away and small. Credit: ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [
@@ -1419,7 +1419,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     picture: {
       src: '/img/learn/makemake-hubble-2015.jpg', width: 1280, height: 1280,
       alt: 'A very bright white dot with faint rays across it, and a tiny, much fainter dot just above and to its left.',
-      caption: '<b data-k="photograph">A photograph.</b> Makemake and its moon, from the Hubble Space Telescope, April 2015. The moon is the faint dot above the bright glare of Makemake. Credit: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
+      caption: '<b data-k="photograph">A photograph in black and white.</b> Makemake and its moon, from the Hubble Space Telescope, April 2015. The moon is the faint dot above the bright glare of Makemake. Credit: NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Reduced in size.',
     },
     chapters: [
       { title: 'What it looks like', paras: [

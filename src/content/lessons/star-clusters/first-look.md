@@ -35,7 +35,7 @@ There is a second kind, far bigger. A globular cluster is a ball of many thousan
 
 <figure class="photo">
   <img src="/img/learn/m13-hubble.jpg" alt="A dense ball of thousands of stars, mostly white and yellow with some red and blue, thickest in the middle." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The middle of the globular cluster M13, by the Hubble Space Telescope. It holds hundreds of thousands of stars and lies about 25,000 light years away in the constellation Hercules. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The middle of the globular cluster M13, by the Hubble Space Telescope. It holds hundreds of thousands of stars and lies about 25,000 light years away in the constellation Hercules. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.</figcaption>
 </figure>
 
 **Three kinds.** NASA's Hubble team sorts clusters into three types. They can hold as few as ten stars or as many as millions, and in most cases the stars formed together from the same cloud of gas and dust.

@@ -8,7 +8,7 @@ import { type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(80, 1977);
-const M13 = 'A real photograph: the star cluster M13 in the constellation Hercules, more than 100,000 stars about 25,000 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.';
+const M13 = 'A real photograph, in colours built from filters, some infrared: the star cluster M13 in the constellation Hercules, more than 100,000 stars about 25,000 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/m13-hubble.jpg', caption: M13, say: ['', ''], hero: true, cover: true, zoom: [1, 1.12], focus: [0.5, 0.5] });
 

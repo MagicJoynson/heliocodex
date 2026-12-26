@@ -45,7 +45,7 @@ They come in three main shapes.
 
 <figure class="photo">
   <img src="/img/learn/ugc-8091-irregular-hubble.jpg" alt="A loose, shapeless scatter of blue stars with a few glowing pink-red clouds, in front of many distant galaxies." width="1100" height="633" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> An irregular: the dwarf galaxy UGC 8091, about seven million light years away, by the Hubble Space Telescope. The red patches are clouds of gas where new stars are forming. Credit: ESA/Hubble, NASA, Y. Choi (NOIRLab), K. Gilbert (STScI), J. Dalcanton (Flatiron Institute and University of Washington), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> An irregular: the dwarf galaxy UGC 8091, about seven million light years away, by the Hubble Space Telescope. The red patches are clouds of gas where new stars are forming. Credit: ESA/Hubble, NASA, Y. Choi (NOIRLab), K. Gilbert (STScI), J. Dalcanton (Flatiron Institute and University of Washington), CC BY 4.0.</figcaption>
 </figure>
 
 Galaxies are not scattered evenly. They gather in groups and in great clusters of hundreds or thousands. From far enough away, the clusters join up into long threads with huge empty spaces between them, a little like the inside of a sponge.

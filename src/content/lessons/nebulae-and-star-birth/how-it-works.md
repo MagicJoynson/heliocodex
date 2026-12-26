@@ -58,7 +58,7 @@ A heavy star ends in a supernova, which throws its material out at 15,000 to 40,
 
 <figure class="photo">
   <img src="/img/learn/crab-nebula-hubble.jpg" alt="A ragged oval cloud laced with orange and green threads, glowing blue inside." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with chosen colours.</b> The Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star that was seen to explode in the year 1054, and it is still spreading. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.</figcaption>
 </figure>
 
 **Round again.** The gas thrown out by dying stars mixes back into the clouds between the stars, carrying the new elements those stars made.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/" aria-label="Source: NASA, Stars"></a> Later stars form from it.

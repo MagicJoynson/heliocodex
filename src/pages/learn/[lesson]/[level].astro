@@ -169,7 +169,10 @@ const prose = ((lessonHtml.includes('class="src"') ? '<p class="src-hint">Tap a 
       note = Object.assign(document.createElement('span'), { className: 'src-note' });
       note.append('Source: ', link);
       note.setAttribute('role', 'status');
-      mark.after(note);
+      // a comma or full stop after the mark stays with its words, not at the start of a line under the note
+      const next = mark.nextSibling, stop = next instanceof Text ? /^[,.;:)\]’”]+/.exec(next.data) : null;
+      if (stop) (next as Text).splitText(stop[0].length).before(note);
+      else mark.after(note);
       mark.setAttribute('aria-expanded', 'true');
       open = mark;
     };

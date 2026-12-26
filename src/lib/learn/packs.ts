@@ -8,7 +8,7 @@ export interface Pack {
   name: string;
   /** One or two plain sentences on what the pack covers and who it is for. */
   blurb: string;
-  photo: { src: string; width: number; height: number; alt: string; caption: string };
+  photo: { src: string; width: number; height: number; alt: string; caption: string; says?: string };
   stages: { title: string; about: string; lessons: string[] }[];
   coming: string[];
   /** Places on the site to go and see the subject for yourself. */
@@ -48,7 +48,7 @@ export const PACKS: Pack[] = [
     id: 'the-solar-system',
     name: 'Everything about the Solar System',
     blurb: 'The Sun and all that goes round it: planets, moons, rings, comets and the cold edge, and the rules that keep them moving.',
-    photo: { src: `${P}sun-sunspots-sdo.jpg`, width: 1024, height: 990, alt: 'The whole Sun as an orange disc with a cluster of dark spots below the middle.', caption: 'The Sun in October 2014, with a group of sunspots wider than ten Earths. The orange colour is added. Credit: NASA/SDO.' },
+    photo: { says: 'A photograph, with chosen colours.', src: `${P}sun-sunspots-sdo.jpg`, width: 1024, height: 990, alt: 'The whole Sun as an orange disc with a cluster of dark spots below the middle.', caption: 'The Sun in October 2014, with a group of sunspots wider than ten Earths. The orange colour is added. Credit: NASA/SDO.' },
     stages: [
       { title: 'The Sun', about: 'The star in the middle, which holds almost all of the mass.', lessons: ['what-the-sun-is', 'how-the-sun-shines', 'the-active-sun', 'the-suns-reach'] },
       { title: 'The planets', about: 'Three kinds of world, how they formed, and why their skies differ.', lessons: ['three-kinds-of-planet', 'what-counts-as-a-planet', 'the-earth-as-a-planet', 'how-the-planets-formed', 'inside-planets-and-magnetic-shields', 'air-and-the-greenhouse', 'rings'] },
@@ -63,7 +63,7 @@ export const PACKS: Pack[] = [
     id: 'stars',
     name: 'Everything about stars',
     blurb: 'What a star is, how to read one from its light, the stars round us, and how they are born, live and die. Start at the top and each lesson sets up the next.',
-    photo: { src: `${P}omega-centauri-hubble.jpg`, width: 1100, height: 562, alt: 'A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.', caption: 'About 100,000 stars in the heart of the cluster Omega Centauri. The colours were chosen, from ultraviolet and near infrared light. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.' },
+    photo: { says: 'A photograph, with chosen colours.', src: `${P}omega-centauri-hubble.jpg`, width: 1100, height: 562, alt: 'A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.', caption: 'About 100,000 stars in the heart of the cluster Omega Centauri. The colours were chosen, from ultraviolet and near infrared light. Credit: NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0.' },
     stages: [
       { title: 'What a star is', about: 'Begin with the one star we can see close up.', lessons: ['what-the-sun-is', 'what-a-star-is', 'how-the-sun-shines'] },
       { title: 'Reading a star', about: 'Colour, brightness and distance: how anything is known about a point of light.', lessons: ['colour-and-brightness', 'reading-starlight', 'measuring-distance'] },

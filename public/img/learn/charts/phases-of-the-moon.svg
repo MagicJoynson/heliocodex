@@ -21,7 +21,7 @@
 <line x1="640.0" y1="600.0" x2="640.0" y2="658.0" stroke="#ece7dc" stroke-opacity=".18"/>
 <circle cx="640.0" cy="570.0" r="20.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M640.0,590.0 A20.0,20.0 0 0 1 640.0,550.0 Z" fill="#d9d4c7"/>
 <circle cx="640.0" cy="690.0" r="28.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M640.0,662.0 A28.0,28.0 0 0 1 640.0,718.0 A0.0,28.0 0 0 0 640.0,662.0 Z" fill="#d9d4c7"/>
-<text class="lab" x="640.0" y="752.0" font-size="22" fill="#ece7dc" text-anchor="middle">First quarter</text><g class="km" data-key="First quarter"><circle cx="640.0" cy="744.3" r="33.0" fill="#e9c48a"/><text x="640.0" y="759.7" font-size="44" fill="#0b0b0c" text-anchor="middle">4</text></g>
+<text class="lab" x="640.0" y="752.0" font-size="22" fill="#ece7dc" text-anchor="middle">First quarter</text><g class="km" data-key="First quarter"><circle cx="640.0" cy="757.0" r="33.0" fill="#e9c48a"/><text x="640.0" y="772.4" font-size="44" fill="#0b0b0c" text-anchor="middle">4</text></g>
 <line x1="781.4" y1="541.4" x2="822.4" y2="582.4" stroke="#ece7dc" stroke-opacity=".18"/>
 <circle cx="760.2" cy="520.2" r="20.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M760.2,540.2 A20.0,20.0 0 0 1 760.2,500.2 Z" fill="#d9d4c7"/>
 <circle cx="845.1" cy="605.1" r="28.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M845.1,577.1 A28.0,28.0 0 0 1 845.1,633.1 A19.8,28.0 0 0 1 845.1,577.1 Z" fill="#d9d4c7"/>
@@ -37,7 +37,7 @@
 <line x1="640.0" y1="200.0" x2="640.0" y2="142.0" stroke="#ece7dc" stroke-opacity=".18"/>
 <circle cx="640.0" cy="230.0" r="20.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M640.0,250.0 A20.0,20.0 0 0 1 640.0,210.0 Z" fill="#d9d4c7"/>
 <circle cx="640.0" cy="110.0" r="28.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M640.0,82.0 A28.0,28.0 0 0 0 640.0,138.0 A0.0,28.0 0 0 0 640.0,82.0 Z" fill="#d9d4c7"/>
-<text class="lab" x="640.0" y="66.0" font-size="22" fill="#ece7dc" text-anchor="middle">Last quarter</text><g class="km" data-key="Last quarter"><circle cx="640.0" cy="58.3" r="33.0" fill="#e9c48a"/><text x="640.0" y="73.7" font-size="44" fill="#0b0b0c" text-anchor="middle">8</text></g>
+<text class="lab" x="640.0" y="66.0" font-size="22" fill="#ece7dc" text-anchor="middle">Last quarter</text><g class="km" data-key="Last quarter"><circle cx="640.0" cy="50.0" r="33.0" fill="#e9c48a"/><text x="640.0" y="65.4" font-size="44" fill="#0b0b0c" text-anchor="middle">8</text></g>
 <line x1="498.6" y1="258.6" x2="457.6" y2="217.6" stroke="#ece7dc" stroke-opacity=".18"/>
 <circle cx="519.8" cy="279.8" r="20.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M519.8,299.8 A20.0,20.0 0 0 1 519.8,259.8 Z" fill="#d9d4c7"/>
 <circle cx="434.9" cy="194.9" r="28.0" fill="#2a2a2e" stroke="#ece7dc" stroke-opacity=".25"/><path d="M434.9,166.9 A28.0,28.0 0 0 0 434.9,222.9 A19.8,28.0 0 0 1 434.9,166.9 Z" fill="#d9d4c7"/>

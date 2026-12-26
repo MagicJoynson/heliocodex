@@ -2,7 +2,8 @@
 import { kindOf, wordsOf } from '../../../lib/figcap';
 import { cover } from '../../../lib/learn/map';
 import { recordOf } from '../../../lib/learn/credit';
-import { FINDS, SEEN, PICKS } from '../../../lib/learn/finds';
+import { FINDS, SEEN, PICKS, ASKS } from '../../../lib/learn/finds';
+import TRIP from '../../../components/learn/trip.css?inline';
 import Crumbs from '../../../components/Crumbs.astro';
 import Reading from '../../../layouts/Reading.astro';
 import { allLessons } from '../../../lib/v2/margin/content';
@@ -43,6 +44,10 @@ const shot = (l: ReturnType<typeof find>) => {
   // what a slash joins may break after it, so a long credit never breaks inside a name
   return { src: c.src, width: c.width, height: c.height, kind: rec.kind, words: rec.words, credit: rec.credit.split('/') };
 };
+// a route whose every lesson has a question is drawn as a trip, each stop with its question and reading time
+const trip = ids.every((id) => ASKS[id]);
+const minutes = (id: string) => Math.max(2, Math.round((find(id).levels[0].body ?? '').split(/\s+/).length / 200));
+const altogether = ids.reduce((a, id) => a + minutes(id), 0);
 const titles = stages.flatMap((s) => s.lessons.map((l) => ({ id: l.id, title: l.data.title })));
 const others = PACKS.filter((p) => p.id !== pack.id);
 ---
@@ -52,13 +57,14 @@ const others = PACKS.filter((p) => p.id !== pack.id);
       <Crumbs trail={[['Learn', '/learn'], ['Routes', '/learn#routes-h'], [pack.name, null]]} />
       <h1>{pack.name}</h1>
       <p class="lead">{pack.blurb}</p>
-      <p class="count">{ids.length} lessons in {stages.length} parts. {deeper === ids.length ? 'Every one' : `${deeper} of them`} can be read again at a deeper level.</p>
+      {trip && <style is:inline set:html={TRIP}></style>}
+      <p class="count">{ids.length} lessons in {stages.length} parts{trip && `, about ${altogether} minutes of reading altogether`}. {deeper === ids.length ? 'Every one' : `${deeper} of them`} can be read again at a deeper level.</p>
       <p class="left-off" id="left-off" hidden></p>
       <p><a class="begin" id="begin" href={`/learn/${ids[0]}`}>Begin with lesson 1</a></p>
     </div>
     <figure>
       <img src={pack.photo.src} alt={pack.photo.alt} width={pack.photo.width} height={pack.photo.height} />
-      <figcaption><b data-k={kindOf(pack.photo.src)}>{wordsOf(pack.photo.src)}</b> {pack.photo.caption}</figcaption>
+      <figcaption><b data-k={kindOf(pack.photo.src)}>{pack.photo.says ?? wordsOf(pack.photo.src)}</b> {pack.photo.caption}</figcaption>
     </figure>
   </header>
 
@@ -69,20 +75,21 @@ const others = PACKS.filter((p) => p.id !== pack.id);
         <h2>{s.title}</h2>
         <p class="about">{s.about}</p>
       </div>
-        <ol class="shots">
+        <ol class:list={['shots', { trip }]}>
           {s.lessons.map((l) => {
             const p = shot(l);
             return (
-              <li class:list={{ first: l.number === 1 }} data-lesson={l.id}>
+              <li class:list={{ first: l.number === 1, disc: p.width && p.height && p.width / p.height < 1.15 }} data-lesson={l.id}>
                 <figure>
                   <a href={`/learn/${l.id}`} tabindex="-1" aria-hidden="true"><img src={p.src} alt="" width={p.width} height={p.height} loading={l.number === 1 ? undefined : 'lazy'} decoding="async" /></a>
                   <figcaption>{SEEN[l.id] && <span class="seen">{SEEN[l.id]}</span>}<b data-k={p.kind}>{p.words}</b> <span class="cap-credit">{p.credit.map((part, i) => <Fragment>{i > 0 && <Fragment>/<wbr /></Fragment>}{part}</Fragment>)}</span></figcaption>
                 </figure>
                 <div>
-                  <p class="num">Lesson {l.number}<span class="mark" data-mark hidden></span></p>
-                  <a class="lname" href={`/learn/${l.id}`}>{l.data.title}</a>
+                  <p class="num">{trip ? `Lesson ${l.number} · ${minutes(l.id)} min` : `Lesson ${l.number}`}<span class="mark" data-mark hidden></span></p>
+                  {trip && <a class="ask" href={`/learn/${l.id}`}>{ASKS[l.id]}</a>}
+                  {!trip && <a class="lname" href={`/learn/${l.id}`}>{l.data.title}</a>}
                   <p>{l.data.summary}</p>
-                  <p class="ahead">Find out {FINDS[l.id]}.</p>
+                  {!trip && <p class="ahead">Find out {FINDS[l.id]}.</p>}
                 </div>
               </li>
             );
@@ -162,12 +169,12 @@ const others = PACKS.filter((p) => p.id !== pack.id);
   .looks { display: grid; gap: 1.6rem; }
   /* a route with photographs */
   .shots { display: grid; gap: 2.4rem; list-style: none; margin: 0; padding: 0; }
-  .shots li { display: grid; grid-template-columns: minmax(6.5rem, 15rem) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
-  .shots li.first { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .shots:not(.trip) li { display: grid; grid-template-columns: minmax(6.5rem, 15rem) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
+  .shots:not(.trip) li.first { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   .shots figure { margin: 0; }
-  .shots img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
-  .shots .first figure { max-width: 46rem; }
-  .shots .first img { aspect-ratio: 16 / 9; }
+  .shots:not(.trip) img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  .shots:not(.trip) .first figure { max-width: 46rem; }
+  .shots:not(.trip) .first img { aspect-ratio: 16 / 9; }
   .shots figure a { background: none; }
   .note { margin-top: -.6rem; }
   .shots .lname { font: 400 1.55rem/1.25 var(--r-serif); color: var(--ink); text-decoration: none; }
@@ -184,8 +191,8 @@ const others = PACKS.filter((p) => p.id !== pack.id);
   .shots .next img { outline: 2px solid var(--accent); outline-offset: 4px; }
   .shots .read img { opacity: .55; }
   @media (max-width: 37.5em) {
-    .shots li:not(.first) { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
-    .shots li:not(.first) img { aspect-ratio: 1; }
+    .shots:not(.trip) li:not(.first) { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
+    .shots:not(.trip) li:not(.first) img { aspect-ratio: 1; }
   }
   .looks a { font: 400 1.32rem/1.25 var(--r-serif); color: var(--ink); text-decoration: none; background: linear-gradient(rgba(233,196,138,.5), rgba(233,196,138,.5)) 0 100% / 0 1px no-repeat; transition: background-size .3s ease; }
   .looks a:hover { background-size: 100% 1px; }

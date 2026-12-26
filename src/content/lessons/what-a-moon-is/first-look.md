@@ -29,7 +29,7 @@ Earth has one, and we call it the Moon. Mars has two small ones. Mercury and Ven
 
 <figure class="photo">
   <img src="/img/learn/phobos-mro-2008.jpg" alt="A lumpy, potato-shaped grey-brown moon covered in craters and grooves, with one very large crater at the right." width="900" height="880" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Phobos, the larger of the two moons of Mars, from 6,800 km away on 23 March 2008. It is about 27 km long, too small to pull itself round. Credit: NASA/JPL-Caltech/University of Arizona.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with processed colour.</b> Phobos, the larger of the two moons of Mars, from 6,800 km away on 23 March 2008. It is about 27 km long, too small to pull itself round. Credit: NASA/JPL-Caltech/University of Arizona.</figcaption>
 </figure>
 
 The giant planets have most of them. On 22 December 2026 the count stood at 115 for Jupiter, 293 for Saturn, 29 for Uranus and 16 for Neptune. Even little Pluto has five. The numbers keep going up, because the ones still being found are small, dark and very far away.

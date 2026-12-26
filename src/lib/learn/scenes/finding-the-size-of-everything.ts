@@ -8,7 +8,7 @@ import { type Step } from '../steps';
 import { TAU, photoScene, sun, dot, line } from '../kit';
 
 const backdrop = stars(90, 1838);
-const M31 = 'A real photograph: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
+const M31 = 'A real photograph, in colours built from filters, some infrared: the Andromeda galaxy, pieced together from more than 600 pictures taken by the Hubble Space Telescope over ten years. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.';
 const VENUS = 'A real picture from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012. The small dark marks are sunspots. The orange colour was chosen. Credit: NASA/SDO, HMI.';
 
 export const lens = photoScene({ src: '/img/learn/venus-transit-2012-sdo.jpg', caption: VENUS, say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.75, 0.45] });

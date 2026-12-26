@@ -146,7 +146,7 @@ const forgeScene: Scene = {
 // ---- 4. small stars hand it back
 const ringScene = photoScene({
   src: '/img/learn/ring-nebula-hubble.jpg',
-  caption: 'A real photograph: the Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space. Credit: NASA, ESA and C. Robert O’Dell (Vanderbilt University), CC BY 4.0. The mark was added here.',
+  caption: 'A real photograph, with chosen colours: the Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space. Credit: NASA, ESA, C. Robert O’Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0. The mark was added here.',
   say: ['A small star hands its atoms back gently', 'Carbon and nitrogen drift off with the gas'],
   zoom: [0.94, 1.04], pointers: [{ at: [0.5, 0.5], to: [0.78, 0.2], text: 'What is left of the star' }],
 });
@@ -154,7 +154,7 @@ const ringScene = photoScene({
 // ---- 5. heavy stars throw it out
 const casA = photoScene({
   src: '/img/learn/cassiopeia-a-webb.jpg',
-  caption: 'A real photograph: Cassiopeia A, the wreck of a heavy star that blew up in our own galaxy, in infrared light by the James Webb Space Telescope. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.',
+  caption: 'A real photograph in infrared light, with chosen colours: Cassiopeia A, the wreck of a heavy star that blew up in our own galaxy, by the James Webb Space Telescope. Credit: NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0.',
   say: ['A heavy star throws out what it has built', 'This cloud is about 10 light years across, and still spreading'],
   zoom: [0.96, 1.08],
 });

@@ -68,7 +68,7 @@ const woh = photoScene({
 
 const crab = photoScene({
   src: '/img/learn/crab-nebula-hubble.jpg',
-  caption: 'A real photograph: the Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star whose explosion people saw in the year 1054. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.',
+  caption: 'A real photograph, with chosen colours: the Crab Nebula, 6,500 light years away, by the Hubble Space Telescope. It is the wreck of a heavy star whose explosion people saw in the year 1054. Credit: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0.',
   say: ['How a supergiant ends', 'The wreck of one that blew up in 1054'], cover: true, zoom: [1, 1.12], focus: [0.5, 0.5],
 });
 

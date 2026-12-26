@@ -73,6 +73,10 @@
   svg { filter: invert(1) hue-rotate(180deg); }
   [data-body] { filter: invert(1); }
   svg:has(image) { filter: none; }
+  /* photographs are not turned over, so the names round them are set dark by hand */
+  svg.chart:has(image) text { fill: #1a1a1a !important; }
+  /* a drawing taller than the sheet is made to fit it */
+  svg.chart { max-height: 215mm !important; }
   figcaption { font-size: 9pt !important; }
   /* the address of each outside link, so a printed page can still be followed */
   main a[href^='http']::after, .reader-tools a[href^='http']::after { content: ' (' attr(href) ')'; font-size: .85em; word-break: break-all; font-weight: 400; font-style: normal; }

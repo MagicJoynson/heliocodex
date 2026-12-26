@@ -70,6 +70,14 @@ export function thumb(l: Lesson, shown?: Set<string>): { src: string; face: bool
 
 /** A lesson whose own photographs are all too dark to open on, and the picture we hold that does it instead. */
 const CHOSEN: Record<string, { src: string; caption: string; width: number; height: number }> = {
+  'phases-and-eclipses': {
+    src: '/img/learn/total-solar-eclipse-2017.jpg', width: 1100, height: 872,
+    caption: '<b data-k="photograph">A photograph.</b> Never look at the Sun without eclipse glasses. The total eclipse of the Sun of 21 August 2017, seen from Madras in Oregon. The black disc is the Moon. The white glow is the corona, the Sun’s outer air. Even when most of it is covered, the rest can damage your eyes. Credit: NASA/Aubrey Gemignani.',
+  },
+  'the-first-minutes': {
+    src: '/img/learn/cmb-wmap-9-year.jpg', width: 1280, height: 640,
+    caption: '<b data-k="diagram">A diagram: a map in chosen colours, not a photograph.</b> The oldest light over the whole sky, from nine years of measurements by NASA’s WMAP spacecraft. Microwaves have no colour: red was chosen for slightly warmer patches and blue for slightly cooler. Credit: NASA/WMAP Science Team.',
+  },
   'the-expanding-universe': {
     src: '/img/learn/webb-first-deep-field.jpg', width: 1100, height: 1122,
     caption: '<b data-k="photograph">A photograph, in infrared light.</b> Distant galaxies, by the James Webb Space Telescope, first shown in July 2022: the cluster SMACS 0723 and thousands of galaxies beyond it. The stars with spikes are in our own galaxy. The colours were chosen. Credit: NASA, ESA, CSA, STScI, CC BY 4.0.',

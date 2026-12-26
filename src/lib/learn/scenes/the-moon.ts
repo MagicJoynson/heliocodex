@@ -5,7 +5,7 @@
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, mix, label, stars, rng, phone } from '../stage';
 import { type Step, NONE } from '../steps';
-import { TAU, photoScene, globe, sun, dot, line, ring } from '../kit';
+import { TAU, photo, photoScene, globe, sun, dot, line, ring } from '../kit';
 
 const backdrop = stars(140, 12);
 const GALILEO = 'Credit: NASA/JPL/USGS.';
@@ -72,29 +72,30 @@ const hitScene: Scene = {
   },
 };
 
-// ---- 4. one face
-const faceScene: Scene = {
-  caption: 'The Moon going round the Earth, seen from above. It turns once for each trip round, so the marked side always faces us. A drawing, not to scale.',
-  stillAt: 2,
-  draw({ ctx, w, h, t, say }) {
-    backdrop(ctx, w, h, 0.5);
-    const s = Math.min(w, h), cx = w / 2, cy = h * 0.46, Ro = phone(w, h) ? Math.min(w * 0.4, h * 0.44) : Math.min(w * 0.36, h * 0.36), a = -t * 0.42, mx = cx + Math.cos(a) * Ro, my = cy + Math.sin(a) * Ro, r = s * 0.045;
-    ring(ctx, cx, cy, Ro, 'rgba(236,231,220,.16)', 1, [2, 5]); globe(ctx, cx, cy, s * 0.07); label(ctx, 'The Earth', cx, cy + s * 0.07 + 16, { align: 'center' });
-    dot(ctx, mx, my, r, '#b9b6ae');
-    // the near side: a dark patch that always points at the Earth
-    dot(ctx, mx - Math.cos(a) * r * 0.5, my - Math.sin(a) * r * 0.5, r * 0.38, '#6f6d68'); line(ctx, [mx - Math.cos(a) * r, my - Math.sin(a) * r, mx - Math.cos(a) * r * 2.1, my - Math.sin(a) * r * 2.1], ACCENT, 1.4);
-    const days = ((t * 0.42) / TAU) * 27.3;
-    say(`Day ${Math.floor(days % 27.3) + 1} of 27`, 'One turn for each trip round: the same face stays towards us');
+// ---- 4. one face: the side we see beside the side we do not
+const sides = [photo('/img/learn/moon-galileo-1992.jpg'), photo('/img/learn/moon-far-side-apollo-16.jpg')];
+/** Where the Moon sits in each file: left, top, width, height in pixels. */
+const DISC = [[10, 18, 1086, 1078], [45, 9, 872, 1000]];
+const both: Scene = {
+  caption: 'Two real photographs side by side. Left: the near side, by NASA’s Galileo spacecraft in December 1992, colours strengthened. Right: mostly the far side, by the mapping camera of Apollo 16 in April 1972; the dark plains on its left edge can be seen from the Earth. Credit: NASA/JPL/USGS, NASA.',
+  kind: 'composite',
+  stillAt: 1,
+  ready: Promise.all(sides.map((s) => s.ready)).then(() => {}),
+  draw({ ctx, w, h, say }) {
+    const d = Math.min(w * 0.45, h * 0.7), y = h * 0.42;
+    sides.forEach((s, i) => {
+      const img = s.img, x = w * (i ? 0.75 : 0.25);
+      label(ctx, i ? 'Far side' : 'Near side', x, y + d / 2 + 18, { align: 'center' });
+      if (!img?.naturalWidth) return;
+      // only the disc is drawn: the black sky round it would show as a square
+      const [sx, sy, sw, sh] = DISC[i], k = d / Math.max(sw, sh);
+      ctx.save(); ctx.beginPath(); ctx.ellipse(x, y, (sw * k) / 2, (sh * k) / 2, 0, 0, TAU); ctx.clip();
+      ctx.drawImage(img, sx, sy, sw, sh, x - (sw * k) / 2, y - (sh * k) / 2, sw * k, sh * k);
+      ctx.restore();
+    });
+    say('The side nobody saw until 1959', 'Hardly any seas: craters upon craters');
   },
 };
-
-// ---- 5. the far side
-const far = photoScene({
-  src: '/img/learn/moon-far-side-apollo-16.jpg',
-  caption: `A real photograph: mostly the far side of the Moon, which cannot be seen from the Earth, by the mapping camera of Apollo 16 in April 1972. The dark plains on the left can be seen from the Earth. Credit: NASA.`,
-  say: ['The side nobody saw until 1959', 'Hardly any seas: craters upon craters'],
-  zoom: [0.96, 1.04],
-});
 
 // ---- 6. people
 const aldrin = photoScene({
@@ -104,5 +105,5 @@ const aldrin = photoScene({
   zoom: [1, 1.12], focus: [0.5, 0.3],
 });
 
-export const steps: Step[] = [near, gapScene, hitScene, faceScene, far, aldrin, NONE, NONE, NONE, NONE, NONE, NONE];
+export const steps: Step[] = [near, gapScene, hitScene, both, NONE, NONE, aldrin, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

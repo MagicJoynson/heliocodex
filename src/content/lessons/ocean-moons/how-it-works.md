@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-26
 sources:
   - { label: "NASA, Europa", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
@@ -10,6 +10,7 @@ sources:
   - { label: "NASA, Cassini at Saturn", url: "https://science.nasa.gov/mission/cassini/" }
   - { label: "NASA, Hubble observations suggest an underground ocean on Ganymede (2015)", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-observations-suggest-underground-ocean-on-jupiters-largest-moon/" }
   - { label: "Iess and others, The tides of Titan (Science, 2012)", url: "https://doi.org/10.1126/science.1219631" }
+  - { label: "Petricca and others, Titan’s strong tidal dissipation precludes a subsurface ocean (Nature, 2025): abstract", url: "https://authors.library.caltech.edu/records/mh23c-hwp90" }
   - { label: "NASA, Callisto", url: "https://science.nasa.gov/jupiter/jupiter-moons/callisto/" }
   - { label: "Nimmo and others, Reorientation of Sputnik Planitia implies a subsurface ocean on Pluto (Nature, 2016)", url: "https://www.nature.com/articles/nature20148" }
   - { label: "NASA Goddard, Triton's subsurface ocean lasted longer than Pluto's (2024)", url: "https://science.gsfc.nasa.gov/600/public-nuggets/Triton-nugget20240401.pdf" }
@@ -51,7 +52,7 @@ A moon on a slightly oval orbit is squeezed harder when it is near its planet an
 | Europa | Jupiter | A young, cracked surface with few craters, and a magnetic signal of the kind salt water gives |
 | Ganymede | Jupiter | Its auroras rock back and forth less than they should, as a salty ocean would make them |
 | Enceladus | Saturn | Jets of water and ice sampled directly, and a wobble that shows the crust floats free of the core |
-| Titan | Saturn | The way its shape flexes during each orbit |
+| Titan | Saturn | The way its shape flexes during each orbit, though how to read it is disputed |
 
 **Europa** is the best studied. Its ocean is thought to hold about twice the water of all Earth's oceans, under a shell of ice.&#8288;<a class="src" href="https://europa.nasa.gov/europa/faq" aria-label="Source: NASA, Europa Clipper mission FAQ (five and a half years; about 50 flybys)"></a> NASA's Europa Clipper, launched in October 2024, is on its way to fly past it dozens of times.&#8288;<a class="src" href="https://science.nasa.gov/jupiter/jupiter-moons/europa/" aria-label="Source: NASA, Europa"></a>
 
@@ -69,7 +70,7 @@ A moon on a slightly oval orbit is squeezed harder when it is near its planet an
 
 **Ganymede** is the largest moon in the Solar System and the only one with a magnetic field of its own. Its ocean may hold more water than all of Earth's surface, perhaps in several layers with ice between them.&#8288;<a class="src" href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/" aria-label="Source: NASA, Ganymede"></a>
 
-**Titan** has two kinds of sea. On the surface there are lakes and seas of liquid methane and ethane, under a thick nitrogen atmosphere. It is the only place besides the Earth known to have liquid on its surface.&#8288;<a class="src" href="https://science.nasa.gov/saturn/moons/titan/" aria-label="Source: NASA, Titan"></a> Far below, under the ice, there is water as well.
+**Titan** has two kinds of sea. On the surface there are lakes and seas of liquid methane and ethane, under a thick nitrogen atmosphere. It is the only place besides the Earth known to have liquid on its surface.&#8288;<a class="src" href="https://science.nasa.gov/saturn/moons/titan/" aria-label="Source: NASA, Titan"></a> Far below, under the ice, there is water as well, but how much is an open question. In 2012 Cassini's measurements of how Titan flexes were read as the sign of an ocean right round the moon. A 2025 study of the same radio signals concluded that there is no ocean, only slushy ice with pockets of melted water.&#8288;<a class="src" href="https://authors.library.caltech.edu/records/mh23c-hwp90" aria-label="Source: Petricca and others 2025, abstract"></a>
 
 **Europa in numbers.** NASA's figures put the ice shell at 15 to 25 km thick and the ocean beneath at 60 to 150 km deep.&#8288;<a class="src" href="https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" aria-label="Source: NASA, Europa facts"></a> Take the middle of each, a 20 km shell over 100 km of water, and the sum gives about 2.8 billion cubic kilometres of water. The Earth's oceans hold about 1.3 billion. That is where "twice the water" comes from, and it shows how soft the figure is: change the depths within their ranges and the answer moves a good deal.
 
