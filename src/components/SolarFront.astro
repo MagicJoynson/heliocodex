@@ -110,6 +110,8 @@ const specks = [
   .wf-notes .wf-credits p { font-size: .9375rem; }
   .wf-credits summary { width: fit-content; min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.3 var(--r-serif); color: var(--accent); }
   .wf-credits summary::after { content: '+'; margin-left: .5rem; } .wf-credits[open] summary::after { content: '−'; }
+  /* a printed page cannot be opened, and these pictures need their credits */
+  @media print { .wf-credits::details-content { display: block; content-visibility: visible; } }
   @media (max-width: 1200px) {
     .wf { --U: 2.6vw; }
     .wf-head { padding: 1.1rem var(--gutter) 0; gap: .3rem 1.6rem; }

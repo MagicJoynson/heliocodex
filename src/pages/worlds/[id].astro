@@ -375,6 +375,8 @@ const moonR2 = MOON_KM * sk2;
   .world-record .with-side .prose > .closeup ~ p:nth-of-type(n+2) { order: 2; }
   .world-record .with-side .prose:has(> .closeup:not(.op-globe)) > .op-globe { order: 3; margin-top: 1.6rem; }
   .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
+  /* on paper a flex column split over two sheets lays a picture on the last line of the words before it */
+  @media print { .world-record .with-side .prose, .world-record .prose:has(> .closeup) { display: block; } }
   .wo-data { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-orbit { margin: 0; }
   .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
