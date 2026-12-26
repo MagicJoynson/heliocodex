@@ -29,6 +29,7 @@ export interface View {
     | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */; out: number /* and minutes after it that it can be run on for */ }
     | { kind: 'transit' /* from beside the Earth, straight at the Sun */ }
     | { kind: 'shade'; km: number /* out along the planet's shadow, looking back past it at the Sun and the Earth */ }
+    | { kind: 'craft' /* where a spacecraft was, looking at the subject */ }
     | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
@@ -38,6 +39,7 @@ export const VIEWS: View[] = [
   { id: 'eclipse-2027', line: 'Eclipse, 2 August 2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', aside: 'The shadow is drawn a little darker than life, and the clouds are not that day’s', stand: { kind: 'shadow', radii: 3.1, run: 90, out: 110 } },
   { id: 'venus-transit', name: 'Transit of Venus', line: 'Transit of Venus, 2012', from: 'earth', at: 'sun', lens: 0.74, time: '2012-06-06T01:29:00Z', why: 'On 6 June 2012 Venus crossed the face of the Sun, and will not again until 2117. It looked this small: about a thirtieth of the Sun’s width', aside: 'The Sun is drawn plain, without the spots it had that day. Never look at the real Sun without proper eye protection', stand: { kind: 'transit' } },
   { id: 'earth-smiled', name: 'The day the Earth smiled', line: 'Earth from Saturn, 2013', from: 'saturn', at: 'earth', lens: 17, time: '2013-07-19T21:27:00Z', why: 'On 19 July 2013 Cassini looked back past Saturn at the Earth, and people on it were asked to wave', aside: 'The place we stand is ours, not Cassini’s, and the light on Saturn is our drawing', stand: { kind: 'shade', km: 1_200_000 } },
+  { id: 'pale-blue-dot', name: 'Pale Blue Dot', line: 'Earth from Voyager 1, 1990', from: 'craft:voyager-1', at: 'earth', lens: 2.6, time: '1990-02-14T04:48:00Z', why: 'On 14 February 1990 Voyager 1 turned round, 6 billion km out, and photographed the Earth: a point smaller than one dot of its picture', aside: 'We draw the point large enough to see, and none of the streaks of light in the photograph. The other points are planets and the Sun', stand: { kind: 'craft' } },
   { id: 'great-red-spot', line: 'The Great Red Spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
   { id: 'saturn-rings', line: 'Under the rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', line: 'Seen from Io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
@@ -111,6 +113,11 @@ export function standAt(v: View, w: Where): Stand {
     // the planet in the middle, leaning a little to the Earth so that both are in the picture
     const a = norm(sub(from, eye)), look = norm(add(a, scale(sub(norm(sub(at, eye)), a), 0.25)));
     return { eye, look, up: square(w.ringPole(), look, w.north) };
+  }
+  if (s.kind === 'craft') {
+    // a little ahead of the craft, so that it is not in its own picture
+    const look = norm(sub(at, from));
+    return { eye: add(from, scale(look, 2000)), look, up: square(w.north, look, w.north) };
   }
   if (s.kind === 'sunrise') {
     // over the night side, just far enough round that the Sun is coming past the edge

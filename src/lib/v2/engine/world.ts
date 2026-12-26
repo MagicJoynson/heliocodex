@@ -1196,7 +1196,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // a view worth seeing, while we stand in one (see views.ts)
   let view: Composed | null = null;
   const where = {
-    pos: (id: string): V3 => (id === 'sun' ? sunPos : system.pos(id) ?? planetPos[id] ?? sunPos),
+    pos: (id: string): V3 => (id === 'sun' ? sunPos : isCraftId(id) ? craft.pos(id, system.jd())! : system.pos(id) ?? planetPos[id] ?? sunPos),
     radius: (id: string) => radOf(id),
     sun: () => sunPos,
     tall: () => camera.aspect < 1,
@@ -1234,6 +1234,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs;
       endSweep(); stood = null;
     saturnShadows?.behind(false);
+    sky.paleEarth(false);
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1262,6 +1263,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (!reduced && !reducedMotion) { sweepTo = system.timeMs; system.setTime(new Date(sweepTo - v.stand.run * 60_000).toISOString()); system.setRate(SWEEP_RATE); freshPlanets(); }
       }
       saturnShadows?.behind(v.stand.kind === 'shade');
+      sky.paleEarth(v.stand.kind === 'craft');
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
       entered = true;
@@ -1488,7 +1490,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // nor edge-on, when every path is a stripe straight across the screen
     const tipped = Math.abs(sunRel[1]) / Math.max(1, len(sunRel));
     orbitMat.opacity = (fine ? 0 : 0.22) * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
-    orbits.visible = orbitMat.opacity > 0.001;
+    orbits.visible = orbitMat.opacity > 0.001 && view?.stand.kind !== 'craft'; // (a picture of a point has no lines on it)
     orionPhoto(len(sub(ORION, cam)), cam);
     hazePhoto(cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
@@ -1827,7 +1829,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       viewing: !!view,
       viewLine: view?.line,
       // where the points of light we came to see are on the screen, so that they can be named
-      marks: view?.stand.kind === 'shade' ? (['earth', 'mars'] as const).flatMap((id) => {
+      marks: view?.stand.kind === 'shade' || view?.stand.kind === 'craft' ? (view.stand.kind === 'craft' ? ['earth'] : ['earth', 'mars']).flatMap((id) => {
         const v = new THREE.Vector3(...sub(where.pos(id), cam)).applyQuaternion(camera.quaternion.clone().invert()).applyMatrix4(camera.projectionMatrix);
         return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id]!, x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
       }) : undefined,

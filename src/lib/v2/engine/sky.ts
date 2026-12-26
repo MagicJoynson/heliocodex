@@ -157,7 +157,9 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const d = sub(uv(), 0.5).mul(2);
     const r2 = dot(d, d);
-    m.colorNode = vec4(vec3(...tint).mul(exp(r2.mul(-9)).mul(brightness)), 1);
+    const colour = uniform(new THREE.Vector3(...tint)) as any;
+    m.userData.tint = colour;
+    m.colorNode = vec4(colour.mul(exp(r2.mul(-9)).mul(brightness)), 1);
     return m;
   };
   const glints = new Map<string, THREE.Sprite>();
@@ -214,11 +216,15 @@ export function createSky(opts: { catalogue?: boolean } = {}) {
       const fade = Math.max(0, Math.min(1, 1 - (ang - 0.0006) / 0.002));
       const own = (0.014 * fade + 0.004) * glintFade;
       s.visible = fade * glintFade > 0.01;
-      s.scale.setScalar(own);
+      // a point stays a point through a long lens: without this it swells as the view narrows
+      s.scale.setScalar(own * Math.min(1, Math.tan(THREE.MathUtils.degToRad(main.fov / 2)) / 0.52));
     }
   }
 
-  return { scene, camera, update, glint, starGain, glowGain, glints };
+  /** the Earth's point of light in its own pale blue, for the picture that is named for it */
+  const paleEarth = (on: boolean) => { (glints.get('earth')?.material.userData.tint?.value as THREE.Vector3 | undefined)?.set(...((on ? [0.62, 0.78, 1] : TINT.earth ?? [1, 0.97, 0.92]) as [number, number, number])); };
+
+  return { scene, camera, update, glint, starGain, glowGain, glints, paleEarth };
 }
 
 function smoothN(a: number, b: number, x: number) {
