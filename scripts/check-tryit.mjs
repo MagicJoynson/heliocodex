@@ -16,6 +16,7 @@ const root = new URL('../dist/learn/', import.meta.url);
 const pages = readdirSync(root).filter((f) => f.endsWith('.html') && /\sdata-try[\s=>]/.test(readFileSync(new URL(f, root), 'utf8'))).map((f) => f.slice(0, -5));
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, extraHTTPHeaders: { DNT: '1' } });
+await page.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
 let bad = 0, pressed = 0;
 for (const name of pages) {
   await page.goto(`${base}/learn/${name}`);

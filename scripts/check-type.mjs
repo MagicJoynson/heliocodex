@@ -43,6 +43,7 @@ for (const [name, path] of Object.entries(TEMPLATES)) {
   if (only && !only.includes(name)) continue;
   for (const [w, h] of [[1440, 900], [390, 844]]) {
     const ctx = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: 'reduce' });
+    await ctx.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
     const page = await ctx.newPage();
     const res = await page.goto(BASE + path, { waitUntil: 'networkidle' }).catch(() => null);
     if (!res || res.status() >= 400) { rows.push(`${name.padEnd(14)} ${w}  ${path}  HTTP ${res?.status() ?? 'none'}`); await ctx.close(); continue; }
