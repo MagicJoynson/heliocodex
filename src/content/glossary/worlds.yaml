@@ -35,8 +35,8 @@ terms:
     lesson: three-kinds-of-planet
   - id: ice-giant
     term: Ice giant
-    short: "A large planet made mostly of water, ammonia and methane under a hydrogen and helium atmosphere: Uranus and Neptune."
-    more: "Planetary scientists call those three materials ices because of where they freeze, not because they are frozen. Inside the planets they are hot, dense fluids."
+    short: "A large planet under a hydrogen and helium atmosphere, usually described as mostly water, ammonia and methane: Uranus and Neptune."
+    more: "Planetary scientists call those three materials ices because of where they freeze, not because they are frozen. Inside the planets they are hot, dense fluids. Models in one 2025 study also allow insides that are mostly rock."
     see: [gas-giant, frost-line]
     lesson: three-kinds-of-planet
   - id: atmosphere

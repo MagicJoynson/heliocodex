@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-25
 sources:
   - { label: "NOAA GML, monthly Mauna Loa carbon dioxide data", url: "https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt" }
   - { label: "NOAA Climate.gov, Atmospheric carbon dioxide", url: "https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide" }
@@ -45,7 +45,7 @@ questions:
 
 **Venus** is the extreme. Its clouds are so bright that it soaks up less sunlight than the Earth does, even though it is closer to the Sun. With no greenhouse effect it would be colder than we are. Instead its crushing carbon dioxide air holds the surface at about 464 °C, day and night, pole to equator. That is hotter than Mercury, which is much nearer the Sun.
 
-**The Earth** without its greenhouse gases would average about −18 °C, and the oceans would freeze over. The natural effect is what makes the planet liveable. The concern today is about adding to it: burning coal, oil and gas has raised the carbon dioxide in the air by about half since the 1700s.
+**The Earth** without its greenhouse gases would average about −18 °C, and the oceans would freeze over. The natural effect is what makes the planet liveable. The concern today is about adding to it: burning coal, oil and gas has raised the carbon dioxide in the air by about half since the 1700s.&#8288;<a class="src" href="https://www.climate.gov/news-features/understanding-climate/climate-change-atmospheric-carbon-dioxide" aria-label="Source: NOAA Climate.gov, Atmospheric carbon dioxide"></a>
 
 **Mars** has air that is mostly carbon dioxide too, but so little of it that it barely helps. Dry riverbeds and lake deposits show that Mars once had thicker air and running water.
 
@@ -53,7 +53,7 @@ questions:
 
 | | Venus | Earth | Mars |
 |---|---|---|---|
-| Sunlight arriving, watts on each square metre | 2,601 | 1,361 | 586 |
+| Sunlight arriving, watts on each square metre | 2,601&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" aria-label="Source: NASA NSSDC Venus fact sheet"></a> | 1,361&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> | 586&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a> |
 | Share reflected back to space | 77% | 29% | 25% |
 | Sunlight kept, averaged over the whole globe | 150 | 240 | 110 |
 | Temperature that balances it | −47 °C | −18 °C | −63 °C |
@@ -61,18 +61,18 @@ questions:
 
 Two things stand out. Venus keeps less sunlight than the Earth does, because its bright clouds throw three quarters of it away. By this sum Venus ought to be colder than the Earth. And the gap between the last two rows is the greenhouse effect: about 510 degrees for Venus, 33 for the Earth, and too small to be sure of for Mars.
 
-**How it was found out.** In the 1820s the French mathematician Joseph Fourier did a sum like the one above and saw that the Earth was warmer than sunlight alone could make it. Something had to be holding heat in. In 1859, at the Royal Institution in London, John Tyndall measured which gases do it. He shone heat through tubes of different gases and found that oxygen and nitrogen let it straight through, while water vapour and carbon dioxide soaked it up. In 1896 the Swedish chemist Svante Arrhenius worked out, by hand, how much the Earth would warm if the carbon dioxide in the air were doubled.
+**How it was found out.** In the 1820s the French mathematician Joseph Fourier did a sum like the one above and saw that the Earth was warmer than sunlight alone could make it. Something had to be holding heat in. In 1859, at the Royal Institution in London, John Tyndall measured which gases do it. He shone heat through tubes of different gases and found that oxygen and nitrogen let it straight through, while water vapour and carbon dioxide soaked it up.&#8288;<a class="src" href="https://archive.org/stream/contributionsto01tyndgoog/contributionsto01tyndgoog_djvu.txt" aria-label="Source: John Tyndall, Contributions to Molecular Physics in the Domain of Radiant Heat (1872), Internet Archive"></a> In 1896 the Swedish chemist Svante Arrhenius worked out, by hand, how much the Earth would warm if the carbon dioxide in the air were doubled.&#8288;<a class="src" href="https://www.rigb.org/blog/2019/may/who-discovered-the-greenhouse-effect" aria-label="Source: Royal Institution, Who discovered the greenhouse effect?"></a>
 
-**How anyone knows what Venus is like.** Venus is covered in cloud, and until the space age people imagined swamps and jungles beneath it. Radio measurements in the late 1950s gave the first hint that it was very hot. The Soviet Venera landers settled it. Venera 7, in 1970, was the first craft to send signals from the surface of another planet. It lasted about twenty minutes before the heat and pressure finished it. The pressure there is the same as nearly a kilometre down in the sea.
+**How anyone knows what Venus is like.** Venus is covered in cloud, and until the space age people imagined swamps and jungles beneath it. Radio measurements in the late 1950s gave the first hint that it was very hot.&#8288;<a class="src" href="https://arxiv.org/abs/1302.3675" aria-label="Source: Mariner 2 and its Legacy, arXiv 1302.3675"></a> The Soviet Venera landers settled it. Venera 7, in 1970, was the first craft to send signals from the surface of another planet. It lasted about twenty minutes before the heat and pressure finished it.&#8288;<a class="src" href="https://www.space.com/30276-venera-7-venus-lander-launch-45th-anniversary.html" aria-label="Source: Space.com, Venera 7"></a> The pressure there is the same as nearly a kilometre down in the sea.
 
 **"Greenhouse" is a poor name.** A glass greenhouse stays warm mainly because the glass stops the warm air inside from blowing away. The air round a planet works differently. Nothing is shut in. The gases catch heat radiation on its way out and send some of it back. The name has stuck, but the two are different things.
 
-**A balance that corrects itself, slowly.** The Earth has a thermostat. When the planet warms, more rain falls and washes carbon dioxide out of the air and into rock a little faster, and the blanket thins. When it cools, the washing slows, volcanoes go on adding carbon dioxide, and the blanket thickens. This has kept the Earth's seas liquid for nearly 4 billion years, even though the Sun was fainter at the start. But it works over hundreds of thousands of years. It is far too slow to deal with changes made in a century or two.
+**A balance that corrects itself, slowly.** The Earth has a thermostat. When the planet warms, more rain falls and washes carbon dioxide out of the air and into rock a little faster, and the blanket thins.&#8288;<a class="src" href="https://www.sciencedaily.com/releases/2022/11/221116150633.htm" aria-label="Source: ScienceDaily, MIT study of the Earth’s stabilising feedback"></a> When it cools, the washing slows, volcanoes go on adding carbon dioxide, and the blanket thickens. This has kept the Earth's seas liquid for nearly 4 billion years, even though the Sun was fainter at the start. But it works over hundreds of thousands of years. It is far too slow to deal with changes made in a century or two.
 
 **Common mistakes.**
 
 - *Venus is hot because it is close to the Sun.* Mercury is closer and its night side is far below freezing. Venus is hot because of its air.
-- *Carbon dioxide is most of our air.* It is about 0.04 per cent. That such a small share matters so much is the whole point.
+- *Carbon dioxide is most of our air.* It is about 0.04 per cent.&#8288;<a class="src" href="https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_mm_mlo.txt" aria-label="Source: NOAA GML, monthly Mauna Loa carbon dioxide data"></a> That such a small share matters so much is the whole point.
 - *Mars is cold only because it is far away.* Distance is part of it. But with air as thick as the Earth's, of the same gases as it has now, Mars would be a good deal warmer than it is.
 
 **Why they ended up so different.** All three probably began with similar ingredients.

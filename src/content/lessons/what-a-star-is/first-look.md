@@ -10,7 +10,7 @@ sources:
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "NOIRLab, Sharpest image ever of the most massive known star (R136a1, 170 to 230 Suns)", url: "https://www.noirlab.edu/public/news/noirlab2220/" }
   - { label: "Brands and others, The R136 star cluster dissected with HST/STIS III (2022): initial mass of R136a1 at least 250 Suns", url: "https://arxiv.org/abs/2202.11080" }
-  - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010): 44% have companions", url: "https://arxiv.org/abs/1007.0414" }
+  - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010): 46% have companions, allowing for those missed", url: "https://arxiv.org/abs/1007.0414" }
   - { label: "OpenStax, Astronomy 2e, The H-R diagram (Ross 614B: a twelfth of the Sun's mass, a tenth of its diameter)", url: "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" }
   - { label: "HYG star database v4.4, David Nash (8,920 stars to magnitude 6.5 in the file this site draws)", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Harvard Smithsonian, Yale Bright Star Catalog (9,110 stars)", url: "http://tdc-www.harvard.edu/catalogs/bsc5.html" }
@@ -52,7 +52,7 @@ The Sun is somewhere in the middle, and brighter than most of its neighbours.
 
 **How far away they are.** The next nearest star after the Sun is Proxima Centauri, a dim red star 4.25 light years away. Its light takes four and a quarter years to reach us, and no star is nearer. Most of the stars you can see without a telescope are tens or hundreds of light years off. Most of the starlight you see tonight set out years or centuries ago.
 
-**Pairs and families.** Many stars come in pairs or small families, circling one another. About four in ten stars like the Sun have at least one partner. So the Sun, on its own, is no oddity.
+**Pairs and families.** Many stars come in pairs or small families, circling one another. Nearly half of stars like the Sun have at least one partner. So the Sun, on its own, is no oddity.
 
 **How many there are.** On a dark night you can see a few thousand stars with the naked eye, and there are about 8,900 over the whole sky, north and south together. A telescope shows a vast number more. Our own galaxy, the Milky Way, holds 100 to 400 billion, and the European Space Agency's Gaia spacecraft has made measurements of about two billion stars and other objects.
 

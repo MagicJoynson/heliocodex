@@ -468,7 +468,7 @@ export const bodies: Body[] = [
     retrograde: true,
     summary: [
       'Uranus was the first planet found with a telescope. William Herschel spotted it in 1781 and at first thought it was a comet.',
-      'It is an ice giant: mostly water, ammonia and methane ices wrapped in a thick hydrogen and helium atmosphere. Methane absorbs red light, which gives the planet its pale blue-green colour.',
+      'It is called an ice giant: the usual account is water, ammonia and methane under a thick hydrogen and helium atmosphere, though models in one 2025 study also allow insides that are mostly rock. Methane absorbs red light, which gives the planet its pale blue-green colour.',
     ],
     sections: [
       {

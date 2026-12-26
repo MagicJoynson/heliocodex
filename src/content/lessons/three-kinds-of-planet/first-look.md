@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "Morf and Helled 2025, new interior models of Uranus and Neptune", url: "https://arxiv.org/abs/2510.00175" }
   - { label: "NASA, the planets", url: "https://science.nasa.gov/solar-system/planets/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, Galileo's probe into Jupiter", url: "https://science.nasa.gov/mission/galileo-jupiter-atmospheric-probe/" }
@@ -12,9 +13,9 @@ sources:
   - { label: "NASA Science, Mars facts (two moons)", url: "https://science.nasa.gov/mars/facts/" }
 questions:
   - kind: recall
-    q: "Which planets make up the “ice” group, and what are they mostly made of?"
-    a: "Uranus and Neptune, made mostly of water, ammonia and methane."
-    why: "Under a deep atmosphere these are crushed into a hot, dense fluid."
+    q: "Which planets make up the “ice” group, and what are they usually said to be made of?"
+    a: "Uranus and Neptune, usually said to be mostly water, ammonia and methane."
+    why: "Under a deep atmosphere these are crushed into a hot, dense fluid, though models in one 2025 study allow much more rock."
   - kind: apply
     q: "You send a probe into Jupiter. What does it meet where the ground would be?"
     a: "No ground. The gas just gets thicker and hotter."
@@ -40,7 +41,7 @@ The eight planets fall into three groups.
   <figcaption><b data-k="photograph">A photograph, with boosted colours.</b> Jupiter from NASA's Juno spacecraft on 12 February 2019. Everything in view is cloud. The Great Red Spot, at upper right, is a storm wider than the Earth. Credit: NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY).</figcaption>
 </figure>
 
-**Ice.** Uranus and Neptune are in between. Under a deep atmosphere they are mostly water, ammonia and methane, crushed into a hot, dense fluid.
+**Ice.** Uranus and Neptune are in between. Under a deep atmosphere they are usually described as mostly water, ammonia and methane, crushed into a hot, dense fluid. Models in one 2025 study also allow insides that are mostly rock.
 
 <figure class="photo">
   <img src="/img/learn/neptune-voyager-2.jpg" alt="The deep blue globe of Neptune with a dark oval storm and thin white clouds." width="1100" height="1098" loading="lazy" />
