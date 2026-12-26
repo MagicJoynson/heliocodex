@@ -8,7 +8,7 @@ export interface MTerm { id: string; term: string; short: string; more?: string;
 export interface MarginData {
   lessons: MLesson[]; facts: MFact[]; terms: MTerm[]; strands: Record<string, string>;
   /** Stars that have a page of their own, by their index in the star file: name, the page's slug, then its distance from the Sun in light years as the page gives it. */
-  stars?: Record<string, [name: string, slug: string, ly?: number, /** for a star of the Pleiades, its own catalogue figure: `ly` is then the cluster's */ own?: number]>;
+  stars?: Record<string, [name: string, slug: string, ly?: number]>;
 }
 
 export interface Who { id: string; name: string; kind: string; parent: string | null }
@@ -34,7 +34,7 @@ export const LADDER = ['solar-system', 'oort-cloud', 'neighbourhood', 'night-sky
 
 /** Two places inside the Milky Way the view can stop at, which are not steps on the ladder. */
 export const INSIDE: Record<string, { /** light years from the Sun, by its one measured distance */ ly: number; name: string; what: string; drawn: string; page: string }> = {
-  pleiades: { ly: 444, name: 'The Pleiades', what: 'A young cluster of stars, about 444 light years from the Sun, born together and still travelling together.', drawn: 'The stars are the catalogue’s own. Their directions are measured, and so is the cluster’s distance. How far in front of or behind the middle each one stands is drawn. Haze from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0.', page: '/deep-sky/messier-45' },
+  pleiades: { ly: 444, name: 'The Pleiades', what: 'A young cluster of stars, about 440 light years from the Sun, born together and still travelling together.', drawn: 'The stars are the catalogue’s own, each at its measured place. The cluster is placed by one measured distance.', page: '/deep-sky/messier-45' },
   'orion-nebula': { ly: 1270, name: 'The Orion Nebula', what: 'A cloud of gas about 1,300 light years from the Sun where new stars are forming now.', drawn: 'The cloud is a Hubble photograph laid flat at its measured distance, so it has no depth. The stars round it are the catalogue’s. Picture: NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.', page: '/deep-sky/orion-nebula' },
 };
 

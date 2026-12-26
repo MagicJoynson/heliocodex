@@ -22,8 +22,6 @@ import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
  * - the oldest light: the WMAP nine-year map, on a sphere 14.1 Gpc (46 billion light years) away.
  */
 
-import { pleiadesOff, PLEIADES_PC, PLEIADES_REACH } from '../../sky/pleiades';
-
 export const PC = 3.0856775814913673e16; // metres
 
 // typed handles on per-point data and on values passed from the vertex stage to the pixel stage
@@ -430,29 +428,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     starSprites.push(points(n, starMaterial(pos, col, from ? restGain : starsGain, from), -10));
   };
-  /**
-   * The Pleiades' stars are set about the cluster's one measured distance (136.2 pc, Melis et al. 2014), each on its own line
-   * from the Sun, so their shape from the Earth is exact. How far in front of or behind the middle each one stands is drawn,
-   * not measured: the database gives 104 to 131 pc, a string 80 light years deep, while the real cluster is about as deep as
-   * it is wide. The bright stars are kept near the middle (within 0.6 pc) so that the shape still reads from close by; the
-   * fainter ones fill a ball 2.85 pc in radius, the reach of the stars gathered here. Brightness from the Sun is unchanged
-   */
-  const gatherPleiades = (f: Float32Array, from: number) => {
-    for (let i = from; i < f.length / 5; i++) {
-      const o = i * 5, x = f[o], y = f[o + 1], z = f[o + 2], d = Math.hypot(x, y, z);
-      const off = pleiadesOff(x, y, z);
-      if (off === null) continue;
-      const u = (((Math.imul(i + 1, 0x9e3779b1) >>> 8) & 0xffff) / 0xffff) * 2 - 1; // the same on every visit
-      const bright = f[o + 3] + 5 * Math.log10(d / 10) < 6;
-      const at = PLEIADES_PC + u * (bright ? 0.6 : 2.85 * Math.sqrt(Math.max(0.15, 1 - (off / PLEIADES_REACH) ** 2)));
-      const k = at / d;
-      f[o] = x * k; f[o + 1] = y * k; f[o + 2] = z * k; f[o + 3] -= 5 * Math.log10(k);
-    }
-  };
   const drawn = Promise.all([starsBuf, later('/data/deep/stars.json').then((r) => r.json())]).then(([buf, names]: [ArrayBuffer, [number, string][]]) => {
     starF = new Float32Array(buf);
     namesAll = names;
-    gatherPleiades(starF, 0);
     drawStars(starF, 0);
     nameStars();
   });
@@ -475,7 +453,6 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const rest = new Float32Array(x.whole ? x.buf.slice(have * REC) : x.buf);
     const all = new Float32Array(starF!.length + rest.length);
     all.set(starF!); all.set(rest, starF!.length);
-    gatherPleiades(all, have);
     starF = all;
     drawStars(all, have);
     comeUp('stars');
