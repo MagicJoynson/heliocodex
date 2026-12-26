@@ -44,7 +44,7 @@ function ribbon(colour: (along: any, across: any) => any, gain: { value: number 
 export function createComet() {
   const group = new THREE.Group();
   group.visible = false;
-  const far = uniform(0), near = uniform(0), thin = uniform(1);
+  const far = uniform(0), near = uniform(0), thin = uniform(1), mark = uniform(0);
   const soft = (across: any, sharp: number) => exp(across.mul(across).mul(-sharp)).mul(max(float(0), float(1).sub(across.mul(across))));
   // (the far end thins to nothing, sooner along some streams than others, so that no end is cut square)
   const fade = (along: any) => smoothstep(float(0), float(0.012), along).mul(float(1).sub(along).max(0).pow(2));
@@ -63,7 +63,7 @@ export function createComet() {
   const head = (size: number, tight: number, tone: [number, number, number], gain: { value: number }, solid = false) => {
     const mat = new THREE.SpriteNodeMaterial({ transparent: true, depthTest: solid, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: false });
     const q = uv().sub(0.5).mul(2), r2 = dot(q, q), out = max(float(0), float(1).sub(r2));
-    mat.colorNode = vec4(vec3(...tone).mul(out.mul(out).div(r2.mul(tight).add(1))).mul(gain as any).mul(solid ? float(1) : thin), 1);
+    mat.colorNode = vec4(vec3(...tone).mul(out.mul(out).div(r2.mul(tight).add(1))).mul(gain as any).mul(solid || gain === mark ? float(1) : thin), 1);
     const s = new THREE.Sprite(mat);
     s.frustumCulled = false; s.renderOrder = 4; s.userData.size = size;
     group.add(s);
@@ -72,6 +72,8 @@ export function createComet() {
   // the coma, a cloud some hundreds of thousands of kilometres across, its bright heart, and the thin haze seen from inside it
   // (the haze sits at the nucleus, which hides it where it is in front: so the nucleus stays clear against it)
   const coma = head(7e8, 24, [0.5, 0.6, 0.66], far), heart = head(4e7, 12, [1, 0.98, 0.9], far), haze = head(9, 260, [0.048, 0.053, 0.06], near, true);
+  // inside the cloud the nucleus is too small to see: a small bright point marks it until it takes over
+  const core = head(20, 14, [0.8, 0.82, 0.8], mark);
   return {
     group,
     /** `rel` is the comet from the camera, `sun` the Sun from the camera and `going` the way the comet is moving */
@@ -100,6 +102,8 @@ export function createComet() {
         if (j.mesh.visible) j.lay((s) => add(rel, add(scale(dir, 3200 + s * 42_000), scale(away, s * s * 18_000))), (s) => 300 + s * 8000);
       });
       for (const s of [coma, heart]) { s.position.set(...rel); s.scale.setScalar(Math.max((s.userData.size as number) / d, (s === coma ? 40 : 9) / pxPerRad)); }
+      mark.value = lit * (1 - out) * THREE.MathUtils.smoothstep(Math.log10(d), 5.6, 6.5);
+      core.position.set(...rel); core.scale.setScalar((core.userData.size as number) / pxPerRad);
       haze.position.set(...rel); haze.scale.setScalar(9);
     },
   };
