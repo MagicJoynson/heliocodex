@@ -7,6 +7,7 @@ and its edge is faded away. The companions beside it are painted out.
 
 Run from the repository root: python3 scripts/data/build-galaxy-discs.py
 """
+import os
 from PIL import Image, ImageFilter, ImageDraw
 import numpy as np
 
@@ -27,11 +28,13 @@ def smooth(a, b, x):
     return t * t * (3 - 2 * t)
 
 
-for name, g in GALAXIES.items():
+def build(name, g, width, suffix=''):
     im = Image.open(g['src']).convert('RGB')
     cx, cy = g['centre']
     half = g['half']
-    scale = 640 / half  # the galaxy 1,280 across while it is worked on
+    work = round(width * 5 / 8)  # half the galaxy's width while it is worked on
+    scale = work / half
+    k = work / 640
     im = im.resize((round(im.width * scale), round(im.height * scale)), Image.LANCZOS)
     cx, cy = cx * scale, cy * scale
     # the sky's own colour, from the darkest parts of the frame
@@ -43,7 +46,7 @@ for name, g in GALAXIES.items():
     b = np.asarray(med, np.float32)
     wide = np.asarray(im.resize((im.width // 4, im.height // 4)).filter(ImageFilter.MedianFilter(9)).resize(im.size, Image.BICUBIC), np.float32)
     star = smooth(14, 45, (b - wide).max(axis=2))[..., None]
-    core = smooth(55, 20, np.hypot(*np.meshgrid(np.arange(im.width) - cx, np.arange(im.height) - cy)))[..., None]
+    core = smooth(55 * k, 20 * k, np.hypot(*np.meshgrid(np.arange(im.width) - cx, np.arange(im.height) - cy)))[..., None]
     b = b * (1 - star * (1 - core)) + wide * (star * (1 - core))
     for (x, y, r) in g['spots']:
         m = Image.new('L', im.size, 0)
@@ -54,11 +57,20 @@ for name, g in GALAXIES.items():
     b = np.clip((b - sky) / (255 - sky), 0, 1) * 255
     out = Image.fromarray(b.round().astype(np.uint8))
     out = out.rotate(-g['turn'], resample=Image.BICUBIC, center=(cx, cy))
-    hw, hh = 640, round(640 * g['flat'])
+    hw, hh = work, round(work * g['flat'])
     out = out.crop((round(cx - hw), round(cy - hh), round(cx + hw), round(cy + hh)))
     x, y = np.meshgrid((np.arange(out.width) + 0.5) / hw - 1, (np.arange(out.height) + 0.5) / hh - 1)
     edge = smooth(1.0, 0.62, np.hypot(x, y))[..., None]
     out = Image.fromarray((np.asarray(out, np.float32) * edge).round().astype(np.uint8))
-    out = out.resize((1024, round(1024 * g['flat'])), Image.LANCZOS)
-    out.save(OUT % name, quality=86, method=6)
-    print(name, out.size)
+    out = out.resize((width, round(width * g['flat'])), Image.LANCZOS)
+    if suffix:  # a little more bite in the dust lanes, for a wide screen
+        out = out.filter(ImageFilter.UnsharpMask(radius=2.4, percent=70, threshold=2))
+    out.save(OUT % (name + suffix), quality=80 if suffix else 86, method=6)
+    print(name + suffix, out.size, os.path.getsize(OUT % (name + suffix)))
+
+
+for name, g in GALAXIES.items():
+    build(name, g, 1024)
+    # computers get a sharper one for the two whose photographs hold the detail, loaded only on the way there
+    if name in ('m31', 'm33'):
+        build(name, g, 2048, '-large')

@@ -537,9 +537,11 @@ import { groups } from '../lib/nav';
       let besideDisc = false; // a star is drawn as a disc beside you, so the path ends in its name however far out it is
       let starLy: Record<string, number | undefined> = {};
       const inCluster = new Set<string>(); // drawn at its cluster's distance, a few light years about it
+      // and a galaxy at the figure its page gives; the camera stops a good way short of it
+      Object.assign(starLy, { 'galaxy:Andromeda': 2.5e6, 'galaxy:Triangulum': 3e6, 'galaxy:LMC': 163_000, 'galaxy:SMC': 200_000 });
       fetch('/v2/margin.json').then((r) => r.json()).then((j: { stars?: Record<string, [string, string, number?, number?]> }) => { for (const [i, v] of Object.entries(j.stars ?? {})) { starLy[`star:${i}`] = v[2]; if (v[3] !== undefined) inCluster.add(`star:${i}`); } }).catch(() => {});
       /** metres from the Sun as shown: snapped to the cited figure when beside the star in focus */
-      const shown = (m: number) => { const c = starLy[focusId]; return c !== undefined && Math.abs(m / LY - c) < (inCluster.has(focusId) ? 10 : 0.06) ? c * LY : m; };
+      const shown = (m: number) => { const c = starLy[focusId]; return c !== undefined && Math.abs(m / LY - c) < (focusId.startsWith('galaxy:') ? c * 0.6 : inCluster.has(focusId) ? 10 : 0.06) ? c * LY : m; };
       const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
       // where a line is set in capitals, a planet's letter stays small: a capital B would mean a second star
       const cased = (el: HTMLElement, text: string) => {
