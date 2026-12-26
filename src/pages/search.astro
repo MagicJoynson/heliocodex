@@ -122,7 +122,7 @@ const BROWSE: [string, string, string, string][] = [
     card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
     // a card shows the first two figures a reader can picture: the specialist's ones stay on the page
     const HARD = /parsec|arcsecond|seconds? of arc|10²¹|nested pairs/;
-    card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test(text(c.querySelector('dd')))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
+    card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
     const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
     const pic = card.querySelector<HTMLElement>('.bm-pic');
