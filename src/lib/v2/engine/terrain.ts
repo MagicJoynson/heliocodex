@@ -40,6 +40,15 @@ interface Node extends TileRequest {
 
 const INDEX = new THREE.BufferAttribute(tileIndex(), 1);
 
+/**
+ * Mars's map toned a little from its strong red towards the dusty tan and grey-brown Mars shows. The smooth globe seen
+ * from high up uses it too, so that the colour does not jump where the generated ground takes over.
+ */
+export const marsTone = (ground: any) => {
+  const light = tslDot(ground, vec3(0.3, 0.6, 0.1));
+  return mix(ground, mix(vec3(0.8, 0.72, 0.66), vec3(1.2, 0.98, 0.72), smoothstep(float(0.09), float(0.24), light)).mul(light), 0.42);
+};
+
 export function createTerrain(o: TerrainOptions) {
   const radius = o.spec.radius;
   const src = makeSource(o.spec);
@@ -85,8 +94,7 @@ export function createTerrain(o: TerrainOptions) {
     const dunes = sin(tslDot(p, vec3(0.62, 0.35, -0.7)).div(95).add(sweep)).mul(0.16)
       .mul(smoothstep(0.12, 0.3, mx_noise_float(p.div(38_000).add(vec3(3.1, 8.2, 1.4))))).mul(dusty)
       .mul(clamp(float(1.4).sub(length(fwidth(p)).div(600).mul(4)), 0, 1));
-    // toned a little from the map's strong red towards the dusty tan and grey-brown Mars shows, the same at every height
-    const toned = mix(ground, mix(vec3(0.8, 0.72, 0.66), vec3(1.2, 0.98, 0.72), dusty).mul(light), 0.42);
+    const toned = marsTone(ground);
     // (lifted as the camera comes down, as an eye would open up over dim ground)
     mat.colorNode = toned.mul(mix(float(1), float(1.4), close)).mul(float(1).add(marks.add(dunes).mul(close))).mul(mix(float(0.6), float(1), flat));
     mat.emissiveNode = toned.mul(0.035); // (the sky's own glow, so that no hollow is pitch black)
