@@ -108,6 +108,8 @@ export interface MoonsLayer extends Layer {
   setGround(on: boolean): void;
   /** Stop drawing one moon here, because the engine is now drawing its real surface. */
   hide(id: string, hidden?: boolean): void;
+  /** The texture a moon's map is in, once its usual map has arrived. */
+  map(id: string): THREE.Texture | undefined;
   /** Tell the layer how tall the view is in CSS pixels and its vertical field of view, for sizing. */
   resize(heightPx: number, fovDeg: number): void;
   /** How many moons the layer holds. */
@@ -423,6 +425,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
 
   return {
     want: wantMap,
+    map: (id) => { const e = mapped.get(id); return e?.state === 'done' ? e.tex : undefined; },
     ready: (id) => mapped.get(id)?.state !== 'loading',
     crisp(on) { crisp.value = on ? 1 : 0; },
     composed(from) {
