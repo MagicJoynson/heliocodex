@@ -1047,6 +1047,22 @@ import { groups } from '../lib/nav';
         far.addEventListener('click', () => { shutPops(); startPull(); ($('pull-play') as HTMLElement).focus({ preventScroll: true }); });
         row.prepend(far);
         list.prepend(h, row); }
+      // Surprise me: somewhere good, from a list chosen by hand. None comes round again until all have been seen, and none is
+      // where you are already. The first three are sure winners. Held in memory only: nothing is stored
+      { const shuffled = (a: string[]) => { const b = [...a]; for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j]!, b[i]!]; } return b; };
+        const FIRST = ['saturn', 'view:earthrise', 'sys:trappist-1.e'];
+        const REST = ['view:great-red-spot', 'view:saturn-rings', 'view:jupiter-from-io', 'view:saturn-from-iapetus', 'view:neptune-from-triton', 'view:pluto-and-charon', 'jupiter', 'earth', 'uranus', 'titan', 'pleiades', 'craft:voyager-1', 'craft:cassini', 'craft:webb', 'sys:j1407b', 'sys:kepler-16.b'];
+        let bag = [...shuffled(FIRST), ...shuffled(REST)];
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'goto-surprise'; b.textContent = 'Surprise me: fly somewhere good';
+        b.addEventListener('click', () => {
+          const view = new URL(location.href).searchParams.get('view'), here = view ? `view:${view}` : world.focus.id;
+          if (!bag.some((id) => id !== here)) bag = [...bag, ...shuffled([...FIRST, ...REST])];
+          const id = bag.splice(bag.findIndex((x) => x !== here), 1)[0]!;
+          shutPops();
+          const v = id.startsWith('view:') ? VIEWS.find((x) => x.id === id.slice(5)) : undefined;
+          if (v) openView(v); else { ($('space') as HTMLElement).focus({ preventScroll: true }); goTo(id); }
+        });
+        list.prepend(b); }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
       find.type = 'search'; find.id = 'goto-find'; find.autocomplete = 'off'; find.placeholder = 'Search: Mars, Sirius…'; find.setAttribute('aria-label', 'Search for a place or a star'); find.className = 'goto-find';
@@ -1988,6 +2004,8 @@ import { groups } from '../lib/nav';
       .free-btn { display: flex; justify-content: center; align-items: center; }
       /* Go to: the search stays at the top and Save at the foot, so the answers sit between them */
       .goto-list { padding-top: 0; }
+      .goto-surprise { display: block; width: 100%; min-height: 48px; margin: 0 0 4px; padding: 8px 0; text-align: left; font: 400 1.0625rem/1.3 var(--serif); color: var(--warm); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+      .goto-surprise:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
       .goto-bar { position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 16px 18px 8px; background: rgba(9,9,11,.97); }
       .goto-bar { display: flex; align-items: center; gap: 8px; }
       .goto-bar .goto-find { margin: 0; flex: 1; min-width: 0; }
