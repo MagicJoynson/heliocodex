@@ -32,7 +32,7 @@
 .rec-sheet .rc[data-k="type"] dd b { white-space: normal; }
 .deep-record .rec-sheet dd > span { white-space: nowrap; }
 /* On the narrowest phones a long unit, such as “the Moon’s width on the sky”, may wrap. */
-@media (max-width: 359px) { .deep-record .rec-sheet dd > span { white-space: normal; } }
+@media (max-width: 22.4375em) { .deep-record .rec-sheet dd > span { white-space: normal; } }
 .rec-sheet .rc p { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-soft); margin: .35rem 0 0; }
 .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .rec-go { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; margin: 1.1rem 0 0; }
@@ -46,20 +46,20 @@
 .rec .side-pic { margin: 0; grid-column: 2; max-width: 34em; }
 .rec .side-pic img { display: block; width: 100%; height: auto; border-radius: 2px; }
 .rec .side-pic figcaption { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .6rem 0 0; }
-@media (max-width: 760px) { .rec .side-pic { grid-column: 1; } }
+@media (max-width: 47.5em) { .rec .side-pic { grid-column: 1; } }
 /* the column only opens where it is wide enough to hold the picture; the first two stay as in every other row, so the text does not move */
 /* a close view is part of the story: as wide as the words, never past its own pixels, and on wide screens half the row with the words beside it */
 .rec .row.with-side > .side-pic { max-width: min(var(--measure), var(--w)); }
-@media (min-width: 761px) { .rec .row.with-side > .prose { grid-column: 2; } }
-@media (min-width: 1800px) {
+@media (min-width: 47.5625em) { .rec .row.with-side > .prose { grid-column: 2; } }
+@media (min-width: 112.5em) {
   .rec .row.with-side { column-gap: 3rem; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-rows: auto 1fr; }
   .rec .row.with-side > .hang, .rec .row.with-side > .prose { grid-column: 1; }
   .rec .row.with-side > .side-pic { grid-column: 2; grid-row: 1 / span 2; max-width: var(--w); align-self: start; }
   .rec .row.with-side .closeup { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 }
-@media (max-width: 900px) { .rec .closeup { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 1100px) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
-@media (max-width: 760px) {
+@media (max-width: 56.25em) { .rec .closeup { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 68.75em) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+@media (max-width: 47.5em) {
   .rec-top { grid-template-columns: minmax(0, 1fr); }
   /* with no picture between them, the section's own rule is enough */
   .rec-top.no-pic { padding-top: 0; border-top: 0; }
@@ -73,7 +73,7 @@
   /* a tall picture keeps the box set above (full width up to 34rem tall): the 20rem cap on .rec-pic img must not narrow it */
   .rec-pic.tall img { max-height: 34rem; }
 }
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   /* a long note takes the whole width; the short ones pair up round it, so no rule stands between the columns */
   .rec-sheet { column-gap: 1.2rem; }
   .rec-sheet .rc, .rec-sheet .rc:nth-child(even), .rec-top.no-pic .rec-sheet .rc:nth-child(n) { padding-left: 0; padding-right: 0; border-left: 0; }
@@ -98,13 +98,13 @@
 /* an open panel takes the whole row of the sheet, so its lines are long enough to read; the cell that holds it is set across the sheet */
 .rec-sheet { grid-auto-flow: row dense; }
 .rec-sheet .rc:has(.rc-prov[open]) { grid-column: 1 / -1; padding-left: 0; border-left: 0; padding-right: 0; }
-@media (max-width: 560px) { .rc-prov dl { grid-template-columns: minmax(0, 1fr); padding: .9rem 1rem; } }
+@media (max-width: 35em) { .rc-prov dl { grid-template-columns: minmax(0, 1fr); padding: .9rem 1rem; } }
 .rc-prov a { color: var(--accent); overflow-wrap: anywhere; }
 
 /* the parts of a record, listed beside its data sheet; a dashed ring marks a part that is still being written */
 .rec-contents { margin: 1.6rem 0 0; padding-top: 1rem; border-top: 1px solid var(--rule); }
 .rec-contents-k { margin: 0 0 .5rem; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
-.rec-contents ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.6rem; }
+.rec-contents ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0 1.6rem; }
 .rec-contents li { display: flex; align-items: center; gap: .7rem; padding: .55rem 0; border-bottom: 1px solid var(--rule); font: 400 1.05rem/1.3 var(--r-serif, serif); }
 .rec-contents li::before, .pending-part .ring { content: ''; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
 .rec-contents li.pending::before, .pending-part .ring { background: none; border: 1.5px dashed var(--ink-faint); box-sizing: border-box; }

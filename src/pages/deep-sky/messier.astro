@@ -5,6 +5,10 @@ import Crumbs from '../../components/Crumbs.astro';
 import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 import SHAPES from '../../data/messier-wall.json';
+import PLACES from '../../data/deep-sky-places.json';
+import CONTENTS from '../../data/constellation-contents.json';
+const NEEDS = new Map(Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().map((x) => [x.id, x.need]));
+const sky = (id: string) => ({ 'data-id': id, 'data-pos': (PLACES as unknown as Record<string, number[]>)[id].join(','), 'data-need': NEEDS.get(id) ?? 'telescope' });
 const family = (k: string) => (/galaxy/i.test(k) ? 'galaxy' : /cluster$|star cloud/i.test(k) && !/nebula/i.test(k) ? 'cluster' : 'nebula');
 const rows = DEEP_SKY.filter((d) => d.m)
   .map((d) => {
@@ -28,6 +32,7 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
   <div class="ms-bar" hidden>
     <div role="group" aria-label="Which kind">
       {FILTERS.map(([id, label]) => <button type="button" data-family={id} aria-pressed={id === 'all' ? 'true' : 'false'}>{label}</button>)}
+      <button type="button" data-family="tonight" aria-pressed="false">Up tonight</button>
     </div>
     <div role="group" aria-label="How to show them">
       <button type="button" data-view="wall" aria-pressed="true">Photographs</button>
@@ -35,9 +40,10 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
     </div>
   </div>
   <p class="ms-count" role="status" aria-live="polite"></p>
+  <p class="ms-tonight" hidden></p>
   <ol class="ms-wall" role="list">
     {rows.map((r) => (
-      <li data-family={r.family} class:list={{ wide: r.shape > 1.32 }} style={`--a:${r.shape}`}>
+      <li data-family={r.family} data-m={r.m} {...sky(r.d.id)} class:list={{ wide: r.shape > 1.32 }} style={`--a:${r.shape}`}>
         <a href={`/deep-sky/${r.d.id}`}>
           <span class="ms-pic"><img src={`/img/thumbs/wall/m${r.m}.webp`} srcset={`/img/thumbs/wall/m${r.m}.webp ${Math.round(264 * r.shape)}w, /img/thumbs/wall/m${r.m}-l.webp ${Math.round(400 * r.shape)}w`} sizes={`(max-width: 760px) ${Math.round(33 * r.shape)}vw, ${Math.round(16 * r.shape)}vw`} width={Math.round(264 * r.shape)} height="264" alt="" loading="lazy" decoding="async" /></span>
           <span class="ms-tag"><b>M{r.m}</b> <span class:list={['ms-says', { own: r.own }]}>{r.says}</span></span>
@@ -56,7 +62,7 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
       </tr></thead>
       <tbody>
         {rows.map((r) => (
-          <tr role="row" data-m={r.m} data-name={r.d.name.replace(/^The /, '').toLowerCase()} data-kind={r.d.kind.toLowerCase()} data-con={r.d.constellation.toLowerCase()} data-ly={r.ly ?? 1e12} data-family={r.family}>
+          <tr role="row" data-m={r.m} data-name={r.d.name.replace(/^The /, '').toLowerCase()} data-kind={r.d.kind.toLowerCase()} data-con={r.d.constellation.toLowerCase()} data-ly={r.ly ?? 1e12} data-family={r.family} {...sky(r.d.id)}>
             <td role="cell" class="n" data-l="Messier">M{r.m}</td>
             <th scope="row" role="rowheader"><a href={`/deep-sky/${r.d.id}`}>{r.d.name}</a></th>
             <td role="cell" data-l="Kind">{r.d.kind}</td>
@@ -71,6 +77,11 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
 </Reading>
 
 <script>
+  import { herePlace } from '../../lib/sky/remember';
+  import { clockIn } from '../../lib/sky/cities';
+  import { seen, tonightAt, toTen, LARGE_FAINT, type Pos } from '../../lib/sky/tonight';
+  import { wayOf } from '../../lib/sky/words';
+
   const table = document.querySelector<HTMLTableElement>('[data-table]');
   const tbody = table?.querySelector('tbody');
   if (table && tbody) {
@@ -123,9 +134,50 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
       if (b.dataset.view) { show(b.dataset.view); history.replaceState(history.state, '', b.dataset.view === 'table' ? '#table' : location.pathname); return; }
       const want = b.dataset.family!;
       press('[data-family]', b);
-      document.querySelectorAll<HTMLElement>('.ms-wall li, .ms tbody tr').forEach((el) => { el.hidden = want !== 'all' && el.dataset.family !== want; });
-      document.querySelector('.ms-count')!.textContent = `${wall.querySelectorAll('li:not([hidden])').length} shown`;
+      upTonight(want === 'tonight');
+      if (want !== 'tonight') document.querySelectorAll<HTMLElement>('.ms-wall li[data-m], .ms tbody tr').forEach((el) => { el.hidden = want !== 'all' && el.dataset.family !== want; });
+      document.querySelector('.ms-count')!.textContent = `${wall.querySelectorAll('li[data-m]:not([hidden])').length} shown`;
     });
+
+    // "Up tonight": what gets well up in tonight's dark from the reader's place, the easier ones first, highest first in each.
+    const about = document.querySelector<HTMLElement>('.ms-tonight')!;
+    function upTonight(on: boolean): void {
+      wall!.querySelectorAll('.ms-group, .ms-when').forEach((e) => e.remove());
+      about.hidden = !on;
+      const tiles = [...wall!.querySelectorAll<HTMLElement>('li[data-m]')], rows = [...document.querySelectorAll<HTMLElement>('.ms tbody tr')];
+      const byNumber = (a: HTMLElement, b: HTMLElement) => Number(a.dataset.m) - Number(b.dataset.m);
+      if (!on) { tiles.sort(byNumber).forEach((t) => wall!.append(t)); rows.sort(byNumber).forEach((r) => r.parentElement!.append(r)); return; }
+      const here = herePlace(), clock = (d: Date) => clockIn(toTen(d), here.zone), night = tonightAt(new Date(), here.lat, here.lon);
+      const found = new Map(tiles.map((t) => [t.dataset.id!, seen(night, t.dataset.pos!.split(',').map(Number) as Pos)]));
+      // under a bright Moon a galaxy that needs binoculars is not an easy thing
+      const washed = (t: HTMLElement) => t.dataset.family === 'galaxy' && t.dataset.need === 'binoculars' && night.moon >= 0.4 && found.get(t.dataset.id!)!.moon !== 'no';
+      const easy = (t: HTMLElement) => (t.dataset.need === 'eye' || t.dataset.need === 'binoculars') && !LARGE_FAINT.has(t.dataset.id!) && !washed(t) && found.get(t.dataset.id!)!.best!.alt >= 20;
+      // the three a beginner should try first (the Pleiades, the Orion Nebula, Andromeda), then by eye before binoculars, brightest first
+      const FIRST = ['messier-45', 'orion-nebula', 'andromeda-galaxy'];
+      const rank = (t: HTMLElement) => { const i = FIRST.indexOf(t.dataset.id!); return i >= 0 ? i : (t.dataset.need === 'eye' ? 100 : 200) + Number(t.dataset.pos!.split(',')[2]); };
+      const easiest = (a: HTMLElement, b: HTMLElement) => rank(a) - rank(b) || byNumber(a, b);
+      const up = tiles.filter((t) => found.get(t.dataset.id!)!.kind === 'up');
+      const height = (el: HTMLElement) => found.get(el.dataset.id!)?.best?.alt ?? -90;
+      const order = (a: HTMLElement, b: HTMLElement) => height(b) - height(a) || byNumber(a, b);
+      for (const t of tiles) t.hidden = !up.includes(t);
+      for (const r of rows) r.hidden = !up.some((t) => t.dataset.id === r.dataset.id);
+      const inOrder = [...up.filter(easy).sort(easiest), ...up.filter((t) => !easy(t)).sort(order)].map((t) => t.dataset.id);
+      rows.sort((a, b) => inOrder.indexOf(a.dataset.id) - inOrder.indexOf(b.dataset.id)).forEach((r) => r.parentElement!.append(r));
+      const groups: [string, HTMLElement[]][] = [['Easiest tonight: by eye or binoculars', up.filter(easy).sort(easiest)], ['Harder: a telescope, or low down', up.filter((t) => !easy(t)).sort(order)]];
+      for (const [name, list] of groups) {
+        if (!list.length) continue;
+        const h = document.createElement('li'); h.className = 'ms-group'; h.textContent = name; wall!.append(h);
+        for (const t of list) {
+          const best = found.get(t.dataset.id!)!.best!, when = document.createElement('span');
+          when.className = 'ms-when'; when.textContent = `${clock(best.at)}, ${Math.round(best.alt)}° ${wayOf(best.az)}`;
+          t.querySelector('.ms-tag')!.append(when); wall!.append(t);
+        }
+      }
+      const lit = Math.round(night.moon * 100);
+      about.textContent = night.level === 'light' ? `The sky does not get dark enough tonight from ${here.from}.`
+        : `${up.length ? `${up.length} get well up` : 'None get well up'} from ${here.from} between ${night.begun ? 'now' : clock(night.evening)} and ${clock(night.morning)}. Each shows when it is highest.${lit >= 40 ? ` The Moon is ${lit}% lit, so faint ones will be hard.` : ''} `;
+      const a = document.createElement('a'); a.href = '/sky#where'; a.textContent = here.guessed ? `${here.name} is a guess: change place` : 'Change place'; about.append(a, '.');
+    }
   }
 </script>
 
@@ -143,6 +195,9 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
      Rows of one height, each picture as wide as its own shape asks, filling the window from edge to edge */
   .ms-wall:not([hidden]) { width: 100vw; max-width: none; --h: clamp(150px, 15.4vw, 330px); list-style: none; margin: 0 calc(50% - 50vw); padding: 0; display: flex; flex-wrap: wrap; gap: 3px; background: #000; }
   .ms-wall::after { content: ''; flex: 1000 1 0; }
+  .ms-wall :global(.ms-group) { flex: 1 0 100%; max-width: none; height: auto; background: var(--bg, #07080d); margin: 0; padding: 1.4rem var(--gutter, 16px) .6rem; font: 300 1.35rem/1.3 var(--r-serif); }
+  .ms-tag :global(.ms-when) { display: block; font: 400 .875rem/1.35 var(--r-serif); color: #d8d2c5; }
+  .ms-tonight { font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .4rem 0 .9rem; max-width: 46rem; }
   .ms-wall li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.8); height: var(--h); margin: 0; padding: 0; position: relative; background: #14161d; }
   .ms-pic { display: block; height: 100%; content-visibility: auto; }
   .ms-wall li[hidden] { display: none; }
@@ -166,13 +221,18 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
   .ms tbody th a:hover, .ms tbody th a:focus-visible { color: var(--accent); border-bottom-color: var(--accent); }
   .ms td { color: var(--ink-soft); }
   .ms-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .ms-head { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-top: -1rem; }
     .ms-head h1 { font-size: clamp(1.6rem, 8.2vw, 2.4rem); }
     .ms-head .lead { font-size: 1.0625rem; line-height: 1.45; }
     /* one line: the kinds, then one button that swaps between the photographs and the table */
-    .ms-bar:not([hidden]) { margin: 2px 0 4px; flex-wrap: nowrap; gap: 0 1rem; overflow-x: auto; scrollbar-width: none; }
-    .ms-bar > div { gap: 0 1rem; }
+    .ms-bar:not([hidden]) { margin: 2px 0 4px; gap: 0 1rem; }
+    /* two lines: the kinds, then "Up tonight" and the table */
+    .ms-bar:not([hidden]) { justify-content: flex-start; }
+    .ms-bar > div { display: contents; }
+    .ms-bar::after { content: ''; order: 1; flex-basis: 100%; }
+    .ms-bar [data-family='tonight'] { order: 2; }
+    .ms-bar [data-view] { order: 3; margin-left: auto; }
     .ms-bar [data-view][aria-pressed='true'] { display: none; }
     .ms-wall:not([hidden]) { width: 100vw; max-width: none; --h: 32.4vw; gap: 2px; }
     .ms-tag { padding: 1.6rem 7px 5px; font-size: .9375rem; }

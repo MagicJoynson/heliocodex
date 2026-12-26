@@ -36,7 +36,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   // ---- orbit scene --------------------------------------------------------
   const A = new THREE.Scene();
   const camA = new THREE.PerspectiveCamera(38, 1, 0.0005, 600);
-  // the page shows a still of the globe (src/components/GlobeStill.astro) until the maps are in and drawn
+  // the page shows a still of the globe (public/globe-still.js) until the maps are in and drawn
   // (the Sun has no maps at all, so what is watched is whether any are still coming)
   let drawn = 0, mapsComing = false;
   THREE.DefaultLoadingManager.onStart = () => { mapsComing = true; };

@@ -22,7 +22,7 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
   <figure class="op-fig">
     <div class:list={['op-band', { 'op-ball': p.ball }]} style={`--shape:${shape.toFixed(4)};--widest:${p.widest};--at:${p.at};--shift:${(p.shift ?? 0) * 100}vw;--shade:${p.shade ?? (p.shift ? .5 : 1)};${p.reach ? `--reach:${p.reach};` : ''}--pic:${p.under ? (100 / (1 + p.under)).toFixed(1) : 126}%;--tall:${p.tallWidth} / ${Math.round(p.tallHeight * (1 + (p.under ?? 0)))}`}>
       <picture>
-        <source media="(max-width: 760px)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
+        <source media="(max-width: 47.5em)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
       {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (

@@ -28,7 +28,7 @@ type C = [number, number, number]; // linear light
 // the colour of the plain ball shown until the first picture is ready
 const MEAN: Record<PlanetKind, C> = {
   baked: [0.07, 0.052, 0.042], rust: [0.27, 0.1, 0.04], rocky: [0.17, 0.15, 0.13], lava: [0.3, 0.09, 0.02], frozen: [0.55, 0.57, 0.6], halfice: [0.3, 0.33, 0.38],
-  eyeball: [0.65, 0.68, 0.72], warm: [0.24, 0.2, 0.15], sulphur: [0.52, 0.42, 0.22], temperate: [0.17, 0.075, 0.04], ocean: [0.17, 0.22, 0.29], 'banded-ice': [0.4, 0.45, 0.53],
+  eyeball: [0.32, 0.29, 0.26], warm: [0.24, 0.2, 0.15], sulphur: [0.52, 0.42, 0.22], temperate: [0.17, 0.075, 0.04], ocean: [0.17, 0.22, 0.29], 'banded-ice': [0.4, 0.45, 0.53],
   gas: [0.5, 0.36, 0.22], hotgiant: [0.32, 0.15, 0.07], neptune: [0.07, 0.27, 0.37], puffy: [0.68, 0.57, 0.52], dark: [0.02, 0.012, 0.012],
   azure: [0.03, 0.1, 0.32], haze: [0.5, 0.43, 0.3], young: [0.25, 0.04, 0.03],
 };
@@ -213,18 +213,11 @@ export function planetSurface(p: { radiusKm: number; tempK: number; kind: Planet
       haze = [0.2, 0.25, 0.32]; soft = 0.18;
       break;
     }
-    case 'eyeball': { // frozen all over but for one round pool where its star never leaves the zenith
-      // ice pushed outwards from the pool in long ridges
-      const ice = still(() => mix(colour([0.55, 0.6, 0.66]), colour([0.82, 0.83, 0.85]), smoothstep(-0.2, 0.2, layers(3.4, 5))).mul(float(1).sub(arcs(14, 0.012, swirled(2, 0.03)).mul(0.3))));
-      const marks: N = still(() => vec3(signed(() => layers(5, 5, swirled(3, 0.2))), smoothstep(0.2, 0.5, layers(3, 5, swirled(1.7, 0.6))), 0));
-      const ragged = sun.add(marks.x.mul(2).sub(1).mul(0.07));
-      const water = smoothstep(0.855, 0.87, ragged);
-      const slush = smoothstep(0.7, 0.86, ragged);
-      surface = mix(mix(ice, colour([0.16, 0.2, 0.26]), slush.mul(0.75)), colour([0.006, 0.014, 0.024]), water);
-      surface = mix(surface, colour([0.9, 0.9, 0.9]), marks.y.mul(slush).mul(0.7)); // cloud over the pool
-      shine = water.mul(0.7);
-      shines = true;
-      haze = [0.18, 0.22, 0.3]; soft = 0.12;
+    case 'eyeball': { // a world taken to keep one face to its star, of which only the size and the star are known: plain
+      // no pool, cracks or cloud: nobody knows of any. Broad faint mottling, so that it reads as a world and not a ball
+      surface = still(() => mix(colour([0.2, 0.175, 0.16]), colour([0.44, 0.4, 0.36]), smoothstep(-0.3, 0.35, layers(1.5, 6, swirled(1.4, 0.3))))
+        .mul(float(1).add(layers(7, 4).mul(0.35))));
+      soft = 0.14;
       break;
     }
     case 'warm': { // a small warm rock: ashy, with old dark lava plains and young craters throwing bright rays

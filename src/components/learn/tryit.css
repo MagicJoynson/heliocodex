@@ -15,7 +15,7 @@
 
 /* from 1280px the picture and its controls sit side by side, so one control does not take more than a screen
    (narrower than that the drawings' lettering would drop under 12px) */
-@media (min-width: 1280px) {
+@media (min-width: 80em) {
   [data-try] .ti-body {
     max-width: none;
   }
@@ -604,7 +604,7 @@
   margin-bottom: .6rem;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   [data-try] .ti-slide {
     order: 1;
   }
@@ -669,7 +669,7 @@
   }
 }
 
-@media (max-width: 899px) {
+@media (max-width: 56.1875em) {
   [data-try] .ti-label b {
     flex-basis: 100%;
   }
@@ -679,7 +679,7 @@
   flex-basis: 100%;
 }
 
-@media (max-width: 520px) {
+@media (max-width: 32.5em) {
   [data-try="cannon"] .ti-slide output, [data-try="transit"] .ti-slide output, [data-try="phases"] .ti-slide output {
     flex-basis: 100%;
   }
@@ -1020,7 +1020,7 @@
   display: block;
 }
 
-@media (max-width: 26rem), (min-width: 1560px) and (max-width: 1640px) {
+@media (max-width: 26rem), (min-width: 97.5em) and (max-width: 102.5em) {
   [data-try][data-try] .ti-hole .ti-ends span:last-child {
     min-height: 3.2em;
   }
@@ -1443,7 +1443,7 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
 [data-try][data-try].ti-compact :is(.ti-about, .ti-gap) > summary::-webkit-details-marker { display: none; }
 [data-try][data-try].ti-compact :is(.ti-about, .ti-gap) > summary::after { content: '+'; color: var(--accent); }
 [data-try][data-try].ti-compact :is(.ti-about, .ti-gap)[open] > summary::after { content: '\2212'; }
-@media (max-width: 760px) {
+@media (max-width: 47.5em) {
   [data-try][data-try].ti-compact .ti-cols { display: flex; flex-direction: column; gap: .5rem; }
   [data-try][data-try].ti-compact .ti-side { display: contents; }
   [data-try][data-try].ti-compact .ti-side > * { margin-block: 0; }
@@ -1466,7 +1466,7 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
   [data-try='life'][data-try].ti-compact .ti-zoom, [data-try='life'][data-try].ti-compact .ti-note4 { margin: 0; }
 }
 /* the four tallest, so that each fits one desktop screen */
-@media (min-width: 1000px) {
+@media (min-width: 62.5em) {
   [data-try='fuel'][data-try] .ti-fuel svg { width: 80%; margin-inline: auto; }
   [data-try='halo'][data-try] .ti-view { width: 80%; margin-inline: auto; }
   [data-try='spectrum'][data-try] .ti-view { width: 86%; margin-inline: auto; }

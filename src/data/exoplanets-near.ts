@@ -14,16 +14,16 @@ export const NEAR: Exoplanet[] = [
     lead: 'The nearest world round another star that we know of.',
     checked: { what: 'Distance, least mass, year, starlight and orbit', on: ON },
     go: 'sys:proxima.b',
-    picture: drawing('proxima-centauri-b', 'A drawn globe of pale ice with one dark open sea facing its star.'),
+    picture: drawing('proxima-centauri-b', 'A drawn globe of plain brown rock, lit orange from one side, the other side in shadow.'),
     beside: { what: 'Earth', lo: 1.02, hi: 1.02 },
     cells: [
       { key: 'distance', label: '', value: 'About 4.2', unit: 'light years', note: 'The nearest star to the Sun.' },
-      { key: 'size', label: '', value: 'Not measured', note: 'It is not known to pass in front of its star. The drawing takes it to be about the Earth’s size.' },
       { key: 'mass', label: '', value: 'At least 1.06', unit: 'Earths', note: 'The wobble of its star gives only the least it can be.' },
       { key: 'light', label: 'Starlight it gets', value: '0.64', unit: 'of the Earth’s', note: 'Mostly red and infrared light.' },
       { key: 'orbit', label: 'Its year', value: '11.2', unit: 'days', note: 'About 7 million km from its star.' },
       { key: 'type', label: '', value: 'Probably rocky', note: 'Its mass suggests rock. That is not proven.' },
     ],
+    gap: 'Its width has not been measured, because it is not known to pass in front of its star. The drawing takes it to be about the Earth’s size.',
     sections: [
       { title: 'Why it stands out', paras: [
         'No planet round another star is nearer. Its star is the Sun’s closest neighbour, a small red one that you cannot see without a telescope.',

@@ -29,9 +29,9 @@ export const BATCH_1: Exoplanet[] = [
       cell('mass', '0.48', 'Jupiters', 'Measured in 2017 from water in its own air.'),
       cell('orbit', '4.2', 'days', 'It goes round its star in about four days.', 'Its year'),
       cell('orbit', '7.9', 'million km', 'About a seventh of Mercury’s distance from the Sun.', 'From its star'),
-      cell('size', 'Not measured', '', 'It does not pass in front of its star. Estimates run from about 1 to 1.9 Jupiters across.'),
       cell('type', 'Gas giant', '', 'The first of the kind now called hot Jupiters.'),
     ],
+    gap: 'Its width has not been measured, because it doesn’t pass in front of its star. Estimates run from about 1 to 1.9 Jupiters across.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Michel Mayor and Didier Queloz announced it in October 1995. It was the first planet found round a star like the Sun, and it won them a share of the Nobel prize in physics in 2019.',

@@ -112,7 +112,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
 <script>
   // The mission labels are packed into lanes from their real widths, so none sits on another at any screen width.
   const line = document.querySelector<HTMLElement>('.m-line');
-  const wide = matchMedia('(min-width: 761px)');
+  const wide = matchMedia('(min-width: 47.5625em)');
   function pack(): void {
     if (!line) return;
     const items = [...line.querySelectorAll<HTMLElement>('.m-item')];
@@ -148,8 +148,8 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   .p-life::before { content: ''; position: absolute; top: -1px; height: 4px; left: calc(var(--a) * 1%); width: calc((var(--b) - var(--a)) * 1%); background: var(--accent); }
   .p-n { font: 400 1.0625rem/1.25 var(--r-serif); color: var(--ink); }
   .p-wall small { font: 400 .9375rem/1.4 var(--r-mono); color: var(--ink-faint); }
-  @media (max-width: 1000px) { .p-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
-  @media (max-width: 760px) { .p-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem .9rem; } .p-n { font-size: 1rem; } .p-wall small { font-size: .875rem; } }
+  @media (max-width: 62.5em) { .p-wall { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  @media (max-width: 47.5em) { .p-wall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.4rem .9rem; } .p-n { font-size: 1rem; } .p-wall small { font-size: .875rem; } }
   .p-none { container-type: inline-size; display: grid; align-content: center; box-sizing: border-box; padding: 0 9%; }
   .p-none b { font: 300 21cqw/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; color: var(--accent); hyphens: manual; }
   .p-note { max-width: 60rem; }
@@ -163,7 +163,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   .c-row a { color: var(--ink); text-decoration: none; }
   .c-row b { font: 400 1.0625rem/1.3 var(--r-serif); border-bottom: 1px solid var(--accent); }
   .c-row a:is(:hover, :focus-visible) b { color: var(--accent); }
-  @media (max-width: 760px) { .c-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; gap: .9rem; margin: 0 -1rem 2.4rem; padding: 0 1rem .4rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 1rem; } .c-row li { scroll-snap-align: start; } }
+  @media (max-width: 47.5em) { .c-row { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; gap: .9rem; margin: 0 -1rem 2.4rem; padding: 0 1rem .4rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: 0 1rem; } .c-row li { scroll-snap-align: start; } }
   .d-part { margin: 0 0 clamp(48px, 7vw, 88px); }
   .d-part h2 { font: 400 1.5rem/1.2 var(--r-serif); margin: 0 0 1.6rem; }
   /* 11 lanes is the usual number on a desktop screen: the space is held until the labels are packed */
@@ -191,11 +191,11 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   .t-sub { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); }
   .narrow .t-name { font-size: .9375rem; }
   .t-nest.tiny { display: none; }
-  @media (max-width: 760px) { .t-nest.wide { display: none; } .t-nest.narrow:not(.tiny) { display: block; } }
+  @media (max-width: 47.5em) { .t-nest.wide { display: none; } .t-nest.narrow:not(.tiny) { display: block; } }
   /* on the smallest phones the drawing is narrower, so that the dates are not scaled below 13 px */
-  @media (max-width: 374px) { .t-nest.narrow:not(.tiny) { display: none; } .t-nest.tiny { display: block; } }
+  @media (max-width: 23.375em) { .t-nest.narrow:not(.tiny) { display: none; } .t-nest.tiny { display: block; } }
   .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
-  @media (max-width: 760px) {
+  @media (max-width: 47.5em) {
     .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
     .m-line i { display: none; }
     .m-item, .m-item.flip { position: static; transform: none; text-align: left; border-right: 0; border-left: 1px dashed rgba(233,196,138,.6); padding: 0 0 0 .6rem; white-space: normal; overflow-wrap: anywhere; min-width: 0; max-width: 100%; }
@@ -204,7 +204,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   .t-photo img { display: block; width: 100%; height: auto; }
   .t-photo figcaption { margin-top: .8rem; max-width: 40rem; font: 400 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .t-photo b { margin-right: .4em; font-weight: 400; color: var(--accent); }
-  @media (min-width: 1200px) { .t-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 clamp(2rem, 3.5vw, 4.5rem); } .t-nest.wide { width: 100%; } .t-photo { display: flex; flex-direction: column; margin: 0; max-width: none; } .t-photo img { flex: 1 1 0; height: 0; min-height: 0; object-fit: cover; object-position: 54% 50%; } }
+  @media (min-width: 75em) { .t-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 clamp(2rem, 3.5vw, 4.5rem); } .t-nest.wide { width: 100%; } .t-photo { display: flex; flex-direction: column; margin: 0; max-width: none; } .t-photo img { flex: 1 1 0; height: 0; min-height: 0; object-fit: cover; object-position: 54% 50%; } }
   .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
   .t-more a { padding-block: .35rem; }
   @media print {

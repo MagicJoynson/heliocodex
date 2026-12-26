@@ -12,7 +12,7 @@ const { kind, credit, full } = Astro.props;
 <style is:global>
   .pic-short { display: none; }
   /* screens only: a sheet of paper is narrower than 760 px too, and there the full caption and credit must print */
-  @media screen and (max-width: 760px) {
+  @media screen and (max-width: 47.5em) {
     .pic-short { display: block; order: 1; padding: .4rem var(--gutter) 0; font: italic 300 .8125rem/1.35 var(--r-serif, Georgia, serif); color: var(--ink-faint, #a8a296); position: relative; z-index: 1; }
     .pic-short p { margin: 0; }
     .pic-short b { font-style: normal; font-weight: 400; color: var(--accent, #e9c48a); }

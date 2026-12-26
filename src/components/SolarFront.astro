@@ -39,7 +39,7 @@ const specks = [
     </div>
   </div>
   <div class="wf-band">
-    <div class="wf-limb" aria-hidden="true"><picture><source media="(max-width: 1200px)" srcset="/img/front/sun-edge-phone.jpg" width="1480" height="152" /><img src="/img/front/sun-edge.jpg" alt="" width="112" height="1280" /></picture></div>
+    <div class="wf-limb" aria-hidden="true"><picture><source media="(max-width: 75em)" srcset="/img/front/sun-edge-phone.jpg" width="1480" height="152" /><img src="/img/front/sun-edge.jpg" alt="" width="112" height="1280" /></picture></div>
     <p class="wf-sunname">The Sun’s edge</p>
     <ol aria-label="The eight planets, in order from the Sun">
       {P.map((p) => (
@@ -112,7 +112,7 @@ const specks = [
   .wf-credits summary::after { content: '+'; margin-left: .5rem; } .wf-credits[open] summary::after { content: '−'; }
   /* a printed page cannot be opened, and these pictures need their credits */
   @media print { .wf-credits::details-content { display: block; content-visibility: visible; } }
-  @media (max-width: 1200px) {
+  @media (max-width: 75em) {
     .wf { --U: 2.6vw; }
     .wf-head { padding: 1.1rem var(--gutter) 0; gap: .3rem 1.6rem; }
     .wf-far { display: none; }
@@ -135,7 +135,7 @@ const specks = [
     .wf-cap { padding-top: 1.2rem; }
     .wf-notes { grid-template-columns: minmax(0, 1fr); }
   }
-  @media (max-width: 600px) {
+  @media (max-width: 37.5em) {
     .wf { --U: 4.1vw; }
     li.saturn { height: calc(var(--d) * var(--U) + 4.8rem) !important; }
     li.saturn .wn { top: .7rem; } li.saturn .wa { top: 2.4rem; }

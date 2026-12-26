@@ -26,9 +26,9 @@ export const BATCH_2: Exoplanet[] = [
       cell('mass', 'At least 0.3', 'Earths', 'The wobble of its star gives only the least it can be.'),
       cell('orbit', '3.15', 'days', 'About 3.4 million km from its star.', 'Its year'),
       cell('temperature', 'About 130', '°C', 'Worked out from the starlight it gets.'),
-      cell('size', 'Not measured', '', 'It is not known to pass in front of its star.'),
       cell('type', 'Probably rocky', '', 'A body this light is likely to be rock.'),
     ],
+    gap: 'Its width has not been measured, because it is not known to pass in front of its star.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Barnard’s Star is the nearest star after the three of Alpha Centauri. Planets there had been claimed many times and had not held up.',
@@ -59,8 +59,8 @@ export const BATCH_2: Exoplanet[] = [
       cell('light', '1.08', 'of the Earth’s', 'Mostly infrared light.', 'Starlight it gets'),
       cell('orbit', '4.9', 'days', 'About 3.9 million km from its star.', 'Its year'),
       cell('temperature', 'About 4', '°C', 'An estimate that assumes it reflects some light and has no air warming it.'),
-      cell('size', 'Not measured', '', 'It is not known to pass in front of its star.'),
     ],
+    gap: 'Its width has not been measured, because it is not known to pass in front of its star.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Its star has about a tenth of the Sun’s width and is very dim, so the warm zone lies very close in.',
@@ -90,9 +90,9 @@ export const BATCH_2: Exoplanet[] = [
       distance('72'),
       cell('mass', 'About 2', 'Jupiters', 'From the sway of its star.'),
       cell('orbit', 'About 400', 'days', 'About 1.25 times the Earth’s distance from the Sun.', 'Its year'),
-      cell('size', 'Not measured', '', 'It does not pass in front of its star.'),
       cell('type', 'Gas giant', '', 'It goes round the larger star of the pair.'),
     ],
+    gap: 'Its width has not been measured, because it doesn’t pass in front of its star.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Its star has a partner that circles it every 1,050 days, not far beyond the planet’s own path. A planet there should be thrown out.',
@@ -124,8 +124,8 @@ export const BATCH_2: Exoplanet[] = [
       cell('light', '0.74', 'of the Earth’s', 'Mostly red and infrared light.', 'Starlight it gets'),
       cell('orbit', '19.5', 'days', 'Its star is a small red one.', 'Its year'),
       cell('temperature', 'About −40', '°C', 'Before any warming by air, which is not known.'),
-      cell('mass', 'Not measured', '', 'Its pull on its star is too small to measure so far.'),
     ],
+    gap: 'It has not been weighed, because its pull on its star is too small to measure so far.',
     sections: [
       { title: 'Why it stands out', paras: [
         'The computer that sorted the Kepler telescope’s signals marked this one as false. People checking the rejects by eye rescued it in 2020.',
@@ -244,8 +244,8 @@ export const BATCH_2: Exoplanet[] = [
       distance('2,300'),
       cell('mass', '0.022', 'Earths', 'A little under twice the mass of our Moon.'),
       cell('orbit', '25', 'days', 'About 28 million km from the pulsar.', 'Its year'),
-      cell('size', 'Not measured', '', 'It is known only by its pull.'),
     ],
+    gap: 'Its width has not been measured, because it is known only by its pull.',
     sections: [
       { title: 'Why it stands out', paras: [
         'In 1992 two planets were announced round this pulsar, the first planets found beyond the Sun. This third one, the smallest, is closest in.',
@@ -307,9 +307,9 @@ export const BATCH_2: Exoplanet[] = [
       distance('6,000', 'The distance of the cluster M4, 1.85 kiloparsecs.'),
       cell('mass', 'About 2.5', 'Jupiters', 'From the timing of the pulsar.'),
       cell('orbit', 'About 100', 'years', 'About 23 times the Earth’s distance from the Sun.', 'Its year'),
-      cell('size', 'Not measured', '', 'It is known only by its pull.'),
       cell('type', 'Gas giant', '', 'In the globular cluster M4.'),
     ],
+    gap: 'Its width has not been measured, because it is known only by its pull.',
     sections: [
       { title: 'Why it stands out', paras: [
         'It lies in M4, a globular cluster about 12 billion years old. If the planet formed with the cluster, planets were being made very early in the life of the universe.',

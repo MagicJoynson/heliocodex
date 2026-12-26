@@ -60,7 +60,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   <style is:inline>
     #map .hr svg .unit { display: none; fill: var(--ink-faint); font: 400 13px var(--r-mono); }
     /* an upright phone: the whole chart is in sight, drawn one unit to a pixel (see hrchart.ts) */
-    @media (max-width: 600px) {
+    @media (max-width: 37.5em) {
       #map .hr-view { display: block; }
       #map .hr .hr-scale, #map .hr-hint:not([hidden]) { display: none; }
       #map .hr-scroll { overflow: visible; padding-bottom: 0; }
@@ -195,14 +195,14 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .starmap { position: absolute; inset: 0; z-index: -1; }
   .starmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; }
   .sh-words { position: relative; padding: clamp(3rem, 10vw, 7rem) var(--gutter) clamp(1.4rem, 3vw, 2.4rem); max-width: calc(var(--page)); width: 100%; margin: 0 auto; background: linear-gradient(to top, rgba(5,7,12,.94) 0%, rgba(5,7,12,.82) 55%, rgba(5,7,12,0) 100%); }
-  @media (min-width: 900px) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
+  @media (min-width: 56.25em) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
   .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
   .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .sh-words .sh-now { display: inline-block; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
   .sh-words .sh-now:hover { color: var(--accent, #ffb347); }
   .sh-words .sh-now[hidden] { display: none; }
   .sh-words .lead { font: 300 clamp(1.12rem, 1rem + .45vw, 1.3rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
-  @media (max-width: 599px) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .place { min-height: 5.6em; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
+  @media (max-width: 37.4375em) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .place { min-height: 5.6em; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
   .starpick { position: absolute; z-index: 2; transform: translate(-50%, -135%); padding: .55rem .9rem; border-radius: 999px; background: rgba(9,10,14,.94); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
   .starpick[hidden] { display: none; }
   .go { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.4rem 0 0; }
@@ -284,9 +284,9 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .cons span { font: 400 .9375rem/1 var(--r-mono); color: var(--ink-faint); }
   .hr { margin: 0; }
   .hr-hint { display: none; margin: 0 0 .6rem; font: 400 1rem/1.3 var(--r-serif); color: var(--accent); }
-  @media (max-width: 760px) { .hr-hint:not([hidden]) { display: block; } }
+  @media (max-width: 47.5em) { .hr-hint:not([hidden]) { display: block; } }
   /* also on tablets and phones held sideways, where the chart fits but its lettering would shrink with it */
-  @media (max-width: 1000px) {
+  @media (max-width: 62.5em) {
     .hr-view { display: grid; grid-template-columns: 4.4rem minmax(0, 1fr); }
     .hr .hr-scale { display: block; }
     .hr-scroll { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }

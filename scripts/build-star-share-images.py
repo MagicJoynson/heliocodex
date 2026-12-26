@@ -78,7 +78,7 @@ for s in stars:
     im.paste(word, (72 + 48 + 16, H - 56 - 38))
     name = s['slug'] + '.jpg'
     im.save(os.path.join(OUT, name), 'JPEG', quality=82, optimize=True, progressive=True)
-    manifest['/stars/' + s['slug']] = {'src': '/img/share/stars/' + name, 'alt': f"{s['name']}, drawn as a glow in its own colour, {s['ly']} light years away", 'from': 'drawn', 'mode': 'drawn'}
+    manifest['/stars/' + s['slug']] = {'src': '/img/share/stars/' + name, 'alt': f"{s['name']}, drawn as a glow in a colour worked out from measurements, {s['ly']} light years away", 'from': 'drawn', 'mode': 'drawn'}
 
 with open('src/data/share-images.json', 'w', encoding='utf-8') as fh:
     json.dump(manifest, fh, indent=1, ensure_ascii=False)

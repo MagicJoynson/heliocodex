@@ -48,6 +48,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
       </figure>
       <div>
         <Fragment set:html={sheet(p.cells)} />
+        {p.gap && <p class="exo-gap">{p.gap}</p>}
         <p class="exo-checked">{p.checked.what} matched the sources below on {p.checked.on}.{p.catalogue && ` ${p.catalogue}`}</p>
         <p class="rec-go" id="lessons">
           {lessons.map((l) => <a href={`/learn/${l.id}`}>Lesson: {l.data.title}</a>)}
@@ -115,6 +116,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 </Reading>
 
 <style>
+  .exo-gap { font: 400 1rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1rem 0 0; }
   .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .exo-scale { margin: 0; --u: 2.1rem; }
   .exo-scale .pair { display: flex; align-items: flex-end; gap: 1rem; }

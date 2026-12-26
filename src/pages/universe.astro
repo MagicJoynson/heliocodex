@@ -69,7 +69,8 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-how b { font: 400 1.25rem/1.3 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; border-bottom: 1px solid var(--accent); }
   .u-how a:is(:hover, :focus-visible) b { color: var(--accent); }
   .u-how span { display: block; margin-top: .45rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); }
-  @media (max-width: 760px) { .u-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u-how img { height: 150px; } }
-  @media (min-width: 1500px) { .u-part img { height: 440px; } .u-part { gap: 2rem 4.5rem; } }
-  @media (max-width: 760px) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } .u-list { gap: 2.2rem; } .u-part { gap: .9rem; } .u-part img { height: 168px; } .u-text { margin-bottom: .4rem; } }
+  @media (max-width: 47.5em) { .u-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u-how img { height: 150px; } }
+  @media (max-width: 19em) { .u-how { grid-template-columns: minmax(0, 1fr); } }
+  @media (min-width: 93.75em) { .u-part img { height: 440px; } .u-part { gap: 2rem 4.5rem; } }
+  @media (max-width: 47.5em) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } .u-list { gap: 2.2rem; } .u-part { gap: .9rem; } .u-part img { height: 168px; } .u-text { margin-bottom: .4rem; } }
 </style>

@@ -48,7 +48,7 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
   .cm-words :global(h1) { font: 300 clamp(2.6rem, 5.2vw, 4.7rem)/1.02 var(--r-serif); letter-spacing: -.015em; margin: 0 0 1.1rem; }
   /* The same opening as a record's photograph: the band is as tall as the window allows, less the header and a strip of
      what follows, the sky runs from edge to edge, and the name stands over its foot on a fade. */
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .cm-narrow { display: none; }
     .cm-top { position: relative; margin-inline: calc(50% - 50vw); }
     .cm-wide { display: block; position: relative; height: max(22rem, min(100svh - 8rem, 100vw / 1.55)); overflow: hidden; background: radial-gradient(ellipse at 50% 45%, #0c0e17 0, #07080d 60%); }
@@ -95,5 +95,5 @@ const maps = [drawMap(name, 'narrow'), drawMap(name, 'wide')];
   @media (forced-colors: active) { .cm-band { forced-color-adjust: none; background: #07080d; color: #ece7dc; } .cm-words { forced-color-adjust: auto; } }
 </style>
 <style is:global>
-  @media (min-width: 900px) { .reading:has(.con-map) { padding-top: 0; } body:has(.con-map) { overflow-x: clip; } }
+  @media (min-width: 56.25em) { .reading:has(.con-map) { padding-top: 0; } body:has(.con-map) { overflow-x: clip; } }
 </style>

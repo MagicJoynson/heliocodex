@@ -1,0 +1,524 @@
+{
+ "Andromeda": [
+  {
+   "id": "andromeda-galaxy",
+   "need": "eye"
+  },
+  {
+   "id": "messier-32",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-110",
+   "need": "telescope"
+  }
+ ],
+ "Aquarius": [
+  {
+   "id": "helix-nebula",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-2",
+   "need": "eye"
+  },
+  {
+   "id": "messier-73",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-72",
+   "need": "telescope"
+  }
+ ],
+ "Auriga": [
+  {
+   "id": "messier-37",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-36",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-38",
+   "need": "binoculars"
+  }
+ ],
+ "Cancer": [
+  {
+   "id": "messier-44",
+   "need": "eye"
+  },
+  {
+   "id": "messier-67",
+   "need": "binoculars"
+  }
+ ],
+ "Canes Venatici": [
+  {
+   "id": "whirlpool-galaxy",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-3",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-94",
+   "need": "telescope"
+  },
+  {
+   "id": "sunflower-galaxy",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-106",
+   "need": "telescope"
+  }
+ ],
+ "Canis Major": [
+  {
+   "id": "messier-41",
+   "need": "eye"
+  }
+ ],
+ "Capricornus": [
+  {
+   "id": "messier-30",
+   "need": "binoculars"
+  }
+ ],
+ "Cassiopeia": [
+  {
+   "id": "messier-52",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-103",
+   "need": "binoculars"
+  }
+ ],
+ "Cetus": [
+  {
+   "id": "messier-77",
+   "need": "telescope"
+  }
+ ],
+ "Coma Berenices": [
+  {
+   "id": "black-eye-galaxy",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-53",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-85",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-100",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-99",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-88",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-98",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-91",
+   "need": "telescope"
+  }
+ ],
+ "Cygnus": [
+  {
+   "id": "messier-39",
+   "need": "eye"
+  },
+  {
+   "id": "messier-29",
+   "need": "binoculars"
+  }
+ ],
+ "Dorado": [
+  {
+   "id": "large-magellanic-cloud",
+   "need": "eye"
+  }
+ ],
+ "Draco": [
+  {
+   "id": "messier-102",
+   "need": "telescope"
+  }
+ ],
+ "Gemini": [
+  {
+   "id": "messier-35",
+   "need": "binoculars"
+  }
+ ],
+ "Hercules": [
+  {
+   "id": "hercules-cluster",
+   "need": "eye"
+  },
+  {
+   "id": "messier-92",
+   "need": "eye"
+  }
+ ],
+ "Hydra": [
+  {
+   "id": "southern-pinwheel",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-48",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-68",
+   "need": "binoculars"
+  }
+ ],
+ "Leo": [
+  {
+   "id": "messier-66",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-96",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-105",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-65",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-95",
+   "need": "binoculars"
+  }
+ ],
+ "Lepus": [
+  {
+   "id": "messier-79",
+   "need": "binoculars"
+  }
+ ],
+ "Lyra": [
+  {
+   "id": "ring-nebula",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-56",
+   "need": "telescope"
+  }
+ ],
+ "Monoceros": [
+  {
+   "id": "messier-50",
+   "need": "binoculars"
+  }
+ ],
+ "Ophiuchus": [
+  {
+   "id": "messier-10",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-19",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-14",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-12",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-62",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-9",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-107",
+   "need": "binoculars"
+  }
+ ],
+ "Orion": [
+  {
+   "id": "orion-nebula",
+   "need": "eye"
+  },
+  {
+   "id": "messier-78",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-43",
+   "need": "telescope"
+  }
+ ],
+ "Pegasus": [
+  {
+   "id": "messier-15",
+   "need": "binoculars"
+  }
+ ],
+ "Perseus": [
+  {
+   "id": "messier-76",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-34",
+   "need": "binoculars"
+  }
+ ],
+ "Pisces": [
+  {
+   "id": "messier-74",
+   "need": "telescope"
+  }
+ ],
+ "Puppis": [
+  {
+   "id": "messier-47",
+   "need": "eye"
+  },
+  {
+   "id": "messier-46",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-93",
+   "need": "binoculars"
+  }
+ ],
+ "Sagitta": [
+  {
+   "id": "messier-71",
+   "need": "binoculars"
+  }
+ ],
+ "Sagittarius": [
+  {
+   "id": "lagoon-nebula",
+   "need": "eye"
+  },
+  {
+   "id": "messier-24",
+   "need": "eye"
+  },
+  {
+   "id": "messier-25",
+   "need": "eye"
+  },
+  {
+   "id": "messier-23",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-21",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-22",
+   "need": "eye"
+  },
+  {
+   "id": "messier-55",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-18",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-28",
+   "need": "binoculars"
+  },
+  {
+   "id": "omega-nebula",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-54",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-75",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-69",
+   "need": "binoculars"
+  },
+  {
+   "id": "trifid-nebula",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-70",
+   "need": "telescope"
+  },
+  {
+   "id": "sagittarius-a-star",
+   "need": "radio"
+  }
+ ],
+ "Scorpius": [
+  {
+   "id": "messier-7",
+   "need": "eye"
+  },
+  {
+   "id": "messier-4",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-80",
+   "need": "binoculars"
+  }
+ ],
+ "Scutum": [
+  {
+   "id": "wild-duck-cluster",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-26",
+   "need": "telescope"
+  }
+ ],
+ "Serpens": [
+  {
+   "id": "eagle-nebula",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-5",
+   "need": "binoculars"
+  },
+  {
+   "id": "pillars-of-creation",
+   "need": "telescope"
+  }
+ ],
+ "Taurus": [
+  {
+   "id": "messier-45",
+   "need": "eye"
+  },
+  {
+   "id": "crab-nebula",
+   "need": "telescope"
+  }
+ ],
+ "Triangulum": [
+  {
+   "id": "triangulum-galaxy",
+   "need": "binoculars"
+  }
+ ],
+ "Tucana": [
+  {
+   "id": "small-magellanic-cloud",
+   "need": "eye"
+  }
+ ],
+ "Ursa Major": [
+  {
+   "id": "messier-81",
+   "need": "binoculars"
+  },
+  {
+   "id": "cigar-galaxy",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-109",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-97",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-108",
+   "need": "telescope"
+  }
+ ],
+ "Virgo": [
+  {
+   "id": "sombrero-galaxy",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-49",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-60",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-86",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-87",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-90",
+   "need": "binoculars"
+  },
+  {
+   "id": "messier-59",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-84",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-89",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-61",
+   "need": "telescope"
+  },
+  {
+   "id": "messier-58",
+   "need": "telescope"
+  }
+ ],
+ "Vulpecula": [
+  {
+   "id": "dumbbell-nebula",
+   "need": "telescope"
+  }
+ ]
+}

@@ -260,9 +260,9 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
   .w-more { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); margin-top: 2rem; max-width: 52rem; border-top: 1px solid var(--rule); padding-top: 1.2rem; }
   .w-more a { color: var(--ink-soft); }
 
-  @media (max-width: 600px) { .z { margin-bottom: 28px; } }
-  @media (max-width: 1500px) { .zaxis i:nth-child(even) small { display: none !important; } }
-  @media (max-width: 860px) {
+  @media (max-width: 37.5em) { .z { margin-bottom: 28px; } }
+  @media (max-width: 93.75em) { .zaxis i:nth-child(even) small { display: none !important; } }
+  @media (max-width: 53.75em) {
     .zbox { --who: 0px; --fg: 0px; }
     .z-head { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
     .ov-nav { grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
@@ -280,7 +280,7 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     .zaxis .t em { display: block; position: absolute; left: calc(100% + .35rem); top: 0; font: inherit; }
     .zaxis .t b { top: .3rem; }
     /* five long numbers do not fit a narrow phone: every other one keeps its mark and loses its number */
-    @media (max-width: 380px) { #far .zaxis i:nth-child(even) b { display: none; } }
+    @media (max-width: 23.75em) { #far .zaxis i:nth-child(even) b { display: none; } }
     .wrow { padding: .65rem 0; }
     .wrow:not(.np) { padding: 1rem 0 .9rem; }
     .who .th { width: 76px; height: 76px; }

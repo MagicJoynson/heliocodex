@@ -444,7 +444,7 @@ import { groups } from '../lib/nav';
       const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prefs)); } catch {} };
       const systemReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
       // a phone-width screen: the layout below 601 px
-      const narrow = matchMedia('(max-width: 600px), (max-height: 500px)'); // a phone, either way up, or any window as short as one held sideways
+      const narrow = matchMedia('(max-width: 37.5em), (max-height: 31.25em)'); // a phone, either way up, or any window as short as one held sideways
       /**
        * The passing hint sits low in the middle of the view. If anything is already there (the readout, the speed pill,
        * the pad, the dock or the pills, the date line) it rises to sit just above the highest of them, so it never lands on another panel.
@@ -692,7 +692,7 @@ import { groups } from '../lib/nav';
         if (!p) return;
         const i = stopAt(p.s), stop = FAR_STOPS[i], say = (id: string, t: string) => { if ($(id).textContent !== t) $(id).textContent = t; };
         say('pull-wide', wideWords(p.metres, innerWidth / innerHeight));
-        say('pull-name', stop.name); say('pull-kind', stop.kind + (stop.key && matchMedia('(max-width: 600px)').matches ? ` · ${stop.key}` : ''));
+        say('pull-name', stop.name); say('pull-kind', stop.kind + (stop.key && matchMedia('(max-width: 37.5em)').matches ? ` · ${stop.key}` : ''));
         say('pull-line', p.waiting ? 'Loading what lies ahead' : stop.line);
         const act = p.playing ? 'Pause' : p.s >= 1 ? 'Again' : 'Play', play = $('pull-play');
         if (play.dataset.says !== act) { play.dataset.says = act; play.setAttribute('aria-label', act); }
@@ -1919,7 +1919,7 @@ import { groups } from '../lib/nav';
       .menu span { font: 300 .9375rem/1.35 var(--serif); color: var(--faint); }
       .menu a:hover, .menu a:focus-visible { background: rgba(241,201,142,.08); outline: none; }
       .menu a:hover b, .menu a:focus-visible b { color: var(--warm); }
-      @media (max-width: 980px) { .menu-btn { display: block; } }
+      @media (max-width: 61.25em) { .menu-btn { display: block; } }
 
       /* ---- the opening: the picture, its name and three choices */
       .op { display: none; }
@@ -1927,8 +1927,8 @@ import { groups } from '../lib/nav';
       html.still .poster { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; background: #000 url(/img/explore/opening-wide.webp) center / auto 100% no-repeat; transition: opacity .6s ease .3s, visibility 0s .9s; }
       html.still.drawn .poster { opacity: 0; visibility: hidden; }
       html.still.quick .loadmark { display: none; }
-      @media (min-width: 1700px), (min-aspect-ratio: 189/100) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
-      @media (max-width: 1699px) and (min-aspect-ratio: 189/100) { html.still .poster { background-size: auto 120%; } }
+      @media (min-width: 106.25em), (min-aspect-ratio: 189/100) { html.still .poster { background-image: url(/img/explore/opening-large.webp); } }
+      @media (max-width: 106.1875em) and (min-aspect-ratio: 189/100) { html.still .poster { background-size: auto 120%; } }
       @media (max-aspect-ratio: 1/1) { html.still .poster { background-image: url(/img/explore/opening-tall.webp); background-size: 100% auto; } }
       body.opening .op { display: flex; position: fixed; z-index: 3; left: 0; right: 0; bottom: max(18px, env(safe-area-inset-bottom)); flex-direction: column; align-items: center; gap: 12px; padding: 0 10px; pointer-events: none; }
       body.opening :is(#controls, #hud, #clock, #minimap, #gen, #crumbs, #scale, #place, #step-back, #margin-tab, #hint) { visibility: hidden; }
@@ -1936,7 +1936,7 @@ import { groups } from '../lib/nav';
       .op-keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: auto; }
       .op-keys button { min-height: 44px; padding: 0 16px; border: 1px solid rgb(235 230 219 / .35); border-radius: 22px; background: rgb(7 8 13 / .8); color: var(--ink); font: inherit; cursor: pointer; }
       .op-keys .op-go { background: var(--warm); border-color: var(--warm); color: #07080d; }
-      @media (max-width: 600px) { .op-name span { display: none; } .op-keys button { padding: 0 10px; font-size: .875rem; } }
+      @media (max-width: 37.5em) { .op-name span { display: none; } .op-keys button { padding: 0 10px; font-size: .875rem; } }
 
       /* ---- threshold */
       /* the ring sits on the exact middle of the screen, which is where the Sun is: the words above it, the small print below */
@@ -1948,7 +1948,7 @@ import { groups } from '../lib/nav';
       .line { font: italic 300 clamp(1rem, .9375rem + .5vw, 1.25rem)/1.5 var(--serif); color: var(--soft); margin: 0; max-width: 26em; }
       /* the planet labels stay off until you are in: they sat under the title, the intro and the Enter ring */
       .deep-labels { transition: opacity .6s ease; } body:not(.arrived) .deep-labels { opacity: 0; }
-      @media (max-height: 520px) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .note { margin-top: 10px; } }
+      @media (max-height: 32.5em) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .note { margin-top: 10px; } }
       .note.small { margin-top: 10px; opacity: .8; }
       body.in .note.small { opacity: 0; }
       .note.alt { margin-top: 14px; opacity: .9; } .note.alt a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
@@ -2019,7 +2019,7 @@ import { groups } from '../lib/nav';
       .help dl div { display: grid; grid-template-columns: 8.5rem 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid rgba(236,231,220,.1); }
       .help dt { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink); }
       .help dd { margin: 0; font: 300 1.0625rem/1.45 var(--serif); color: var(--soft); }
-      @media (max-width: 520px) { .help dl div { grid-template-columns: 1fr; gap: 2px; } }
+      @media (max-width: 32.5em) { .help dl div { grid-template-columns: 1fr; gap: 2px; } }
       /* hide the controls (H): only the view is left */
       body.ui-hidden .top, body.ui-hidden .menu, body.ui-hidden .controls, body.ui-hidden .hud, body.ui-hidden .scale, body.ui-hidden .back-chip, body.ui-hidden .crumbs, body.ui-hidden .gen, body.ui-hidden .hint, body.ui-hidden .pad,
       body.ui-hidden .coach, body.ui-hidden .tour, body.ui-hidden .aim, body.ui-hidden .eta, body.ui-hidden .margin, body.ui-hidden #margin-tab, body.ui-hidden .deep-labels, body.ui-hidden .tech { opacity: 0 !important; visibility: hidden !important; pointer-events: none !important; }
@@ -2036,8 +2036,8 @@ import { groups } from '../lib/nav';
       .clock { position: fixed; z-index: 14; left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) + 14px); margin: 0; display: none; gap: 2px 14px; flex-wrap: nowrap; white-space: nowrap; font: 400 .9375rem/1.4 var(--mono); letter-spacing: .05em; color: var(--soft); text-shadow: 0 0 8px rgba(0,0,0,.9); pointer-events: none; }
       body.in .clock { display: flex; }
       .clock.live #clock-mode { color: var(--warm); }
-      @media (min-width: 1101px) and (max-width: 1560px) { .clock { left: auto; right: calc(var(--gut) + 4px); transform: none; bottom: calc(var(--bot) + 62px); } } /* above the toolbar, which would cover it on one line */
-      @media (max-width: 1100px) { .clock { display: none !important; } } /* the Time button carries the date on small screens, where there is no room for a second readout */
+      @media (min-width: 68.8125em) and (max-width: 97.5em) { .clock { left: auto; right: calc(var(--gut) + 4px); transform: none; bottom: calc(var(--bot) + 62px); } } /* above the toolbar, which would cover it on one line */
+      @media (max-width: 68.75em) { .clock { display: none !important; } } /* the Time button carries the date on small screens, where there is no room for a second readout */
       .hint { position: fixed; z-index: 15; left: 50%; bottom: calc(var(--bot) + 66px); transform: translateX(-50%); margin: 0; padding: 10px 16px; width: max-content; max-width: min(44rem, calc(100vw - 2 * var(--gut))); text-align: center; font: 300 1rem/1.4 var(--serif); color: var(--ink); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 
       /* another system: one tap draws our innermost planet's path round it, for size */
@@ -2045,18 +2045,18 @@ import { groups } from '../lib/nav';
       .sys-compare[hidden] { display: none; }
       .ring-say { position: fixed; z-index: 19; left: var(--gut); right: var(--gut); bottom: calc(var(--bot) + 96px); width: fit-content; margin: 0 auto; padding: 8px 16px; border-radius: 14px; background: rgba(9,9,11,.9); text-align: center; font: 400 1rem/1.4 var(--serif); color: var(--ink); pointer-events: none; }
       .ring-say[hidden] { display: none; }
-      @media (max-width: 1300px) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
+      @media (max-width: 81.25em) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
       .sys-sun { top: calc(var(--top) + 164px); }
       .sys-uv { top: calc(var(--top) + 216px); }
       body.titan #sys-uv { top: auto; bottom: 128px; }
       .sys-sun[hidden] + .sys-uv { top: calc(var(--top) + 164px); }
       .crumbs li.letter > * { text-transform: none; }
-      @media (min-width: 601px) { body.sys .gen { max-width: 19rem; } } /* clear of a planet held mid-view */
+      @media (min-width: 37.5625em) { body.sys .gen { max-width: 19rem; } } /* clear of a planet held mid-view */
       .sys-compare[aria-pressed="true"] { color: var(--warm); border-color: rgba(241,201,142,.6); }
       .sys-compare:hover, .sys-compare:focus-visible { color: var(--warm); }
       body.tripping .sys-compare, body.ui-hidden .sys-compare, body.touring .sys-compare { display: none; }
-      @media (min-width: 601px) and (max-width: 1099px) { body.tail .gen .dr { font: 400 .9375rem/1.3 var(--serif); letter-spacing: .01em; text-transform: none; } }
-      @media (min-width: 601px) and (max-height: 820px) { .sys-compare { right: max(var(--gut), 56px); } } /* a short window: the stack of buttons stays clear of the Codex tab */
+      @media (min-width: 37.5625em) and (max-width: 68.6875em) { body.tail .gen .dr { font: 400 .9375rem/1.3 var(--serif); letter-spacing: .01em; text-transform: none; } }
+      @media (min-width: 37.5625em) and (max-height: 51.25em) { .sys-compare { right: max(var(--gut), 56px); } } /* a short window: the stack of buttons stays clear of the Codex tab */
       /* the ride past a star: it has the screen, with the header left above it */
       body.riding main > :not(#space):not(#ride):not(#said):not(.top):not(.menu) { display: none !important; }
       .ride { position: fixed; z-index: 35; inset: var(--bar, 56px) 0 0; font: 400 .9375rem/1.5 var(--mono); color: var(--soft); text-shadow: 0 0 6px #03040a, 0 0 3px #03040a; }
@@ -2102,7 +2102,7 @@ import { groups } from '../lib/nav';
       #pull-play[data-says='Pause']::before { clip-path: polygon(8% 0, 38% 0, 38% 100%, 8% 100%, 8% 0, 62% 0, 92% 0, 92% 100%, 62% 100%, 62% 0); }
       #pull-play[data-says='Play']::before, #pull-play[data-says='Again']::before { clip-path: polygon(12% 0, 100% 50%, 12% 100%); }
       #pull-done::before { clip-path: polygon(12% 0, 50% 38%, 88% 0, 100% 12%, 62% 50%, 100% 88%, 88% 100%, 50% 62%, 12% 100%, 0 88%, 38% 50%, 0 12%); }
-      @media (max-width: 600px), (max-height: 500px) {
+      @media (max-width: 37.5em), (max-height: 31.25em) {
         .pull-line, .pull-keys .pull-step { display: none; }
         .pull-keys button { min-height: 44px; border: 0; }
       }
@@ -2115,15 +2115,15 @@ import { groups } from '../lib/nav';
       @media (prefers-reduced-motion: reduce) { .view-line { transition: none; } }
       .ride.flight .ride-ctl .ride-rates, .ride.flight #ride-leave .ride-wide { display: none; }
       .ride.flight .ride-map { top: auto; bottom: 80px; width: 340px; height: 150px; }
-      @media (min-width: 601px) { .ride.flight .ride-map[data-orbit] { width: 210px; height: 108px; } }
-      @media (max-width: 1099px) { .ride-read { bottom: 80px; } }
+      @media (min-width: 37.5625em) { .ride.flight .ride-map[data-orbit] { width: 210px; height: 108px; } }
+      @media (max-width: 68.6875em) { .ride-read { bottom: 80px; } }
       /* between a phone and a tablet: the words stay beside the small map, and the readings stand above the row of buttons */
-      @media (min-width: 601px) and (max-width: 719px) and (min-height: 501px) {
+      @media (min-width: 37.5625em) and (max-width: 44.9375em) and (min-height: 31.3125em) {
         .ride:not(.flight) .ride-about { max-width: calc(100% - 270px - 2 * var(--gut) - 12px); }
         .ride:not(.flight) .ride-read { bottom: 126px; }
       }
-      @media (min-width: 601px) and (max-width: 639px) and (min-height: 501px) { .ride:not(.flight) .ride-read { bottom: 178px; } } /* the buttons take a second row */
-      @media (max-width: 600px), (max-height: 500px) {
+      @media (min-width: 37.5625em) and (max-width: 39.9375em) and (min-height: 31.3125em) { .ride:not(.flight) .ride-read { bottom: 178px; } } /* the buttons take a second row */
+      @media (max-width: 37.5em), (max-height: 31.25em) {
         .ride .ride-wide { display: none; }
         .ride-ctl .ride-narrow { display: inline-block; }
         .ride-ctl button { padding: 0 14px; letter-spacing: 0; }
@@ -2135,10 +2135,10 @@ import { groups } from '../lib/nav';
         .ride-ctl { left: 8px; right: 8px; bottom: calc(var(--bot) + 14px); align-items: flex-start; }
         .ride-ctl > div { justify-content: flex-start; }
       }
-      @media (max-width: 360px) { .ride-ctl button { padding: 0 11px; font-size: .8125rem; } .ride-ctl > div { gap: 6px; } }
-      @media (max-width: 600px) { .ride.flight .ride-map { left: 8px; right: 8px; width: auto; height: 130px; bottom: calc(var(--bot) + 150px); } }
-      @media (max-height: 500px) and (min-width: 601px) { .ride.flight .ride-map { width: 300px; height: 120px; bottom: 68px; } }
-      @media (max-height: 500px) and (min-width: 601px) { .ride-map { top: 8px; } .ride-read { bottom: 12px; } .ride-ctl { left: auto; bottom: 12px; align-items: flex-end; } }
+      @media (max-width: 22.5em) { .ride-ctl button { padding: 0 11px; font-size: .8125rem; } .ride-ctl > div { gap: 6px; } }
+      @media (max-width: 37.5em) { .ride.flight .ride-map { left: 8px; right: 8px; width: auto; height: 130px; bottom: calc(var(--bot) + 150px); } }
+      @media (max-height: 31.25em) and (min-width: 37.5625em) { .ride.flight .ride-map { width: 300px; height: 120px; bottom: 68px; } }
+      @media (max-height: 31.25em) and (min-width: 37.5625em) { .ride-map { top: 8px; } .ride-read { bottom: 12px; } .ride-ctl { left: auto; bottom: 12px; align-items: flex-end; } }
       .crumbs { position: fixed; z-index: 19; left: var(--gut); top: calc(var(--top) + 112px); max-width: calc(100vw - 2 * var(--gut)); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .crumbs { opacity: 1; pointer-events: auto; }
       .crumbs ol { display: flex; flex-wrap: wrap; align-items: center; margin: 0; padding: 0; list-style: none; font: 400 1.0625rem/1 var(--serif); }
@@ -2160,8 +2160,8 @@ import { groups } from '../lib/nav';
       .minimap .mm-dot { fill: #ebe6db; }
       .minimap .mm-focus { fill: var(--warm); r: 3.4; }
       .minimap .mm-you { fill: none; stroke: var(--warm); stroke-width: 1.4; stroke-linejoin: round; }
-      @media (min-width: 761px) and (max-width: 1180px) { .minimap { right: calc(var(--gut) + 48px); } }
-      @media (max-width: 760px) { .minimap { display: none; } }
+      @media (min-width: 47.5625em) and (max-width: 73.75em) { .minimap { right: calc(var(--gut) + 48px); } }
+      @media (max-width: 47.5em) { .minimap { display: none; } }
       body.ui-hidden .minimap { opacity: 0 !important; }
       .back-chip { position: fixed; z-index: 20; left: var(--gut); top: calc(var(--top) + 158px); min-width: 44px; min-height: 44px; padding: 0 16px; border-radius: 999px; background: var(--glass); border: 1px solid var(--line); color: var(--ink); font: 400 1.0625rem/1 var(--serif); opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .back-chip { opacity: 1; pointer-events: auto; }
@@ -2204,8 +2204,8 @@ import { groups } from '../lib/nav';
       /* the words only where they fit beside the date line; a drawn sign from 901 px; below that, and in low windows, the
          toolbar is full and the switch is the Motion choice in Settings */
       #motion-btn svg { display: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; }
-      @media (max-width: 1859px) { #motion-btn { width: 48px; padding: 0; display: inline-grid; place-items: center; } #motion-btn svg { display: block; } #motion-btn .mo-txt { display: none; } }
-      @media (max-width: 900px), (max-height: 500px) { #motion-btn { display: none; } }
+      @media (max-width: 116.1875em) { #motion-btn { width: 48px; padding: 0; display: inline-grid; place-items: center; } #motion-btn svg { display: block; } #motion-btn .mo-txt { display: none; } }
+      @media (max-width: 56.25em), (max-height: 31.25em) { #motion-btn { display: none; } }
       #motion-btn[aria-pressed="true"], #motion-btn[aria-pressed="true"]:hover, #motion-btn[aria-pressed="true"]:focus-visible { color: var(--warm); background: var(--glass); border-color: var(--warm); }
       html.quick .threshold { opacity: 0; visibility: hidden; pointer-events: none; transition: none; }
       .eta { position: fixed; z-index: 18; left: var(--gut); bottom: var(--bot); width: min(25rem, calc(100vw - 2 * var(--gut))); margin: 0 -14px -12px; padding: 14px 16px 14px; border-radius: 14px; background: rgba(9,9,11,.92); backdrop-filter: blur(6px); display: grid; gap: 0; transition: opacity .5s ease; }
@@ -2222,9 +2222,9 @@ import { groups } from '../lib/nav';
       .eta button:hover, .eta button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       body.calm .eta { transition: none; }
       /* arriving: the card gives way to the place, keeping only its name */
-      @media (min-width: 601px) and (min-height: 501px) { body.trip-end .eta { background: none; backdrop-filter: none; } .trip-end .eta > :not(b) { display: none; } }
+      @media (min-width: 37.5625em) and (min-height: 31.3125em) { body.trip-end .eta { background: none; backdrop-filter: none; } .trip-end .eta > :not(b) { display: none; } }
       /* on a narrow screen the card sits above the row of controls */
-      @media (min-width: 601px) and (max-width: 1023px) { .eta { bottom: calc(var(--bot) + 64px); } }
+      @media (min-width: 37.5625em) and (max-width: 63.9375em) { .eta { bottom: calc(var(--bot) + 64px); } }
       body.touring .eta { opacity: 0; pointer-events: none; }
       .coach { position: fixed; z-index: 17; left: 50%; bottom: calc(var(--bot) + 132px); transform: translateX(-50%); display: flex; align-items: center; gap: 18px; padding: 14px 20px; max-width: calc(100vw - 32px); background: var(--glass); border: 1px solid var(--line); border-radius: 14px; }
       .coach[hidden] { display: none; }
@@ -2259,7 +2259,7 @@ import { groups } from '../lib/nav';
       .readout .v { font: 200 clamp(1.8rem, 4.4vw, 3rem)/1 var(--serif); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 
       /* ---- controls */
-      @media (min-width: 601px) and (max-width: 760px) and (min-height: 501px) { .hud { padding-bottom: calc(var(--bot) + 62px); } } /* the height reading stands clear above the toolbar */
+      @media (min-width: 37.5625em) and (max-width: 47.5em) and (min-height: 31.3125em) { .hud { padding-bottom: calc(var(--bot) + 62px); } } /* the height reading stands clear above the toolbar */
       .controls { position: fixed; z-index: 31; right: var(--gut); bottom: var(--bot); display: flex; align-items: flex-end; gap: 10px; opacity: 0; pointer-events: none; transition: opacity .8s ease .4s; }
       body.arrived .controls { opacity: 1; pointer-events: auto; }
       .pop { position: relative; }
@@ -2306,7 +2306,7 @@ import { groups } from '../lib/nav';
       .keys dt { font: 400 1.0625rem/1.4 var(--serif); color: var(--faint); }
       .keys dd { margin: 0; font: 300 .9375rem/1.35 var(--serif); color: var(--soft); }
       @media (pointer: coarse) { .keys { display: none; } }
-      @media (min-width: 601px) and (max-width: 760px) { body.margin-open .controls { opacity: 0; pointer-events: none; } }
+      @media (min-width: 37.5625em) and (max-width: 47.5em) { body.margin-open .controls { opacity: 0; pointer-events: none; } }
 
       /* a hint, once, after arriving */
       .hint.show { opacity: 1; }
@@ -2346,27 +2346,27 @@ import { groups } from '../lib/nav';
 
       /* ---- keeping things apart: the caption under the ribbon, the throttle clear of the pills, the pad clear of the Codex tab */
       body:has(.back-chip:not(:disabled)) .gen { left: calc(var(--gut) + 104px); }
-      @media (min-width: 601px) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
+      @media (min-width: 37.5625em) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
       body.tripping .coach, body.tripping .readout, body.tripping .hint { opacity: 0; pointer-events: none; }
       /* one thing at a time: the Fly here sheet, or the first-visit prompts, not both; and a sheet hides what it would cover */
       body:is(.picking, .touring) .coach { visibility: hidden; }
       .under-sheet { visibility: hidden !important; }
-      @media (min-width: 601px) and (max-width: 1180px) {
+      @media (min-width: 37.5625em) and (max-width: 73.75em) {
         .throttle .th { display: none; }
         .readout { max-width: 180px; min-width: min-content; } /* a figure and its unit are never parted */
       }
-      @media (min-width: 601px) and (max-width: 760px) {
+      @media (min-width: 37.5625em) and (max-width: 47.5em) {
         body .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 150px); height: 96px; padding: 14px 0; }
       }
       /* the Codex tab sits at the right edge, so on a mid-sized touch screen the pad stands clear of it */
-      @media (min-width: 761px) and (max-width: 1180px) { .pad { right: calc(var(--gut) + 44px); } }
-      @media (max-height: 520px) { .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 66px); height: 116px; padding: 16px 0; } }
+      @media (min-width: 47.5625em) and (max-width: 73.75em) { .pad { right: calc(var(--gut) + 44px); } }
+      @media (max-height: 32.5em) { .pad { right: calc(var(--gut) + 44px); bottom: calc(var(--bot) + 66px); height: 116px; padding: 16px 0; } }
 
 
       /* when the row is crowded (a phone, a small tablet) the speed pill stacks over the readout instead of beside it */
-      @media (max-width: 900px) { .hud-l { flex-direction: column-reverse; align-items: flex-start; gap: 8px; } .gears { margin-bottom: 12px; } }
+      @media (max-width: 56.25em) { .hud-l { flex-direction: column-reverse; align-items: flex-start; gap: 8px; } .gears { margin-bottom: 12px; } }
       /* a short landscape screen has no room for the passing hint: Help and the first-visit card cover it */
-      @media (max-height: 520px) { .hint { display: none; } }
+      @media (max-height: 32.5em) { .hint { display: none; } }
       @media (pointer: coarse) { body.free .hud-l { max-width: calc(100vw - 2 * var(--gut) - 88px); } }
       /* a ring that shows where the keyboard is, whatever the colours do */
       .pill:focus-visible, .back-chip:focus-visible, .eta button:focus-visible, .tour-b button:focus-visible, .goto-row button:focus-visible, .coach button:focus-visible, .free-btn:focus-visible, .save-place:focus-visible, .aim-go:focus-visible, .scale button:focus-visible, .pages a:focus-visible { outline: 2px solid var(--warm); outline-offset: 2px; }
@@ -2415,7 +2415,7 @@ import { groups } from '../lib/nav';
       .gears { margin-bottom: 12px; }
 
       /* Help, where the page is too narrow to have Close beside the text: the title stays at the top with it, on its own ground, and the text scrolls away under that */
-      @media (max-width: 1240px) {
+      @media (max-width: 77.5em) {
         .help { --hl: var(--gut); --hr: var(--gut); padding-top: 0; }
         .help h2 { position: sticky; top: 0; z-index: 1; margin: 0 calc(-1 * var(--hr)) 8px calc(-1 * var(--hl)); padding: var(--top) calc(var(--hr) + 124px) 8px var(--hl); font-size: clamp(1.5rem, 5vw, 2rem); line-height: 48px; white-space: nowrap; background: #05060a; border-bottom: 1px solid var(--line); }
       }
@@ -2437,7 +2437,7 @@ import { groups } from '../lib/nav';
        * where you are, one row at the foot holds the controls, and everything longer waits behind one of them. While a finger
        * moves the scene (body.clear) even those fade, and a trip keeps one line of its own. See lib/v2/phone-view.ts.
        */
-      @media (max-width: 600px), (max-height: 500px) {
+      @media (max-width: 37.5em), (max-height: 31.25em) {
         :root {
           --gl: max(8px, env(safe-area-inset-left, 0px)); --gr: max(8px, env(safe-area-inset-right, 0px));
           --bar: 48px; --foot: max(8px, env(safe-area-inset-bottom, 0px)); --above: calc(var(--foot) + 56px); /* just above the row */
@@ -2568,8 +2568,8 @@ import { groups } from '../lib/nav';
         .help { --hl: max(16px, var(--gl)); --hr: max(16px, var(--gr)); padding-left: var(--hl); padding-right: var(--hr); }
         .help-x { right: var(--hr); }
       }
-      @media (max-width: 600px) and (min-height: 501px) { body .margin { height: auto; transform: translateY(100%); } }
-      @media (max-height: 500px) {
+      @media (max-width: 37.5em) and (min-height: 31.3125em) { body .margin { height: auto; transform: translateY(100%); } }
+      @media (max-height: 31.25em) {
         html:root { --m-w: calc(min(26rem, 100vw - 8.5rem) + env(safe-area-inset-right, 0px)); }
         body .margin { left: auto; right: 0; width: var(--m-w); height: auto; box-sizing: border-box; padding-right: env(safe-area-inset-right, 0px); border-top: 0; border-left: 1px solid rgba(236, 231, 220, .2); transform: translateX(100%); }
         body.margin-open .margin-tab { opacity: 0; pointer-events: none; }
@@ -2581,7 +2581,7 @@ import { groups } from '../lib/nav';
         .tour { margin: 0; max-width: 20rem; } /* beside what the stop is about, not across it */
       }
       /* the narrowest phones: closer buttons, and the speed shows its gear alone */
-      @media (max-width: 359px) {
+      @media (max-width: 22.4375em) {
         .controls :is(.pill, .gear-pill, .sys-compare, .star-cmp) { padding: 0 7px; }
         #gear-pill .gp-k { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
         .place-btn b { font-size: .9375rem; letter-spacing: -.01em; }

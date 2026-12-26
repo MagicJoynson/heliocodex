@@ -38,12 +38,12 @@ body:has(.journey) { background: #0b0b0c; }
 .j-place b { font-weight: 400; color: #e9c48a; }
 .j-links a { display: inline-block; padding: .55rem 0; }
 .j-more { margin: 3rem 0 0; font-size: 1.0625rem; }
-@media (min-width: 900px) {
+@media (min-width: 56.25em) {
   .j-step { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(2rem, 5vw, 4.5rem); padding-left: 2.4rem; align-items: start; }
   .j-pic { position: sticky; top: 24px; }
 }
 /* on a phone the six steps stay under twelve screens: shorter pictures and less air between steps */
-@media (max-width: 599px) {
+@media (max-width: 37.4375em) {
   .j-step { padding-top: 2.4rem; gap: 1rem; }
   .j-step::before { top: 2.75rem; }
   .j-pic img, .j-pic svg { max-height: 18rem; }

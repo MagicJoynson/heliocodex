@@ -40,7 +40,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
         <figure class="fp">
           <div class="fp-pic">
             <picture>
-              <source media="(max-width: 760px)" srcset={pic.small} />
+              <source media="(max-width: 47.5em)" srcset={pic.small} />
               <img src={pic.src} alt={pic.alt} width={pic.width} height={pic.height} loading={i ? 'lazy' : 'eager'} decoding="async" />
             </picture>
             <svg viewBox={`0 0 1000 ${h}`} aria-hidden="true" set:html={pic.marks} />
@@ -88,8 +88,8 @@ const basisNote = { measured: '', 'worked-out': 'Worked out', theory: 'From a mo
   .flist li { margin: 0; padding: 1.05rem 0 1.15rem; border-top: 1px solid var(--rule); max-width: none; scroll-margin-top: calc(var(--header-h) + 4rem); } .flist li::before { content: none; }
   .flist li p { margin: 0; } .flist li p:first-child { color: var(--ink); } .flist li .fsrc { margin-top: .35rem; }
   .fsay .fold-btn { border-top: 1px solid var(--rule); width: 100%; max-width: 40rem; min-height: 52px; margin: 0; }
-  @media (max-width: 760px) { .fp-pic { margin-inline: calc(50% - 50vw); } .fp-pic svg text { font-size: 38px; } }
-  @media (min-width: 1000px) {
+  @media (max-width: 47.5em) { .fp-pic { margin-inline: calc(50% - 50vw); } .fp-pic svg text { font-size: 38px; } }
+  @media (min-width: 62.5em) {
     .fsub { grid-template-columns: minmax(0, 8fr) minmax(0, 6fr); column-gap: clamp(2.5rem, 5vw, 6rem); align-items: start; }
     .fp { position: sticky; top: calc(var(--header-h) + 4rem); } .fp-pic { width: fit-content; max-width: 100%; margin-inline: auto; } .fp-pic img { width: auto; max-width: 100%; max-height: calc(100svh - var(--header-h) - 10rem); }
     .fp figcaption { max-width: 38rem; }

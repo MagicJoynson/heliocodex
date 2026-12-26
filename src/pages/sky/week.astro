@@ -32,7 +32,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     .events { list-style: none; margin: 0; padding: 0; display: grid; gap: 2.4rem; }
     .events .wait { color: var(--ink-faint); font: 300 1.1rem/1.5 var(--r-serif); }
     .events .ev { min-width: 0; }
-    @media (min-width: 900px) {
+    @media (min-width: 56.25em) {
       .events { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 2.4rem; align-items: start; }
       /* the soonest runs the full width, its words beside its drawing */
       .events .ev:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr; gap: 0 2rem; }
@@ -63,7 +63,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     .next li { padding: .65rem 0; border-top: 1px solid var(--rule); font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
     .next b { font-weight: 400; color: var(--ink); }
     /* on a phone the reason comes out of the way: the drawing and where to look are what is needed */
-    @media (max-width: 760px) { .events .ev p.why, .planets .pl .sub { display: none; } .planets .pl { padding: .55rem 0 .6rem; } .ev figcaption { font-size: .9rem; } .days > li.dy { grid-template-columns: 3.7rem 18px minmax(0, 1fr); gap: 0 .4rem; font-size: .875rem; } .dy b { font-size: .875rem; } .dy svg { width: 18px; height: 18px; } .tonight { font-size: 1.15rem; } }
+    @media (max-width: 47.5em) { .events .ev p.why, .planets .pl .sub { display: none; } .planets .pl { padding: .55rem 0 .6rem; } .ev figcaption { font-size: .9rem; } .days > li.dy { grid-template-columns: 3.7rem 18px minmax(0, 1fr); gap: 0 .4rem; font-size: .875rem; } .dy b { font-size: .875rem; } .dy svg { width: 18px; height: 18px; } .tonight { font-size: 1.15rem; } }
     .fold > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; gap: .5rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); }
     .fold > summary::before { content: '+'; } .fold[open] > summary::before { content: '−'; }
     .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -97,13 +97,23 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     table.met td, table.ecl td { font: 300 1.02rem/1.4 var(--r-serif); color: var(--ink-soft); padding: .65rem 1rem .65rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
     table.met tr.on th { color: var(--accent); }
     table.met tr.on th::after { content: ' · active now'; font: 400 .9375rem/1 var(--r-mono); letter-spacing: .04em; color: var(--accent); }
-    .swipe { display: none; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); margin: 0; }
     .table-scroll { background: linear-gradient(to right, #0b0b0c 30%, transparent), linear-gradient(to left, #0b0b0c 30%, transparent) 100% 0, radial-gradient(farthest-side at 0 50%, rgba(233,196,138,.28), transparent), radial-gradient(farthest-side at 100% 50%, rgba(233,196,138,.28), transparent) 100% 0; background-repeat: no-repeat; background-size: 2.4rem 100%, 2.4rem 100%, .9rem 100%, .9rem 100%; background-attachment: local, local, scroll, scroll; }
     .fine { font: 300 .98rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 48rem; margin: 0; }
     .how .prose { max-width: 44rem; }
 
-    @media (max-width: 700px) { .swipe { display: block; } }
-    @media (max-width: 760px) {
+    .next li { display: flex; gap: .9rem; align-items: flex-start; }
+    .next svg { flex: none; width: 44px; height: 44px; }
+    @media (max-width: 43.75em) {
+      table.met, table.ecl { min-width: 0; display: block; }
+      table.met thead, table.ecl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+      table.met tbody, table.ecl tbody { display: block; }
+      table.met tr, table.ecl tr { display: block; padding: .6rem 0; border-bottom: 1px solid var(--rule); }
+      table.met tr[hidden], table.ecl tr[hidden] { display: none; }
+      table.met tbody th, table.ecl tbody th, table.met td, table.ecl td { display: block; border: 0; padding: 0; }
+      table.met td::before, table.ecl td::before { content: attr(data-label) ': '; color: var(--ink-faint); }
+      .table-scroll { background: none; }
+    }
+    @media (max-width: 47.5em) {
       .ev { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
       .dusk { grid-template-columns: minmax(0, 1fr); }
       .dy { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.1rem 0; }
@@ -165,12 +175,11 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     <div class="hang"><h2 id="h-met">Meteor showers</h2><p class="note" id="wk-met-note">The year's main showers. The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.</p></div>
     <ul class="next" id="wk-met-next"></ul>
     <details class="fold"><summary>All the year’s showers</summary>
-    <p class="swipe">Slide the table sideways to see every column.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Meteor showers, scrolls sideways">
-      <table class="met">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Meteor showers">
+      <table class="met" role="table">
         <thead><tr><th scope="col">Shower</th><th scope="col">Active</th><th scope="col">Next peak</th><th scope="col">Moon at the peak</th><th scope="col">Rate an hour</th><th scope="col">Speed km/s</th></tr></thead>
         <tbody id="wk-met">
-          {SHOWERS.map((s) => <tr data-shower={s.name}><th scope="row">{s.name}</th><td>{span(s.from, s.to)}</td><td data-peak>Around solar longitude {s.peakLon}°</td><td data-moon>Worked out in the page</td><td>{s.zhr}</td><td>{s.kms}</td></tr>)}
+          {SHOWERS.map((s) => <tr role="row" data-shower={s.name}><th scope="row" role="rowheader">{s.name}</th><td role="cell" data-label="Active">{span(s.from, s.to)}</td><td role="cell" data-label="Next peak" data-peak>Around solar longitude {s.peakLon}°</td><td role="cell" data-label="Moon at the peak" data-moon>Worked out in the page</td><td role="cell" data-label="Rate an hour">{s.zhr}</td><td role="cell" data-label="Speed km/s">{s.kms}</td></tr>)}
         </tbody>
       </table>
     </div>
@@ -182,11 +191,10 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     <div class="hang"><h2 id="h-ecl">Eclipses ahead</h2><p class="note">The next eclipses of the Sun and Moon, at the moment of greatest eclipse, in Universal Time. Where each can be seen is on NASA's page for the year.</p></div>
     <ul class="next" id="wk-ecl-next"></ul>
     <details class="fold"><summary>Every eclipse to the end of 2030</summary>
-    <p class="swipe">Slide the table sideways to see every column.</p>
-    <div class="table-scroll" tabindex="0" role="region" aria-label="Eclipses, scrolls sideways">
-      <table class="ecl">
+    <div class="table-scroll" tabindex="0" role="region" aria-label="Eclipses">
+      <table class="ecl" role="table">
         <thead><tr><th scope="col">Date</th><th scope="col">Kind</th><th scope="col">Greatest eclipse, UT</th><th scope="col">Magnitude</th></tr></thead>
-        <tbody id="wk-ecl">{ROWS.map((r) => <tr data-at={r.at}><th scope="row">{r.date}</th><td>{r.kind}</td><td>{r.time}</td><td>{r.mag}</td></tr>)}</tbody>
+        <tbody id="wk-ecl">{ROWS.map((r) => <tr role="row" data-at={r.at}><th scope="row" role="rowheader">{r.date}</th><td role="cell" data-label="Kind">{r.kind}</td><td role="cell" data-label="Greatest eclipse, UT">{r.time}</td><td role="cell" data-label="Magnitude">{r.mag}</td></tr>)}</tbody>
       </table>
     </div>
     <p class="fine" id="wk-ecl-none" hidden>No eclipse is listed after today: the list stops at the end of 2030. See NASA's eclipse site for later ones.</p>
@@ -220,12 +228,35 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   import { see3d } from '../../lib/sky/see3d';
   import { glance, topLine, planetRow } from '../../lib/sky/glance';
   import { chooseSights, view, whenWords } from '../../lib/sky/sights';
-  import { day, planetsWeek, nightEdges, localMidnight, moonLit, sunAt, SHOWERS, showerActive, NAME } from '../../lib/sky/week';
+  import { day, planetsWeek, localMidnight, moonLit, sunAt, SHOWERS, showerActive, NAME } from '../../lib/sky/week';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
   const el = (tag: string, cls?: string, text?: string) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
   const NS = 'http://www.w3.org/2000/svg';
   const svg = (tag: string, attrs: Record<string, string | number>, text?: string) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); if (text !== undefined) e.textContent = text; return e; };
+  // small drawings beside the next showers and eclipses; the words next to each say everything they show
+  const mark = () => { const s = svg('svg', { viewBox: '0 0 44 44', 'aria-hidden': 'true' }); s.append(svg('rect', { width: 44, height: 44, rx: 4, fill: '#0b0d14' })); return s; };
+  const disc = (cx: number, r: number, fill: string, extra: Record<string, string | number> = {}) => svg('circle', { cx, cy: 22, r, fill, ...extra });
+  const showerMark = () => {
+    const s = mark();
+    for (const [x, y] of [[8, 36], [6, 14], [34, 38], [38, 12], [20, 40]]) s.append(svg('path', { d: `M${22 + (x - 22) * 0.35} ${18 + (y - 18) * 0.35} L${x} ${y}`, stroke: '#ebe6db', 'stroke-width': 1.6, 'stroke-linecap': 'round' }));
+    s.append(svg('circle', { cx: 22, cy: 18, r: 1.6, fill: '#ffb347' }));
+    return s;
+  };
+  const eclipseMark = (kind: string) => {
+    const s = mark(), k = kind.toLowerCase();
+    if (k.includes('solar')) {
+      s.append(disc(22, 13, '#ffb347'));
+      if (k.includes('total')) s.append(disc(22, 13, '#0b0d14', { stroke: '#fff4dc', 'stroke-width': 2.5 }));
+      else if (k.includes('annular')) s.append(disc(22, 10, '#0b0d14'));
+      else s.append(disc(31, 12, '#0b0d14'));
+    } else {
+      // in a penumbral eclipse the whole face is only a little dimmer
+      s.append(disc(22, 13, k.startsWith('total') ? '#a8553a' : k.includes('penumbral') ? '#b4b8c2' : '#cfd3dc'));
+      if (k.includes('partial')) s.append(svg('path', { d: 'M22 9 A13 13 0 0 1 22 35 A18 18 0 0 1 22 9 Z', fill: '#3a241d' }));
+    }
+    return s;
+  };
   const list = (a: string[]) => (a.length < 2 ? a[0] ?? '' : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
 
   const select = $<HTMLSelectElement>('wk-place');
@@ -292,12 +323,13 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     $('wk-tonight').textContent = topLine(night, (d) => clockIn(d, zone), beforeDawn) + (clocksDiffer(start, zone) ? ` Times are ${p.from}’s.` : '');
 
     // ---- once it is dark
-    const edges = nightEdges(start, p.lat, p.lon), pw = planetsWeek(start, p.lat, p.lon, edges);
+    // the same night as the lines above it, so that the drawings and the words cannot disagree about when "now" is
+    const edges = { evening: night.evening, morning: night.morning, dark: night.night }, pw = planetsWeek(start, p.lat, p.lon, edges);
     $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The drawings show that moment and again before dawn. A planet is listed as up once it is ten degrees above the horizon, the same rule as the home page and the sky map.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
     document.querySelectorAll<HTMLElement>('.ring').forEach((f) => { f.hidden = !edges.dark; });
     drawRing('wk-ring', p.lat, p.lon, edges.evening, pw);
     drawRing('wk-ring2', p.lat, p.lon, edges.morning, pw);
-    $('wk-ring-cap').textContent = `The evening, about ${at(edges.evening)}: the whole horizon unrolled, north at both ends. Height above the ground goes up the side.`;
+    $('wk-ring-cap').textContent = `${edges.evening.getTime() - start.getTime() < 60000 ? `Now, about ${at(edges.evening)}` : `The evening, about ${at(edges.evening)}`}: the whole horizon unrolled, north at both ends. Height above the ground goes up the side.`;
     $('wk-ring2-cap').textContent = `Before dawn, about ${at(edges.morning)}: the same way round.`;
     const box = $('wk-planets'); box.replaceChildren();
     if (!night.night) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
@@ -317,7 +349,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       const d = day(localMidnight(new Date(start.getTime() + n * 86400000), zone), p.lat, p.lon);
       const row = el('li', 'dy');
       const hm = (t: Date | null) => (t ? clockIn(t, zone) : '');
-      const moonText = `Moon ${Math.round(d.moon.lit * 100)}%${d.moon.rises ? `, rises ${hm(d.moon.rises)}` : d.moon.sets ? `, sets ${hm(d.moon.sets)}` : ''}`;
+      const moonText = `Moon ${Math.round(d.moon.lit * 100)}%${d.moon.rises ? `, rises ${hm(d.moon.rises)}` : d.moon.sets ? (d.moon.waxing ? `, sets ${hm(d.moon.sets)}` : ', rises after midnight') : ''}`;
       const dark = d.darkFrom ? `dark from ${hm(d.darkFrom)}` : d.sunNote === 'The Sun stays up all day' ? 'never dark' : 'not fully dark';
       row.append(el('b', undefined, d.start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: zone }).replace(',', '')), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
       const on = sights.filter((x) => x.night === dayIn(d.start, zone)).map((x) => (x.look && +clockIn(x.look.from, zone).slice(0, 2) < 12 ? `${x.title}, after midnight` : x.title));
@@ -332,7 +364,9 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     const nextEcl = $('wk-ecl-next'); nextEcl.replaceChildren();
     for (const r of ecl.filter((x) => !x.hidden).slice(0, 2)) {
       const c = r.querySelectorAll('th, td'), li = el('li');
-      li.append(el('b', undefined, c[0].textContent ?? ''), document.createTextNode(` ${c[1].textContent}, greatest at ${c[2].textContent} Universal Time`));
+      const words = el('span');
+      words.append(el('b', undefined, c[0].textContent ?? ''), document.createTextNode(` ${c[1].textContent}, greatest at ${c[2].textContent} Universal Time${/penumbral/i.test(c[1].textContent ?? '') ? '. Easy to miss: the Moon only dims a little' : ''}`));
+      li.append(eclipseMark(c[1].textContent ?? ''), words);
       nextEcl.append(li);
     }
     // ---- meteor showers
@@ -349,7 +383,9 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     const nextMet = $('wk-met-next'); nextMet.replaceChildren();
     for (const x of SHOWERS.map((sh) => ({ sh, t: sunAt(sh.peakLon, start) })).map((x) => (x.t < start ? { ...x, t: sunAt(x.sh.peakLon, new Date(start.getTime() + 200 * 86400000)) } : x)).sort((a, b) => a.t.getTime() - b.t.getTime()).slice(0, 2)) {
       const li = el('li');
-      li.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks ${longDay(x.t, zone)}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
+      const words = el('span');
+      words.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks ${longDay(x.t, zone)}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
+      li.append(showerMark(), words);
       nextMet.append(li);
     }
     $('wk-met-note').textContent = `The year's main showers. ${SHOWERS.filter((s) => showerActive(s, start, zone)).length ? `Active this week: ${list(SHOWERS.filter((s) => showerActive(s, start, zone)).map((s) => s.name))}. ` : 'None of them is active this week. '}The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.`;

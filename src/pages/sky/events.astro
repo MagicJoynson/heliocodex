@@ -60,7 +60,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     .reading .ev-great { display: grid; gap: 1.4rem 3rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); }
     .reading .ev-great[hidden] { display: none; }
     .reading .ev-great { margin: 2.2rem 0 0; }
-    @media (min-width: 1100px) { .reading .ev-head > .ev-great { grid-column: 1 / -1; grid-row: 5; margin: 1.6rem 0 1rem; } }
+    @media (min-width: 68.75em) { .reading .ev-head > .ev-great { grid-column: 1 / -1; grid-row: 5; margin: 1.6rem 0 1rem; } }
     .reading .ev-great figure { margin: 0; }
     .reading .ev-great img { display: block; width: 100%; height: auto; }
     .reading .ev-great figcaption, .reading .ev-great .ev-src { font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: .6rem 0 0; }
@@ -69,8 +69,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     .reading .ev-great strong { font-weight: 400; color: var(--ink); }
     .reading .ev-great .ev-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; }
     .reading .ev-great .ev-links a { display: inline-block; padding: .6rem 0; min-height: 44px; box-sizing: border-box; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
-    @media (min-width: 900px) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
-    @media (max-width: 760px) {
+    @media (min-width: 56.25em) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
+    @media (max-width: 47.5em) {
       /* what is next, in three lines, so that the great event below is still near the top */
       .reading .ev-head .ev-next { margin: 1.4rem 0 0; padding-top: 1rem; }
       .reading .ev-next h2 { font-size: 1.4rem; margin: .15rem 0 .2rem; }
@@ -81,7 +81,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       .reading .ev-shut .hang h2::after { display: none; }
       .reading .ev-shut .moonline { display: none; }
     }
-    @media (max-width: 640px) {
+    @media (max-width: 40em) {
       .reading .evs .evi { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .9rem; row-gap: .25rem; }
       .reading .evi .ev-mark { grid-area: 1 / 1 / span 2; }
       .reading .evi .when { grid-area: 1 / 2; }
@@ -223,7 +223,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   if (gone) { const g = document.getElementById('ev-gone'); g.textContent = 'This list was worked out when the site was last built, and what has already passed is hidden.'; g.hidden = false; }
   // on a phone the next month stays open and the rest fold: one button on each month's heading opens it
   (function () {
-    if (!matchMedia('(max-width: 760px)').matches) return;
+    if (!matchMedia('(max-width: 47.5em)').matches) return;
     var months = [].slice.call(document.querySelectorAll('.ev-month:not([hidden])')).filter(function (m) { return m.querySelector('.evs'); });
     months.forEach(function (m, i) {
       if (i < 1) return;
@@ -275,7 +275,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   .evi:first-child { border-top: 0; padding-top: .2rem; }
   .evi[hidden] { display: none; }
   /* two events to a line where there is room, in date order across and then down */
-  @media (min-width: 1100px) {
+  @media (min-width: 68.75em) {
     .evs { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
     .evi, .evi:first-child { grid-template-columns: 8rem minmax(0, 1fr); gap: .3rem 1.4rem; align-content: start; border-top: 1px solid var(--rule); padding: 1.2rem 0 1.35rem; }
     /* the next event stands beside the title */

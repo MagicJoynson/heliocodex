@@ -101,7 +101,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-next-t { font: 300 1.7rem/1.2 var(--r-serif); color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
   .sv-next-q { margin-top: .4rem; font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .sv-next:hover .sv-next-t { color: var(--accent); }
-  @media (max-width: 560px) { .sv-next { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; } .sv-next img { width: 6rem; height: 6rem; } .sv-next-t { font-size: 1.35rem; } }
+  @media (max-width: 35em) { .sv-next { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; } .sv-next img { width: 6rem; height: 6rem; } .sv-next-t { font-size: 1.35rem; } }
   .sv-help { color: var(--ink-soft); max-width: 40rem; }
   .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
   .sv-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
@@ -145,7 +145,15 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     const li = document.createElement('li');
     if (href) { const a = document.createElement('a'); a.href = href; a.textContent = text; if (pictured) a.prepend(picture(href)); li.append(a); } else { const s = document.createElement('span'); s.textContent = text; li.append(s); }
     const b = document.createElement('button'); b.type = 'button'; b.className = 'sv-x'; b.textContent = 'Remove'; b.setAttribute('aria-label', `Remove ${what}: ${text}`);
-    b.addEventListener('click', remove); li.append(b); return li;
+    // the button goes with its row: hand the keyboard to the one that takes its place, so the page stays where it is
+    b.addEventListener('click', () => {
+      const list = li.parentElement!, at = [...list.children].indexOf(li);
+      remove();
+      const left = list.querySelectorAll<HTMLButtonElement>('.sv-x');
+      $('sv-say').textContent = `Removed ${text}.`;
+      (left[at] ?? left[at - 1] ?? $('sv-count')).focus();
+    });
+    li.append(b); return li;
   };
 
   const draw = () => {
@@ -153,8 +161,8 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
     const known = k.read.filter((id) => titleOf.has(id));
     $('sv-count').textContent = usable ? `You have marked ${known.length} of ${lessons.length} lessons as read.` : 'This browser is not keeping anything for this site.';
     $('sv-fill').style.width = `${lessons.length ? Math.round((known.length / lessons.length) * 100) : 0}%`;
-    const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); $('sv-count').focus(); }, 'lesson')));
-    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); $('sv-count').focus(); }, 'page', true)));
+    const readList = $('sv-read'); readList.replaceChildren(...known.map((id) => row(`/learn/${id}`, titleOf.get(id)!, () => { write(toggleRead(load(), id)); announce(); draw(); }, 'lesson')));
+    const savedList = $('sv-saved'); savedList.replaceChildren(...k.saved.map((s) => row(s.path, s.title, () => { write(toggleSaved(load(), s.path, s.title)); announce(); draw(); }, 'page', true)));
     let next = byId.get(known[known.length - 1])?.next; const seen = new Set<string>();
     while (next && known.includes(next) && !seen.has(next)) { seen.add(next); next = byId.get(next)?.next; }
     const nx = next && !known.includes(next) ? byId.get(next) : undefined;

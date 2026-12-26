@@ -22,6 +22,11 @@ export interface Star {
   spect: string | null; distPc: number; appMag: number; absMag: number; bv: number; lumSun: number;
 }
 
+/** Right ascension and declination, degrees, from a star's direction (z to the ecliptic pole): what the sky map is asked to turn to. */
+export function atOf([x, y, z]: [number, number, number]): string {
+  const e = 23.4393 * Math.PI / 180, ey = y * Math.cos(e) - z * Math.sin(e), ez = y * Math.sin(e) + z * Math.cos(e);
+  return `${((Math.atan2(ey, x) * 180 / Math.PI + 360) % 360).toFixed(1)},${(Math.asin(ez / Math.hypot(x, ey, ez)) * 180 / Math.PI).toFixed(1)}`;
+}
 export const slugOf = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 export { temperature };
@@ -302,7 +307,7 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const opens = !!STAR_OPENINGS[star.slug], photoLead = photoFace && !opens;
   const top = {
     crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
-    bar: barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}` : null, lessonsAt: '#lessons' }, star.name),
+    bar: barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}#at=${atOf(star.dir)}` : null, lessonsAt: '#lessons' }, star.name),
   };
   const html = [
     opens ? '' : head({ crumbs, name: star.name, kind: top.kind, lead: top.lead }),

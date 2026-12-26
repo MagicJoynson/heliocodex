@@ -33,7 +33,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet :global(.rec-sheet .rc:last-child:nth-child(odd)) { grid-column: auto; }
   .psheet-src { font: 400 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 1.1rem 0 0; }
   .psheet-src a { color: var(--accent); margin-left: .6rem; }
-  @media (max-width: 640px) { .psheet-src a { display: block; margin: .2rem 0 0; } }
+  @media (max-width: 40em) { .psheet-src a { display: block; margin: .2rem 0 0; } }
 
   /* each world sets the sheet in its own face and arrangement; the cells and figures are the same for all */
   .psheet h2 { font-family: var(--display, var(--r-serif)); display: block; position: static; padding: 0; }
@@ -69,12 +69,12 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dd) { grid-column: 2; grid-row: 1; margin: 0; }
   .psheet[data-world='jupiter'] :global(.rec-sheet .rc > p) { grid-column: 3; grid-row: 1; margin: 0; }
   /* the note stands beside its figure, so a row is one belt high and the right half is not left empty */
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { position: relative; min-height: 5.8rem; align-items: center; }
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc > dd > p) { position: absolute; left: 55%; right: 1.4rem; top: 50%; translate: 0 -50%; margin: 0; text-wrap: pretty; }
   }
   /* an open source panel sits in the value column, which then takes the rest of the row (the note drops under it), so its words are not broken */
-  @media (min-width: 701px) {
+  @media (min-width: 43.8125em) {
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc:has(.rc-prov[open])) { grid-template-columns: minmax(8rem, .6fr) minmax(0, 3fr); }
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc:has(.rc-prov[open]) > p) { grid-column: 2; grid-row: 2; }
   }
@@ -110,7 +110,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .together :global(.rc-all thead th) { color: var(--ink-faint); }
   .together :global(.rc-all tbody th) { color: var(--ink); white-space: nowrap; }
   .together :global(.rc-all a) { color: var(--accent); }
-  @media (max-width: 860px) {
+  @media (max-width: 53.75em) {
     .together :global(.rc-all thead) { display: none; }
     .together :global(.rc-all :is(table, tbody, tr, th, td)) { display: block; }
     .together :global(.rc-all tr) { padding: .9rem 0; border-bottom: 1px solid var(--rule); }
@@ -123,18 +123,18 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='neptune'] :global(.rec-sheet .rc) { border-top: 2px solid var(--accent); padding-top: .7rem; }
   /* the Sun: an amber glow rule under the heading */
   /* six figures: two full rows of three */
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .psheet[data-world='sun'] :global(.rec-sheet) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .psheet[data-world='sun'] :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
     .psheet[data-world='sun'] :global(.rec-sheet .rc:nth-child(3n+1)) { padding-left: 0; border-left: 0; }
   }
   .psheet[data-world='sun'] h2 { padding-bottom: .6rem; border-bottom: 1px solid var(--accent); box-shadow: 0 10px 22px -14px var(--accent); }
-  @media (max-width: 980px) {
+  @media (max-width: 61.25em) {
     .psheet :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .psheet :global(.rec-sheet .rc:nth-child(4n+1)) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
     .psheet :global(.rec-sheet .rc:nth-child(odd)) { padding-left: 0; border-left: 0; }
   }
-  @media (max-width: 700px) { .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { grid-template-columns: minmax(0, 1fr); margin-inline: -1rem; }
+  @media (max-width: 43.75em) { .psheet[data-world='jupiter'] :global(.rec-sheet .rc) { grid-template-columns: minmax(0, 1fr); margin-inline: -1rem; }
     .psheet[data-world='jupiter'] :global(.rec-sheet .rc:nth-child(n)) { padding-inline: 1rem; border-left: 0; } .psheet[data-world='jupiter'] :global(.rec-sheet .rc > *) { grid-column: 1 !important; grid-row: auto !important; } }
-  @media (max-width: 560px) { .psheet :global(.rec-sheet .rc) { padding-right: .6rem; } .psheet :global(.rec-sheet .rc:nth-child(even)) { padding-left: .8rem; } }
+  @media (max-width: 35em) { .psheet :global(.rec-sheet .rc) { padding-right: .6rem; } .psheet :global(.rec-sheet .rc:nth-child(even)) { padding-left: .8rem; } }
 </style>

@@ -175,11 +175,11 @@ export const BATCH_3: Exoplanet[] = [
     cells: [
       distance('560'),
       cell('size', 'About 1.2', 'Earths across', 'A little wider than the Earth.'),
-      cell('mass', 'Not measured', '', 'Between about 0.3 and 4 Earths, depending on what it is made of.'),
       cell('orbit', '130', 'days', 'Round a small red star.', 'Its year'),
       cell('light', 'About 0.32', 'of the Earth’s', 'About a third of the starlight we get.', 'Starlight it gets'),
       cell('type', 'Probably rocky', '', 'A planet this size is likely to be rock, but this is not measured.'),
     ],
+    gap: 'It has not been weighed. Depending on what it is made of, it could be from about 0.3 to 4 times as heavy as the Earth.',
     sections: [
       { title: 'Why it stands out', paras: [
         'When it was announced in 2014 it was the first planet close to the Earth in size to be found in the habitable zone of another star.',
@@ -318,10 +318,10 @@ export const BATCH_3: Exoplanet[] = [
     cells: [
       distance('2,100'),
       cell('size', 'Under 0.72', 'Earths across', 'Too small for its own shadow to be picked out.'),
-      cell('mass', 'Not measured', '', 'Probably less than Mercury’s.'),
       cell('orbit', '15.7', 'hours', 'About 2 million km from its star.', 'Its year'),
       cell('type', 'Disintegrating rock', '', 'The best explanation so far, not a picture anyone has taken.'),
     ],
+    gap: 'It has not been weighed, though it is probably lighter than Mercury.',
     sections: [
       { title: 'Why it stands out', paras: [
         'Kepler saw its star dim every 15.7 hours, but never by the same amount. Some passes took more than one per cent of the light and others almost none.',
@@ -354,9 +354,9 @@ export const BATCH_3: Exoplanet[] = [
       cell('mass', 'About 5.5', 'Earths', 'It could be about half or double that.'),
       cell('orbit', 'About 2.6', 'Earth distances', 'Between where Mars and Jupiter would be.', 'From its star'),
       cell('temperature', 'About −220', '°C', 'Its star is small and dim.'),
-      cell('size', 'Not measured', '', 'It was not seen to cross anything.'),
       cell('type', 'Icy or rocky', '', 'Which of the two is not known.'),
     ],
+    gap: 'Its width has not been measured, because it was not seen to cross anything.',
     sections: [
       { title: 'Why it stands out', paras: [
         'A star passed almost exactly in front of a more distant one, and its gravity gathered the far star’s light like a lens. A short extra blip showed a planet beside it.',

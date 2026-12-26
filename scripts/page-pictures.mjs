@@ -56,13 +56,21 @@ writeFileSync(join(dist, 'pictures.json'), JSON.stringify(out));
 // Search shows one of these pictures in a small square (11rem, so 528 pixels on a sharp phone). A wide photograph
 // cut down by the browser would have to come whole to fill it, so a square of that size is cut here.
 const cards = {}, cut = new Map();
+// Two views side by side: a square from the middle would show half of each, so one view is taken (left, top, side).
+const ONE_VIEW = {
+  '/img/learn/betelgeuse-dimming-vlt.jpg': [85, 70, 370],
+  '/img/learn/deimos-mro-2009.jpg': [30, 30, 490],
+  '/img/learn/pallas-sphere-eso-2020.jpg': [88, 86, 480],
+};
 for (const [url, src] of Object.entries(big)) {
   if (!cut.has(src)) {
     const file = join(dist, src), meta = existsSync(file) ? await sharp(file).metadata() : {};
     let card = '';
     if (meta.width > 640 && meta.height) {
       card = src.replace(/\.\w+$/, '-card.webp');
-      await sharp(file).resize(528, 528, { fit: 'cover' }).webp({ quality: 72 }).toFile(join(dist, card));
+      const one = ONE_VIEW[src], whole = sharp(file);
+      if (one) whole.extract({ left: one[0], top: one[1], width: one[2], height: one[2] });
+      await whole.resize(528, 528, { fit: 'cover' }).webp({ quality: 72 }).toFile(join(dist, card));
     }
     cut.set(src, card);
   }

@@ -41,7 +41,8 @@
     "test:labels": "rolldown src/lib/v2/engine/hidden.test.ts --file node_modules/.cache/hidden-test.mjs --platform node --log-level warn && node node_modules/.cache/hidden-test.mjs",
     "test:calc": "rolldown src/lib/learn/calc.test.ts --file node_modules/.cache/calc-test.mjs --platform node --log-level warn && node node_modules/.cache/calc-test.mjs",
     "check:routes": "node scripts/check-system-routes.mjs",
-    "check:object-bar": "node scripts/check-object-bar.mjs"
+    "check:object-bar": "node scripts/check-object-bar.mjs",
+    "check:large-text": "node scripts/check-large-text.mjs"
   },
   "dependencies": {
     "@astrojs/markdown-satteri": "^0.4.7",

@@ -39,7 +39,9 @@ function venusSight(start: Date, lat: number, lon: number): Sight | null {
   // before dawn: while the sky is just starting to pale. After sunset: the first moment it shows.
   const pale = run.filter((r) => { const m = moment(new Date(r.t), lat, lon); return toSky(sunFromEarth(m.T), m).altDeg < -10; });
   const pick = morning ? (pale.length ? pale[pale.length - 1] : run[0]) : run[0];
-  const from = new Date(pick.t), mg = planetLook('venus', from).mag;
+  const from = new Date(pick.t), { mag: mg, elongDeg } = planetLook('venus', from);
+  // the planet list calls anything this close to the Sun hard to see, so it is not also put forward as something to go out for
+  if (elongDeg < 15) return null;
   const e: Ev = { at: from, kind: 'planets', title: 'Venus', text: `Venus is magnitude ${mag(mg)}, far brighter than any star. It is the first thing you will see in that part of the sky.` };
   return { e, title: morning ? 'Venus before dawn' : 'Venus after sunset', night: '', score: 80, venus: true, look: { seen: true, from, until: new Date(run[run.length - 1].t + 600000), alt: pick.alt, az: pick.az, where: `${heightOf(pick.alt)} in the ${wayOf(pick.az)}` } };
 }
@@ -67,7 +69,9 @@ export function chooseSights(start: Date, p: { lat: number; lon: number; zone: s
 
   // the three best, soonest first. Venus earns a place while it can be seen.
   const venus = venusSight(start, p.lat, p.lon);
-  const seen = sights.filter((x) => x.look && x.look.until > start && !(venus && x.e.title.startsWith('Venus at greatest')));
+  // nor is a meeting of planets put forward when one of them is that close to the Sun
+  const glare = (x: Sight) => x.e.kind === 'planets' && NAKED.some((id) => x.e.title.includes(NAME[id]) && planetLook(id, x.look!.from).elongDeg < 15);
+  const seen = sights.filter((x) => x.look && x.look.until > start && !glare(x) && !(venus && x.e.title.startsWith('Venus at greatest')));
   if (venus) seen.push(venus);
   const soon = start.getTime() + 12 * 86400000;
   const coming = seen.sort((a, b) => Number(a.look!.from.getTime() > soon) - Number(b.look!.from.getTime() > soon) || b.score - a.score)
@@ -191,5 +195,5 @@ const stardata = () => (starFile ??= fetch('/data/stars-bright.bin').then((r) =>
 export function whenWords(x: Sight, zone: string): [string, string] {
   const from = x.look!.from, early = +clockIn(from, zone).slice(0, 2) < 12;
   const day = from.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
-  return [`${early ? 'Before dawn, ' : ''}${day}`, `${x.venus ? 'around' : 'from about'} ${clockIn(from, zone)}${clocksDiffer(from, zone) ? ' local time' : ''}`];
+  return [`${early ? 'Before dawn, ' : ''}${day}`, `${x.venus ? 'best around' : 'from about'} ${clockIn(from, zone)}${clocksDiffer(from, zone) ? ' local time' : ''}`];
 }

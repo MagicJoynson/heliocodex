@@ -7,5 +7,5 @@
 .crumbs a:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
 .crumbs .sep { margin: 0 .55rem; color: var(--ink-faint, #a59f92); }
 .crumbs [aria-current] { color: var(--ink, #ebe6db); }
-@media (max-width: 760px) { .crumbs a { display: inline-flex; align-items: center; min-height: 44px; } .crumbs ol { align-items: center; } }
+@media (max-width: 47.5em) { .crumbs a { display: inline-flex; align-items: center; min-height: 44px; } .crumbs ol { align-items: center; } }
 @media print { .crumbs a { color: #000; } }

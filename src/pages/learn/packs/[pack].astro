@@ -156,7 +156,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
   .count { font: 400 1.0625rem/1.6 var(--serif); color: var(--ink-faint); margin: 1.4rem 0 1.2rem; }
   .begin { font: 400 1.0625rem/1 var(--serif); color: var(--ink); text-decoration: none; padding-bottom: .5rem; border-bottom: 1px solid var(--accent); }
   .begin:hover { color: var(--accent); }
-  @media (min-width: 981px) { .pack-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
+  @media (min-width: 61.3125em) { .pack-head { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3.5rem; } }
   .hang .label { margin: 0 0 .4rem; }
   .about { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .5rem 0 0; }
   .looks { display: grid; gap: 1.6rem; }
@@ -183,7 +183,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
   .shots .next [data-mark] { color: #07080d; background: var(--accent); padding: .1rem .5rem; }
   .shots .next img { outline: 2px solid var(--accent); outline-offset: 4px; }
   .shots .read img { opacity: .55; }
-  @media (max-width: 600px) {
+  @media (max-width: 37.5em) {
     .shots li:not(.first) { grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; }
     .shots li:not(.first) img { aspect-ratio: 1; }
   }

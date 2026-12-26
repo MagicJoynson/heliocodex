@@ -198,7 +198,7 @@ const others = [
   .reading .prose li, .reading .prose p { overflow-wrap: anywhere; }
   .legal > .hang { grid-column: 1; grid-row: 1 / span 2; }
   .legal > .prose { grid-column: 2; }
-  @media (min-width: 1700px) {
+  @media (min-width: 106.25em) {
     .legal { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, var(--text-col)) minmax(0, 1fr); }
     .legal > .legal-full { grid-row: 1; }
     .legal > .legal-short { grid-column: 3; grid-row: 1; align-self: start; font-size: 1.0625rem; line-height: 1.55; }
@@ -206,7 +206,7 @@ const others = [
     .legal > .legal-short p { font-size: inherit; }
   }
   /* it stays in view only where the longest one (privacy) fits whole: a taller one would keep its last lines out of reach */
-  @media (min-width: 1700px) and (min-height: 1100px), (min-width: 1900px) and (min-height: 940px) {
+  @media (min-width: 106.25em) and (min-height: 68.75em), (min-width: 118.75em) and (min-height: 58.75em) {
     .legal > .legal-short { position: sticky; top: calc(var(--header-h) + 1.5rem); }
   }
   .count-switch { border: 1px solid var(--rule); padding: 1rem 1.2rem; margin: 1.2rem 0 1.4rem; }
@@ -234,8 +234,8 @@ const others = [
   .legal-full [id^='credit-'] { scroll-margin-top: calc(var(--header-h) + 1.5rem); }
   .legal-full [id^='credit-']:target { background: rgba(255, 179, 71, .1); box-shadow: 0 0 0 .5rem rgba(255, 179, 71, .1); }
   .legal-full tr[id^='credit-']:target { box-shadow: none; }
-  @media (min-width: 761px) { .legal.finding .credit-find ol { max-height: calc(100vh - var(--header-h) - 13rem); overflow-y: auto; } }
-  @media (max-width: 760px) {
+  @media (min-width: 47.5625em) { .legal.finding .credit-find ol { max-height: calc(100vh - var(--header-h) - 13rem); overflow-y: auto; } }
+  @media (max-width: 47.5em) {
     .legal > .hang { display: none; }
     .legal > .prose { grid-column: 1; }
     .legal.finds > .hang { display: block; grid-row: auto; margin-bottom: 1rem; }
