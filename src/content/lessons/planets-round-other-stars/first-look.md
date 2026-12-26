@@ -24,7 +24,7 @@ They are very hard to see. A planet gives out no light of its own, and it sits r
 
 <figure class="photo">
   <img src="/img/learn/2m1207-planet-vlt.jpg" alt="A bright blue-white blob with a small red blob beside it, on black" width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, in infrared light.</b> One of the few planets ever caught in a picture: the red blob, beside a dim failed star called 2M1207, taken with the Very Large Telescope in Chile. Infrared has no colour, so the colours were chosen. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph made from several, in infrared light, with chosen colours.</b> One of the few planets ever caught in a picture: the red blob, beside a dim failed star called 2M1207, taken with the Very Large Telescope in Chile. Infrared has no colour, so the colours were chosen. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>
 
 <figure class="photo">

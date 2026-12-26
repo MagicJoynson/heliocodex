@@ -105,5 +105,5 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A dark picture crossed by faint bands of light, with one tiny pale speck in the right-hand band." width="1100" height="1088" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Earth from 6 billion km away, taken by Voyager 1 on 14 February 1990. The Earth is the pale speck part of the way down the right-hand band of light. The bands are sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, made from three taken through colour filters.</b> The Earth from 6 billion km away, taken by Voyager 1 on 14 February 1990. The Earth is the pale speck part of the way down the right-hand band of light. The bands are sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>

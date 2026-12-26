@@ -64,7 +64,7 @@ A moon on a slightly oval orbit is squeezed harder when it is near its planet an
 
 <figure class="photo">
   <img src="/img/learn/enceladus-jets-cassini.jpg" alt="The dark edge of a moon with thin bright jets spraying up from it into black space." width="1100" height="680" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The jets of Enceladus, lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, two pictures joined.</b> The jets of Enceladus, lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
 </figure>
 
 **Ganymede** is the largest moon in the Solar System and the only one with a magnetic field of its own. Its ocean may hold more water than all of Earth's surface, perhaps in several layers with ice between them.&#8288;<a class="src" href="https://science.nasa.gov/jupiter/jupiter-moons/ganymede/" aria-label="Source: NASA, Ganymede"></a>

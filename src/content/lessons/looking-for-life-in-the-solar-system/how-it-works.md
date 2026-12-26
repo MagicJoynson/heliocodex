@@ -44,5 +44,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/europa-galileo.jpg" alt="Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right." width="1100" height="1488" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Europa, pieced together from pictures taken by NASA's Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. Turned here so that north is at the top. Credit: NASA/JPL-Caltech/SETI Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> Europa, pieced together from pictures taken by NASA's Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. Turned here so that north is at the top. Credit: NASA/JPL-Caltech/SETI Institute.</figcaption>
 </figure>

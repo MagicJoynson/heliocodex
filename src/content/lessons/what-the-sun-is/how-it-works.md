@@ -41,7 +41,7 @@ Working outward from the centre:
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The orange colour is added. The dark group of sunspots was the largest of that solar cycle, almost 130,000 km (80,000 miles) across, ten Earths side by side. Credit: NASA/SDO.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with colour added.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The orange colour is added. The dark group of sunspots was the largest of that solar cycle, almost 130,000 km (80,000 miles) across, ten Earths side by side. Credit: NASA/SDO.</figcaption>
 </figure>
 
 **The photosphere** is the layer we see. It is a few hundred kilometres deep and its temperature is 5,772 K.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" aria-label="Source: NASA NSSDC Sun fact sheet"></a> Sunspots are patches of it held one to two thousand degrees cooler by strong magnetism.&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" aria-label="Source: NOAA Space Weather Prediction Center, Sunspots and the solar cycle"></a>

@@ -48,7 +48,7 @@ There is a trick that goes with this. The night cells are thickest away from the
 
 <figure class="photo">
   <img src="/img/learn/milky-way-panorama-eso.jpg" alt="A wide strip of sky with a bright, dusty band of stars running straight across the middle, thickest and brightest at the centre, with two small fuzzy patches below it." width="1100" height="550" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The whole sky, north and south, pieced together over several months so that the Milky Way runs across the middle. The two small patches below it are the Magellanic Clouds. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> The whole sky, north and south, pieced together over several months so that the Milky Way runs across the middle. The two small patches below it are the Magellanic Clouds. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
 </figure>
 
 **What you can see with no equipment.**

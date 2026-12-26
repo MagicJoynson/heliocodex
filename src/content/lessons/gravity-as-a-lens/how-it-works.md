@@ -44,5 +44,5 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/abell-370-hubble.jpg" alt="Hundreds of galaxies on a black sky. Many are soft yellow ovals. Among them are thin blue arcs and streaks, the longest a bright curved streak in the lower left." width="1100" height="1225" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The galaxy cluster Abell 370, taken by the Hubble Space Telescope. The colour is built from pictures taken through separate filters, some of them in infrared. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The galaxy cluster Abell 370, taken by the Hubble Space Telescope. The colour is built from pictures taken through separate filters, some of them in infrared. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.</figcaption>
 </figure>

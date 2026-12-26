@@ -32,7 +32,7 @@ There are dark spots on it. Each one is a patch that is a little cooler than the
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory, which watches it from space without a break. The orange colour is added. The dark group below the middle was the largest of that solar cycle, about ten Earths across. Credit: NASA/SDO.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with colour added.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory, which watches it from space without a break. The orange colour is added. The dark group below the middle was the largest of that solar cycle, about ten Earths across. Credit: NASA/SDO.</figcaption>
 </figure>
 
 The number of spots rises and falls. About every eleven years there are many, and in between there are almost none.

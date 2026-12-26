@@ -34,7 +34,7 @@ Other nebulae mark the end of a star, not the start. When a star dies, it throws
 
 <figure class="photo">
   <img src="/img/learn/ring-nebula-hubble.jpg" alt="A glowing oval ring, blue-green in the middle and orange-red at the rim, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space, and the dot in the middle is the ember left behind. Credit: NASA, ESA and C. Robert O’Dell (Vanderbilt University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, by the Hubble Space Telescope. A star like the Sun has puffed its outer layers off into space, and the dot in the middle is the ember left behind. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
 </figure>
 
 In time that gas drifts into new clouds, and new stars are made from it.

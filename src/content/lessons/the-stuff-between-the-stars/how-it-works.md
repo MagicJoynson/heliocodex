@@ -73,5 +73,5 @@ The dust took longer. In 1930 Robert Trumpler compared the sizes of star cluster
 
 <figure class="photo">
   <img src="/img/learn/barnard-68-visible-vlt.jpg" alt="A field crowded with stars, with a large rounded patch in the middle that is completely black." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The dark cloud Barnard 68, taken in visible light with the Very Large Telescope in Chile in March 1999. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with infrared light shown as red.</b> The dark cloud Barnard 68, taken with the Very Large Telescope in Chile in March 1999 through blue, green and near-infrared filters. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>

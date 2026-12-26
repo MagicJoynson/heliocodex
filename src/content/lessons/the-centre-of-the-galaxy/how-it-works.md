@@ -35,7 +35,7 @@ questions:
 
 <figure class="photo">
   <img src="/img/learn/milky-way-panorama-eso.jpg" alt="The Milky Way as a band of light and dark dust across the whole sky, brightest and thickest in the middle" width="1100" height="550" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The whole sky, pieced together over several months so that the Milky Way runs across the middle. The centre of the galaxy is behind the bright, thick part in the middle of the picture, hidden by the dark lanes of dust. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, stitched together from many.</b> The whole sky, pieced together over several months so that the Milky Way runs across the middle. The centre of the galaxy is behind the bright, thick part in the middle of the picture, hidden by the dark lanes of dust. Credit: ESO/S. Brunier, CC BY 4.0.</figcaption>
 </figure>
 
 **Why infrared.** Dust grains between the stars scatter and soak up ordinary light. Over 27,000 light years of the dusty disc of the galaxy there is enough of it to hide the centre altogether. Longer waves get past the grains more easily, so infrared, radio waves&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2020/popular-information/" aria-label="Source: Nobel Prize in Physics 2020, popular science background"></a> and X-rays all reach us. Everything known about the centre comes from those.

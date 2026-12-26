@@ -55,7 +55,7 @@ The count, from NASA's Exoplanet Archive on 22 December 2026:
 
 <figure class="photo">
   <img src="/img/learn/2m1207-planet-vlt.jpg" alt="A large white disc with a blue-green fringe in the middle of a black frame, and a much smaller, fuzzy red dot to its lower left. Labels give a name and a separation." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, in infrared light.</b> The brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope. Infrared has no colour, so the colours were chosen for the picture. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph made from several, in infrared light, with chosen colours.</b> The brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope. Infrared has no colour, so the colours were chosen for the picture. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>
 
 **Blocking the star.** To photograph a planet beside a proper star, the star's light has to be blocked inside the telescope. The device that does this is called a coronagraph.&#8288;<a class="src" href="https://science.nasa.gov/exoplanets/how-we-find-and-characterize/" aria-label="Source: NASA, How we find and characterize exoplanets"></a> So far it has mainly shown giant planets that are still hot from forming.

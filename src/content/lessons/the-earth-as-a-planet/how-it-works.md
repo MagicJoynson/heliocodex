@@ -66,5 +66,5 @@ The Earth sorted itself into these layers when it was young and molten. The heav
 
 <figure class="photo">
   <img src="/img/learn/earthrise-apollo-8.jpg" alt="The blue and white Earth, half lit, above the grey horizon of the Moon" width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Earth rising over the edge of the Moon, taken from Apollo 8 on 24 December 1968. Credit: NASA.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The Earth rising over the edge of the Moon, taken from Apollo 8 on 24 December 1968. Credit: NASA/Bill Anders.</figcaption>
 </figure>

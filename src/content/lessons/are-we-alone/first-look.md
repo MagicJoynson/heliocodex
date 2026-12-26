@@ -29,7 +29,7 @@ So far, life is known on exactly one world: this one. No sign of living things h
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A dark grainy picture crossed by pale bands of light, with one tiny pale speck in the right-hand band" width="1100" height="1088" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The one world known to have life, from 6 billion km away. Voyager 1 took this on 14 February 1990. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, made from three taken through colour filters.</b> The one world known to have life, from 6 billion km away. Voyager 1 took this on 14 February 1990. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>
 
 That is not because we have looked everywhere. We have barely started. The space we could search has been compared to all the Earth's oceans, and what we have searched so far to a bathtub of water.
@@ -43,7 +43,7 @@ All life on Earth needs liquid water, so that is the first thing to look for. Ma
 
 <figure class="photo">
   <img src="/img/learn/enceladus-jets-cassini.jpg" alt="The dark edge of a moon with bright jets of spray rising from it into space" width="1100" height="680" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Jets of water from the hidden ocean of Enceladus, a moon of Saturn, spraying out into space and lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, two pictures joined.</b> Jets of water from the hidden ocean of Enceladus, a moon of Saturn, spraying out into space and lit from behind by the Sun. Two pictures by NASA's Cassini spacecraft joined together. Credit: NASA/JPL/Space Science Institute.</figcaption>
 </figure>
 
 Spacecraft are on their way to some of these places now.

@@ -45,7 +45,7 @@ Nobody has ever taken a picture of the Milky Way from outside. Nothing we have m
 
 <figure class="photo">
   <img src="/img/learn/ngc-6744-eso.jpg" alt="A spiral galaxy seen nearly face on, with a yellow centre and loose blue arms dotted with pink." width="1100" height="926" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Not the Milky Way, but probably a fair likeness: the spiral galaxy NGC 6744, taken with the 2.2-metre telescope at La Silla in Chile. Someone there, looking back, would see us much like this. Credit: ESO, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, made from pictures through four filters.</b> Not the Milky Way, but probably a fair likeness: the spiral galaxy NGC 6744, taken with the 2.2-metre telescope at La Silla in Chile. Someone there, looking back, would see us much like this. Credit: ESO, CC BY 4.0.</figcaption>
 </figure>
 
 **How big it is.** The disc is about 100,000 light years across, which is a hundred times wider than it is thick. Light, the fastest thing there is, takes 100,000 years to cross it. The Sun is about 26,700 light years from the middle, so the light from the centre of the galaxy that reaches us tonight set out about 26,700 years ago, in the last ice age.

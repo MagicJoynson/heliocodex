@@ -31,7 +31,7 @@ About a quarter is something called dark matter. It gives out no light, and we c
 
 <figure class="photo">
   <img src="/img/learn/abell-370-hubble.jpg" alt="A crowd of yellow galaxies with thin blue arcs of light curving among them" width="1100" height="1225" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The galaxy cluster Abell 370, by the Hubble Space Telescope. The thin arcs are galaxies far behind the cluster, and their light has been bent on the way by the cluster's gravity. The bending is far stronger than the galaxies you can see could manage, which is one sign of dark matter. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph in colours built from filters, some infrared.</b> The galaxy cluster Abell 370, by the Hubble Space Telescope. The thin arcs are galaxies far behind the cluster, and their light has been bent on the way by the cluster's gravity. The bending is far stronger than the galaxies you can see could manage, which is one sign of dark matter. Credit: NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0.</figcaption>
 </figure>
 
 The rest, more than two thirds, is called dark energy. It does the opposite of gravity. It is pushing the universe apart faster and faster.

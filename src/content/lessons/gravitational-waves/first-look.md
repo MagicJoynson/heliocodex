@@ -36,7 +36,7 @@ Everything people knew about the stars before then came from light. Gravitationa
 
 <figure class="photo">
   <img src="/img/learn/kilonova-ngc4993-hubble.jpg" alt="A glowing galaxy, with a small boxed dot beside it shown fading in a row of close-up pictures" width="1100" height="1175" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. In August 2017 the machines felt a wave from two neutron stars colliding there, and telescopes then found the glow, the boxed dot, fading over six days. It was the first time one event was caught both ways. Credit: NASA and ESA. Acknowledgment: A.J. Levan, N.R. Tanvir, A. Fruchter and O. Fox, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. In August 2017 the machines felt a wave from two neutron stars colliding there, and telescopes then found the glow, the boxed dot, fading over six days. It was the first time one event was caught both ways. Credit: NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI), CC BY 4.0.</figcaption>
 </figure>
 
 Gravitational waves are always created when a mass accelerates. A pair of black holes circling each other will do it, and so will an ice-skater pirouetting, but the skater's waves are far too weak to notice. Only the most violent events in space make waves that we can hope to catch.

@@ -25,7 +25,7 @@ The Sun is not on fire. A fire needs air, and there is none in space. A Sun made
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The orange colour is added. Nothing here is burning. The whole ball is gas so hot that it glows, and the dark spots are places a little cooler than the rest. Credit: NASA/SDO.</figcaption>
+  <figcaption><b data-k="photograph">A photograph, with colour added.</b> The Sun in ordinary light in October 2014, by NASA's Solar Dynamics Observatory. The orange colour is added. Nothing here is burning. The whole ball is gas so hot that it glows, and the dark spots are places a little cooler than the rest. Credit: NASA/SDO.</figcaption>
 </figure>
 
 The Sun shines because of what happens in its centre. There the gas is squeezed so hard, and is so hot, that tiny particles of hydrogen are forced together to make helium. Each time that happens, a little of their weight disappears and turns into energy.
