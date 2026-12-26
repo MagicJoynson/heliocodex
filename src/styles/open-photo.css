@@ -13,9 +13,9 @@ body:has(.op) { overflow-x: clip; }
 /* names over a photograph stand clear of the shade behind the page's own name */
 .op-names { z-index: 3; }
 .op-sky-tall { display: none; }
-@media (min-width: 1600px) and (min-height: 960px) { .op-sky text { font-size: calc(22px * var(--bigger, 1)); } }
-@media (max-width: 1250px), (max-height: 710px) { .op-sky text { font-size: calc(38px * var(--bigger, 1)); } }
-@media (max-width: 1000px), (max-height: 580px) { .op-sky text { font-size: calc(48px * var(--bigger, 1)); } }
+@media (min-width: 100em) and (min-height: 60em) { .op-sky text { font-size: calc(22px * var(--bigger, 1)); } }
+@media (max-width: 78.125em), (max-height: 44.375em) { .op-sky text { font-size: calc(38px * var(--bigger, 1)); } }
+@media (max-width: 62.5em), (max-height: 36.25em) { .op-sky text { font-size: calc(48px * var(--bigger, 1)); } }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
 .op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse var(--reach, max(54vw, 60rem)) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
 /* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */

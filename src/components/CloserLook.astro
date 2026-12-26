@@ -38,12 +38,12 @@ const { title, id, paras, view: v } = Astro.props;
   .look-mark::before { content: ''; position: absolute; top: 0; left: 50%; width: 1.4rem; height: 1.4rem; translate: -50% 0; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .6); }
   .look-mark::after { content: ''; position: absolute; inset: 1rem -1.4rem -.7rem; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .42) 60%, transparent); }
   .look-mark { isolation: isolate; text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000, 0 0 16px #000; }
-  @media (min-width: 961px) {
+  @media (min-width: 60.0625em) {
     .look:not(.look-across) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
     .look:not(.look-across) .look-words { align-self: center; }
   }
-  @media (max-width: 960px) { .look:not(.look-across) .look-words { order: -1; } .look:not(.look-across) .look-pic { margin-inline: calc(50% - 50vw); } }
-  @media (max-width: 760px) {
+  @media (max-width: 60em) { .look:not(.look-across) .look-words { order: -1; } .look:not(.look-across) .look-pic { margin-inline: calc(50% - 50vw); } }
+  @media (max-width: 47.5em) {
     .look-across .look-pic { aspect-ratio: 7 / 6; }
     .look-across .look-pic img { height: 100%; }
     .look-mark { --cut: 1.8; font-size: 1.0625rem; }

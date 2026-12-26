@@ -418,7 +418,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       @media (max-width: 760px) { .copy::before { inset: -2.2rem -4.8rem; border-radius: 5rem; background: rgb(var(--s) / var(--back, .46)); filter: blur(1.7rem); } }
       .beat.wide .copy { max-width: 36rem; }
       /* on a phone the picture runs from edge to edge, and the passages follow one another more closely */
-      @media (max-width: 760px) { .beat.wide { grid-template-columns: minmax(0, 1fr); min-height: 100svh; padding-block: 11svh; gap: 34px; } .beat.last { min-height: 80svh; padding-top: 12svh; } main .beat.wide .plate:not([data-inset]) { margin-inline: calc(var(--pad) * -1); } main .beat.wide .plate:not([data-inset]) figcaption { margin-inline: var(--pad); } }
+      @media (max-width: 47.5em) { .beat.wide { grid-template-columns: minmax(0, 1fr); min-height: 100svh; padding-block: 11svh; gap: 34px; } .beat.last { min-height: 80svh; padding-top: 12svh; } main .beat.wide .plate:not([data-inset]) { margin-inline: calc(var(--pad) * -1); } main .beat.wide .plate:not([data-inset]) figcaption { margin-inline: var(--pad); } }
       h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .9375rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }

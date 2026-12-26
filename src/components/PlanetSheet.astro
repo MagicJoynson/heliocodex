@@ -85,7 +85,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet[data-world='saturn'] :global(.rec-sheet .rc) { padding-right: 1.2rem; }
   /* on a phone the opening screen has just given the distance, the size and the temperature: four others stand here, and a press shows all eight */
   .psheet :global(.sheet-fold) { display: none; }
-  @media screen and (max-width: 760px) {
+  @media screen and (max-width: 47.5em) {
     .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc:is(:nth-child(-n+3), :nth-child(7))) { display: none; }
     .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc) { grid-column: auto !important; }
     .psheet :global(.sheet-fold) { display: block; margin-top: .4rem; }
