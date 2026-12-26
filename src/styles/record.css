@@ -61,6 +61,8 @@
 @media (max-width: 1100px) { .rec-top.no-pic .rec-sheet { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 1.2rem; border-left: 1px solid var(--rule); } .rec-top.no-pic .rec-sheet .rc:nth-child(odd) { padding-left: 0; border-left: 0; } .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) {
   .rec-top { grid-template-columns: minmax(0, 1fr); }
+  /* with no picture between them, the section's own rule is enough */
+  .rec-top.no-pic { padding-top: 0; border-top: 0; }
   /* on a phone the numbers come first, then the picture and its caption */
   .rec-top > .rec-pic { order: 2; }
   /* but a world, a galaxy or a nebula opens with its picture: the numbers alone are a long wall before it */
@@ -72,7 +74,12 @@
   .rec-pic.tall img { max-height: 34rem; }
 }
 @media (max-width: 560px) {
-  .rec-sheet .rc { padding-right: .7rem; } .rec-sheet .rc:nth-child(even) { padding-left: .8rem; }
+  /* a long note takes the whole width; the short ones pair up round it, so no rule stands between the columns */
+  .rec-sheet { column-gap: 1.2rem; }
+  .rec-sheet .rc, .rec-sheet .rc:nth-child(even), .rec-top.no-pic .rec-sheet .rc:nth-child(n) { padding-left: 0; padding-right: 0; border-left: 0; }
+  .rec-sheet .rc.long { grid-column: 1 / -1; }
+  /* a short last one sits beside its neighbour; one with nobody beside it is already marked long */
+  .rec-top .rec-sheet .rc:last-child:nth-child(odd):not(.long) { grid-column: auto; }
 }
 /* a record's sources, one to a line: with punctuation between them a long link pushed the marks onto lines of their own */
 .rec-sources { list-style: none; margin: 0 0 .9rem; padding: 0; }

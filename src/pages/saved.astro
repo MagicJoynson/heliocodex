@@ -78,7 +78,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .prose .sv-list li { padding-left: 0; }
   .sv-list li { display: flex; align-items: center; justify-content: space-between; gap: .8rem; border-bottom: 1px solid var(--rule); }
   .sv-list a { display: flex; align-items: center; min-height: 44px; flex: 1; color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .2em; }
-  .sv-x { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
+  .sv-x { font: 400 1.0625rem/1 var(--serif); min-height: 44px; min-width: 44px; padding: 0 .8rem; color: var(--ink-soft); background: none; border: 0; cursor: pointer; }
   .sv-x:hover, .sv-x:focus-visible { color: var(--accent); }
   .sv-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: 1.6rem 2.4rem; }
   .sv-cards li::before { content: none; }
@@ -111,7 +111,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   html:not([data-sv]) .sv-help[hidden] { display: block; visibility: hidden; }
   /* the rows are shown once the list has been read, all in their final places: shown earlier, they slide down as it fills */
   @media (scripting: enabled) { html:not([data-sv]) .reading-head ~ .row, html:not([data-sv]) footer { visibility: hidden; } }
-  .sv-btn { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
+  .sv-btn { font: 400 1.0625rem/1 var(--serif); color: var(--ink); background: none; border: 1px solid rgba(236,231,220,.34); border-radius: 2px; padding: 0 1rem; min-height: 44px; cursor: pointer; }
   .sv-btn:hover, .sv-btn:focus-visible { border-color: var(--accent); color: var(--accent); }
   .sv-danger { border-color: rgba(233,196,138,.7); }
   .sv-say { margin: 0; color: var(--accent); min-height: 1.3em; width: 100%; }

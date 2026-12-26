@@ -239,9 +239,11 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
     // on a short screen there is no room above the rings: every line then goes underneath, matched to its ring by colour
     const cramped = high - 18 < top - (kind === 'phone' ? 4 : 24);
     let under = low;
+    /** the lines written below the rings, and how far down each stands */
+    const rows: [HTMLElement, number][] = [];
     if (orbitOn) {
       say(words.orbit, orbitText, [cx, cramped ? under : Math.max(top, high - 18)]);
-      if (cramped) { under += 18; leads.orbit.style.display = 'none'; }
+      if (cramped) { rows.push([words.orbit, under]); under += 18; leads.orbit.style.display = 'none'; }
       else join(leads.orbit, cx, high + 2, cy - orbitPx);
     } else { say(words.orbit, '', null); leads.orbit.style.display = 'none'; }
     if (sunOn) {
@@ -252,6 +254,7 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
       if (!below) join(leads.sun, cx, y + 20, cy - sunPx);
       else if (cramped && orbitOn) leads.sun.style.display = 'none';
       else join(leads.sun, cx, cy + sunPx, y - 2);
+      if (below) rows.push([words.sun, y]);
       if (below) under = y + (cramped || kind === 'phone' ? 20 : 28);
     } else { say(words.sun, '', null); leads.sun.style.display = 'none'; }
     if (kind === 'phone') {
@@ -262,10 +265,19 @@ export function createStarClose(scene: THREE.Scene, far: number, under: HTMLElem
       return faces;
     }
     say(words.star, tall ? `${name}\n${width}` : `${name}: ${width}`, under < foot ? [cx, under] : null);
+    // on a narrow window the distance panel at the foot can reach under the middle: every line below the rings, and the
+    // button, then moves clear of it together, so that they stay in one column
+    let aside = 0;
+    const panel = document.querySelector('.readout')?.getBoundingClientRect();
+    if (panel && panel.width) {
+      const lines = rows.concat(under < foot ? [[words.star, under]] : []);
+      for (const [e, y] of lines) if (y + e.offsetHeight > panel.top && y < panel.bottom) aside = Math.max(aside, panel.right + 8 + e.offsetWidth / 2 - cx);
+      if (aside) for (const [e, y] of lines) say(e, e.textContent!, [cx + aside, y]);
+    }
     const at = under + (tall ? 42 : 24);
     if (at + 44 < viewH - 48) {
       button.style.display = 'block';
-      button.style.transform = `translate(${cx}px, ${at}px) translateX(-50%)`;
+      button.style.transform = `translate(${cx + aside}px, ${at}px) translateX(-50%)`;
     } else button.style.display = 'none';
     return faces;
   }

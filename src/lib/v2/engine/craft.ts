@@ -7,6 +7,8 @@ import { drawVoyager } from './craft-voyager';
 import { drawWebb } from './craft-webb';
 import { drawJuno } from './craft-juno';
 import juno from '../../../data/juno-orbit.json';
+import { drawCassini } from './craft-cassini';
+import cassini from '../../../data/cassini-orbit.json';
 import table from '../../../data/craft-positions.json';
 import { AU, add, len, norm, scale, sub, cross, dot as dot3, type V3 } from './vec';
 
@@ -30,6 +32,10 @@ interface Spec {
   launched: string;
   /** it circles Jupiter, and is drawn only between these days; `why` is said outside them */
   atJupiter?: { from: string; to: string; why: string };
+  /** the same, at Saturn */
+  atSaturn?: { from: string; to: string; why: string };
+  /** the moment shown when the date in hand has no such craft to show */
+  day?: string;
 }
 const voyager = { draw: drawVoyager, radius: 3, stand: [13, 11] as [number, number], soft: [-0.55, 0.65, -0.55] as V3 };
 const CRAFT: Record<string, Spec> = {
@@ -39,10 +45,37 @@ const CRAFT: Record<string, Spec> = {
   'craft:webb': { name: 'Webb', about: 'A telescope that stays in the shade of its own sunshield, to keep cold. Our own drawing from published sizes, where JPL says it is', draw: drawWebb, radius: 7, stand: [28, 35], axes: (x, y, z) => [y, scale(x, -1), z], soft: [0.3, 0.8, -0.3], from: [0.2, 0.66, -0.72], nearEarth: true, launched: '2021-12-25' },
   // (Juno turns to keep its dish on the Earth, which from Jupiter is all but the way to the Sun)
   'craft:juno': { name: 'Juno', about: 'Circling Jupiter since 2016, on long looping orbits. Our own drawing from published sizes, where JPL says it is', draw: drawJuno, radius: 11, stand: [30, 40], soft: [-0.5, 0.6, -0.55], launched: '2011-08-05', atJupiter: { from: '2016-07-06', to: '2028-09-01', why: 'We draw Juno only at Jupiter, from July 2016 to September 2028, the dates JPL gives its path for' } },
+  // (its last orbits: from the first dive inside the rings to the end. The dish is shown towards the Sun, as when it sent home)
+  'craft:cassini': { name: 'Cassini', about: 'Cassini spent thirteen years at Saturn, until 15 September 2017. This is our own drawing, on its real path from JPL, carried on by us for the last three minutes', draw: drawCassini, radius: 9, stand: [24, 29], soft: [-0.5, 0.6, -0.55], launched: '1997-10-15', day: '2017-06-29T19:00:00Z', atSaturn: { from: '2017-04-23T00:02Z', to: '2017-09-15T10:32Z', why: 'We draw Cassini in its last 22 orbits, from 23 April to 15 September 2017, when it flew into Saturn' } },
 };
+/** the dates between which a craft that stays by a planet is drawn */
+const by = (id: string) => CRAFT[id].atJupiter ?? CRAFT[id].atSaturn;
 export const isCraftId = (id: string) => id.startsWith('craft:');
 const jdOf = (day: string) => Date.parse(day) / 864e5 + 2440587.5;
-const flying = (id: string, jd: number) => { const at = CRAFT[id].atJupiter; return at ? jd >= jdOf(at.from) && jd < jdOf(at.to) : jd >= jdOf(CRAFT[id].launched); };
+const flying = (id: string, jd: number) => { const at = by(id); return at ? jd >= jdOf(at.from) && jd < jdOf(at.to) : jd >= jdOf(CRAFT[id].launched); };
+/**
+ * JPL's path, carried on by us for the last three minutes, when the craft was entering Saturn's air: the same pull of
+ * the planet from where the table ends, every ten seconds, until the signal was lost at 10:32 UTC.
+ */
+const path = (() => {
+  const rows = [...(cassini.rows as number[][])], GM = 3.7931e7 * 86400 ** 2, h = 10 / 86400, end = 2458011.5 + 632.5 / 1440;
+  let [jd, x, y, z, vx, vy, vz] = rows[rows.length - 1];
+  while (jd < end) {
+    const g = -GM / Math.hypot(x, y, z) ** 3;
+    vx += g * x * h; vy += g * y * h; vz += g * z * h; x += vx * h; y += vy * h; z += vz * h; jd += h;
+    rows.push([jd, x, y, z, vx, vy, vz]);
+  }
+  return rows;
+})();
+/** where Cassini is from the middle of Saturn: a smooth curve through the two rows of the path either side of the date */
+export function cassiniAt(jd: number): V3 {
+  const rows = path;
+  let lo = 0, hi = rows.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (rows[m][0] < jd) lo = m; else hi = m; }
+  const a = rows[lo], b = rows[hi], h = b[0] - a[0], s = Math.min(1, Math.max(0, (jd - a[0]) / h)), s2 = s * s, s3 = s2 * s;
+  const [x, y, z] = [1, 2, 3].map((n) => ((2 * s3 - 3 * s2 + 1) * a[n] + (s3 - 2 * s2 + s) * h * a[n + 3] + (-2 * s3 + 3 * s2) * b[n] + (s3 - s2) * h * b[n + 3]) * 1000);
+  return [x, z, -y]; // ecliptic to the engine's axes
+}
 /** where Juno is from the middle of Jupiter: round the orbit JPL gives for the nearest date in the table */
 function junoAt(jd: number): V3 {
   const rows = juno.rows as number[][];
@@ -81,6 +114,26 @@ function towardsSunWith(other: V3, sunDir: V3, fits: (x: number, y: number, off:
   }
   return scale(best, -1);
 }
+/**
+ * The way to the camera from something seen with the Sun behind the viewer: of every level way of looking that puts
+ * `other` inside the box [left, right, bottom, top] of the screen (as tangents from its middle), the one nearest to
+ * looking straight away from the Sun. If there is none, straight away from the Sun.
+ */
+function towardsSunBox(other: V3, sunDir: V3, box: number[]): V3 {
+  const [l, r, b, t] = box, rad = Math.PI / 180;
+  let best: V3 = scale(sunDir, -1), most = 0;
+  for (let pitch = -80; pitch <= 80; pitch += 2) {
+    for (let yaw = 0; yaw < 360; yaw += 2) {
+      const look: V3 = [Math.cos(pitch * rad) * Math.cos(yaw * rad), Math.sin(pitch * rad), Math.cos(pitch * rad) * Math.sin(yaw * rad)];
+      const face = -dot3(look, sunDir), ahead = dot3(other, look);
+      if (face <= most || ahead <= 0) continue;
+      const right = norm(cross(look, [0, 1, 0])), x = dot3(other, right) / ahead, y = dot3(other, cross(right, look)) / ahead;
+      if (x < l || x > r || y < b || y > t) continue;
+      best = look; most = face;
+    }
+  }
+  return scale(best, -1);
+}
 const JUPITER_M = 69_911_000;
 const rows = table.craft as unknown as Record<string, number[][]>;
 /** its row in the table at that date, in metres in the engine's axes; a straight line between rows will do */
@@ -93,16 +146,17 @@ function rowAt(id: string, jd: number): V3 {
   return [at[0], at[2], -at[1]]; // ecliptic to the engine's axes
 }
 
-export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter: () => V3 }) {
+export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter: () => V3; saturn: () => V3 }) {
   /** where it is from the Sun */
   function placeAt(id: string, jd: number): V3 {
     if (CRAFT[id].atJupiter) return add(o.jupiter(), junoAt(jd));
+    if (CRAFT[id].atSaturn) return add(o.saturn(), cassiniAt(jd));
     if (!CRAFT[id].nearEarth) return rowAt(id, jd);
     const t = rows[id.slice(6)], earth = o.earth();
     // (outside the table it is put where the point it circles is: 1.5 million km beyond the Earth)
     return add(earth, jd < t[0][0] || jd > t[t.length - 1][0] ? scale(norm(earth), 1.5e9) : rowAt(id, jd));
   }
-  const made = new Map<string, { holder: THREE.Group; model: THREE.Group; dot: THREE.Sprite; size: { value: number }; kit: ReturnType<typeof createKit>; sun: THREE.Group; star: THREE.Sprite; name: THREE.Sprite }>();
+  const made = new Map<string, { holder: THREE.Group; model: THREE.Group; dot: THREE.Sprite; size: { value: number }; kit: ReturnType<typeof createKit>; sun: THREE.Group; star: THREE.Sprite; name: THREE.Sprite; tag?: THREE.Sprite }>();
   /** a sharp point with a soft halo and four fine rays */
   function glow() {
     const m = new THREE.SpriteNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -150,7 +204,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
   }
   /** the craft's own axes: z towards the Sun, x and y across */
   function axes(id: string, jd: number): [V3, V3, V3] {
-    const z = norm(scale(placeAt(id, jd), -1)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
+    // (Cassini's dish was held on the Earth to the last: from Saturn that is a few degrees from the Sun)
+    const z = norm(CRAFT[id].atSaturn ? sub(o.earth(), placeAt(id, jd)) : scale(placeAt(id, jd), -1)), x = norm(cross([0, 1, 0], z)), y = cross(z, x);
     return CRAFT[id].axes?.(x, y, z) ?? [x, y, z];
   }
   /** towards the Sun, and up and right as someone looking that way has them */
@@ -159,15 +214,42 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     const up = norm(sub(north, scale(z, dot3(north, z))));
     return [z, up, cross(z, up)];
   }
+  /** how far it has turned over, how far it has faded from sight, and how strongly its path is drawn */
+  const fx = { turn: 0, fade: 0, path: 0, mark: 0 };
+  let line: THREE.Line | undefined;
+  /** the last two orbits round Saturn, as a fine line; only from far enough off that it is not a wire through the craft */
+  function drawPath(cam: V3, on: number) {
+    if (!line) {
+      if (!on) return;
+      const points = path.filter((r) => r[0] > 2457998).map((r) => new THREE.Vector3(r[1] * 1000, r[3] * 1000, -r[2] * 1000));
+      const curve = new THREE.CatmullRomCurve3(points);
+      line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(points.length * 8)), new THREE.LineBasicMaterial({ color: 0xffb347, transparent: true, depthWrite: false }));
+      line.frustumCulled = false;
+      o.scene.add(line);
+    }
+    const s = o.saturn();
+    line.position.set(s[0] - cam[0], s[1] - cam[1], s[2] - cam[2]);
+    (line.material as THREE.LineBasicMaterial).opacity = on * 0.75;
+    line.visible = on > 0.01;
+  }
   return {
+    fx,
     ids: () => Object.keys(CRAFT),
     has: (id: string) => id in CRAFT,
     name: (id: string): string | undefined => CRAFT[id]?.name,
     /** what it is, and how long sunlight takes to reach it on the date shown */
     note(id: string, jd: number): string | undefined {
       if (!(id in CRAFT)) return undefined;
-      const at = CRAFT[id].atJupiter;
+      const at = by(id);
+      // on the last day the clock is the craft's: it breaks up at 10:32 UTC, and the news is 83 minutes behind
+      if (CRAFT[id].atSaturn && jd >= 2458011.5 && jd < 2458012.5) {
+        const left = Math.ceil((2458011.5 + 632 / 1440 - jd) * 1440 - 0.001);
+        return left > 0
+          ? `In ${left > 120 ? `about ${Math.round(left / 60)} hours` : `${left} ${left === 1 ? 'minute' : 'minutes'}`} it will break up in Saturn’s air. ${left > 1 ? 'Its dish is on Earth, sending; the' : 'The'} news will take 83 minutes to get there`
+          : 'It broke up in Saturn’s air at about 10:32 UTC on 15 September 2017. The news reached Earth at 11:55, about 83 minutes later';
+      }
       if (at && !flying(id, jd)) return at.why;
+      if (CRAFT[id].atSaturn) return `${CRAFT[id].about}. It is ${(Math.round(len(sub(placeAt(id, jd), o.saturn())) / 1e6) * 1000).toLocaleString('en-GB')} km from the middle of Saturn`;
       if (at) {
         const from = sub(placeAt(id, jd), o.jupiter()), d = len(from);
         // close in over the dark side the clouds below are in the night, and the view says why they are black
@@ -180,6 +262,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       return `${CRAFT[id].about}. Sunlight takes ${Math.floor(min / 60)} hours ${min % 60} minutes to reach it`;
     },
     pos: placeAt,
+    /** the date to set on the way to a craft that is not to be seen on this one */
+    day: (id: string, jd: number): string | undefined => (CRAFT[id]?.day && !flying(id, jd) ? CRAFT[id].day : undefined),
     radius: (id: string) => CRAFT[id]?.radius ?? 3,
     stand: (id: string, tall: boolean) => CRAFT[id].stand[tall ? 1 : 0],
     /**
@@ -196,6 +280,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         }
         return scale(view, -1);
       };
+      if (CRAFT[id].atSaturn) return towardsSunBox(norm(sub(o.saturn(), placeAt(id, jd))), axes(id, jd)[2], tall ? [-0.07, 0.07, 0.25, 0.7] : [-0.1, 0.6, 0.1, 0.45]);
       // Juno is seen from as near its dish's side as keeps Jupiter in the picture, high up, so that all three wings show
       if (CRAFT[id].atJupiter) {
         const to = sub(o.jupiter(), placeAt(id, jd)), size = Math.asin(Math.min(1, JUPITER_M / len(to))), deg = Math.PI / 180;
@@ -224,18 +309,22 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     },
     update(cam: V3, pxPerRad: number, jd: number, focus: string) {
       if (focus && isCraftId(focus) && focus in CRAFT) draw(focus);
+      // (the path shows on the way in, and whenever the view stands well back from the craft near Saturn)
+      const off = focus === 'craft:cassini' && flying(focus, jd) ? len(sub(placeAt(focus, jd), cam)) : 0;
+      drawPath(cam, off ? Math.max(fx.path, THREE.MathUtils.smoothstep(off, 2e7, 8e7)) * (off > 2e5 ? 1 : 0) : 0);
       for (const [id, g] of made) {
         const at = placeAt(id, jd), rel = sub(at, cam), far = len(rel);
         g.holder.position.set(rel[0], rel[1], rel[2]);
         const [x, y, z] = axes(id, jd);
         g.model.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...x), new THREE.Vector3(...y), new THREE.Vector3(...z)));
-        g.kit.sun.value.set(...z);
+        g.kit.sun.value.set(...(CRAFT[id].atSaturn ? norm(scale(at, -1)) : z));
+        if (CRAFT[id].atSaturn && fx.turn) g.model.rotateX(fx.turn).rotateZ(fx.turn * 0.4);
         const w3 = CRAFT[id].soft, [, up, right] = sunward(id, jd);
         // (a craft seen against the Sun is lit softly from above and one side of the view; the others from their own side)
         const soft = CRAFT[id].from ? add(add(scale(x, w3[0]), scale(y, w3[1])), scale(z, w3[2])) : add(add(scale(right, w3[0]), scale(up, w3[1])), scale(z, w3[2]));
         g.kit.soft.value.set(...norm(soft));
         // the Sun, drawn a fixed distance off in its true direction, so that it is in the right place from anywhere close
-        const close = far < 2000 && !CRAFT[id].from && !CRAFT[id].atJupiter; // (from a million miles the Sun is the Sun the view already draws)
+        const close = far < 2000 && !CRAFT[id].from && !by(id); // (from a million miles the Sun is the Sun the view already draws)
         g.sun.visible = close;
         if (close) {
           const D = 5e4, toSun = norm(scale(at, -1)), w = scale(toSun, D);
@@ -247,8 +336,14 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
         const px = (CRAFT[id].radius / far) * pxPerRad;
         g.model.visible = px > 1 && flying(id, jd);
         g.size.value = 1 - THREE.MathUtils.smoothstep(px, 4, 24);
+        if (CRAFT[id].atSaturn) { g.size.value *= 1 - fx.fade; if (fx.fade > 0.6) g.model.visible = false; }
         g.dot.visible = g.size.value > 0 && far < 2e11 && flying(id, jd); // (from across the Solar System it is not to be seen)
-        g.dot.scale.setScalar((14 / pxPerRad) * far);
+        // during the dive its name rides with it while it is too small to be made out
+        if (CRAFT[id].atSaturn) {
+          if (fx.mark && !g.tag) { g.tag = label('Cassini'); g.tag.center.set(0.5, -0.1); g.holder.add(g.tag); }
+          if (g.tag) { g.tag.visible = fx.mark > 0.01; g.tag.material.opacity = fx.mark; g.tag.scale.set((110 / pxPerRad) * far, (27.5 / pxPerRad) * far, 1); }
+        }
+        g.dot.scale.setScalar(((14 + (CRAFT[id].atSaturn ? fx.path * 16 : 0)) / pxPerRad) * far);
       }
     },
   };

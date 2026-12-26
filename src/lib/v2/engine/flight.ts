@@ -420,11 +420,20 @@ export function createFlight(canvas: HTMLElement) {
     return r.k * (r.up / 2 + r.hold + r.down * (1 - y * y * y - (1 - y * y * y * y) / 2));
   }
 
+  /** trips longer than this, metres (about a tenth of a light year), also move at the even rate below from the start */
+  const FAR_TRIP = 1e15, LEAD = 0.007, LEAD_UP = 0.6; // share of the way a second, and the seconds it takes to get to that
+
   /** where the camera is on a journey, `t` seconds into the trip */
   function runAt(t: number): { p: V3; dir: V3 } {
     const c = cr!, r = c.run!, to = c.to.centre();
     const E = (r.h / r.far) * Math.exp(runBy(r, t));
-    const gone = Math.min(r.far - c.d1, Math.max(0, (E * r.far - r.h) / (1 + E)));
+    let gone = Math.min(r.far - c.d1, Math.max(0, (E * r.far - r.h) / (1 + E)));
+    // Out among the stars the first seconds of that cover so little that nothing seems to happen: so a small, even share of
+    // the whole way goes by as well, from the start, and the distance counts down and the near stars slide past
+    if (r.far > FAR_TRIP) {
+      const s = Math.max(0, t - r.t0), even = LEAD * (s < LEAD_UP ? (s * s) / (2 * LEAD_UP) : s - LEAD_UP / 2);
+      gone += (r.far - c.d1 - gone) * Math.min(1, even);
+    }
     const done = t >= c.total;
     const dir = r.way(done ? 1 : smooth(r.turnFrom, r.turnTo, t));
     let p = add(to, scale(dir, done ? c.d1 : r.far - gone));

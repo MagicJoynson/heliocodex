@@ -27,7 +27,7 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
     <section class:list={['xw', { flip: gi % 2 }]} id={g.id}>
       <div class="xw-lead">
         <figure>
-          <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
+          <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" sizes={photo(g.worlds[0]) ? '(max-width: 760px) 100vw, 480px' : '(max-width: 760px) 208px, 480px'} loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
           <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> {photo(g.worlds[0]) ? `Credit: ${credit(g.worlds[0])}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
         </figure>
         <div class="xw-t">
@@ -41,7 +41,7 @@ const credit = (id: string) => (photo(id) ? by(id).picture.caption.replace(/^[\s
         {g.worlds.slice(1).map((id) => (
           <li>
             <figure>
-              <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" loading="lazy" decoding="async" /></a>
+              <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" sizes="(max-width: 760px) 90px, 240px" loading="lazy" decoding="async" /></a>
               <figcaption><b data-k={kind(id)}>{said(id)}</b> {photo(id) ? `Credit: ${credit(id)}.` : <span class="xw-own">Credit: Heliocodex.</span>}</figcaption>
             </figure>
             <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>

@@ -79,7 +79,7 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   </div>
 </Reading>
 
-<style>
+<style is:global>
   .all-head h1 { font: 300 clamp(2.2rem, 5vw, 3.6rem)/1.08 var(--r-serif); letter-spacing: -.015em; margin: .8rem 0 .9rem; }
   .all-head .lead { font: 300 1.15rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 2rem; max-width: 44rem; }
   /* without scripting the filters could do nothing, so they are not offered */

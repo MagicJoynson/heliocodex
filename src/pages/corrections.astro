@@ -207,9 +207,9 @@ const days = [...new Set(log.map((c) => c.iso))].map((iso) => {
   .log-jump { margin: 1.4rem 0 0; }
   .log-jump p { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin: 0 0 .6rem; }
   .log-jump a { display: inline-flex; align-items: center; min-height: 44px; }
-  .log-jump a:first-child { flex-basis: 100%; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; }
+  .log-jump a:first-child { flex-basis: 100%; font: 400 1.0625rem/1.4 var(--serif); }
   .log-day { font: 400 1.5rem/1.3 var(--r-serif); color: var(--ink); margin: 2.4rem 0 0; scroll-margin-top: 5rem; }
-  .log-group { font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: 1.6rem 0 0; scroll-margin-top: 5rem; }
+  .log-group { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); margin: 1.6rem 0 0; scroll-margin-top: 5rem; }
   .log li::before { content: none; }
   .log li { border-top: 1px solid var(--rule); padding: 1rem 0 1.1rem; }
   .log li:last-child { border-bottom: 1px solid var(--rule); }

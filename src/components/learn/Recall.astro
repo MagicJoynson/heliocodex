@@ -58,22 +58,22 @@ const sets = earlier.flatMap((x) => {
   /* the same space before the next rule line as on the lessons with a guess straight after */
   .recall-wrap:not(.reading) { padding-bottom: clamp(52px, 7vw, 100px); }
   .recall h2 { margin: 0 0 .4rem; font: 400 1.45rem/1.2 var(--display, 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif); }
-  .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall-head p { margin: 0; max-width: 22rem; font: 300 1rem/1.5 'Spectral', Georgia, serif; color: var(--ink-soft); }
   .recall ol { list-style: none; margin: 0; padding: 0; }
   .recall ol[hidden], .recall li[hidden] { display: none; }
   .recall ol:not([hidden]) ~ ol:not([hidden]) { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
   .recall li { margin: 0; padding: 0; max-width: none; }
   .recall li::before { content: none; }
   .recall li + li { border-top: 1px solid var(--rule, rgba(236,231,220,.18)); margin-top: .5rem; padding-top: .7rem; }
-  .recall-from { margin: 0 0 4px; font: 400 .9375rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; color: var(--ink-faint, #a59f92); }
+  .recall-from { margin: 0 0 4px; font: 400 .9375rem/1.4 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em; color: var(--ink-faint); }
   .recall summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: .3rem 0; }
   .recall summary::-webkit-details-marker { display: none; }
-  .recall-q { font: 400 1.15rem/1.4 'Spectral', Georgia, serif; color: var(--ink, #ebe6db); }
-  .recall-show { flex: none; font: 400 .9375rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
+  .recall-q { font: 400 1.15rem/1.4 'Spectral', Georgia, serif; color: var(--ink); }
+  .recall-show { flex: none; font: 400 .9375rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent); }
   .recall-show::after { content: '+' / ''; margin-left: .5rem; }
   .recall details[open] .recall-show::after { content: '−' / ''; }
-  .recall summary:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
-  .recall-a { padding-top: 4px; font: 300 1.05rem/1.55 'Spectral', Georgia, serif; color: var(--ink-soft, #cfc9bc); }
+  .recall summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .recall-a { padding-top: 4px; font: 300 1.05rem/1.55 'Spectral', Georgia, serif; color: var(--ink-soft); }
   .recall-a p { margin: 0 0 .4rem; max-width: 34rem; }
   @media (max-width: 760px) { .recall { grid-template-columns: minmax(0, 1fr); } .recall-head p { display: none; } }
   @media print { .recall { display: none; } }

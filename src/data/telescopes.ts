@@ -7,12 +7,15 @@ import type { Craft } from './spacecraft';
 export interface Scope extends Craft {
   /** What to call the first date on the index: 'Launched' for a spacecraft, 'First look' for a telescope on the ground. */
   began?: string;
+  /** Where the operator's own pages disagree, and which figure we use. Shown with the sources. */
+  differs?: string;
 }
 
 export const SCOPES: Scope[] = [
   {
     id: 'hubble',
     checked: { what: 'The launch date, mirror width, height and time per orbit', on: '24 December 2026' },
+    differs: 'NASA’s Hubble pages give its height as 483 km, or 300 miles. NASA’s Webb pages give 560 km and 600 km, and we have not found a page that explains the difference, so we use the Hubble pages’ figure.',
     name: 'Hubble Space Telescope',
     kind: 'Space telescope, NASA',
     launched: '1990-04-24',
@@ -23,7 +26,7 @@ export const SCOPES: Scope[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '24 April 1990', note: 'Aboard the space shuttle Discovery, on mission STS-31.' },
       { key: 'size', label: 'Main mirror', value: '2.4', unit: 'm across', note: 'About 7.8 feet, as NASA’s Hubble figures give it. NASA says both mirrors are made of a high-silicon, ultra-low expansion glass developed by Corning Glass Works.' },
-      { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'About 300 miles above the Earth’s surface, going round once every 95 minutes. NASA’s Webb pages give 560 km and 600 km, and we have not found a NASA page that explains the difference; we use the figure from the Hubble pages.' },
+      { key: 'distance', label: 'Height', value: '483', unit: 'km', note: 'Above the Earth’s surface, going round once every 95 minutes.' },
       { key: 'seen', label: 'Status', value: 'One gyroscope', note: 'NASA’s Hubble design page of 25 November 2024 says that Hubble has three working gyroscopes but uses one. NASA’s observatory page, updated 15 June 2026, says Hubble has more than doubled its original lifespan. NASA’s Hubble page, updated 21 December 2026, lists it as an active mission.' },
       { key: 'type', label: 'Sees', value: 'Ultraviolet to near infrared', note: 'Light from just beyond violet to just beyond red.' },
     ],

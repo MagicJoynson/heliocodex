@@ -51,9 +51,9 @@ const route = packsOf(id)[0];
   .le-words > p.le-k { font: 400 .9375rem/1.4 var(--serif); color: var(--accent, #ffb347); }
   .le-words h2 { margin: .2rem 0 .4rem; font: 300 clamp(1.7rem, 3vw, 2.4rem)/1.15 var(--r-serif, Georgia, serif); }
   .le-words h2::after { content: none; }
-  .le-words h2 a { display: inline-block; min-height: 44px; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-  .le-words h2 a:hover { color: var(--accent, #ffb347); }
-  .le-words > p.le-q { font: 300 1.125rem/1.5 var(--r-serif, Georgia, serif); color: var(--ink-soft, #cfc9bc); }
+  .le-words h2 a { display: inline-block; min-height: 44px; color: var(--ink); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  .le-words h2 a:hover { color: var(--accent); }
+  .le-words > p.le-q { font: 300 1.125rem/1.5 var(--r-serif, Georgia, serif); color: var(--ink-soft); }
   .le-do { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.3rem 0 .6rem; }
   .le-do a.le-go { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.5rem; border-radius: 2px; background: var(--accent, #ffb347); color: #160f05; font: 500 1.0625rem/1.2 var(--serif); text-decoration: none; }
   .le-do a.le-go:hover { background: #f3d4a2; color: #160f05; }
@@ -61,7 +61,7 @@ const route = packsOf(id)[0];
   .le-do button[data-share] { border-color: rgba(236,231,220,.34); color: var(--ink, #ebe6db); }
   .le-do button[aria-pressed="true"] { background: rgba(255,179,71,.14); }
   .le-do button[hidden] { display: none; }
-  .le-words > p.le-kept { font: 300 .9375rem/1.5 var(--r-serif, Georgia, serif); color: var(--ink-faint, #a59f92); }
+  .le-words > p.le-kept { font: 300 .9375rem/1.5 var(--r-serif, Georgia, serif); color: var(--ink-faint); }
   @media (max-width: 760px) { .lesson-end { grid-template-columns: minmax(0, 1fr); } }
   @media print { .lesson-end { display: none; } }
 </style>

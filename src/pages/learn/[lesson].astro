@@ -270,12 +270,11 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   /* the opening: words on the left, the lesson's own picture on the right, and the levels as a gauge going down */
   .opener { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; margin: 0 0 clamp(40px, 6vw, 72px); }
   .opener.no-pic { grid-template-columns: minmax(0, 46rem); }
-  .op-words .label { margin-bottom: 1.2rem; }
   .opener h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
   .signposts { margin: 1.2rem 0 0; max-width: 34rem; }
-  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
+  .signposts summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.3 var(--serif); color: var(--accent); }
   .signposts summary::after { content: '+'; margin-left: .7rem; font-size: 1.3em; line-height: 1; }
   .signposts[open] summary::after { content: '\2212'; }
   .signposts ol { margin: .4rem 0 0; padding: 0 0 0 1.2rem; font: 400 1.05rem/1.5 var(--r-serif); }
@@ -285,7 +284,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   @media (min-width: 900px) {
     .opener .op-words:has(.wrong) { max-width: none !important; }
     .opener .op-words:has(.wrong) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 88px); align-items: start; }
-    .opener .op-words:has(.wrong) > .label, .opener .op-words:has(.wrong) > .go-see, .opener .op-words:has(.wrong) > .depth { grid-column: 1 / -1; }
+    .opener .op-words:has(.wrong) > .go-see, .opener .op-words:has(.wrong) > .depth { grid-column: 1 / -1; }
     .opener .op-words:has(.wrong) > h1, .opener .op-words:has(.wrong) > .lead { grid-column: 1; }
     .opener .op-words:has(.wrong) > :global(.wrong) { grid-column: 2; grid-row: 2 / span 2; margin: .4rem 0 0; align-self: start; }
   }
@@ -302,7 +301,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .op-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .op-pic figcaption { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .7rem; }
   .op-pic figcaption :global(b) { font: 400 .9375rem/1.4 var(--r-mono); font-style: normal; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin-right: .4em; }
-  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 1.0625rem/1.2 'Spectral', 'Spectral Fallback', Georgia, serif; }
+  .go-see { display: flex; flex-wrap: wrap; gap: .6rem 1.6rem; margin: 1.4rem 0 0; font: 400 1.0625rem/1.2 var(--serif); }
   .go-see a { text-decoration: none; border-bottom: 1px solid rgba(233,196,138,.5); padding-bottom: 3px; }
   .depth { list-style: none; margin: 2rem 0 0; padding: 0; border-left: 1px solid var(--rule); }
   .depth a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .1rem 1rem; padding: .55rem 0 .55rem calc(1.1rem + var(--i) * .9rem); text-decoration: none; position: relative; }
@@ -337,9 +336,6 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .op-pic figcaption { padding: 0 var(--gutter); }
     .back { grid-template-columns: minmax(0, 1fr); }
   }
-  .depths { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin-top: 1.8rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; }
-  .depths a { color: var(--ink-soft); text-decoration: none; padding: .35rem 0; border-bottom: 1px solid var(--rule); }
-  .depths a:hover { color: var(--accent); border-color: var(--accent); }
   .row[id] { scroll-margin-top: calc(var(--header-h) + .5rem); }
   .aside { font: 300 1.1rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
   .words { margin: 0; display: grid; gap: 1.1rem; }
