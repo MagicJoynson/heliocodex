@@ -81,14 +81,16 @@ for (const from of names) for (const to of [...names, 'star']) {
     flight.startCruise({ to: b, endDist, endDir, secs: -1, host, leaving: left });
     let inside = Infinity;
     let q = flight.q.clone(), rate = 0, frames = 0, peak = 0, jolt = 0, back = 0, off = len(sub(flight.pos, b.centre()));
-    const path = [[...flight.pos]];
-    let under = Infinity;
+    const path = [[...flight.pos]], begin = len(sub(flight.pos, b.centre()));
+    let under = Infinity, started = Infinity;
     while (flight.mode === 'cruise' && frames < 60 * 30) {
       flight.step(1 / 60, 1 / 60, near); frames++;
       const r = (2 * Math.acos(Math.min(1, Math.abs(q.dot(flight.q)))) * 180) / Math.PI * 60;
       peak = Math.max(peak, r); jolt = Math.max(jolt, Math.abs(r - rate));
       rate = r; q = flight.q.clone();
       for (const w of [host, left]) if (w) inside = Math.min(inside, len(sub(flight.pos, w.centre())) / w.radius);
+      // to a star, a part of the way that can be read off the distance has gone by within a second and a half
+      if (to === 'star' && frames === 90) started = 1 - len(sub(flight.pos, b.centre())) / begin;
       path.push([...flight.pos]); under = Math.min(under, len(sub(flight.pos, a.centre())) / a.radius);
       // on the way to somewhere far off, the distance to it only falls
       const now = len(sub(flight.pos, b.centre())); back = Math.max(back, now / off - 1); off = now;
@@ -98,6 +100,7 @@ for (const from of names) for (const to of [...names, 'star']) {
     worst = { rate: Math.max(worst.rate, peak), step: Math.max(worst.step, jolt) };
     const why = [];
     if (flight.mode !== 'orbit') why.push('did not arrive');
+    if (started < 0.002) why.push(`had gone only ${(started * 100).toFixed(3)}% of the way after a second and a half`);
     if (inside < 1.02) why.push(`went to ${inside.toFixed(2)} radii of a planet with a moon at one end`);
     if (twice(path) > 0.05) why.push(`the speed picked up again by ${(twice(path) * 100).toFixed(0)}%`);
     if (under < 1.05) why.push(`went within ${under.toFixed(2)} radii of the world it left`);

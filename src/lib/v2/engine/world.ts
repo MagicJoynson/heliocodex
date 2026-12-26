@@ -29,6 +29,7 @@ import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { ellipsoidRadius, ellipsoidAhead, type Ellipsoid } from './ellipsoid';
 import { ownDistance } from '../phone-line';
 import { AU, add, len, norm, scale, sub, cross, smooth, slerp, dot as vdot, type V3 } from './vec';
+import { canPick } from './pick';
 import type { Context, Engine, Layer, View } from './index';
 
 /**
@@ -605,27 +606,43 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const fwdOf = (): V3 => { const v = new THREE.Vector3(0, 0, -1).applyQuaternion(flight.q); return [v.x, v.y, v.z]; };
   // a click or tap on a body (or its name) goes there
   /** the body (or moon) under a point of the screen, if any */
+  /** Saturn's A and B rings, which hide what is behind them */
+  const SATURN_RINGS = { inner: 92_000_000, outer: 137_000_000 };
   const pickAt = (x: number, y: number): string => {
     const rect = o.canvas.getBoundingClientRect();
     const pxPerRad = o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
     const inv = flight.q.clone().invert();
+    const tap = new THREE.Vector3((x - rect.left - rect.width / 2) / pxPerRad, -(y - rect.top - rect.height / 2) / pxPerRad, -1).normalize().applyQuaternion(flight.q);
+    const ray: V3 = [tap.x, tap.y, tap.z];
     let best = '', bestScore = Infinity;
     const ids = ['sun', ...PLANETS, ...allBodies.filter((b) => b.kind === 'moon' && b.meanRadiusKm && system.pos(b.id)).map((b) => b.id), ...(() => { const here = systems.near(flight.pos); return here ? systems.ids().filter((q) => q.startsWith(here.id)) : []; })()];
-    for (const id of ids) {
+    // every world as large as it is drawn, so that one in front hides those behind it
+    const balls = ids.map((id) => {
+      const to = sub(posOf(id), flight.pos);
+      return { id, to, radius: radOf(id) * (isSystemId(id) ? systems.boost(id, flight.pos, pxPerRad, system.jd()) : sizeBoost(id, len(to))) };
+    });
+    const saturn = globes.get('saturn');
+    let rings: { to: V3; pole: V3; inner: number; outer: number } | undefined;
+    if (saturn) {
+      const v = new THREE.Vector3(0, 1, 0).applyQuaternion(saturn.getWorldQuaternion(new THREE.Quaternion()));
+      rings = { to: sub(posOf('saturn'), flight.pos), pole: [v.x, v.y, v.z], ...SATURN_RINGS };
+    }
+    for (const ball of balls) {
+      const { id, to: r } = ball;
+      // the world you are at is not somewhere to go: a tap on it does nothing
       if (id === focusKey && flight.mode !== 'free') continue;
-      const r = sub(posOf(id), flight.pos);
       const d = len(r);
       const v = new THREE.Vector3(r[0], r[1], r[2]).applyQuaternion(inv);
       if (v.z >= 0) continue;
       const sx = rect.left + ((v.x / -v.z) * pxPerRad) + rect.width / 2, sy = rect.top - ((v.y / -v.z) * pxPerRad) + rect.height / 2;
-      const rpx = (radOf(id) * (isSystemId(id) ? systems.boost(id, flight.pos, pxPerRad, system.jd()) : sizeBoost(id, d)) / d) * pxPerRad;
+      const rpx = (ball.radius / d) * pxPerRad;
       // a moon is only worth picking once it is more than a speck beside its planet
       const isMoon = !PLANETS.includes(id) && id !== 'sun' && !isSystemId(id);
       if (isMoon && rpx < 2) continue;
       const off = Math.hypot(sx - x, sy - y);
       // names sit just to the right of their planet, so the hit area stretches that way for planets
       const reach = Math.max(isMoon ? 16 : 26, rpx + 8) + (!isMoon && sx < x && sx > x - 90 && Math.abs(sy - y) < 16 ? 90 : 0);
-      if (off > reach) continue;
+      if (off > reach || !canPick(ball, ray, balls, rings)) continue;
       const score = off - rpx + (isMoon ? 12 : 0);
       if (score < bestScore) { bestScore = score; best = id; }
     }

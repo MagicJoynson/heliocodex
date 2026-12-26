@@ -820,7 +820,8 @@ import { groups } from '../lib/nav';
                 $('eta-k').textContent = r.turning ? 'Turning to face' : secs < 1.5 ? 'Arriving at' : 'On the way to';
                 // under about 100 km a figure that changes this fast means nothing
                 const near = togo < 100_000 && !r.turning && !r.winding;
-                put('eta-go', near || r.winding ? '' : `${fmt(togo)} to go`);
+                // (in the millions of light years a second figure is kept on a trip, so that it is seen to count down)
+                put('eta-go', near || r.winding ? '' : `${togo > 1e6 * LY && togo < 0.995e9 * LY ? `about ${(togo / LY / 1e6).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} million light years` : fmt(togo)} to go`);
                 put('eta-t', near ? 'Arriving' : secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`);
                 $('eta-s').textContent = r.turning ? 'Not moving yet' : tripSpeed(r.speed) ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
@@ -1241,25 +1242,36 @@ import { groups } from '../lib/nav';
         ['cosmic-web', 'The cosmic web', 'On the largest scales galaxies lie along threads and sheets round great empty voids.'],
         ['cmb', 'The oldest light', 'The edge of what can be seen: light that left when the universe was about 380,000 years old, and has been travelling for about 13.8 billion years. It started about 46 billion light years from here, because space has stretched since.'],
       ];
-      let tourAt = -1;
+      let tourAt = -1, tourLeg = 0;
       const tourBtn = $('tour-btn');
-      function tourShow(i: number) {
+      // Each card's words come once you are there: on the way it says only where you are going
+      function tourShow(i: number, jump = false) {
+        const leg = ++tourLeg;
         tourAt = Math.max(0, Math.min(STOPS.length - 1, i));
         const [id, h, p] = STOPS[tourAt];
         $('tour-k').textContent = `Stop ${tourAt + 1} of ${STOPS.length}`;
-        $('tour-h').textContent = h; $('tour-p').textContent = p;
+        $('tour-h').textContent = h; $('tour-p').textContent = p; $('tour-p').hidden = true;
+        $('tour-k').textContent += ' · on the way';
         ($('tour-back') as HTMLButtonElement).disabled = tourAt === 0;
         const last = tourAt === STOPS.length - 1;
         $('tour-next').textContent = last ? 'Finish' : 'Next';
-        $('said').textContent = `Stop ${tourAt + 1} of ${STOPS.length}: ${h}. ${p}`;
-        goTo(id);
+        $('said').textContent = `On the way to stop ${tourAt + 1} of ${STOPS.length}: ${h}.`;
+        const at = tourAt;
+        const there = () => {
+          if (leg !== tourLeg || tourEl.hidden) return;
+          $('tour-k').textContent = `Stop ${at + 1} of ${STOPS.length}`;
+          $('tour-p').hidden = false;
+          $('said').textContent = `Stop ${at + 1} of ${STOPS.length}: ${h}. ${p}`;
+        };
+        if (jump) { const v = $('veil'); v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift'); }
+        world.flyTo({ target: id }, jump ? { secs: 0 } : undefined).then(there, there);
         if (tourAt === 0 && document.activeElement === $('tour-back')) ($('tour-next') as HTMLElement).focus({ preventScroll: true });
       }
       function tourStart() {
         if (!body.classList.contains('in')) return;
         $('aim').hidden = true; picked = ''; body.classList.remove('picking'); // a Fly here card left open would sit on top of the tour
         tourEl.hidden = false; body.classList.add('touring'); tourBtn.setAttribute('aria-expanded', 'true');
-        tourShow(0); ($('tour-next') as HTMLElement).focus({ preventScroll: true });
+        tourShow(0, true); ($('tour-next') as HTMLElement).focus({ preventScroll: true });
       }
       function tourStop() {
         if (tourEl.hidden) return;
