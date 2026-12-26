@@ -1,10 +1,14 @@
 // Run with: npm run test:names
-import { answersTo, GALAXY_NAMES } from './search-names';
+import { readFileSync } from 'node:fs';
+import { answersTo, nearness, notDrawn, plain, GALAXY_NAMES } from './search-names';
+import { DEEP_SKY } from '../../data/deep-sky';
+import { PLACES, ALIASES } from './goto-places';
+import { missingPlaces } from './missing-places';
+import { allBodies } from '../../data/bodies/index';
 import { viewNote } from './view-note';
 
 const failed: string[] = [];
-const plain = (t: string) => t.toLowerCase().replace(/-/g, ' ');
-const found = (typed: string) => GALAXY_NAMES.filter(([, name, others]) => answersTo(plain(typed), name, others, plain)).map(([, name]) => name);
+const found = (typed: string) => GALAXY_NAMES.filter(([, name, others]) => answersTo(typed, name, others)).map(([, name]) => name);
 for (const [typed, want] of [['Large Magellanic', 'Large Magellanic Cloud'], ['Small Magellanic', 'Small Magellanic Cloud'], ['LMC', 'Large Magellanic Cloud'], ['SMC', 'Small Magellanic Cloud'], ['Large Magellanic Cloud', 'Large Magellanic Cloud'],
   ['Andromeda galaxy', 'Andromeda'], ['Messier 31', 'Andromeda'], ['M31', 'Andromeda'], ['NGC 224', 'Andromeda'], ['Triangulum galaxy', 'Triangulum'], ['Messier 33', 'Triangulum'], ['M33', 'Triangulum']]) {
   if (!found(typed).includes(want)) failed.push(`"${typed}" does not find ${want}`);
@@ -14,6 +18,38 @@ if (found('Magellanic').length !== 2) failed.push('"Magellanic" should find both
 const note = viewNote('A storm wider than the Earth', 'Simulated cloud detail and haze');
 if (!note.includes('storm') || !note.includes('Simulated cloud detail')) failed.push(`a view hides what is drawn: ${note}`);
 if (viewNote('Under the rings', undefined) !== 'Under the rings') failed.push('a view with nothing drawn says more than its own line');
+
+// Enter on any place's exact name goes to that place. The lists are the ones Go to is made from.
+{
+  const stars = JSON.parse(readFileSync('public/data/deep/stars-meta.json', 'utf8')).stars as [number, string, string, number, number, string][];
+  // in the order Go to offers them: the other names, the fixed places, every world, then the stars
+  const all: [string, string, string?][] = [...ALIASES, ...PLACES.flatMap(([, ps]) => ps), ...allBodies.filter((b) => b.id && b.name).map((b): [string, string] => [b.id, b.name]),
+    ...stars.filter((r) => r[1] || r[2] || r[4]).map((r): [string, string] => [`star:${r[0]}`, r[1] || r[2]?.replace(/-\d+(?= )/, '') || `HD ${r[4]}`])].filter((e) => !(e[0].startsWith('star:') && e[1] === 'Proxima Centauri')) as [string, string, string?][];
+  const enter = (q: string) => all.filter(([, n, hay]) => answersTo(q, n, hay)).map((e) => ({ e, near: nearness(q, e[1], e[0].startsWith('star:') ? undefined : e[2]) })).sort((a, b) => a.near - b.near)[0]?.e;
+  // two places of one name: the first offered answers, and the pairs are listed here so a new one is noticed
+  const shared = new Map<string, Set<string>>();
+  for (const [id, name] of all) { const k = plain(name).replace(/^the /, ''); shared.set(k, (shared.get(k) ?? new Set()).add(id)); }
+  for (const [id, name] of all) {
+    const got = enter(name), same = shared.get(plain(name).replace(/^the /, ''))!;
+    if (!got || (got[0] !== id && !same.has(got[0]))) failed.push(`Enter on "${name}" goes to ${got?.[1]} (${got?.[0]}), not ${id}`);
+  }
+  console.log('Shared names:', [...shared].filter(([, ids]) => ids.size > 1).map(([n, ids]) => `${n}: ${[...ids].join(' ')}`).join('; '));
+  for (const [typed, want] of [['Sun', 'sun'], ['Moon', 'moon'], ['TRAPPIST-1e', 'sys:trappist-1.e'], ['trappist 1 e', 'sys:trappist-1.e'], ['PSR B1257+12', 'sys:psr-b1257-12'], ['M32', 'galaxy:M32'], ['Messier 110', 'galaxy:NGC 205'], ['Carina dwarf', 'galaxy:Carina'], ['Sagittarius A*', 'milky-way']]) {
+    if (enter(typed)?.[0] !== want) failed.push(`Enter on "${typed}" goes to ${enter(typed)?.[0]}, not ${want}`);
+  }
+  // every galaxy offered is one the view holds, under that name (a wrong one arrives nowhere: the reader is left at the Sun)
+  const held = new Set((JSON.parse(readFileSync('public/data/deep/local-group.json', 'utf8')).galaxies as { name: string }[]).map((g) => `galaxy:${g.name}`));
+  for (const [id] of GALAXY_NAMES) if (!held.has(id)) failed.push(`${id} is not in the galaxies' data`);
+  for (const d of DEEP_SKY) if (d.go?.startsWith('galaxy:') && !held.has(d.go)) failed.push(`${d.id} links to ${d.go}, which is not there`);
+  for (const typed of ['M87', 'Crab', 'Crab Nebula', 'Hubble', 'Olympus Mons', 'Sombrero', 'M1', 'Kepler-452']) {
+    const exact = all.some(([, n, hay]) => nearness(typed, n, hay) < 3 && answersTo(typed, n, hay) && nearness(typed, n, hay) < 2);
+    if (exact || !notDrawn(typed, missingPlaces, false)) failed.push(`"${typed}" should be said to be not in the view`);
+  }
+  for (const [names] of missingPlaces) for (const n of names) {
+    const hit = all.find(([, shown, hay]) => nearness(n, shown, hay) < 2);
+    if (hit) failed.push(`"${n}" is listed as not drawn, yet Go to has ${hit[1]} (${hit[0]})`);
+  }
+}
 
 if (failed.length) { console.error(failed.join('\n')); process.exit(1); }
 console.log('Names and view notes OK.');

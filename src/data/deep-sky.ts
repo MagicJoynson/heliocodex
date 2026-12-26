@@ -31,6 +31,8 @@ export interface DeepSky {
   photo2?: { src: string; width: number; height: number; alt: string; caption: string; beside?: string };
   /** the id /explore?go= takes, where the 3D view can place it */
   go?: string;
+  /** what the link there says, where "In 3D" would promise more than the view shows */
+  goLabel?: string;
   /** the Atlas entry, where there is one */
   atlas?: string;
   lessons: string[];
@@ -95,7 +97,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.',
       caption: '<b data-k="photograph">A photograph in colours built from filters, some infrared.</b> Part of the Hubble mosaic of Andromeda, cropped and cut down in size. Credit: NASA, ESA, B. Williams (University of Washington), CC BY 4.0.',
     },
-    go: 'local-group',
+    go: 'galaxy:Andromeda',
     atlas: '/atlas#mark-andromeda',
     lessons: ['how-it-all-ends', 'how-galaxies-form-and-change', 'kinds-of-galaxy'],
     sources: [
@@ -351,7 +353,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A small bright ring like a string of pearls, with two fainter, larger loops round it, among scattered stars.',
       caption: '<b data-k="photograph">A photograph of one small part.</b> What is left of Supernova 1987A, by the Hubble Space Telescope. Credit: ESA/Hubble &amp; NASA, CC BY 4.0.',
     },
-    go: 'local-group',
+    go: 'galaxy:LMC',
     atlas: '/atlas#mark-large-magellanic-cloud',
     lessons: ['supernovae', 'kinds-of-galaxy'],
     sources: [
@@ -556,7 +558,7 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A wide field of countless stars, with curving arms of blue stars and pink glowing clouds crossing dark dust lanes.',
       caption: '<b data-k="photograph">A photograph of the central part of the galaxy.</b> A Hubble mosaic of the Triangulum Galaxy, cut down in size. Credit: NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington), CC BY 4.0.',
     },
-    go: 'local-group',
+    go: 'galaxy:Triangulum',
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
       { label: 'ESO, eso1424: Triangulum galaxy snapped by VST', url: 'https://www.eso.org/public/news/eso1424/' },
@@ -665,6 +667,7 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'small-magellanic-cloud',
     name: 'The Small Magellanic Cloud',
+    go: 'galaxy:SMC',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Small Magellanic Cloud is a dwarf galaxy about 200,000 light years away in the constellation Tucana, the smaller twin of the Large Magellanic Cloud.',
     lead: 'A dwarf galaxy and the smaller twin of the Large Magellanic Cloud, among the closest galaxies to the Milky Way.',
@@ -4958,6 +4961,7 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'messier-45',
     name: 'The Pleiades',
+    go: 'pleiades',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
     lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
@@ -5255,6 +5259,8 @@ export const DEEP_SKY: DeepSky[] = [
   {
     id: 'sagittarius-a-star',
     name: 'Sagittarius A*',
+    go: 'milky-way',
+    goLabel: 'See where it lies in the galaxy',
     kind: 'Supermassive black hole',
     summary: 'Sagittarius A* is the black hole at the centre of the Milky Way, about 27,000 light years away and about four million times the mass of the Sun, in the direction of the constellation Sagittarius.',
     lead: 'The black hole at the middle of our own galaxy, seen as a dark shadow inside a ring of glowing gas.',

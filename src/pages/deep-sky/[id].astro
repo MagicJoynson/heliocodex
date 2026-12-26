@@ -64,7 +64,7 @@ const line = ways?.sky.line ?? '', first = opens?.over ? `Where to look: ${/^(In
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title) })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown' }] : [])];
-const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
+const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, goLabel: d.goLabel, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3;
 // From a tablet's width up a picture stands beside the words: a cluster's on the right, with its map on the left of "How to see it"; a galaxy's or a nebula's the other way about.
 const cluster = /cluster/i.test(d.kind), galaxy = /galaxy/i.test(d.kind);

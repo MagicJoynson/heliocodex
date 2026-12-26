@@ -120,7 +120,7 @@ export const SCOPES: Scope[] = [
         'NASA’s Webb page lists it as an active mission, and its news items include a story on 23 November 2026 about the dust from the supernova remnant Cassiopeia A. NASA’s fact sheet, updated 20 November 2026, gives a mission duration of 5 to 10 years. A NASA FAQ last updated in August 2024 says Webb carries enough propellant for more than 20 years of science.',
       ] },
     ],
-    more: [['Telescopes in space (lesson)', '/learn/telescopes-in-space'], ['The whole spectrum (lesson)', '/learn/the-whole-spectrum']],
+    more: [['See it in 3D, as we draw it', '/explore?go=craft:webb'], ['Telescopes in space (lesson)', '/learn/telescopes-in-space'], ['The whole spectrum (lesson)', '/learn/the-whole-spectrum']],
     sources: [
       { label: 'ESA/Webb, the protostar in L1527', url: 'https://esawebb.org/news/weic2219/' },
       { label: 'NASA, Webb', url: 'https://science.nasa.gov/mission/webb/' },

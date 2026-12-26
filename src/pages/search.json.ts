@@ -91,8 +91,8 @@ export const GET: APIRoute = async () => {
     out.push([title, 'Atlas landmark', `/atlas#mark-${l.id}`, ALSO[l.id]]);
   }
   // The galaxies the 3D view shows in the Local Group. Their entries are the glossary's or the Atlas's; each also flies there.
-  const LOCAL_GROUP = new Set(['andromeda galaxy', 'triangulum galaxy', 'large magellanic cloud', 'small magellanic cloud', 'magellanic clouds']);
-  for (const e of out) if (!e[5] && LOCAL_GROUP.has(e[0].toLowerCase())) e[5] = 'local-group';
+  const LOCAL_GROUP: Record<string, string> = { 'andromeda galaxy': 'galaxy:Andromeda', 'triangulum galaxy': 'galaxy:Triangulum', 'large magellanic cloud': 'galaxy:LMC', 'small magellanic cloud': 'galaxy:SMC', 'magellanic clouds': 'local-group' };
+  for (const e of out) if (!e[5]) e[5] = LOCAL_GROUP[e[0].toLowerCase()];
   // Trailing empty fields are left off, so most entries stay three or four items long.
   const trim = (e: E) => { const a: (string | undefined)[] = [e[0], e[1], e[2], e[3] ?? '', e[4] ?? '', e[5] ?? '', e[6] ?? '']; while (a.length > 3 && !a[a.length - 1]) a.pop(); return a; };
   return new Response(JSON.stringify(out.map(trim)), { headers: { 'content-type': 'application/json' } });

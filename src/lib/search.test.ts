@@ -59,7 +59,7 @@ test('kind labels: a black hole and a star cloud are not nebulae', () => {
 test('"sun" puts the Sun first, not a galaxy whose name starts with it', () => assert.equal(top('sun', 1)[0], 'Sun'));
 test('the 3D link of a glossary term is named for the place it flies to', () => {
   const g = all.find((e) => e[1] === 'Glossary' && e[0] === 'Andromeda Galaxy' && e[5]);
-  if (g) assert.equal(extras(all, g).goName, 'the Local Group');
+  if (g) { assert.equal(extras(all, g).go, '/explore?go=galaxy%3AAndromeda'); assert.equal(extras(all, g).goName, 'Andromeda Galaxy'); }
 });
 test('a small fact is found by its own words, and does not crowd out the world it is about', () => {
   assert.equal(rank(all, 'rugby ball', 8)[0]?.[2], '/learn/facts#haumea-spin');
