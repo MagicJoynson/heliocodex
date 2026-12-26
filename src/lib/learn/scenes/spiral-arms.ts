@@ -8,7 +8,7 @@ import { type Step, NONE } from '../steps';
 import { TAU, photoScene, dot } from '../kit';
 
 const backdrop = stars(90, 307);
-const M51 = 'the Whirlpool Galaxy, M51, 31 million light years away, by the Hubble Space Telescope in January 2005. The colour is built from pictures taken through separate filters. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.';
+const M51 = 'the Whirlpool Galaxy, M51, about 28 million light years away, by the Hubble Space Telescope in January 2005. The colour is built from pictures taken through separate filters. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0.';
 
 export const lens = photoScene({ src: '/img/learn/whirlpool-m51-hubble.jpg', caption: `A real photograph: ${M51}`, say: ['', ''], hero: true, cover: true, zoom: [1, 1.1], focus: [0.42, 0.5] });
 

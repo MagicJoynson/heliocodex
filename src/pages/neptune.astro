@@ -3,6 +3,7 @@ import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import FallPicture from '../components/FallPicture.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource-variable/big-shoulders-display/wght';
@@ -51,20 +52,25 @@ const rows: [string, string][] = [
     </div>
   </section>
 
-  <section class="beat" data-p="0.4">
+  <section class="beat wide" data-p="0.4">
     <div class="copy">
       <h2>Wind on almost no sunlight</h2>
       <p>Neptune gets about a 900th of the sunlight we do, yet its winds are the fastest measured on any planet, up to about 2,000 km/h. That is quicker than sound travels through air on Earth.</p>
       <p>Part of the answer is heat from inside. Neptune gives off more than twice as much energy as it takes in from the Sun, left over from when it formed. With so little friction near the top of the atmosphere, once the wind gets going not much slows it down.</p>
     </div>
+    <FallPicture id="neptune-wind" />
   </section>
 
-  <section class="beat deep" data-p="0.7">
+  <section class="beat wide deep" data-p="0.7">
     <div class="copy">
       <h2>Clouds with shadows</h2>
       <p>It is late afternoon at 29° north, and the Sun is a single hard point low in the west-south-west. The white streaks are methane ice, high above the main cloud deck. With the light coming in so low, each one lays a dark shadow across the deck beside it. Voyager 2 saw exactly this, two hours before its closest pass.</p>
       <p>It is only a little bluer than Uranus, both of them a pale greenish blue, with a thinner layer of haze in the way. Somewhere above it is Triton, the largest moon, which goes round Neptune the wrong way, against the planet’s spin. That almost certainly means it was caught from somewhere further out rather than formed here.</p>
     </div>
+    <figure class="plate">
+      <img src="/img/neptune/cirrus-relief.jpg" width="682" height="596" alt="Close view of Neptune's limb: a blue cloud deck with long white streaks of cloud, each with a dark shadow line beside it." loading="lazy" />
+      <figcaption><b data-k="photograph">A photograph.</b> Streaks of high cloud at 29° north, each with its shadow on the deck below. The Sun is to the lower left. Voyager 2, 25 August 1989. The blue is stronger than the eye would see. Image: NASA/JPL.</figcaption>
+    </figure>
   </section>
 
   <section class="beat wide deep" data-p="0.86">
@@ -83,10 +89,7 @@ const rows: [string, string][] = [
       <h2>Closest of all</h2>
       <p>On 25 August 1989 Voyager 2 passed about 4,950 km above Neptune’s north pole, the nearest it came to anything in its whole journey. Twelve years after launch it was still on time to within minutes. This was the last planet on its route, and nothing has been back to Neptune since.</p>
     </div>
-    <figure class="plate">
-      <img src="/img/neptune/cirrus-relief.jpg" width="682" height="596" alt="Close view of Neptune's limb: a blue cloud deck with long white streaks of cloud, each with a dark shadow line beside it." loading="lazy" />
-      <figcaption><b data-k="photograph">A photograph.</b> Streaks of high cloud at 29° north, each with its shadow on the deck below. The Sun is to the lower left. Voyager 2, 25 August 1989. The blue is stronger than the eye would see. Image: NASA/JPL.</figcaption>
-    </figure>
+    <FallPicture id="neptune-crescents" />
   </section>
 
   <section class="beat last deep" data-p="1">

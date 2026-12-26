@@ -42,7 +42,7 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
 <script is:inline src="/back-to-top.js" defer></script>
 
 <style>
-.site-footer { border-top: 1px solid rgba(236,231,220,.12); padding: 40px var(--edge) 32px; color: #a8a296; background: #08080a; font: 300 1rem/1.55 'Spectral', 'Spectral Fallback', Georgia, serif; }
+.site-footer { border-top: 1px solid rgba(236,231,220,.12); padding: 40px var(--edge, 0px) 32px; color: #a8a296; background: #08080a; font: 300 1rem/1.55 'Spectral', 'Spectral Fallback', Georgia, serif; }
 .foot-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 1.6rem 4rem; }
 .foot-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem 2rem; }
 .foot-mark { font: 400 1.5rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; text-decoration: none; }
@@ -66,19 +66,19 @@ const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'pac
 .foot-small { margin: 1.8rem 0 0; max-width: 46rem; padding-top: 1.2rem; border-top: 1px solid rgba(236,231,220,.12); font-size: .9375rem; max-width: 46rem !important; }
 .foot-small a { color: inherit; }
 @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr; } }
-/* a phone: name and address on one line, the links in two close columns, and the switch beside the way back up */
+/* a phone: name and address on one line, the links run on like words, and the switch stands beside the way back up */
 @media (max-width: 560px) {
-  .site-footer { display: grid; grid-template-columns: 1fr auto; padding-block: 22px 18px; }
+  .site-footer { display: grid; grid-template-columns: 1fr auto; padding-block: 14px 14px; }
   .foot-grid, .foot-small { grid-column: 1 / -1; }
   .foot-grid { gap: .5rem; }
   .foot-brand { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1rem; }
-  .foot-brand p { order: 1; margin: .2rem 0 0; font-size: .9375rem; line-height: 1.4; }
+  .foot-brand p { display: none; }
   .foot-brand .foot-mail { margin: 0; }
   .foot-h { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .foot-links { gap: 6px 1.2rem !important; }
+  .foot-links { display: flex; flex-wrap: wrap; gap: 0 1.15rem !important; }
   .foot-links a { min-height: 32px !important; }
-  .foot-motion, .foot-top { margin: .3rem 0 0; }
-  .foot-small { margin-top: .5rem; padding-top: .7rem; font-size: .8125rem !important; line-height: 1.42 !important; }
+  .foot-motion, .foot-top { margin: 0; }
+  .foot-small { margin-top: 0; padding-top: .6rem; font-size: .8125rem !important; line-height: 1.42 !important; }
 }
   .site-footer { position: relative; z-index: 5; }
 </style>

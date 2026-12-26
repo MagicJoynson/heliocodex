@@ -1,0 +1,58 @@
+---
+// A part of an object's page told beside a close view cut from its photograph. `marks` puts names on the picture itself,
+// for a passage that walks the reader across it: then the picture takes the whole width and the words follow it.
+import '../styles/picture-view.css';
+import type { CloseView } from '../data/deep-sky';
+interface Props { title?: string; id?: string; paras: string[]; view: CloseView }
+const { title, id, paras, view: v } = Astro.props;
+---
+<section class:list={['row', 'wide', 'look', { 'look-across': v.marks }]} id={id}>
+  <figure>
+    <div class="look-pic">
+      <img src={v.src} alt={v.alt} width={v.width} height={v.height} loading="lazy" data-steps={v.marks ? '800 1280' : '800'} sizes={v.marks ? '(max-width: 760px) 180vw, 100vw' : '(max-width: 960px) 100vw, 60vw'} />
+      {v.marks?.map(([x, y, t]) => <span class="look-mark" style={`--x:${x};--y:${y}`}>{t}</span>)}
+    </div>
+    <figcaption><Fragment set:html={v.caption} /> <a class="pic-open" href={v.src} data-picture data-w={v.width} data-h={v.height}>See this close view full screen</a></figcaption>
+  </figure>
+  <div class="look-words">
+    {title && <h2>{title}</h2>}
+    {paras.map((t) => <p>{t}</p>)}
+  </div>
+</section>
+
+<style>
+  .look { display: grid; gap: 1.4rem clamp(2rem, 4vw, 4rem); }
+  .look figure { margin: 0; min-width: 0; }
+  .look-pic { position: relative; overflow: hidden; }
+  .look-pic img { display: block; width: 100%; height: auto; }
+  .look figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 62rem !important; }
+  .look figcaption .pic-open { display: flex; }
+  .look-words h2 { margin: 0 0 .8rem; }
+  .look-words p { font-size: var(--fs-body); line-height: 1.65; max-width: var(--measure); margin: 0 0 1rem; }
+  .look-across .look-pic { margin-inline: calc(50% - 50vw); }
+  .look-across .look-pic img { max-height: calc(100svh - 8rem); object-fit: cover; }
+  .look-across .look-words { order: -1; }
+  .look-across .look-words p { font-size: clamp(1.2rem, 1.1rem + .5vw, 1.5rem); line-height: 1.5; max-width: 46rem; margin: 0; }
+  /* a ring on the place, and its name under it; --cut is how much of the picture's width a narrow screen leaves out */
+  .look-mark { --cut: 1; position: absolute; left: calc(50% + (var(--x) - 50) * var(--cut) * 1%); top: calc(var(--y) * 1%); translate: -50% -.7rem; padding-top: 1.7rem; font: 500 1.375rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: #fff; white-space: nowrap; }
+  .look-mark::before { content: ''; position: absolute; top: 0; left: 50%; width: 1.4rem; height: 1.4rem; translate: -50% 0; box-sizing: border-box; border: 2px solid #fff; border-radius: 50%; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 0 1px rgba(0, 0, 0, .6); }
+  .look-mark::after { content: ''; position: absolute; inset: 1rem -1.4rem -.7rem; z-index: -1; background: radial-gradient(closest-side, rgba(0, 0, 0, .62), rgba(0, 0, 0, .42) 60%, transparent); }
+  .look-mark { isolation: isolate; text-shadow: 0 0 3px #000, 0 0 6px #000, 0 0 10px #000, 0 0 16px #000; }
+  @media (min-width: 60.0625em) {
+    .look:not(.look-across) { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+    .look:not(.look-across) .look-words { align-self: center; }
+  }
+  @media (max-width: 60em) { .look:not(.look-across) .look-words { order: -1; } .look:not(.look-across) .look-pic { margin-inline: calc(50% - 50vw); } }
+  @media (max-width: 47.5em) {
+    .look-across .look-pic { aspect-ratio: 7 / 6; }
+    .look-across .look-pic img { height: 100%; }
+    .look-mark { --cut: 1.8; font-size: 1.0625rem; }
+  }
+  @media print {
+    .look-pic { width: 14cm; margin-inline: 0 !important; aspect-ratio: auto !important; }
+    .look-pic img { height: auto !important; }
+    .look-mark { --cut: 1; font-size: 9pt !important; padding-top: .9rem; translate: -50% -.35rem; color: #fff !important; background: none !important; text-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .look-mark::before { width: .7rem; height: .7rem; border-width: 1px; }
+    .look figcaption .pic-open { display: none; }
+  }
+</style>

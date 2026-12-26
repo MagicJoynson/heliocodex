@@ -31,5 +31,6 @@
 .rec-now:empty { display: none; }
 
 /* a real picture of the star: it fills its column, is never drawn wider than its own pixels, and leads on a phone */
+.prose .star-photo { margin: 1.4rem 0 1.6rem; }
 .star .rec-pic.star-photo img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; max-height: none; }
 @media (max-width: 760px) { .star .rec-top > .rec-pic.star-photo { order: -1; } }

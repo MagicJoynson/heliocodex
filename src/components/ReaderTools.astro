@@ -11,18 +11,18 @@ const lesson = lessonOf(path);
 <section class:list={['reader-tools', variant === 'top' && 'rt-top']} aria-label="This page" data-title={title} data-url={url} data-path={path.replace(/(.)\/$/, '$1')} data-lesson={lesson ?? undefined}>
   <div class="rt-row">
     <div class="rt-group" aria-label="Keep">
-      <button type="button" class="rt-btn" data-save data-long={variant === 'top' ? 'Saved: remove' : undefined} hidden>{variant === 'top' ? 'Save' : 'Save this page'}</button>
+      <button type="button" class="rt-btn" data-save data-long={variant === 'top' ? 'Saved: remove' : undefined} hidden>{variant === 'top' ? 'Save' : <Fragment>Save<span class="rt-rest"> this page</span></Fragment>}</button>
       {lesson && <button type="button" class="rt-btn" data-read data-long={variant === 'top' ? 'Marked as read: undo' : undefined} hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
     </div>
     <div class="rt-group" aria-label="Share and report">
-      <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : 'Share this page'}</button>
-      <button type="button" class="rt-btn" data-print hidden>{lesson ? (variant === 'top' ? 'Print this level' : 'Print this level or save as PDF') : (variant === 'top' ? 'Print' : 'Print or save as PDF')}</button>
+      <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : <Fragment>Share<span class="rt-rest"> this page</span></Fragment>}</button>
+      <button type="button" class="rt-btn" data-print hidden>{lesson ? (variant === 'top' ? 'Print this level' : <Fragment>Print<span class="rt-rest"> this level or save as PDF</span></Fragment>) : (variant === 'top' ? 'Print' : <Fragment>Print<span class="rt-rest"> or save as PDF</span></Fragment>)}</button>
       <a class="rt-btn" href={mistakeLink(title, url)}>Report a mistake</a>
     </div>
   </div>
   <p class="rt-say" role="status" aria-live="polite" data-rt-say></p>
   <p class="rt-note rt-keep" data-rt-keep hidden>Saved pages and read lessons are kept in this browser. We keep no copy of them. See <a href="/saved">Saved and read</a>.</p>
-  {variant === 'foot' && <p class="rt-note">Spotted something wrong? The link opens an email to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a> with this page filled in. Please leave out names, ages and schools.</p>}
+  {variant === 'foot' && <p class="rt-note">“Report a mistake” opens an email to <a href="mailto:support@fallinghippo.com">support@fallinghippo.com</a> with this page filled in. Please leave out names, ages and schools.</p>}
 </section>
 
 <style>
@@ -48,6 +48,17 @@ const lesson = lessonOf(path);
 .rt-top .rt-btn[hidden] { display: inline-flex; visibility: hidden; }
 .rt-top .rt-btn[data-long] { flex-direction: column; justify-content: center; }
 .rt-top .rt-btn[data-long]::after { content: attr(data-long) / ''; height: 0; overflow: hidden; visibility: hidden; }
+/* a button lays its words out as flex items, which would drop the space between them */
+.reader-tools :global(.rt-rest) { white-space: pre; }
+/* at the foot of a page: one quiet row of plain links, no boxes */
+.reader-tools:not(.rt-top) { padding-block: 14px 16px; }
+.reader-tools:not(.rt-top) :is(.rt-row, .rt-group) { gap: 0 1.6rem; }
+.reader-tools:not(.rt-top) .rt-btn { border: 0; padding: 0; text-decoration: underline; text-decoration-color: rgba(233,196,138,.5); text-decoration-thickness: 1px; text-underline-offset: .25em; }
+.reader-tools:not(.rt-top) .rt-note { margin-top: .2rem; }
+@media (max-width: 47.5em) {
+  .reader-tools:not(.rt-top) :is(.rt-row, .rt-group) { gap: 0 1.35rem; }
+  .reader-tools :global(.rt-rest) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
 @media (scripting: none) { .rt-top .rt-btn[hidden] { display: none; } }
 </style>
 
@@ -68,8 +79,8 @@ const lesson = lessonOf(path);
             if ((e as DOMException)?.name === 'AbortError') return; // the reader closed the menu
           }
         }
-        const words = share.textContent;
-        const said = (t: string) => { note(t); if (!box.contains(share)) { share.textContent = t; setTimeout(() => (share.textContent = words), 3500); } };
+        const words = share.innerHTML;
+        const said = (t: string) => { note(t); if (!box.contains(share)) { share.textContent = t; setTimeout(() => (share.innerHTML = words), 3500); } };
         try { await navigator.clipboard.writeText(url); said('Link copied'); } catch (e) { note('Could not copy. The address is ' + url); }
       });
     }
@@ -83,7 +94,7 @@ const lesson = lessonOf(path);
     const show = () => {
       const k = load();
       const saved = isSaved(k, path);
-      save.textContent = top ? (saved ? 'Saved: remove' : 'Save') : (saved ? 'Saved: remove' : 'Save this page'); save.setAttribute('aria-pressed', String(saved));
+      if (saved || top) save.textContent = saved ? 'Saved: remove' : 'Save'; else save.innerHTML = 'Save<span class="rt-rest"> this page</span>'; save.setAttribute('aria-pressed', String(saved));
       if (lesson) for (const read of reads) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top && box.contains(read) ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
       // at the top of a lesson the note appears only when the reader presses a button, so that nothing moves on arrival
       if (!top || pressed) keep.hidden = !(saved || (lesson && isRead(k, lesson)));

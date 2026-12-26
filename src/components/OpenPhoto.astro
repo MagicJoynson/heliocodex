@@ -3,6 +3,7 @@
 // then the caption and credit straight under it. The picture opens full screen (src/lib/picture-view.ts).
 import { bylineHtml } from '../lib/byline';
 import type { OpenPhoto } from '../data/open-photos';
+import SKIES from '../data/star-skies.json';
 import '../styles/crumbs.css';
 import '../styles/open-photo.css';
 import '../styles/picture-view.css';
@@ -11,7 +12,11 @@ interface Props { id: string; photo: OpenPhoto; crumbs?: [string, string][]; nam
 const { id, photo: p, crumbs, name, kind, kindHref, lead, bar } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
-const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>`;
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
+type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; mid?: boolean };
+// names over a photograph stand under their stars, with no lines
+const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
+const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
 ---
 <header class:list={['op', { 'op-section': !bar }]}>
   <figure class="op-fig">
@@ -20,6 +25,13 @@ const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="o
         <source media="(max-width: 760px)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
+      {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (
+        <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? 'xMidYMid slice' : 'xMidYMin meet'} aria-hidden="true" focusable="false">
+          {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} /></>}
+          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{name}</text>
+          {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
+        </svg>
+      ); })}
       <div class="op-words">
         {crumbs && <nav class="crumbs" aria-label="Breadcrumb"><ol>
           {crumbs.map(([t, h]) => <li><a href={h}>{t}</a><span class="sep" aria-hidden="true">/</span></li>)}
@@ -29,7 +41,7 @@ const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${p.caption} <span class="o
         {kind && <p class="op-kind">{kindHref ? <a href={kindHref}>{kind}</a> : kind}</p>}
       </div>
     </div>
-    <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')}>See it full screen</a>
+    <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')} data-tall={sky ? tall : undefined}>See it full screen</a>
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
     {lead && <p class="rec-lead op-lead">{lead}</p>}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}

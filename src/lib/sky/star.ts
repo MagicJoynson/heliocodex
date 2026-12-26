@@ -10,6 +10,7 @@ import { STAR_STORIES } from '../../data/star-stories';
 import { temperature } from './temperature';
 import { STAR_VARIABLES, rangeSight } from '../../data/star-variables';
 import { STAR_PHOTOS } from '../../data/star-photos';
+import { STAR_OPENINGS } from '../../data/open-photos';
 // angular sizes (milliarcseconds) for named stars, by HD number: 'm' measured, from the JMMC Measured Diameters
 // Catalogue (the paper given); 'e' estimated from the star's colours in the JMMC Stellar Diameters Catalogue v2
 const SIZE = SIZES as unknown as Record<string, [number, 'm' | 'e', string]>;
@@ -205,7 +206,7 @@ export function surfaceTemperature(star: Star) {
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
-export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string } {
+export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string; top: { kind: string; lead?: string; crumbs: [string, string][]; bar: string } } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = fmtLy(ly);
@@ -297,19 +298,25 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
     ...(spect ? [{ key: 'type', label: 'Spectral type', value: esc(spect), note: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}.` : undefined } as Cell] : []),
   ];
   const crumbs: [string, string][] = [['Tonight’s sky', '/sky'], ['Stars', '/stars'], ...(star.constellation ? [[star.constellation, `/stars/in/${slugOf(star.constellation)}`] as [string, string]] : [])];
+  // a famous star opens on a picture across the window (src/components/OpenPhoto.astro), which takes the name, the first words and the bar
+  const opens = !!STAR_OPENINGS[star.slug], photoLead = photoFace && !opens;
+  const top = {
+    crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
+    bar: barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}` : null, lessonsAt: '#lessons' }, star.name),
+  };
   const html = [
-    head({ crumbs, name: star.name, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined }),
+    opens ? '' : head({ crumbs, name: star.name, kind: top.kind, lead: top.lead }),
     // the atlas draws every star the eye can see, and every one within 20 light years (6.13 parsecs)
-    barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}` : null, lessonsAt: '#lessons' }, star.name),
+    opens ? '' : top.bar,
     byEye ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top" id="data">
-      ${photoFace || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
+      ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${sheet(cells)}</div>
     </section>`,
     '<!--rail-->',
     // where a picture takes the top of the page, the drawing of the star beside the Sun comes here instead
-    photo && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
-    story ? row('Its story', `<span id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
+    photoLead && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
+    story ? row('Its story', `<span id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${opens ? photoFace : ''}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
     row('About these numbers', `<p>${lyText} light years means the light you see from ${it} tonight set off about ${lyText} years ago. Everything we know about it is that much out of date.${doubt ? ` ${doubt}` : ''}</p>
       <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.</p>
       ${measuredT ? `<p>The temperature is a published measurement, not worked out from colour: see <a href="${measuredT.url}" rel="noopener">${esc(measuredT.by)}</a>.</p>` : byType ? `<p>The temperature is read from its spectral type, ${spect}, with a standard table of how hot stars of each type are. It is a guide and could be out by a tenth or so.${reddened ? ` Its colour alone would suggest only about ${nf(Number(kelvin.toPrecision(2)))} K, because dust between us and the star reddens its light.` : ''}</p>` : hasColour ? `<p>The temperature is worked out from its colour, so it is a guide and not a measurement. ${star.bv < -0.05 ? 'For stars this blue, colour is a poor thermometer, and the true figure can be far higher.' : 'It could be out by a few hundred degrees.'} Hotter stars are bluer and cooler stars are redder, the same way a poker in a fire goes from red to white.</p>` : ''}
@@ -328,5 +335,5 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const where = star.constellation && !star.name.endsWith(star.constellation) ? ` in ${star.constellation}` : '';
   // the site name is added after this, so leave room for it; where it will not fit, say less about where the star is
   const title = `${star.name}: ${what}${where}`.length > 60 ? `${star.name}: ${what}` : `${star.name}: ${what}${where}`;
-  return { html, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye, widthKm: suns * SUN_WIDTH_KM, widthMeasured: ang?.[1] === 'm', ly, lyText };
+  return { html, top, title, description: `${lead.replace(/<[^>]+>/g, '').replace(/&#(\d+);/g, (_, c) => String.fromCharCode(Number(c)))} It is ${lyText} light years away.`, rgb, byEye, widthKm: suns * SUN_WIDTH_KM, widthMeasured: ang?.[1] === 'm', ly, lyText };
 }
