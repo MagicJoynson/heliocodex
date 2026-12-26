@@ -334,8 +334,6 @@ test('sky map: names of crowded planets keep off each other, each other’s ring
   }
   if (named < 400 * 6 * 0.97) throw new Error(`only ${named} of 2,400 names were placed`);
 });
-console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
-if (failed.length) throw new Error(`${failed.length} sky tests failed`);
 
 test('Stars page: it opens on a dark sky', () => {
   const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
@@ -349,3 +347,5 @@ test('Stars page: it opens on a dark sky', () => {
   must(evening(new Date(2027, 5, 21, 13), 57, lon).kind === 'darkest', 'no properly dark sky in a northern June');
   must(evening(new Date(2027, 5, 21, 13), 70, lon).kind === 'light', 'midnight Sun');
 });
+console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
+if (failed.length) throw new Error(`${failed.length} sky tests failed`);

@@ -21,7 +21,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     </div>
     <div class="tn-item"><div><b data-tn-planets>The planets</b><span data-tn-planets-sub>Which are up tonight is on the sky map</span></div></div>
   </div>
-  <a class="tn-view" href="/sky/week" aria-label="Sky this week" data-tn-view>
+  <a class="tn-view" href="/sky/week" data-tn-view>
     <p class="tn-sight"><b data-tn-sight>Sky this week</b><span data-tn-when></span></p>
     <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
   </a>
@@ -109,16 +109,15 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     io.observe(root);
   }
   async function drawSight(p: ReturnType<typeof herePlace>): Promise<void> {
-    const { chooseSights, view, whenWords, starsIn, WAY_LONG } = await import('../lib/sky/sights');
+    const { chooseSights, view, whenWords, starsIn } = await import('../lib/sky/sights');
     const first = chooseSights(new Date(), p).coming[0];
     const box = root?.querySelector('[data-tn-pic]');
     if (!first?.look || !box) throw new Error('nothing to draw');
-    const when = whenWords(first, p.zone).join(' '), facing = `Facing ${WAY_LONG[Math.round(first.look.az / 45) % 8]}.`;
+    const when = whenWords(first, p.zone).join(' ');
     text('tn-sight', first.title);
     text('tn-when', when);
-    text('tn-cap', facing);
-    root!.querySelector('[data-tn-view]')!.setAttribute('aria-label', `Sky this week. ${first.title}: ${when}. A diagram. ${facing}`);
     const drawing = view(first.e, first.title, first.look, p.lat, p.lon);
+    text('tn-cap', `Facing ${drawing.dataset.facing}.`);
     box.replaceChildren(drawing);
     // the picture says what is next, so the line that did is put away, but only once the picture is whole
     await starsIn.get(drawing)!.then(() => root!.querySelector('[data-tn-next]')?.setAttribute('hidden', ''), () => {});

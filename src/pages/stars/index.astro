@@ -56,6 +56,21 @@ const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 
 import { PLANNED_LESSONS } from '../../data/plan';
 ---
 <Reading title="Meet a star" path="/stars" description={`Find the star whose light is as old as you are, and meet any of ${withPage.length.toLocaleString('en-GB')} stars: how far, how bright, how hot, and where in your sky.`}>
+  {/* above what it styles, so nothing moves as the page loads */}
+  <style is:inline>
+    #map .hr svg .unit { display: none; fill: var(--ink-faint); font: 400 13px var(--r-mono); }
+    /* an upright phone: the whole chart is in sight, drawn one unit to a pixel (see hrchart.ts) */
+    @media (max-width: 600px) {
+      #map .hr-view { display: block; }
+      #map .hr .hr-scale, #map .hr-hint:not([hidden]) { display: none; }
+      #map .hr-scroll { overflow: visible; padding-bottom: 0; }
+      #map .hr-plot { min-width: 0; margin: 0; }
+      #map .hr .tick-y text, #map .hr svg .unit { display: inline; }
+      #map .hr .tick text, #map .hr .axis, #map .hr .name, #map .hr .hov, #map .hr .zone { font-size: 13px !important; }
+      #map .hr .name { stroke-width: 4px !important; }
+      #map .hr .axis { transform: none; }
+    }
+  </style>
   <header class="starhead">
     <div class="starmap" id="starmap">
       <canvas id="starmap-canvas" role="img" aria-label="The whole sky, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
@@ -173,21 +188,6 @@ import { PLANNED_LESSONS } from '../../data/plan';
     </div>
   </section>
 </Reading>
-
-<style is:inline>
-  #map .hr svg .unit { display: none; fill: var(--ink-faint); font: 400 13px var(--r-mono); }
-  /* an upright phone: the whole chart is in sight, drawn one unit to a pixel (see hrchart.ts) */
-  @media (max-width: 600px) {
-    #map .hr-view { display: block; }
-    #map .hr .hr-scale, #map .hr-hint:not([hidden]) { display: none; }
-    #map .hr-scroll { overflow: visible; padding-bottom: 0; }
-    #map .hr-plot { min-width: 0; margin: 0; }
-    #map .hr .tick-y text, #map .hr svg .unit { display: inline; }
-    #map .hr .tick text, #map .hr .axis, #map .hr .name, #map .hr .hov, #map .hr .zone { font-size: 13px !important; }
-    #map .hr .name { stroke-width: 4px !important; }
-    #map .hr .axis { transform: none; }
-  }
-</style>
 
 <style>
   body:has(.starhead) { overflow-x: clip; }
@@ -369,8 +369,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
       const from = kept ? `from ${hereName}, the place you chose on the sky map` : `from ${hereName}, a guess from your device\u2019s clock`;
       const when = showNow ? `The sky now ${from}.`
         : dusk.kind === 'nine' ? `Tonight at ${clock()} ${from}.`
-        : dusk.kind === 'later' ? `Tonight at ${clock()}, when it first gets properly dark, ${from}.`
-        : dusk.kind === 'darkest' ? `It does not get properly dark tonight. This is the darkest time, ${clock()}, ${from}.`
+        : dusk.kind === 'later' ? `Tonight at ${clock()}, when it first gets dark enough to look, ${from}.`
+        : dusk.kind === 'darkest' ? `It does not get dark tonight. This is the darkest time, ${clock()}, ${from}.`
         : `The Sun does not set tonight. This is ${clock()}, when it is lowest, ${from}.`;
       note.textContent = `${when}${kept ? '' : ' Choose your own place on the sky map.'} ${tap} a named star to meet it.`;
       if (swap) swap.textContent = showNow ? `Show tonight at ${clock()}` : 'Show the sky as it is now';

@@ -12,7 +12,7 @@ export const WAY_LONG = ['north', 'north-east', 'east', 'south-east', 'south', '
 const NS = 'http://www.w3.org/2000/svg';
 const svg = (tag: string, attrs: Record<string, string | number>, text?: string) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, String(attrs[k])); if (text !== undefined) e.textContent = text; return e; };
 const list = (a: string[]) => (a.length < 2 ? a[0] ?? '' : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
-const mag = (m: number) => (m < 0 ? `−${Math.abs(m).toFixed(1)}` : m.toFixed(1));
+const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== '0.0' ? `−${t}` : t; };
 
 export type Seen = Extract<NonNullable<ReturnType<typeof bestLook>>, { seen: true }>;
 export interface Sight { e: Ev; title: string; look: Seen | null; night: string; score: number; venus?: boolean }
@@ -98,6 +98,8 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
   const k = Math.min(W / 70, (G - 34) / (high + 4)), squeeze = Math.max(0.35, Math.cos((aim.reduce((t, b) => t + b.alt, 0) / aim.length) * RAD));
   const x = (az: number) => W / 2 + off(az, mid) * squeeze * k, y = (alt: number) => G - alt * k;
   const s = svg('svg', { class: 'skv', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${aim.map((b) => `${'name' in b ? b.name : 'the point they stream from'} ${Math.round(b.alt)} degrees up`).join(', ')}` }) as SVGSVGElement;
+  // the way the drawing faces, for the words under it: a shower is drawn as it first shows, not as it stands at its best
+  s.dataset.facing = WAY_LONG[Math.round((((mid % 360) + 360) % 360) / 45) % 8];
   const defs = svg('defs', {});
   const fade = (id: string, tag: string, attrs: Record<string, string | number>, stops: [number, string, number][]) => {
     const g = svg(tag, { id, ...attrs });
