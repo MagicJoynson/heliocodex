@@ -1718,7 +1718,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const gc = ga ? scale(ga.p, PC) : null;
       // a star: stop on the side facing home, where it shows as a disc of its true size beside the Sun at the same scale
       const size = sp ? lookOf(starAim) : null;
-      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC, dir: () => norm(scale(gc, -1)) } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
+      const P = PLACES[id] ?? (ga && gc ? { centre: () => gc, dist: ga.stand * PC * Math.max(1, 0.56 / camera.aspect), dir: () => norm(scale(gc, -1)) } : undefined) ?? (sp && size ? { centre: () => sp, dist: starStand(size), dir: () => norm(add(norm(scale(sp, -1)), [0, 0.15, 0])) } : undefined);
       const secs = reduced ? 0 : opts?.secs ?? -1;
       if (systems.has(id)) {
         const star = systems.starOf(id)!, isStar = star.id === id;
