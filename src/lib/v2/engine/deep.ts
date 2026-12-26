@@ -1055,8 +1055,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       // seen from further off than its own width the cloud's dots pile onto a few pixels, so they are dimmed as it shrinks:
       // from another star it must never outshine the Sun at its middle
       oortGain.value = smooth(300 / 206_264.806, 3000 / 206_264.806, dS) * Math.min(1, (1.9 / Math.max(dS, 1e-9)) ** 3) * (1 - smooth(1.9, 6, dS)) * (view.quiet ? 0 : 1);
-    // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 300 pc and 3 kpc out
-    const out = smooth(300, 3000, dS);
+    // the model of our galaxy, and the Local Group, take over from the painted Milky Way between 900 pc and 3 kpc out. Not
+    // sooner: its wide soft points are costly to draw from inside, and worlds such as Kepler-90's are within 900 pc
+    const out = smooth(900, 3000, dS);
     // and are put away again where the whole Local Group is no more than a pixel or two: a hundred thousand points were being worked out
     // each frame for one speck. A single point stands for it from there
     const speck = smooth(4e7, 1e8, dS);

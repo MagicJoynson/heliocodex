@@ -1206,7 +1206,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // gradual both ways, and never a flash: about a second to open up, a little less to close again
       darkNow += (want - darkNow) * (1 - Math.exp(-wall / (want > darkNow ? 0.9 : 0.6)));
       sky.starGain.value = 1 + 1.3 * darkNow;
-      sky.glowGain.value = (1 - smooth(300, 3000, fromSunPc)) * (1 + 0.8 * darkNow);
+      sky.glowGain.value = (1 - smooth(900, 3000, fromSunPc)) * (1 + 0.8 * darkNow);
     }
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
