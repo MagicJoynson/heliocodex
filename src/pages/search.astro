@@ -105,7 +105,9 @@ const BROWSE: [string, string, string, string][] = [
     const lead = text(page.querySelector('.rec-lead, .gt-short, .lead'));
     card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
     card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
-    const src = ownImage(page);
+    // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
+    const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
+    const src = cards[url] ?? ownImage(page);
     const pic = card.querySelector<HTMLElement>('.bm-pic');
     if (!pic) return;
     if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;

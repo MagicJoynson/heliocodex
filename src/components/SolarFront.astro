@@ -15,6 +15,7 @@ const P = portraits.filter((p) => p.slug !== 'sun').map((p) => {
 });
 const slack = (98 - edge) / P.length; // the room left over is shared out, so the row reaches the far side of the window
 P.forEach((p, i) => { p.x = +(p.x + slack * (i + .5)).toFixed(2); p.w += slack; });
+const vw = (p: { img: number; ar: number }, u: number) => +(p.img * p.ar * u).toFixed(1);
 const wide = (au: number) => +(4.2 + au * 2.78).toFixed(3), narrow = (au: number) => +(1.5 + au * 2.95).toFixed(2);
 // the two belts, as a scatter of dots that is the same at every build
 let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -44,7 +45,8 @@ const specks = [
       {P.map((p) => (
         <li class={p.id} style={`--x:${p.x};--w:${p.w.toFixed(2)};--d:${p.d.toFixed(3)};--img:${p.img.toFixed(3)};--ar:${p.ar.toFixed(3)}`}>
           <a href={`/${p.id}`}>
-            <span class="wp"><img src={p.src} alt="" width={p.w0} height={p.h0} /></span>
+            {/* to one scale, so Mercury is a few pixels wide: each planet asks for a copy the size it is drawn (--img × --U below) */}
+            <span class="wp"><img src={p.src} data-steps="96 200 480 640" sizes={`(max-width: 600px) ${vw(p, 4.1)}vw, (max-width: 1200px) ${vw(p, 2.6)}vw, ${vw(p, U)}vw`} alt="" width={p.w0} height={p.h0} /></span>
             <span class="wn">{p.name}</span>
             <span class="wa">{say(p.au)} au</span>
           </a>

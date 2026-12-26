@@ -116,6 +116,9 @@ export interface MoonsLayer extends Layer {
   readonly count: number;
 }
 
+/** the radius on screen, in CSS pixels, from which a moon's full map is fetched */
+const FULL_AT = 20;
+
 export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const moons: Entry[] = bodies
     .filter((b) => b.kind === 'moon' && b.parent && b.orbit.type === 'kepler')
@@ -182,22 +185,28 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
   let fineBall: THREE.SphereGeometry | null = null, plain = false;
-  // a map is fetched the first time its moon shows as a disc; until it arrives the ball is plain
-  const mapped = new Map<string, { mat: THREE.MeshBasicNodeMaterial; state: 'idle' | 'loading' | 'done'; tex?: THREE.Texture }>();
+  // a moon's map comes in two goes. A copy a few KB long is fetched the first time it shows as a disc, so that there is
+  // always a surface to see. The full map waits until the disc is FULL_AT pixels in radius, about half the size at which
+  // the small copy looks soft, or until the moon is where you are going: opening on Saturn, its moons are dots
+  const mapped = new Map<string, { mat: THREE.MeshBasicNodeMaterial; state: 'idle' | 'loading' | 'done'; tex?: THREE.Texture; small?: boolean; full?: boolean }>();
+  const wear = (id: string, t: THREE.Texture) => {
+    const e = mapped.get(id)!;
+    t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
+    e.tex?.dispose();
+    e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
+  };
+  function wantSmall(id: string) {
+    const e = mapped.get(id);
+    if (!e || e.small || e.full) return;
+    e.small = true;
+    new THREE.TextureLoader().load(MAPS[id].replace('/moons/', '/moons/tiny/'), (t) => { if (e.full) t.dispose(); else wear(id, t); });
+  }
   function wantMap(id: string) {
     const e = mapped.get(id);
     if (!e || e.state !== 'idle') return;
+    wantSmall(id);
     e.state = 'loading';
-    const loader = new THREE.TextureLoader();
-    let full = false;
-    const wear = (t: THREE.Texture) => {
-      t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
-      e.tex?.dispose();
-      e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
-    };
-    // a copy a few KB long comes first, so that there is always a surface to see; the full map then sharpens it
-    loader.load(MAPS[id].replace('/moons/', '/moons/tiny/'), (t) => { if (full) t.dispose(); else wear(t); });
-    loader.load(MAPS[id], (t) => { full = true; wear(t); e.state = 'done'; }, undefined, () => { e.state = 'done'; });
+    new THREE.TextureLoader().load(MAPS[id], (t) => { e.full = true; wear(id, t); e.state = 'done'; }, undefined, () => { e.state = 'done'; });
   }
   for (const m of moons) {
     if (!m.measured) continue;
@@ -411,7 +420,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
         if (ball.visible) {
           ball.position.set(x, y, z);
           if (mapped.has(m.body.id)) {
-            if (ball !== titan || ground) wantMap(m.body.id);
+            if (ball !== titan || ground) (discPx > FULL_AT ? wantMap : wantSmall)(m.body.id);
             // longitude 0 faces the planet, north is the orbit's pole
             moonFrame(m.body.id, m.orbit, m.parent, timeJd, ball.quaternion);
           }

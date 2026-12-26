@@ -1,4 +1,5 @@
 ---
+import { worlds } from '../lib/journey/worlds';
 import Analytics from '../components/Analytics.astro';
 import '../styles/phone-floor.css';
 import '../styles/print.css';
@@ -107,7 +108,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
     <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, '\\u003c')} />
     <Analytics />
   </head>
-  <body data-world={world}>
+  <body data-world={world} data-still={`${worlds[world as keyof typeof worlds].orbit.startAltRadii} ${worlds[world as keyof typeof worlds].orbit.look.rings ? 1 : 0}`}>
     <a class="skip-to" href="#main">Skip to the content</a>
     <canvas id="journey" aria-hidden="true"></canvas>
     {face && (
@@ -140,6 +141,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
     </aside>
 
     <main id="main" tabindex="-1"><PrintFrom path={`/${world}`} /><slot /></main>
+    <script is:inline src="/globe-still.js"></script>
     <section class="more" aria-labelledby="more-h">
       <div class="more-in">
         <h2 id="more-h">Keep exploring</h2>
@@ -151,8 +153,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         <div class="glance">
           <figure class="g-size">
             <div class="g-discs" aria-hidden="true">
-              {face && <img class="g-me" src={face.src} alt="" style={`--px:${Math.round(discMe / face.disc)}px;--ar:${(face.width / face.height).toFixed(3)}`} loading="lazy" />}
-              {world !== 'earth' && <span class="g-earth" style={`--px:${discEarth}px`}><img src={portraits.find((p) => p.slug === 'earth')!.src} alt="" loading="lazy" /></span>}
+              {face && <img class="g-me" src={face.src} alt="" sizes={`${Math.round((discMe / face.disc) * (face.width / face.height))}px`} style={`--px:${Math.round(discMe / face.disc)}px;--ar:${(face.width / face.height).toFixed(3)}`} loading="lazy" />}
+              {world !== 'earth' && <span class="g-earth" style={`--px:${discEarth}px`}><img src={portraits.find((p) => p.slug === 'earth')!.src} alt="" sizes={`${discEarth}px`} loading="lazy" /></span>}
             </div>
             <figcaption set:html={world === 'earth' ? figcap({ kind: 'photograph', what: 'The Earth.', size: '12,742 km across.', credit: `Credit: ${creditOf('earth')}.` }) : figcap({ kind: 'composite', what: `${title} and the Earth, two pictures side by side.`, size: 'Both at one scale.', credit: `Credit, ${title}: ${creditOf(world)}. Earth: ${creditOf('earth')}.` })} />
           </figure>

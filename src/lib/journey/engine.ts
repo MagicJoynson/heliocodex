@@ -36,6 +36,11 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   // ---- orbit scene --------------------------------------------------------
   const A = new THREE.Scene();
   const camA = new THREE.PerspectiveCamera(38, 1, 0.0005, 600);
+  // the page shows a still of the globe (src/components/GlobeStill.astro) until the maps are in and drawn
+  // (the Sun has no maps at all, so what is watched is whether any are still coming)
+  let drawn = 0, mapsComing = false;
+  THREE.DefaultLoadingManager.onStart = () => { mapsComing = true; };
+  THREE.DefaultLoadingManager.onLoad = () => { mapsComing = false; };
   const stars = createStars();
   A.add(stars.group);
   const planet = createPlanet(o.look, renderer.capabilities.maxTextureSize, !small);
@@ -260,6 +265,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
         }
       }
       renderer.render(A, camA);
+      if (!mapsComing && drawn < 3 && ++drawn === 3) dispatchEvent(new Event('hc-globe'));
     }
     else for (const { tag } of moons) if (tag) tag.style.opacity = '0';
     const hz = p < HANDOVER ? ease(clamp01((p - (HANDOVER - 0.035)) / 0.035)) : 1 - ease(clamp01((p - HANDOVER) / 0.05));
