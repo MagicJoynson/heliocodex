@@ -45,6 +45,11 @@ const BROWSE: [string, string, string, string][] = [
   .search-results .bm-figs dd { margin: 0; font: 300 1.4rem/1.3 var(--r-serif); }
   @media (max-width: 560px) { .search-results .best { grid-template-columns: minmax(0, 1fr); gap: 1rem; } .search-results .best { min-height: 0; } }
   .search-results .best.words { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .search-results .bm-pic svg { width: 100%; height: 100%; }
+  .search-results .bm-pic svg .cm-lines { fill: none; stroke: #cfc6b4; stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .search-results .bm-word { margin: 0; }
+  .search-results .bm-word figcaption { max-width: 11rem; margin-top: .4rem; font: italic 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .search-results .faint summary { min-height: 44px; padding: .8rem 0; box-sizing: border-box; border-bottom: 1px solid var(--rule); font: 400 1.0625rem/1.4 var(--r-serif); cursor: pointer; }
   </style>
 </Base>
 <style>
@@ -83,7 +88,7 @@ const BROWSE: [string, string, string, string][] = [
   .search-results :global(span) { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
 </style>
 <script>
-  import { loadIndex, rank, extras } from '../lib/search';
+  import { loadIndex, rank, extras, sameName } from '../lib/search';
   import { ownImage } from '../lib/page-picture';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const ol = document.querySelector('.search-results')!;
@@ -107,9 +112,22 @@ const BROWSE: [string, string, string, string][] = [
     card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
     const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
-    const src = cards[url] ?? ownImage(page);
     const pic = card.querySelector<HTMLElement>('.bm-pic');
-    if (!pic) return;
+    if (!pic || pic.firstElementChild) return;
+    // a constellation is shown as its own figure, the one drawn on its page, framed on its lines
+    const map = url.startsWith('/stars/in/') ? page.querySelector('.cm-narrow svg') : null;
+    if (map) {
+      pic.innerHTML = map.outerHTML;
+      const svg = pic.querySelector('svg')!, lines = svg.querySelector<SVGPathElement>('.cm-lines');
+      svg.querySelectorAll('a, .cm-leads').forEach((e) => e.remove());
+      const b = lines?.getBBox();
+      if (b && b.width + b.height > 0) {
+        const side = Math.max(b.width, b.height) * 1.16;
+        svg.setAttribute('viewBox', `${b.x + b.width / 2 - side / 2} ${b.y + b.height / 2 - side / 2} ${side} ${side}`);
+      }
+      return;
+    }
+    const src = cards[url] ?? ownImage(page);
     if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
     else {
       // a star has no photograph: it is shown as a light of its own colour
@@ -135,15 +153,26 @@ const BROWSE: [string, string, string, string][] = [
         const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}<span>${esc(h[1])}</span></a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
       };
+      // A word has no picture on its card, except where a real photograph shows the very thing the word names.
+      const SEEN: Record<string, string> = { '/glossary/black-hole': '<figure class="bm-word"><span class="bm-pic"><img src="/img/learn/m87-black-hole-eht.jpg" alt="A blurred orange ring round a dark centre: the black hole in the galaxy M87" decoding="async"></span><figcaption>M87’s black hole. EHT Collaboration, CC BY 4.0</figcaption></figure>' };
       // The first answer gets a card: its picture, one sentence and two figures, read from its own page so they can never disagree with it.
       const first = hits[0] && !hits[0][2].includes('#') && hits[0][1] !== 'Page' ? hits[0] : undefined;
-      const rest = first ? hits.slice(1) : hits;
+      // where one name means two things ("andromeda"), the other is shown straight under the card
+      const twins = first ? hits.slice(1).filter((h) => h[0].toLowerCase() === q.trim().toLowerCase() || sameName(h, q)) : [];
+      const rest = first ? hits.slice(1).filter((h) => !twins.includes(h)) : hits;
       const best = !first ? '' : (() => {
         const x = extras(all, first);
         const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? first[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
-        return `<li class="best hit${first[1] === 'Glossary' ? ' words' : ''}">${first[1] === 'Glossary' ? '' : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(first[1])}</p><h2><a class="main" href="${esc(first[2])}">${esc(first[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
+        const word = first[1] === 'Glossary', seen = SEEN[first[2]] ?? '';
+        return `<li class="best hit${word && !seen ? ' words' : ''}">${word ? seen : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(first[1])}</p><h2><a class="main" href="${esc(first[2])}">${esc(first[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
       })();
-      ol.innerHTML = best + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2><ol>${g.map(item).join('')}</ol></li>` : ''; }).join('');
+      // the thousands of stars known only by a catalogue number are folded behind one press, after the named ones
+      const list = (g: typeof hits) => {
+        const faint = g.filter((h) => h[1] === 'Star (catalogue)'), named = g.filter((h) => !faint.includes(h));
+        return `<ol>${named.map(item).join('')}</ol>${faint.length ? `<details class="faint"><summary>${faint.length === 1 ? 'One star' : `${faint.length} stars`} known by a catalogue name</summary><ol>${faint.map(item).join('')}</ol></details>` : ''}`;
+      };
+      ol.innerHTML = best + (twins.length ? `<li class="group twins"><h2>Also by this name</h2><ol>${twins.map(item).join('')}</ol></li>` : '')
+        + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
       if (first) fill(first[2]);
       return;
     }

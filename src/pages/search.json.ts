@@ -66,7 +66,7 @@ export const GET: APIRoute = async () => {
     out.push([s.name, s.proper ? 'Star' : 'Star (catalogue)', `/stars/${s.slug}`, also || undefined, undefined, goStar(s.index)]);
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
-  for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
+  for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : /black hole/i.test(d.kind) ? 'Black hole' : /star cloud/i.test(d.kind) ? 'Star cloud' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
   // The planets round other stars with a page of their own, found by their catalogue names too.
   out.push(['Other worlds', 'Page', '/exoplanets', 'exoplanets planets round other stars']);
   for (const p of EXOPLANETS) out.push([p.name, 'Planet round another star', `/exoplanets/${p.id}`, `exoplanet ${p.star} ${(p.aliases ?? []).join(' ')}`, `||${p.lead}`, undefined, p.lessons.join(' ')]);
