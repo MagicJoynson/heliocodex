@@ -22,12 +22,14 @@ export interface View {
     | { kind: 'rings'; radii: number; lift: number; round: number }
     | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
     | { kind: 'spot'; height: number /* km straight above Jupiter's Great Red Spot */ }
+    | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */ }
     | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
 export const VIEWS: View[] = [
   { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'earth-sunrise', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
+  { id: 'eclipse-2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', stand: { kind: 'shadow', radii: 3.1, run: 90 } },
   { id: 'great-red-spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
   { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
   { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
@@ -83,6 +85,14 @@ export function standAt(v: View, w: Where): Stand {
   if (s.kind === 'spot') {
     const out = w.spot(), eye = add(from, scale(out, w.radius(v.from) + s.height * 1000));
     return { eye, look: scale(out, -1), up: square(w.north, out, w.north) };
+  }
+  if (s.kind === 'shadow') {
+    // where the line from the Sun through the Moon meets the ground (or passes closest to it)
+    const moon = w.pos('moon'), d = norm(sub(moon, w.sun())), R = w.radius(v.from);
+    const t = dot(sub(from, moon), d), near = add(moon, scale(d, t)), miss = len(sub(near, from));
+    const spot = miss < R ? sub(near, scale(d, Math.sqrt(R * R - miss * miss))) : near;
+    const out = norm(sub(spot, from));
+    return { eye: add(from, scale(out, R * s.radii)), look: scale(out, -1), up: square(w.north, out, w.north) };
   }
   if (s.kind === 'sunrise') {
     // over the night side, just far enough round that the Sun is coming past the edge

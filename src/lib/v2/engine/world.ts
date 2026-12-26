@@ -299,6 +299,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const wrap = SHAPE_MODELS[id]?.wrap;
       if (wrap) lit = pow(mu0.add(wrap).div(1 + wrap).max(0), 1.6).mul(1.35);
       const P = (positionWorld as any).sub(centre);
+      let eclipsed: any = float(1);
       for (const c of casters) {
         const v = c.xyz.sub(P);
         const along = dot(v, sun);
@@ -306,9 +307,14 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const w = along.mul(sunTan).max(1);
         // how much of the Sun the moon can cover from here, at most (a small moon far off only dents the light)
         const depth = c.w.div(w).pow(2).min(1);
-        const light = float(1).sub(depth.mul(float(1).sub(smoothstep(c.w.sub(w), c.w.add(w), miss))));
-        lit = lit.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), light, float(1)));
+        // On the Earth the edge of the shadow is as wide as two discs sliding over each other make it: a dark middle where
+        // the Sun is all but gone, then a long fade. (Fitted to the overlap of two discs of one size, within 0.01.)
+        const covered = id === 'earth' ? pow(float(1).sub(miss.sub(c.w.sub(w)).div(w.mul(2)).clamp(0, 1)), 1.35) : float(1).sub(smoothstep(c.w.sub(w), c.w.add(w), miss));
+        const light = float(1).sub(depth.mul(covered));
+        // (on the Earth, set a little harder than the light alone: the bright ground otherwise swallows the long fade)
+        eclipsed = eclipsed.mul(select(along.greaterThan(0).and(c.w.greaterThan(0)), id === 'earth' ? pow(light.max(0), 1.7) : light, float(1)));
       }
+      lit = lit.mul(eclipsed);
       if (extra) lit = lit.mul(extra as any);
       // where there is a small copy of the map too, one crosses into the other as `sharp` goes from 0 to 1
       const pic: any = !map ? null : soft ? mix((texture(soft) as any).rgb, (texture(map) as any).rgb, sharp as any) : (texture(map) as any).rgb;
@@ -320,7 +326,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (id === 'saturn' && map) base = mix(base, base.mul(vec3(1.3, 1.04, 0.62)), smoothstep(0.93, 0.955, (positionLocal as any).normalize().y).mul(goldHex));
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
-        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, onDay: () => dayIn.get(id)?.() });
+        earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, eclipsed, onDay: () => dayIn.get(id)?.() });
         seen = earth.surface(base, lit);
       }
       mat.colorNode = vec4(seen.mul(dim), 1);
@@ -1129,7 +1135,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let doorway: { inner: number; giant: number } | null = null;
   const OPENING_ROLL = THREE.MathUtils.degToRad(-8); // the rings rise a little to one side
   let opened = false, openLens = false, openedAt = 0; // the first picture is still up, untouched; its own lens is still on
-  const OPENING_RATE = 120, OPENING_FAST_FOR = 60_000; // moons move for a minute, then real time: the way back to now stays short
+  const OPENING_RATE = 120, SWEEP_RATE = 300, OPENING_FAST_FOR = 60_000; // moons move for a minute, then real time: the way back to now stays short
   let glide: { lag: number; t0: number } | null = null; // the clock on its way back to now, so nothing jumps
   const INNER = ['mercury', 'venus', 'earth', 'mars'];
   const sizeBoost = (id: string, d: number) => {
@@ -1213,6 +1219,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const v = p.v;
     if (view?.lift) { setDim(view.at, 1); earth?.lift(1); }
       clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs;
+      endSweep(); stood = null;
       if (v.time) system.setTime(v.time);
       else if (v.orbitHours) {
         // the moment in one turn of the moon, from now, when the subject is lit from well to one side
@@ -1234,6 +1241,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           system.setTime(at(best));
         }
       }
+      if (v.stand.kind === 'shadow') {
+        freshPlanets();
+        const s = standAt(v, where);
+        stood = { id: v.id, off: sub(s.eye, posOf(v.from)), look: s.look, up: s.up };
+        if (!reduced && !reducedMotion) { sweepTo = system.timeMs; system.setTime(new Date(sweepTo - v.stand.run * 60_000).toISOString()); system.setRate(SWEEP_RATE); freshPlanets(); }
+      }
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = v.name; focusHold = 0;
       entered = true;
@@ -1244,13 +1257,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       o.onJump?.();
       o.onFocus?.(focusKey, focusName);
   };
-  const holdView = () => { const s = standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
+  // The Moon's shadow: we stand still over the place it is darkest longest, and the clock runs the shadow in to there
+  let stood: { id: string; off: V3; look: V3; up: V3 } | null = null, sweepTo = 0;
+  const endSweep = () => { if (!sweepTo) return; sweepTo = 0; system.setRate(1); };
+  const holdView = () => {
+    if (sweepTo && system.timeMs >= sweepTo) { const at = sweepTo; endSweep(); system.setTime(new Date(at).toISOString()); }
+    const s = stood?.id === view!.id ? { eye: add(posOf(view!.from), stood.off), look: stood.look, up: stood.up } : standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
   /** the date the reader had before a view set its own */
   let clockWas: number | 'live' | null = null;
   const leaveView = () => {
     if (!view) return;
+    endSweep(); stood = null;
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
     view = null; // (its date stays until you go somewhere else, or what you came to see would vanish as you touched it)
@@ -1259,11 +1278,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     o.onViewLeft?.();
   };
   /** a view has its own date: give back the one the reader had, and bring the camera along with the world it is beside */
+  const freshPlanets = () => { for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; } };
   /** change the date under the camera, which comes along with the world it is beside */
   const moveDate = (iso: string | null) => {
     const id = nearNow, was = posOf(id), old: V3 = [was[0], was[1], was[2]];
     system.setTime(iso);
-    for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
+    freshPlanets();
     const now = posOf(id);
     for (const k of [0, 1, 2]) flight.pos[k] += now[k] - old[k];
     prevNear = { id, p: [now[0], now[1], now[2]] };
