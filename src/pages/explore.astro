@@ -160,6 +160,7 @@ import { groups } from '../lib/nav';
         <button type="button" class="pill" id="goto-btn" aria-expanded="false" aria-controls="goto-list">Go to</button>
         <nav class="sheet goto-list" id="goto-list" aria-label="Go to" hidden></nav>
       </div>
+      <button type="button" class="pill" id="view-next" hidden>Next view</button>
       <div class="pop" id="time">
         <button type="button" class="pill" id="time-btn" aria-expanded="false" aria-controls="time-sheet">Time</button>
         <div class="sheet time-sheet" id="time-sheet" role="group" aria-label="Time" hidden>
@@ -487,15 +488,16 @@ import { groups } from '../lib/nav';
       const AU = 149_597_870_700;
       const LY = 9.4607304725808e15;
       /** keeps a distance's figure on one line with the word after it, in a narrow readout */
-      const tie = (t: string) => t.replace(/^(about )?([\d.,]+) /, (_, a, n) => `${a ? 'about\u00a0' : ''}${n}\u00a0`).replace(/ (km|au)$/, '\u00a0$1');
+      const tie = (t: string) => t.replace(/^(about )?([\d.,]+) /, (_, a, n) => `${a ? 'about\u00a0' : ''}${n}\u00a0`).replace(/ (million|billion) km$/, '\u00a0$1\u00a0km').replace(/ km$/, '\u00a0km');
       const fmt = (m: number) => {
         if (m >= 0.995e9 * LY) return `about ${(m / LY / 1e9).toLocaleString('en-GB', { maximumFractionDigits: m < 1e11 * LY ? 1 : 0 })} billion light years`;
         if (m > 1e6 * LY) return `about ${(m / LY / 1e6).toLocaleString('en-GB', { maximumFractionDigits: 1 })} million light years`;
         // past the nearest stars no distance is known to the last light year, so none is given to it
         if (m > 100 * LY) return `about ${(m / LY).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} light years`;
         if (m > 0.05 * LY) return `${(m / LY).toLocaleString('en-GB', { maximumFractionDigits: 2 })} light years`;
-        if (m > 0.1 * AU) return `${(m / AU).toFixed(m > 10 * AU ? 1 : 2)} au`;
-        if (m > 1e9) return `${(m / 1e9).toFixed(1)} million km`;
+        // kilometres all the way out to the stars, in words that need no lesson first (astronomical units are not used here)
+        if (m >= 0.9995e12) return `${(m / 1e12).toLocaleString('en-GB', { maximumFractionDigits: m < 1e14 ? 1 : 0 })} billion km`;
+        if (m >= 0.9995e9) return `${(m / 1e9).toLocaleString('en-GB', { maximumFractionDigits: m < 1e11 ? 1 : 0, minimumFractionDigits: m < 1e11 ? 1 : 0 })} million km`;
         if (m > 10_000) return `${Math.round(m / 1000).toLocaleString('en-GB')} km`;
         if (m > 1000) return `${(m / 1000).toFixed(2)} km`;
         return `${Math.max(0, Math.round(m)).toLocaleString('en-GB')} m`;
@@ -504,22 +506,21 @@ import { groups } from '../lib/nav';
       const fmtSpeed = (v: number) => {
         if (v < 0.5) return 'Still';
         if (v >= 0.05 * LY) return `${(v / LY).toLocaleString('en-GB', { maximumFractionDigits: v / LY >= 100 ? 0 : v / LY >= 1 ? 1 : 2 })} ly/s`;
-        // one ladder with no doubling back: km/s up to the speed of light, multiples of light speed up to 1 au a second, then au, then light years
-        if (v >= AU) return `${(v / AU).toLocaleString('en-GB', { maximumFractionDigits: v / AU >= 10 ? 0 : 1 })} au/s`;
-        if (v >= 299_792_458) return `${(v / 299_792_458).toLocaleString('en-GB', { maximumFractionDigits: v < 2.997e9 ? 1 : 0 })} × light speed`;
+        // one ladder with no doubling back: km/s up to the speed of light, then multiples of light speed, then light years a second
+        if (v >= 299_792_458) return `${(v / 299_792_458).toLocaleString('en-GB', { maximumFractionDigits: v < 2.997e9 ? 1 : 0, ...(v >= 299_792_458e4 ? { maximumSignificantDigits: 3 } : {}) })} × light speed`;
         if (v >= 1000) return `${Math.round(v / 1000).toLocaleString('en-GB')} km/s`;
         return `${Math.round(v)} m/s`;
       };
       const kinds: Record<string, string> = {}; // what each result is, shown beside its name
       // what the place you are at is drawn from: measured, reconstructed or illustrative. Only close to a body; far out the place's own note says it
       const noSize = new Set<string>();
-      const drawnLine = (r: { far?: boolean; mode: string; alt?: number; starDisc?: 'measured' | 'estimated'; starMottled?: boolean; starBy?: string }): { kind: DrawnKind; head: string; full: string; tag?: string; /** said where the rest shows, not on a phone's top line */ quiet?: boolean } | null => {
+      const drawnLine = (r: { far?: boolean; mode: string; alt?: number; starDisc?: 'measured' | 'estimated'; starMottled?: boolean; starBy?: string }): { kind: DrawnKind; head: string; full: string; tag?: string } | null => {
         const id = focusId || world?.focus.id || '';
         const star = id.startsWith('star:');
         // a star is always "far" from the Sun, so it counts as near when you are within 50 light years of it
         if (!id || (r.mode !== 'free' && r.mode !== 'orbit') || (star ? !r.starDisc && (r.alt ?? Infinity) > 50 * LY : r.far)) return null;
         const d = star ? (r.starDisc ? drawnStarDisc(r.starDisc, !!r.starMottled, r.starBy, inCluster.has(id)) : inCluster.has(id) ? DRAWN_CLUSTER_STAR : DRAWN_STAR) : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
-        if (id === 'titan' && !world?.titanGround) return { kind: 'illustrative', quiet: true, head: `${KIND_LABEL.illustrative} · haze, after Cassini`, full: 'Illustrative: our drawing of the haze that hides Titan’s ground, coloured after Cassini’s photograph. See the ground shows the map underneath.' };
+        if (id === 'titan' && !world?.titanGround) return { kind: 'illustrative', head: `${KIND_LABEL.illustrative} · haze, after Cassini`, full: 'Illustrative: our drawing of the haze that hides Titan’s ground, coloured after Cassini’s photograph. See the ground shows the map underneath.' };
         return d ? { kind: d.kind, tag: (d as { tag?: string }).tag, head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
       };
       // one unit for the whole of a trip, so the figure can be watched: light years a second between the stars, times light speed nearer home
@@ -528,7 +529,8 @@ import { groups } from '../lib/nav';
       const tripSpeed = (v: number) => {
         const [n, unit] = inYears ? [v / LY, 'ly/s'] : [v / 299_792_458, '× light speed'];
         // too small to mean anything in this unit: no line at all, rather than a nought
-        return n < 0.0001 ? '' : `${n >= 100 ? Math.round(n).toLocaleString('en-GB') : n >= 1 ? n.toFixed(1) : n >= 0.01 ? n.toFixed(2) : n.toFixed(4)} ${unit}`;
+        // two figures is all a simulated speed can claim
+        return n < 0.0001 ? '' : n >= 1e6 ? `about ${Number((n / 1e6).toPrecision(2))} million ${unit}` : `about ${Number(n.toPrecision(2)).toLocaleString('en-GB', { maximumSignificantDigits: 2 })} ${unit}`;
       };
       // past the speed of light the readout says so: this is a way of looking round, not travel as it could happen
       const accel = (v: number) => (v >= 299_792_458 ? ' · faster than light, simulated' : '');
@@ -579,6 +581,7 @@ import { groups } from '../lib/nav';
       const gearName = (g: number) => GEAR_NAMES[g] ?? 'Local';
       // the places you have been, for Back
       const trail: [string, string][] = [];
+      let strayed = ''; // the place you have drifted far from, which Back returns to first
       // speed: the pill always shows the gear; the full throttle opens when you press the pill or change gear, then tucks away
       const gearPanel = () => $('gear-panel'), gearPill = () => $('gear-pill');
       let gearT = 0, gearPinned = false;
@@ -592,7 +595,12 @@ import { groups } from '../lib/nav';
       function shutGear() { clearTimeout(gearT); gearPinned = false; const p = gearPanel(); if (!p) return; p.hidden = true; gearPill().setAttribute('aria-expanded', 'false'); body.classList.remove('gear-open'); }
       function refreshBack() {
         const chip = $('step-back') as HTMLButtonElement, place = trail.length >= 2;
-        chip.disabled = !place && !origin;
+        chip.disabled = !place && !origin && !strayed;
+        if (strayed) {
+          const to = `Back to ${midLine(strayed)}`;
+          $('back-name').textContent = to; chip.title = `${to} (B)`; chip.setAttribute('aria-label', to);
+          return;
+        }
         $('back-name').textContent = place ? 'Back' : origin?.name ?? 'Back';
         chip.title = place ? `Back to ${trail.at(-2)?.[1] ?? 'the last place'} (B)` : origin ? `Leave the 3D view${origin.label ? `: back to ${origin.label}` : ''}` : '';
         chip.setAttribute('aria-label', place ? `Back to ${trail.at(-2)?.[1] ?? 'the last place'}` : origin ? (origin.name === 'Home' ? 'Back to the home page' : origin.name) : 'Back');
@@ -618,7 +626,9 @@ import { groups } from '../lib/nav';
       // with reduced motion
       {
         const cv = $('streaks') as HTMLCanvasElement, cx = cv.getContext('2d');
-        const N = 110, seeds = Array.from({ length: N }, () => [Math.random() * Math.PI * 2, Math.random(), Math.random()]);
+        // each streak has a place in depth: the near ones are long and quick and the far ones short and slow, so the
+        // speed can be felt building and falling
+        const N = 170, seeds = Array.from({ length: N }, () => [Math.random() * Math.PI * 2, Math.random(), Math.random(), Math.random()]);
         let on = false, k = 0, run = 0, last = 0;
         const draw = (t: number) => {
           requestAnimationFrame(draw);
@@ -632,23 +642,23 @@ import { groups } from '../lib/nav';
           cx.setTransform(dpr, 0, 0, dpr, 0, 0); cx.clearRect(0, 0, W, H);
           on = a >= 0.01;
           if (!on) return;
-          run += dt * k * 0.55; // outwards going forwards, inwards going backwards
+          run += dt * Math.sign(k) * (0.05 + 0.85 * a * a); // towards you going forwards, away going backwards
           const R = Math.hypot(W, H) / 2, c = [W / 2, H * 0.48];
           // the scale strip, the place line, the note under it and the trip card: no star is drawn across any of them
           const keep = ['scale', 'crumbs', 'gen', 'eta'].map((id) => $(id).getBoundingClientRect()).filter((b) => b.width > 0);
           const clear = (x: number, y: number) => keep.reduce((m, b) => Math.min(m, Math.hypot(Math.max(b.left - x, 0, x - b.right), Math.max(b.top - y, 0, y - b.bottom))), 1e4);
           cx.lineCap = 'round';
-          for (const [ang, size, ph] of seeds) {
-            const u = (((run * (0.6 + ph * 0.8) + ph * 7) % 1) + 1) % 1; // how far out this star has got
-            // a star comes out of the middle slowly and passes the edge fast, as things going by do
-            const at = (v: number) => R * (0.13 + 0.97 * v * v); // the middle is left clear: it is where you are looking
-            const r0 = at(Math.max(0, u - 0.11 * a * a)), r1 = at(u);
+          for (const [ang, size, ph, off] of seeds) {
+            const z = 1 - ((((run + ph) % 1) + 1) % 1) * 0.94; // how deep it lies, 1 far to 0.06 at your shoulder
+            const lane = R * (0.07 + 0.2 * off); // how far to one side it will pass: the middle is left clear
+            const at = (depth: number) => lane / depth;
+            const r1 = at(z), r0 = at(z + 0.16 * a * a);
             const x0 = c[0] + Math.cos(ang) * r0, y0 = c[1] + Math.sin(ang) * r0, x1 = c[0] + Math.cos(ang) * r1, y1 = c[1] + Math.sin(ang) * r1;
             const room = Math.min(clear(x0, y0), clear((x0 + x1) / 2, (y0 + y1) / 2), clear(x1, y1));
-            const seen = Math.min(1, Math.max(0, (room - 6) / 24)) * Math.min(1, u * 3) * Math.min(1, (1 - u) * 8) * Math.min(1, a * 2.5);
+            const seen = Math.min(1, Math.max(0, (room - 6) / 24)) * Math.min(1, (1 - z) * 5) * Math.min(1, a * 2.5);
             if (seen <= 0) continue;
-            cx.strokeStyle = `rgba(${size > 0.85 ? '255,226,190' : '214,228,255'},${(seen * (0.12 + 0.4 * size)).toFixed(3)})`;
-            cx.lineWidth = 0.7 + 1.1 * size * u;
+            cx.strokeStyle = `rgba(${size > 0.85 ? '255,226,190' : '214,228,255'},${(seen * (0.1 + 0.42 * size) * (1.15 - 0.6 * z)).toFixed(3)})`;
+            cx.lineWidth = Math.min(3, 0.4 + (0.3 + 0.5 * size) / (z + 0.12));
             cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1 + 0.01, y1); cx.stroke();
           }
         };
@@ -724,6 +734,7 @@ import { groups } from '../lib/nav';
           } : undefined,
           forceWebGL: params.has('gl') || (() => { try { return sessionStorage.getItem('hc-gl') === '1'; } catch { return false; } })(),
           onReadout(r) {
+            if ((r.strayed ?? '') !== strayed) { strayed = r.strayed ?? ''; refreshBack(); }
             if (r.mode === 'cruise') {
               cased($('r-k'), `On the way to ${midLine(world?.focus.name ?? r.target)}`);
               $('r-v').textContent = tie(fmt(r.dist));
@@ -737,7 +748,7 @@ import { groups } from '../lib/nav';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             { // the phone's place line: whether the look is ours, then how far, or how fast while you fly
-              const looks = world?.focus.id === 'sun' && (r.illustrative || drawnLine(r)?.kind === 'illustrative') ? 'Illustrative' : r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.quiet ? '' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') || r.note?.startsWith('The Pleiades,') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
+              const looks = world?.focus.id === 'sun' && (r.illustrative || drawnLine(r)?.kind === 'illustrative') ? 'Illustrative' : r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') || r.note?.startsWith('The Pleiades,') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
               put('place-look', looks); $('place-look').hidden = !looks;
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
@@ -777,7 +788,9 @@ import { groups } from '../lib/nav';
               showPull(r.pull);
               // a phone has no room for the note: the view's one line shows as you arrive, then leaves the picture alone
               { const line = $('view-line'), text = r.viewing && narrow.matches ? r.why ?? '' : '';
-                if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); if (text) viewT = window.setTimeout(() => line.classList.remove('show'), 9000); } }
+                if ((line.dataset.t ?? '') !== text) { line.dataset.t = text; clearTimeout(viewT); if (text) line.textContent = text; line.classList.toggle('show', !!text); $('view-next').hidden = true;
+                  // when the words go, a way on: without it a newcomer is left looking, with nothing to say what to do next
+                  if (text) viewT = window.setTimeout(() => { line.classList.remove('show'); $('view-next').hidden = false; phone?.sync(); }, 9000); } }
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
               const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; const titan = r.mode !== 'cruise' && world?.focus.id === 'titan'; if (!titan && world?.titanGround) world.titanGround = false; $('sys-uv').hidden = !tail && !ringed && !titan; body.classList.toggle('titan', titan); body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = titan ? (world?.titanGround ? 'See the haze' : 'See the ground') : tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const rideHere = r.mode !== 'cruise' && (world?.diving || world?.focus.id === 'craft:cassini') ? 'cassini' : here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.style.top = rideHere === 'cassini' && !narrow.matches ? 'calc(var(--top) + 250px)' : ''; sun.textContent = rideHere === 'cassini' ? (world?.diveOver ? 'Back to Cassini' : world?.diving ? 'Stop' : 'Watch the last dive') : sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
@@ -803,7 +816,8 @@ import { groups } from '../lib/nav';
               const tripK = cr && !reducedNow() ? Math.sin(Math.PI * Math.min(1, Math.max(0, r.arriving))) : 0;
               // nothing below about a third of the speed of light (a hop to the Moon stays still); full at 500 times it
               { const v = r.closing ?? 0, going = (cr && !r.turning) || (r.mode === 'free' && r.gear >= 4);
-                rush = going ? Math.sign(v) * Math.min(1, Math.max(0, (Math.log10(Math.abs(v) + 1) - 8) / 3.2)) : 0; }
+                // they die away over the last three seconds, so the place grows against a still sky
+                rush = going ? Math.sign(v) * Math.min(1, Math.max(0, (Math.log10(Math.abs(v) + 1) - 8) / 3.2)) * (cr ? Math.min(1, Math.max(0, ((r.secsLeft ?? 9) - 0.8) / 2.2)) : 1) : 0; }
               // fast travel darkens the outer edge of the screen (a calm anchor for the eye): strongest mid-trip, or in a warp gear
               { const warp = r.mode === 'free' && r.gear >= 4 ? Math.min(1, r.speed / 3e7) : 0;
                 ($('vignette') as HTMLElement).style.opacity = reducedNow() ? '0' : String(Math.max(tripK, warp * 0.9).toFixed(2)); }
@@ -812,30 +826,37 @@ import { groups } from '../lib/nav';
                 const name = world?.focus.name ?? r.target;
                 const fromSun = world ? Math.hypot(...world.mapState().cam) : 0;
                 const shown = name === 'Rigil Kentaurus' ? 'Rigil Kentaurus (Alpha Centauri)' : cap(name);
-                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) { $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; inYears = false; $('eta-w').textContent = ''; }
+                if (prevMode !== 'cruise' || $('eta-n').textContent !== shown) {
+                  $('eta-n').textContent = shown; wayLast = fromSun; wayMin = Infinity; inYears = false; $('eta-w').textContent = '';
+                  // said once as the trip starts (the figures that count down are not read out; a tour says its own words)
+                  if (!body.classList.contains('touring')) $('said').textContent = `On the way to ${midLine(world?.focus.name ?? r.target)}.`;
+                }
                 // the distance left along the route. It is held still while the view turns (nothing is moving yet), and never shown rising:
                 // the route is measured in steps, which can wobble by a hair
                 const secs = r.secsLeft, left = r.toGo ?? r.dist;
                 if (left > 0.2 * LY) inYears = true; // a trip between the stars is told in light years a second from end to end
                 const togo = (wayMin = r.turning && wayMin < Infinity ? wayMin : Math.min(wayMin, left));
                 // the card clears the view for the last moment of the trip, so you arrive looking at the place and nothing else
-                body.classList.toggle('trip-end', secs < 1.5);
-                $('eta-k').textContent = r.turning ? 'Turning to face' : secs < 1.5 ? 'Arriving at' : 'On the way to';
+                body.classList.toggle('trip-end', secs < 2.2 && r.arriving > 0.5);
+                $('eta-k').textContent = r.turning ? 'Turning to face' : 'On the way to';
+                body.classList.toggle('rushing', !!rush && prefs.streaks !== false && !reducedNow());
                 // under about 100 km a figure that changes this fast means nothing
                 const near = togo < 100_000 && !r.turning && !r.winding;
                 // (in the millions of light years a second figure is kept on a trip, so that it is seen to count down)
-                put('eta-go', near || r.winding ? '' : `${togo > 1e6 * LY && togo < 0.995e9 * LY ? `about ${(togo / LY / 1e6).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} million light years` : fmt(togo)} to go`);
+                put('eta-go', near || r.winding || secs < 1.2 ? '' : // (nothing in the last moment: a figure in au as a galaxy is reached means nothing)
+                   `${togo > 1e6 * LY && togo < 0.995e9 * LY ? `about ${(togo / LY / 1e6).toLocaleString('en-GB', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} million light years` : fmt(togo)} to go`);
                 put('eta-t', near ? 'Arriving' : secs < 1 ? 'arriving' : `${Math.round(secs)}\u00a0s`);
-                $('eta-s').textContent = r.turning ? 'Not moving yet' : tripSpeed(r.speed) ? `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
+                $('eta-s').textContent = r.turning ? 'Not moving yet' : tripSpeed(r.speed) ? rush && prefs.streaks !== false && !reducedNow() ? `${tripSpeed(r.speed)} · speed and streaks simulated` : `${tripSpeed(r.speed)}${accel(r.speed)}` : '';
                 ($('eta-f') as HTMLElement).style.width = `${Math.max(0, Math.min(100, r.arriving * 100)).toFixed(1)}%`;
                 tripEnd = r.endFromSun ?? -1;
                 // how far from the Sun you are now, and the last landmark distance passed since setting off (wayLast is where the trip
                 // began). Both are measured from the Sun, and the line says so: the route curves, so it is not the same as the distance to go
-                const way = wayWords(WAY, wayLast, fromSun, tripEnd, name);
+                // well outside the Milky Way every landmark we have is so much nearer that naming one undersells the distance
+                const way = fromSun > 1.5e5 * LY ? '' : wayWords(WAY, wayLast, fromSun, tripEnd, name);
                 const home = world?.planetSystem ? world.fromStar : null;
                 const line = r.turning ? '' : home ? `${fmt(home.metres)} from ${home.name}` : `${fmt(fromSun)} from the Sun${way}`;
                 if ($('eta-w').textContent !== line) $('eta-w').textContent = line;
-              } else { tripEnd = -1; body.classList.remove('trip-end'); } }
+              } else { tripEnd = -1; body.classList.remove('trip-end', 'rushing'); } }
             prevMode = r.mode;
             phone?.sync();
           },
@@ -952,7 +973,8 @@ import { groups } from '../lib/nav';
         else if (body.classList.contains('margin-open') && m) covers.push(m.getBoundingClientRect());
         if (!tourEl.hidden) covers.push(tourEl.getBoundingClientRect());
         const coachEl = document.getElementById('coach');
-        if (coachEl && !coachEl.hidden) covers.push(coachEl.getBoundingClientRect());
+        // (during a trip the first-visit tips are not drawn, so they cover nothing: counted, they took the trip card with them)
+        if (coachEl && !coachEl.hidden && !body.classList.contains('tripping')) covers.push(coachEl.getBoundingClientRect());
         for (const e of coverable()) {
           const b = e.getBoundingClientRect();
           if (e.closest('#place-panel')) { e.classList.remove('under-sheet'); continue; } // the panel's own words
@@ -1009,12 +1031,15 @@ import { groups } from '../lib/nav';
       // the planets, then the places beyond them: a visitor looking for a galaxy should not scroll past fifty moons
       { const far = list.querySelector<HTMLElement>('.goto-far'), farRow = list.querySelector<HTMLElement>('.goto-far-row'), firstRow = list.querySelector('.goto-row');
         if (far && farRow && firstRow) { firstRow.after(far); far.after(farRow); } }
+      const openView = (v: (typeof VIEWS)[number]) => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; };
+      // on a phone, the next one along (the button shows once a view's words have gone)
+      $('view-next').addEventListener('click', () => { const i = VIEWS.findIndex((v) => ($('view-line').dataset.t ?? '').startsWith(v.why)); $('view-next').hidden = true; openView(VIEWS[(i + 1) % VIEWS.length]!); });
       // views worth seeing, first in the list: one tap each, and the address can be passed on
       { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
         const row = document.createElement('div'); row.className = 'goto-row';
         for (const v of VIEWS) {
           const b = document.createElement('button'); b.type = 'button'; b.textContent = v.name;
-          b.addEventListener('click', () => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; });
+          b.addEventListener('click', () => openView(v));
           row.appendChild(b);
         }
         const far = document.createElement('button'); far.type = 'button'; far.textContent = 'How big is it all';
@@ -1187,7 +1212,9 @@ import { groups } from '../lib/nav';
 
       // Back: the place before this one. Saved places: kept in this browser only (see the cookies page)
       const goBack = () => {
-        if (trail.length < 2 || !body.classList.contains('in')) return;
+        if (!body.classList.contains('in')) return;
+        if (strayed && world) { strayed = ''; refreshBack(); goTo(world.focus.id); return; }
+        if (trail.length < 2) return;
         trail.pop();
         const prev = trail.at(-1)!;
         backTarget = prev[0];
@@ -1196,7 +1223,7 @@ import { groups } from '../lib/nav';
       };
       // the one Back: the last place if there is one, else out to the page you came from
       $('step-back').addEventListener('click', () => {
-        if (trail.length >= 2) { goBack(); return; }
+        if (strayed || trail.length >= 2) { goBack(); return; }
         if (!origin) return;
         try { sessionStorage.setItem('hc-from', JSON.stringify({ ...origin.from, back: true })); } catch {}
         location.href = origin.href;
@@ -1519,6 +1546,35 @@ import { groups } from '../lib/nav';
         if (e.key === 'Tab') { const f = [...helpEl.querySelectorAll<HTMLElement>('button, a[href]')]; if (!f.length) return; const first = f[0], last = f[f.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }
       }, true);
 
+      // ---- on a computer, a view left alone clears itself: after eight seconds with nothing touched the tools and the pointer
+      // fade, and the place, its distance and what is drawn stay. A move of the pointer, a key, a touch or Tab brings them
+      // straight back. They are only unseen: each still takes its first press, and a screen reader still finds it
+      {
+        const TOOLS = ['controls', 'scale', 'minimap', 'clock', 'margin-tab', 'mode-btn', 'gears', 'aim', 'sys-compare', 'sys-sun', 'sys-uv', 'step-back', 'pad'];
+        const cv = $('space') as HTMLElement;
+        let idle = false, idleT = 0;
+        const fade = (on: boolean) => {
+          if (on === idle) return;
+          idle = on;
+          cv.style.cursor = on ? 'none' : '';
+          // (not Back while it is the way back to a place you have drifted from)
+          for (const e of [...TOOLS.map((id) => document.getElementById(id)), document.querySelector<HTMLElement>('.star-cmp')]) {
+            if (!e) continue;
+            e.style.transition = reducedNow() ? 'none' : `opacity ${on ? '1.2s' : '.15s'}`;
+            if (on && !(strayed && e.id === 'step-back')) e.style.setProperty('opacity', '0', 'important'); else e.style.removeProperty('opacity');
+          }
+        };
+        // never while a tool is in use: a panel or menu open, the first tips or a tour's words up, a dive or a pull back under
+        // way, the pointer resting on a tool, or the keyboard on one
+        const BUSY = ['tripping', 'touring', 'pulling', 'picking', 'coaching', 'margin-open', 'help-open'];
+        const inUse = () => narrow.matches || !body.classList.contains('arrived') || BUSY.some((c) => body.classList.contains(c)) || !!world?.diving
+          || pops.some((p) => !p.sheet.hidden) || !gearPanel().hidden || !!document.querySelector('.top [aria-expanded="true"]')
+          || TOOLS.some((id) => document.getElementById(id)?.matches(':hover, :has(:focus-visible), :focus-visible'));
+        const wake = () => { fade(false); clearTimeout(idleT); idleT = window.setTimeout(() => (inUse() ? wake() : fade(true)), 8000); };
+        for (const type of ['pointermove', 'pointerdown', 'keydown', 'wheel', 'touchstart', 'focusin']) addEventListener(type, wake, { capture: true, passive: true });
+        wake();
+      }
+
       // ---- hide the controls (H): everything but the view goes, for a clean look or a screenshot; H or the small chip brings it back
       const uiShow = $('ui-show');
       function setUiHidden(on: boolean) {
@@ -1623,6 +1679,11 @@ import { groups } from '../lib/nav';
           const inSystem = id === 'sun' || id === 'solar-system' || PLANETS.includes(id) || (parent.has(id) && !id.startsWith('star:'));
           // a trip to or from a star stays in the galaxy, however far the star is, and does not go on naming the one you left
           const going = body.classList.contains('tripping') && !body.classList.contains('trip-end');
+          // once a trip has left a world, only the system it is crossing is named until you arrive
+          if (going && L < 14.5) {
+            if (id.startsWith('sys:')) return [MW, [sysName(id.slice(4).split('.')[0]), null]];
+            if (!world.planetSystem && (id.startsWith('craft:') || inSystem)) return [MW, [SS[0], null]];
+          }
           if (!id.startsWith('sys:') && world.planetSystem) { const s = world.planetSystem.slice(4); return [MW, [sysName(s), null]]; }
           if (id.startsWith('craft:')) return [MW, SS, [name, null]];
           if (id.startsWith('sys:')) {
@@ -1847,7 +1908,7 @@ import { groups } from '../lib/nav';
       /* ---- the readout and the speed pill, side by side. The full throttle opens above the pill only while you change gear */
       .hud-l { display: flex; align-items: flex-end; gap: 14px; min-width: 0; pointer-events: none; }
       .gears { position: relative; flex: none; pointer-events: auto; }
-      .gears[hidden], .gear-pill[hidden] { display: none; }
+      .gears[hidden], .gear-pill[hidden], #view-next[hidden] { display: none; }
       .gears:not([hidden]) { display: flex; gap: 8px; }
       /* a drag of the view must not paint the words it passes over as selected text */
       body:has(#space:active), body:has(.deep-labels :active) { user-select: none; -webkit-user-select: none; }
@@ -2104,6 +2165,8 @@ import { groups } from '../lib/nav';
       .eta button { flex: 1; padding: 0 14px; min-height: 48px; font: 400 1.0625rem/1 var(--serif); color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
       .eta button:hover, .eta button:focus-visible { color: var(--warm); border-color: rgba(241,201,142,.6); outline: none; }
       body.calm .eta { transition: none; }
+      /* arriving: the card gives way to the place, keeping only its name */
+      @media (min-width: 601px) and (min-height: 501px) { body.trip-end .eta { background: none; backdrop-filter: none; } .trip-end .eta > :not(b) { display: none; } }
       /* on a narrow screen the card sits above the row of controls */
       @media (min-width: 601px) and (max-width: 1023px) { .eta { bottom: calc(var(--bot) + 64px); } }
       body.touring .eta { opacity: 0; pointer-events: none; }
@@ -2375,7 +2438,7 @@ import { groups } from '../lib/nav';
         .controls { left: 0; right: 0; bottom: var(--foot); width: fit-content; max-width: calc(100vw - 8px); margin: 0 auto; align-items: center; gap: 0; padding: 0 5px; border: 1px solid var(--line); border-radius: 25px; background: rgba(9,9,11,.8); transition: opacity .25s ease; }
         .controls .pop:not(.more) { position: static; }
         .controls :is(.pill, .gear-pill, .sys-compare, .star-cmp) { position: static; display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 44px; min-height: 48px; padding: 0 10px; border: 0; border-radius: 22px; background: none; font: var(--quiet); letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
-        .controls :is(.sys-compare, .star-cmp, .gear-pill)[hidden] { display: none; }
+        .controls :is(.sys-compare, .star-cmp, .gear-pill, #view-next)[hidden] { display: none; }
         .controls .star-cmp { transform: none !important; opacity: 1 !important; }
         .controls :is(.pill, .gear-pill, .sys-compare, .star-cmp):is([aria-expanded='true'], [aria-pressed='true']) { color: var(--warm); background: none; }
         .controls :is(button, a):focus-visible { outline: 2px solid var(--warm); outline-offset: -4px; }
@@ -2406,6 +2469,7 @@ import { groups } from '../lib/nav';
         body.tripping :is(.top, .controls, .place, .margin-tab, .back-chip, .scrim, .hint, .coach) { visibility: hidden; }
         .eta { left: var(--gl); right: var(--gr); bottom: var(--foot); width: auto; max-width: 30rem; margin: 0 auto; padding: 0 5px 0 16px; height: 50px; display: flex; align-items: center; border: 1px solid var(--line); border-radius: 25px; background: rgba(9,9,11,.8); -webkit-backdrop-filter: none; backdrop-filter: none; overflow: hidden; }
         .eta :is(.eta-k, .eta-s, .eta-w, .eta-x) { display: none; }
+        body.rushing .eta b::after { content: 'Simulated speed'; display: block; font-size: .8125rem; }
         .eta b { flex: 0 1 auto; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 400 1.0625rem/1.3 var(--serif); }
         /* the distance steps aside on its own when a long name leaves it no room */
         .eta-d { flex: 1 1 3.4rem; min-width: 3.4rem; display: flex; flex-flow: row wrap; gap: 0 10px; height: 1.3em; overflow: hidden; margin: 0 6px 0 10px; font: 400 .9375rem/1.3 var(--serif); color: var(--soft); }

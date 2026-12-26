@@ -39,9 +39,27 @@ for (const jd0 of [2461400, 2461437.3, 2461988.9]) for (const wide of [true, fal
     if (worst) bad.push(`${name} -> ${to} (${wide ? 'wide' : 'tall'}, ${jd0}): within ${worst.d.toFixed(2)} radii of ${worst.b} at ${worst.t.toFixed(2)}`);
   }
 }
+// and from far outside, all in one flight: in from the Sun's side, and in from another system
+let far = 0;
+for (const jd0 of [2461400, 2461988.9]) for (const to of ids.filter((id) => id.includes('.'))) {
+  const other = s.pos(systems.find((x) => !to.startsWith(`${x}.`)), jd0);
+  for (const [name, from] of [['the Sun', [1.4e12, 2e11, 3e11]], ['another system', other]]) {
+    const dist = s.radius(to) * 3.6, path = s.route(to, from, s.arrival(to, jd0, true), dist, () => jd0, {});
+    far++;
+    const sys = to.split('.')[0];
+    let worst = null;
+    for (let k = 1; k <= 6000; k++) {
+      const { p, look } = path.at(k / 6000);
+      if (!(len(look) > 0) || !p.every(Number.isFinite)) { bad.push(`${name} -> ${to}: no way at ${(k / 6000).toFixed(2)}`); break; }
+      for (const b of [sys, ...ids.filter((id) => id.startsWith(`${sys}.`))]) { const d = len(sub(p, s.pos(b, jd0))) / s.radius(b); if (d < 1.15 && (!worst || d < worst.d)) worst = { b, d, t: k / 6000 }; }
+    }
+    if (worst) bad.push(`${name} -> ${to} (from far, ${jd0}): within ${worst.d.toFixed(2)} radii of ${worst.b} at ${worst.t.toFixed(2)}`);
+    if (!path.far || path.secs > 20) bad.push(`${name} -> ${to}: not one flight under 20 s (${path.secs.toFixed(1)} s)`);
+  }
+}
 await vite.close();
 turns.sort((a, b) => b[0] - a[0]);
 console.log(`Fastest turn ${turns[0][0].toFixed(0)} degrees a second (${turns[0][1]}); ${turns.filter((x) => x[0] > 90).length} frames over 90.`);
-console.log(`Routes: ${flights} flights, ${bad.length} pass through something.`);
+console.log(`Routes: ${flights} flights and ${far} from far, ${bad.length} pass through something.`);
 for (const b of bad.slice(0, Number(process.env.SHOW ?? 20))) console.log(`  ${b}`);
 if (bad.length) process.exit(1);
