@@ -162,7 +162,9 @@ test('Week: local midnight survives the clocks changing (London, 26 Oct 2025, 25
 test('Week: Moon lit fraction near 0 at new Moon and near 1 at full', () => {
   near(moonLit(at('2025-11-20T06:47:00Z')).lit, 0, 0.01, 'new'); near(moonLit(at('2025-12-04T23:14:00Z')).lit, 1, 0.01, 'full');
 });
-import { glance, moonLine, planetsLine } from './glance';
+import { glance, moonLine, planetsLine, planetsHead, topLine, planetRow, UP } from './glance';
+import { moment as momentAt, toSky as skyOf, planetFromEarth as planetAt } from './place';
+import { planetsWeek } from './week';
 const hm = (d: Date) => d.toISOString().slice(11, 16);
 test('Glance: London on the night of the new Moon (9 Dec 2026) is dark and moonless', () => {
   const g = glance(new Date('2026-12-09T12:00:00Z'), 51.5, -0.12, hm);
@@ -199,6 +201,36 @@ test('Glance: Sydney just after astronomical dawn on the full Moon still gives o
     const hours = (g.morning.getTime() - g.evening.getTime()) / 3600000;
     if (hours > 9 || g.evening.getTime() < from.getTime() - 1000 || g.tier === 'dark') throw new Error(`${t} ${hours.toFixed(1)} h, ${g.tier}`);
   }
+});
+// Home, the sky map and both halves of Sky this week must give one time for each planet (PR 402's release check)
+test('Glance: every page gives each planet the same times, across places and seasons', () => {
+  const places: [string, number, number, string][] = [['London', 51.5, -0.12, 'Europe/London'], ['Sydney', -33.87, 151.21, 'Australia/Sydney'], ['Honolulu', 21.31, -157.86, 'Pacific/Honolulu'], ['Tokyo', 35.68, 139.69, 'Asia/Tokyo'], ['Tromso', 69.65, 18.96, 'Europe/Oslo'], ['Longyearbyen', 78.22, 15.65, 'Arctic/Longyearbyen']];
+  const dates = ['2026-12-26T18:00:00Z', '2026-12-26T04:44:00Z', '2027-03-28T17:05:00Z', '2027-06-21T12:00:00Z', '2027-07-15T21:00:00Z', '2027-09-15T10:00:00Z'];
+  let checked = 0;
+  for (const [name, lat, lon, zone] of places) for (const d of dates) {
+    const clock = (x: Date) => x.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: zone });
+    const from = at(d), g = glance(from, lat, lon, clock), where = `${name} ${d}`;
+    const line = planetsLine(g), home = planetsHead(g, from, clock), top = topLine(g, clock, false);
+    if (home.sub !== line) throw new Error(`${where}: home ${home.sub} | map ${line}`);
+    if (g.night ? !top.includes(line) : !top.includes('does not get dark') || !home.head.includes('does not get dark')) throw new Error(`${where}: ${top} | ${home.head}`);
+    for (const k of planetsWeek(from, lat, lon)) {
+      const p = g.planets.find((x) => x.id === k.id), row = planetRow(g, k.id, k.mag, k.elongDeg, clock);
+      const times = (t: string): string[] => t.match(/\d\d:\d\d/g) ?? [];
+      if (!p) { if (times(row).length) throw new Error(`${where}: ${k.name} has a time only in its row: ${row}`); continue; }
+      const extra = times(row).filter((t) => !times(p.text).includes(t) && t !== clock(p.from!));
+      if (!row.toLowerCase().startsWith(p.text.toLowerCase()) || extra.length || !line.includes(`${p.name} ${p.text}`)) throw new Error(`${where}: ${p.name} row "${row}" | line "${line}"`);
+      // and the time itself: ten degrees up then, and not ten minutes before unless the night had only just begun
+      const alt = (x: number) => { const m = momentAt(new Date(x), lat, lon); return skyOf(planetAt(p.id, m.T).dir, m).altDeg; };
+      if (alt(p.from!.getTime()) < UP || (p.from!.getTime() - g.evening.getTime() >= 10 * 60000 && alt(p.from!.getTime() - 10 * 60000) >= UP)) throw new Error(`${where}: ${p.name} from ${clock(p.from!)}`);
+      checked++;
+    }
+  }
+  if (checked < 40) throw new Error(`only ${checked} planet times were compared`);
+});
+test('Glance: the three pages take their planet words from here', () => {
+  const src = (f: string) => readFileSync(f, 'utf8');
+  const week = src('src/pages/sky/week.astro');
+  if (!week.includes('topLine(night') || !week.includes('planetRow(night') || !src('src/components/Tonight.astro').includes('planetsHead(g') || !src('src/pages/sky.astro').includes('planetsLine(g)')) throw new Error('a page no longer takes its planet words from lib/sky/glance');
 });
 // every named star's link-preview card says the same distance as its page: the card's alt text is written beside the
 // drawn card by scripts/build-star-share-images.py from the same formatter the page uses, so a stale alt means a stale card

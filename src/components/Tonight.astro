@@ -51,13 +51,12 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 <noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
 
 <script>
-  import { glance, moonLine, planetsLine } from '../lib/sky/glance';
+  import { glance, moonLine, planetsHead } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
 
   const root = document.querySelector<HTMLElement>('[data-tonight]');
   const text = (k: string, t: string) => { const e = root?.querySelector(`[data-${k}]`); if (e) e.textContent = t; };
-  const list = (a: string[]) => a.length < 2 ? a[0] ?? '' : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`;
 
   function fill(): void {
     if (!root) return;
@@ -69,11 +68,9 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     if (change) change.textContent = p.guessed ? 'Not there? Change place' : 'Change place';
     text('tn-moon', g.moon.name);
     text('tn-moon-sub', moonLine(g, clock));
-    // those up as the dark begins are named large; the line under it is the sky map's own, word for word
-    const first = g.planets.filter((k) => k.from!.getTime() - g.evening.getTime() < 20 * 60000).map((k) => k.name);
-    const soon = g.evening.getTime() - Date.now() < 60000 ? 'now' : `from about ${clock(g.evening)}`;
-    text('tn-planets', first.length ? `${list(first)} ${first.length > 1 ? 'are' : 'is'} up ${soon}` : g.planets.length ? 'The planets come up later tonight' : 'No bright planet tonight');
-    text('tn-planets-sub', planetsLine(g) + (clocksDiffer(new Date(), p.zone) ? ` Times are ${p.from}’s.` : ''));
+    const planets = planetsHead(g, new Date(), clock);
+    text('tn-planets', planets.head);
+    text('tn-planets-sub', planets.sub + (clocksDiffer(new Date(), p.zone) ? ` Times are ${p.from}’s.` : ''));
     // the lit part of the face: right-hand side while the Moon grows (left in the southern hemisphere), the other way as it shrinks
     const r = 26, k = 1 - 2 * g.moon.lit;
     const d = `M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${Math.abs(k) * r} ${r} 0 0 ${k > 0 ? 0 : 1} 0 ${-r}Z`;

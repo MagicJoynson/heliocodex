@@ -121,11 +121,10 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 
 <script>
   import { herePlace, keepPlace } from '../../lib/sky/remember';
-  import { moment, toSky, planetFromEarth, moonSky, sunFromEarth } from '../../lib/sky/place';
+  import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
-  import { wayOf, heightOf } from '../../lib/sky/words';
   import { see3d } from '../../lib/sky/see3d';
-  import { UP } from '../../lib/sky/glance';
+  import { glance, topLine, planetRow } from '../../lib/sky/glance';
   import { chooseSights, view, whenWords, WAY_LONG } from '../../lib/sky/sights';
   import { day, planetsWeek, nightEdges, localMidnight, moonLit, sunAt, SHOWERS, showerActive, NAME } from '../../lib/sky/week';
 
@@ -194,30 +193,26 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       ol.append(li);
     }
 
-    $('wk-tonight').textContent = tonight(start, p.lat, p.lon, zone);
+    const night = glance(start, p.lat, p.lon, (d) => clockIn(d, zone));
+    // after midnight the same line is about what is left of the night
+    const beforeDawn = +clockIn(start, zone).slice(0, 2) < 12 && night.evening.getTime() - start.getTime() < 60000;
+    $('wk-tonight').textContent = topLine(night, (d) => clockIn(d, zone), beforeDawn) + (clocksDiffer(start, zone) ? ` Times are ${p.from}’s.` : '');
 
     // ---- once it is dark
     const edges = nightEdges(start, p.lat, p.lon), pw = planetsWeek(start, p.lat, p.lon, edges);
-    $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The planets are listed for that moment and again before dawn.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
+    $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The drawings show that moment and again before dawn. A planet is listed as up once it is ten degrees above the horizon, the same rule as the home page and the sky map.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
     document.querySelectorAll<HTMLElement>('.ring').forEach((f) => { f.hidden = !edges.dark; });
     drawRing('wk-ring', p.lat, p.lon, edges.evening, pw);
     drawRing('wk-ring2', p.lat, p.lon, edges.morning, pw);
     $('wk-ring-cap').textContent = `The evening, about ${at(edges.evening)}: the whole horizon unrolled, north at both ends. Height above the ground goes up the side.`;
     $('wk-ring2-cap').textContent = `Before dawn, about ${at(edges.morning)}: the same way round.`;
     const box = $('wk-planets'); box.replaceChildren();
-    if (!edges.dark) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
+    if (!night.night) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
     else for (const k of pw) {
       const row = el('div', 'pl');
       const head = el('h3', undefined, k.name);
       head.append(el('span', 'mag', ` ${mag(k.mag)}`));
-      const eve = k.evening.altDeg > 5, morn = k.morning.altDeg > 5;
-      const pos = (a: { altDeg: number; azDeg: number }) => `${heightOf(a.altDeg)} in the ${wayOf(a.azDeg)}`;
-      let line: string;
-      if (eve && morn) line = `Up all night. In the evening ${pos(k.evening)}, and before dawn ${pos(k.morning)}.`;
-      else if (eve) line = `In the evening sky, ${pos(k.evening)}${k.sets ? `, setting at ${at(k.sets)}` : ''}.`;
-      else if (morn) line = `In the morning sky before dawn, ${pos(k.morning)}${k.rises ? `, rising at ${at(k.rises)}` : ''}.`;
-      else if (k.elongDeg < 20) line = 'Close to the Sun, so hard to see.';
-      else line = 'Not up in the dark hours.';
+      const line = planetRow(night, k.id, k.mag, k.elongDeg, (d) => clockIn(d, zone));
       const sub = `${Math.round(k.elongDeg)}° from the Sun, ${(k.id === 'mercury' || k.id === 'venus') ? `${(k.lit * 100).toFixed(0)}% lit, ` : ''}${k.au.toFixed(2)} au away.`;
       row.append(head, el('p', 'where', line), el('p', 'sub', sub));
       box.append(row);
@@ -265,40 +260,6 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       nextMet.append(li);
     }
     $('wk-met-note').textContent = `The year's main showers. ${SHOWERS.filter((s) => showerActive(s, start, zone)).length ? `Active this week: ${list(SHOWERS.filter((s) => showerActive(s, start, zone)).map((s) => s.name))}. ` : 'None of them is active this week. '}The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.`;
-  }
-
-  // one line for this evening: what is up as it gets dark, and what comes later
-  function tonight(start: Date, lat: number, lon: number, zone: string): string {
-    const step = 600000, seen = new Map<string, { from: number; to: number; az: number }>();
-    let first = 0, last = 0;
-    for (let t = Math.ceil(start.getTime() / step) * step; t <= start.getTime() + 30 * 3600000; t += step) {
-      const m = moment(new Date(t), lat, lon), dark = toSky(sunFromEarth(m.T), m).altDeg < -6;
-      if (!dark) { if (first) break; else continue; }
-      first ||= t; last = t;
-      const moon = moonSky(m);
-      const up = [{ n: 'the Moon', alt: moon.altDeg, az: moon.azDeg }, ...(['venus', 'mars', 'jupiter', 'saturn'] as const).map((id) => { const a = toSky(planetFromEarth(id, m.T).dir, m); return { n: NAME[id], alt: a.altDeg, az: a.azDeg }; })];
-      for (const b of up) if (b.alt >= UP) { const s = seen.get(b.n); if (s) s.to = t; else seen.set(b.n, { from: t, to: t, az: b.az }); }
-    }
-    if (!first) return 'Tonight the sky does not get dark here.';
-    const hm = (t: number) => clockIn(new Date(t), zone);
-    // three groups: up now and soon gone, up now and staying, and still to come. Directions are where each is first seen.
-    const going: string[] = [], staying: { n: string; way: string }[] = [], rise: { n: string; from: number; way: string }[] = [], dawn: string[] = [];
-    for (const [n, s] of seen) {
-      const way = wayOf(s.az);
-      if (s.from - first > 45 * 60000) { if (last - s.from < 4 * 3600000) dawn.push(n); else rise.push({ n, from: s.from, way }); }
-      else if (last - s.to > 45 * 60000) going.push(`${n} in the ${way} until about ${hm(s.to)}`);
-      else staying.push({ n, way });
-    }
-    rise.sort((a, b) => a.from - b.from);
-    const cap = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
-    const parts: string[] = [];
-    if (going.length) parts.push(list(going));
-    if (staying.length) parts.push(`${list(staying.map((x) => x.n))}${staying.every((x) => x.way === staying[0].way) ? ` in the ${staying[0].way}, ` : ', '}up for the rest of the night`);
-    if (rise.length) parts.push(`${list(rise.map((x) => x.n))} in the ${rise[0].way} from about ${hm(rise[0].from)}`);
-    if (dawn.length) parts.push(`${list(dawn)} before dawn`);
-    // after midnight the same line is about what is left of the night
-    const lead = +hm(start.getTime()).slice(0, 2) < 12 && first - start.getTime() < step ? 'Before dawn' : 'Tonight';
-    return parts.length ? `${lead}: ${[parts[0], ...parts.slice(1).map(cap)].join('. ')}.` : 'Tonight: the Moon and the bright planets stay low or below the horizon.';
   }
 
   function drawRing(id: string, lat: number, lon: number, when: Date, pw: ReturnType<typeof planetsWeek>): void {
