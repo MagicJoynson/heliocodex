@@ -28,4 +28,4 @@ export const loadScenes: Record<string, () => Promise<{ lens: Scene; steps: Step
 export const TRY_AFTER: Record<string, number> = { 'how-planets-are-found': 2, 'the-habitable-zone': 0, 'redshift-and-the-doppler-effect': 1, 'gravity-as-a-lens': 4, 'how-big-is-space': 5, 'falling-into-a-black-hole': 4, 'space-and-time-are-not-fixed': 2, 'how-a-rocket-works': 4 };
 
 /** The words under the opening picture, known when the page is built, so that the script writing them later moves nothing. */
-export const openingCaption = async (id: string) => (await files[`./scenes/${id}.ts`]?.())?.lens.caption ?? '';
+export const openingPicture = async (id: string) => (await files[`./scenes/${id}.ts`]?.())?.lens;

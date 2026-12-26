@@ -1,8 +1,10 @@
 ---
 // Where one length sits among the eight landmarks. `name` labels the marker; `say` overrides the worked comparison.
 import { LANDMARKS, rule, compare, place } from '../lib/scale';
-interface Props { name: string; size: string; km: number; say?: string }
-const { name, size, km, say = compare(km) } = Astro.props;
+interface Props { name: string; size: string; km: number; say?: string; fold?: boolean }
+const { name, size, km, say = compare(km), fold = false } = Astro.props;
+// at the end of a lesson the sentence stands alone and the rule opens under it
+const Box = fold ? 'details' : 'section', Say = fold ? 'summary' : 'p';
 // a star that needs its catalogue number to tell it from its neighbour has it in the sentence; the marker keeps to the name
 const label = name.replace(/ \((HD|HIP) [^)]*\)$/, '');
 const { at, ticks } = rule(km);
@@ -26,8 +28,8 @@ const cls = (p: { row: number; flip: boolean }, narrow = false) => {
 };
 const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(q ?? p).row}`;
 ---
-<section class="scale" aria-label="Scale">
-  <p class="scale-say"><strong>{name}: {size}.</strong> {say}</p>
+<Box class:list={['scale', { fold }]} aria-label={fold ? undefined : 'Scale'}>
+  <Say class="scale-say"><strong>{name}: {size}.</strong> {say}</Say>
   <div class="scale-rule" style={`--t:${w.top};--b:${w.bottom};--pt:${s.top};--pb:${s.bottom}`}>
     <p class:list={['scale-me', ...cls(wide.me), ...cls(slim.me, true)]} style={`--x:${here}%;${vars(wide.me, slim.me)}`} aria-hidden="true"><span>{label}</span></p>
     <div class="scale-line" aria-hidden="true">
@@ -46,9 +48,15 @@ const vars = (p: { row: number }, q?: { row: number }) => `--r:${p.row};--pr:${(
     <summary>All eight landmarks</summary>
     <ul>{LANDMARKS.map((l) => <li><a href={l.href}><span>{l.name}</span> <small>{l.value}</small></a></li>)}</ul>
   </details>
-</section>
+</Box>
 
 <style>
+  .scale.fold { margin: 0; padding: 0; }
+  .scale.fold > .scale-say { display: block; position: relative; margin: 0; max-width: none; padding: .9rem 2rem .9rem 0; min-height: 44px; cursor: pointer; list-style: none; text-wrap: wrap; }
+  .scale.fold > .scale-say::-webkit-details-marker { display: none; }
+  .scale.fold > .scale-say::after { content: '+'; position: absolute; right: 0; top: .9rem; color: var(--accent); }
+  .scale.fold[open] > .scale-say::after { content: '\2212'; }
+  .scale.fold[open] > .scale-rule { margin-top: .6rem; }
   .scale { margin: clamp(2rem, 5vw, 3.2rem) 0; padding: 1.3rem 0 0; border-top: 1px solid rgba(236,231,220,.18); }
   .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
   .scale-say strong { font-weight: 500; color: var(--ink, #ebe6db); }

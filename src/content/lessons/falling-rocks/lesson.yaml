@@ -16,3 +16,7 @@ terms: [meteoroid, meteor, meteorite, meteor-shower, impact-crater, near-earth-o
 needs: [rubble-and-ice]
 next: [things-that-hit-the-earth]
 asks: ["shooting stars", "what is a meteor", "what is a meteorite", "meteor shower", "what is a shooting star", "perseids", "geminids", "leonids"]
+wrong:
+  idea: "A shooting star is a star falling out of the sky."
+  why: "It is a tiny piece of rock or dust burning up in the air, about 100 km above the ground. The nearest star after the Sun is about 40 million million km away."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }

@@ -22,6 +22,7 @@ export const LESSON_SCALE: Record<string, Subject> = {
   'magnetars-and-gamma-ray-bursts': { name: 'A neutron star', size: 'about 20 km across', km: 20 },
   'nebulae-and-star-birth': { name: 'To the Orion Nebula', size: 'about 1,300 light years', km: 1300 * LY_KM },
   'neutron-stars-and-pulsars': { name: 'A neutron star', size: 'about 20 km across', km: 20 },
+  'moons-in-step': { name: 'Io’s orbit round Jupiter', size: '421,800 km out', km: 421800, say: 'Io is about as far from Jupiter as the Moon is from the Earth, and goes round in under two days.' },
   'ocean-moons': { name: 'The depth of Europa’s ocean', size: 'about 60 to 150 km', km: 95, say: 'The Earth is roughly 100 to 200 times as wide as that ocean is deep.' },
   'planets-round-other-stars': { name: 'TRAPPIST-1’s planets', size: 'about 40 light years', km: 40 * LY_KM },
   'red-dwarfs': { name: 'To TRAPPIST-1', size: 'about 40 light years', km: 40 * LY_KM },

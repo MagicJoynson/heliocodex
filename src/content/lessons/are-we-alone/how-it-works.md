@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA, Unidentified Anomalous Phenomena Independent Study Team report (2023)", url: "https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf" }
   - { label: "Space.com, How many stars are in the Milky Way?", url: "https://www.space.com/25959-how-many-stars-are-in-the-milky-way.html" }
   - { label: "SETI Institute, Project Ozma", url: "https://www.seti.org/research/seti-101/project-ozma/" }
@@ -64,4 +65,4 @@ Reading the air of a small rocky planet is at the edge of what the Webb telescop
 
 **How to read a headline.** A claim of life elsewhere has to pass several tests. Is the measurement real, and has another instrument repeated it? Could anything that is not alive produce the same result? Volcanoes, sunlight and ordinary chemistry can make many of the same gases and patterns. So far every claim has stopped at one of these steps. Scientists in this field expect the first true discovery to arrive not as one announcement but as years of evidence adding up.
 
-**If the answer is no.** That would be worth knowing too. A galaxy of several hundred billion stars with life on one planet, and a galaxy full of it, are both hard to imagine. At present nothing rules out either.
+**If the answer is no.** That would be worth knowing too. A galaxy of 100 to 400 billion stars with life on one planet, and a galaxy full of it, are both hard to imagine. At present nothing rules out either.

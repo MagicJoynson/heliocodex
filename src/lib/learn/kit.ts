@@ -57,6 +57,8 @@ export interface PhotoOptions {
   say: [string, string?];
   /** The part of the picture to keep in the middle, as fractions. */
   focus?: [number, number];
+  /** A row of pictures that is shown whole on a narrow screen. */
+  whole?: boolean;
   /** How much of the room the picture fills at the start and after it has drifted closer. */
   zoom?: [number, number];
   /** Fill the room and let the edges run off, for a picture with no black border of its own. */
@@ -105,19 +107,22 @@ export function photoScene(o: PhotoOptions): Scene {
       const room = Math.min(roomW / ratio, h * 0.98, img.naturalHeight / scale / Math.max(z0, z1));
       // a whole world is sized and centred so that all of it is still there at the end of the drift
       const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
-      const ph = fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
+      // a strip of pictures that only makes sense whole is not cropped on a narrow screen
+      const all = o.whole && w <= 760;
+      const ph = all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
       let x = roomX + roomW / 2 - pw * fx, y = h * (o.hero ? 0.5 : 0.49) - ph * fy;
       // room above it for the word in the corner
       if (margin !== undefined) y = Math.max(y, h * 0.05);
       // a picture that fills its room never shows a bare strip along one side
-      if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
+      if (all) { x = 0; y = (h - ph) / 2; }
+      else if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
       if (wide && o.aside) x += w * o.aside;
       // round a whole world the file is pure black, a shade darker than the page: take the lighter of the two so no box shows
       if (margin !== undefined) { ctx.fillStyle = 'rgb(11,11,12)'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighten'; }
       ctx.drawImage(img, x, y, pw, ph);
       ctx.globalCompositeOperation = 'source-over';
       // the edges of the photograph are melted into the page, so it never sits in a hard box
-      const usual = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1), soft = margin === undefined ? usual : Math.min(usual, pw * margin);
+      const usual = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1), soft = all ? 0 : margin === undefined ? usual : Math.min(usual, pw * margin);
       const fade = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, 'rgba(11,11,12,1)'); g.addColorStop(1, 'rgba(11,11,12,0)');

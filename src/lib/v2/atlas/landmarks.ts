@@ -51,7 +51,7 @@ export const landmarks: Landmark[] = [
     note: 'The first black hole to have its picture taken. Its event horizon is four times as wide as Neptune’s orbit. Worked out here from its measured mass, 6.5 billion Suns, for a hole that is not spinning.',
     source: { label: 'European Southern Observatory, 10 April 2019: first image of a black hole (the mass)', url: 'https://www.eso.org/public/news/eso1907/' } },
   { id: 'milky-way', name: 'The Milky Way’s disc', value: 'about 100,000 light years wide', metres: 1e5 * LY, side: 'size',
-    note: 'Our galaxy: a flat disc of a few hundred billion stars. Its edge is not sharp, and counts that include the thin outer parts come out larger.',
+    note: 'Our galaxy: a flat disc of 100 to 400 billion stars. Its edge is not sharp.',
     source: { label: 'NASA, galaxies', url: 'https://science.nasa.gov/universe/galaxies/' } },
   { id: 'laniakea', name: 'The Laniakea supercluster', value: 'about 520 million light years wide', metres: 5.2e8 * LY, side: 'size',
     note: 'The great gathering of about a hundred thousand galaxies that ours belongs to, mapped by which way the galaxies are flowing.',

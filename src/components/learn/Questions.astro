@@ -42,7 +42,7 @@ const { questions, id } = Astro.props;
   .a p { margin: 0; }
   .a .ans { color: var(--ink); font-weight: 400; }
   .a .why { margin-top: .35rem; }
-  @media (min-width: 861px) { .endq { padding: 1.5rem 0; margin: 1.5rem 0; } }
+  @media (min-width: 861px) { .endq { padding: 1.4rem 0; margin: 0; } .endq h2 { font-size: 1.6rem; margin-bottom: .3rem; } }
   @media (max-width: 760px) { .endq { grid-template-columns: minmax(0, 1fr); margin: 1rem 0; padding: 1.2rem 0; } .endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .endq-why { display: none; } summary { flex-direction: column; gap: .4rem; padding: .8rem 0; } .a { margin-bottom: .8rem; } }
   @media print { details:not([open]) > .a { display: block; } }
 </style>

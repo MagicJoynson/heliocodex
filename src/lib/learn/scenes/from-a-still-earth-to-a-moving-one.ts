@@ -10,7 +10,7 @@ import { TAU, photoScene, sun, dot, line } from '../kit';
 const backdrop = stars(90, 1543);
 const ECLIPSE = 'Seven real photographs set side by side: the Moon passing into the Earth’s shadow on 14 March 2025, seen from New Orleans. The edge of the shadow is curved, as only the shadow of a ball always is. In the last two the Moon is wholly in shadow and lit red by sunlight bent through the Earth’s air. Credit: NASA/Eric Bordelon.';
 
-export const lens = photoScene({ src: '/img/learn/lunar-eclipse-sequence-2025.jpg', caption: ECLIPSE, say: ['', ''], hero: true, zoom: [1, 1.3], focus: [0.7, 0.5] });
+export const lens = photoScene({ src: '/img/learn/lunar-eclipse-sequence-2025.jpg', caption: ECLIPSE, say: ['', ''], hero: true, whole: true, zoom: [1, 1.3], focus: [0.7, 0.5] });
 
 const shadow = photoScene({
   src: '/img/learn/lunar-eclipse-sequence-2025.jpg',

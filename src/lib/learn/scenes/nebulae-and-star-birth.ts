@@ -16,7 +16,10 @@ const room = (w: number) => (w > 760 ? w * 0.34 : 0);
 
 // ---- 1. a cloud of gas and dust
 const PUFFS = (() => { const r = rng(7); return Array.from({ length: 38 }, () => ({ a: r() * TAU, d: Math.pow(r(), 0.6), s: 0.18 + r() * 0.3, hue: r() })); })();
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/eagle-nebula-eso.jpg', caption: 'A real photograph: the Eagle Nebula, a cloud of gas and dust with young stars in it, by the Wide-Field Imager on the MPG/ESO 2.2-metre telescope at La Silla, cut down in size. Credit: ESO, CC BY 4.0.', say: ['', ''], hero: true });
+
+const drawing: Scene = {
   caption: 'A nebula, which is Latin for cloud: a huge cloud of gas and dust between the stars. A drawing of the idea, not a real nebula, with the puffs of gas placed at random.',
   stillAt: 4,
   draw({ ctx, w, h, t, say }) {

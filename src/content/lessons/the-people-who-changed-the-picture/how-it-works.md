@@ -66,7 +66,7 @@ Nothing as big as an ordinary star could flash that fast: light takes 1.3 second
 
 <figure class="photo">
   <img src="/img/learn/crab-pulsar-hubble.jpg" alt="A dense field of bright knots and wisps of gas, with two bright stars close together near the middle." width="1100" height="1083" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> The heart of the Crab Nebula, by the Hubble Space Telescope. The pulsar is the left-hand one of the two bright stars near the middle. The telescope recorded one colour of light, and the red was chosen. Credit: Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0.</figcaption>
 </figure>
 
 In 2018 Bell, by then Jocelyn Bell Burnell, was given a Special Breakthrough Prize of 3 million dollars. She gave all of it to a fund, run by the Institute of Physics, that helps women, students from minority ethnic groups and refugees to train as physics researchers.

@@ -61,6 +61,11 @@ Magnifying is the easy part: any telescope can be made to magnify as much as you
 
 A second of arc is one 3,600th of a degree. The same sum shows why no telescope has photographed the Apollo landers from the Earth. At the Moon's distance Hubble cannot separate things less than about 100 m apart, and the landers are about 4 m wide. They have been photographed, but by a spacecraft in orbit round the Moon.
 
+<figure class="photo">
+  <img src="/img/learn/charts/telescope-mirrors-to-scale.svg" alt="Four circles to scale: Hubble 2.4 metres, Webb 6.5, the Very Large Telescope 8.2 and the Extremely Large Telescope 39.3." width="800" height="470" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> The main mirrors of four telescopes, to scale. Doubling the width catches four times the light. The opening of your eye in the dark, about 7 millimetres, would be far too small to print. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **A worked example: how faint?** Light caught goes with the area. The Extremely Large Telescope will have 978 square metres of mirror. That is more than 200 times Hubble's, and about 25 million times the area of the pupil of an eye (sums).
 
 **Many small mirrors.** A single mirror much more than 8 m across is too heavy and bends too much to be made. The answer is to build the mirror from many six-sided pieces, each steered by a computer so that together they act as one surface. The first big telescope built this way was Keck I in Hawaii, which began work in 1993 with 36 pieces making a mirror 10 m across. Webb has 18 pieces. The Extremely Large Telescope will have 798.

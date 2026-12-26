@@ -17,12 +17,17 @@ const strands = STRAND_ORDER.map((strand) => ({ strand, name: STRAND_NAMES[stran
 const moonCards = Object.entries(WORLD_PAGES).filter(([, pg]) => !!(pg.globe ?? pg.picture)).sort(([a], [b]) => (a === 'moon' ? -1 : b === 'moon' ? 1 : 0)).map(([id, pg]) => ({ id, name: body(id)!.name.replace(/^The /, 'The '), src: ['deimos', 'iapetus', 'ida', 'bennu', 'pallas'].includes(id) ? `/img/thumbs/${id}.jpg` : (pg.globe ?? pg.picture)!.src }));
 // four ways into the lessons: the ten-lesson start, then three first looks from the stars out to the whole universe
 const startPack = PACKS.find((p) => p.id === 'start-here')!;
+// on Home the stars lesson keeps the Ring Nebula, from its How it works page: a far lighter picture for a phone than the first look's Crab
+function homeCover(l: (typeof lessons)[number]) {
+  const ring = l.id === 'how-stars-live-and-die' && l.levels.map((v) => ({ ...v, body: /<figure[^>]*>\s*<img src="\/img\/learn\/ring-nebula[\s\S]*/.exec(v.body ?? '')?.[0] ?? '' })).filter((v) => v.body);
+  return cover(ring && ring.length ? { ...l, levels: ring } : l);
+}
 // three lessons from across the range, each with a picture of its own: the first three of these that have one
-const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: cover(l!) }));
+const picks = ['how-stars-live-and-die', 'what-a-black-hole-is', 'the-expanding-universe', 'when-galaxies-collide', 'how-galaxies-form-and-change', 'the-cosmic-web'].map((id) => lessons.find((l) => l.id === id)).filter((l) => l && cover(l)).slice(0, 3).map((l) => ({ id: l!.id, title: l!.data.title, summary: l!.data.summary, pic: homeCover(l!) }));
 import { plainCredit, oneLineCredit as oneLine } from '../lib/learn/credit';
 // every subject with the picture of the first lesson in it that has one, so the subjects can be browsed by eye
 const usedPics = new Set<string>(picks.filter((p) => p.pic).map((p) => p.pic!.src));
-const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => { const c = cover(l); return c && !usedPics.has(c.src); }); const pic = withPic ? cover(withPic) : undefined; if (pic) usedPics.add(pic.src); return { ...g, pic: pic ?? undefined, credit: pic ? oneLine(pic.caption) : '' }; });
+const strandCards = strands.map((g) => { const withPic = lessons.filter((l) => l.data.strand === g.strand).sort((a, b) => a.data.order - b.data.order).find((l) => { const c = homeCover(l); return c && !usedPics.has(c.src); }); const pic = withPic ? homeCover(withPic) : undefined; if (pic) usedPics.add(pic.src); return { ...g, pic: pic ?? undefined, credit: pic ? oneLine(pic.caption) : '' }; });
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 // every picture is sized so that its disc is (diameter ÷ Jupiter's) × --j across
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));

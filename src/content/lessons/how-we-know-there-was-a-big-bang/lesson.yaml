@@ -16,3 +16,7 @@ terms: [big-bang, redshift, hubble-constant, cosmic-microwave-background, big-ba
 needs: [the-expanding-universe, the-first-minutes]
 next: [the-oldest-light, dark-matter-and-dark-energy]
 asks: ["what is the big bang", "how did the universe begin", "proof of the big bang"]
+wrong:
+  idea: "The Big Bang was an explosion into empty space."
+  why: "There was no empty space waiting for it. The Big Bang was the start of space as we know it, and space has been expanding since, carrying matter with it."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }

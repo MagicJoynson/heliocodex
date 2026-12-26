@@ -15,3 +15,7 @@ guess:
 terms: [star, plasma, nuclear-fusion, solar-core, radiative-zone, convective-zone, photosphere, rayleigh-scattering]
 next: [how-the-sun-shines, the-active-sun]
 asks: ["why is the sky blue", "what colour is the sun", "why is the sun yellow", "what is the sun made of", "how hot is the sun"]
+wrong:
+  idea: "The Sun is an average star."
+  why: "It is bigger and brighter than most. Most stars are red dwarfs, each far dimmer than the Sun."
+  source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }

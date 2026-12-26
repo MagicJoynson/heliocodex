@@ -1,0 +1,24 @@
+---
+// On a phone an opening picture carries one or two lines: what kind of picture it is, and who made it under what
+// licence. The rest of the caption is behind "About this picture", so that the title is on the first screen.
+interface Props { kind: string; credit: string; full: string }
+const { kind, credit, full } = Astro.props;
+---
+<div class="pic-short">
+  <p><b>{kind}</b> <span set:html={credit} /></p>
+  {full && <details><summary>About this picture</summary><p set:html={full} /></details>}
+</div>
+
+<style is:global>
+  .pic-short { display: none; }
+  @media (max-width: 760px) {
+    .pic-short { display: block; order: 1; padding: .4rem var(--gutter) 0; font: italic 300 .8125rem/1.35 var(--r-serif, Georgia, serif); color: var(--ink-faint, #a8a296); position: relative; z-index: 1; }
+    .pic-short p { margin: 0; }
+    .pic-short b { font-style: normal; font-weight: 400; color: var(--accent, #e9c48a); }
+    .pic-short b + span { margin-left: .25em; }
+    .pic-short summary { display: inline-block; min-height: 28px; padding-top: .3rem; cursor: pointer; color: var(--ink-soft, #d8d2c5); font-style: normal; text-decoration: underline; text-underline-offset: .2em; }
+    .pic-short details[open] p { padding: .2rem 0 .3rem; }
+    .l-hero > .cap, .op-pic > figcaption { display: none !important; }
+  }
+  @media print { .pic-short { display: none !important; } }
+</style>

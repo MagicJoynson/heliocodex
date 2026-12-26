@@ -6,7 +6,7 @@
  */
 import { type Scene, SOFT, ACCENT, FAINT, clamp, ease, label, stars } from '../stage';
 import { type Step, NONE } from '../steps';
-import { TAU, dot, line, ring } from '../kit';
+import { TAU, dot, line, ring, photoScene } from '../kit';
 
 const backdrop = stars(110, 503);
 const E = 0.968, Q_NEAR = 0.575, A = Q_NEAR / (1 - E), Q_FAR = A * (1 + E), B = A * Math.sqrt(1 - E * E), PERIOD = 27700 / 365.25;
@@ -26,7 +26,10 @@ const CURVE = Array.from({ length: 241 }, (_, i) => place(i / 240).r);
 const INSIDE_JUPITER = (() => { let n = 0; for (let i = 0; i < 4000; i++) if (place(i / 4000).r < 5.203) n++; return (n / 4000) * PERIOD; })();
 
 // ---- 1. the orbit, to scale
-export const lens: Scene = {
+// the opening is a photograph; the drawing that stood there is still the first picture of the story
+export const lens = photoScene({ src: '/img/learn/comet-mcnaught-paranal-2007.jpg', caption: 'A real photograph: Comet McNaught over the Pacific Ocean in January 2007, seen from Paranal in Chile. The head is at the lower left, near the horizon, and the streaked fan is its tail of dust. The light on the right is the Moon. Credit: ESO/H. H. Heyer, CC BY 4.0.', say: ['', ''], hero: true, edge: 0.25, focus: [0.18, 0.6] });
+
+const drawing: Scene = {
   caption: 'The orbit of Halley’s Comet drawn to scale beside the orbits of the planets, as the Jet Propulsion Laboratory’s Small-Body Database gives it. The comet’s path is seen from above the Sun, and the direction it points in is not shown. The comet moves faster than real time, about five years each second.',
   stillAt: 7,
   draw({ ctx, w, h, t, say }) {
@@ -104,5 +107,5 @@ const tails: Scene = {
 };
 
 // one picture to each step of the first look: its paragraphs and photographs, in order
-export const steps: Step[] = [lens, distance, tails, NONE, NONE, NONE, distance, lens, tails, NONE, NONE];
+export const steps: Step[] = [drawing, distance, tails, NONE, NONE, NONE, distance, drawing, tails, NONE, NONE];
 /** Old name, kept until the lesson layout reads `steps`. */

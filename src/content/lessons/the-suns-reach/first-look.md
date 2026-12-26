@@ -40,7 +40,7 @@ The wind blows past all the planets. It is what pushes a comet's blue tail strai
 
 <figure class="photo">
   <img src="/img/learn/comet-hale-bopp-1997-eso.jpg" alt="A comet with a bright head and two tails against a field of stars: a straight blue one and a wide, curved, cream-coloured one." width="1100" height="773" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> Comet Hale-Bopp on 14 March 1997. It has two tails. The straight blue one is gas, blown directly away from the Sun by the wind. The wide pale one is dust, which lags behind along the comet's path. Credit: ESO/E. Slawik.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> Comet Hale-Bopp on 14 March 1997. It has two tails. The straight blue one is gas, blown directly away from the Sun by the wind. The wide pale one is dust, which lags behind along the comet's path. Credit: ESO/E. Slawik, CC BY 4.0.</figcaption>
 </figure>
 
 Far beyond the last planet, the wind finally runs out of push. That is where the Sun's own space ends and the space between the stars begins. The whole region inside is like a giant bubble with the Sun and planets in the middle.

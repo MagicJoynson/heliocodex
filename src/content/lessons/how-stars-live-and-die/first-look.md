@@ -45,11 +45,6 @@ When the fuel in the middle runs low, a star swells into a giant. What happens n
 
 **A gentle ending.** A star like the Sun lets its outer layers drift into space, forming a glowing shell of gas that is lit by the hot core for some thousands of years. The core that is left is called a white dwarf. It has about half the mass of the Sun, squeezed into a ball the size of the Earth, so a teaspoonful of it would weigh several tonnes. It no longer makes any energy and simply cools down over a very long time.
 
-<figure class="photo">
-  <img src="/img/learn/ring-nebula-hubble.jpg" alt="An oval ring of orange gas round a blue middle, with a small white dot at its centre." width="1100" height="1100" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> The Ring Nebula, about 2,000 light years away, by the Hubble Space Telescope. A star like the Sun has let its outer layers drift away. The small dot in the middle is what is left of it, a white dwarf. Credit: NASA, ESA and C. Robert O'Dell (Vanderbilt University), CC BY 4.0.</figcaption>
-</figure>
-
 **A violent ending.** A star of more than about eight Suns ends in a very different way. It goes on finding new fuel, each burning faster than the last, until its middle is iron, which gives no more energy. With nothing left to hold it up, the middle falls in on itself in less than a second, and the rest of the star is thrown out in an explosion called a supernova. For a few weeks one supernova can outshine a whole galaxy of stars.
 
 **What is left.** Sometimes the collapsed middle becomes a neutron star: more than the mass of the Sun packed into a ball only about 20 km across. If the star was heavier still, nothing can stop the collapse, and it becomes a black hole.

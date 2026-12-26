@@ -1,4 +1,5 @@
 ---
+import { eagerFirst } from '../../../lib/learn/first-picture';
 import Crumbs from '../../../components/Crumbs.astro';
 import ScaleRail from '../../../components/ScaleRail.astro';
 import { LESSON_SCALE } from '../../../data/scale-subjects';
@@ -69,6 +70,7 @@ const named = (openings as Record<string, { src: string; alt: string; width: num
 const lead = chosen.has(level) ? photos[chosen.get(level)!].replace(' loading="lazy"', '')
   : named && `<figure class="photo"><img src="${named.src}" alt="${named.alt.replace(/"/g, '&quot;')}" width="${named.width}" height="${named.height}" /><figcaption>${named.caption}</figcaption></figure>`;
 // its width for each unit of height, so that a tall picture can be made narrower and never squashed, and its own width, past which it is not drawn (see .lead-pic in lesson.css)
+const leadHtml = lead && eagerFirst(lead);
 const leadSize = lead && /<img[^>]*?width="(\d+)" height="(\d+)"/.exec(lead);
 // on a long level, the bold lead-ins also make a short list beside the text on a very wide screen
 const parts: { id: string; name: string }[] = [];
@@ -97,7 +99,7 @@ const long = parts.length >= 4 && (entry.body ?? '').split(/\s+/).length >= 900;
         ))}
       </ol>
 
-      {lead && <div class="lead-pic prose" style={leadSize && `--shape: ${(+leadSize[1] / +leadSize[2]).toFixed(4)}; --file: ${leadSize[1]}px`} set:html={lead} />}
+      {lead && <div class="lead-pic prose" style={leadSize && `--shape: ${(+leadSize[1] / +leadSize[2]).toFixed(4)}; --file: ${leadSize[1]}px`} set:html={leadHtml} />}
     </div>
 
     {figure === 'black-hole-sizes' && <BlackHoleSizes />}
