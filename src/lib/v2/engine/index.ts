@@ -73,6 +73,8 @@ export interface Engine {
   flyTo(view: View, opts?: { secs?: number; /** the names have been asked for */ named?: boolean }): Promise<void>;
   /** Go to one of the composed views worth seeing. False if there is none of that name. */
   showView(id: string): boolean;
+  /** run the shadow on from where it stopped, or show it come in again */
+  runView(): void;
   /** "How big is it all": stand at its start (or leave it where it is); then move along it, or let it run */
   pullBack(on: boolean): void;
   pullLift(share: number): void;

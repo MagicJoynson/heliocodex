@@ -67,7 +67,7 @@ export interface Readout {
   /** a saved view's own line, without the rest of the note */
   why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
-  illustrative?: boolean; viewing?: boolean;
+  illustrative?: boolean; viewing?: boolean; viewLine?: string; viewRun?: 'on' | 'again';
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
   /** metres from the Sun to the star, galaxy or nebula you are at, which is not the same as how far you are from it */
@@ -1261,6 +1261,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let stood: { id: string; off: V3; look: V3; up: V3 } | null = null, sweepTo = 0;
   const endSweep = () => { if (!sweepTo) return; sweepTo = 0; system.setRate(1); };
   const holdView = () => {
+    if (sweepTo && system.rate !== SWEEP_RATE) sweepTo = 0; // (the reader has taken the clock)
     if (sweepTo && system.timeMs >= sweepTo) { const at = sweepTo; endSweep(); system.setTime(new Date(at).toISOString()); }
     const s = stood?.id === view!.id ? { eye: add(posOf(view!.from), stood.off), look: stood.look, up: stood.up } : standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
@@ -1809,6 +1810,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // in a view the reading is how far off the thing we came to see is
       ...(view ? { dist: Math.max(0, len(sub(where.pos(view.at), cam)) - radOf(view.at)), of: view.at === 'earth' ? 'Earth' : system.body(view.at)?.name ?? PLANET_NAMES[view.at] ?? view.name, solid: false } : { dist: above, of: around?.name, solid: held.radius > 0 && !isCraftId(nearId) }),
       viewing: !!view,
+      viewLine: view?.line,
+      // the shadow, stopped at its longest: it can be let run on, and seen again
+      viewRun: view?.stand.kind === 'shadow' && !sweepTo && !reduced && !reducedMotion ? (system.timeMs < Date.parse(view.time!) + (view.stand.out - 1) * 60_000 ? 'on' as const : 'again' as const) : undefined,
       strayed,
       own: f.mode === 'cruise' ? undefined : (() => {
         const ga = galaxyOf(focusKey);
@@ -1826,7 +1830,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.aside ? `${view.why}. ${view.aside}` : view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -2198,6 +2202,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     pullLift(share: number) { lift = share; if (pb) { holdPull(); forceCtx = true; } },
     pullTo(s: number) { if (!pb) return; pb.playing = false; pb.s = Math.min(1, Math.max(0, s)); holdPull(); forceCtx = true; },
     pullPlay(v: boolean) { if (!pb) return; if (v && pb.s >= 1) pb.s = 0; pb.playing = v; forceCtx = true; },
+    runView() {
+      if (view?.stand.kind !== 'shadow') return;
+      const peak = Date.parse(view.time!), on = system.timeMs < peak + (view.stand.out - 1) * 60_000;
+      if (!on) system.setTime(new Date(peak - view.stand.run * 60_000).toISOString());
+      sweepTo = on ? peak + view.stand.out * 60_000 : peak;
+      system.setRate(SWEEP_RATE); freshPlanets();
+    },
     showView(id: string): boolean {
       endDive(false);
       pb = null;

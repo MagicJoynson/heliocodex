@@ -9,6 +9,10 @@ export interface View {
   name: string;
   /** one short, true line on why it is worth seeing */
   why: string;
+  /** a few words for the second line of a phone, where the distance would be */
+  line: string;
+  /** what else to own up to in the longer note */
+  aside?: string;
   /** what you stand on or beside, and what you look at */
   from: string;
   at: string;
@@ -22,20 +26,20 @@ export interface View {
     | { kind: 'rings'; radii: number; lift: number; round: number }
     | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
     | { kind: 'spot'; height: number /* km straight above Jupiter's Great Red Spot */ }
-    | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */ }
+    | { kind: 'shadow'; radii: number /* from the Earth's middle, straight over where the Moon's shadow falls */; run: number /* minutes before the view's time that the shadow starts running in */; out: number /* and minutes after it that it can be run on for */ }
     | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
 export const VIEWS: View[] = [
-  { id: 'earthrise', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
-  { id: 'earth-sunrise', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
-  { id: 'eclipse-2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', stand: { kind: 'shadow', radii: 3.1, run: 90 } },
-  { id: 'great-red-spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
-  { id: 'saturn-rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
-  { id: 'jupiter-from-io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
-  { id: 'saturn-from-iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 3000, above: 2.6, low: 1 } },
-  { id: 'neptune-from-triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
-  { id: 'pluto-and-charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
+  { id: 'earthrise', line: 'Apollo 8, 24 December 1968', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
+  { id: 'earth-sunrise', line: 'Sunrise, from space', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
+  { id: 'eclipse-2027', line: 'Eclipse, 2 August 2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', aside: 'The shadow is drawn a little darker than life, and the clouds are not that day’s', stand: { kind: 'shadow', radii: 3.1, run: 90, out: 110 } },
+  { id: 'great-red-spot', line: 'The Great Red Spot', name: 'Great Red Spot', from: 'jupiter', at: 'jupiter', lens: 55, why: 'A storm wider than the Earth, 21 degrees south of Jupiter’s equator', stand: { kind: 'spot', height: 41_000 } },
+  { id: 'saturn-rings', line: 'Under the rings', name: 'Under Saturn’s rings', from: 'saturn', at: 'saturn', lens: 62, why: 'The rings are 270,000 km across, and mostly only about 10 m thick', stand: { kind: 'rings', radii: 2.5, lift: 7, round: 62 } },
+  { id: 'jupiter-from-io', line: 'Seen from Io', name: 'Jupiter from Io', from: 'io', at: 'jupiter', lens: 42, orbitHours: 42.5, why: 'From Io, Jupiter is nearly forty full Moons wide', stand: { kind: 'horizon', height: 1800, above: 14, low: 3 } },
+  { id: 'saturn-from-iapetus', line: 'Seen from Iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 3000, above: 2.6, low: 1 } },
+  { id: 'neptune-from-triton', line: 'Seen from Triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
+  { id: 'pluto-and-charon', line: 'With Charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
 ];
 
 export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; spot: () => V3; north: V3; tall: () => boolean }

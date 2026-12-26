@@ -160,6 +160,7 @@ import { groups } from '../lib/nav';
         <button type="button" class="pill" id="goto-btn" aria-expanded="false" aria-controls="goto-list">Go to</button>
         <nav class="sheet goto-list" id="goto-list" aria-label="Go to" hidden></nav>
       </div>
+      <button type="button" class="pill" id="view-run" hidden>Let it run on</button>
       <button type="button" class="pill" id="view-next" hidden>Next view</button>
       <div class="pop" id="time">
         <button type="button" class="pill" id="time-btn" aria-expanded="false" aria-controls="time-sheet">Time</button>
@@ -754,7 +755,7 @@ import { groups } from '../lib/nav';
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', world?.diving ? `${looks ? '' : 'Artist’s impression · '}${/^It broke/.test(r.note ?? '') ? 'lost 10:32 UTC' : `${/^In (?:about )?(\d+ (?:hour|minute)s?)/.exec(r.note ?? '')?.[1].replace(/minutes?/, 'min') ?? ''} left`}` : shadowed ? shadowed : r.viewing ? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', world?.diving ? `${looks ? '' : 'Artist’s impression · '}${/^It broke/.test(r.note ?? '') ? 'lost 10:32 UTC' : `${/^In (?:about )?(\d+ (?:hour|minute)s?)/.exec(r.note ?? '')?.[1].replace(/minutes?/, 'min') ?? ''} left`}` : shadowed ? shadowed : r.viewing ? r.viewLine ?? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {
@@ -786,6 +787,8 @@ import { groups } from '../lib/nav';
               const beside = here && !!world?.besidePlanet;
               if (!beside && r.mode !== 'cruise') skyView = 'day'; // not on the way round to the other view
               body.classList.toggle('viewing', !!r.viewing);
+              { const run = $('view-run'), label = r.viewRun === 'again' ? 'Watch again' : 'Let it run on';
+                if (run.hidden === !!r.viewRun || (r.viewRun && run.textContent !== label)) { run.hidden = !r.viewRun; run.textContent = label; phone?.sync(); } }
               showPull(r.pull);
               // a phone has no room for the note: the view's one line shows as you arrive, then leaves the picture alone
               { const line = $('view-line'), text = r.viewing && narrow.matches ? r.why ?? '' : '';
@@ -1034,6 +1037,7 @@ import { groups } from '../lib/nav';
         if (far && farRow && firstRow) { firstRow.after(far); far.after(farRow); } }
       const openView = (v: (typeof VIEWS)[number]) => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; };
       // on a phone, the next one along (the button shows once a view's words have gone)
+      $('view-run').addEventListener('click', () => { world.runView(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
       $('view-next').addEventListener('click', () => { const i = VIEWS.findIndex((v) => ($('view-line').dataset.t ?? '').startsWith(v.why)); $('view-next').hidden = true; openView(VIEWS[(i + 1) % VIEWS.length]!); });
       // views worth seeing, first in the list: one tap each, and the address can be passed on
       { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
@@ -1752,10 +1756,7 @@ import { groups } from '../lib/nav';
           // a trip to or from a star stays in the galaxy, however far the star is, and does not go on naming the one you left
           const going = body.classList.contains('tripping') && !body.classList.contains('trip-end');
           // once a trip has left a world, only the system it is crossing is named until you arrive
-          if (going && L < 14.5) {
-            if (id.startsWith('sys:')) return [MW, [sysName(id.slice(4).split('.')[0]), null]];
-            if (!world.planetSystem && (id.startsWith('craft:') || inSystem)) return [MW, [SS[0], null]];
-          }
+          if (going && L < 14.5) return [MW, [SS[0], null]]; // (this close to the Sun there is no other system to be in)
           if (!id.startsWith('sys:') && world.planetSystem) { const s = world.planetSystem.slice(4); return [MW, [sysName(s), null]]; }
           if (id.startsWith('craft:')) return [MW, SS, [name, null]];
           if (id.startsWith('sys:')) {
@@ -1980,7 +1981,8 @@ import { groups } from '../lib/nav';
       /* ---- the readout and the speed pill, side by side. The full throttle opens above the pill only while you change gear */
       .hud-l { display: flex; align-items: flex-end; gap: 14px; min-width: 0; pointer-events: none; }
       .gears { position: relative; flex: none; pointer-events: auto; }
-      .gears[hidden], .gear-pill[hidden], #view-next[hidden] { display: none; }
+      .gears[hidden], .gear-pill[hidden], :is(#view-next, #view-run)[hidden] { display: none; }
+      .controls #view-run:not([hidden]) ~ #view-next { display: none; } /* one place button at a time */
       .gears:not([hidden]) { display: flex; gap: 8px; }
       /* a drag of the view must not paint the words it passes over as selected text */
       body:has(#space:active), body:has(.deep-labels :active) { user-select: none; -webkit-user-select: none; }
@@ -2517,7 +2519,7 @@ import { groups } from '../lib/nav';
         .controls { left: 0; right: 0; bottom: var(--foot); width: fit-content; max-width: calc(100vw - 8px); margin: 0 auto; align-items: center; gap: 0; padding: 0 5px; border: 1px solid var(--line); border-radius: 25px; background: rgba(9,9,11,.8); transition: opacity .25s ease; }
         .controls .pop:not(.more) { position: static; }
         .controls :is(.pill, .gear-pill, .sys-compare, .star-cmp) { position: static; display: inline-flex; align-items: center; justify-content: center; width: auto; min-width: 44px; min-height: 48px; padding: 0 10px; border: 0; border-radius: 22px; background: none; font: var(--quiet); letter-spacing: 0; text-transform: none; color: var(--ink); white-space: nowrap; }
-        .controls :is(.sys-compare, .star-cmp, .gear-pill, #view-next)[hidden] { display: none; }
+        .controls :is(.sys-compare, .star-cmp, .gear-pill, #view-next, #view-run)[hidden] { display: none; }
         .controls .star-cmp { transform: none !important; opacity: 1 !important; }
         .controls :is(.pill, .gear-pill, .sys-compare, .star-cmp):is([aria-expanded='true'], [aria-pressed='true']) { color: var(--warm); background: none; }
         .controls :is(button, a):focus-visible { outline: 2px solid var(--warm); outline-offset: -4px; }
