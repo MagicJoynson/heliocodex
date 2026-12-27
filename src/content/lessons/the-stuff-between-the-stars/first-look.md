@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -32,7 +32,7 @@ Most of the stuff between the stars is hydrogen gas, and cold hydrogen gives out
 
 All of this matters because it is what stars are made of. Where the gas is thickest and coldest it falls together into new stars, as in these pillars. When stars die they throw much of their gas back out, with new elements added. The same atoms go round again and again.
 
-Astronomers call all of it the interstellar medium, and the large clouds in it where stars form are called molecular clouds. About 99 per cent of the material is gas, mostly hydrogen and helium with a little of the other elements. The remaining 1 per cent is dust: tiny solid grains of rocky or carbon-rich material, which in cold clouds pick up a coat of ice. Dust is far scarcer than gas. Most are far too small to see. Their radii start at a few millionths of a millimetre, the small ones far outnumber the large, and even the largest are only about a thousandth of a millimetre.
+Astronomers call all of it the interstellar medium, and the large clouds in it where stars form are called molecular clouds. About 99 per cent of the material is gas, mostly hydrogen and helium with a little of the other elements. The remaining 1 per cent is dust: tiny solid grains of rocky or carbon-rich material, which in cold clouds pick up a coat of ice. Dust is far scarcer than gas. The grains are far too small to see. Their radii start at a few millionths of a millimetre, the small ones far outnumber the large, and even the largest are only about a thousandth of a millimetre.
 
 Those are averages, and the real thing is patchy. In some clouds the gas and dust are a thousand times thicker than average or more, and still thinner than any vacuum we can make on the Earth. Space is mostly empty because the stars take up so little of it. Light crosses the width of the Sun in about four and a half seconds, but takes more than four years to reach the nearest star. In all that room, the gas and dust of the Milky Way make up about 10 to 15 per cent of the mass of its disc, or about 10 billion times the mass of the Sun.
 

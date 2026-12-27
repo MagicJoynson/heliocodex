@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -43,7 +43,7 @@ questions:
 
 **The 21 centimetre signal.** A hydrogen atom is one proton with one electron. Each behaves like a tiny magnet, and the two can point the same way or opposite ways. Opposite has slightly less energy. When an atom drops from one to the other it gives out a radio wave 21 centimetres long. A Dutch student, Hendrik van de Hulst, worked out in 1944 that this should happen, and it was first picked up in 1951. Radio waves pass through dust, so this one signal lets astronomers map the gas right across the Milky Way.
 
-**Molecules.** In the coldest clouds, atoms join into molecules. Hundreds of different kinds have been found in space by the radio waves they give out, the largest of them built of 60 or 70 carbon atoms.
+**Molecules.** In the coldest clouds, atoms join into molecules. Hundreds of different kinds have been found in space, most of them by their radio waves. The largest, built of 60 or 70 carbon atoms, were found by their infrared light.
 
 <figure class="photo">
   <img src="/img/learn/charts/how-empty-space-is.svg" alt="A chart of four bars: air in a room, 50 million million million atoms in a cubic centimetre; a thick cloud between the stars, 1,000 or more; space between the stars on average, about 1; space round the Sun, about 0.1." width="800" height="506" loading="lazy" />

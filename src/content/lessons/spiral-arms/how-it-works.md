@@ -3,6 +3,7 @@ lastChecked: 2026-12-27
 sources:
   - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
   - { label: "NASA, The Milky Way galaxy", url: "https://science.nasa.gov/resource/the-milky-way-galaxy/" }
+  - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "Dobbs and Baba 2014, Dawes Review 4: Spiral structures in disc galaxies", url: "https://arxiv.org/abs/1407.5062" }
   - { label: "ESA/Hubble, Out of this whirl: the Whirlpool Galaxy (M51) and companion galaxy (2005)", url: "https://esahubble.org/images/heic0506a/" }
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
