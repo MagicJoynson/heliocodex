@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "Heliocodex licences: HYG star database v4.4, David Nash, CC BY-SA 4.0", url: "https://heliocodex.com/licences" }
   - { label: "NASA Imagine the Universe, Stars", url: "https://imagine.gsfc.nasa.gov/science/objects/stars1.html" }

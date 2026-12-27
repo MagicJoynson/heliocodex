@@ -37,7 +37,7 @@ Working outward from the centre:
 
 **The radiative zone** reaches out to about 70% of the radius. Energy crosses it as light, but the gas is so dense that the light is absorbed and sent off in a new direction almost at once, again and again. NASA gives about 170,000 years for energy to get from the core to the top of the next layer out, the convection zone, just under the surface.&#8288;<a class="src" href="https://science.nasa.gov/sun/facts/" aria-label="Source: NASA, Sun facts"></a>
 
-**The convective zone** is the outer 30%. Here the gas carries the heat itself, rising hot, cooling at the top and sinking again, like a pan on the boil. The tops of the rising columns are the granules that pattern the surface, each about the size of France.&#8288;<a class="src" href="https://astro4edu.org/resources/glossary/term/446/" aria-label="Source: IAU astro4edu glossary: Granulation"></a>
+**The convective zone** is the outer 30%. Here the gas carries the heat itself, rising hot, cooling at the top and sinking again, like a pan on the boil. The tops of the rising columns are the granules that pattern the surface, each about 1,500 km across.&#8288;<a class="src" href="https://astro4edu.org/resources/glossary/term/446/" aria-label="Source: IAU astro4edu glossary: Granulation"></a>
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />

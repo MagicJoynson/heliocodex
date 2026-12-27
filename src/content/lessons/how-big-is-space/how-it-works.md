@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "Heliocodex licences: HYG star database v4.4, David Nash, CC BY-SA 4.0", url: "https://heliocodex.com/licences" }
   - { label: "NASA, 1961: antennas conducted radar experiments", url: "https://www.nasa.gov/directorates/heo/scan/images/history/March1961.html" }
@@ -23,6 +23,7 @@ sources:
   - { label: "Reid and Menten, The first stellar parallaxes revisited (2020)", url: "https://arxiv.org/abs/2009.11913" }
   - { label: "Riess and others, A comprehensive measurement of the local value of the Hubble constant (2022)", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Planck 2018 results: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "Physics Today, solar radar: the first radar echoes from the Sun, 1959", url: "https://physicstoday.aip.org/news/solar-radar" }
 questions:
   - kind: recall
     q: "About how many times further away is the nearest star than Neptune?"
@@ -57,7 +58,7 @@ No single ruler works for space. Distances further out are too large to reach, s
 
 **Rung one: a laser to the Moon.** Astronauts and robot landers left mirrors on the Moon between 1969 and 1973.&#8288;<a class="src" href="https://arxiv.org/abs/1309.6294" aria-label="Source: Murphy, Lunar laser ranging: the millimeter challenge"></a> An observatory fires a laser at one and times the flash coming back, about 2.5 seconds later.&#8288;<a class="src" href="https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" aria-label="Source: NIST, To the Moon and Back in 2.5 Seconds"></a> Half that time, multiplied by the speed of light, is the distance. It is now known to within millimetres.&#8288;<a class="src" href="https://arxiv.org/abs/1309.6294" aria-label="Source: Murphy, Lunar laser ranging: the millimeter challenge"></a>
 
-**Rung two: the size of the Earth's orbit.** The timing of the planets had long given the shape of the Solar System: which orbit is how many times wider than which. What was missing was any one length in kilometres. In 1961 radar signals were bounced off Venus, and the time the echo took gave its distance directly. Radar cannot do this with the Sun, which does not send back an echo, but with one gap known, the whole plan of orbits fell into place, including the distance from the Earth to the Sun.&#8288;<a class="src" href="https://www.nasa.gov/directorates/heo/scan/images/history/March1961.html" aria-label="Source: NASA, 1961: antennas conducted radar experiments"></a>&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/transit/venus0412.html" aria-label="Source: NASA eclipse web site, the 2004 and 2012 transits of Venus"></a> That distance is the astronomical unit, or au.
+**Rung two: the size of the Earth's orbit.** The timing of the planets had long given the shape of the Solar System: which orbit is how many times wider than which. What was missing was any one length in kilometres. In 1961 radar signals were bounced off Venus, and the time the echo took gave its distance directly. The Sun is no use for this: it has no solid surface to send back a sharp echo. But with one gap known, the whole plan of orbits fell into place, including the distance from the Earth to the Sun.&#8288;<a class="src" href="https://www.nasa.gov/directorates/heo/scan/images/history/March1961.html" aria-label="Source: NASA, 1961: antennas conducted radar experiments"></a>&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/transit/venus0412.html" aria-label="Source: NASA eclipse web site, the 2004 and 2012 transits of Venus"></a> That distance is the astronomical unit, or au.
 
 **Rung three: parallax.** Hold up a finger and close one eye, then the other: the finger jumps against the wall. Astronomers do the same with the two sides of the Earth's orbit, about 300 million km apart. A near star shifts against the far ones, and half the whole shift is called its parallax.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" aria-label="Source: NASA Imagine the Universe, the nearest star"></a>
 
@@ -96,7 +97,7 @@ Our star page rounds that to 11. Bessel got a parallax of 0.314, which puts the 
 | To Neptune from the Sun | 4,700 years | 8 years | 4 hours 10 minutes |
 | To the nearest star | 42 million years | 75,000 years | 4.25 years |
 
-Voyager 1 is the fastest thing to have left the Solar System, and it has been flying since 1977.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/voyager-1/" aria-label="Source: NASA, Voyager 1"></a> It is still less than a thousandth of the way to the nearest star.
+No spacecraft has gone further than Voyager 1, which has been flying since 1977.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/voyager-1/" aria-label="Source: NASA, Voyager 1"></a> It is still less than a thousandth of the way to the nearest star.
 
 **The gaps grow.** The planets take up the innermost 30 au. The nearest star, Proxima Centauri, is 4.25 light years away, about 269,000 au.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" aria-label="Source: NASA Imagine the Universe, the nearest star"></a> That is nearly nine thousand times further than Neptune. In between there is, probably, a thinly spread cloud of comets that nobody has ever seen.&#8288;<a class="src" href="https://science.nasa.gov/solar-system/oort-cloud/" aria-label="Source: NASA, the Oort cloud"></a> Stars are so small for the distances between them that they almost never collide. Galaxies are another matter: the Andromeda Galaxy is only about 25 widths of the Milky Way away, so large galaxies run into one another often.
 

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA image library, Chamitoff in the Destiny laboratory (iss017e019007)", url: "https://images.nasa.gov/details/iss017e019007" }
   - { label: "Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
@@ -15,6 +15,7 @@ sources:
   - { label: "NASA Space Place, what is a barycentre?", url: "https://spaceplace.nasa.gov/barycenter/en/" }
   - { label: "Lawrence Berkeley National Laboratory, precession of the perihelion of Mercury", url: "https://aether.lbl.gov/www/classes/p10/gr/PrecessionperihelionMercury.htm" }
   - { label: "Richard Pogge, Ohio State University, real-world relativity: the GPS navigation system", url: "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" }
+  - { label: "NSSDC: Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
 questions:
   - kind: recall
     q: "About what fraction of your weight on the Earth would you have on the Moon?"
@@ -54,7 +55,7 @@ Distance is measured between centres. Standing on the ground you are about 6,400
 
 **Why astronauts float.** The International Space Station flies about 400 km up, where gravity is still about nine tenths as strong as on the ground. Nothing there is weightless in the sense of being beyond gravity. The station and everyone in it are in free fall: falling round the Earth, and missing it, all the time. With nothing pushing up on their feet, they feel no weight. The lesson on orbits explains the falling and missing.
 
-**Both bodies move.** The Earth pulls on the Moon, and the Moon pulls back just as hard. So the Earth does not sit still while the Moon circles it. Both go round a balance point between them, like two skaters holding hands, with the heavier one making the smaller circle. For the Earth and Moon that point lies inside the Earth, about 4,700 km from its centre. For the Sun and Jupiter it lies just outside the Sun's surface.&#8288;<a class="src" href="https://spaceplace.nasa.gov/barycenter/en/" aria-label="Source: NASA Space Place, what is a barycentre?"></a> That small wobble of a star is one of the ways planets round other stars are found.
+**Both bodies move.** The Earth pulls on the Moon, and the Moon pulls back just as hard. So the Earth does not sit still while the Moon circles it. Both go round a balance point between them, like two skaters holding hands, with the heavier one making the smaller circle. For the Earth and Moon that point lies inside the Earth, about 4,700 km from its centre, a sum from their masses and the distance between them.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" aria-label="Source: NSSDC: Moon fact sheet"></a> For the Sun and Jupiter it lies just outside the Sun's surface.&#8288;<a class="src" href="https://spaceplace.nasa.gov/barycenter/en/" aria-label="Source: NASA Space Place, what is a barycentre?"></a> That small wobble of a star is one of the ways planets round other stars are found.
 
 **Einstein's deeper answer.** Newton's rule says how strong gravity is. It does not say what gravity is, and Newton admitted he did not know. In 1915 Albert Einstein gave a different picture: mass bends the space and time around it, and other things simply follow the straightest path they can through that bent space. For everyday purposes the two pictures give the same answers. They differ where gravity is strong or the measurement is very fine.
 

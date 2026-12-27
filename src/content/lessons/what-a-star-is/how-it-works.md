@@ -17,6 +17,8 @@ sources:
   - { label: "Adams and Laughlin, A dying universe (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Chapman, First light: switching on stars at the dawn of time (2022)", url: "https://arxiv.org/abs/2212.00733" }
   - { label: "National Women's History Museum, Cecilia Payne-Gaposchkin", url: "https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" }
+  - { label: "NSSDC: Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "HyperPhysics: spectral classes of stars", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
 questions:
   - kind: recall
     q: "What holds a star in shape for billions of years?"
@@ -33,7 +35,7 @@ questions:
 ---
 **A balance.** A star is a contest between two things. Gravity pulls all of its gas towards the middle. The heat of the gas pushes back out. Where the two are equal the star holds its shape, and it can stay that way for billions of years.
 
-The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 million degrees. At that temperature the nuclei of hydrogen atoms hit each other hard enough to join into helium, and each joining lets out a little energy. This is nuclear fusion. The Sun turns about 600 million tonnes of hydrogen into helium every second, and has enough to go on for billions of years yet.
+The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 million degrees. At that temperature the nuclei of hydrogen atoms hit each other hard enough to join into helium, and each joining lets out a little energy. This is nuclear fusion. The Sun turns about 600 million tonnes of hydrogen into helium every second, and has enough to go on for billions of years yet.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" aria-label="Source: NSSDC: Sun fact sheet"></a>
 
 **The lower limit.** Fusion needs that heat, and the heat needs weight. A ball of gas with less than about 8 per cent of the Sun's mass, roughly 80 times the mass of Jupiter, never gets hot enough in the middle to keep hydrogen burning. It glows dull red from the heat of its own shrinking and slowly cools. These are brown dwarfs: too heavy to be planets and too light to be stars.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/types/" aria-label="Source: NASA, Types of stars"></a>
 
@@ -68,7 +70,7 @@ The last column is the surprise. A heavy star has more fuel, but it burns it far
 - *A shooting star is a star.* It is a grain of dust, often no bigger than a grain of sand, burning up as it hits the air about 90 km overhead.&#8288;<a class="src" href="https://www.nasa.gov/blogs/watch-the-skies/2010/08/12/how-low-can-they-go/" aria-label="Source: NASA, Watch the Skies: how low can they go?"></a>
 - *The brightest stars are the nearest.* Some are. But a star's brightness in the sky depends on its distance and its power together, and the range of power is vast: a hundred million times or more between the faintest red dwarf and the mightiest giant. Many of the most famous stars are far away and extremely powerful.
 
-**A star's colour is its temperature.** A glowing thing changes colour as it heats up, as a poker in a fire goes from dull red to orange to white. Stars do the same. The coolest have surfaces at about 3,000 degrees and look red. The Sun, at about 5,500 °C, is white. The hottest are above 30,000 degrees and look blue-white. So, against what taps and paint suggest, red stars are the cool ones and blue stars are the hot ones.
+**A star's colour is its temperature.** A glowing thing changes colour as it heats up, as a poker in a fire goes from dull red to orange to white. Stars do the same. The coolest have surfaces at about 3,000 degrees and look red. The Sun, at about 5,500 °C, is white. The hottest are above 30,000 degrees and look blue-white. So, against what taps and paint suggest, red stars are the cool ones and blue stars are the hot ones.&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" aria-label="Source: HyperPhysics: spectral classes of stars"></a>
 
 **Stars are born in batches.** Stars form when a cold cloud of gas and dust, many light years across, collapses under its own weight.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/" aria-label="Source: NASA, Stars"></a> One cloud breaks into many clumps, so stars are born together by the hundred or the thousand and drift apart afterwards. The Sun was born this way about 4.6 billion years ago, and its brothers and sisters are now scattered round the galaxy. Nobody has yet been able to say for certain which stars they are.
 
