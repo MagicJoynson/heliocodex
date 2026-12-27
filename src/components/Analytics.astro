@@ -1,12 +1,15 @@
 ---
 // Visit counting by Cloudflare Web Analytics, unless the visitor has said no
 // (Do Not Track, Global Privacy Control, or the switch on /cookies). With no token set, nothing is added.
+// Nothing is added away from heliocodex.com either.
 import { ANALYTICS_TOKEN, OPT_OUT_KEY } from '../lib/analytics';
 ---
 {ANALYTICS_TOKEN && (
   <script is:inline define:vars={{ token: ANALYTICS_TOKEN, optOut: OPT_OUT_KEY }}>
     // Visit counting by Cloudflare Web Analytics, unless the visitor has said no (Do Not Track, Global Privacy Control, or the switch on /cookies).
+    // Only the public site counts: a preview or a local copy sends nothing.
     (function () {
+      if (!/^(www\.)?heliocodex\.com$/.test(location.hostname)) return;
       try {
         if (navigator.globalPrivacyControl || navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
         if (localStorage.getItem(optOut) === '1') return;
