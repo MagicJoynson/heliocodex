@@ -1,5 +1,7 @@
 ---
-import Onward from '../../components/Onward.astro';import Reading from '../../layouts/Reading.astro';
+import Onward from '../../components/Onward.astro';
+import WordPicture from '../../components/WordPicture.astro';
+import Reading from '../../layouts/Reading.astro';
 import { allTerms } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
 import { pageStars } from '../../lib/sky/starlist';
@@ -30,6 +32,58 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
 <Reading title="Glossary" path="/glossary" description={`${terms.length} words used in astronomy, each explained in one plain sentence, with a little more for anyone who wants it.`}>
   {/* above the words it styles: the page is long enough to be painted before its end has arrived */}
   <style is:inline>
+    .reading:has(.gw) { padding-top: 0; }
+    .gw { --tall: clamp(34rem, 100svh - 7.4rem, 72rem); --side: max(0px, 50vw - var(--page) / 2); --w: max(100vw - var(--side) / 2, var(--tall) * 1.68, min(130vw, var(--tall) * 2.8)); position: relative; display: grid; grid-template-rows: auto 1fr; margin: 0 calc(50% - 50vw); min-height: var(--tall); overflow: clip; background: #07080d; }
+    .gw-fig { position: absolute; inset: 0; margin: 0; }
+    .gw-window { position: absolute; inset: 0; overflow: hidden; }
+    .gw-pic { position: absolute; width: var(--w); aspect-ratio: 2560 / 1988; top: 50%; left: min(var(--side) / 2, 64vw - .466 * var(--w)); transform: translateY(-37%); }
+    .gw-pic img { width: 100%; height: 100%; display: block; }
+    .gw-pins { z-index: 1; } .gw-window::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(90deg, #07080d calc(var(--side) / 2), rgba(7,8,13,.86) calc(var(--side) / 2 + 3rem), rgba(7,8,13,.8) calc(var(--side) + 19rem), rgba(7,8,13,.5) calc(var(--side) + 28rem), rgba(7,8,13,.14) calc(var(--side) + 37rem), transparent calc(var(--side) + 43rem)), linear-gradient(transparent 84%, rgba(7,8,13,.8)); }
+    .gw-pic ul { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; z-index: 1; }
+    .gw-pic li { margin: 0; } .gw-pic li::before { content: none; }
+    .gw-pic i { position: absolute; left: var(--x); width: 1px; background: rgba(255,250,240,.85); }
+    .gw-pic i.up { top: var(--to); height: var(--up); } .gw-pic i.down { top: var(--y); height: var(--down); }
+    .gw-pic i::after { content: ''; position: absolute; left: -4px; width: 7px; height: 7px; border: 1px solid #fff; border-radius: 50%; background: rgba(7,8,13,.7); }
+    .gw-pic i.up::after { bottom: -4px; } .gw-pic i.down::after { top: -4px; }
+    .gw-pic a { position: absolute; left: var(--x); top: var(--to); transform: translateY(-50%); display: flex; align-items: center; min-height: 34px; padding: 0 .8rem; white-space: nowrap; font: 400 1.0625rem/1.2 var(--r-serif); color: #fff; background: rgba(7,8,13,.74); text-decoration: none; }
+    .gw-pic .gw-left a { left: auto; right: calc(100% - var(--x)); }
+    .gw-pic a:hover { color: var(--accent); } .gw-pic a.on { color: #14100a; background: var(--accent); }
+    .gw-pic a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .gw-fig > figcaption { position: absolute; z-index: 2; right: max(var(--gutter), 50vw - var(--page) / 2); bottom: .55rem; margin: 0; max-width: 34rem; font: 300 .875rem/1.4 var(--r-serif); color: var(--ink-soft); }
+    .gw-fig > figcaption b, .gw-disc b { font-weight: 400; }
+    .gw-words, .gw-says { position: relative; z-index: 1; width: 100%; max-width: var(--page); box-sizing: border-box; margin: 0 auto; padding: 0 var(--gutter); pointer-events: none; }
+    .gw-words { padding-top: clamp(1.2rem, 4vh, 3rem); } .gw-says { padding-top: clamp(.4rem, 5vh, 3.4rem); padding-bottom: 5rem; }
+    .gw-words > *, .gw-says h2, .gw-says p { max-width: 27rem !important; } .gw-words input, .gw-says a { pointer-events: auto; }
+    .gw h1 { font: 300 clamp(2.5rem, 1.6rem + 3vw, 4.2rem)/1.04 var(--r-serif); letter-spacing: -.012em; margin: 0; }
+    .gw-lead { font: 300 1.125rem/1.5 var(--r-serif); color: var(--ink); margin: .7rem 0 0; }
+    .g-find { margin: 1.3rem 0 1.4rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: 0 1rem; }
+    .g-find label { grid-column: 1 / -1; font: 400 1rem/1.5 var(--r-serif); color: var(--ink); }
+    .g-find input { min-height: 46px; box-sizing: border-box; font: 300 1.2rem/1.4 var(--r-serif); color: var(--ink); background: rgba(7,8,13,.6); border: 1px solid var(--ink-soft); border-radius: 0; padding: .2rem .8rem .3rem; width: 100%; }
+    .g-find input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .g-find span:empty { display: none; }
+    .gw-says h2 { font: 400 1.55rem/1.2 var(--r-serif); color: var(--accent); margin: 0; padding: 0; } .gw-says h2::after { content: none; }
+    .gw-says p { font: 300 1.125rem/1.5 var(--r-serif); color: var(--ink); margin: .35rem 0 0; } .gw-says .gw-here { font-size: 1.0625rem; color: var(--ink-soft); }
+    .gw-says a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.3 var(--r-serif); }
+    .gw-disc { position: absolute; right: 0; top: calc(var(--tall) * .38 - 21rem); width: 16rem; margin: 0; } .gw-disc img { width: 100%; height: auto; display: block; border: 1px solid rgba(255,250,240,.5); }
+    .gw-disc figcaption { margin: 0; padding: .4rem .6rem .5rem; font: 300 .875rem/1.4 var(--r-serif); color: var(--ink-soft); background: rgba(7,8,13,.82); max-width: none; } .gw-disc a { display: inline; min-height: 0; font: inherit; }
+    .g-also { margin: 1.6rem 0 2.2rem; font: 300 1.125rem/1.6 var(--r-serif); color: var(--ink-soft); } .reading .g-also { max-width: 52rem; }
+    .gw.finding { min-height: 0; background: none; } .gw.finding .gw-fig, .gw.finding .gw-says, .gw.finding .gw-lead span { display: none; }
+    @media (max-width: 80em) { .gw-disc { right: var(--gutter); } .gw-words > *, .gw-says h2, .gw-says p { max-width: 23rem !important; } }
+    @media (max-width: 64em) {
+      .gw-words > *, .gw-says h2, .gw-says p { max-width: 34rem !important; }
+      .gw { display: block; min-height: 0; background: none; }
+      .gw-fig { position: static; }
+      .gw-window { position: relative; inset: auto; height: max(min(22.5rem, 93vw), 324px, var(--w) * .36 + 2.1rem); } .gw-window::after { background: none; }
+      .gw { --w: max(min(56rem, 231vw), 800px, 122vw); } .gw-pic { top: calc(var(--w) * -.073); left: calc(50vw - .468 * var(--w)); transform: none; }
+      .gw-pic i.up { top: var(--small); height: var(--upsmall); } .gw-pic i.down { height: var(--downsmall); }
+      .gw-pic a { top: var(--small); min-height: 40px; padding: 0 .6em; font-size: min(1rem, 5vw); }
+      .gw-pic .gw-mid a { left: var(--x); right: auto; transform: translate(-50%, -50%); }
+      .gw-fig > figcaption { position: static; padding: .5rem var(--gutter) 0; }
+      .gw-words { padding-top: 1rem; } .gw h1 { font-size: 2.3rem; } .gw-lead { font-size: 1.0625rem; margin-top: .3rem; } .g-find { margin: .7rem 0 1rem; }
+      .gw-says { padding-top: 1rem; padding-bottom: 0; } .gw-disc { position: static; width: auto; margin-top: .6rem; } .gw-disc figcaption { padding-inline: 0; background: none; }
+      .g-also { margin: 1rem 0 1.6rem; }
+    }
+    @media print { .gw { min-height: 0; display: block; background: none; } .gw-fig, .gw-says, .g-find, .g-also, .gw-lead span { display: none; } .gw-words { padding: 0; } }
     .topics { border: 0; border-top: 1px solid var(--rule); margin: 0 0 2rem; padding: 1.2rem 0 0; min-width: 0; }
     .topics legend { float: left; width: 100%; padding: 0; margin: 0 0 .6rem; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-faint); }
     .topics input { position: absolute; opacity: 0; width: 1px; height: 1px; }
@@ -66,18 +120,17 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
     }
     @media (min-width: 47.5625em) { .letter .term .more { display: none; } }
   </style>
-  <header class="reading-head g-head">
-    <h1>Glossary</h1>
-    <p class="g-lead">One plain sentence for each word. Select a word for its meaning, the words that go with it and the lesson that explains it.</p>
-  </header>
-  <form class="g-find" role="search" data-no-submit>
-    <label for="gfind">Find a word</label>
-    <input id="gfind" type="search" autocomplete="off" spellcheck="false" />
-    <span id="gcount" aria-live="polite"></span>
-  </form>
+  <WordPicture terms={terms}>
+    <form class="g-find" role="search" data-no-submit>
+      <label for="gfind">Find a word</label>
+      <input id="gfind" type="search" autocomplete="off" spellcheck="false" />
+      <span id="gcount" aria-live="polite"></span>
+    </form>
+  </WordPicture>
   <p class="none" id="gnone" hidden>No word matches that. Try a shorter spelling.</p>
+  <p class="g-also">Also in Reference: <a href="/spacecraft">Spacecraft</a>, the craft that went to look; <a href="/telescopes">Telescopes</a>, and what each one sees; and <a href="/history">How we found out</a>, the moments when somebody did.</p>
   <fieldset class="topics">
-    <legend>Or start with a subject</legend>
+    <legend>Start with a subject</legend>
     {TOPICS.map((t, i) => <input type="radio" name="topic" id={`topic-${t.id}`} checked={i === 0} />)}
     <div class="tp-tabs">{TOPICS.map((t) => <label for={`topic-${t.id}`}>{t.name}</label>)}</div>
     {TOPICS.map((t) => (
@@ -141,7 +194,9 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
     terms.forEach((t) => { const on = !q || (t.dataset.find ?? '').includes(q); t.hidden = !on; if (on) n++; });
     letters.forEach((l) => { l.hidden = !l.querySelector('.term:not([hidden])'); });
     none.hidden = n > 0;
-    document.querySelector<HTMLElement>('.topics')!.hidden = !!q;
+    // the picture steps aside while someone is looking a word up, so the answers stand straight under the box
+    document.getElementById('gw')!.classList.toggle('finding', !!q);
+    for (const c of ['.topics', '.g-also']) document.querySelector<HTMLElement>(c)!.hidden = !!q;
     letters.forEach((l) => { l.classList.toggle('finding', !!q); });
     count.textContent = q ? `${n} found` : '';
   });
@@ -149,13 +204,6 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
 
 
 <style>
-  .g-head { margin-bottom: .6rem; }
-  .g-lead { font: 300 1.1rem/1.55 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 40rem; }
-  .g-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0; }
-  .g-find { margin: 2rem 0 1.4rem; display: grid; grid-template-columns: auto minmax(0, 18rem) auto; align-items: baseline; justify-content: start; gap: 0 1rem; }
-  .g-find input { min-height: 44px; font: 300 1.2rem/1.4 var(--r-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; padding: .2rem 0 .3rem; width: 100%; }
-  .g-find input:focus { outline: none; border-color: var(--accent); }
-  .g-find input:focus-visible { box-shadow: 0 1px 0 var(--accent); }
   /* the alphabet stays at the top of the screen while you read, like the thumb index of a dictionary */
   .letters { position: sticky; top: var(--header-h); z-index: 4; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0; margin: 0 0 1rem; padding: .3rem 0; background: rgba(11,11,12,.94); backdrop-filter: blur(6px); border-bottom: 1px solid var(--rule); font: 400 .9375rem/1 var(--r-mono); }
   .letters a { text-decoration: none; color: var(--ink-soft); min-width: 1.9rem; padding: .6rem .3rem; text-align: center; }
@@ -177,8 +225,6 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
   .none { font: 300 1.15rem/1.5 var(--r-serif); color: var(--ink-soft); border-top: 1px solid var(--rule); padding-top: 2rem; }
   [hidden] { display: none !important; }
   @media (max-width: 47.5em) {
-    .g-find { grid-template-columns: 1fr auto; }
-    .g-find label { grid-column: 1 / -1; }
     .letter .hang h2 { font-size: 2.2rem; }
     .letter { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.4rem; }
     .also { display: none; }

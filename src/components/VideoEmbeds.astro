@@ -13,7 +13,7 @@
     const frame = document.createElement('div');
     frame.className = 'v-frame';
     frame.innerHTML = `<img src="/img/video/${id}.jpg" alt="" loading="lazy" width="1280" height="720" />
-      <div class="v-gate"><button type="button" class="v-play"><span aria-hidden="true">▶</span> Play video<span class="v-sr">: ${title.replace(/</g, '&lt;')}</span></button>
+      <div class="v-gate"><button type="button" class="v-play"><span aria-hidden="true">▶</span> Play video<span class="vh">: ${title.replace(/</g, '&lt;')}</span></button>
       <p>Playing this loads YouTube, which may store data on your device and see your IP address. See <a href="/cookies">Cookies and storage</a>.</p></div>`;
     fig.prepend(frame);
     frame.querySelector('button')!.addEventListener('click', () => {
@@ -36,7 +36,6 @@
   .v-gate { position: absolute; inset: auto 0 0 0; display: grid; gap: .7rem; justify-items: start; padding: 1.1rem 1.2rem 1.2rem; background: linear-gradient(transparent, rgba(0,0,0,.85) 40%); }
   .v-play { font: 400 1.0625rem/1 'Spectral', 'Spectral Fallback', Georgia, serif; color: #160f05; background: #e9c48a; border: 0; border-radius: 999px; padding: 13px 20px; cursor: pointer; }
   .v-play:hover, .v-play:focus-visible { background: #f3d4a2; }
-  .v-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .v-gate p { font: 300 .9375rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: #d8d2c5; margin: 0; max-width: 34rem; }
   .v-gate a { color: #ece7dc; }
   figure.video figcaption { font: italic 300 .95rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: #a8a296; margin-top: .7rem; }

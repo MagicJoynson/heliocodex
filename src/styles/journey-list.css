@@ -3,7 +3,6 @@ body:has(.journey) { background: #0b0b0c; }
 .journey { max-width: var(--page); margin: 0 auto; padding: clamp(32px, 5vw, 64px) var(--gutter); font-family: 'Spectral', 'Spectral Fallback', Georgia, serif; color: #ece7dc; }
 .journey a { color: #ece7dc; text-decoration-color: rgba(233,196,138,.55); text-underline-offset: .18em; }
 .journey a:hover { color: #e9c48a; }
-.journey .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .j-head { max-width: 46rem; }
 .j-head h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
 .j-lede { font-size: 1.1875rem; line-height: 1.55; color: #d8d2c5; margin: 0; }

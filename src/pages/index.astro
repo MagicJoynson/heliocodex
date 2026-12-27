@@ -294,9 +294,6 @@ const ways: { name: string; text: string; href: string }[] = [
   @media (max-width: 47.5em) { .ways-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .ways-list span { grid-column: 1 / -1; order: 3; } }
 
   .home-hero { position: relative; overflow: hidden; background: #000; border-bottom: 1px solid rgba(236,231,220,.12); font-family: var(--serif); --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a; }
-  .home-hero .label { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); margin: 0 0 1.1rem; }
-  .home-hero h1 { font: 300 clamp(1.7rem, 3vw, 2.4rem)/1.1 var(--serif); letter-spacing: -.02em; margin: 0 0 1.2rem; text-wrap: balance; color: var(--ink); }
-  .home-hero .lead { font: 300 clamp(1.08rem, 1rem + .4vw, 1.3rem)/1.55 var(--serif); color: var(--ink-soft); max-width: 38rem; margin: 0; }
 
   /* the family portrait: --j is Jupiter's width in pixels; everything else follows from real diameters */
   .family { margin: 0; padding: clamp(14px, 2.4vw, 28px) 0 4px; --j: clamp(64px, 11vw, 230px); }
@@ -345,8 +342,6 @@ const ways: { name: string; text: string; href: string }[] = [
   .band h2 a:hover, .band h2 a:focus-visible { text-decoration: underline; text-decoration-color: rgba(233,196,138,.6); text-underline-offset: .2em; }
   .b-body { min-width: 0; }
   .b-k { font: 400 1.05rem/1.4 var(--serif); color: var(--ink-soft); margin: .9rem 0 .35rem; }
-  .b-k:first-child { margin-top: 0; }
-  .b-k a { color: var(--ink-soft); }
   .b-all { display: inline-block; padding-block: 5px 4px; margin-left: .6rem; font: 400 1.0625rem/1 var(--serif); color: var(--accent) !important; }
   .b-more-lessons { margin: .9rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-faint); }
   .b-more-lessons .b-all { margin-left: 0; }

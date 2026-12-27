@@ -346,42 +346,37 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
 <style is:global>
   :root {
     --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
-    --s-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --s-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
-    --rule: rgba(236,231,220,.14);
   }
   body { background: #0b0b0c; }
   /* a ledger: titles hang in the left margin, entries run down the right, ruled between */
-  .ledger { max-width: var(--page); margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--gutter) clamp(64px, 9vw, 120px); font-family: var(--s-serif); color: var(--ink); }
-  .ledger a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-  .ledger a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .ledger { max-width: var(--page); margin: 0 auto; padding: clamp(56px, 9vw, 120px) var(--gutter) clamp(64px, 9vw, 120px); font-family: var(--r-serif); color: var(--ink); }
   .ledger-head { max-width: 46rem; margin: 0 0 clamp(48px, 7vw, 88px); }
-  .ledger h1 { font: 300 clamp(2.8rem, 7vw, 5.6rem)/.96 var(--s-serif); letter-spacing: -.02em; margin: 0 0 1.4rem; }
-  .ledger-lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--s-serif); color: var(--ink-soft); margin: 0; }
+  .ledger h1 { font: 300 clamp(2.8rem, 7vw, 5.6rem)/.96 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.4rem; }
+  .ledger-lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
 
   .entry { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 40rem); gap: 1rem 4rem; padding: 2.2rem 0 2.4rem; border-top: 1px solid var(--rule); }
-  .entry h2 { font: italic 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.15 var(--s-serif); margin: 0; color: var(--ink); }
-  .entry-body p { font: 300 1.1rem/1.65 var(--s-serif); color: var(--ink-soft); margin: 0 0 1em; overflow-wrap: break-word; }
+  .entry h2 { font: italic 300 clamp(1.5rem, 2.4vw, 1.9rem)/1.15 var(--r-serif); margin: 0; color: var(--ink); }
+  .entry-body p { font: 300 1.1rem/1.65 var(--r-serif); color: var(--ink-soft); margin: 0 0 1em; overflow-wrap: break-word; }
   .entry-body p:last-child { margin-bottom: 0; }
   .in-blocks > div + div, .in-blocks > details { margin-top: 1.1rem; }
-  .sheets { list-style: none; margin: .2rem 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; font: 400 1.0625rem/1.6 var(--s-serif); }
+  .sheets { list-style: none; margin: .2rem 0 1.2rem; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem 1.3rem; font: 400 1.0625rem/1.6 var(--r-serif); }
   .drawn h2 { color: var(--accent); }
-  .src-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 var(--s-serif); color: var(--accent); margin-bottom: .8rem; }
+  .src-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--accent); margin-bottom: .8rem; }
   .src-more summary::after { content: '+' / ''; margin-left: .6rem; }
   .src-more[open] summary::after { content: '−' / ''; }
-  .src-more summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .drawn-list { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: .9rem; }
-  .drawn-list li { font: 300 1.05rem/1.55 var(--s-serif); color: var(--ink-soft); display: grid; grid-template-columns: 11rem 1fr; gap: 1.4rem; }
-  .drawn-list span { font: 400 .9375rem/1.9 var(--s-mono); letter-spacing: .04em; color: var(--ink); }
+  .drawn-list li { font: 300 1.05rem/1.55 var(--r-serif); color: var(--ink-soft); display: grid; grid-template-columns: 11rem 1fr; gap: 1.4rem; }
+  .drawn-list span { font: 400 .9375rem/1.9 var(--r-mono); letter-spacing: .04em; color: var(--ink); }
 
   .plates-sec { border-top: 1px solid var(--rule); padding: 2.4rem 0 3rem; }
-  .plates-sec h2 { font: 300 clamp(2rem, 4vw, 3rem)/1 var(--s-serif); letter-spacing: -.015em; margin: 0 0 .9rem; }
-  .plates-lead { font: 300 1.1rem/1.55 var(--s-serif); color: var(--ink-soft); max-width: 36em; margin: 0 0 2.4rem; }
+  .plates-sec h2 { font: 300 clamp(2rem, 4vw, 3rem)/1 var(--r-serif); letter-spacing: -.015em; margin: 0 0 .9rem; }
+  .plates-lead { font: 300 1.1rem/1.55 var(--r-serif); color: var(--ink-soft); max-width: 36em; margin: 0 0 2.4rem; }
   .plates { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(13.5rem, 100%), 1fr)); gap: 2.4rem 1.8rem; }
   .plate-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: #000; }
   .plate-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease, filter .6s; filter: saturate(.92); }
   .plate-img:hover img { transform: scale(1.03); filter: none; }
   .plate-world { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); margin: .85rem 0 .35rem; }
-  .plate-cap { font: 300 .95rem/1.5 var(--s-serif); color: var(--ink-soft); margin: 0; }
+  .plate-cap { font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; }
 
   @media (min-width: 68.75em) {
     .ledger-head { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; align-items: end; }
@@ -408,12 +403,12 @@ import { HYG, MCCONNACHIE, SDSS, WMAP, places, D3_CELESTIAL } from '../lib/v2/at
   /* until the script has built them, the bar and the find box keep their space (visibility, not display), so the ledger does not jump; without script they collapse (see the noscript style) */
   .src-jump[hidden] { display: flex; visibility: hidden; min-height: 44px; }
   .src-find[hidden] { display: grid; visibility: hidden; }
-  .src-jump a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--s-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+  .src-jump a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--r-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
   .src-find { display: grid; grid-template-columns: auto minmax(0, 24rem) auto; gap: .4rem 1rem; align-items: baseline; margin: 0 0 2rem; }
   .src-find label { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-faint); }
-  .src-find input { min-height: 44px; font: 300 1.2rem/1.4 var(--s-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; padding: .2rem 0 .3rem; width: 100%; }
+  .src-find input { min-height: 44px; font: 300 1.2rem/1.4 var(--r-serif); color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink-faint); border-radius: 0; padding: .2rem 0 .3rem; width: 100%; }
   .src-find input:focus { outline: none; border-color: var(--accent); }
-  .src-find #scount { font: 400 var(--fs-cap)/1.4 var(--s-serif); color: var(--ink-faint); }
+  .src-find #scount { font: 400 var(--fs-cap)/1.4 var(--r-serif); color: var(--ink-faint); }
 
   @media (max-width: 47.5em) {
     .entry { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.8rem 0 2rem; }

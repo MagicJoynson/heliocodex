@@ -103,7 +103,7 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
   const k = Math.min(W / 70, (G - 34) / (high + 4)), squeeze = Math.max(0.35, Math.cos((aim.reduce((t, b) => t + b.alt, 0) / aim.length) * RAD));
   const x = (az: number) => W / 2 + off(az, mid) * squeeze * k, y = (alt: number) => G - alt * k;
   const s = svg('svg', { class: 'skv', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${aim.map((b) => `${'name' in b ? b.name : 'the point they stream from'} ${Math.round(b.alt)} degrees up`).join(', ')}` }) as SVGSVGElement;
-  // the way the drawing faces, for the words under it: a shower is drawn as it first shows, not as it stands at its best
+  // the way the drawing faces, for the words under it
   s.dataset.facing = WAY_LONG[Math.round((((mid % 360) + 360) % 360) / 45) % 8];
   const defs = svg('defs', {});
   const fade = (id: string, tag: string, attrs: Record<string, string | number>, stops: [number, string, number][]) => {
@@ -198,3 +198,39 @@ export function whenWords(x: Sight, zone: string): [string, string] {
   const day = from.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
   return [`${early ? 'Before dawn, ' : ''}${day}`, `${x.venus ? 'best around' : 'from about'} ${clockIn(from, zone)}${clocksDiffer(from, zone) ? ' local time' : ''}`];
 }
+
+/**
+ * The next thing worth going out for: the best of tonight's, or else the soonest that is more than a phase of the Moon and
+ * stands clear of the horizon. Where nothing in the coming weeks can be seen (a far northern summer, say) it looks further on, up to half a year.
+ */
+export function nextSight(start: Date, p: { lat: number; lon: number; zone: string }, coming = chooseSights(start, p).coming): Sight | null {
+  for (let k = 0; k < 9; k++) {
+    const found = k ? chooseSights(new Date(start.getTime() + k * 20 * 86400000), p).coming : coming;
+    const tonight = found.filter((x) => whenSaid(x, start, p).soon).sort((a, b) => b.score - a.score)[0];
+    const pick = tonight ?? found.find((x) => x.score >= 60 && x.look!.alt >= 8) ?? found[0];
+    if (pick) return pick;
+  }
+  return null;
+}
+
+/** The same moment as whenWords, said the way a person would: "Tonight, from about 18:20". `soon` is true when it belongs to the night now coming, or the one going on. */
+export function whenSaid(x: Sight, now: Date, p: { lat: number; lon: number; zone: string }): { day: string; time: string; soon: boolean } {
+  const { from, until } = x.look!, { zone } = p, hour = (d: Date) => +clockIn(d, zone).slice(0, 2);
+  const date = (d: Date) => Date.parse(d.toLocaleDateString('en-CA', { timeZone: zone })) / 86400000;
+  const days = date(from) - date(now), h = hour(from), there = clocksDiffer(from, zone) ? ' local time' : '';
+  const m = moment(from, p.lat, p.lon), light = toSky(sunFromEarth(m.T), m).altDeg > -1;
+  const soon = days === 0 || (days === 1 && h < 12 && !light);
+  if (from.getTime() - now.getTime() < 11 * 60000) return { day: 'Now', time: `until about ${clockIn(until, zone)}${there}`, soon };
+  // the part of the night, unless the sight's own name says it already
+  const part = light ? 'in daylight' : /dawn|sunset/.test(x.title) ? '' : h < 4 ? 'after midnight' : h < 12 ? 'before dawn' : 'in the evening';
+  const full = `${from.toLocaleDateString('en-GB', { weekday: 'long', timeZone: zone })} ${from.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: zone })}`;
+  const day = part === 'in the evening' && days < 2 ? (days ? 'Tomorrow evening' : 'Tonight')
+    : days === 0 && !part ? (h < 12 ? 'This morning' : 'Tonight')
+    : days === 1 && part === 'after midnight' ? 'Tonight, after midnight'
+    : `${days === 0 ? 'Today' : days === 1 ? 'Tomorrow' : full}${part && (days < 2 ? ` ${part}` : `, ${part}`)}`;
+  return { day, time: `${x.venus ? 'best around' : 'from about'} ${clockIn(from, zone)}${there}`, soon };
+}
+
+/** A sight's name as a headline. */
+export const headline = (title: string) => title === 'Full Moon' ? 'The full Moon' : /quarter$/.test(title) ? 'The half Moon' : /^Moon near/.test(title) ? `The ${title}`
+  : title.replace(/^(.+) peak$/, 'The $1').replace(/ at opposition$/, ' at its best').replace(/ at greatest elongation.*$/, ', well clear of the Sun');

@@ -28,7 +28,7 @@ import { OUTLINES, TURNING } from '../../data/world-shapes';
 import { lookOf } from '../../data/world-looks';
 import { NO_PHOTO } from '../../data/no-photo';
 import { OPEN_PHOTOS, OWN_OPENINGS } from '../../data/open-photos';
-import '../../styles/record.css';
+import '../../styles/open-photo.css';
 import '../../styles/picture-view.css';
 import IoStory from '../../components/worlds/IoStory.astro';
 import CeresStory from '../../components/worlds/CeresStory.astro';
@@ -98,7 +98,7 @@ const cells: Cell[] = [
   ...(b.discovered ? [{ key: 'found', label: 'Found', value: String(b.discovered.year), note: `By ${byShort(b.discovered.by)}.` } as Cell] : []),
 ];
 const crumbs: [string, string][] = [['Solar System', '/worlds'], ...(b.parent && b.parent !== 'sun' ? [[nameOf(b.parent).replace(/^the /, 'The '), parentHref ?? '/worlds'] as [string, string]] : [])];
-const headHtml = head({ crumbs, name: b.name, kind: kindLine, lead: page?.lead ?? note?.why, badge: !page && SHOW_OUTLINES ? 'Outline: the numbers are measured; the rest is being written' : undefined });
+const headHtml = head({ crumbs, name: b.name, kind: kindLine, lead: page?.lead ?? note?.why });
 // the drawing: the path to scale and filling its frame, with what it goes round at one focus. Round the Sun,
 // the planets' paths that fit inside it are drawn as faint named rings; round a planet, its disc to scale.
 const W = 600, PAD = 34;

@@ -1,0 +1,79 @@
+---
+// The top of the glossary: the Orion Nebula with six of the glossary's words pinned to what they name in it.
+// Each `at` is a place in the picture (per cent across and down), worked out from the sky position of the thing and
+// the centre, width and turn ESO gives for the picture, then looked at. `to` is how high or low the word is written,
+// on a wide window and on a phone; `side` is the side of its pin the word stands on; a `mid` word is centred on it on a phone.
+import { OPEN_PHOTOS } from '../data/open-photos';
+import { DEEP_SKY } from '../data/deep-sky';
+import { supText as sup } from '../lib/record';
+interface Props { terms: { id: string; term: string; short: string }[] }
+const byId = new Map(Astro.props.terms.map((t) => [t.id, t]));
+const photo = OPEN_PHOTOS['orion-nebula'];
+const disc = DEEP_SKY.find((d) => d.id === 'orion-nebula')!.photo2!;
+const PINS = [
+  // NASA, Hubble's Messier catalogue, M42; the distance is the one the nebula's own page gives
+  { id: 'nebula', at: [53.9, 24.2], to: [18.5, 16.6], side: 'right', here: 'The great bowl of glowing gas is the Orion Nebula, about 1,300 light years away, lit by the young, hot stars inside it.' },
+  // theta 1 Orionis C, the brightest of the four
+  { id: 'star-cluster', at: [46.57, 38.54], to: [32, 31.4], side: 'right', here: 'The glare hides four heavy young stars, the Trapezium, in the middle of a cluster born from this cloud.' },
+  // the Orion Bar, two arcminutes from them
+  { id: 'ultraviolet', at: [45.1, 41.9], to: [48.5, 49], side: 'left', here: 'Ultraviolet light from those four stars is hollowing out the cloud. This ridge, the Orion Bar, is an edge it is wearing away.' },
+  // NASA, Hubble's Messier catalogue, M43
+  { id: 'molecular-cloud', at: [38.2, 28.9], to: [35, 36.4], side: 'left', mid: true, here: 'This dark lane is dust. The glowing gas on both sides of it belongs to one far larger cloud, the Orion Molecular Cloud Complex.' },
+  // NU Orionis, which lights M43
+  { id: 'star', at: [40.33, 22.81], to: [16.5, 15.6], side: 'right', here: 'One heavy star lights this small round cloud, which has a name of its own: Messier 43.' },
+  // the disc in NASA's photograph, listed as 114-426
+  { id: 'protoplanetary-disc', at: [48.69, 40.81], to: [52, 55.6], side: 'right', mid: true, here: 'A newborn star stands here with a disc round it, seen edge on. It is far too small to show in this picture, so here it is close up.' },
+].map((p) => ({ ...p, ...byId.get(p.id)! }));
+const first = PINS[0];
+---
+<header class="gw" id="gw">
+  <div class="gw-words">
+    <h1>Glossary</h1>
+    <p class="gw-lead">The words of astronomy, each in one plain sentence. <span>Six are pinned here to what they name.</span></p>
+    <slot />
+  </div>
+  <figure class="gw-fig">
+    <div class="gw-window">
+      <div class="gw-pic">
+        <img src="/img/open/orion-nebula.webp" data-steps="1280 1920" sizes="(max-width: 760px) 56rem, 130vw" width={photo.width} height={photo.height} alt={photo.alt} fetchpriority="high" />
+      </div>
+      <div class="gw-pic gw-pins">
+        <ul>
+          {PINS.map((p, i) => (
+            <li class:list={[`gw-${p.side}`, { 'gw-mid': p.mid }]} style={`--x:${p.at[0]}%;--y:${p.at[1]}%;--to:${p.to[0]}%;--small:${p.to[1]}%`}>
+              <i aria-hidden="true" class={p.to[0] < p.at[1] ? 'up' : 'down'} style={`--up:${p.at[1] - p.to[0]}%;--upsmall:${p.at[1] - p.to[1]}%;--down:${p.to[0] - p.at[1]}%;--downsmall:${p.to[1] - p.at[1]}%`} />
+              <a href={`/glossary/${p.id}`} data-word={p.id} class:list={[{ on: i === 0 }]}>{p.term}</a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+    <figcaption><b data-k={photo.kind}>{photo.kindSays}</b> <span>The Orion Nebula. Credit: <a href={photo.source} rel="noopener">{photo.credit}</a>, cut down in size.</span></figcaption>
+  </figure>
+  <div class="gw-says" id="gw-says" aria-live="polite">
+    {PINS.map((p) => (
+      <div data-says={p.id} hidden={p !== first}>
+        <h2>{p.term}</h2>
+        <p set:html={sup(p.short)} />
+        <p class="gw-here">{p.here}</p>
+        <a href={`/glossary/${p.id}`}>More about this word</a>
+        {p.id === 'protoplanetary-disc' && (
+          <figure class="gw-disc"><img src={disc.src} width={disc.width} height={disc.height} alt={disc.alt} loading="lazy" /><figcaption><b data-k="composite">Two photographs of one disc, through filters.</b> On the left three are put together, each the light of one colour from the glowing gas. The filter on the right shuts that light out. <span set:html={disc.caption.slice(disc.caption.indexOf('Credit:'))} /></figcaption></figure>
+        )}
+      </div>
+    ))}
+  </div>
+</header>
+<script>
+  // a pinned word says what it means beside the picture; its own page is one link further, and is where the word leads without this
+  const pins = [...document.querySelectorAll<HTMLAnchorElement>('#gw [data-word]')], says = [...document.querySelectorAll<HTMLElement>('#gw [data-says]')];
+  const show = (id: string) => {
+    for (const p of pins) { const on = p.dataset.word === id; p.classList.toggle('on', on); p.setAttribute('aria-pressed', String(on)); }
+    for (const s of says) s.hidden = s.dataset.says !== id;
+  };
+  for (const p of pins) {
+    p.setAttribute('role', 'button'); p.setAttribute('aria-pressed', String(p.classList.contains('on')));
+    p.addEventListener('click', (e) => { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); show(p.dataset.word!); });
+    p.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(p.dataset.word!); } });
+  }
+</script>

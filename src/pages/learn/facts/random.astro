@@ -133,7 +133,6 @@ const first = pool.find((f) => f.lead) ?? pool[0];
   .back { font: 400 1.0625rem/1 var(--serif); color: var(--ink-soft); background: none; border: 0; padding: .9rem .2rem; min-height: 44px; cursor: pointer; text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .25em; }
   .back:hover:not(:disabled) { color: var(--accent); }
   .back:disabled { opacity: .4; cursor: default; text-decoration: none; }
-  .go:focus-visible, .back:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .draw .label { font-size: .9375rem; }
   .note { color: var(--ink-soft); }
   @media (max-width: 47.5em) {

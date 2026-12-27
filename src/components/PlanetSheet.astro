@@ -3,7 +3,7 @@
 // every moon, star and small world, so any two can be compared.
 import { sheet } from '../lib/record';
 import { planetCells, SHEET_CHECKED } from '../lib/planet-sheet';
-import '../styles/record.css';
+import '../styles/open-photo.css';
 import ScaleRail from './ScaleRail.astro';
 import { body } from '../data/bodies/index';
 import { kmAcross } from '../lib/scale';
@@ -20,8 +20,8 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   </div>
 </section>
 <style>
-  .psheet { position: relative; z-index: 5; background: var(--night, #0b0b0c); color: var(--ink, #ece7dc); border-top: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink, #ece7dc) 12%, transparent);
-    --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --rule: color-mix(in srgb, var(--ink, #ece7dc) 16%, transparent) }
+  .psheet { position: relative; z-index: 5; background: var(--night); color: var(--ink); border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
+    --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --rule: color-mix(in srgb, var(--ink) 16%, transparent) }
   /* the first scene after the sheet starts close under it, not after a screen of empty sky */
   :global(:is(.psheet, .pphoto) + .beat) { min-height: 100svh; padding-top: clamp(40px, 8vh, 90px); align-content: start; }
   .psheet-in { padding: clamp(36px, 6vw, 72px) var(--pad, 24px); }

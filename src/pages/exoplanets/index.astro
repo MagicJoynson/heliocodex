@@ -36,7 +36,7 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
         <div class="xw-lead">
           <figure>
             <a href={`/exoplanets/${g.worlds[0]}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(g.worlds[0]) ? 'shot' : 'globe']} src={src(g.worlds[0])} alt={alt(g.worlds[0])} width="720" height="720" sizes={photo(g.worlds[0]) ? '(max-width: 760px) 100vw, 480px' : '(max-width: 760px) 136px, 300px'} loading={gi ? 'lazy' : 'eager'} fetchpriority={gi ? undefined : 'high'} decoding={gi ? 'async' : 'sync'} /></a>
-            {photo(g.worlds[0]) ? <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> Credit: {credit(g.worlds[0])}.</figcaption> : <figcaption class="xw-own"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
+            {photo(g.worlds[0]) ? <figcaption><b data-k={kind(g.worlds[0])}>{said(g.worlds[0])}</b> Credit: {credit(g.worlds[0])}.</figcaption> : <figcaption class="vh"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
           </figure>
           <p class="xw-name"><a href={`/exoplanets/${g.worlds[0]}`}>{by(g.worlds[0]).name}</a></p>
           <p class="xw-line">{by(g.worlds[0]).lead}</p>
@@ -46,7 +46,7 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
             <li>
               <figure>
                 <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img class:list={[photo(id) ? 'shot' : 'globe']} src={src(id)} alt={alt(id)} width="720" height="720" sizes={photo(id) ? '(max-width: 760px) 180px, 280px' : '(max-width: 760px) 44px, 80px'} loading="lazy" decoding="async" /></a>
-                {photo(id) ? <figcaption><b data-k={kind(id)}>{said(id)}</b> Credit: {credit(id)}.</figcaption> : <figcaption class="xw-own"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
+                {photo(id) ? <figcaption><b data-k={kind(id)}>{said(id)}</b> Credit: {credit(id)}.</figcaption> : <figcaption class="vh"><b data-k="model">Artist’s impression.</b> Credit: Heliocodex.</figcaption>}
               </figure>
               <div>
                 <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
@@ -72,7 +72,6 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
   figcaption { font: 300 .875rem/1.45 var(--serif); color: var(--ink-faint); margin: .4rem 0 0; }
   figcaption b { font-weight: 400; }
   /* the group's note says once that these are drawings; each keeps its own label and credit for screen readers */
-  .xw-own { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   h2 { font: 350 clamp(1.6rem, 3.2vw, 2.6rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .6rem; }
   .xw-sub { font: 400 1.1rem/1.5 var(--serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
   .xw-note { font: 400 1rem/1.45 var(--serif); color: var(--ink-soft); margin: .4rem 0 0; }

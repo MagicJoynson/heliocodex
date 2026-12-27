@@ -25,9 +25,8 @@ export function levelDate(checked: Date | undefined, added: string | undefined):
   return added ? { label: 'Added', iso: added } : undefined;
 }
 
-/** The byline as HTML, for pages built from strings as well as Astro pages. `dateOnly` gives just the date, for a level inside a page that already has the full byline. */
-export function bylineHtml(date?: BylineDate, dateOnly = false): string {
+/** The byline as HTML, for pages built from strings as well as Astro pages. */
+export function bylineHtml(date?: BylineDate): string {
   const when = date ? `<span class="by-date"><time datetime="${date.iso}">${date.label} ${longDay(date.iso)}</time></span>` : '';
-  if (dateOnly) return when ? `<p class="byline byline-date">${when}</p>` : '';
   return `<p class="byline"><span class="by-who">${BYLINE.who}</span> <a href="${BYLINE.policy}">${BYLINE.policyText}</a>${when ? ` ${when}` : ''}</p>`;
 }

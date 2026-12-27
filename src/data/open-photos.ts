@@ -1034,8 +1034,8 @@ export const SUBJECT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> 
   'moons': { id: 'moon-over-earth', photo: {
     name: 'The Moon crossing the face of the Earth', width: 2048, height: 2048, tallWidth: 1000, tallHeight: 978, widest: 1, at: '50% 50%', shift: -.16, ball: true, shade: .5, words: 'bottom-right', middle: [.5, .5],
     alt: 'The whole Earth, blue and white, with the smaller grey Moon in front of its lower left side, both fully lit on black.',
-    kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The Moon crossing in front of the Earth, seen from about 1.6 million km away in 2015.',
+    kind: 'photograph', kindSays: 'A photograph joined from three exposures through colour filters.',
+    caption: 'The Moon crossing in front of the Earth, seen from about 1.6 million km away in 2015. The three exposures were taken a little apart, so the moving Moon has a green edge.',
     more: 'The DSCOVR spacecraft took it from the side towards the Sun, so both worlds are fully lit. The side of the Moon in view is the far side, which never faces the Earth.',
     credit: 'NASA/NOAA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000670', licenceRead: '2026-12-26',
     changed: 'cropped and cut down in size',

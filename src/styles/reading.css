@@ -2,10 +2,13 @@
    Spectral for prose, Plex Mono for labels and figures, hairline rules, a hanging left margin. */
 @import '@fontsource/spectral/300-italic.css';
 
-.reading {
+/* one set of colours and faces for every page that is read: Base.astro loads this sheet everywhere but the nine planet pages */
+.reading, .lesson, .ledger, .sky {
   --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
   --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
   --rule: rgba(236, 231, 220, .14);
+}
+.reading {
   --margin-col: 15rem; --text-col: 42rem;
   max-width: var(--page); margin: 0 auto;
   --top-pad: clamp(32px, 5vw, 64px);
@@ -13,8 +16,8 @@
   font-family: var(--r-serif); color: var(--ink);
 }
 body:has(.reading) { background: #0b0b0c; }
-.reading a { color: var(--ink); text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-.reading a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+:is(.reading, .ledger) a { color: var(--ink); text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+:is(.reading, .ledger) a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 .reading p { max-width: none; }
 
 .label { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); margin: 0; }
@@ -34,9 +37,7 @@ body:has(.reading) { background: #0b0b0c; }
 /* a wide row: the heading sits above, and what follows uses the whole width */
 .row.wide { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; padding: 2.6rem 0 3rem; }
 .row.wide > .hang { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 2rem; }
-.row.wide > .hang .note, .row.wide > .hang .about { margin: 0; max-width: 36rem; }
-.row.wide > .hang .more { font: 400 1.0625rem/1.4 var(--serif); text-decoration: none; color: var(--accent); }
-.row.wide > .hang .more:hover { text-decoration: underline; }
+.row.wide > .hang .note { margin: 0; max-width: 36rem; }
 @media (min-width: 47.5625em) { .row > .hang.sticks { position: sticky; top: calc(var(--header-h) + 1.5rem); align-self: start; } }
 /* on a small laptop the longest contents lists (Terms, Privacy) are taller than the window: they scroll on their own */
 @media (min-width: 47.5625em) and (max-height: 57.5em) { .row > .hang.sticks { max-height: calc(100vh - var(--header-h) - 2.5rem); overflow-y: auto; padding-left: 4px; margin-left: -4px; } }
@@ -109,8 +110,6 @@ body:has(.reading) { background: #0b0b0c; }
 
 @media (max-width: 47.5em) {
   .row { grid-template-columns: minmax(0, 1fr); gap: .9rem; padding: 1.8rem 0 2.1rem; }
-  .prose > table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  .prose > table th, .prose > table td { white-space: nowrap; }
 }
 
 body:has(.reading-head.with-pic) { overflow-x: clip; }
@@ -195,7 +194,6 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 .reading .fold-btn[hidden] { display: none; }
 .reading .fold-btn[aria-expanded='false']::after { content: '+' / ''; margin-left: .6rem; }
 .reading .fold-btn[aria-expanded='true']::after { content: '−' / ''; margin-left: .6rem; }
-.reading .fold-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* How reading pages use a wide window (HR-022). Lesson pages keep a layout of their own and are left out by :has(> .opener).
    The opening: the title on the left and what the page is for on the right, so neither half is empty. */
