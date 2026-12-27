@@ -86,8 +86,10 @@ const lessons = join(dist, 'img', 'learn');
 let lighter = 0;
 await Promise.all((existsSync(lessons) ? readdirSync(lessons) : []).filter((n) => /\.jpe?g$/.test(n)).map(async (n) => {
   const file = join(lessons, n), base = file.replace(/\.jpe?g$/, '');
+  // close views of the Sun and of planets: their fine grain and soft shading are the real surface, so they keep more
+  const close = /^(venus-transit|venus-mariner|mercury-transit|solar-flare|sun-sunspots|sun-filament|neptune-voyager|pluto-haze|jupiter-north-cyclones)/.test(n);
   // a star cluster packs badly: its quality comes down a step at a time until the copy is clearly lighter than the original
-  const light = async (make, under) => { let out; for (const quality of [74, 66, 58, 50]) { out = await make().webp({ quality, effort: 4, smartSubsample: true }).toBuffer(); if (out.length < under) break; } return out; };
+  const light = async (make, under) => { let out; for (const quality of close ? [90, 82, 74] : [74, 66, 58, 50]) { out = await make().webp({ quality, effort: 4, smartSubsample: true }).toBuffer(); if (out.length < under) break; } return out; };
   const size = statSync(file).size;
   writeFileSync(`${base}-s.webp`, await light(() => sharp(file), size * 0.8));
   if (!existsSync(`${base}-960w.webp`)) writeFileSync(`${base}-960w.webp`, await light(() => sharp(file).resize({ width: 960, withoutEnlargement: true }), size * 0.7));
