@@ -8,6 +8,24 @@ import STAR_SIZES from '../data/star-sizes.json';
 
 const NEED = Object.fromEntries(Object.values(CONTENTS as Record<string, { id: string; need: Need }[]>).flat().map((x) => [x.id, x.need]));
 
+// Where OpenNGC's outline and the page's own width differ by 1.6 times or more, a width stated by NASA or NOIRLab for that
+// object is printed with its credit, and where there is none the size is left out.
+const size = (value: string, unit: string, note: string): Figure => ({ label: 'Size in the sky', value, unit, note });
+const STATED: Record<string, Figure | null> = {
+  'andromeda-galaxy': size('6', 'full Moons wide', 'NASA: about 3 degrees. Where a galaxy ends is a matter of definition.'),
+  'orion-nebula': size('Over 30', 'arcminutes', 'The whole cloud is wider than Hubble’s picture of it, which is as wide as the full Moon (NASA).'),
+  'messier-22': size('Full Moon', 'sized', 'NASA, Hubble’s Messier catalogue.'),
+  'messier-23': size('About 30', 'arcminutes', 'NOIRLab. The full Moon is about the same.'),
+  'eagle-nebula': null, 'messier-2': null, 'messier-7': null, 'messier-37': null, 'messier-41': null, 'messier-50': null, 'messier-67': null, 'messier-78': null, 'messier-93': null,
+};
+
+/** The one credit line under a galaxy, nebula or cluster's block, naming only what came from OpenNGC. */
+export function deepCredit(id: string): string {
+  const what = deepFigures(id).flatMap((f) => (f.label === 'Position' ? ['Position'] : f.label === 'Brightness' ? ['brightness'] : f.label === 'Size in the sky' && !(id in STATED) ? ['size in the sky'] : []));
+  const last = what.pop()!;
+  return `${what.length ? `${what.join(', ')} and ${last}` : last}: OpenNGC, CC BY-SA 4.0.`;
+}
+
 export function deepFigures(id: string): Figure[] {
   const place = (PLACES as unknown as Record<string, number[]>)[id];
   // Sagittarius A* is in no optical catalogue and no telescope of the reader's shows it
@@ -17,9 +35,9 @@ export function deepFigures(id: string): Figure[] {
   const bright = mag < 98 && id !== 'pillars-of-creation';
   const need = needWords(NEED[id] ?? 'telescope', id);
   return [
-    whereFigure(ra, dec, '. OpenNGC, CC BY-SA 4.0'),
+    whereFigure(ra, dec, ''),
     ...(bright ? [{ label: 'Brightness', value: magnitude(mag), unit: 'magnitude', note: need }] : []),
-    ...(wide ? [{ label: 'Size in the sky', ...skySize(wide), note: `OpenNGC, CC BY-SA 4.0. ${moonBeside(skySize(wide).unit)}` }] : []),
+    ...(id in STATED ? (STATED[id] ? [STATED[id]] : []) : wide ? [{ label: 'Size in the sky', ...skySize(wide), note: moonBeside(skySize(wide).unit) }] : []),
     bestFigure(ra),
   ];
 }

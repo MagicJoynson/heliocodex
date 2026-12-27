@@ -12,7 +12,6 @@ import { upcoming, showers, showerNight } from './upcoming';
 import { planetLine } from './planet-tonight';
 import { calendar, type Item } from './calendar';
 import { planetFigures } from '../planet-telescope';
-import { moonBeside } from '../telescope';
 
 export interface Answer { kind: string; title: string; text: string; links: [string, string][] }
 const DAY = 86400000, HOUR = 3600000, RAD = Math.PI / 180;
@@ -50,7 +49,7 @@ export function eclipseFrom(e: Item, here: Pick<Here, 'lat' | 'lon' | 'zone' | '
 }
 
 /** Figures for the galaxies, nebulae, clusters and named stars, built with the pages (pages/figures.json.ts). */
-export type Figures = Record<string, { name: string; href: string; star?: boolean; position: string; brightness: string; size: string }>;
+export type Figures = Record<string, { name: string; href: string; star?: boolean; position: string; brightness: string; size: string; why?: string }>;
 const PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
 const POSITION = 'Right ascension and declination for the year 2000.';
 
@@ -65,7 +64,7 @@ export function figureAnswer(a: Extract<Asked, { what: 'figure' }>, now: Date, l
   }
   const f = list[a.name];
   if (!f || !f[a.figure] || (f.star && a.figure === 'size' && !a.sky)) return null;
-  return { kind: `${label} of ${f.name.replace(/^The /, 'the ')}`, title: f[a.figure], text: a.figure === 'position' ? POSITION : a.figure === 'size' ? moonBeside(f[a.figure].split(' ').pop()!) : 'A smaller number is brighter.', links: [[`${f.href}#telescope`, 'At the telescope']] };
+  return { kind: `${label} of ${f.name.replace(/^The /, 'the ')}`, title: f[a.figure], text: a.figure === 'position' ? POSITION : a.figure === 'size' ? f.why ?? '' : 'A smaller number is brighter.', links: [[`${f.href}#telescope`, 'At the telescope']] };
 }
 
 export function answer(a: Asked, now: Date, here: Here): Answer | null {

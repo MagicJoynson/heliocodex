@@ -57,5 +57,7 @@ const ld = recordLd({ path: `/stars/${star.slug}`, name: star.name, description:
 
 <script>
   import { enliven } from '../../lib/sky/starpage';
+  import { writeNever } from '../../lib/never-up';
+  writeNever();
   enliven(document.querySelector<HTMLElement>('.star')!);
 </script>

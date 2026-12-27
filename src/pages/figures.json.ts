@@ -8,7 +8,7 @@ import type { Figure } from '../lib/telescope';
 const words = (f?: Figure) => (f ? `${f.value}${f.unit ? ` ${f.unit}` : ''}` : '');
 const entry = (name: string, href: string, list: Figure[], star: boolean) => {
   const of = (label: string) => list.find((f) => f.label === label);
-  return { name, href, star: star || undefined, position: words(of('Position')), brightness: of('Brightness') ? `Magnitude ${of('Brightness')!.value}` : '', size: words(of('Size in the sky')) };
+  return { name, href, star: star || undefined, position: words(of('Position')), brightness: of('Brightness') ? `Magnitude ${of('Brightness')!.value}` : '', size: words(of('Size in the sky')), why: of('Size in the sky')?.note };
 };
 
 export const GET: APIRoute = () => {
