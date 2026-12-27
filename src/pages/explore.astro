@@ -1095,6 +1095,9 @@ import { groups } from '../lib/nav';
         if (head === 'The Sun and planets') row.classList.add('goto-planets');
         list.appendChild(row);
       }
+      // our Moon stands among the planets too, where it is looked for
+      { const earth = [...list.querySelectorAll('.goto-planets button')].find((b) => b.textContent === 'Earth');
+        if (earth && world.canFlyTo('moon')) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'The Moon'; b.addEventListener('click', () => { shutPops(); goTo('moon'); }); earth.after(b); } }
       // the planets, then the places beyond them: a visitor looking for a galaxy should not scroll past fifty moons
       { const far = list.querySelector<HTMLElement>('.goto-far'), farRow = list.querySelector<HTMLElement>('.goto-far-row'), firstRow = list.querySelector('.goto-row');
         if (far && farRow && firstRow) { firstRow.after(far); far.after(farRow); } }
@@ -1102,7 +1105,7 @@ import { groups } from '../lib/nav';
       // on a phone, the next one along (the button shows once a view's words have gone)
       $('view-run').addEventListener('click', () => { world.runView(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
       $('view-next').addEventListener('click', () => { const i = VIEWS.findIndex((v) => ($('view-line').dataset.t ?? '').startsWith(v.why) || (!!v.whySouth && ($('view-line').dataset.t ?? '').startsWith(v.whySouth))); $('view-next').hidden = true; openView(VIEWS[(i + 1) % VIEWS.length]!); });
-      // views worth seeing, first in the list: one tap each, and the address can be passed on
+      // views worth seeing: one tap each, and the address can be passed on
       { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
         const row = document.createElement('div'); row.className = 'goto-row';
         for (const v of VIEWS) {
@@ -1128,7 +1131,7 @@ import { groups } from '../lib/nav';
           if (v) openView(v); else { ($('space') as HTMLElement).focus({ preventScroll: true }); goTo(id); }
         });
         list.prepend(b); }
-      // first of all: the best things, each with a still from this view (fetched only once the list is opened), then the planets
+      // near the top, after the planets: three of the best things, each with a still from this view (fetched only once the list is opened), and More
       { const onward = () => ($('space') as HTMLElement).focus({ preventScroll: true });
         const top: [string, string, string, () => void][] = [
           ['juno', 'Ride with Juno', 'Over Jupiter, 2016', () => { world.ridePass('juno'); onward(); }],
@@ -1144,10 +1147,36 @@ import { groups } from '../lib/nav';
           const b = document.createElement('button'); b.type = 'button';
           const img = document.createElement('img'); img.dataset.src = `/img/explore/goto-${still}.webp`; img.alt = ''; img.width = 84; img.height = 52;
           const words = document.createElement('span'), small = document.createElement('small'); small.textContent = line; words.append(name, small);
-          b.append(img, words); b.addEventListener('click', () => { shutPops(); go(); }); row.append(b);
+          b.append(img, words); b.addEventListener('click', () => { shutPops(); go(); }); b.hidden = row.children.length >= 3; row.append(b);
         }
+        const more = document.createElement('button'); more.type = 'button'; more.className = 'goto-surprise goto-more'; more.textContent = 'More rides and views';
+        more.addEventListener('click', () => { const rest = [...row.querySelectorAll<HTMLElement>('button[hidden]')]; rest.forEach((b) => { b.hidden = false; }); more.remove(); rest[0]?.focus({ preventScroll: true }); });
         const planets = list.querySelector('.goto-planets')!;
-        list.prepend(h, row, planets.previousElementSibling!, planets); }
+        list.prepend(planets.previousElementSibling!, planets, h, row, more); }
+      // Near here, first of all: the moons of the planet you are at, or a star's planets and the named stars round it
+      const nearHead = document.createElement('p'); nearHead.className = 'goto-h'; nearHead.textContent = 'Near here';
+      const nearRow = document.createElement('div'); nearRow.className = 'goto-row';
+      list.prepend(nearHead, nearRow);
+      const moonIds = new Set(PLACES.filter(([head]) => /moons/.test(head)).flatMap(([, ps]) => ps.map(([id]) => id)));
+      const parentOf = new Map<string, string>();
+      const nearHere = (): [string, string][] => {
+        const here = world.focus.id, named = PLACES.flatMap(([, ps]) => ps);
+        const nameOf = (id: string): [string, string] => named.find(([p]) => p === id) ?? [id, id];
+        if (/^(star|sys):/.test(here)) {
+          const host = here.split('.')[0]!;
+          const own = named.filter(([p]) => p !== here && (p === host || p.startsWith(`${host}.`)) && world.canFlyTo(p));
+          const round = world.nearest(stars.map(([i]) => `star:${i}`), 6).map((id) => [id, stars.find(([i]) => `star:${i}` === id)![1]] as [string, string]);
+          return [...own, ...round];
+        }
+        const moonsOf = (p: string) => [...moonIds].filter((m) => parentOf.get(m) === p && m !== here && world.canFlyTo(m)).map(nameOf);
+        const up = parentOf.get(here);
+        return up && up !== 'sun' && moonIds.has(here) ? [nameOf(up), ...moonsOf(up)] : moonsOf(here);
+      };
+      function renderNear() {
+        const items = nearHere();
+        nearHead.hidden = nearRow.hidden = !items.length;
+        nearRow.replaceChildren(...items.map(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => { shutPops(); goTo(id); }); return b; }));
+      }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
       find.type = 'search'; find.id = 'goto-find'; find.autocomplete = 'off'; find.placeholder = 'Search: Mars, Sirius…'; find.setAttribute('aria-label', 'Search for a place or a star'); find.className = 'goto-find';
@@ -1166,6 +1195,7 @@ import { groups } from '../lib/nav';
       import('../data/bodies/index').then(({ allBodies }) => {
         bodyList = allBodies.filter((b) => b.id && b.name).map((b) => [b.id, b.name] as [string, string]);
         const nameOf = new Map(allBodies.map((b) => [b.id, b.name]));
+        for (const b of allBodies) if (b.parent) parentOf.set(b.id, b.parent);
         for (const b of allBodies) if (!b.meanRadiusKm) noSize.add(b.id);
         for (const b of allBodies) kinds[b.id] = b.kind === 'moon' ? `Moon of ${nameOf.get(b.parent ?? '') ?? 'a planet'}` : b.kind === 'dwarf' ? 'Dwarf planet' : b.kind === 'asteroid' ? 'Asteroid' : b.kind === 'comet' ? 'Comet' : b.kind === 'planet' ? 'Planet' : b.kind === 'star' ? 'Star' : kinds[b.id] ?? 'Place';
       }).catch(() => {});
@@ -1250,7 +1280,7 @@ import { groups } from '../lib/nav';
         if ($('sys-compare').dataset.what === 'star') { skyView = skyView === 'star' ? 'day' : 'star'; world.seeSky(skyView); }
         else world.compareOrbit = !world.compareOrbit;
       });
-      $('goto-btn').addEventListener('click', () => { list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); showStars(); loadCatalogue(); renderMarks(); });
+      $('goto-btn').addEventListener('click', () => { list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); showStars(); loadCatalogue(); renderMarks(); renderNear(); list.scrollTop = 0; });
       find.addEventListener('focus', loadCatalogue);
       // Enter goes to the first result
       find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = results.querySelector('button'); if (first) { e.preventDefault(); first.click(); } } });
@@ -1262,7 +1292,7 @@ import { groups } from '../lib/nav';
         list.querySelectorAll<HTMLElement>('.goto-famous, .goto-famous + .goto-row').forEach((e) => { e.hidden = !!q; });
         list.classList.toggle('searching', !!q);
         results.hidden = !q;
-        if (!q) { renderMarks(); return; }
+        if (!q) { renderMarks(); renderNear(); return; }
         // the nearest name first (lib/v2/search-names.ts); someone who typed the catalogue name sees it first, with the star's own name after it
         const found = all().filter(([, n, hay]) => answersTo(q, n, hay))
           .map((e) => ({ e, near: nearness(q, e[1], e[3] ?? (e[0].startsWith('star:') ? undefined : e[2])) }))
@@ -1348,7 +1378,7 @@ import { groups } from '../lib/nav';
       const saveBtn = document.createElement('button'); saveBtn.type = 'button'; saveBtn.className = 'save-place'; saveBtn.textContent = 'Save this place';
       const marksWrap = document.createElement('div'); marksWrap.className = 'goto-marks';
       marksWrap.append(marksHead, marksRow);
-      list.insertBefore(marksWrap, groups[0]);
+      list.insertBefore(marksWrap, list.querySelector('.goto-surprise:not(.goto-more)'));
       // Save sits at the foot of the list, under everything, so the search has the top to itself
       const foot = document.createElement('div'); foot.className = 'goto-foot'; foot.appendChild(saveBtn); list.appendChild(foot);
       function renderMarks() {
@@ -2105,10 +2135,10 @@ import { groups } from '../lib/nav';
       @media (pointer: coarse) { .kbd { display: none; } }
       .free-btn { display: flex; justify-content: center; align-items: center; }
       /* Go to: the search stays at the top and Save at the foot, so the answers sit between them */
-      .goto-list { padding-top: 0; }
+      .sheet.goto-list { padding-top: 0; }
       .goto-surprise { display: block; width: 100%; min-height: 48px; margin: 0 0 4px; padding: 8px 0; text-align: left; font: 400 1.0625rem/1.3 var(--serif); color: var(--warm); background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; }
       .goto-surprise:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
-      .goto-bar { position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 16px 18px 8px; background: rgba(9,9,11,.97); }
+      .goto-bar { position: sticky; top: 0; z-index: 2; margin: 0 -18px 10px; padding: 16px 18px 8px; background: #09090b; }
       .goto-bar { display: flex; align-items: center; gap: 8px; }
       .goto-bar .goto-find { margin: 0; flex: 1; min-width: 0; }
       .goto-foot[hidden] { display: none; }

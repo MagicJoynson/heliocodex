@@ -427,7 +427,7 @@ export interface DeepView {
   planets?: (p: V3) => boolean;
 }
 
-export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string) => void }) {
+export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string, name: string) => void }) {
   const FAR = o.far;
   const camPc = uniform(new THREE.Vector3());
   const pxPerRad = u1(800);
@@ -1087,7 +1087,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // just above the 3D view and below everything else on the page
   o.labelsAfter.after(labels);
   // a name that stands for somewhere you can fly to is a button: click or tap it to go there
-  labels.addEventListener('click', (e) => { const go = (e.target as HTMLElement)?.dataset?.go; if (go) o.onPick?.(go); });
+  labels.addEventListener('click', (e) => { const t = e.target as HTMLElement | null, go = t?.dataset?.go; if (go) o.onPick?.(go, t!.textContent ?? ''); });
   labels.addEventListener('pointerover', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = '#f1c98e'; });
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];

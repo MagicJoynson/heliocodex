@@ -190,7 +190,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // ---- scenes: the space layer first, then the local scene with depth
   const sky = createSky({ catalogue: false });
   // beyond the Solar System: stars at their real distances, our galaxy, its neighbours, the cosmic web
-  const deep = createDeep({ scene: sky.scene, far: SKY_FAR, particles: [40_000, 70_000, 110_000, 150_000][quality.tier], labelsAfter: o.canvas, pxRatio: Math.min(devicePixelRatio, 2), onPick: (id) => { if (flight.mode !== 'cruise' && canFlyTo(id)) engine.flyTo({ target: id }).catch(() => {}); } });
+  const deep = createDeep({ scene: sky.scene, far: SKY_FAR, particles: [40_000, 70_000, 110_000, 150_000][quality.tier], labelsAfter: o.canvas, pxRatio: Math.min(devicePixelRatio, 2), onPick: (id, name) => {
+    if (flight.mode === 'cruise' || !canFlyTo(id)) return;
+    // one rule for everything you can touch: where a tap on a world shows the card with Fly here, so does a tap on a name
+    if (o.onSelect) o.onSelect({ id, name, metres: len(sub(starOf(id) ?? (galaxyOf(id) ? scale(galaxyOf(id)!.p, PC) : PLACES[id]?.centre() ?? posOf(id)), flight.pos)) });
+    else engine.flyTo({ target: id }).catch(() => {});
+  } });
   const exo = createExo({ scene: sky.scene, far: SKY_FAR, canvas: o.canvas, labels: deep.labels, reserve: deep.reserve });
   for (const p of PLANETS) if (p !== bodySlug) sky.glint(p, GLINT[p]);
   sky.glint(bodySlug, GLINT[bodySlug]);
@@ -2350,6 +2355,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   };
   const engine: Engine = {
     canFlyTo,
+    nearest(ids, n) {
+      const where = (id: string) => starOf(id) ?? posOf(id), here = where(focusKey);
+      return ids.map((id) => [id, starOf(id)] as const).filter((s) => s[1] && len(sub(s[1], here)) > 1e15).map(([id, p]) => [id, len(sub(p!, here))] as const).sort((a, b) => a[1] - b[1]).slice(0, n).map(([id]) => id);
+    },
     flyTo(view: View, opts): Promise<void> {
       endDive(false); endPass(false); endTails(false);
       loadFar();

@@ -20,8 +20,8 @@ for (const [name, stand, want] of [['Andromeda', 75_000, 2_554_000], ['Triangulu
   is(`${name}, nothing once the camera is far from it`, ownDistance(at, sun, at.map((v) => -v) as V3, 5 * stand * PC), undefined);
 }
 
-is('away is said of the place', farLine('about 163,000 light years', 'about 124,000 light years', false), 'about 163,000 light years away');
-is('away on the narrowest phone too', farLine('444 light years', '385 light years', true), '444 light years away');
+is('the place from the Sun, not the reader', farLine('about 163,000 light years', 'about 124,000 light years', false), 'about 163,000 light years from the Sun');
+is('the place from the Sun on the narrowest phone too', farLine('444 light years', '385 light years', true), '444 light years from the Sun');
 is('with no place distance it is from the Sun', farLine(undefined, 'about 90,000 light years', false), 'about 90,000 light years from the Sun');
 is('a long line loses the rounding word first', farLine(undefined, 'about 4.2 million light years', false), '4.2 million light years from the Sun');
 is('and never says away', farLine(undefined, 'about 4.2 million light years', true), 'about 4.2 million light years');
