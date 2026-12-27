@@ -47,7 +47,6 @@ body:has(.op) { overflow-x: clip; }
 }
 /* links laid over the picture: the stops on the universe's line of distances, the three kinds of thing in one galaxy. On a phone they are rows under the first words. */
 .op .op-marks :is(ol, ul) { list-style: none; margin: 0; padding: 0; max-width: none; }
-.op .op-marks li { margin: 0; }
 .op .op-marks a { color: var(--ink); text-decoration: none; }
 .op-marks b { font: 400 1.3rem/1.2 var(--r-serif); }
 .op-marks a:is(:hover, :focus-visible) b { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
@@ -104,7 +103,6 @@ body:has(.op) { overflow-x: clip; }
   /* a subject's page: how far off, then the caption, with the button beside "More about this picture" */
   .op-subject .op-fig { position: relative; }
   .op-subject .op-lead { margin-top: 1rem; }
-  .op-subject figcaption { margin-top: .5rem; }
   .op-subject .op-open { position: absolute; right: 0; bottom: 0; margin: 0; }
   .op-subject .op-fig:has(.op-how[open]) { padding-bottom: 3.2rem; }
   /* the trail stops before the name, which stands right under it */
@@ -149,7 +147,7 @@ body:has(.op) { overflow-x: clip; }
 .nw[data-sky] picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(#000, transparent 7rem); }
 @media (min-width: 70.0625em) { .nw[data-sky] picture::after { background: linear-gradient(#000, transparent 7rem), radial-gradient(46rem 24rem at 12rem 11rem, rgb(0 0 0 / .9) 55%, transparent); } }
 .nw-words { position: absolute; z-index: 1; top: clamp(2.5rem, 6vw, 5rem); max-width: 25rem; }
-.nw[data-side='left'] .nw-words { left: calc(50vw - min(50vw - var(--gutter, 24px), var(--page) / 2)); }
+.nw[data-side='left'] .nw-words { left: calc(50vw - min(50vw - var(--gutter), var(--page) / 2)); }
 .nw[data-side='right'] .nw-words { left: 62%; }
 .nw h2 { width: max-content; margin: 0 0 .9rem; padding: 0; font-size: clamp(2.4rem, 4.6vw, 4.2rem) !important; }
 .nw h2::after { content: none !important; }
@@ -158,16 +156,16 @@ body:has(.op) { overflow-x: clip; }
 .nw h2 a::after { content: ''; position: absolute; z-index: 2; inset: -100vh -100vw; }
 .nw-words p { margin: 0 0 .9rem; text-wrap: pretty; font: 400 1.25rem/1.5 var(--serif); color: var(--ink); }
 .nw-go { font: 400 1.0625rem/1.4 var(--serif); color: var(--accent); border-bottom: 1px solid currentColor; padding-bottom: .15rem; }
-.nw-from { position: relative; z-index: 3; max-width: none !important; margin: 0 calc(50vw - min(50vw - var(--gutter, 24px), var(--page) / 2)); padding: .8rem 0 2rem; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-soft); }
+.nw-from { position: relative; z-index: 3; max-width: none !important; margin: 0 calc(50vw - min(50vw - var(--gutter), var(--page) / 2)); padding: .8rem 0 2rem; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-soft); }
 .nw-from b { font-weight: 400; color: var(--accent); }
 .nw-from a { color: inherit; }
 /* a tablet, a phone or large letters: the words stand above the picture */
 @media (max-width: 70em) {
-  .nw-words, .nw[data-side] .nw-words { position: static; max-width: 34rem; padding: 2.4rem var(--gutter, 24px) 1rem; }
+  .nw-words, .nw[data-side] .nw-words { position: static; max-width: 34rem; padding: 2.4rem var(--gutter) 1rem; }
   .nw h2 { width: auto; }
   .nw picture { aspect-ratio: auto; min-height: 0; max-height: 84svh; }
   .nw img { margin-top: min(0px, var(--down) * 100vw / var(--shape)); }
-  .nw-from { margin: 0 var(--gutter, 24px); padding: .4rem 0 1.6rem; }
+  .nw-from { margin: 0 var(--gutter); padding: .4rem 0 1.6rem; }
 }
 @media (max-width: 760px) {
   .nw-words, .nw[data-side] .nw-words { padding-bottom: 0; }

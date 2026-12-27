@@ -12,8 +12,8 @@
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 100 324; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 110.54%; ascent-override: 88.5%; descent-override: 23%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 325 374; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 112.35%; ascent-override: 87%; descent-override: 22.7%; line-gap-override: 0%; }
 @font-face { font-family: 'Fraunces Fallback'; font-weight: 375 900; src: local('Times New Roman'), local('Liberation Serif'), local('Tinos'), local('Times'); size-adjust: 114.15%; ascent-override: 85.7%; descent-override: 22.3%; line-gap-override: 0%; }
-/* Fraunces draws the bar of a long vowel (Leleākūhonua, Bibhā) over the letter after it, so those letters come from Spectral */
-@font-face { font-family: 'Fraunces Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource/spectral/files/spectral-latin-ext-300-normal.woff2') format('woff2'); size-adjust: 103%; unicode-range: U+100-101, U+112-113, U+12A-12B, U+14C-14D, U+16A-16B; }
+/* Fraunces draws the bar of a long vowel (Leleākūhonua, Bibhā) over the letter after it, so letters outside plain English and western Europe come from Spectral */
+@font-face { font-family: 'Fraunces Variable'; font-weight: 100 900; font-display: swap; src: url('@fontsource/spectral/files/spectral-latin-ext-300-normal.woff2') format('woff2'); size-adjust: 103%; unicode-range: U+100-2BA; }
 @font-face { font-family: 'Plex Fallback'; src: local('Courier New'), local('Liberation Mono'), local('Cousine'), local('Courier'); size-adjust: 100%; ascent-override: 102.5%; descent-override: 27.5%; line-gap-override: 0%; }
 
 :root {
@@ -47,7 +47,7 @@
 /* Headings follow the wordmark: Fraunces. Body text stays Spectral. The world pages (World layout) keep their own display faces. */
 h1, h2, h3 { font-family: 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif !important; }
 /* ...except the small mono labels that happen to be headings. */
-.margin h3, .back h2, .letter h3 { font-family: var(--r-mono, var(--mono)) !important; }
+.margin h3, .back h2, .letter h3 { font-family: var(--r-mono) !important; }
 
 * { box-sizing: border-box; }
 html { color-scheme: dark; }
@@ -117,8 +117,8 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 
 
 /* A jump bar: links to the parts of a long page. It stays under the header; on a phone it is one row you swipe along, each link a 44 px target. */
-.jump-bar { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: #0b0b0c; border-block: 1px solid var(--rule, rgba(236,231,220,.14)); }
-.jump-bar a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--r-serif, var(--serif)); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
+.jump-bar { position: sticky; top: var(--header-h); z-index: 4; display: flex; gap: .2rem 1.4rem; overflow-x: auto; scrollbar-width: none; margin: 0 0 1.4rem; background: #0b0b0c; border-block: 1px solid var(--rule); }
+.jump-bar a { flex: none; display: flex; align-items: center; min-height: 44px; font: 400 var(--fs-cap)/1.2 var(--r-serif); text-decoration: none; color: var(--ink-soft); white-space: nowrap; }
 .jump-bar a:hover, .jump-bar a:focus-visible { color: var(--accent); }
 
 /* Reading measure. Running text sits in a column of at most --measure (about 65 characters a line) on every page; notes, credits and the
@@ -130,10 +130,9 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .sec-head p { max-width: 34em !important; }
 .reading .facts p:first-child { max-width: 30em; }
 .u-part > :not(img) { max-width: var(--measure); }
-.foot-small { font-size: var(--fs-cap) !important; line-height: 1.55; }
 
 /* The line under a lesson or record title: who is behind the words, and a date where one is known (src/lib/byline.ts). */
-.byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 var(--serif); color: var(--ink-faint, #a59f92); }
+.byline { margin: .8rem 0 0; font: 400 .9375rem/1.5 var(--serif); color: var(--ink-faint); }
 .byline a { white-space: nowrap; color: inherit; text-decoration: underline; text-underline-offset: .15em; }
 .byline a:hover { color: var(--accent); }
 /* the date has its own line at every width: run on after the names, a wrap could leave its dot starting a line */
