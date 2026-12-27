@@ -1,59 +1,62 @@
 ---
-import { dayText } from '../lib/day';
 // "Tonight" strip for the home page. Filled in by the visitor's own device from the sky sums
 // (src/lib/sky/tonight.ts), for the same place every other page uses (src/lib/sky/remember.ts herePlace),
 // with times as the clocks read there. Nothing is sent anywhere.
 import { upcoming } from '../lib/sky/upcoming';
-import Continue from './Continue.astro';
-import { VIEW_CSS } from '../lib/sky/view-css';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
 const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far', 'meteors'].includes(i.kind)).slice(0, 12)
   .map((i) => ({ at: i.at.toISOString(), title: i.title }));
 ---
-<section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
-  <Continue variant="band" />
-  <noscript><style>.tonight .tn-where, .tonight .tn-moon svg { display: none; }</style></noscript>
-  <div class="tn-info">
-    <div class="tn-where"><h2 id="tn-h">Tonight from <span data-tn-place>London</span></h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a></div>
-    <div class="tn-item tn-moon">
-      <svg width="60" height="60" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg>
-      <div><b data-tn-moon>The Moon</b><span data-tn-moon-sub>Its phase tonight is on the sky map</span></div>
+<section class="tonight" id="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
+  <figure class="tn-fig"><canvas data-tn-sky role="img" aria-label="The sky at the time of the next sight"></canvas>
+    <figcaption><b data-k="diagram">A drawing, not a photograph.</b> <span data-tn-cap></span> <span data-tn-note hidden></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <div class="tn-words">
+    <h2 id="tn-h" data-tn-h>The sky tonight</h2><a class="tn-change" href="/sky#where" data-tn-change>Change place</a>
+    <p class="tn-first" data-tn-first></p>
+    <p class="tn-what" data-tn-what>What is up, from where you are</p>
+    <p class="tn-when" data-tn-when></p>
+    <p class="tn-where" data-tn-where></p>
+    <a class="tn-main" href="/sky" data-tn-map>Open the sky map</a>
+    <div class="tn-facts">
+      <p class="tn-moon"><svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg><span><b data-tn-moon>The Moon</b> <span data-tn-moon-sub></span></span></p>
+      <p class="tn-pl" data-tn-planets></p>
+      <ul class="tn-planets" data-tn-list></ul>
     </div>
-    <div class="tn-item"><div><b data-tn-planets>The planets</b><span data-tn-planets-sub>Which are up tonight is on the sky map</span></div></div>
+    <p class="tn-links"><a class="tn-go" href="/sky/week">Sky this week</a> <a class="tn-go" href="/sky/events">Sky events</a></p>
   </div>
-  <a class="tn-view" href="/sky/week" data-tn-view>
-    <p class="tn-sight"><b data-tn-sight>Sky this week</b><span data-tn-when></span></p>
-    <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
-  </a>
-  <div class="tn-links">
-    <a class="tn-go" data-tn-map href="/sky">Open tonight’s sky</a>
-    <a class="tn-go" href="/sky/week">Sky this week</a>
-    <a class="tn-go" href="/sky/events">Sky events</a>
-  </div>
-  <p class="tn-next" data-tn-next hidden></p>
-  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {dayText(new Date(ahead[0].at), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
 </section>
-<style is:inline set:html={VIEW_CSS}></style>
 <style is:inline>
-  section.tonight[data-tonight] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); grid-template-rows: auto auto auto 1fr; gap: 18px 44px; align-items: start; }
-  .tonight[data-tonight] > * { grid-column: 1; }
-  .tonight[data-tonight] > .tn-view { grid-column: 2; grid-row: span 3; text-decoration: none; }
-  .tonight .tn-info, .tonight .tn-links { display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: center; }
-  .tonight .tn-view:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-  .tonight[data-tonight] > .tn-view[hidden] { display: none; }
-  .tonight .tn-view figure { margin: 0; }
-  .tonight .tn-pic { aspect-ratio: 360 / 220; border-radius: 4px; background: #0a1229; }
-  .tonight .tn-sight { margin: 0 0 .4rem; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); min-height: 2.9em; }
-  .tonight .tn-sight b { font-weight: 400; display: block; } .tonight .tn-sight span { display: block; font-size: .9375rem; color: var(--ink-faint); }
-  .tonight .tn-view figcaption { font: 400 .9375rem/1.45 var(--serif); color: var(--ink-faint); margin-top: .4rem; min-height: 2.9em; }
-  @media (max-width: 56.25em) { section.tonight[data-tonight] { display: block; } .tonight[data-tonight] > * { margin-bottom: 18px; } .tonight[data-tonight] > :last-child { margin-bottom: 0; } .tonight .tn-view { display: block; } .tonight .tn-info { flex-direction: column; align-items: flex-start; } }
+  section.tonight { --tall: clamp(33rem, 100svh - 9rem, 58rem); position: relative; display: grid; min-height: var(--tall); background: linear-gradient(#05070e, #0b1020 62%, #1b2140); border-block: 1px solid var(--line); }
+  .tn-fig { grid-area: 1 / 1; margin: 0; }
+  .tn-fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .tn-fig::after { content: ''; position: absolute; inset: auto 0 0; height: 6rem; background: linear-gradient(transparent, rgba(7,8,13,.8) 45%); pointer-events: none; }
+  .tn-fig figcaption { position: absolute; z-index: 2; right: max(var(--gutter), 50vw - var(--page) / 2); bottom: .55rem; max-width: 40rem; font: 300 .875rem/1.4 var(--serif); color: var(--ink-soft); text-align: right; }
+  .tn-words { grid-area: 1 / 1; position: relative; z-index: 1; width: 100%; max-width: var(--page); margin: 0 auto; box-sizing: border-box; padding: clamp(1.4rem, 3vw, 2.6rem) var(--gutter) 4.5rem; pointer-events: none; }
+  .tn-words > * { max-width: 30rem; } .tn-words a { pointer-events: auto; }
+  .tn-words h2 { display: inline-block; margin: 0 .9rem 0 0; font: 400 1.25rem/1.4 var(--serif); color: var(--ink-soft); letter-spacing: 0; }
+  .tn-change { font: 400 1rem/1.4 var(--serif); color: var(--ink-soft); text-underline-offset: .2em; }
+  .tn-first { margin: clamp(1.2rem, 4vh, 2.6rem) 0 0; font: 400 1.125rem/1.45 var(--serif); color: var(--ink-soft); }
+  .tn-first:empty { display: none; }
+  .tn-what { margin: clamp(1.2rem, 4vh, 2.6rem) 0 0; font: 300 clamp(2.3rem, 1.5rem + 3vw, 4.2rem)/1.05 var(--serif); color: var(--ink); text-wrap: balance; }
+  .tn-first:not(:empty) + .tn-what { margin-top: .5rem; }
+  .tn-when { margin: .9rem 0 0; font: 400 1.375rem/1.35 var(--serif); color: var(--accent); }
+  .tn-where { margin: .3rem 0 0; font: 400 1.125rem/1.45 var(--serif); color: var(--ink); }
+  .tn-main { display: inline-block; margin-top: 1.2rem; padding: .65rem 1.3rem; border: 1px solid rgba(236,231,220,.45); border-radius: 999px; font: 400 1.0625rem/1.3 var(--serif); color: var(--ink); text-decoration: none; background: rgba(7,8,13,.4); }
+  .tn-facts { margin: 1.8rem 0 0; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); }
+  .tn-facts p { margin: 0; } .tn-facts b { font-weight: 400; color: var(--ink); }
+  .tn-facts .tn-moon { display: flex; gap: .8rem; align-items: center; margin-bottom: .9rem; } .tn-moon b { display: block; }
+  .tn-planets { list-style: none; margin: 0; padding: 0; }
+  .tn-moon svg { flex: none; } .tn-moon .dark { fill: #14161f; stroke: #2c3145; } .tn-moon .lit { fill: var(--ink); }
+  .tn-links { margin: 1.2rem 0 0; display: flex; gap: 2rem; }
+  .tn-go { font: 400 1.0625rem/1 var(--serif); color: var(--accent); border-bottom: 1px solid rgba(255,179,71,.5); text-decoration: none; padding: 5px 0 3px; }
+  @media (max-width: 47.5em) { .tn-words { padding-bottom: 23rem; } .tn-fig figcaption { left: var(--gutter); text-align: left; } }
 </style>
-<noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
+<noscript><style is:inline>section.tonight { min-height: 0; } .tonight .tn-fig, .tonight .tn-facts, .tonight .tn-change, .tonight .tn-when { display: none; } .tonight .tn-words { padding-bottom: 2rem; }</style></noscript>
 
 <script>
-  import { dayText } from '../lib/day';
-  import { glance, moonLine, planetsHead, upFrom } from '../lib/sky/glance';
+  import { glance, moonLine, planetShort, planetsLine } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
   import { moment, toSky, planetFromEarth } from '../lib/sky/place';
@@ -66,14 +69,20 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const p = herePlace();
     const clock = (d: Date) => clockIn(d, p.zone);
     const g = glance(new Date(), p.lat, p.lon, clock);
-    text('tn-place', p.from);
+    text('tn-h', `Tonight from ${p.from}`);
     const change = root.querySelector<HTMLAnchorElement>('[data-tn-change]');
     if (change) change.textContent = p.guessed ? 'Not there? Change place' : 'Change place';
     text('tn-moon', g.moon.name);
     text('tn-moon-sub', moonLine(g, clock));
-    const planets = planetsHead(g, new Date(), clock);
-    text('tn-planets', planets.head);
-    text('tn-planets-sub', planets.sub + (clocksDiffer(new Date(), p.zone) ? ` Times are ${p.from}’s.` : ''));
+    // one line a planet, in the sky map's own words cut short
+    const list = root.querySelector('[data-tn-list]')!;
+    list.replaceChildren(...g.planets.map((q) => {
+      const li = document.createElement('li'), b = document.createElement('b');
+      b.textContent = q.name;
+      li.append(b, ` ${planetShort(q)}`);
+      return li;
+    }));
+    text('tn-planets', g.planets.length ? (clocksDiffer(new Date(), p.zone) ? `Planets well up, in ${p.from}’s time` : 'Planets well up') : g.night ? planetsLine(g) : 'The sky does not get dark here tonight.');
     // the lit part of the face: right-hand side while the Moon grows (left in the southern hemisphere), the other way as it shrinks
     const r = 26, k = 1 - 2 * g.moon.lit;
     const d = `M0 ${-r} A${r} ${r} 0 0 1 0 ${r} A${Math.abs(k) * r} ${r} 0 0 ${k > 0 ? 0 : 1} 0 ${-r}Z`;
@@ -83,92 +92,65 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       const flip = g.moon.waxing === (p.lat >= 0);
       path.setAttribute('transform', flip ? '' : 'scale(-1 1)');
     }
-    // the next event, from the list made at build time, shown in the visitor's own day
-    try {
-      const now = Date.now();
-      const nx = (JSON.parse(root.dataset.ahead ?? '[]') as { at: string; title: string }[]).find((e) => Date.parse(e.at) > now);
-      const box = root.querySelector<HTMLElement>('[data-tn-next]');
-      if (nx && box) {
-        // built here, not in the markup, so there is never a "Next up:" with nothing after it (no script, or no event ahead)
-        const a = document.createElement('a');
-        a.href = '/sky/events';
-        a.textContent = nx.title;
-        const when = dayText(new Date(nx.at), { weekday: 'short', day: 'numeric', month: 'short' });
-        box.replaceChildren('Next up: ', a, `, ${when}`);
-        box.hidden = false;
-      }
-    } catch { /* the line is an extra: leave it out */ }
     root.setAttribute('data-ready', '');
-    // the drawing and its star file are fetched only when the band is near the screen
-    near(() => void drawSight(p).catch(() => { root.querySelector<HTMLElement>('[data-tn-view]')!.hidden = true; }));
+    // a returning reader's line at the top says the same thing, so for them the sums are done at once
+    const go = () => void drawSight(p).catch(() => {});
+    later(() => { if (document.documentElement.classList.contains('has-continue')) go(); else near(go); });
   }
+  const later = (go: () => void) => {
+    const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200));
+    if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
+  };
   let seen = false, pending: (() => void) | null = null;
   function near(go: () => void): void {
     if (seen || !root || !('IntersectionObserver' in window)) return go();
     const waiting = !!pending;
     pending = go;
     if (waiting) return;
-    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); seen = true; pending!(); } }, { rootMargin: '300px' });
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); seen = true; pending!(); } }, { rootMargin: '80px' });
     io.observe(root);
   }
   async function drawSight(p: ReturnType<typeof herePlace>): Promise<void> {
-    const { chooseSights, view, whenWords, starsIn } = await import('../lib/sky/sights');
-    const first = chooseSights(new Date(), p).coming[0];
-    const box = root?.querySelector('[data-tn-pic]');
-    // what is up as the dark begins (or now) is drawn first; the next thing worth going out for is said under it
-    const clock = (d: Date) => clockIn(d, p.zone), g = glance(new Date(), p.lat, p.lon, clock);
-    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000 && (x.atStart || upFrom(g, new Date(), clock) !== 'now'));
-    if ((!first?.look && !up) || !box) throw new Error('nothing to draw');
-    let drawing: SVGSVGElement;
-    if (up) {
-      const m = moment(up.from!, p.lat, p.lon), look = { from: up.from!, az: toSky(planetFromEarth(up.id, m.T).dir, m).azDeg };
-      const when = upFrom(g, new Date(), clock);
-      text('tn-sight', `${up.name} ${when === 'now' ? 'now' : 'tonight'}`);
-      text('tn-when', when === 'now' ? 'Up now' : when.replace('from', 'From'));
-      drawing = view({ at: up.from!, kind: 'planets', title: up.name, text: '' }, up.name, look, p.lat, p.lon);
-    } else {
-      text('tn-sight', first!.title);
-      text('tn-when', whenWords(first!, p.zone).join(' '));
-      drawing = view(first!.e, first!.title, first!.look!, p.lat, p.lon);
+    const { chooseSights, nextSight, headline, whenSaid } = await import('../lib/sky/sights');
+    const start = new Date(), { coming } = chooseSights(start, p), s = nextSight(start, p, coming);
+    const line = (k: string, t: string) => {
+      const a = document.querySelector('[data-back-k]'), b = document.querySelector('[data-back-sky]');
+      if (a && b) { a.textContent = k; b.textContent = t; }
+    };
+    const map = root!.querySelector<HTMLAnchorElement>('[data-tn-map]')!;
+    if (!s?.look) {
+      text('tn-first', '');
+      text('tn-what', 'Nothing to go out for');
+      text('tn-when', `No bright planet, Moon or shower can be seen well from ${p.from} in the next six months.`);
+      text('tn-where', '');
+      line('Tonight:', 'nothing to go out for');
+      return;
     }
-    text('tn-cap', `Facing ${drawing.dataset.facing}.`);
-    // the sky map opens facing what has just been drawn, at the same moment. The place is the one both pages already hold, so none is put in the address.
-    const moment_ = up ? (upFrom(g, new Date(), clock) === 'now' ? null : up.from!) : first!.look!.from;
-    const map = `/sky#az=${drawing.dataset.az}&alt=${Math.max(4, Math.min(70, Number(drawing.dataset.alt)))}${moment_ ? `&t=${moment_.toISOString().slice(0, 16)}Z` : ''}`;
-    for (const a of root!.querySelectorAll<HTMLAnchorElement>(up ? '[data-tn-map], [data-tn-view]' : '[data-tn-map]')) a.href = map;
-    box.replaceChildren(drawing);
-    const line = root!.querySelector<HTMLElement>('[data-tn-next]');
-    if (up && line && first?.look) {
-      const a = document.createElement('a');
-      a.href = '/sky/week';
-      a.textContent = first.title;
-      line.replaceChildren('Then: ', a, `. ${whenWords(first, p.zone).join(' ')}.`);
-      line.hidden = false;
+    const said = whenSaid(s, start, p)!, name = headline(s.title), hm = clockIn(s.look.from, p.zone);
+    text('tn-first', said.soon ? '' : 'Nothing stands out tonight. The next sight worth going out for:');
+    text('tn-what', name);
+    text('tn-when', `${said.day}, ${said.time}`);
+    text('tn-where', s.e.kind === 'meteors' ? `Look anywhere dark. The point they stream from is ${s.look.where}` : `Look ${s.look.where}`);
+    line(said.soon ? 'Tonight:' : 'Next to see:', `${name.replace(/^The /, 'the ')}, ${said.day === 'Now' ? 'now' : said.soon ? hm : said.day}`);
+    map.textContent = 'See it on the sky map';
+    const { brightSky, drawOpening } = await import('../lib/sky/opening');
+    const data = await brightSky();
+    const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!, box = canvas.getBoundingClientRect(), wide = box.width >= 760;
+    const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
+    for (const e of words.children) {
+      range.selectNodeContents(e);
+      const rs = e.matches('.tn-main, .tn-facts, .tn-links') ? [e.getBoundingClientRect()] : [...range.getClientRects()];
+      for (const r of rs) if (r.width) over.push([r.left - box.left - 4, r.top - box.top - 4, r.right - box.left + 4, r.bottom - box.top + 4]);
     }
-    // otherwise the picture says what is next, so the line that did is put away, but only once the picture is whole
-    else await starsIn.get(drawing)!.then(() => line?.setAttribute('hidden', ''), () => {});
+    if (wide) over.push([0, 0, Math.max(...over.map((o) => o[2])) + 48, box.height]);
+    const last = Math.max(...over.map((o) => o[3]));
+    const c = root!.querySelector('figcaption')!.getBoundingClientRect(), at: [number, number, number, number] = [c.left - box.left - 8, c.top - box.top, c.right - box.left + 8, c.bottom - box.top], clear = [...over, at];
+    const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: wide ? 0 : last + 14, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
+    text('tn-cap', out.stand);
+    const note = root!.querySelector<HTMLElement>('[data-tn-note]')!; note.textContent = out.note; note.hidden = !out.note;
+    map.href = `/sky#${new URLSearchParams({ t: s.look.from.toISOString().slice(0, 16) + 'Z', az: String(Math.round(out.view.azDeg)), alt: String(Math.round(out.view.altDeg)), fov: String(out.view.fovDeg) })}`;
   }
   fill();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fill(); });
 </script>
 
-<style>
-  .tonight { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--bg); padding: 22px var(--edge); display: flex; flex-wrap: wrap; gap: 18px 44px; align-items: center; min-height: 108px; justify-content: flex-start; }
-  .tn-where { min-width: 7.5rem; }
-  .tn-where h2 { font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); margin: 0; }
-  .tn-where h2 span { color: var(--ink-soft); }
-  .tn-change { display: inline-block; margin-top: 4px; padding-block: 2px; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(236,231,220,.35); text-underline-offset: .2em; }
-  .tn-change:hover, .tn-change:focus-visible { color: var(--accent); }
-  .tn-item { display: flex; gap: 16px; align-items: center; }
-  .tn-item b { display: block; font: 400 1.25rem/1.3 var(--serif); color: var(--ink); }
-  .tn-item span { display: block; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-faint); max-width: 34rem; }
-  .tn-moon svg .dark { fill: #14161f; stroke: #2c3145; }
-  .tn-moon svg .lit { fill: var(--ink); }
-  .tn-go { font: 400 1.0625rem/1 var(--serif); color: var(--accent); border-bottom: 1px solid rgba(255, 179, 71, .5); text-decoration: none; display: inline-block; padding: 5px 0 3px; }
-  .tn-next { margin: 0; font: 400 .9375rem/1.4 var(--serif); color: var(--ink-faint); }
-  .tn-next[hidden] { display: none; }
-  .tn-next :global(a) { display: inline-block; padding-block: 2px; }
-  .tn-next a { color: var(--ink-soft); text-decoration: underline; text-decoration-color: rgba(236,231,220,.35); text-underline-offset: .2em; }
-  .tn-next a:hover, .tn-next a:focus-visible { color: var(--accent); }
-  @media (max-width: 47.5em) { .tonight { min-height: 250px; flex-direction: column; align-items: flex-start; } }
-</style>

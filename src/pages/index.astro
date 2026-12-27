@@ -42,34 +42,16 @@ const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));
 const sun = strip[0];
 const worlds = strip.slice(1);
+import Continue from '../components/Continue.astro';
 import Tonight from '../components/Tonight.astro';
 import ZoomOut from '../components/ZoomOut.astro';
 import { DEEP_SKY } from '../data/deep-sky';
-// one ladder from a single world to the whole universe; each figure is already stated on its own page or in the 3D view.
-// Every picture is one the site already shows and credits elsewhere; the credit line sits under the row.
-const earth = portraits.find((p) => p.slug === 'earth')!;
-const jupiter = portraits.find((p) => p.slug === 'jupiter')!;
-const neptune = portraits.find((p) => p.slug === 'neptune')!;
-const reach: { name: string; size: string; go: string; page?: string; pageLabel?: string; src: string; alt: string; credit: string; pos?: string; wide?: boolean }[] = [
-  // `wide` is a picture twice as wide as it is tall: it fills its tall tile by its height, so it is drawn far wider than the tile and asks for a bigger copy
-  { name: 'The Earth', size: '12,742 km across', go: 'earth', page: '/earth', pageLabel: 'Earth page', src: earth.src, alt: earth.alt, credit: `Apollo 17 crew, ${plainCredit(earth.credit)}`, pos: '50% 50%' },
-  { name: 'The Solar System', size: 'Neptune is 4.5 billion km from the Sun', go: 'solar-system', page: '/worlds', pageLabel: 'Every world', src: neptune.src, alt: neptune.alt, credit: `Neptune, ${plainCredit(neptune.credit)}`, pos: '50% 50%' },
-  { name: 'The nearest stars', size: 'Proxima Centauri is 4.25 light years away', go: 'neighbourhood', page: '/stars', pageLabel: 'The stars', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'ESA/Hubble and NASA, CC BY 4.0', pos: '50% 50%' },
-  { name: 'The Milky Way', size: 'About 100,000 light years across', go: 'milky-way', page: '/atlas/galaxies', pageLabel: 'Galaxies', src: '/img/learn/milky-way-panorama-eso.jpg', alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', credit: 'ESO/S. Brunier, CC BY 4.0', pos: '50% 50%', wide: true },
-  { name: 'The universe we can see', size: 'About 93 billion light years across', go: 'cosmic-web', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'A black sky crowded with small galaxies of many shapes and colours.', credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', pos: '50% 50%' },
-];
 // three real objects beyond the Solar System, from the deep-sky pages (their own picture, credit and distance)
 const lookIds = ['whirlpool-galaxy', 'crab-nebula', 'pillars-of-creation'];
 const looks = lookIds.map((id) => DEEP_SKY.find((d) => d.id === id)).filter((d): d is NonNullable<typeof d> => !!d).map((d) => {
   const dist = d.cells.find((c) => c.key === 'distance');
   return { id: d.id, name: d.name, kind: d.kind, dist: dist ? `${dist.value} ${dist.unit ?? ''}`.trim() : '', lead: d.lead, src: d.photo.src, alt: d.photo.alt, credit: plainCredit(d.photo.caption) + (/colours chosen/.test(d.photo.caption) ? '; colours chosen' : '') };
 });
-const ways: { name: string; text: string; href: string }[] = [
-  { name: 'Fly', text: 'The whole model, from the Earth out to the oldest light there is.', href: '/explore?enter=1' },
-  { name: 'Learn', text: `${lessons.length} lessons, each from a first look to the equations.`, href: '/learn' },
-  { name: 'Look up', text: 'What is above you tonight, from where you are.', href: '/sky' },
-  { name: 'Try', text: 'Put two stars side by side, drawn to scale.', href: '/stars/compare' },
-];
 ---
 <Base title="Heliocodex: everything up there, measured" path="/" jsonld={{ '@context': 'https://schema.org', ...siteLd, potentialAction: { '@type': 'SearchAction', target: 'https://heliocodex.com/search?q={search_term_string}', 'query-input': 'required name=search_term_string' } }} description="From the world under your feet to the oldest light there is, in real photographs and measurements. Fly through it in 3D, learn how it works, or see what is above you tonight.">
   <script is:inline src="/continue.js" slot="head"></script>
@@ -78,6 +60,32 @@ const ways: { name: string; text: string; href: string }[] = [
     if (/[?&](go|gl)=?/.test(location.search)) location.replace('/explore' + location.search + location.hash);
   </script>
 
+  <div class="back-band" data-back>
+    <Continue variant="band" />
+    <a class="back-sky" href="#tonight"><span data-back-k>Tonight:</span> <span data-back-sky>the sky from where you are</span></a>
+  </div>
+  <style is:inline>
+    .back-band { display: none; }
+    html.has-continue .back-band { display: flex; flex-wrap: wrap; align-items: center; column-gap: 2.5rem; min-height: 68px; box-sizing: border-box; padding: 10px var(--edge); border-bottom: 1px solid var(--line); }
+    .back-band .continue { flex-basis: auto !important; border: 0 !important; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+    .back-band .continue a { align-content: center; }
+    .back-band .continue .continue-rest { display: none; }
+    .back-sky { display: flex; flex-wrap: wrap; align-content: center; column-gap: .4rem; min-height: 44px; font: 400 1.125rem/1.35 var(--serif); color: var(--ink); text-decoration: none; }
+    .back-sky > span:first-child { color: #ffb347; }
+    html.has-continue .zoom { height: max(520px, calc(100svh - var(--header-h) - 132px - 68px)); }
+    html.has-continue .zoom .zd { width: min(46vw, 62svh - 96px); }
+    html.has-continue .zoom .zp-orbits svg { width: min(58vw, 64svh - 96px); height: min(58vw, 64svh - 96px); }
+    @media (max-width: 47.5em) {
+      html.has-continue .back-band { display: block; min-height: 101px; padding-block: 6px; }
+      .back-band .continue a { display: flex; flex-wrap: nowrap; min-height: 44px; font-size: 1rem; gap: 0 .4rem; }
+      .back-band .continue .continue-k, .back-band .continue .continue-t { font-size: 1rem; }
+      .back-band .continue .continue-place { display: none; }
+      .back-sky { font-size: 1rem; }
+      html.has-continue .zoom { height: auto; }
+      html.has-continue .zoom .zd { width: min(50vw, 200px, calc(var(--room, 200px) - 56px)); }
+      html.has-continue .zoom .zp-orbits svg { width: min(52vw, 200px, calc(var(--room, 200px) - 56px)); height: min(52vw, 200px, calc(var(--room, 200px) - 56px)); }
+    }
+  </style>
   <ZoomOut />
 
   <Tonight />
@@ -109,33 +117,6 @@ const ways: { name: string; text: string; href: string }[] = [
         <p class="ow-go"><a href="/exoplanets/pds-70-b">Meet PDS 70 b</a></p>
         <p class="ow-all"><a href="/exoplanets">All the planets round other stars</a></p>
       </div>
-    </div>
-  </section>
-
-  <section class="reach" aria-labelledby="reach-h">
-    <div class="wrap">
-      <h2 id="reach-h">Start at home. Keep going.</h2>
-      <ol class="reach-row">
-        {reach.map((r) => (
-          <li>
-            <a class="rp" href={`/explore?go=${r.go}`} aria-label={`${r.size} ${r.name}. Fly there in 3D`}>
-              <img src={r.src} alt={r.alt} sizes={r.wide ? '(max-width: 760px) 520px, 840px' : '(max-width: 760px) 72vw, 480px'} loading="lazy" decoding="async" style={`object-position:${r.pos ?? '50% 50%'}`} />
-              <span class="rp-t"><span class="rp-fig">{r.size}</span>{" "}<b>{r.name}</b></span>
-            </a>
-            {r.page && <a class="rp-more" href={r.page}>{r.pageLabel}</a>}
-            <p class="cr">{r.credit}</p>
-          </li>
-        ))}
-      </ol>
-    </div>
-  </section>
-
-  <section class="ways" aria-labelledby="ways-h">
-    <div class="wrap">
-      <h2 id="ways-h">Four ways in.</h2>
-      <ul class="ways-list">
-        {ways.map((w) => <li><a href={w.href}><b>{w.name}</b><span>{w.text}</span><i aria-hidden="true">→</i></a></li>)}
-      </ul>
     </div>
   </section>
 
@@ -221,12 +202,10 @@ const ways: { name: string; text: string; href: string }[] = [
 
   /* the sections below the photograph share one outer width and one kind of heading */
   .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
-  .reach, .look, .ways, 
-  .reach { padding: clamp(56px, 8vw, 96px) 0 0; }
+  .look, 
   .look { padding: clamp(56px, 8vw, 96px) 0 0; }
-  .ways { padding: clamp(56px, 8vw, 96px) 0 clamp(40px, 6vw, 72px); }
   .ss-head { padding: clamp(40px, 6vw, 72px) 0 clamp(8px, 2vw, 20px); border-top: 1px solid rgba(236,231,220,.1); }
-  .reach h2, .look h2, .ways h2, .ss-head h2 { font: 350 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0; max-width: 20ch; text-wrap: balance; }
+  .look h2, .ss-head h2 { font: 350 clamp(1.8rem, 3.2vw, 2.7rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; letter-spacing: -.015em; margin: 0; max-width: 20ch; text-wrap: balance; }
   .otherworld { padding: clamp(56px, 8vw, 96px) 0 0; }
   .ow { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; }
   .ow figure { margin: 0; }
@@ -241,27 +220,10 @@ const ways: { name: string; text: string; href: string }[] = [
   .credits a { color: var(--accent); display: inline-block; padding-block: 2px; }
 
   /* how far will you go: five photographs, each a step further out; the rows grow as they go */
-  .reach-row { list-style: none; margin: 2rem 0 0; padding: 0; display: flex; gap: 6px; align-items: flex-start; }
   /* each step out gets a wider picture than the last */
-  .reach-row li { position: relative; flex: 1 1 0; min-width: 0; }
-  .reach-row li:nth-child(2) { flex-grow: 1.1; } .reach-row li:nth-child(3) { flex-grow: 1.2; } .reach-row li:nth-child(4) { flex-grow: 1.35; } .reach-row li:nth-child(5) { flex-grow: 1.6; }
-  .reach-row .rp { position: relative; height: clamp(300px, 30vw, 420px); overflow: hidden; }
   .cr { margin: .45rem 0 0; font: 300 .875rem/1.4 var(--serif); color: var(--ink-faint); }
   
-  .rp { position: absolute; inset: 0; display: block; color: var(--ink); text-decoration: none; }
-  .rp img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s ease; }
-  .rp::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(7,8,13,.92) 0%, rgba(7,8,13,0) 58%); pointer-events: none; }
-  .rp-t { position: absolute; z-index: 2; left: 14px; right: 10px; bottom: 12px; display: grid; gap: .15rem; }
-  .rp-fig { font: 400 .9375rem/1.35 var(--mono); letter-spacing: .04em; color: #ffd9a0; }
-  .rp b { font: 350 1.25rem/1.15 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; }
-  .rp:hover img, .rp:focus-visible img { transform: scale(1.03); }
-  .rp:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
-  .rp-more { white-space: nowrap; position: absolute; z-index: 3; top: 10px; right: 10px; padding: 6px 11px; font: 400 1.0625rem/1.2 var(--serif); color: #ffd9a0; background: rgba(7,8,13,.7); border: 1px solid rgba(255,179,71,.5); border-radius: 999px; text-decoration: none; }
-  .rp-more:hover, .rp-more:focus-visible { background: rgba(255,179,71,.2); }
   @media (max-width: 53.75em) {
-    .reach-row { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
-    .reach-row li { flex: 0 0 78% !important; scroll-snap-align: start; }
-    .reach-row .rp { height: 260px; }
   }
 
   /* look at these: one tall picture and two shorter, each a real object with its own page */
@@ -285,16 +247,6 @@ const ways: { name: string; text: string; href: string }[] = [
     .lkf .lk { min-height: 260px; }
   }
 
-  /* four ways in: plain rows, no cards */
-  .ways h2 { max-width: 30ch; }
-  .ways-list { list-style: none; margin: 2rem 0 0; padding: 0; border-top: 1px solid rgba(236,231,220,.14); }
-  .ways-list a { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; gap: 1.5rem; align-items: baseline; padding: 1.15rem 0; border-bottom: 1px solid rgba(236,231,220,.14); color: var(--ink); text-decoration: none; }
-  .ways-list b { font: 350 1.7rem/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; }
-  .ways-list span { font: 400 1.05rem/1.5 var(--serif); color: var(--ink-soft); }
-  .ways-list i { font-style: normal; color: var(--accent); }
-  .ways-list a:hover b, .ways-list a:focus-visible b { color: var(--accent); }
-  .ways-list a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  @media (max-width: 47.5em) { .ways-list a { grid-template-columns: minmax(0, 1fr) auto; gap: .3rem 1rem; } .ways-list span { grid-column: 1 / -1; order: 3; } }
 
   .home-hero { position: relative; overflow: hidden; background: #000; border-bottom: 1px solid rgba(236,231,220,.12); font-family: var(--serif); --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a; }
 
