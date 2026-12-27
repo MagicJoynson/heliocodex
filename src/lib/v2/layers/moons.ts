@@ -1,5 +1,5 @@
 import * as THREE from 'three/webgpu';
-import { cameraPosition, instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix, smoothstep, positionLocal, normalView, positionViewDirection, positionWorld, step } from 'three/tsl';
+import { cameraPosition, instancedBufferAttribute, uv, vec4, vec3, float, exp, dot, sub, max, uniform, normalWorld, texture, userData, min, mix, smoothstep, positionLocal, normalView, positionViewDirection, positionWorld, step, modelWorldMatrix, normalize, cross } from 'three/tsl';
 import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -202,12 +202,32 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   // in its sky the brightest.
   const eye = uniform(1);
   let fromOurMoon = false;
-  const asTheEyeSeesIt = (ground: any) => {
-    // (eased over the last of the lit side, as for the other moons: straight, this ends in a ruled line)
-    const c = ground.mul(lit.pow(0.55).mul(smoothstep(float(0), float(0.45), lit)).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
-    const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
-    return mix(ground.mul(lit.mul(smoothstep(float(0), float(0.55), lit).mul(0.85).add(0.15)).mul(0.97).add(0.012)), whole, eye);
+  // our Moon's ground turns the light by its measured slopes (NASA LOLA): red is the rise to the east, green to the north.
+  // The ragged edge of day that this gives needs none of the easing that hides a ruled line on a smooth ball
+  let slopes: THREE.Texture | null = null;
+  const slopesIn = uniform(0);
+  const roughLit = () => {
+    slopes ??= new THREE.TextureLoader().load('/textures/moons/moon-slopes.jpg', () => { slopesIn.value = 1; });
+    slopes.wrapS = THREE.RepeatWrapping;
+    const n = normalWorld as any, pole = normalize((modelWorldMatrix as any).mul(vec4(0, 1, 0, 0)).xyz);
+    const east = normalize((cross as any)(pole, n).add(vec3(1e-5, 0, 0))), north = (cross as any)(n, east);
+    const s = (texture(slopes, uv()) as any).rg.mul(255 / 180).sub(128 / 180).mul(slopesIn)
+      // (the flat map is pinched to a point at each pole, where slopes would draw a starburst: they fade out there)
+      .mul(smoothstep(float(0.966), float(0.993), (dot(n, pole) as any).abs()).oneMinus());
+    const tilted = normalize(n.sub(east.mul(s.x)).sub(north.mul(s.y)));
+    // (a peak past the edge of day can catch the Sun, but not far past it)
+    return max(float(0), dot(tilted, sunDir)).mul(smoothstep(float(-0.03), float(0.05), dot(n, sunDir))).mul(userData('shade', 'float') as any);
   };
+  // (off for a view from the Moon's own ground, which stays as it was)
+  const relief = uniform(1);
+  const shadeMoon = (ground: any, l: any, rough: boolean) => {
+    // (eased over the last of the lit side, as for the other moons: straight, this ends in a ruled line. With the
+    // relief the night side keeps only a trace of earthshine, well below the day, as in photographs)
+    const c = ground.mul(l.pow(0.55).mul(smoothstep(float(0), float(rough ? 0.16 : 0.45), l)).mul(0.97).add(rough ? 0.004 : 0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
+    const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+    return mix(ground.mul(l.mul(smoothstep(float(0), float(rough ? 0.3 : 0.55), l).mul(rough ? 0.6 : 0.85).add(rough ? 0.4 : 0.15)).mul(0.97).add(0.012)), whole, eye);
+  };
+  const asTheEyeSeesIt = (ground: any) => mix(shadeMoon(ground, lit, false), shadeMoon(ground, roughLit(), true), relief);
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
   const balls = new Map<string, THREE.Mesh>();
@@ -509,6 +529,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     composed(from) {
       fromOurMoon = from === 'moon';
       eye.value = fromOurMoon ? 0 : 1;
+      relief.value = fromOurMoon ? 0 : 1;
       points.visible = !from;
       plain = !!from;
       for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;
