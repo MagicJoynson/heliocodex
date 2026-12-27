@@ -5,9 +5,11 @@ import { OPEN_PHOTOS, OWN_OPENINGS, SCOPE_OPENINGS, CRAFT_OPENINGS, STAR_OPENING
 import { deepOpening } from '../src/data/deep-openings';
 import { DEEP_SKY } from '../src/data/deep-sky';
 import { WORLD_PAGES } from '../src/data/world-pages';
+import { compareEntries, comparePairs } from '../src/lib/sky/compare';
+import { draw, plan, type Entry } from '../src/lib/sky/compare-draw';
 import { LINK_CLOSE, LINK_PICTURES } from '../src/data/link-cards';
 
-type Card = { path: string; src?: string; width?: number; height?: number; kindSays?: string; credit?: string; alt?: string; at?: string; whole?: boolean; drawn?: boolean; sky?: boolean; changed?: string; close?: number; middle?: [number, number]; ring?: string;
+type Card = { path: string; src?: string; width?: number; height?: number; kindSays?: string; credit?: string; alt?: string; at?: string; whole?: boolean; drawn?: boolean; sky?: boolean; /** a drawing that runs off the foot of the picture, faded under the credit */ fade?: boolean; /** a drawing made for the link, 1200 by 630 */ svg?: string; changed?: string; close?: number; middle?: [number, number]; ring?: string;
   /** shown by itself where the drawn sky's credit would run past two lines */
   photo?: { src: string; alt: string; caption: string };
   /** the tone at the sides of a picture shown whole, taken from the picture, where black would look like a fault */
@@ -29,8 +31,15 @@ const lesson = ([id, [src]]: [string, [string]]): Card => {
   const credit = LESSON_CREDITS[src] ?? fig?.match(/Credit: ([\s\S]*?)\.?(?:<\/span>|<\/figcaption>)/)?.[1].replace(/<[^>]+>/g, '').replace(/\.$/, '') ?? from?.credit;
   return { path: `/learn/${id}`, src, kindSays: LESSON_SHOWS[id] ? `${LESSON_SHOWS[id]}. ${kindSays}` : kindSays, credit, alt: fig?.match(/alt="([^"]*)"/)?.[1] ?? from?.alt, ...LESSON_CROPS[id] };
 };
+const pairFrame = { w: 1200, h: 530, left: 0, phone: false, type: 38 };
+const pair = (path: string, a: Entry, b: Entry): Card => {
+  const p = plan(a, b, pairFrame);
+  return { path, svg: `<svg viewBox="0 0 1200 630">${draw(p, pairFrame, 0)}</svg>`, fade: p.split, kindSays: 'A model.', credit: 'Drawn by Heliocodex', alt: `${a.name} and ${b.name} drawn side by side, to one scale.` };
+};
 const cards: Card[] = [
   ...Object.entries(LESSON_PICTURES).map(lesson),
+  pair('/stars/compare', compareEntries.find((e) => e.id === 'sun')!, compareEntries.find((e) => e.id === 'sirius')!),
+  ...comparePairs.map(([a, b]) => pair(`/stars/compare/${a.id}-and-${b.id}`, a, b)),
   ...[...Object.keys(WORLD_PAGES), '2012-vp113', 'leleakuhonua'].map((id): Card => {
     const own = OWN_OPENINGS[id], p = OPEN_PHOTOS[id], path = `/worlds/${id}`;
     return own ? of(path, own.id, own.photo) : p ? of(path, id, p) : { path, drawn: true };

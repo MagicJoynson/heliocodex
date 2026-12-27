@@ -15,7 +15,7 @@ import finderCss from '../../styles/finder.css?inline';
 import { pageStars, type PageStar } from '../../lib/sky/starlist';
 import { starPage, slugOf, starHref } from '../../lib/sky/star';
 import { finderMap } from '../../lib/sky/con-map';
-import { compareEntries } from '../../lib/sky/compare';
+import { compareEntries, WELL_KNOWN } from '../../lib/sky/compare';
 import { recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
 
@@ -46,7 +46,7 @@ const ld = recordLd({ path: `/stars/${star.slug}`, name: star.name, description:
       <section class="row small">
         <div class="hang"><h2>Keep exploring</h2></div>
         <div class="prose">
-          {canCompare && <p class="rec-go"><a href={`/stars/compare?a=sun&b=${star.slug}`}>Compare it with the Sun</a><a href="/stars/table">All named stars, in a table</a></p>}
+          {canCompare && <p class="rec-go"><a href={WELL_KNOWN.includes(star.slug) ? `/stars/compare/sun-and-${star.slug}` : `/stars/compare?a=sun&b=${star.slug}`}>Compare it with the Sun</a><a href="/stars/table">All named stars, in a table</a></p>}
           {near.length > 0 && <p class="rec-go">{near.map((o) => <a href={starHref(o)}>{o.name}</a>)}{conHref && <a href={conHref}>All of {star.constellation}</a>}</p>}
         </div>
       </section>

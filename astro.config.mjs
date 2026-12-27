@@ -124,7 +124,7 @@ const SHEETS = [
   { name: 'lesson', test: styles('pages/learn/[lesson]', 'components/learn/', 'styles/lesson.css') },
   { name: 'learn', test: styles('pages/learn/') },
   { name: 'fronts', test: styles('pages/discovery.astro', 'pages/universe.astro', 'pages/deep-sky/index.astro', 'pages/exoplanets/index.astro', 'pages/worlds/index.astro', 'components/SolarFront.astro') },
-  { name: 'lists', test: styles('styles/long-table.css', 'pages/deep-sky/messier.astro') },
+  { name: 'lists', test: styles('styles/(?:long-table|compare).css', 'pages/deep-sky/messier.astro') },
   { name: 'papers', test: styles('components/LegalDoc.astro', 'pages/sources.astro') },
 ];
 

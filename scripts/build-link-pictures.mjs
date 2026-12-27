@@ -33,6 +33,8 @@ const css = `${faces}*{margin:0;box-sizing:border-box}body{width:${W}px;height:$
 .sky-pic{-webkit-mask:linear-gradient(#000 78%,transparent 91.5%)}
 svg{position:absolute;inset:0;width:100%;height:100%}.dr svg{height:${H - 60}px}
 svg text{font-family:S,serif;fill:#b9bfcc;paint-order:stroke;stroke:#000;stroke-width:4px;stroke-linejoin:round}svg text.own{fill:#fff}.dr svg text{font-size:24px}
+.two{background:#05060a;position:absolute;inset:0}.two svg text{fill:#ebe6db;stroke:none}.two svg text.on{fill:#150a04}
+.fade svg{-webkit-mask:linear-gradient(#000 58%,transparent 92%)}
 .sky path{fill:none;stroke:#b9c7e6;stroke-width:3;stroke-linecap:round;opacity:.6}.sky text{font-size:46px;fill:#ebe6db;stroke-width:8px}
 .foot{position:absolute;left:0;right:0;bottom:0;padding:70px 34px 20px;background:linear-gradient(transparent,rgba(0,0,0,.7) 42%,rgba(0,0,0,.9));text-wrap:pretty}.nb{white-space:nowrap}.foot b{font-weight:400;color:#ffb347}
 .ring{position:absolute;width:64px;height:64px;border:3px solid #ffb347;border-radius:50%;transform:translate(-50%,-50%)}.ring span{position:absolute;left:78px;top:6px;font-size:34px;white-space:nowrap;text-shadow:0 0 6px #000,0 0 3px #000}`;
@@ -43,7 +45,8 @@ function page(c) {
     const d = drawing(c.path, 'opp-wide');
     art = `<div class="dr">${d.svg}</div>`; ({ kind, credit, alt } = d);
     credit = credit[0].toUpperCase() + credit.slice(1);
-  } else {
+  } else if (c.svg) art = `<div class="two${c.fade ? ' fade' : ''}">${c.svg}</div>`;
+  else {
     const src = `public${c.src}`;
     if (!existsSync(src)) throw new Error(`No picture ${src}`);
     if (c.close) {
@@ -83,7 +86,7 @@ await Promise.all([0, 1, 2].map(async (n) => {
   const tab = await browser.newPage({ viewport: { width: W, height: H } });
   for (const [i, c] of todo.entries()) {
     if (i % 3 !== n) continue;
-    let made = page(c); const name = `${c.path.slice(1).replace(/\//, '-')}.jpg`;
+    let made = page(c); const name = `${c.path.slice(1).replace(/\//, '-').replace(/\//g, '-')}.jpg`;
     await show(tab, n, made.html);
     // a drawn sky is worth keeping only if its makers fit on two lines; otherwise the page's own photograph is shown, without the sky
     if (c.photo && await tab.evaluate(tooLong)) {
@@ -92,7 +95,7 @@ await Promise.all([0, 1, 2].map(async (n) => {
       await show(tab, n, made.html);
       alone.push(c.path);
     }
-    await tab.evaluate(apart);
+    if (!c.svg) await tab.evaluate(apart);
     const out = c.path.startsWith('/stars/') ? `stars/${name.slice(6)}` : name;
     await tab.screenshot({ path: `public/img/share/${out}`, type: 'jpeg', quality: 78 });
     manifest[c.path] = { src: `/img/share/${out}`, alt: made.alt.replace(/&quot;/g, '"').replace(/&amp;/g, '&'), kind: made.kind, credit: made.credit, ...(c.src && { from: c.src }) };

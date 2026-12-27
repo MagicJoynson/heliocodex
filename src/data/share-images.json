@@ -5454,5 +5454,641 @@
   "kind": "A composite: two satellite pictures, with chosen colours.",
   "credit": "NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team",
   "from": "/img/learn/bay-of-fundy-tides-aster.jpg"
+ },
+ "/stars/compare/sun-and-betelgeuse": {
+  "src": "/img/share/stars/compare-sun-and-betelgeuse.jpg",
+  "alt": "The Sun and Betelgeuse drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-sirius": {
+  "src": "/img/share/stars/compare-sun-and-sirius.jpg",
+  "alt": "The Sun and Sirius drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare": {
+  "src": "/img/share/stars/compare.jpg",
+  "alt": "The Sun and Sirius drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-vega": {
+  "src": "/img/share/stars/compare-sun-and-vega.jpg",
+  "alt": "The Sun and Vega drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-rigel": {
+  "src": "/img/share/stars/compare-sun-and-rigel.jpg",
+  "alt": "The Sun and Rigel drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-polaris": {
+  "src": "/img/share/stars/compare-sun-and-polaris.jpg",
+  "alt": "The Sun and Polaris drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-arcturus": {
+  "src": "/img/share/stars/compare-sun-and-arcturus.jpg",
+  "alt": "The Sun and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-antares": {
+  "src": "/img/share/stars/compare-sun-and-antares.jpg",
+  "alt": "The Sun and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-aldebaran": {
+  "src": "/img/share/stars/compare-sun-and-aldebaran.jpg",
+  "alt": "The Sun and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-deneb": {
+  "src": "/img/share/stars/compare-sun-and-deneb.jpg",
+  "alt": "The Sun and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-sun-and-proxima-centauri.jpg",
+  "alt": "The Sun and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-pollux": {
+  "src": "/img/share/stars/compare-sun-and-pollux.jpg",
+  "alt": "The Sun and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-altair": {
+  "src": "/img/share/stars/compare-sun-and-altair.jpg",
+  "alt": "The Sun and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-mira": {
+  "src": "/img/share/stars/compare-sun-and-mira.jpg",
+  "alt": "The Sun and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sun-and-canopus": {
+  "src": "/img/share/stars/compare-sun-and-canopus.jpg",
+  "alt": "The Sun and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-rigel": {
+  "src": "/img/share/stars/compare-sirius-and-rigel.jpg",
+  "alt": "Sirius and Rigel drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-polaris": {
+  "src": "/img/share/stars/compare-sirius-and-polaris.jpg",
+  "alt": "Sirius and Polaris drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-betelgeuse": {
+  "src": "/img/share/stars/compare-sirius-and-betelgeuse.jpg",
+  "alt": "Sirius and Betelgeuse drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-aldebaran": {
+  "src": "/img/share/stars/compare-sirius-and-aldebaran.jpg",
+  "alt": "Sirius and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-vega": {
+  "src": "/img/share/stars/compare-sirius-and-vega.jpg",
+  "alt": "Sirius and Vega drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-antares": {
+  "src": "/img/share/stars/compare-sirius-and-antares.jpg",
+  "alt": "Sirius and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-pollux": {
+  "src": "/img/share/stars/compare-sirius-and-pollux.jpg",
+  "alt": "Sirius and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-arcturus": {
+  "src": "/img/share/stars/compare-sirius-and-arcturus.jpg",
+  "alt": "Sirius and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-sirius-and-proxima-centauri.jpg",
+  "alt": "Sirius and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-deneb": {
+  "src": "/img/share/stars/compare-sirius-and-deneb.jpg",
+  "alt": "Sirius and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-canopus": {
+  "src": "/img/share/stars/compare-sirius-and-canopus.jpg",
+  "alt": "Sirius and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-mira": {
+  "src": "/img/share/stars/compare-sirius-and-mira.jpg",
+  "alt": "Sirius and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/sirius-and-altair": {
+  "src": "/img/share/stars/compare-sirius-and-altair.jpg",
+  "alt": "Sirius and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-rigel": {
+  "src": "/img/share/stars/compare-betelgeuse-and-rigel.jpg",
+  "alt": "Betelgeuse and Rigel drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-polaris": {
+  "src": "/img/share/stars/compare-betelgeuse-and-polaris.jpg",
+  "alt": "Betelgeuse and Polaris drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-vega": {
+  "src": "/img/share/stars/compare-betelgeuse-and-vega.jpg",
+  "alt": "Betelgeuse and Vega drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-antares": {
+  "src": "/img/share/stars/compare-betelgeuse-and-antares.jpg",
+  "alt": "Betelgeuse and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-aldebaran": {
+  "src": "/img/share/stars/compare-betelgeuse-and-aldebaran.jpg",
+  "alt": "Betelgeuse and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-arcturus": {
+  "src": "/img/share/stars/compare-betelgeuse-and-arcturus.jpg",
+  "alt": "Betelgeuse and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-pollux": {
+  "src": "/img/share/stars/compare-betelgeuse-and-pollux.jpg",
+  "alt": "Betelgeuse and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-betelgeuse-and-proxima-centauri.jpg",
+  "alt": "Betelgeuse and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-deneb": {
+  "src": "/img/share/stars/compare-betelgeuse-and-deneb.jpg",
+  "alt": "Betelgeuse and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-canopus": {
+  "src": "/img/share/stars/compare-betelgeuse-and-canopus.jpg",
+  "alt": "Betelgeuse and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-mira": {
+  "src": "/img/share/stars/compare-betelgeuse-and-mira.jpg",
+  "alt": "Betelgeuse and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/betelgeuse-and-altair": {
+  "src": "/img/share/stars/compare-betelgeuse-and-altair.jpg",
+  "alt": "Betelgeuse and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-vega": {
+  "src": "/img/share/stars/compare-polaris-and-vega.jpg",
+  "alt": "Polaris and Vega drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-rigel": {
+  "src": "/img/share/stars/compare-polaris-and-rigel.jpg",
+  "alt": "Polaris and Rigel drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-antares": {
+  "src": "/img/share/stars/compare-polaris-and-antares.jpg",
+  "alt": "Polaris and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-arcturus": {
+  "src": "/img/share/stars/compare-polaris-and-arcturus.jpg",
+  "alt": "Polaris and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-aldebaran": {
+  "src": "/img/share/stars/compare-polaris-and-aldebaran.jpg",
+  "alt": "Polaris and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-polaris-and-proxima-centauri.jpg",
+  "alt": "Polaris and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-deneb": {
+  "src": "/img/share/stars/compare-polaris-and-deneb.jpg",
+  "alt": "Polaris and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-mira": {
+  "src": "/img/share/stars/compare-polaris-and-mira.jpg",
+  "alt": "Polaris and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-pollux": {
+  "src": "/img/share/stars/compare-polaris-and-pollux.jpg",
+  "alt": "Polaris and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-altair": {
+  "src": "/img/share/stars/compare-polaris-and-altair.jpg",
+  "alt": "Polaris and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-vega": {
+  "src": "/img/share/stars/compare-rigel-and-vega.jpg",
+  "alt": "Rigel and Vega drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/polaris-and-canopus": {
+  "src": "/img/share/stars/compare-polaris-and-canopus.jpg",
+  "alt": "Polaris and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-aldebaran": {
+  "src": "/img/share/stars/compare-rigel-and-aldebaran.jpg",
+  "alt": "Rigel and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-arcturus": {
+  "src": "/img/share/stars/compare-rigel-and-arcturus.jpg",
+  "alt": "Rigel and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-antares": {
+  "src": "/img/share/stars/compare-rigel-and-antares.jpg",
+  "alt": "Rigel and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-pollux": {
+  "src": "/img/share/stars/compare-rigel-and-pollux.jpg",
+  "alt": "Rigel and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-rigel-and-proxima-centauri.jpg",
+  "alt": "Rigel and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-deneb": {
+  "src": "/img/share/stars/compare-rigel-and-deneb.jpg",
+  "alt": "Rigel and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-canopus": {
+  "src": "/img/share/stars/compare-rigel-and-canopus.jpg",
+  "alt": "Rigel and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-mira": {
+  "src": "/img/share/stars/compare-rigel-and-mira.jpg",
+  "alt": "Rigel and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/rigel-and-altair": {
+  "src": "/img/share/stars/compare-rigel-and-altair.jpg",
+  "alt": "Rigel and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-aldebaran": {
+  "src": "/img/share/stars/compare-vega-and-aldebaran.jpg",
+  "alt": "Vega and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-antares": {
+  "src": "/img/share/stars/compare-vega-and-antares.jpg",
+  "alt": "Vega and Antares drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-arcturus": {
+  "src": "/img/share/stars/compare-vega-and-arcturus.jpg",
+  "alt": "Vega and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-vega-and-proxima-centauri.jpg",
+  "alt": "Vega and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-pollux": {
+  "src": "/img/share/stars/compare-vega-and-pollux.jpg",
+  "alt": "Vega and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-deneb": {
+  "src": "/img/share/stars/compare-vega-and-deneb.jpg",
+  "alt": "Vega and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-canopus": {
+  "src": "/img/share/stars/compare-vega-and-canopus.jpg",
+  "alt": "Vega and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-mira": {
+  "src": "/img/share/stars/compare-vega-and-mira.jpg",
+  "alt": "Vega and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/vega-and-altair": {
+  "src": "/img/share/stars/compare-vega-and-altair.jpg",
+  "alt": "Vega and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-arcturus": {
+  "src": "/img/share/stars/compare-antares-and-arcturus.jpg",
+  "alt": "Antares and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-aldebaran": {
+  "src": "/img/share/stars/compare-antares-and-aldebaran.jpg",
+  "alt": "Antares and Aldebaran drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-antares-and-proxima-centauri.jpg",
+  "alt": "Antares and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-deneb": {
+  "src": "/img/share/stars/compare-antares-and-deneb.jpg",
+  "alt": "Antares and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-pollux": {
+  "src": "/img/share/stars/compare-antares-and-pollux.jpg",
+  "alt": "Antares and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-mira": {
+  "src": "/img/share/stars/compare-antares-and-mira.jpg",
+  "alt": "Antares and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-altair": {
+  "src": "/img/share/stars/compare-antares-and-altair.jpg",
+  "alt": "Antares and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/antares-and-canopus": {
+  "src": "/img/share/stars/compare-antares-and-canopus.jpg",
+  "alt": "Antares and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-arcturus": {
+  "src": "/img/share/stars/compare-aldebaran-and-arcturus.jpg",
+  "alt": "Aldebaran and Arcturus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-pollux": {
+  "src": "/img/share/stars/compare-aldebaran-and-pollux.jpg",
+  "alt": "Aldebaran and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-aldebaran-and-proxima-centauri.jpg",
+  "alt": "Aldebaran and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-deneb": {
+  "src": "/img/share/stars/compare-aldebaran-and-deneb.jpg",
+  "alt": "Aldebaran and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-canopus": {
+  "src": "/img/share/stars/compare-aldebaran-and-canopus.jpg",
+  "alt": "Aldebaran and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-mira": {
+  "src": "/img/share/stars/compare-aldebaran-and-mira.jpg",
+  "alt": "Aldebaran and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/aldebaran-and-altair": {
+  "src": "/img/share/stars/compare-aldebaran-and-altair.jpg",
+  "alt": "Aldebaran and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-pollux": {
+  "src": "/img/share/stars/compare-arcturus-and-pollux.jpg",
+  "alt": "Arcturus and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-proxima-centauri": {
+  "src": "/img/share/stars/compare-arcturus-and-proxima-centauri.jpg",
+  "alt": "Arcturus and Proxima Centauri drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-deneb": {
+  "src": "/img/share/stars/compare-arcturus-and-deneb.jpg",
+  "alt": "Arcturus and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-canopus": {
+  "src": "/img/share/stars/compare-arcturus-and-canopus.jpg",
+  "alt": "Arcturus and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-altair": {
+  "src": "/img/share/stars/compare-arcturus-and-altair.jpg",
+  "alt": "Arcturus and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/arcturus-and-mira": {
+  "src": "/img/share/stars/compare-arcturus-and-mira.jpg",
+  "alt": "Arcturus and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/proxima-centauri-and-deneb": {
+  "src": "/img/share/stars/compare-proxima-centauri-and-deneb.jpg",
+  "alt": "Proxima Centauri and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/proxima-centauri-and-pollux": {
+  "src": "/img/share/stars/compare-proxima-centauri-and-pollux.jpg",
+  "alt": "Proxima Centauri and Pollux drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/proxima-centauri-and-mira": {
+  "src": "/img/share/stars/compare-proxima-centauri-and-mira.jpg",
+  "alt": "Proxima Centauri and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/proxima-centauri-and-altair": {
+  "src": "/img/share/stars/compare-proxima-centauri-and-altair.jpg",
+  "alt": "Proxima Centauri and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/proxima-centauri-and-canopus": {
+  "src": "/img/share/stars/compare-proxima-centauri-and-canopus.jpg",
+  "alt": "Proxima Centauri and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/pollux-and-deneb": {
+  "src": "/img/share/stars/compare-pollux-and-deneb.jpg",
+  "alt": "Pollux and Deneb drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/pollux-and-canopus": {
+  "src": "/img/share/stars/compare-pollux-and-canopus.jpg",
+  "alt": "Pollux and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/pollux-and-mira": {
+  "src": "/img/share/stars/compare-pollux-and-mira.jpg",
+  "alt": "Pollux and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/pollux-and-altair": {
+  "src": "/img/share/stars/compare-pollux-and-altair.jpg",
+  "alt": "Pollux and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/deneb-and-canopus": {
+  "src": "/img/share/stars/compare-deneb-and-canopus.jpg",
+  "alt": "Deneb and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/deneb-and-mira": {
+  "src": "/img/share/stars/compare-deneb-and-mira.jpg",
+  "alt": "Deneb and Mira drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/mira-and-altair": {
+  "src": "/img/share/stars/compare-mira-and-altair.jpg",
+  "alt": "Mira and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/deneb-and-altair": {
+  "src": "/img/share/stars/compare-deneb-and-altair.jpg",
+  "alt": "Deneb and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/mira-and-canopus": {
+  "src": "/img/share/stars/compare-mira-and-canopus.jpg",
+  "alt": "Mira and Canopus drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
+ },
+ "/stars/compare/canopus-and-altair": {
+  "src": "/img/share/stars/compare-canopus-and-altair.jpg",
+  "alt": "Canopus and Altair drawn side by side, to one scale.",
+  "kind": "A model.",
+  "credit": "Drawn by Heliocodex"
  }
 }

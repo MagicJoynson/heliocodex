@@ -3,6 +3,8 @@
 // against places read from JPL Horizons (noted beside each).
 import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
+import { compareAll, comparePairs } from './compare';
+import { draw, isAbout, plan, say } from './compare-draw';
 import { evening } from './evening';
 import { nextSeen, seenAt, tonightAt, tonightWords, whichEvening } from './tonight';
 import { planetLine } from './planet-tonight';
@@ -422,5 +424,43 @@ test('Tonight: a planet that has set is not put off to another day', () => {
   const late = planetLine('saturn', new Date('2027-01-05T23:40:00Z'), here, hm);
   must(/^Not for the rest of this night from London\. Tomorrow evening: /.test(late.long), late.long);
 });
+test('Compare: the heading is true for any two stars, and "about" stands wherever a width is known no better than a tenth', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); }, of = (id: string) => compareAll.find((e) => e.id === id)!;
+  const frames = [{ w: 390, h: 320, left: 0, phone: true }, { w: 1366, h: 700, left: 628, phone: false }, { w: 2560, h: 1200, left: 1178, phone: false }];
+  let pairs = 0, close = 0;
+  for (const [i, a] of compareAll.entries()) {
+    must(isAbout(a) === (a.r > 0 && a.id !== 'sun' && (a.rUnc ? a.rUnc / a.r >= 0.1 : a.ly / LY_PER_PC > 59.98)), `${a.name}: the rule for "about"`);
+    for (let j = i % 7; j < compareAll.length; j += 7) {
+      const b = compareAll[j], s = say(a, b), t = s.title, back = say(b, a).title, both = `${a.name} and ${b.name}: "${t}"`, ratio = Math.max(a.r, b.r) / Math.min(a.r, b.r), rough = isAbout(a) || isAbout(b);
+      pairs++;
+      must(!/NaN|Infinity|undefined/.test(JSON.stringify(s)), both);
+      if (a === b) { must(/^This is .* twice$/.test(t), both); continue; }
+      if (!a.r || !b.r) { must(/no width on record|Neither of these/.test(t) && !/as wide/.test(t), both); continue; }
+      const saysAlike = /about the same width$/.test(t);
+      if (saysAlike) close++;
+      must(saysAlike === (ratio < 1.05 || (rough && ratio < 1.1)), `${both} at ${ratio.toFixed(3)}`);
+      if (saysAlike) continue;
+      must(t === back, `${both} but the other way round "${back}"`);
+      const [, wider, about, said] = t.match(/^(.*?) is (about )?([\d.,]+) times as wide as /)!;
+      must(!!about === rough, `${both}: "about" ${rough ? 'missing' : 'not needed'}`);
+      must(wider.toLowerCase() === (a.r > b.r ? a : b).name.toLowerCase(), `${both}: the wrong star is called wider`);
+      near(Number(said.replace(/,/g, '')) / ratio, 1, 0.051, both);
+      for (const e of [a, b]) { const cell = s.rows[0][e === a ? 1 : 2]; if (isAbout(e)) must(cell.startsWith('about ') && s.rows[1][e === a ? 1 : 2].startsWith('about '), `${both}: ${cell}`); }
+      // drawn to one scale, with neither star over the other nor over the other's name
+      for (const f of frames) {
+        const p = plan(a, b, f), names = [p.hi, p.lo].map((e) => (e.name.length * p.type * 0.48) / 2), v = p.all, r = v.d / p.ratio / 2, apart = v.x < v.edge ? v.edge - v.x : v.x - v.edge - v.d;
+        must(apart > Math.max(r, names[1]) - 1, `${both} at ${f.w}: ${apart.toFixed(0)} apart, ${Math.max(r, names[1]).toFixed(0)} wanted`);
+        must(v.edge >= f.left && v.edge + v.d <= f.w + 0.5, `${both} at ${f.w}: off the drawing`);
+        if (p.split) must(p.near.x + Math.max(p.near.d / p.ratio / 2, names[1]) < p.near.edge, `${both} at ${f.w}: the close view runs together`);
+      }
+    }
+  }
+  must(pairs > 40000 && close > 500, `only ${pairs} looked at, ${close} alike`);
+  must(say(of('sun'), of('proxima-centauri')).title === 'The Sun is 6.9 times as wide as Proxima Centauri', 'the Sun and Proxima');
+  must(say(of('sun'), of('betelgeuse')).title === 'Betelgeuse is about 760 times as wide as the Sun', 'the Sun and Betelgeuse');
+  must(new Set(comparePairs.map(([a, b]) => say(a, b).title)).size === comparePairs.length, 'two pairs with a page say the same');
+  must(!/NaN/.test(draw(plan(of('sun'), of('spica'), frames[0]), frames[0], 0)), 'a star with no width is drawn');
+});
+
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

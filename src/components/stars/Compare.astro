@@ -1,0 +1,159 @@
+---
+// Two stars side by side, to one scale. The figures are the ones the star pages use: width from the JMMC angular-diameter catalogues with
+// the star's distance, temperature from its spectral type or colour, light and distance from the HYG star file (Hipparcos) and the corrected
+// distances this site uses for the well-known stars. Mass and lifetime are left out on purpose: the star file does not hold them, and a
+// figure worked out for each star would be a guess. The two choices live in the address; nothing is stored on the device.
+import Crumbs from '../Crumbs.astro';
+import Reading from '../../layouts/Reading.astro';
+import { compareAll, compareEntries, comparePairs, WELL_KNOWN, type Entry } from '../../lib/sky/compare';
+import { beside, draw, plan, say, scaleNote, type Frame } from '../../lib/sky/compare-draw';
+import '../../styles/compare.css';
+interface Props { a: Entry; b: Entry; path: string }
+const { a, b, path } = Astro.props;
+const front = path === '/stars/compare', said = say(a, b), known = WELL_KNOWN.map((id) => compareAll.find((e) => e.id === id)!);
+// drawn here for a browser without scripts, and for the first moment of any other; a script draws it again to fit the window
+const f: Frame = { w: 1000, h: 760, left: 0, phone: false, type: 34 }, p = plan(a, b, f);
+const title = front ? 'Compare two stars' : said.title;
+const words = front ? `Put any two of ${compareEntries.length} stars side by side, drawn to one scale, and see how much wider, hotter and brighter one is than the other.` : `${said.sub} See ${a.id === 'sun' ? 'the Sun' : a.name} and ${b.name} side by side, drawn to one scale.`;
+const tries = [['sun', 'betelgeuse', 'The Sun and Betelgeuse'], ['sun', 'proxima-centauri', 'The Sun and its nearest neighbour'], ['sirius', 'rigel', 'Sirius and Rigel'], ['antares', 'aldebaran', 'Antares and Aldebaran']];
+const pages = comparePairs.map(([x, y]) => `${x.id}-and-${y.id}`);
+---
+<Reading title={title} path={path} description={words}>
+  <section class="cp" data-cp data-a={a.id} data-b={b.id} data-pages={pages.join(' ')}>
+    <svg viewBox={`0 0 ${f.w} ${f.h}`} preserveAspectRatio="xMaxYMid meet" role="img" aria-label={`${a.name} and ${b.name}, drawn side by side`} data-svg data-first set:html={draw(p, f, 0)} />
+    <div class="cp-words">
+      <Crumbs trail={[['Stars', '/stars'], ['Compare two stars', front ? null : '/stars/compare']]} />
+      <h1 data-answer>{said.title}</h1>
+      <p class="cp-sub" data-sub>{said.sub}</p>
+      <form class="cp-pick" data-form data-no-submit aria-label="Choose two stars" hidden>
+        {(['a', 'b'] as const).map((n) => (
+          <label><span>{n === 'a' ? 'First star' : 'Second star'}</span>
+            <select name={n}>{n === 'a' && <><optgroup label="Well known">{known.map((e) => <option value={e.id}>{e.name}</option>)}</optgroup><optgroup label={`All ${compareAll.length}, A to Z`}>{compareAll.filter((e) => !known.includes(e)).map((e) => <option value={e.id}>{e.name}</option>)}</optgroup></>}</select>
+          </label>
+        ))}
+        <button type="button" data-swap>Swap them</button>
+      </form>
+      <p class="cp-try"><span>Try</span>{tries.map(([x, y, t]) => { const slug = pages.find((s) => s === `${x}-and-${y}`)!; return <a href={`/stars/compare/${slug}`} aria-current={path.endsWith(`/${slug}`) ? 'page' : undefined}>{t}</a>; })}</p>
+    </div>
+    <p class="cp-kind"><span data-scale>{scaleNote(a, b, p, false)}</span> <b data-k="model">A model.</b> Surface patterns made up. <span class="cap-credit">Drawn by Heliocodex from the figures below.</span></p>
+    <button type="button" class="cp-view" data-view hidden></button>
+    <p class="vh" role="status" data-live></p>
+  </section>
+
+  <section class="cp-facts">
+    <table>
+      <caption class="vh">The two stars in numbers</caption>
+      <thead><tr><td></td><th scope="col" data-h="a"><a href={a.href}>{a.name}</a></th><th scope="col" data-h="b"><a href={b.href}>{b.name}</a></th><th scope="col" data-beside>{beside(a, b)}</th></tr></thead>
+      <tbody data-rows>{said.rows.map(([n, x, y, z]) => <tr><th scope="row">{n}</th><td>{x}</td><td>{y}</td><td>{z}</td></tr>)}</tbody>
+    </table>
+    <details>
+      <summary>Where these figures come from</summary>
+      <p>Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). “About” stands before a width that may be out by a tenth or more: past 196 light years the distance alone can be that far out. The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Visible light given out is in Suns and leaves out the infrared and ultraviolet, so a cool star such as Mira or Proxima gives out far more in total than its row shows. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are circles in each star's colour as seen from here, with a darker edge as a real star has; the mottling on them is made up.</p>
+    </details>
+  </section>
+  <script type="application/json" id="cmp-data" set:html={JSON.stringify(compareAll)} />
+</Reading>
+
+<script>
+  import { beside, draw, nm, place, plan, say, scaleNote, skinFade, skins, type Entry, type Frame, type Skin } from '../../lib/sky/compare-draw';
+  const $ = <T extends Element = HTMLElement>(q: string) => document.querySelector<T>(q)!;
+  const box = $('[data-cp]'), svg = $<SVGSVGElement>('[data-svg]'), form = $<HTMLFormElement>('[data-form]'), view = $<HTMLButtonElement>('[data-view]');
+  const by = new Map((JSON.parse($('#cmp-data').textContent!) as Entry[]).map((e) => [e.id, e])), pages = new Set(box.dataset.pages!.split(' '));
+  const [first, second] = form.querySelectorAll('select'), q = new URLSearchParams(location.search);
+  second.innerHTML = first.innerHTML;
+  const start = (n: string) => { const id = q.get(n) ?? ''; return by.has(id) ? id : box.dataset[n]!; };
+  first.value = start('a'); second.value = start('b');
+  // links from before this page drew both to one scale asked for a log scale to get both in view
+  let whole = q.get('view') === 'whole' || q.get('scale') === 'log', t = whole ? 1 : 0, raf = 0, turns = 0;
+  const two = () => [by.get(first.value)!, by.get(second.value)!] as const;
+  let paper = false;
+  const frame = (): Frame => { if (paper) return { w: 700, h: 340, left: 0, phone: true }; const w = svg.clientWidth, rem = parseFloat(getComputedStyle(document.documentElement).fontSize), phone = innerWidth <= rem * 60; return { w, h: svg.clientHeight, left: phone ? 0 : w * 0.46, phone, type: phone ? Math.min(rem * 1.06, w * 0.05) : rem * 1.3 }; };
+  // the patches on each star as pictures, made ahead of the pull back so that they can be scaled with it
+  const SVG = 'http://www.w3.org/2000/svg', made = new Map<string, Promise<[Skin, SVGGElement][]>>();
+  let ready: Promise<[Skin, SVGGElement][]> = Promise.resolve([]);
+  function pictures(p: ReturnType<typeof plan>, f: Frame): Promise<[Skin, SVGGElement][]> {
+    const key = [p.hi.id, p.lo.id, f.w, f.h].join(' '), old = made.get(key);
+    if (old) return old;
+    const all = Promise.all(skins(p, f).map(async (s): Promise<[Skin, SVGGElement]> => {
+      const src = new Image(); src.src = `data:image/svg+xml,${encodeURIComponent(s.svg)}`;
+      await src.decode();
+      const c = document.createElement('canvas'); [c.width, c.height] = s.px;
+      c.getContext('2d')!.drawImage(src, 0, 0);
+      const flat = new Image(); flat.src = c.toDataURL();
+      await flat.decode();
+      const g = document.createElementNS(SVG, 'g'), id = `skin-${s.star}-${s.end}`;
+      g.innerHTML = `<clipPath id="${id}"><circle/></clipPath><g clip-path="url(#${id})"><image href="${flat.src}" preserveAspectRatio="none"/></g>`;
+      return [s, g];
+    })).catch(() => []);
+    made.clear(); made.set(key, all);
+    return all;
+  }
+  const set = (el: Element, of: Record<string, number>) => { for (const [k, v] of Object.entries(of)) el.setAttribute(k, String(v)); };
+  /** One step of the pull back: the drawing without its patches, and the pictures of them scaled to fit. */
+  function step(under: SVGGElement, over: [Skin, SVGGElement][], p: ReturnType<typeof plan>, f: Frame): void {
+    under.innerHTML = draw(p, f, t, false);
+    const at = place(p, f, t);
+    for (const [s, g] of over) {
+      const { x, r } = at[s.star];
+      set(g.querySelector('circle')!, { cx: x, cy: at.cy, r });
+      set(g.querySelector('image')!, { x: x + s.x * r, y: at.cy + s.y * r, width: s.w * r, height: s.h * r, opacity: s.opacity * skinFade(p, s.end, t) });
+    }
+  }
+  const label = (p: ReturnType<typeof plan>) => { view.textContent = whole ? 'Close up' : `See all of ${nm(p.hi)}`; };
+  const rest = () => { cancelAnimationFrame(raf); turns++; t = whole ? 1 : 0; };
+  function paint(): void {
+    const [a, b] = two(), f = frame(), p = plan(a, b, f);
+    svg.setAttribute('viewBox', `0 0 ${f.w} ${f.h}`);
+    svg.removeAttribute('data-first');
+    svg.innerHTML = draw(p, f, p.split ? t : 1);
+    if (p.split) ready = pictures(p, f);
+    view.hidden = !p.split;
+    label(p);
+    $('[data-scale]').textContent = scaleNote(a, b, p, whole);
+  }
+  function tell(news: boolean): void {
+    const [a, b] = two(), said = say(a, b);
+    $('[data-answer]').textContent = said.title; $('[data-sub]').textContent = said.sub;
+    if (news) $('[data-live]').textContent = `${said.title}. ${said.sub}`;
+    svg.setAttribute('aria-label', `${a.name} and ${b.name}, drawn side by side`);
+    for (const [k, e] of [['a', a], ['b', b]] as const) { const l = $<HTMLAnchorElement>(`[data-h="${k}"] a`); l.href = e.href; l.textContent = e.name; }
+    $('[data-beside]').textContent = beside(a, b);
+    document.querySelectorAll('[data-rows] tr').forEach((tr, i) => tr.querySelectorAll('td').forEach((td, k) => { td.textContent = said.rows[i][k + 1]; }));
+  }
+  // two well-known stars have a page of their own, whose link carries its own words and picture
+  function address(): void {
+    const a = first.value, b = second.value, slug = [`${a}-and-${b}`, `${b}-and-${a}`].find((s) => pages.has(s)), u = new URLSearchParams();
+    if (!slug?.startsWith(`${a}-and-`)) { u.set('a', a); u.set('b', b); }
+    if (whole && !view.hidden) u.set('view', 'whole');
+    history.replaceState(null, '', `/stars/compare${slug ? `/${slug}` : ''}${u.size ? `?${u}` : ''}`);
+  }
+  const chosen = () => { whole = false; rest(); tell(true); paint(); address(); };
+  form.addEventListener('change', chosen);
+  $('[data-swap]').addEventListener('click', () => { [first.value, second.value] = [second.value, first.value]; chosen(); });
+  // the pull back: one steady move from the edge of the larger star out to all of it, so that the change of scale is felt
+  view.addEventListener('click', () => {
+    whole = !whole; cancelAnimationFrame(raf);
+    const from = t, to = whole ? 1 : 0;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { t = to; paint(); address(); return; }
+    const [a, b] = two(), f = frame(), p = plan(a, b, f), turn = ++turns;
+    label(p);
+    ready.then((over) => {
+      if (turn !== turns) return; // chosen again, or pressed again, before the pictures were ready
+      const under = document.createElementNS(SVG, 'g'), began = performance.now(), ms = 2800 * Math.abs(to - from);
+      svg.replaceChildren(under, ...over.map(([, g]) => g));
+      const next = (now: number) => {
+        const k = Math.max(0, Math.min(1, (now - began) / ms));
+        t = k < 1 ? from + ((to - from) * (1 - Math.cos(Math.PI * k))) / 2 : to;
+        if (k < 1) { step(under, over, p, f); raf = requestAnimationFrame(next); } else { paint(); address(); }
+      };
+      step(under, over, p, f);
+      raf = requestAnimationFrame(next);
+    });
+  });
+  form.hidden = false;
+  tell(false);
+  let size = '';
+  new ResizeObserver(() => { const now = `${svg.clientWidth} ${svg.clientHeight}`; if (now !== size) { size = now; rest(); paint(); } }).observe(svg);
+  for (const [when, is] of [['beforeprint', true], ['afterprint', false]] as const) addEventListener(when, () => { paper = is; rest(); paint(); });
+  if (q.size) { paint(); address(); }
+</script>
