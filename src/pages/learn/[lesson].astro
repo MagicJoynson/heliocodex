@@ -8,7 +8,7 @@ import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import FirstThing from '../../components/learn/FirstThing.astro';
-import ReaderTools from '../../components/ReaderTools.astro';
+import { ASKS } from '../../lib/learn/finds';
 import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
@@ -70,6 +70,9 @@ const PLANET_PAGES = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'sa
 const target = (lesson.data as { view?: { target?: string } }).view?.target;
 const worldPage = target && PLANET_PAGES.includes(target) ? target : null;
 const worldName = worldPage ? (worldPage === 'sun' ? 'the Sun' : worldPage === 'earth' ? 'the Earth' : worldPage[0].toUpperCase() + worldPage.slice(1)) : '';
+// the first idea comes before anything to try or guess: its paragraph is lifted to the top of the words
+const lead = firstHtml.replace(/<figure\b[\s\S]*?<\/figure>/g, '').match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+const after = firstHtml.replace(lead, '');
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
@@ -79,11 +82,12 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   <header class:list={['opener', { 'no-pic': !pic }]}>
     <div class="op-words">
       <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
+      {ASKS[lesson.id] && <p class="asked" hidden>You asked: {ASKS[lesson.id]}</p>}
       <h1>{lesson.data.title.split(/(\S+-\S+)/).map((w) => (/\S-\S/.test(w) && w.length < 14 ? <span style="white-space:nowrap">{w}</span> : w))}</h1>
       <p class="lead">{lesson.data.summary}</p>
       <Byline date={dateOfLevel(lesson, 'first-look')} />
       {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
-      <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
+      <p class="l-go"><button type="button" class="l-save" data-save hidden>Save</button></p>
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -113,21 +117,24 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
   </header>
 
+  <section class="row" id="first-look">
+    <div class="hang">
+      <h2>{LEVEL_NAMES['first-look'].name}</h2>
+      <p class="note">{LEVEL_NAMES['first-look'].reader}</p>
+    </div>
+    <div><div class="prose" set:html={lead} /></div>
+  </section>
+
   <FirstThing id={lesson.id} />
   <Recall id={lesson.id} />
 
-  {levels.filter((l) => l.id === 'first-look').map((l) => (
-    <section class="row" id={l.id}>
-      <div class="hang sticks">
-        <h2>{LEVEL_NAMES[l.id].name}</h2>
-        <p class="note">{LEVEL_NAMES[l.id].reader}</p>
-      </div>
-      <div>
-        {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
-        <div class="prose" set:html={pic ? firstHtml : eagerFirst(firstHtml)}></div>
-      </div>
-    </section>
-  ))}
+  <section class="row" id="after-guess">
+    <div></div>
+    <div>
+      {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
+      <div class="prose" set:html={pic ? after : eagerFirst(after)}></div>
+    </div>
+  </section>
 
   {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
 

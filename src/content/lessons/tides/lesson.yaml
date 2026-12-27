@@ -1,7 +1,7 @@
 title: Tides
 strand: gravity-and-orbits
 order: 4
-summary: "Why there are two high tides a day, why the Moon keeps one face to us, and what keeps Io erupting."
+summary: "The Moon pulls the near side of the Earth harder than the far side, stretching the sea into two bulges. The Earth turns through both each day."
 scene: "The Earth's two bulges with the planet turning beneath them, then Io flexing as it rounds Jupiter."
 view: { target: io, facing: jupiter, distanceKm: 12000 }
 guess:

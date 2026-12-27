@@ -1,7 +1,7 @@
 title: The nearest stars
 strand: stars
 order: 4
-summary: "The stars next door are light years away, and most are small red ones too faint to see. The bright stars of the night sky are the unusual ones."
+summary: "The nearest is Proxima Centauri, 4.25 light years away. Most stars close to the Sun are small red ones, too faint to see without a telescope."
 scene: "The Sun shrinks to a point among its neighbours: every star in the catalogue within a few tens of light years, in its true colour and place."
 view: { target: neighbourhood }
 guess:

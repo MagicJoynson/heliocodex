@@ -1,0 +1,12 @@
+---
+// One stretch of a lesson's first look: the words, and beside them the picture that stays while they are read.
+import Stage from './Stage.astro';
+interface Props { pic: boolean; items: { html: string; i: number; state: string }[] }
+const { pic, items } = Astro.props;
+---
+<div class:list={['run', pic ? 'run-pic' : 'run-text']} data-run>
+  {pic && <Stage class="story-stage" />}
+  <ol class="story-steps">
+    {items.map((it) => <li data-step data-i={it.i} data-pic={it.state}><div class="prose" set:html={it.html} /></li>)}
+  </ol>
+</div>

@@ -86,7 +86,7 @@ const others = PACKS.filter((p) => p.id !== pack.id);
                 </figure>
                 <div>
                   <p class="num">{trip ? `Lesson ${l.number} · ${minutes(l.id)} min` : `Lesson ${l.number}`}<span class="mark" data-mark hidden></span></p>
-                  {trip && <a class="ask" href={`/learn/${l.id}`}>{ASKS[l.id]}</a>}
+                  {trip && <a class="ask" href={`/learn/${l.id}?asked`}>{ASKS[l.id]}</a>}
                   {!trip && <a class="lname" href={`/learn/${l.id}`}>{l.data.title}</a>}
                   <p>{l.data.summary}</p>
                   {!trip && <p class="ahead">Find out {FINDS[l.id]}.</p>}

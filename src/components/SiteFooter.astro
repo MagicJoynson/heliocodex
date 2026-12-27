@@ -8,11 +8,11 @@ import { hasReaderTools } from '../lib/reader';
 import ReaderTools from './ReaderTools.astro';
 interface Props { title?: string; path?: string }
 const { title = '', path = '' } = Astro.props;
-// a lesson's first look carries its own row of tools under its opening
+// a lesson's first look has Mark as read and Share where its questions end, so the foot does not repeat them
 const parts = path.replace(/\/$/, '').split('/');
-const toolsAbove = parts[1] === 'learn' && parts.length === 3 && !['facts', 'packs', 'subject'].includes(parts[2]);
+const lessonFirst = parts[1] === 'learn' && parts.length === 3 && !['facts', 'packs', 'subject'].includes(parts[2]);
 ---
-{title && path && hasReaderTools(path) && !toolsAbove && <ReaderTools title={title} path={path} />}
+{title && path && hasReaderTools(path) && <ReaderTools title={title} path={path} lessonFirst={lessonFirst} />}
 <footer class="site-footer">
   <div class="foot-grid">
     <div class="foot-brand">
