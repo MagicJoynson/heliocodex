@@ -14,7 +14,7 @@ const BROWSE: [string, string, string, string][] = [
 <Base title="Search" path="/search" description="Search Heliocodex: planets, moons, stars, constellations, words and lessons." noindex>
   {/* asked for with the page itself, not after its scripts have run */}
   <link slot="head" rel="preload" as="fetch" href="/search.json" crossorigin="anonymous" />
-  <link slot="head" rel="preload" as="fetch" href="/search-names.json" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href="/search-names.json" crossorigin="anonymous" media="(max-width: 62.49em)" />
   <link slot="head" rel="preload" as="fetch" href="/card-pictures.json" crossorigin="anonymous" />
   <script slot="head" is:inline src="/search-early.js"></script>
   <div class="reading search-page">
