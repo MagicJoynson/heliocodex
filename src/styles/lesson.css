@@ -373,3 +373,5 @@ body:has(.lesson) { background: #0b0b0c; }
   .l-hero h1 { font-size: min(5vw, 10.5svh); max-width: 38vw; }
   .l-hero .lead { max-width: 31vw; }
 }
+/* with doubled text the opening words stop short of the drawing of the Sun; at normal size this changes nothing */
+@media (min-width: 47.5625em) { .lesson[data-lesson='how-big-is-space'] .l-hero-words { max-width: min(60rem, max(48vw, 880px)); } }
