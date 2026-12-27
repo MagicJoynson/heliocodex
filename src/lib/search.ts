@@ -206,10 +206,21 @@ export type Asked =
   | { what: 'eclipse'; of?: 'solar' | 'lunar' }
   | { what: 'planet'; id: 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' }
   | { what: 'shower'; name?: string }
-  | { what: 'moon'; phase: 'Full Moon' | 'New Moon' };
+  | { what: 'moon'; phase: 'Full Moon' | 'New Moon' }
+  | { what: 'bright' }
+  | { what: 'station' };
 const SHOWER = /\b(quadrantid|lyrid|eta aquar\w*id|perseid|orionid|leonid|geminid|ursid)s?\b/;
 export function asked(query: string): Asked | null {
   const q = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  // Someone who has just seen something bright, and someone looking for the space station
+  if (/^((where|when) is |(when )?can i see |when to see |see |next )?(the )?((international )?space station|iss)( (tonight|now|today|overhead|pass|passes|times))?$/.test(q)) return { what: 'station' };
+  const bright = [
+    /\bbright(est)? (stars?|planets?|things?|objects?|lights?)( up| i can see)? (tonight|now|in the sky|in the sky tonight|in the sky now)$/,
+    /^(what|which) (planet|star) (is (that|this)|am i (seeing|looking at))( one)?( tonight| now)?$/,
+    /^what( is| s) that bright (star|planet|light|thing|object)( in the sky)?( tonight| now)?$/,
+    /^what planets? (can|will) (i|we) see( tonight| now)?$/,
+  ];
+  if (bright.some((r) => r.test(q))) return { what: 'bright' };
   if (/^(what|why|how)\b/.test(q) || /\b(19|20)\d\d\b/.test(q)) return null;
   const when = /\b(next|when|tonight)\b/.test(q);
   if (/\beclipses?\b/.test(q)) return when || /^((solar|lunar|sun|moon|total) )?eclipses?$/.test(q) ? { what: 'eclipse', of: /\b(solar|sun)\b/.test(q) ? 'solar' : /\b(lunar|moon)\b/.test(q) ? 'lunar' : undefined } : null;

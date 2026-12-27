@@ -103,7 +103,9 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
   const k = Math.min(W / 70, (G - 34) / (high + 4)), squeeze = Math.max(0.35, Math.cos((aim.reduce((t, b) => t + b.alt, 0) / aim.length) * RAD));
   const x = (az: number) => W / 2 + off(az, mid) * squeeze * k, y = (alt: number) => G - alt * k;
   const s = svg('svg', { class: 'skv', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${aim.map((b) => `${'name' in b ? b.name : 'the point they stream from'} ${Math.round(b.alt)} degrees up`).join(', ')}` }) as SVGSVGElement;
-  // the way the drawing faces, for the words under it
+  // the way the drawing faces, for the words under it, and where to look, for a link to the sky map
+  s.dataset.az = String(Math.round(((mid % 360) + 360) % 360));
+  s.dataset.alt = String(Math.round(high));
   s.dataset.facing = WAY_LONG[Math.round((((mid % 360) + 360) % 360) / 45) % 8];
   const defs = svg('defs', {});
   const fade = (id: string, tag: string, attrs: Record<string, string | number>, stops: [number, string, number][]) => {

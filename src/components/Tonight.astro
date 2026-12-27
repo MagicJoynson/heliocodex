@@ -26,7 +26,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
   </a>
   <div class="tn-links">
-    <a class="tn-go" href="/sky">Open tonight’s sky</a>
+    <a class="tn-go" data-tn-map href="/sky">Open tonight’s sky</a>
     <a class="tn-go" href="/sky/week">Sky this week</a>
     <a class="tn-go" href="/sky/events">Sky events</a>
   </div>
@@ -124,13 +124,16 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       text('tn-sight', `${up.name} ${when === 'now' ? 'now' : 'tonight'}`);
       text('tn-when', when === 'now' ? 'Up now' : when.replace('from', 'From'));
       drawing = view({ at: up.from!, kind: 'planets', title: up.name, text: '' }, up.name, look, p.lat, p.lon);
-      root!.querySelector<HTMLAnchorElement>('[data-tn-view]')!.href = '/sky';
     } else {
       text('tn-sight', first!.title);
       text('tn-when', whenWords(first!, p.zone).join(' '));
       drawing = view(first!.e, first!.title, first!.look!, p.lat, p.lon);
     }
     text('tn-cap', `Facing ${drawing.dataset.facing}.`);
+    // the sky map opens facing what has just been drawn, at the same moment. The place is the one both pages already hold, so none is put in the address.
+    const moment_ = up ? (upFrom(g, new Date(), clock) === 'now' ? null : up.from!) : first!.look!.from;
+    const map = `/sky#az=${drawing.dataset.az}&alt=${Math.max(20, Math.min(70, Number(drawing.dataset.alt)))}${moment_ ? `&t=${moment_.toISOString().slice(0, 16)}Z` : ''}`;
+    for (const a of root!.querySelectorAll<HTMLAnchorElement>(up ? '[data-tn-map], [data-tn-view]' : '[data-tn-map]')) a.href = map;
     box.replaceChildren(drawing);
     const line = root!.querySelector<HTMLElement>('[data-tn-next]');
     if (up && line && first?.look) {

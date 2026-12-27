@@ -116,9 +116,9 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
         <p class="glance-note">Worked out from the Sun, the Moon and the planets for the place you chose. It counts a planet as up once it is 10 degrees above the horizon, about the width of a fist held at arm’s length: lower than that, thick air and rooftops usually hide it. It cannot see cloud, so look out of the window before you go.</p>
       </section>
 
-      <section class="up" aria-labelledby="up-h">
+      <section class="up" id="brightest" aria-labelledby="up-h" style="scroll-margin-top: 5rem">
         <div class="up-words">
-          <p class="label" id="up-h">Up now, all the way round</p>
+          <h2 class="label" id="up-h">The brightest things up now</h2>
           <div id="sky-list" class="up-list"><p>Working it out…</p></div>
         </div>
         <figure class="up-ring">
@@ -158,7 +158,8 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
-  import { glance, moonLine, planetsLine, UP } from '../lib/sky/glance';
+  import { glance, moonLine, planetsLine } from '../lib/sky/glance';
+  import { brightest } from '../lib/sky/bright';
   import { seen, tonightAt, type Pos } from '../lib/sky/tonight';
   import { fromEquator2000 } from '../lib/sky/place';
 
@@ -170,7 +171,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   const card = $('sky-card'), list = $('sky-list'), line = $('sky-line'), note = $('sky-place-note'), dayNote = $('sky-note'), hint = $('sky-hint');
   // a name and a page for every star, fetched once the map is up: see /data/sky/names.json
   let every: (string | string[])[] = [];
-  const namesReady = fetch('/data/sky/names.json').then((r) => (r.ok ? r.json() : [])).then((d) => { every = d; }).catch(() => {});
+  const namesReady = fetch('/data/sky/names.json').then((r) => (r.ok ? r.json() : [])).then((d) => { every = d; momKey = ''; render(); }).catch(() => {});
   const slug = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
   const newer = JSON.parse(root.dataset.newer!) as Record<string, [number, number]>;
   const nf = (n: number, d = 0) => n.toLocaleString('en-GB', { maximumFractionDigits: d, minimumFractionDigits: d });
@@ -180,6 +181,8 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   let where = { name: '', lat: 0, lon: 0, zone: 'Europe/London' }, dayShift = 0, w = 0, h = 0;
   let view: View = { azDeg: 180, altDeg: 30, fovDeg: 100 };
   let linkView: View | null = null;
+  /** a link that names a direction but no width of view: the width is chosen once the screen's shape is known */
+  let linkFace: [number, number] | null = null;
   let mom: Moment | null = null, momKey = '';
   let room: Room = { foot: 0, clear: [] };
 
@@ -203,7 +206,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     due = 0;
     const t = when(), offset = Number(shift.value) + dayShift;
     // the day and time as the clocks read at the place being shown, which need not be where the device is
-    line.textContent = `${where.name}, ${dayIn(t, where.zone)}, ${clockIn(t, where.zone)}${clocksDiffer(t, where.zone) ? ' local time' : ''}${offset === 0 ? '\u00a0(now)' : ''}`;
+    line.textContent = `${where.name}, ${dayIn(t, where.zone)}, ${clockIn(t, where.zone)}${clocksDiffer(t, where.zone) ? ' local time' : ''}${offset === 0 ? '\u00a0(now)' : ''}. ${view.altDeg > 70 ? 'Looking up' : `Facing ${wayOf(view.azDeg)}`}`;
     if (!data || !w) return;
     const key = `${Math.floor(t.getTime() / 20000)}|${where.lat}|${where.lon}`;
     if (key !== momKey || !mom) { mom = moment(t, where.lat, where.lon); momKey = key; upNow(mom); }
@@ -418,18 +421,29 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   }
 
   /** What is above the horizon, all round, in words. Worked out from the sums, not read off the picture, so it does not depend on which way the view is turned. */
+  let landed = false;
   function upNow(m: Moment): void {
     const sun = toSky(sunFromEarth(m.T), m), moon = moonSky(m), out: string[] = [];
     // the heading follows the hour: by day it is not 'tonight'
     $('sky-label').textContent = sun.altDeg > 0 ? (Number(shift.value) + dayShift === 0 ? 'The sky now' : 'The sky by day') : 'The sky tonight';
-    if (sun.altDeg > 0) out.push(`The Sun is up, ${whereabouts(sun)}, so the stars are hidden by daylight. The picture shows what is behind the blue. Choose "Tonight" to see the sky after dark.`);
-    const risen = PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').map((id) => ({ id, ...toSky(planetFromEarth(id, m.T).dir, m) })).filter((k) => k.altDeg > 0);
-    const eye = risen.filter((k) => k.altDeg >= UP), low = risen.filter((k) => k.altDeg < UP);
-    out.push(eye.length ? `Planets you can see by eye: ${eye.map((k) => `${PLANET_NAMES[k.id]}, ${whereabouts(k)}`).join('; ')}.` : 'No planet bright enough to see by eye is well up at this moment.');
-    if (low.length) out.push(`Above the horizon but too low to see well: ${low.map((k) => PLANET_NAMES[k.id]).join(', ')}.`);
-    out.push(moon.altDeg > 0 ? `The Moon is up, ${whereabouts(moon)}, with ${nf(moon.lit * 100)} per cent of its face lit at this moment.` : 'The Moon is below the horizon.');
-    out.push('Turn the picture, or choose "Whole sky", and touch anything bright to find out what it is.');
-    list.replaceChildren(...out.map((t) => el('p', t)));
+    const at = when(), now = Math.abs(at.getTime() - Date.now()) < 5 * 60000;
+    $('up-h').textContent = now ? 'The brightest things up now' : `The brightest things up at ${clockIn(at, where.zone)}`;
+    if (sun.altDeg > 0) out.push(`The Sun is up, ${whereabouts(sun)}, so the stars are hidden by daylight. Choose "Tonight" to see the sky after dark.`);
+    const found = data ? brightest(m, at, data.stars, data.placed, (i) => { const known = every[i], name = data!.names.get(i) ?? (Array.isArray(known) ? known[0] : known); return name ? [name, Array.isArray(known) ? known[1] : undefined] : null; }, sun.altDeg > 0 ? 0 : 8) : [];
+    const rows = found.map((k) => {
+      const p = el('p', ''), name = k.href ? el('a', k.name) : el('span', k.name);
+      if (k.href) (name as HTMLAnchorElement).href = k.href;
+      p.append(name, `${k.kind === 'star' ? '' : k.kind === 'planet' ? ', a planet' : ''}: ${whereabouts({ altDeg: k.alt, azDeg: k.az })}.`);
+      return p;
+    });
+    if (rows.length) out.push(`Brightest first. Anything less than 10 degrees above the horizon is left out.`);
+    else if (sun.altDeg <= 0) out.push('Nothing bright is well up at this moment.');
+    // a planet just risen is drawn on the map and on Home, so it is named here too
+    const low = sun.altDeg > 0 ? [] : PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').filter((id) => { const h = toSky(planetFromEarth(id, m.T).dir, m).altDeg; return h > 0 && h < 10; }).map((id) => PLANET_NAMES[id]);
+    if (low.length) rows.push(el('p', `Up, but still too low to see well: ${low.join(', ')}.`));
+    list.replaceChildren(...out.map((t) => el('p', t)), ...rows);
+    // a link to this list lands on its heading once the list is there
+    if (rows.length && location.hash === '#brightest' && !landed) { landed = true; requestAnimationFrame(() => $('brightest').scrollIntoView()); }
     ring(m, sun, moon);
   }
 
@@ -657,11 +671,15 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     const ms = linkTime();
     if (ms !== null) {
       const mins = (ms - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5;
-      shift.value = String(held); dayShift = mins - held; sayNote('This is the moment in the link you opened. Choose Now to see the sky as it is at present.', 'The moment in your link');
+      shift.value = String(held); dayShift = mins - held;
+      // Home's link names no place: it is the sky Home has just drawn, for the same place as this page
+      if (q.has('lat')) sayNote('This is the moment in the link you opened. Choose Now to see the sky as it is at present.', 'The moment in your link');
+      else sayNote('This is the sky Home drew, at the same time. "Now" shows the sky as it is.', 'As drawn on Home');
     }
     const n = (k: string, lo: number, hi: number) => { const v = Number(q.get(k)); return q.has(k) && /^-?\d{1,3}$/.test(q.get(k)!) && v >= lo && v <= hi ? v : NaN; };
     const az = n('az', 0, 360), alt = n('alt', 4, 90), fov = n('fov', 30, 240);
     if (!Number.isNaN(az) && !Number.isNaN(alt) && !Number.isNaN(fov)) linkView = { azDeg: az % 360, altDeg: alt, fovDeg: fov };
+    else if (!Number.isNaN(az) && !Number.isNaN(alt)) linkFace = [az % 360, alt];
   }
   /** A link from a page about something among the stars: turn to it, and where it is not well up, go to the time tonight when it is. */
   function turnToAsked(): void {
@@ -690,7 +708,9 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
 
   const hold = $('sky-hold');
   load().then((d) => {
-    data = d; hold.remove(); turnToAsked(); paint();
+    data = d; hold.remove(); turnToAsked();
+    if (linkFace) linkView = { ...facing(linkFace[0]), altDeg: linkFace[1] };
+    paint();
     if (linked) {
       if (linkView) { view = linkView; paint(); }
       const pk = linkQ.get('pick');

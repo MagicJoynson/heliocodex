@@ -83,4 +83,7 @@ for (const q of ['When is the next eclipse?', 'next solar eclipse', 'lunar eclip
 for (const q of ['jupiter tonight', 'where is Saturn', 'when can I see venus', 'is mars visible']) is(q, 'planet');
 for (const q of ['next meteor shower', 'meteor shower', 'perseids', 'when are the geminids', 'shooting stars tonight']) is(q, 'shower');
 for (const q of ['full moon', 'next new moon', 'when is the full moon']) is(q, 'moon');
+for (const q of ['bright star tonight', 'brightest star tonight', 'what planet is that', 'what star is that', 'What’s that bright light in the sky?', 'what planets can I see tonight']) is(q, 'bright');
+for (const q of ['space station', 'ISS', 'where is the ISS', 'when can I see the space station', 'international space station tonight']) is(q, 'station');
+for (const q of ['brightest star', 'what is a planet', 'first space station', 'bright nebula', 'mission']) is(q, null);
 for (const q of ['jupiter', 'moons of saturn', 'what is an eclipse', 'how eclipses work', 'eclipse of 1919', 'why is there a full moon', 'meteorite', 'when was neptune discovered', 'the new moon in the old moons arms what is it']) if (!/new moon in/.test(q)) is(q, null);
