@@ -81,15 +81,17 @@
     const title = svg.querySelector('.title')?.textContent ?? 'Drawing';
     const more = document.createElement('button');
     more.type = 'button'; more.className = 'print-button';
-    frame.after(more);
+    more.style.marginBottom = '.6rem';
+    frame.before(more); // above the drawing, so that the way back stays where the way in was
     let close = false;
     const words = [...svg.querySelectorAll<SVGTextElement>('text')];
+    for (const t of words) if (t.closest('.rings')) t.dataset.at = `${t.getAttribute('x')} ${t.getAttribute('y')}`;
     const draw = () => {
       const whole = phone.matches && !close;
       frame.classList.toggle('whole', whole);
       more.hidden = !phone.matches;
       more.textContent = close ? 'Whole drawing' : 'Closer look';
-      for (const t of words) { t.style.display = ''; t.style.fontSize = ''; }
+      for (const t of words) { t.style.display = ''; t.style.fontSize = ''; if (t.dataset.at) { const [x, y] = t.dataset.at.split(' '); t.setAttribute('x', x); t.setAttribute('y', y); } }
       frame.setAttribute('aria-label', close && phone.matches ? `${title}. This drawing scrolls sideways.` : title);
       const box = svg.getBoundingClientRect();
       if (whole && box.width) {
@@ -97,17 +99,34 @@
         // the title and foot are said in the page; a model's stamp is placed first, then the names
         for (const t of words) if (t.closest('.title, .numeral, .when') || t.querySelector('.title')) t.style.display = 'none';
         const rank = (t: SVGElement) => (t.matches('.stamp') || t.closest('.bar') ? 0 : t.matches('.name') ? 1 : 2);
+        const meets = (r: DOMRect, k: DOMRect) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
+        const fits = (r: DOMRect) => r.width > 0 && r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom && !kept.some((k) => meets(r, k));
+        // the drawing's own dots: a ring's label is moved round its ring until it is clear of them
+        const dots = [...svg.querySelectorAll<SVGElement>('circle:not(.rings circle)')].map((c) => c.getBoundingClientRect()).filter((r) => r.width < box.width / 20);
         for (const t of words.filter((w) => !w.style.display).sort((a, b) => rank(a) - rank(b))) {
           t.style.fontSize = size;
-          const r = t.getBoundingClientRect();
-          if (!r.width || r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom || kept.some((k) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) t.style.display = 'none';
-          else kept.push(r);
+          const ring = t.closest('.rings') ? t.parentElement!.querySelector('circle') : null;
+          if (!ring) { const r = t.getBoundingClientRect(); if (fits(r)) kept.push(r); else t.style.display = 'none'; continue; }
+          const r = +ring.getAttribute('r')!;
+          const ok = [90, 270, 60, 120, 300, 240, 30, 150, 330, 210, 45, 135, 315, 225, 75, 105].some((deg) => {
+            const a = (deg * Math.PI) / 180;
+            t.setAttribute('x', (r * Math.cos(a)).toFixed(1)); t.setAttribute('y', (r * Math.sin(a) + 12).toFixed(1));
+            const at = t.getBoundingClientRect();
+            if (!fits(at) || dots.some((d) => meets(at, d))) return false;
+            kept.push(at); return true;
+          });
+          if (!ok) t.style.display = 'none';
         }
       }
       // an arrow with no words points at nothing
       for (const g of svg.querySelectorAll<SVGElement>('.sunward')) { const t = g.querySelector('text'), a = g.querySelector('path'); if (t && a) a.style.display = t.style.display; }
       // only a frame that really scrolls is a stop for the keyboard
-      if (frame.scrollWidth > frame.clientWidth + 1) { frame.tabIndex = 0; frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; }
+      if (frame.scrollWidth > frame.clientWidth + 1) {
+        frame.tabIndex = 0; frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+        // a drawing with only a name or two opens on the first of them
+        const names = svg.querySelectorAll('.name');
+        if (names.length && names.length <= 3) { const n = names[0].getBoundingClientRect(), f = frame.getBoundingClientRect(); frame.scrollLeft += n.left + n.width / 2 - f.left - f.width / 2; }
+      }
       else frame.removeAttribute('tabindex');
     };
     more.addEventListener('click', () => { close = !close; draw(); });
