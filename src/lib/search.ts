@@ -95,10 +95,16 @@ const NOT_THINGS = ['Lesson', 'Glossary', 'Fact', 'Page'];
 /** Which of two things by one name most people mean. Otherwise the constellation leads. */
 const MEANT: Record<string, string> = { andromeda: 'Galaxy', triangulum: 'Galaxy', juno: 'Spacecraft' };
 
+/** "m13 size" or "albireo position" asks for a figure that stands on the thing's own page: the name is what is looked for. */
+function asName(all: Entry[], q: string): string {
+  const name = /^(.+?) (size|magnitude|brightness|position|coordinates)$/.exec(q)?.[1];
+  return name && prepare(all).some((p) => p.name === name || p.alsoWords.includes(name)) ? name : q;
+}
+
 /** The things one typed name can mean, the likeliest first: those named exactly so, and those named so with their kind
  *  after it (the Orion Nebula for "orion"). Empty when nothing is named exactly as typed. */
 export function byThisName(all: Entry[], query: string): Entry[] {
-  const q = norm(query.trim()).replace(/\s+/g, ' ');
+  const q = asName(all, norm(query.trim()).replace(/\s+/g, ' '));
   const things = all.filter((e) => !NOT_THINGS.includes(e[1]));
   const exact = things.filter((e) => norm(e[0]) === q);
   if (!exact.length) return [];
@@ -110,7 +116,7 @@ export function byThisName(all: Entry[], query: string): Entry[] {
 /** The best matches for a query: whole-name first, then start of name, start of a word, then anywhere; and, when nothing
  *  matches well as typed, names with a slip or two ("jupitor", "betelguese", "proxima centuri"). Catalogue numbers are only matched as typed. */
 export function rank(all: Entry[], query: string, max = 8): Entry[] {
-  const q = norm(query.trim()).replace(/\s+/g, ' ');
+  const q = asName(all, norm(query.trim()).replace(/\s+/g, ' '));
   if (!q) return [];
   const list = prepare(all);
   const tokens = q.split(' ');
@@ -208,11 +214,16 @@ export type Asked =
   | { what: 'shower'; name?: string }
   | { what: 'moon'; phase: 'Full Moon' | 'New Moon' }
   | { what: 'bright' }
-  | { what: 'station' };
+  | { what: 'opposition'; id: 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'; year?: number }
+  | { what: 'station' }
+  | { what: 'figure'; of: 'albireo' | 'hercules-cluster' | 'orion-nebula' | 'mars'; figure: 'size' | 'brightness' | 'position' };
 const SHOWER = /\b(quadrantid|lyrid|eta aquar\w*id|perseid|orionid|leonid|geminid|ursid)s?\b/;
 export function asked(query: string): Asked | null {
   const q = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   // Someone who has just seen something bright, and someone looking for the space station
+  // "m13 size", for the things that carry "At the telescope" (lib/telescope.ts). "mars size" means how big it is, so it is left to the planet's card.
+  const fig = /^(albireo|m ?13|messier 13|hercules cluster|m ?42|messier 42|orion nebula|mars) (size|magnitude|brightness|position|coordinates)$/.exec(q);
+  if (fig && !(fig[1] === 'mars' && fig[2] === 'size')) return { what: 'figure', of: fig[1] === 'albireo' || fig[1] === 'mars' ? fig[1] : /13|hercules/.test(fig[1]) ? 'hercules-cluster' : 'orion-nebula', figure: fig[2] === 'size' ? 'size' : /position|coordinates/.test(fig[2]) ? 'position' : 'brightness' };
   if (/^((where|when) is |(when )?can i see |when to see |see |next )?(the )?((international )?space station|iss)( (tonight|now|today|overhead|pass|passes|times))?$/.test(q)) return { what: 'station' };
   const bright = [
     /\bbright(est)? (stars?|planets?|things?|objects?|lights?)( up| i can see)? (tonight|now|in the sky|in the sky tonight|in the sky now)$/,
@@ -221,6 +232,9 @@ export function asked(query: string): Asked | null {
     /^what planets? (can|will) (i|we) see( tonight| now)?$/,
   ];
   if (bright.some((r) => r.test(q))) return { what: 'bright' };
+  // "mars opposition 2027": the date the site already works out
+  const opp = /^(?:next )?(mars|jupiter|saturn|uranus|neptune)(?: s)?(?: next)? opposition(?: (20\d\d))?$|^(?:when is )?(?:the )?(?:next )?opposition of (mars|jupiter|saturn|uranus|neptune)(?: (?:in )?(20\d\d))?$/.exec(q);
+  if (opp) return { what: 'opposition', id: (opp[1] ?? opp[3]) as 'mars', year: Number(opp[2] ?? opp[4]) || undefined };
   if (/^(what|why|how)\b/.test(q) || /\b(19|20)\d\d\b/.test(q)) return null;
   const when = /\b(next|when|tonight)\b/.test(q);
   if (/\beclipses?\b/.test(q)) return when || /^((solar|lunar|sun|moon|total) )?eclipses?$/.test(q) ? { what: 'eclipse', of: /\b(solar|sun)\b/.test(q) ? 'solar' : /\b(lunar|moon)\b/.test(q) ? 'lunar' : undefined } : null;

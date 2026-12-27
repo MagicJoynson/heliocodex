@@ -16,9 +16,16 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
     <h2 id="sheet-h">{name} in numbers</h2>
     <Fragment set:html={sheet(planetCells(world), true).replace('</dl>', world === 'sun' ? '</dl>' : '</dl><details class="sheet-fold"><summary>All eight figures</summary></details>')} />
     <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
+    {world === 'mars' && <div id="telescope" style="scroll-margin-top:4.5rem" hidden><h2>At the telescope</h2><div data-telescope={world} /></div>}
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
 </section>
+<script>
+  import { planetAtTelescope } from '../lib/planet-telescope';
+  const box = document.querySelector<HTMLElement>('[data-telescope]');
+  // after the page has drawn: finding the next opposition takes a moment
+  if (box) requestAnimationFrame(() => setTimeout(() => { box.innerHTML = planetAtTelescope(box.dataset.telescope!, new Date()); box.parentElement!.hidden = false; if (location.hash === '#telescope') box.parentElement!.scrollIntoView(); }));
+</script>
 <style>
   .psheet { position: relative; z-index: 5; background: var(--night); color: var(--ink); border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
     --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace; --rule: color-mix(in srgb, var(--ink) 16%, transparent) }
@@ -82,7 +89,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   /* on a phone the opening screen has just given the distance, the size and the temperature: four others stand here, and a press shows all eight */
   .psheet :global(.sheet-fold) { display: none; }
   @media screen and (max-width: 47.5em) {
-    .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc:is(:nth-child(6), :nth-child(7))) { display: none; }
+    .psheet:has(:global(.sheet-fold:not([open]))) :global(.psheet-in > .rec-sheet > .rc:is(:nth-child(6), :nth-child(7))) { display: none; }
     .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc) { grid-column: auto !important; }
     .psheet :global(.sheet-fold) { display: block; margin-top: .4rem; }
   }

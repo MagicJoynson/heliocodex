@@ -6,11 +6,13 @@
 import type { Asked } from '../search';
 import type { Here } from './remember';
 import { clockIn } from './cities';
-import { moment, moonSky, toSky, sunFromEarth } from './place';
-import { events, nightEdges } from './week';
+import { moment, moonSky, toSky, sunFromEarth, planetFromEarth } from './place';
+import { events, nightEdges, planetLook } from './week';
 import { upcoming, showers, showerNight } from './upcoming';
 import { planetLine } from './planet-tonight';
-import type { Item } from './calendar';
+import { calendar, type Item } from './calendar';
+import { ASKED_FIGURES, equator, where } from '../telescope';
+import { centuriesSinceJ2000 } from '../orbit';
 
 export interface Answer { kind: string; title: string; text: string; links: [string, string][] }
 const DAY = 86400000, HOUR = 3600000, RAD = Math.PI / 180;
@@ -53,6 +55,25 @@ export function answer(a: Asked, now: Date, here: Here): Answer | null {
   const change: [string, string] = ['/sky#where', 'Change place'];
   if (a.what === 'bright') return { kind: 'In the sky', title: 'The brightest things up now', text: `The sky map lists them in order, the Moon, planets and stars, each with its direction and height from ${here.from}.${place}`, links: [['/sky#brightest', 'See the list and the sky map'], change] };
   if (a.what === 'station') return { kind: 'The space station', title: 'We can’t show where the space station is', text: 'Its orbit changes often, and we hold no current one, so we cannot work out when it passes over you. To the eye it is like an aeroplane or a very bright star crossing the sky in a few minutes, with a steady light and no flashing.', links: [['https://www.nasa.gov/spot-the-station/', 'NASA’s Spot the Station'], ['/sky', 'What we can show in tonight’s sky']] };
+  if (a.what === 'figure') {
+    const label = { size: 'Size in the sky', brightness: 'Brightness', position: 'Position' }[a.figure];
+    if (a.of === 'mars') {
+      const look = planetLook('mars', now), [ra, dec] = equator(planetFromEarth('mars', centuriesSinceJ2000(now)).dir), at = where(ra, dec);
+      const title = a.figure === 'position' ? `${at.value}, ${at.unit}` : `Magnitude ${look.mag.toFixed(1).replace(/^-(?=0\.0$)/, '').replace('-', '−')}`;
+      return { kind: `${label} of Mars today`, title, text: a.figure === 'position' ? 'Right ascension and declination for the year 2000.' : 'A smaller number is brighter.', links: [['/mars#telescope', 'At the telescope'], ['/sky', 'Sky map']] };
+    }
+    const f = ASKED_FIGURES[a.of];
+    return { kind: `${label} of ${a.of === 'albireo' ? '' : 'the '}${f.name}`, title: f[a.figure].split('. ')[0], text: a.figure === 'position' ? 'Right ascension and declination for the year 2000.' : f[a.figure].split('. ').slice(1).map((w) => `${w}.`).join(' '), links: [[`${f.href}#telescope`, 'At the telescope']] };
+  }
+  if (a.what === 'opposition') {
+    const name = a.id[0].toUpperCase() + a.id.slice(1);
+    const from = a.year ? new Date(Math.max(now.getTime() - DAY, Date.UTC(a.year, 0, 1))) : new Date(now.getTime() - DAY);
+    // within the year asked about, or the next one from now: Mars has none in some years
+    const next = calendar(from, new Date(from.getTime() + (a.year ? 366 : 800) * DAY)).find((e) => e.title === `${name} at opposition` && (!a.year || e.at.getUTCFullYear() === a.year));
+    const links: [string, string][] = [[`/${a.id}`, `About ${name}`], ['/sky/events', 'Sky events']];
+    if (!next) return a.year ? { kind: `${name} at opposition`, title: a.year < now.getUTCFullYear() ? `We do not list ${a.year}` : `None in ${a.year}`, text: `${a.year < now.getUTCFullYear() ? 'Only oppositions still to come are worked out here.' : `${name} is not opposite the Sun at any time in ${a.year}.`}`, links } : null;
+    return { kind: `${name} at opposition`, title: day(next.at), text: `It is then opposite the Sun, highest at midnight and at or near its closest: ${(next.figure ?? '').replace(' au from Earth', ' au from the Earth')}.`, links };
+  }
   if (a.what === 'planet') {
     const l = planetLine(a.id, now, here, (d) => clockIn(d, here.zone)), name = a.id[0].toUpperCase() + a.id.slice(1);
     return { kind: `${name} tonight`, title: l.long.replace(/^Tonight from [^:]+: /, '').replace(/^./, (c) => c.toUpperCase()).replace(/\.$/, ''), text: `${here.guessed ? place : `From ${here.from}.`} ${l.needs}`.trim(), links: [[l.href, 'Show it on the sky map'], [`/${a.id}`, name], change] };

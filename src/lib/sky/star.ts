@@ -4,6 +4,7 @@ import { shortSheet, head, type Cell } from '../record';
 import { barHtml } from '../object-bar';
 import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
+import { AT_TELESCOPE, DOUBLES, figures, whereFigure, bestFigure, equator } from '../telescope';
 import DISTANCES from '../../data/star-distances.json';
 import TEMPERATURES from '../../data/star-temperatures.json';
 import { STAR_STORIES } from '../../data/star-stories';
@@ -318,6 +319,12 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
       ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${shortSheet(cells)}</div>
     </section>`,
+    AT_TELESCOPE.has(star.slug) ? `<section class="row" id="telescope"><div class="hang"><h2>At the telescope</h2></div><div>${DOUBLES[star.slug] ? `<p>${DOUBLES[star.slug].words} <a href="${DOUBLES[star.slug].url}" rel="noopener">${DOUBLES[star.slug].by}</a>.</p>` : ''}${figures([
+      whereFigure(...equator(star.dir), ''),
+      { label: 'Brightness', value: star.appMag.toFixed(1), unit: 'magnitude' },
+      ...(ang && ang[1] === 'm' ? [{ label: 'Size in the sky', value: (ang[0] / 1000).toFixed(4), unit: 'arcseconds', note: 'Measured. Too small to show a disc.' }] : []),
+      bestFigure(equator(star.dir)[0]),
+    ])}</div></section>` : '',
     '<!--rail-->',
     // where a picture takes the top of the page, the drawing of the star beside the Sun comes here instead
     photoLead && sizeFace() ? row('Beside the Sun', sizeFace()) : '',

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import { rank, slips, extras, byThisName, type Entry , asked } from './search';
 import { readFileSync } from 'node:fs';
+import { ASKED_FIGURES, where } from './telescope';
 
 const failed: string[] = [];
 const test = (name: string, fn: () => void) => { try { fn(); console.log('ok   ' + name); } catch (e) { failed.push(name); console.log('FAIL ' + name + '\n     ' + (e as Error).message); } };
@@ -85,5 +86,18 @@ for (const q of ['next meteor shower', 'meteor shower', 'perseids', 'when are th
 for (const q of ['full moon', 'next new moon', 'when is the full moon']) is(q, 'moon');
 for (const q of ['bright star tonight', 'brightest star tonight', 'what planet is that', 'what star is that', 'What’s that bright light in the sky?', 'what planets can I see tonight']) is(q, 'bright');
 for (const q of ['space station', 'ISS', 'where is the ISS', 'when can I see the space station', 'international space station tonight']) is(q, 'station');
+for (const q of ['mars opposition 2027', 'next jupiter opposition', 'opposition of saturn']) is(q, 'opposition');
 for (const q of ['brightest star', 'what is a planet', 'first space station', 'bright nebula', 'mission']) is(q, null);
 for (const q of ['jupiter', 'moons of saturn', 'what is an eclipse', 'how eclipses work', 'eclipse of 1919', 'why is there a full moon', 'meteorite', 'when was neptune discovered', 'the new moon in the old moons arms what is it']) if (!/new moon in/.test(q)) is(q, null);
+
+// a name and a figure: the words search gives must be the figures the pages print
+for (const q of ['m13 size', 'Albireo position', 'orion nebula brightness', 'mars brightness']) is(q, 'figure');
+for (const q of ['mars size', 'm13', 'albireo', 'vega size']) is(q, null);
+{
+  const places = JSON.parse(readFileSync('src/data/deep-sky-places.json', 'utf8')) as Record<string, number[]>;
+  for (const id of ['hercules-cluster', 'orion-nebula'] as const) {
+    const [ra, dec, mag] = places[id], at = where(ra, dec);
+    assert.equal(ASKED_FIGURES[id].position, `${at.value}, ${at.unit}`);
+    assert.equal(ASKED_FIGURES[id].brightness, `Magnitude ${mag.toFixed(1)}`);
+  }
+}
