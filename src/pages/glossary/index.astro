@@ -73,7 +73,7 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
       .gw-words > *, .gw-says h2, .gw-says p { max-width: 34rem !important; }
       .gw { display: block; min-height: 0; background: none; }
       .gw-fig { position: static; }
-      .gw-window { position: relative; inset: auto; height: max(min(22.5rem, 93vw), 324px); } .gw-window::after { background: none; }
+      .gw-window { position: relative; inset: auto; height: max(min(22.5rem, 93vw), 324px, var(--w) * .36 + 2.1rem); } .gw-window::after { background: none; }
       .gw { --w: max(min(56rem, 231vw), 800px, 122vw); } .gw-pic { top: calc(var(--w) * -.073); left: calc(50vw - .468 * var(--w)); transform: none; }
       .gw-pic i.up { top: var(--small); height: var(--upsmall); } .gw-pic i.down { height: var(--downsmall); }
       .gw-pic a { top: var(--small); min-height: 40px; padding: 0 .6em; font-size: min(1rem, 5vw); }

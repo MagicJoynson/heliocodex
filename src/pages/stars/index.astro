@@ -210,7 +210,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   @media (min-width: 56.25em) {
     .starhead { display: grid; align-content: start; min-height: clamp(34rem, 100svh - 7.4rem, 62rem); }
     .starmap { position: absolute; inset: 0; height: auto; z-index: -1; }
-    .sh-words, .sh-under { width: 31rem; padding: 0; margin-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); }
+    .sh-words, .sh-under { width: min(31rem, 47vw); padding: 0; margin-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); }
     .sh-words { padding-top: clamp(1.6rem, 11vh, 9rem); } .sh-under { padding: 1.4rem 0 1.4rem; }
   }
   @media print { .starhead { display: block; min-height: 0; margin: 0; background: none; } .sh-words, .sh-under { width: auto; padding: 0; margin: 0; } .sh-words .age, .starmap, .sh-under, .on-map { display: none; } }
