@@ -35,8 +35,7 @@ export const BATCH_4: Exoplanet[] = [
         'It could be a world where water makes up a tenth or more of the mass, perhaps with liquid under the spot facing its star. Or it could have a thin envelope of hydrogen, which would make it no place for life. Which it is, is not known.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would hang in the sky. If the planet keeps one face to it, as is likely, it would hardly move.',
-        'Sea, ice and cloud in any picture are guesses.',
+        'A red sun, more than twice as wide as ours looks. If the planet keeps one face to it, as is likely, it would hardly move. Whether you would see sea, ice or cloud is not known.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims as it passes in front, and sways as it goes round.',
@@ -70,8 +69,7 @@ export const BATCH_4: Exoplanet[] = [
         'Three more planets circle closer in.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would look larger than ours does from the Earth.',
-        'If it keeps one face to its star, one side would have day without end. Land and sea in any picture are guesses.',
+        'A red sun, more than twice as wide as ours looks. If the planet keeps one face to it, one side has day without end. Whether there is land or sea is not known.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims as it passes in front.',
@@ -107,8 +105,7 @@ export const BATCH_4: Exoplanet[] = [
         'Whether it has ground, air or water is not known.',
       ] },
       { title: 'If you stood there', paras: [
-        'The sun in the sky would look a little like ours.',
-        'Everything else in any picture, from ground to cloud, is a guess.',
+        'The sun in the sky would be almost the same width and colour as ours. What lies under it, from ground to cloud, nobody knows.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims slightly once a year as it passes in front.',
@@ -141,8 +138,7 @@ export const BATCH_4: Exoplanet[] = [
         'It is so close to its star that rock on the day side would melt.',
       ] },
       { title: 'If you stood there', paras: [
-        'Its star would fill a large part of the sky.',
-        'Seas of lava in any picture are a fair guess from the heat, but nobody has seen them.',
+        'Its star would look more than sixty times as wide as our Sun. It is hot enough for seas of lava, but nobody has seen them.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims by a tiny amount each time it passes in front.',
@@ -174,8 +170,7 @@ export const BATCH_4: Exoplanet[] = [
         'Its star is spotted and restless, which is why its mass took longer and is still argued over.',
       ] },
       { title: 'If you stood there', paras: [
-        'Its star would be very large in the sky and the day side fiercely hot.',
-        'Molten rock in any picture is a guess from the heat.',
+        'Its star would look about fifty times as wide as our Sun. The day side is hot enough to melt rock, but nobody has seen the ground.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Its star dims by about three parts in ten thousand as it passes in front.',
@@ -208,8 +203,7 @@ export const BATCH_4: Exoplanet[] = [
         'One idea is that it is what is left of a larger world that lost its outer rock. That is not settled.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red star would fill a great part of the sky, and a whole year would pass in less than a working day.',
-        'The colour of the ground in any picture is a guess.',
+        'A red star, more than sixty times as wide as our Sun looks, and a whole year in less than a working day. The colour of the ground is not known.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. It was found by the dip in its star’s light and weighed by the star’s sway.',

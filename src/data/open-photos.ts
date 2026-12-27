@@ -799,7 +799,95 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
   },
 };
 
+/** A world whose page opens on what is most surprising about it, not on its whole face (which stands lower down). By the world's id; `id` names the files. */
+export const OWN_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = {
+  io: { id: 'io-plume', photo: {
+    name: 'Io, an eruption at its edge', width: 2560, height: 1680, tallWidth: 1170, tallHeight: 990, widest: 2.4, under: .3, at: '50% 58%', middle: [.4, .55], shade: 0,
+    alt: 'The curved edge of Io, yellow, brown and grey and pitted with volcanoes, against black. A blue cloud stands up from the edge.',
+    kind: 'photograph', kindSays: 'Photographs, joined together.',
+    caption: 'Io from NASA’s Galileo spacecraft on 28 June 1997. The cloud is from the volcano Pillan. The colours were made from green, violet and infrared light, so they are not quite what the eye would see, and sharper pictures from other days were joined in for the ground.',
+    credit: 'NASA/JPL/University of Arizona', source: 'https://science.nasa.gov/photojournal/color-mosaic-and-active-volcanic-plumes-on-io/', licenceRead: '2026-12-26',
+    changed: 'cropped and enlarged, with black added on the left and the ragged right edge faded',
+  } },
+  enceladus: { id: 'enceladus-ring', photo: {
+    name: 'Enceladus inside its own ring', width: 2100, height: 1080, tallWidth: 1170, tallHeight: 983, widest: 2.3, under: .3, at: '100% 50%', middle: [.65, .55], shade: 0,
+    alt: 'A broad curve of soft white light against black, like a bend in a road. At the bend is one small bright point, with faint wisps of light trailing from it.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Enceladus, at the bend, inside Saturn’s E ring, from NASA’s Cassini spacecraft on 15 September 2006, 2.1 million km away and looking almost towards the Sun. The brighter round dot to the left is Tethys, another moon.',
+    credit: 'NASA/JPL/Space Science Institute', source: 'https://science.nasa.gov/photojournal/ghostly-fingers-of-enceladus/', licenceRead: '2026-12-26',
+    changed: 'enlarged, with its left side faded into black',
+  } },
+  titan: { id: 'titan-eyes', photo: {
+    name: 'Titan, as the eye would see it', width: 1105, height: 850, tallWidth: 820, tallHeight: 820, widest: 1.3, under: .28, at: '50% 50%', middle: [.5, .5], shift: .13, ball: true,
+    alt: 'A smooth, hazy orange ball with nothing to be seen on it, and a faint blue rim.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Titan in natural colour, from NASA’s Cassini spacecraft, released in April 2012.',
+    credit: 'NASA/JPL-Caltech/Space Science Institute', source: 'https://science.nasa.gov/photojournal/hazy-orange-orb/', licenceRead: '2026-12-26',
+    changed: 'cropped and enlarged',
+  } },
+  pluto: { id: 'pluto-haze', photo: {
+    name: 'Pluto’s blue haze', width: 2400, height: 1080, tallWidth: 1170, tallHeight: 802, widest: 2.22, under: .16, at: '50% 40%', middle: [.6, .3], shade: 0, ball: true,
+    alt: 'A black ball against black, ringed by a thin band of soft blue light in fine layers.',
+    kind: 'photograph', kindSays: 'A photograph, with colour from a second camera.',
+    caption: 'Pluto’s night side and the haze in its air, from NASA’s New Horizons spacecraft, about three and a half hours after its closest pass on 14 July 2015. Six sharp black-and-white pictures were joined, and the colour was laid on from a less sharp colour picture taken soon after. NASA calls the result close to true colour. The haze reaches more than 200 km up.',
+    credit: 'NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute', source: 'https://science.nasa.gov/photojournal/blue-rays-new-horizons-high-res-farewell-to-pluto/', licenceRead: '2026-12-26',
+    changed: 'enlarged, with black added on the left',
+  } },
+  ceres: { id: 'ceres-occator', photo: {
+    name: 'Ceres, Occator crater', width: 2560, height: 1536, tallWidth: 1170, tallHeight: 1101, widest: 2.4, under: .3, at: '50% 20%', middle: [.62, .34], shade: 0,
+    alt: 'The curved edge of a dark grey world against black. A wide crater lies near the edge with a brilliant white patch in the middle of its floor.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Ceres from NASA’s Dawn spacecraft on 17 October 2016, from 1,480 km up. The crater is Occator, 92 km wide and 4 km deep.',
+    credit: 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA', source: 'https://science.nasa.gov/photojournal/occator-on-ceres-limb/', licenceRead: '2026-12-26',
+    changed: 'enlarged, with its left edge faded into black',
+  } },
+};
+
 /** The photographs that whole sections open on, by the id of the file. Each opens on a picture that no other page opens on, but Galaxies and nebulae, which opens on its first galaxy, cut square on a phone so that the list is near. */
+/** The picture at the top of each telescope's page: one that could not have been taken without it. */
+export const SCOPE_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = {
+  hubble: { id: 'hubble-deep-field', photo: {
+    name: 'The Hubble Ultra Deep Field', width: 3200, height: 1455, tallWidth: 1170, tallHeight: 1112, widest: 2.6, shape: 2.2, under: .14, at: '50% 60%', middle: [.83, .66], shade: .6,
+    alt: 'Black sky crowded with small galaxies of many shapes and colours: a yellow spiral on the right, white ovals on the left, and hundreds of faint specks between them.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Part of the Hubble Ultra Deep Field. Almost every speck is a galaxy. Hubble looked at this one patch of sky for 11.3 days in all, between September 2003 and January 2004.',
+    credit: 'NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', source: 'https://esahubble.org/images/heic0611b/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  webb: { id: 'webb-l1527', photo: {
+    name: 'The forming star L1527, by Webb', width: 3200, height: 1455, tallWidth: 1170, tallHeight: 1118, widest: 2.6, shape: 2.2, under: .24, at: '50% 50%', middle: [.5, .5], shade: .4,
+    alt: 'A glowing hourglass of cloud on a dark sky, orange above and blue below, pinched to a bright red point in the middle.',
+    kind: 'photograph', kindSays: 'A photograph in infrared light, with the colours chosen.',
+    caption: 'A star being made. It is hidden in the neck of the hourglass, inside a dark cloud called L1527, and it lights the hollows it has blown above and below. These clouds show only in infrared light.',
+    credit: 'NASA, ESA, CSA, and STScI, J. DePasquale (STScI), CC BY 4.0', source: 'https://esawebb.org/images/weic2219a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+  chandra: { id: 'chandra-cassiopeia-a', photo: {
+    name: 'The exploded star Cassiopeia A, by Chandra', width: 3200, height: 1454, tallWidth: 1170, tallHeight: 1126, widest: 2.6, shape: 2.2, under: .2, at: '50% 50%', middle: [.69, .5], shade: .2,
+    alt: 'A ragged round shell of glowing threads on black, purple, yellow and white inside, with a thin electric blue rim.',
+    kind: 'photograph', kindSays: 'A photograph in X-rays, with the colours chosen.',
+    caption: 'Cassiopeia A, what is left of a star that blew up. Each colour is a different element the star had made: silicon is red, sulphur yellow, calcium green and iron purple. The blue rim is the blast wave.',
+    credit: 'NASA/CXC/SAO', source: 'https://chandra.harvard.edu/photo/2017/casa_life/', licenceRead: '2026-12-26',
+    changed: 'cut down in size, with black space added on the left',
+  } },
+  gaia: { id: 'gaia-star-trails', photo: {
+    name: 'Where the stars are going, by Gaia', width: 2400, height: 1091, tallWidth: 1170, tallHeight: 1113, widest: 2.6, shape: 2.2, under: .1, at: '50% 50%', middle: [.5, .5], shade: 1,
+    alt: 'The bright band of the Milky Way across the middle of the sky, covered from edge to edge by thousands of fine curving white lines.',
+    kind: 'measured', kindSays: 'Drawn from measurements, not photographed.',
+    caption: 'The paths that 40,000 stars will take across our sky in the next 400,000 years, worked out from the motions Gaia measured. This is the middle of a map of the whole sky.',
+    credit: 'ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. Acknowledgement: A. Brown, S. Jordan, T. Roegiers, X. Luri, E. Masana, T. Prusti and A. Moitinho', source: 'https://www.esa.int/ESA_Multimedia/Images/2020/12/Gaia_s_stellar_motion_for_the_next_400_thousand_years', licenceRead: '2026-12-26',
+    changed: 'cropped, cut down in size and shared under the same licence',
+  } },
+  'vera-rubin-observatory': { id: 'rubin-lagoon-trifid', photo: {
+    name: 'The Lagoon and Trifid nebulae, by Rubin', width: 2560, height: 1164, tallWidth: 1170, tallHeight: 1112, widest: 2.6, shape: 2.2, under: .24, at: '50% 60%', middle: [.56, .7], shade: .8,
+    alt: 'Pink and red clouds of glowing gas among orange and brown dust and countless stars, with a small pink cloud ringed in blue at the top.',
+    kind: 'composite', kindSays: 'Many photographs joined.',
+    caption: 'The Lagoon Nebula, large and pink, and the Trifid Nebula, small and ringed with blue. Rubin joined 678 exposures from four nights in May 2025 to make this.',
+    credit: 'NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA, CC BY 4.0', source: 'https://noirlab.edu/public/images/noirlab2521b/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
+  } },
+};
+
 /** The pictures the spacecraft pages open on, each taken by the craft itself: by the craft's id, with the picture's file name. */
 export const CRAFT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = {
   'cassini-huygens': { id: 'cassini-last-look', photo: {
@@ -947,7 +1035,7 @@ export const SUBJECT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> 
     name: 'The Moon crossing the face of the Earth', width: 2048, height: 2048, tallWidth: 1000, tallHeight: 978, widest: 1, at: '50% 50%', shift: -.16, ball: true, shade: .5, words: 'bottom-right', middle: [.5, .5],
     alt: 'The whole Earth, blue and white, with the smaller grey Moon in front of its lower left side, both fully lit on black.',
     kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'The Moon crossing in front of the Earth, seen from a million miles away in 2015.',
+    caption: 'The Moon crossing in front of the Earth, seen from about 1.6 million km away in 2015.',
     more: 'The DSCOVR spacecraft took it from the side towards the Sun, so both worlds are fully lit. The side of the Moon in view is the far side, which never faces the Earth.',
     credit: 'NASA/NOAA', source: 'https://images.nasa.gov/details/GSFC_20171208_Archive_e000670', licenceRead: '2026-12-26',
     changed: 'cropped and cut down in size',

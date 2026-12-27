@@ -1,0 +1,38 @@
+---
+// A planet's moons as pictures, straight after its story: the best known one large, the others round it. Data: src/data/planet-moons.ts.
+import { PLANET_MOONS } from '../data/planet-moons';
+import { OPEN_PHOTOS } from '../data/open-photos';
+import { moonCount } from '../data/moon-counts';
+import css from '../styles/planet-moons.css?inline'; // written into the page: it belongs to these pages alone
+interface Props { world: string }
+const { world } = Astro.props;
+const m = PLANET_MOONS[world];
+const all = [m.first, ...m.pics];
+const n = moonCount(world);
+const intro = m.intro.replace('{n}', ['None', 'One', 'Two', 'Three'][n] ?? String(n));
+// one credit line, with the moons that share a credit named together
+// on a wide window the small ones stand in two rows beside the large one: a row holds seven twelfths
+let filled = 0;
+const row = m.pics.map((x) => ((filled += x.w) <= 7 ? 1 : 2));
+const pic = (x: (typeof all)[number]) => x.tile ?? { src: `/img/open/${x.id}-tall.webp`, w: OPEN_PHOTOS[x.id].tallWidth, h: OPEN_PHOTOS[x.id].tallHeight, credit: OPEN_PHOTOS[x.id].credit };
+const by = new Map<string, string[]>();
+for (const x of all) by.set(pic(x).credit, [...(by.get(pic(x).credit) ?? []), x.name]);
+const most = Math.max(...[...by.values()].map((n) => n.length));
+const credit = [...by].sort((a, b) => b[1].length - a[1].length).map(([c, n], i) => (i === 0 && most * 2 > all.length ? c : `${n.join(' and ')}: ${c}`)).join('; ');
+---
+<style is:inline set:html={css}></style>
+<section class:list={['pmoons', { alone: all.length === 1, 'one-row': !row.includes(2) }]} style={`--first:${m.first.w}`} aria-labelledby="its-moons">
+  <div class="pm-head"><h2 id="its-moons">{m.title ?? 'Its moons'}</h2><p>{intro}</p></div>
+  <ul role="list">
+    {all.map((x, i) => { const p = pic(x); return (
+      <li class:list={{ big: i === 0, low: i > 0 && row[i - 1] === 2 }} style={`--w:${x.w}`}>
+        <a href={`/worlds/${x.id}`}>
+          <img src={p.src} data-steps={p.w > 900 ? '480 800' : undefined} sizes={i ? '(max-width: 760px) 45vw, 25vw' : '(max-width: 760px) 100vw, 40vw'} width={p.w} height={p.h} alt="" loading="lazy" decoding="async" />
+          <strong>{x.name}</strong><span>{x.line}</span>{x.seen && <span class="seen">{x.seen}</span>}
+        </a>
+      </li>
+    ); })}
+  </ul>
+  {m.more.length > 0 && <p class="pm-more">Also here: {m.more.map(([id, n]) => <a href={`/worlds/${id}`}>{n}</a>)}</p>}
+  <p class="pm-note"><b data-k="photograph">{all.length > 1 ? 'Photographs' : 'A photograph'}.</b> {m.note.replace(/^Photographs b/, 'B')} Credit: {credit}.</p>
+</section>

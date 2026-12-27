@@ -1,0 +1,76 @@
+---
+// Ceres's page, laid out for what is most surprising about it: a light on a dark world, and what it turned out to be. The words are in src/data/world-pages.ts.
+import css from '../../styles/own-way.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+import { partsOf } from '../../lib/world-parts';
+import Words from './Words.astro';
+import { OPEN_PHOTOS } from '../../data/open-photos';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const closer = part('closer'), salt = part('salt'), below = part('below'), mountain = part('mountain'), dates = part('dates'), face = part('face');
+const whole = OPEN_PHOTOS.ceres;
+const DAWN = 'NASA/JPL-Caltech/UCLA/MPS/DLR/IDA';
+const STEPS = [
+  { src: 'ceres-january-2015', w: 600, h: 600, alt: 'A small, blurred grey ball with one white dot near its upper left.', page: 'ceres-sharper-than-ever' },
+  { src: 'ceres-february-2015', w: 533, h: 533, alt: 'A cratered grey ball, half in shadow, with two white lights close together near its middle.', page: 'bright-spot-on-ceres-has-dimmer-companion' },
+  { src: 'ceres-occator-2015', w: 1024, h: 1024, alt: 'A round crater seen from straight above. One large white patch lies in the middle of its floor, and several small ones to the upper right of it.', page: 'dawn-takes-a-closer-look-at-occator' },
+];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own own-closer" id="story">
+  <Words c={closer} />
+  <ol>
+    {STEPS.map((s, i) => <li><img src={`/img/worlds/${s.src}.webp`} width={s.w} height={s.h} alt={s.alt} loading="lazy" /><p><b>{closer.dates![i][0]}</b>{closer.dates![i][1]}</p></li>)}
+  </ol>
+  <p class="own-note"><b data-k="photograph">Three photographs.</b> All from NASA’s Dawn spacecraft. The first two were enlarged by NASA. The third is two pictures in one, a short exposure for the bright patches and a longer one for the ground. Credit: {STEPS.map((s, i) => <>{i > 0 && ', '}<a href={`https://science.nasa.gov/photojournal/${s.page}/`} rel="noopener">{['January', 'February', 'Occator'][i]}</a></>)}, {DAWN}.</p>
+</section>
+
+<section class="own own-wide">
+  <figure>
+    <img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
+    <figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
+  </figure>
+  <Words c={salt} />
+</section>
+
+<section class="own own-side own-below">
+  <Words c={below} />
+  <figure>
+    <svg viewBox="0 0 560 380" role="img" aria-label="A slice through the ground under Occator crater: rock, ice and clay on top, salty water below, cracks between them, and white salt on the crater's floor">
+      <path class="b-ground" d="M0 92L104 84 126 66 150 118 410 118 434 66 456 84 560 92V380H0Z" />
+      <path class="b-water" d="M0 292Q280 250 560 292V380H0Z" />
+      <path class="b-crack" d="M262 276L254 224 276 190 266 152 274 120M322 276L334 222 316 170 322 120" />
+      <path class="b-salt" d="M226 118Q250 98 284 97T356 118Z" />
+      <text x="291" y="82" text-anchor="middle">Salt</text>
+      <text x="24" y="196">Rock, ice</text><text x="24" y="222">and clay</text>
+      <text x="24" y="346">Salty water</text>
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> A slice through the ground under Occator. It is not to scale: the water is about 40 km down. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  </figure>
+</section>
+
+<section class="own own-side own-near">
+  <figure>
+    <img src="/img/worlds/ceres-ahuna-mons.webp" width="1100" height="1100" alt="Seen from above, a steep, oval mountain with bright streaks down its sides, beside a round crater of about the same size." loading="lazy" />
+    <figcaption><b data-k="photograph">A photograph, stitched together from several.</b> Ahuna Mons from NASA’s Dawn spacecraft in December 2015, from 385 km up. Cropped. Credit: <a href="https://science.nasa.gov/photojournal/ahuna-mons-seen-from-lamo/" rel="noopener">{DAWN}/PSI</a>. <a class="pic-open" href="/img/worlds/ceres-ahuna-mons.webp" data-picture data-w="1100" data-h="1100">See it full screen</a></figcaption>
+  </figure>
+  <Words c={mountain} />
+</section>
+
+<section class="own own-dates own-three">
+  <Words c={dates} />
+  <ol>{dates.dates!.map(([when, what]) => <li><b>{when}</b><span>{what}</span></li>)}</ol>
+</section>
+
+<section class="own own-face" style="--shape:1.2995;--left:.24">
+  <figure>
+    <div class="face-pic"><img src="/img/open/ceres.webp" width="1089" height="838" alt="Ceres as a plain grey-brown globe covered in small craters, with a bright spot near its lower right edge." loading="lazy" /></div>
+    <figcaption><b data-k="photograph">{whole.kindSays}</b> {whole.caption} Credit: <a href={whole.source} rel="noopener">{whole.credit}</a>. <a class="pic-open" href="/img/open/ceres.webp" data-picture data-w={whole.width} data-h={whole.height}>See it full screen</a></figcaption>
+  </figure>
+  <Words c={face} />
+  <GoOn world="ceres" name="Ceres" lesson="rubble-and-ice" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}

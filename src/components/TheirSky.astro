@@ -1,0 +1,33 @@
+---
+// A drawing of the sky from a planet round another star, at one scale: its star beside our Sun, and its neighbours beside our Moon.
+import { theirSky, OUR_MOON, OUR_SUN } from '../lib/their-sky';
+import css from '../styles/their-sky.css?inline'; // written into the page: it belongs to these pages alone
+interface Props { id: string; star: string; name: string }
+const { id, star, name } = Astro.props;
+const s = theirSky(id)!;
+const d = (n: number) => `--d:${n.toFixed(3)}`;
+const times = (n: number) => (n < 1.95 ? n.toFixed(1) : `${Math.round(n)}`);
+const dark = s.others.filter((p) => p.dark).map((p) => p.letter);
+const and = (l: string[]) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} and ${l.at(-1)}` : l[0]);
+// so close to its star that the whole of it would leave our own Sun too small to see: only its top half is drawn
+const vast = s.star > 20;
+// How wide one degree is drawn, in hundredths of the window: as wide as lets everything stand in a row, or in two rows on a phone.
+const moons = s.others.length ? s.others.reduce((sum, p) => sum + p.deg, OUR_MOON) : 0;
+const wide = Math.min((moons ? 52 : 56) / (s.star + OUR_SUN + moons), 24 / s.star);
+const phone = Math.min(62 / (s.star + OUR_SUN), moons ? 56 / moons : 99, 44 / s.star);
+const heat = s.tempK < 4000 ? 'red' : s.tempK < 5400 ? 'orange' : 'white';
+---
+<style is:inline set:html={css}></style>
+<figure class="tsky">
+  <div class:list={['ts-sky', heat, { vast }]} style={vast ? d(s.star) : `--w:${wide.toFixed(2)};--n:${phone.toFixed(2)}`} role="img" aria-label={`Drawn to one scale: ${star} looks about ${times(s.star / OUR_SUN)} times as wide from ${name} as the Sun does from the Earth. ${s.others.map((p) => `${p.letter} looks ${(p.deg / OUR_MOON).toFixed(1)} times as wide as our Moon`).join(', ')}.`}>
+    <div class="ts-suns">
+      <span class="ts-one"><i class="ts-star" style={d(s.star)}></i><span>Its star</span></span>
+      <span class="ts-one ours"><i class="ts-sun" style={d(OUR_SUN)}></i><span>Our Sun</span></span>
+    </div>
+    {moons > 0 && <div class:list={['ts-moons', { few: s.others.length < 3 }]}>
+      <span class="ts-one ours"><i class="ts-moon" style={d(OUR_MOON)}></i><span>Our Moon</span></span>
+      {s.others.map((p) => <span class="ts-one"><i class:list={['ts-p', { dark: p.dark }]} style={d(p.deg)}></i><span>{p.letter}</span></span>)}
+    </div>}
+  </div>
+  <figcaption><b data-k="diagram">A drawing, not a photograph.</b> The sky from {name}, all to one scale: its star beside our Sun{moons > 0 && (s.others.length > 1 ? ', and the other planets, each at its closest, beside our Moon. Nobody has seen these planets, so they are plain discs' : `, and the planet ${s.others[0].letter}, at its closest, beside our Moon. Nobody has seen it, so it is a plain disc`)}.{vast && ' Only the top half of its star is shown.'}{dark.length > 0 && ` At that moment ${and(dark)} would turn ${dark.length > 1 ? 'their dark sides' : 'its dark side'} to you.`}{s.missing && ` ${s.missing}`} Credit: drawn by Heliocodex from the sizes and orbits in <a href={s.url} rel="noopener">{s.source}</a>.</figcaption>
+</figure>

@@ -1,0 +1,57 @@
+/* The fall of NASA's probe through the air of Venus (src/components/worlds/LongDrop.astro, public/long-drop.js). Written into that page only. */
+main .beat.drop { scroll-margin-top: 40px; display: block; justify-items: stretch; min-height: 0; padding: clamp(2.2rem, 5svh, 4rem) 0; background: #140b05; }
+main .beat.drop .copy { display: grid; grid-template-columns: auto minmax(18rem, 38rem); align-items: end; justify-content: space-between; gap: 0 4vw; margin: 0 0 1rem; padding: 0 var(--pad); max-width: none; width: 100%; }
+.drop .copy::before { display: none; }
+.drop .copy :is(h2, p) { margin: 0; justify-self: start; }
+main .beat.drop figure { margin: 0; }
+.drop-ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem 2rem; padding: 0 var(--pad) 1rem; }
+.drop-ask p { margin: 0; font-size: 1.3rem; line-height: 1.35; color: var(--ink); }
+.drop-guess { display: flex; flex-wrap: wrap; gap: .6rem; }
+.drop-guess button { min-height: 46px; padding: 0 1.2rem; font: 400 1.05rem/1.2 var(--text); color: #1a0d04; background: #ffcf8a; border: 0; border-radius: 3px; cursor: pointer; }
+.drop-guess button[aria-pressed='true'] { background: #fff; }
+.drop-guess button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+/* the minutes would give the answer away, so they wait for it */
+.drop-mins { position: relative; height: 1.7rem; color: var(--ink-soft); } .drop-mins span { position: absolute; top: .3rem; transform: translateX(-50%); }
+.drop-on:not(.drop-done) .drop-mins span { visibility: hidden; }
+/* thick cloud above 48 km, clear air under it, dimmer all the way down */
+.drop-air { position: relative; height: clamp(16rem, 45svh, 36rem); border-bottom: 3px solid #7a4a26; background: linear-gradient(#f3e3b6, #e9cf94 21%, #dcae6a 28%, #b8763a 45%, #7d441d 72%, #552b12); }
+.drop-air svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.drop-air path { fill: none; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.drop-all { stroke: none; }
+.drop-line { stroke: #2a1206; stroke-width: 4; }
+.drop-bare { stroke: #2a1206; stroke-width: 1.5; stroke-dasharray: 5 5; }
+.drop-on:not(.drop-done) .drop-bare { visibility: hidden; }
+.drop-air span { position: absolute; padding: .1rem .55rem; line-height: 1.5; color: #fff3df; background: rgb(24 11 4 / .82); transform: translateY(-50%); white-space: nowrap; }
+.drop-cloud, .drop-high { right: var(--pad); }
+.drop-air .drop-chute { margin-left: 1.4rem; transform: translateY(-100%); }
+.drop-air .drop-time { left: var(--pad); bottom: .5rem; transform: none; }
+.drop-ball { position: absolute; width: 1.15rem; height: 1.15rem; margin: -.575rem; border-radius: 50%; background: #f7f3ea; box-shadow: inset -.25rem -.2rem .3rem rgb(60 30 10 / .55), 0 0 0 2px #2a1206; }
+.drop-now { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: .4rem 2rem; margin: 0; padding: .3rem var(--pad) 0; }
+.drop-now :is(dt, dd) { margin: 0; }
+.drop-now dt { color: var(--ink-soft); }
+.drop-now dd { font: 400 1.6rem/1.2 var(--display); color: var(--ink); font-variant-numeric: tabular-nums; }
+.drop-says { margin: .8rem 0 0; padding: 0 var(--pad); max-width: calc(54rem + 2 * var(--pad)); min-height: 4.6em; font-size: 1.12rem; line-height: 1.5; }
+main .beat.drop figcaption { margin: .6rem 0 0; padding: 0 var(--pad); max-width: calc(68rem + 2 * var(--pad)); background: none; text-shadow: none; font: 400 1rem/1.5 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+@media (max-width: 47.5em) {
+  main .beat.drop .copy { display: block; }
+  .drop .copy h2 { margin-bottom: .6rem; }
+  .drop-guess button { padding: 0 .9rem; }
+  .drop-air { height: min(48svh, 24rem); }
+  .drop-now { grid-template-columns: 1fr 1fr; }
+  .drop-now dd { font-size: 1.35rem; }
+  .drop-says { min-height: 9em; }
+}
+@media (max-width: 47.5em) and (orientation: landscape) { .drop-air { height: 15rem; } .drop-now { grid-template-columns: repeat(4, auto); } }
+@media (max-width: 22em) { .drop-high, .drop-cloud { display: none; } }
+@media print {
+  main .beat.drop { background: none; }
+  main .beat.drop .copy { display: block; }
+  .drop-guess { display: none; }
+  .drop-air { height: 6cm; }
+  .drop-air svg { filter: none; }
+  .drop-line { display: none; } .drop-all { stroke: #111; stroke-width: 3; }
+  .drop-on:not(.drop-done) .drop-bare { visibility: visible; }
+  .drop-ball { display: none; } .drop-on:not(.drop-done) .drop-mins span { visibility: visible; } .drop-air .drop-time { bottom: 0; }
+}
+/* a contrast theme repaints plain backgrounds: the drawing keeps its own colours, and the buttons get an edge */
+@media (forced-colors: active) { .drop-air { forced-color-adjust: none; } .drop-guess button { border: 1px solid ButtonText; } }

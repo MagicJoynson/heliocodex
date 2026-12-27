@@ -36,12 +36,24 @@ function wholeRows(list: Cell[]): boolean[] {
   return whole;
 }
 
+/** The sheet's first four figures and the rest, in the sheet's own order: a phone shows the first four before the story and the rest after it. */
+export function halves(cells: Cell[]): [Cell[], Cell[]] {
+  const list = [...cells].sort((a, b) => ORDER.indexOf(a.key) - ORDER.indexOf(b.key));
+  return [list.slice(0, 4), list.slice(4)];
+}
+
 /** `together`: the sources stand in one list under the sheet, not under each figure. */
 export function sheet(cells: Cell[], together = false): string {
   const have = new Map(cells.map((c) => [c.key, c]));
   const list = ORDER.filter((k) => have.has(k)).map((k) => have.get(k)!);
   const whole = wholeRows(list);
   return `<dl class="rec-sheet">${list.map((c, i) => `<div class="rc${whole[i] ? ' long' : ''}" data-k="${c.key}"><dt>${c.label || LABEL[c.key]}</dt><dd><b>${c.value}</b>${c.unit ? ` <span>${c.unit}</span>` : ''}${c.note ? `<p>${c.note}</p>` : ''}${c.prov && !together ? provBlock(c.prov) : ''}</dd></div>`).join('')}</dl>${together ? provTable(list) : ''}`;
+}
+
+/** A sheet that a phone shows in two parts: four figures at the top with their notes behind a press, the others after the story (src/styles/story-sooner.css). */
+export function shortSheet(cells: Cell[]): string {
+  const [first, rest] = halves(cells);
+  return `<details class="rec-say"><summary>About these figures</summary></details>${sheet(first)}${rest.length ? `<h2 class="rec-rest">More figures</h2>${sheet(rest)}` : ''}`;
 }
 
 /** The top of a record: where it sits, its name and kind on one line, and one sentence. */

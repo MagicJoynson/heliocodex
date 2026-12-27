@@ -1,0 +1,31 @@
+---
+// What to look at next, straight after the story of a galaxy or nebula: where it hangs in its constellation, large, and one or two
+// more things beside it. Chosen by hand in src/data/ways-on.ts.
+import type { WaysOn } from '../data/ways-on';
+import { finderAt } from '../lib/sky/con-map';
+import css from '../styles/ways-on.css?inline'; // written into the page: it belongs to these pages alone
+interface Props { ways: WaysOn; name: string; constellation: string; to: string }
+const { ways: w, name, constellation, to } = Astro.props;
+// the finder map without its own links and caption: here the whole of it is one link
+const map = finderAt({ ...w.sky, words: w.sky.line, label: name.replace(/^The /, '') }, name, constellation);
+const svg = /<svg[\s\S]*?<\/svg>/.exec(map)![0];
+const names = /<ul>[\s\S]*?<\/ul>/.exec(map)![0].replace(/<\/?a[^>]*>/g, '').replace('<ul>', '<div>').replace('</ul>', '</div>').replace(/<li/g, '<i').replace(/<\/li>/g, '</i>');
+const credits = `${w.then.map((t) => t.credit).join('. ')}.`.replace(/\.\./g, '.');
+---
+<style is:inline set:html={css}></style>
+<section class="ways" aria-labelledby="ways-on">
+  <h2 id="ways-on">Where next</h2>
+  <div class="ways-in">
+    <a class="w-sky" href={to}>
+      <span class="w-map" aria-hidden="true"><Fragment set:html={svg} /><Fragment set:html={names} /></span>
+      <span class="w-say"><strong>The constellation {constellation}</strong><span>{w.sky.line}</span></span>
+    </a>
+    {w.then.map((t) => (
+      <a class:list={['w-then', { round: t.round }]} href={t.href}>
+        <img src={t.img} data-steps="480 800" sizes="(max-width: 760px) 45vw, 26vw" width={t.w} height={t.h} alt="" loading="lazy" decoding="async" />
+        <span class="w-say">{t.lesson && <small>Lesson</small>}<strong>{t.name}</strong><span>{t.line}</span></span>
+      </a>
+    ))}
+  </div>
+  <p class="w-note"><b data-k="diagram">The star map is a diagram.</b> Credit: stars, <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; lines, <a href="/sources">d3-celestial</a>. {credits}</p>
+</section>

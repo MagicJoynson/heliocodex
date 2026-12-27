@@ -1,0 +1,51 @@
+/* Uranus: one day at each pole, 84 years long (src/components/worlds/PoleDay.astro, public/pole-day.js). Written into that page only. */
+main .beat.poles { scroll-margin-top: 40px; display: block; justify-items: stretch; min-height: 0; padding: clamp(2.2rem, 5svh, 4rem) 0; background: #060d14; }
+main .beat.poles .copy { display: grid; grid-template-columns: auto minmax(18rem, 36rem); align-items: end; justify-content: space-between; gap: 0 4vw; margin: 0 0 1.2rem; padding: 0 var(--pad); max-width: none; width: 100%; }
+.poles .copy::before { display: none; }
+.poles .copy :is(h2, p) { margin: 0; }
+.poles .copy h2 { justify-self: start; }
+main .beat.poles figure { position: relative; margin: 0; }
+.poles-row { padding: 0 var(--pad) .9rem; }
+.poles-row label { font-size: 1.2rem; }
+.poles-row input { width: 6.2ch; height: 48px; margin-left: .5rem; padding: 0 .4rem; font: 400 1.6rem/1 var(--text); color: var(--ink); background: #0e1b26; border: 1px solid rgb(186 226 226 / .55); border-radius: 3px; }
+.poles-row input { appearance: textfield; text-align: center; }
+.poles-row input::-webkit-inner-spin-button { appearance: none; }
+.poles-sky { position: relative; cursor: crosshair; }
+.poles-band { position: relative; height: clamp(6.5rem, 19svh, 12rem); border-bottom: 3px solid #060d14; }
+.poles-band svg { display: block; width: 100%; height: 100%; }
+.poles-band path { fill: none; stroke: rgb(255 250 230 / .8); stroke-width: 1.5; stroke-dasharray: 2 6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.poles-band > p { position: absolute; left: var(--pad); bottom: .5rem; margin: 0; padding: .1rem .55rem; color: #eef8f7; background: rgb(6 13 20 / .84); }
+.poles-note { position: absolute; bottom: .5rem; transform: translateX(-50%); padding: .1rem .55rem; color: #eef8f7; background: rgb(6 13 20 / .84); white-space: nowrap; }
+.poles-sun { position: absolute; width: 1.5rem; height: 1.5rem; margin: -.75rem; border-radius: 50%; background: #fffdf2; box-shadow: 0 0 0 1px rgb(80 60 20 / .5), 0 0 22px 6px rgb(255 246 206 / .85); }
+.poles-mark { position: absolute; inset-block: 0; width: 2px; margin-left: -1px; background: #fff; mix-blend-mode: difference; }
+.poles-years { position: relative; height: 1.9rem; color: var(--ink-soft); }
+.poles-years span { position: absolute; top: .3rem; transform: translateX(-50%); }
+.poles-years span::before { content: ''; position: absolute; left: 50%; top: -.3rem; width: 1px; height: .35rem; background: currentColor; }
+main .beat.poles input[type='range'] { display: block; width: 100%; height: 44px; margin: 0; accent-color: #bae2e2; }
+.poles :is(input):focus-visible { outline: 2px solid #ffb347; outline-offset: 2px; }
+.poles-says { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 3rem; padding: .7rem var(--pad) 0; }
+.poles-says p { margin: 0; min-height: 4.8em; font-size: 1.12rem; line-height: 1.5; }
+.poles-says b { display: block; font-weight: 600; color: var(--ink); }
+main .beat.poles figcaption { margin: 1rem 0 0; padding: 0 var(--pad); max-width: calc(68rem + 2 * var(--pad)); background: none; text-shadow: none; font: 400 1rem/1.5 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+.poles-why { margin: 1rem 0 0; padding: 0 var(--pad); max-width: calc(52rem + 2 * var(--pad)); line-height: 1.55; }
+@media (max-width: 47.5em) {
+  main .beat.poles .copy { display: block; }
+  .poles .copy h2 { margin-bottom: .6rem; }
+  .poles-says { grid-template-columns: 1fr; }
+  .poles-says p { min-height: 6em; }
+}
+@media (max-width: 22em) { .poles-band > p { bottom: auto; top: .4rem; } }
+@media print {
+  .poles-band { break-inside: avoid; } .poles-note { display: none; }
+  main .beat.poles { background: none; }
+  main .beat.poles .copy { display: block; }
+  .poles-band { height: 2.6cm; print-color-adjust: exact; }
+  .poles-row, main .beat.poles input[type='range'] { display: none; }
+  main .beat.poles figure { padding-top: 4mm; }
+  .poles-band svg { filter: none; }
+  .poles-band { height: auto; }
+  .poles-band svg { height: 2.2cm; }
+  .poles-band > p { position: static; padding: 0; }
+  .poles-note { bottom: 0; padding: 0; transform: translate(-50%, 100%); }
+  .poles-band path { stroke: #222; }
+}

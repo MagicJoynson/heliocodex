@@ -1,0 +1,69 @@
+/* The night Neptune was found (src/components/worlds/NotOnTheMap.astro, public/not-on-the-map.js). Written into that page only. */
+main .beat.hunt { --wide: max(44rem, min(76rem, 128svh)); scroll-margin-top: 40px; display: block; justify-items: stretch; min-height: 0; padding: clamp(2.2rem, 5svh, 4rem) var(--pad); background: #040817; }
+.hunt .copy::before { display: none; }
+main .beat.hunt .copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: start; gap: .6rem 3rem; margin: 0 auto 1.2rem; max-width: var(--wide); }
+.hunt .copy h2 { margin: 0; grid-row: 1 / 3; }
+.hunt .copy h2::after { display: none; }
+.hunt .copy p { margin: 0; line-height: 1.5; }
+.hunt .copy .hunt-ask { font-weight: 600; color: var(--ink); }
+main .beat.hunt figure { margin: 0 auto; max-width: var(--wide); }
+.hunt-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+.hunt-pair p { margin: 0 0 .35rem; color: var(--ink-soft); }
+.hunt-pair svg { display: block; width: 100%; height: auto; }
+.hunt-chart svg { background: #e6dcb9; }
+.hunt-chart circle { fill: #14110c; }
+.hunt-grid { fill: none; stroke: #6d6146; stroke-width: .5; }
+.hunt-sky svg { background: radial-gradient(120% 120% at 50% 40%, #0b1430, #050916); box-shadow: 0 0 0 1px rgb(159 192 255 / .3); }
+.hunt-sky circle { fill: #f3f1e8; }
+.hunt-box { fill: none; stroke: #a3370f; stroke-width: 1; stroke-dasharray: 2.4 1.8; }
+.hunt-sky .hunt-box { stroke: #ffb347; }
+.hunt-pair p { display: flex; justify-content: space-between; gap: 1rem; }
+.hunt-key { display: flex; align-items: center; gap: .5rem; }
+.hunt-key::before { content: ''; flex: none; width: .95rem; height: .95rem; border: 2px dashed #ffb347; }
+.hunt-rings circle { fill: none; stroke-width: 1.3; }
+.hunt-chart .hunt-rings circle { stroke: #a3370f; }
+.hunt-sky .hunt-rings circle { stroke: #ffb347; }
+main .beat.hunt .hunt-end { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); align-items: center; gap: 1.5rem 3.5rem; margin: 1.4rem auto 0; max-width: var(--wide); }
+main .beat.hunt .hunt-planet { background: #040817; }
+.hunt-planet img { display: block; width: 100%; height: auto; mix-blend-mode: lighten; }
+.hunt-end div p { margin: 0 0 .9rem; max-width: 44rem; line-height: 1.55; }
+.hunt-end .hunt-close { font: 700 clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem)/1.08 var(--display); text-transform: uppercase; letter-spacing: .01em; }
+.hunt-from a { display: inline-block; margin-right: 1.6rem; color: var(--ink-soft); text-underline-offset: 4px; }
+.hunt-on .hunt-sky svg { cursor: crosshair; touch-action: manipulation; }
+.hunt-sky svg:focus:not(:focus-visible) { outline: 0; }
+.hunt-sky svg:focus-visible { outline: 3px solid #ffb347; outline-offset: 3px; }
+.hunt-sky .hunt-aim { stroke: #9fc0ff; stroke-width: 1; }
+.hunt-bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 1rem 1.4rem; min-height: 44px; margin: -.5rem 0 0; }
+.hunt-pair .hunt-bar p { flex: 1; margin: 0; padding: 0; color: var(--ink); font-size: 1.25rem; line-height: 1.4; }
+.hunt-bar button { flex: none; min-height: 44px; padding: 0 1.2rem; font: 400 1.05rem/1.2 var(--text); color: #0a1020; background: #ffb347; border: 0; border-radius: 3px; cursor: pointer; }
+.hunt-bar button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.hunt-on:not(.hunt-done) :is(.hunt-end, .hunt-real), .hunt-on:not(.hunt-done) .hunt-found { display: none !important; }
+main .beat.hunt .hunt-real { margin-top: 2rem; }
+.hunt-real img { display: block; width: 100%; height: auto; }
+main .beat.hunt figcaption { margin: .8rem 0 0; padding: 0; max-width: 62rem; background: none; text-shadow: none; font: 400 1rem/1.5 var(--text); letter-spacing: 0; color: var(--ink-soft); }
+@media (max-width: 47.5em) {
+  main .beat.hunt .copy { display: block; }
+  .hunt .copy h2 { margin-bottom: .6rem; }
+  main .beat.hunt .hunt-end { grid-template-columns: minmax(0, 1fr); }
+  .hunt .copy .hunt-ask { margin-top: .6rem; }
+  .hunt-real picture { display: block; margin-inline: calc(var(--pad) * -1); }
+}
+@media (max-width: 47.5em) and (orientation: portrait) {
+  .hunt-pair { grid-template-columns: minmax(0, 1fr); gap: .5rem; margin-inline: calc(var(--pad) * -1); }
+  .hunt-pair p { padding-inline: var(--pad); margin-bottom: .2rem; }
+  /* the words and the button stand between the two pictures, clear of the bar at the foot of the screen */
+  .hunt-sky { order: 3; }
+  .hunt-bar { order: 2; min-height: 3.4rem; margin: 0; padding-inline: var(--pad); }
+  .hunt-pair .hunt-bar p { font-size: 1.08rem; }
+}
+@media print {
+  main .beat.hunt { background: none; }
+  .hunt-bar { display: none; }
+  .hunt-on:not(.hunt-done) :is(.hunt-end, .hunt-real), .hunt-on:not(.hunt-done) .hunt-found { display: block !important; }
+  main .beat.hunt .hunt-planet { background: #040817; }
+.hunt-planet img { mix-blend-mode: normal; max-width: 7cm; }
+  .hunt-pair svg { filter: none; print-color-adjust: exact; }
+  .hunt-sky svg { background: #fff; }
+  .hunt-sky circle { fill: #111; }
+  .hunt-pair p { display: block; }
+}

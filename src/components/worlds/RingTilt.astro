@@ -1,0 +1,30 @@
+---
+// Saturn's rings, tipped by the reader from as wide as they open to edge on, when they all but vanish. The drawing is made by public/rings.js.
+import { FALL_PICTURES } from '../../data/fall-pictures';
+import css from '../../styles/rings.css?inline';
+const cassini = FALL_PICTURES['saturn-rings'];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat tip" id="rings" data-p="0.17">
+  <div class="copy">
+    <h2>Tip the rings away</h2>
+    <p>The bright rings are about 270,000 km from edge to edge, <span class="tip-one">two-thirds</span> of the way from Earth to the Moon. They are almost all water ice, in pieces from grains of dust up to lumps the size of a house.</p>
+  </div>
+  <figure data-rings="/textures/4k_saturn_ring.webp" data-globe="/textures/2k_saturn.webp">
+    <div class="tip-stills">
+      <div><img src="/img/worlds/saturn-rings-wide.webp" width="1200" height="595" alt="Saturn with its rings wide open, a broad oval round the globe with a dark gap between the two bright rings." loading="lazy" /><span>Widest</span></div>
+      <div><img src="/img/worlds/saturn-rings-edge.webp" width="1200" height="595" alt="Saturn with its rings edge on. Only the banded globe is left." loading="lazy" /><span>Edge on</span></div>
+    </div>
+    <div class="tip-says">
+      <p class="on">May 2032: tipped 27 degrees, about as wide as they ever open.</p>
+      <p>15 October 2038: edge on to us, and all but gone.</p>
+    </div>
+    <div class="tip-more">
+      <p>Most of the rings are about <a href="https://science.nasa.gov/photojournal/the-tallest-peaks/" rel="noopener">ten metres thick</a>. The dim inner ring is only <a href="https://doi.org/10.1016/j.icarus.2011.05.019" rel="noopener">two to six</a>, but along one edge the pieces pile up into peaks 2.5 km high. Shrunk until they were as thin as paper, the rings would still be nearly 3 km across.</p>
+    </div>
+    <figcaption><b data-k="model">A drawing, worked out from measurements.</b> True shapes and sizes, with the Sun behind you and the tilts from JPL’s orbits. The rings are as bright beside the globe as in Hubble’s picture further down. Credit: maps by <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, CC BY 4.0, from NASA pictures. <a href={cassini.src} data-picture data-w={cassini.width} data-h={cassini.height} data-say={`${cassini.says} ${cassini.text} Credit: ${cassini.credit}.`}>The real rings, from Cassini</a></figcaption>
+  </figure>
+  <GoOn world="saturn" name="Saturn" lesson="rings" pad />
+</section>
+<script is:inline src="/rings.js" defer></script>

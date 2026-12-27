@@ -1,0 +1,106 @@
+---
+// Enceladus's page, laid out for what is most surprising about it: it makes a ring of Saturn. The page is one long way down, from the ring to the sea bed,
+// beside a drawing that runs without a break. The words are in src/data/world-pages.ts. The amber grain is kept level with the words by the styles alone;
+// public/own-way.js only rocks the two small moons.
+import css from '../../styles/own-way.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+import { partsOf } from '../../lib/world-parts';
+import { body } from '../../data/bodies/index';
+import Words from './Words.astro';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const taste = part('taste');
+// Saturn, its rings and the moons' paths from above, to scale: NASA's table of the rings, and JPL's orbits
+const K = 300 / 480000, S = body('saturn')!.meanRadiusKm! * K;
+const path = (id: string) => (body(id)!.orbit as { aKm: number }).aKm * K;
+const half = (r: number) => `M${320 - r} 320A${r} ${r} 0 0 1 ${320 + r} 320`;
+const band = (a: number, b: number) => `M${320 - b} 320A${b} ${b} 0 0 1 ${320 + b} 320L${320 + a} 320A${a} ${a} 0 0 0 ${320 - a} 320Z`;
+const me = path('enceladus'), meA = 128 * Math.PI / 180;
+// specks of ice, always in the same places
+let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const specks = (n: number, from = 0, to = 600) => Array.from({ length: n }, () => ({ x: +(rnd() * 400).toFixed(1), y: +(from + rnd() * (to - from)).toFixed(1), r: +(0.6 + rnd() * 1.5).toFixed(1), o: +(0.25 + rnd() * .6).toFixed(2) }));
+const ringSpecks = specks(150), snowSpecks = specks(60);
+// each jet is one narrow fan of light, drawn across two parts of the drawing: half as wide where they meet
+const jets = [-1, -.52, 0, .46, .95];
+const fan = (j: number, a: number, b: number) => { const at = (y: number, s: number) => (50 + j * 40 * y + s * (1 + 9 * y)).toFixed(1); return `M${at(a, -1)} 0L${at(a, 1)} 0L${at(b, 1)} 100L${at(b, -1)} 100Z`; };
+const stops: { id: string; far: string; cut?: boolean }[] = [
+  { id: 'ring', far: 'Tens of thousands of kilometres of ring' },
+  { id: 'jets', far: 'Hundreds of kilometres of open space', cut: true },
+  { id: 'snow', far: 'The last of the way down to the ground' },
+  { id: 'cracks', far: 'Perhaps 1 to 5 km of ice', cut: true },
+  { id: 'sea', far: 'Tens of kilometres of water', cut: true },
+  { id: 'bed', far: 'The rock' },
+];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own down" id="story">
+  <div class="own-words"><h2>Where does the ring come from?</h2><p>Go down and see. The grain in amber keeps you company, from the ring back to the place it began.</p></div>
+  <div class="down-all">
+    <div class="down-grain" aria-hidden="true"><i></i></div>
+    {stops.map(({ id, far, cut }) => (
+      <div class={`down-stop d-${id}`}>
+        <div class="down-draw" aria-hidden="true">
+          {id === 'ring' && <svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMid slice">{ringSpecks.map((p) => <circle cx={p.x} cy={p.y} r={p.r} opacity={p.o} />)}</svg>}
+          {id === 'jets' && <svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="j1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f5" stop-opacity=".05" /><stop offset="1" stop-color="#dfe9f5" stop-opacity=".3" /></linearGradient></defs>{jets.map((j) => <path d={fan(j, 1, .5)} fill="url(#j1)" />)}</svg>}
+          {id === 'snow' && <><svg viewBox="0 0 100 100" preserveAspectRatio="none"><defs><linearGradient id="j2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f5" stop-opacity=".3" /><stop offset="1" stop-color="#fff" stop-opacity=".95" /></linearGradient></defs>{jets.map((j) => <path d={fan(j, .5, 0)} fill="url(#j2)" />)}</svg><svg viewBox="0 0 400 600" preserveAspectRatio="xMidYMax slice">{snowSpecks.map((p) => <circle cx={p.x} cy={p.y} r={p.r + .8} opacity={p.o} />)}</svg></>}
+          {id === 'cracks' && <svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="d-ice" d="M0 1.5L14 .4 27 1.8 41 .3 47 1.6 53 1.6 60 .2 74 1.5 88 .5 100 1.4V100H0Z" /><path class="d-line" d="M0 22L18 26 31 21M100 34L80 30 66 36M0 58L15 55 34 61M100 72L84 76 70 71M8 84L26 88M90 12L76 15" /><path class="d-water" d="M49 4L51 4 52.4 40 51.6 66 55 100 45 100 48.4 66 47.6 40Z" /></svg>}
+          {id === 'bed' && <><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="d-rock" d="M0 33C14 30 24 31 34 33S45 35 50 35 66 30 78 31 92 34 100 33V100H0Z" /></svg><svg class="d-vents" viewBox="0 0 400 600" preserveAspectRatio="xMidYMin meet"><path class="d-heat" d="M150 190C132 150 172 120 150 70M172 196C158 158 190 134 176 84M262 186C246 146 280 122 262 74" /></svg></>}
+          {cut && <svg class="down-cut" viewBox="0 0 400 24" preserveAspectRatio="none"><path d="M0 6L25 18 50 6 75 18 100 6 125 18 150 6 175 18 200 6 225 18 250 6 275 18 300 6 325 18 350 6 375 18 400 6" /></svg>}
+          {cut && <span class="down-note">The scale changes here</span>}
+        </div>
+        <div class="down-say">
+          <p class="down-far">{far}</p>
+          <Words c={part(id)} />
+          {id === 'ring' && (
+            <figure class="down-map">
+              <svg viewBox="0 0 640 388" role="img" aria-label="Half of Saturn's rings from above, drawn to scale. The E ring reaches far beyond the bright rings, and Enceladus goes round inside it.">
+                <defs><radialGradient id="ering" gradientUnits="userSpaceOnUse" cx="320" cy="320" r="300"><stop offset=".375" stop-color="#a9c4e6" stop-opacity=".12" /><stop offset=".497" stop-color="#cfe0f7" stop-opacity=".62" /><stop offset=".62" stop-color="#a9c4e6" stop-opacity=".3" /><stop offset="1" stop-color="#a9c4e6" stop-opacity=".02" /></radialGradient></defs>
+                <path d={band(180000 * K, 300)} fill="url(#ering)" />
+                <path class="e-edge" d={half(300)} />
+                <path class="e-main" d={band(74658 * K, 136780 * K)} />
+                <path class="e-saturn" d={band(0, S)} />
+                <path class="t-path me" d={half(me)} />
+                <circle class="e-me" cx={320 + me * Math.cos(meA)} cy={320 - me * Math.sin(meA)} r="7" />
+                <text x="304" y="352" text-anchor="end">Saturn</text>
+                <text x="320" y="62" text-anchor="middle">The E ring</text>
+                <text x={320 + me * Math.cos(meA) - 14} y={320 - me * Math.sin(meA) - 10} text-anchor="end">Enceladus</text>
+                <path class="e-bar" d="M320 340H620M320 334V346M620 334V346" /><text x="470" y="378" text-anchor="middle">480,000 km</text>
+              </svg>
+              <figcaption><b data-k="diagram">A diagram.</b> Half of Saturn’s rings from above, to scale. The pale band close to Saturn is all of the rings you see in most pictures. The E ring lies far outside them and has no sharp edges. It is brightest along the path of Enceladus, in amber; the moon itself is drawn far too large. <span class="cap-credit">Drawn by Heliocodex from NASA’s table of the rings and JPL’s orbits.</span></figcaption>
+            </figure>
+          )}
+          {id === 'jets' && (
+            <figure><img src={page.picture!.src} alt={page.picture!.alt} width={page.picture!.width} height={page.picture!.height} loading="lazy" /><figcaption><Fragment set:html={page.picture!.caption} /> <a class="pic-open" href={page.picture!.src} data-picture data-w={page.picture!.width} data-h={page.picture!.height}>See it full screen</a></figcaption></figure>
+          )}
+          {id === 'snow' && (
+            <figure><img src="/img/worlds/enceladus-whole.webp" width="1100" height="1100" alt="Enceladus as a whole ball, brilliant white, cratered at the top and crossed near the bottom by long blue cracks." loading="lazy" /><figcaption><b data-k="photograph">A photograph, stitched together from many, with the colours changed.</b> The whole moon from NASA’s Cassini spacecraft on 14 July 2005. Ultraviolet and infrared light were added, which turns the cracks near the south pole blue. To the eye it is almost pure white. Credit: <a href="https://science.nasa.gov/photojournal/zooming-in-on-enceladus-mosaic/" rel="noopener">NASA/JPL/Space Science Institute</a>. <a class="pic-open" href="/img/open/enceladus.webp" data-picture data-w="2560" data-h="1969">See it full screen</a></figcaption></figure>
+          )}
+          {id === 'cracks' && (
+            <figure><img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" /><figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption></figure>
+          )}
+          {id === 'sea' && (
+            <figure data-wobble>
+              <svg viewBox="0 0 640 296" role="img" aria-label="Two cuts through Enceladus, one with the ice frozen to the rock, which hardly rocks, and one with the ice floating on a sea, which rocks much more">
+                {[{ x: 160, amp: 1.6, sea: false, says: 'Frozen to the rock' }, { x: 480, amp: 9, sea: true, says: 'Floating on a sea' }].map((m) => <g transform={`translate(${m.x} 130)`}>
+                  <g data-amp={m.amp} transform={`rotate(${m.amp})`}><circle class="w-ice" r="96" /><path class="w-mark" d="M0 -104V-84" /></g>
+                  {m.sea && <circle class="w-sea" r="86" />}
+                  <circle class="w-rock" r="69" />
+                  <path class="w-still" d="M0 -110V-122" /><text x="0" y="146" text-anchor="middle">{m.says}</text>
+                </g>)}
+              </svg>
+              <figcaption><b data-k="diagram">A diagram.</b> Two cuts through the moon, as it would rock with no sea and with one. What Cassini measured fits only the second. The rocking is drawn far larger than it is. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+            </figure>
+          )}
+        </div>
+      </div>
+    ))}
+  </div>
+  <p class="own-note"><b data-k="diagram">The long drawing is a diagram.</b> It shows the way down over the south pole and is not to one scale: a zigzag marks each place where the scale changes. The thickness of the ice is not known well. <span class="cap-credit">Drawn by Heliocodex.</span></p>
+</section>
+<section class="own own-taste"><Words c={taste} />  <GoOn world="enceladus" name="Enceladus" lesson="ocean-moons" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}
+<script is:inline src="/own-way.js" defer></script>

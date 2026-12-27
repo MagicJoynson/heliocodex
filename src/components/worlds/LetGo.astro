@@ -1,0 +1,40 @@
+---
+// Jupiter's winds, seen by drawing a line from north to south across its clouds and letting it go. The moving part is public/let-go.js.
+// The speeds are the black line in the right half of figure 3 of Schmider and others 2024, one for every half degree from 60 degrees
+// south to 60 degrees north, in metres a second, east first. Read off the graph, good to about 2 m/s. Latitudes in the figure and in the map
+// are both measured from the planet's centre: the Great Red Spot lies at 20 degrees south in each.
+import winds from '../../data/jupiter-winds.json';
+import css from '../../styles/let-go.css?inline';
+import { goneIn, lineAfter } from '../../lib/jupiter-winds';
+const START = 215, SHOWN = 8;
+const labels = [[21, 'Up to 485 km/h'], [-6, 'Up to 500 km/h'], [-17.5, 'Up to 215 km/h']] as const;
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat let" id="winds" data-p="0.17">
+  <div class="copy">
+    <h2>Draw a line and let it go</h2>
+    <p>Jupiter’s stripes are winds, and seen against the planet’s own turning, neighbours blow in opposite directions. A straight line drawn down the planet does not stay straight for long.</p>
+  </div>
+  <figure data-winds={winds.join(' ')} data-start={START}>
+    <div class="let-map">
+      <picture>
+        <source media="(max-width: 47.5em) and (orientation: portrait)" srcset="/img/worlds/jupiter-belts-phone.webp" width="1125" height="900" />
+        <img src="/img/worlds/jupiter-belts.webp" width="2700" height="900" alt="A flat map of Jupiter’s clouds in stripes of white, cream and rust, with the Great Red Spot south of the middle. A line that began straight has been pulled into long points by the winds." loading="lazy" />
+      </picture>
+      <svg viewBox="0 0 360 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="let-was" d={lineAfter(winds, 0, START)} />
+        <path class="let-under" d={lineAfter(winds, SHOWN, START)} />
+        <path class="let-line" d={lineAfter(winds, SHOWN, START)} />
+      </svg>
+      {labels.map(([lat, says]) => <span class="let-wind" style={`top:${((60 - lat) / 1.2).toFixed(1)}%`}>{lat === -17.5 ? '← ' : ''}{says}{lat === -17.5 ? '' : ' →'}</span>)}
+    </div>
+    <div class="let-foot">
+      <p class="let-day" aria-live="off"><b>{SHOWN}</b> days</p>
+      <p class="let-says">After {SHOWN} days the fastest wind, just south of the equator, has carried its piece of the line {goneIn(winds, SHOWN)} km, more than a fifth of the way round.</p>
+    </div>
+    <figcaption><b data-k="model">A drawing on a real map.</b> The clouds are a still map, made mostly from Cassini’s pictures. Only the line moves, at speeds measured by following clouds in Hubble’s pictures of 2018. They are measured against Jupiter’s own turning, once in just under ten hours, and change little from year to year. Real storms steer round one another; our line does not. Credit: map by <a href="https://www.solarsystemscope.com/textures/" rel="noopener">Solar System Scope</a>, CC BY 4.0. Speeds read from figure 3 of <a href="https://arxiv.org/abs/2312.16888" rel="noopener">Schmider and others, 2024</a>, CC BY 4.0.</figcaption>
+  </figure>
+  <GoOn world="jupiter" name="Jupiter" lesson="three-kinds-of-planet" pad />
+</section>
+<script is:inline src="/let-go.js" defer></script>

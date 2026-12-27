@@ -305,8 +305,8 @@ const ways: { name: string; text: string; href: string }[] = [
   .worlds li { flex: none; }
   .worlds a { display: grid; justify-items: center; gap: 10px; text-decoration: none; color: var(--ink-faint); }
   .worlds img { display: block; height: calc(var(--j) * var(--h)); width: calc(var(--j) * var(--w)); max-width: none; }
-  .worlds span { font: 400 .9375rem/1 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; position: absolute; top: calc(50% + var(--j) * .62); }
-  .worlds li { position: relative; display: grid; justify-items: center; min-width: 4.6rem; }
+  .worlds span { font: 400 min(.9375rem, 24px)/1 'IBM Plex Mono', 'Plex Fallback', monospace; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; position: absolute; top: calc(50% + var(--j) * .62); }
+  .worlds li { position: relative; display: grid; justify-items: center; min-width: min(4.6rem, 96px); }
   .worlds a:hover span, .worlds a:focus-visible span { color: var(--accent); }
   /* the small planets are drawn at their true relative size: what can be pressed is never under 24 px */
   .worlds a { min-width: 24px; min-height: 24px; align-content: center; justify-content: center; }

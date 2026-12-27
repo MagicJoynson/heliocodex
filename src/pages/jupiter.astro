@@ -2,7 +2,9 @@
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import LetGo from '../components/worlds/LetGo.astro';
 import FallPicture from '../components/FallPicture.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
@@ -41,6 +43,8 @@ const rows: [string, string][] = [
   <PlanetSheet world="jupiter" name="Jupiter" />
 
   <PlanetPhoto world="jupiter" />
+
+  <LetGo />
 
   <section class="beat" data-p="0.17">
     <div class="copy">
@@ -82,6 +86,8 @@ const rows: [string, string][] = [
     </figure>
   </section>
 
+  <PlanetMoons world="jupiter" />
+
   <section class="beat last sky" data-p="1">
     <div class="copy">
       <h2>More numbers</h2>
@@ -102,7 +108,7 @@ const rows: [string, string][] = [
   }
   /* Jupiter: a heavy slab face, with belts of colour ruled above every heading */
   body { font-weight: 400; }
-  h1 { font-size: clamp(4rem, 15.5vw, 11rem); letter-spacing: -.01em; line-height: .95; margin-bottom: .14em; }
+  h1 { font-size: clamp(min(4rem, 16.4vw), 15.5vw, 11rem); letter-spacing: -.01em; line-height: .95; margin-bottom: .14em; }
   @media (min-width: 61.3125em), (min-width: 47.5625em) and (min-aspect-ratio: 10/11) { h1 { font-size: clamp(4rem, 8vw, 7.2rem); } }
   h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.12; }
   h1, h2 { text-shadow: 0 0 2px rgba(10,5,2,.95), 0 0 5px rgba(10,5,2,.9), 0 1px 10px rgba(10,5,2,.85); }

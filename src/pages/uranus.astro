@@ -2,7 +2,9 @@
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import PoleDay from '../components/worlds/PoleDay.astro';
 import FallPicture from '../components/FallPicture.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
@@ -45,13 +47,7 @@ const rows: [string, string][] = [
 
   <PlanetPhoto world="uranus" />
 
-  <section class="beat" data-p="0.17">
-    <div class="copy">
-      <h2>Knocked over</h2>
-      <p>Most planets spin more or less upright. Uranus is tipped over by 98°, so it rolls along its orbit like a ball, and for part of each year one pole points almost straight at the Sun.</p>
-      <p>A year here lasts 84 of ours. Each pole gets about 42 years of daylight and then 42 years of night. The usual explanation is that something the size of the Earth or bigger hit it while the planets were still forming.</p>
-    </div>
-  </section>
+  <PoleDay />
 
   <section class="beat wide" data-p="0.4">
     <div class="copy">
@@ -79,7 +75,7 @@ const rows: [string, string][] = [
     </div>
     <figure class="plate" data-inset>
       <img src="/img/uranus/voyager-1986.jpg" width="1000" height="1000" alt="Uranus as a plain, pale blue-green sphere against black space, with almost no visible markings." loading="lazy" />
-      <figcaption><b data-k="photograph">A photograph.</b> Uranus in roughly true colour, as Voyager 2 saw it in January 1986. Image: NASA/JPL-Caltech.</figcaption>
+      <figcaption><b data-k="photograph">A photograph.</b> Uranus as Voyager 2 saw it in January 1986, close to its true colour (<a href="https://doi.org/10.1093/mnras/stad3761" rel="noopener">Irwin and others, 2024</a>). Credit: <a href="https://science.nasa.gov/photojournal/uranus-as-seen-by-nasas-voyager-2/" rel="noopener">NASA/JPL-Caltech</a>.</figcaption>
     </figure>
   </section>
 
@@ -93,6 +89,8 @@ const rows: [string, string][] = [
       <figcaption><b data-k="photograph">A photograph.</b> A crescent Uranus, seen by Voyager 2 as it left. Image: NASA/JPL.</figcaption>
     </figure>
   </section>
+
+  <PlanetMoons world="uranus" />
 
   <section class="beat last haze" data-p="1">
     <div class="copy">
@@ -122,7 +120,7 @@ const rows: [string, string][] = [
   body { font-size: clamp(1.18rem, 1.08rem + .4vw, 1.4rem); }
   .beat { justify-items: end; }
   .copy { max-width: 31rem; }
-  h1 { font-size: clamp(4.4rem, 17vw, 12.5rem); font-weight: 400; letter-spacing: -.01em; line-height: .9; margin-bottom: .14em; font-style: italic; }
+  h1 { font-size: clamp(min(4.4rem, 18vw), 17vw, 12.5rem); font-weight: 400; letter-spacing: -.01em; line-height: .9; margin-bottom: .14em; font-style: italic; }
   h2 { font-size: clamp(2.2rem, 4.4vw, 3.2rem); font-weight: 400; font-style: italic; line-height: 1.05; position: relative; padding-bottom: .35em; margin-bottom: .45em; }
   /* the axis: 97.8° from upright, so 7.8° past horizontal */
   h2::after { content: ''; position: absolute; left: -.2em; bottom: 0; width: 4.6em; height: 1px; background: linear-gradient(90deg, rgba(200,242,236,.75), rgba(200,242,236,0)); transform: rotate(-7.8deg); transform-origin: left center; }

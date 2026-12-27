@@ -1,0 +1,53 @@
+/* The drawing of another world's sky (src/components/TheirSky.astro). */
+.tsky { grid-column: 1 / -1; margin: 0 0 clamp(1.4rem, 2.4vw, 2.2rem); }
+/* one degree of sky, in pixels: every disc is drawn with it */
+.tsky .ts-sky { --deg: min(var(--w) * 1vw, var(--w) * 22px); position: relative; margin-inline: calc(50% - 50vw); padding: clamp(1.6rem, 4vw, 4rem) calc(50vw - 50%); display: flex; align-items: center; justify-content: space-between; gap: 2rem 4vw; background: linear-gradient(#050609, #120a09 70%, #22100b); print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.tsky .ts-suns, .tsky .ts-moons { display: flex; flex-wrap: wrap; align-items: flex-end; gap: clamp(1rem, 2.4vw, 3rem); }
+.tsky .ts-one { display: flex; flex-direction: column; align-items: center; gap: .7rem; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--ink); white-space: nowrap; }
+.tsky .ts-suns:only-child { margin-inline: auto; gap: clamp(2rem, 6vw, 7rem); }
+.tsky .ours { color: #b9bfcc; }
+.tsky i { display: block; flex: none; width: calc(var(--d) * var(--deg)); height: calc(var(--d) * var(--deg)); border-radius: 50%; box-sizing: border-box; }
+.tsky .ts-star { background: radial-gradient(circle, #ff9a52 0, #f97f3a 55%, #d95a22 86%, #b5431a); box-shadow: 0 0 calc(var(--d) * var(--deg) * .22) rgba(240, 100, 40, .45); }
+.tsky .orange .ts-star { background: radial-gradient(circle, #ffd9a0 0, #ffbd72 55%, #f39a48 86%, #d97f33); box-shadow: 0 0 calc(var(--d) * var(--deg) * .22) rgba(250, 160, 80, .45); }
+.tsky .white .ts-star { background: radial-gradient(circle, #fffaea 50%, #ffe9b8); box-shadow: 0 0 calc(var(--d) * var(--deg) * .22) rgba(255, 226, 170, .45); }
+.tsky .ts-sun { background: radial-gradient(circle, #fffdf4 50%, #ffefc4); box-shadow: 0 0 calc(var(--deg) * .16) rgba(255, 236, 190, .6); }
+.tsky .ts-p { background: #c98a68; }
+.tsky .ts-p.dark { background: #0b0909; border: 1px solid #a5694b; }
+.tsky .ts-moon { background: #c9c6bf; }
+.tsky figcaption { margin-top: .9rem; max-width: 46rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); }
+/* a star that fills a great part of the sky: its top half stands on the foot of the drawing, with our Sun at the same scale beside it */
+.tsky .vast { --deg: calc(min(62vw, 1100px) / var(--d)); padding-block: clamp(2.6rem, 5vw, 5rem) 0; overflow: hidden; }
+.tsky .vast .ts-suns { flex: 1; gap: 0; justify-content: space-between; align-items: center; }
+.tsky .vast .ts-one:first-child { height: min(31vw, 550px); position: relative; }
+.tsky .vast .ts-star { box-shadow: none; }
+.tsky .vast .ts-one:first-child::before { content: ''; position: absolute; left: 50%; top: calc(var(--d) * var(--deg) / 2); width: calc(var(--d) * var(--deg) * 1.5); aspect-ratio: 1; translate: -50% -50%; background: radial-gradient(closest-side, rgba(250, 160, 80, .5) 60%, rgba(250, 160, 80, .2) 76%, transparent); pointer-events: none; }
+.tsky .vast.red .ts-one:first-child::before { background: radial-gradient(closest-side, rgba(240, 100, 40, .5) 60%, rgba(240, 100, 40, .2) 76%, transparent); }
+.tsky .vast .ts-star { position: relative; }
+.tsky .vast .ts-star + span { position: absolute; top: 45%; color: #1d0c04; }
+.tsky .vast .ts-suns .ours { min-width: 4rem; }
+/* the caption and the words stand side by side under the drawing */
+@media (min-width: 62.5em) {
+  .row.has-sky { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 4rem; }
+  .row.has-sky > .hang { grid-column: 1 / -1; }
+  .reading .rec .row.has-sky > .prose { columns: auto !important; }
+  .tsky { display: contents; }
+  .tsky .ts-sky { grid-column: 1 / -1; }
+  .tsky figcaption { margin-top: .3rem; }
+}
+@media (max-width: 47.5em) {
+  .tsky .ts-sky { --deg: calc(var(--n) * 1vw); flex-direction: column; align-items: stretch; padding-block: 1.8rem; }
+  .tsky .vast { --deg: calc(74vw / var(--d)); padding: 2rem 0 0 var(--gut, 16px); }
+  .tsky .vast .ts-one:first-child { height: 37vw; }
+  .tsky .ts-suns { justify-content: center; gap: 2.4rem; }
+  .tsky .vast .ts-suns { gap: 0; flex-direction: row-reverse; }
+  .tsky .ts-moons { justify-content: space-between; gap: .3rem; }
+  .tsky .few { justify-content: center; gap: 2.4rem; }
+}
+/* paper leaves out every background, so there the discs are outlines */
+@media print {
+  .tsky .ts-sky { --deg: calc(var(--w) * 1.5mm); margin-inline: 0; padding: 4mm 0; }
+  .tsky i { border: 1px solid #555 !important; }
+  .tsky .vast { --deg: calc(110mm / var(--d)); }
+  .tsky .vast .ts-one:first-child { height: 55mm; }
+  .tsky i.dark { border-style: dashed !important; }
+}

@@ -1,6 +1,6 @@
 import { figcap } from '../figcap';
 import { PLEIADES_PC, PLEIADES_LY } from './pleiades';
-import { sheet, head, type Cell } from '../record';
+import { shortSheet, head, type Cell } from '../record';
 import { barHtml } from '../object-bar';
 import { SUN_WIDTH_KM, SUN_RADIUS_KM } from '../sun';
 import SIZES from '../../data/star-sizes.json';
@@ -314,14 +314,14 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
     // the atlas draws every star the eye can see, and every one within 20 light years (6.13 parsecs)
     opens ? '' : top.bar,
     byEye ? '<p class="rec-now" data-now-top></p>' : '',
-    `<section class="rec-top" id="data">
+    `<section class="rec-top short${opens ? ' on-photo' : ''}" id="data">
       ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
-      <div>${sheet(cells)}</div>
+      <div>${shortSheet(cells)}</div>
     </section>`,
     '<!--rail-->',
     // where a picture takes the top of the page, the drawing of the star beside the Sun comes here instead
     photoLead && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
-    story ? row('Its story', `<span id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${opens ? photoFace : ''}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
+    story ? row('Its story', `<span class="at-story" id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${opens ? photoFace : ''}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
     row('About these numbers', `<p>${lyText} light years means the light you see from ${it} tonight set off about ${lyText} years ago. Everything we know about it is that much out of date.${doubt ? ` ${doubt}` : ''}</p>
       <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.</p>
       ${measuredT ? `<p>The temperature is a published measurement, not worked out from colour: see <a href="${measuredT.url}" rel="noopener">${esc(measuredT.by)}</a>.</p>` : byType ? `<p>The temperature is read from its spectral type, ${spect}, with a standard table of how hot stars of each type are. It is a guide and could be out by a tenth or so.${reddened ? ` Its colour alone would suggest only about ${nf(Number(kelvin.toPrecision(2)))} K, because dust between us and the star reddens its light.` : ''}</p>` : hasColour ? `<p>The temperature is worked out from its colour, so it is a guide and not a measurement. ${star.bv < -0.05 ? 'For stars this blue, colour is a poor thermometer, and the true figure can be far higher.' : 'It could be out by a few hundred degrees.'} Hotter stars are bluer and cooler stars are redder, the same way a poker in a fire goes from red to white.</p>` : ''}

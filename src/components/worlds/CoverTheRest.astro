@@ -1,0 +1,35 @@
+---
+// A sunspot by itself. The moving part is public/cover-the-rest.js.
+// The photograph is the first sunspot taken by NSF's Inouye Solar Telescope, 28 January 2020, at 530 nm: 1,971 px across for about 16,000 km.
+// sunspot-2020-own-light.webp is our own work on its dark middle. By Planck's law at 530 nm, gas at 4,400 K gives 0.23 of the light of gas at
+// 5,772 K. The middle's average is set to that, shown at 4.6 times an exposure in which the surface is at four fifths of full white, and each
+// point is given the colour of a hot body of its brightness, taking sunlight as white. HOLE is the outline of the dark middle in the photograph.
+import css from '../../styles/cover-the-rest.css?inline';
+const HOLE = 'M1295 958L1294 981L1291 1004L1287 1027L1284 1050L1277 1073L1268 1096L1257 1117L1243 1137L1225 1153L1205 1167L1184 1178L1162 1188L1141 1196L1119 1204L1097 1210L1075 1214L1052 1218L1029 1220L1006 1221L983 1218L961 1212L940 1203L920 1191L903 1177L886 1162L870 1148L855 1132L841 1115L828 1099L816 1081L805 1063L793 1044L783 1024L775 1003L766 981L759 958L754 934L748 908L745 881L745 854L744 824L745 794L752 764L764 735L781 709L806 692L834 679L863 670L894 667L923 666L951 663L978 665L1004 668L1029 671L1054 676L1078 683L1101 689L1124 697L1146 707L1168 717L1190 728L1211 741L1230 757L1248 774L1262 795L1273 817L1281 840L1287 864L1291 888L1294 911L1295 934Z';
+const [MX, MY] = [1029, 957];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat spot" id="spot" data-p="0.17" data-spot>
+  <div class="copy">
+    <h2>Black, until you cover the rest</h2>
+    <p>A sunspot looks like a hole burnt in the Sun. But the dark middle of this one is hotter than 4,100 °C, and gives out nearly a quarter as much light as the surface round it. It looks black only because the rest is so bright.</p>
+    <p class="spot-says">Cover the rest, let your eye get used to the dark, and the spot is a warm white. Most of the stars in our galaxy are cooler than this.</p>
+    <p class="spot-care">Never look at the Sun itself, with a cover or without one. This works only in a picture.</p>
+  </div>
+  <figure>
+    <div class="spot-sun">
+      <picture><source media="(max-width: 47.5em)" srcset="/img/sun/sunspot-2020-phone.webp" /><img src="/img/sun/sunspot-2020.webp" width="1971" height="1971" loading="lazy" alt="A sunspot close up: a ragged black middle, dark threads streaming out from it on every side, and bright orange cells packed round it." /></picture>
+      <img class="spot-own" src="/img/sun/sunspot-2020-own-light.webp" width="720" height="720" loading="lazy" alt="" style="left:33.38%;top:29.73%;width:37.65%" />
+      <svg viewBox="0 0 1971 1971" aria-hidden="true">
+        <mask id="spot-hole"><rect x="-10" y="-10" width="1991" height="1991" fill="#fff" /><path d={HOLE} data-mid={`${MX} ${MY}`} fill="#000" /></mask>
+        <rect class="spot-cover" x="-10" y="-10" width="1991" height="1991" mask="url(#spot-hole)" />
+        <filter id="spot-soft" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="46" /></filter>
+        <path class="spot-glow" d={HOLE} fill="none" stroke="#ffdcae" stroke-width="70" filter="url(#spot-soft)" />
+      </svg>
+    </div>
+    <figcaption><b data-k="photograph">A photograph, then our own work on it.</b> The picture is about 16,000 km from side to side, wide enough for the Earth. It was taken in green light on 28 January 2020 and released in orange. When the cover closes, the middle is redrawn at the brightness and colour of gas at 4,400 K, 4,100 °C. How bright it ends up on your screen, and the glow at its edge, are ours. Credit: <a href="https://noirlab.edu/public/images/NSO-DKIST-first-sunspot/" rel="noopener">NSO/AURA/NSF</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>, changed by us. The temperature is <a href="https://nso.edu/press-release/inouye-solar-telescope-releases-first-image-of-a-sunspot/" rel="noopener">the observatory’s</a>.</figcaption>
+  </figure>
+  <GoOn world="sun" name="the Sun" lesson="the-active-sun" />
+</section>
+<script is:inline src="/cover-the-rest.js" defer></script>

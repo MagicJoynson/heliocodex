@@ -3,7 +3,9 @@ import { figcap } from '../lib/figcap';
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
+import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
+import Sunset from '../components/worlds/Sunset.astro';
 import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/young-serif';
@@ -55,17 +57,11 @@ const rows: [string, string][] = [
       <section class="beat" data-p="0.4">
         <div class="copy">
           <h2>Going down is the hard part</h2>
-          <p>Mars has an atmosphere, but only just. At the surface the pressure is about 0.6 per cent of Earth’s. That is too much air to ignore and far too little to land on parachutes alone, which is why most missions to the surface have failed or nearly did.</p>
+          <p>Mars has an atmosphere, but only just. It is 95 per cent carbon dioxide, and at the surface the pressure is about 0.6 per cent of Earth’s, so a fast Martian wind pushes on you about as hard as a breeze at home. That is too much air to ignore and far too little to land on parachutes alone, which is why most missions to the surface have failed or nearly did.</p>
         </div>
       </section>
 
-      <section class="beat ground" data-p="0.7">
-        <div class="copy">
-          <h2>The sky is the wrong colour</h2>
-          <p>Fine dust hangs in the air all year, and it turns the daytime sky a pale butterscotch. Near the Sun it goes the other way: the dust scatters light so that sunsets are blue.</p>
-          <p>The Sun is two-thirds the width it is from Earth. The air is 95 per cent carbon dioxide and so thin that a fast Martian wind pushes on you about as hard as a breeze at home.</p>
-        </div>
-      </section>
+      <Sunset />
 
       <section class="beat wide ground" data-p="0.86">
         <div class="copy">
@@ -110,6 +106,8 @@ const rows: [string, string][] = [
         </div>
       </section>
 
+      <PlanetMoons world="mars" />
+
       <section class="beat last ground" data-p="1">
         <div class="copy">
           <h2>More numbers</h2>
@@ -133,7 +131,7 @@ const rows: [string, string][] = [
         --shade: linear-gradient(90deg, rgba(14,7,5,.72) 0%, rgba(14,7,5,.4) 38%, rgba(14,7,5,0) 66%);
         --tshadow: 0 1px 14px rgba(10,5,4,.6);
       }
-      h1 { font-size: clamp(4.5rem, 17vw, 12rem); margin-bottom: .12em; letter-spacing: -.01em; }
+      h1 { font-size: clamp(min(4.5rem, 18.4vw), 17vw, 12rem); margin-bottom: .12em; letter-spacing: -.01em; }
       h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.01em; }
       .lead { font-size: 1.28em; line-height: 1.45; max-width: 22em; }
       .ground .copy p, .ground h2 { text-shadow: 0 1px 2px rgba(20,8,4,.55), 0 2px 24px rgba(20,8,4,.7); }

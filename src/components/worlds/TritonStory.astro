@@ -1,0 +1,93 @@
+---
+// Triton's page, laid out for what is most surprising about it: it goes round backwards, because it was caught. The words are in src/data/world-pages.ts.
+// The drawing stands still without script; public/own-way.js moves the moons.
+import css from '../../styles/own-way.css?inline';
+import type { WorldPage } from '../../data/world-pages';
+import { partsOf } from '../../lib/world-parts';
+import { body } from '../../data/bodies/index';
+import Words from './Words.astro';
+interface Props { page: WorldPage }
+const { page } = Astro.props;
+const { part, plain } = partsOf(page);
+const path = part('path'), fall = part('fall'), streaks = part('streaks'), once = part('once');
+// to scale, seen from above Neptune's north pole: a circle tilted by i looks cos(i) as wide one way
+const orbit = (id: string) => body(id)!.orbit as { aKm: number; iDeg: number; periodDays: number };
+const K = 320 / orbit('triton').aKm, CX = 360, CY = 330;
+const moons = [{ id: 'triton', name: 'Triton', from: 215 }, { id: 'proteus', name: 'Proteus', from: 60 }, { id: 'larissa', name: 'Larissa', from: 200 }].map((m) => {
+  const o = orbit(m.id), rx = o.aKm * K, ry = rx * Math.abs(Math.cos(o.iDeg * Math.PI / 180)), a = m.from * Math.PI / 180;
+  return { ...m, rx, ry, days: o.periodDays, way: o.iDeg > 90 ? -1 : 1, x: CX + rx * Math.cos(a), y: CY - ry * Math.sin(a) };
+});
+const [triton, proteus] = moons;
+const neptune = body('neptune')!.meanRadiusKm! * K;
+// an arrow lying along a path, from one angle to another
+const arrow = (m: { rx: number; ry: number }, from: number, to: number, size: number) => {
+  const at = (d: number, grow = 0) => { const a = d * Math.PI / 180; return [CX + (m.rx + grow) * Math.cos(a), CY - (m.ry + grow) * Math.sin(a)].map((n) => n.toFixed(1)).join(' '); };
+  const back = to + (from - to) * (size / (Math.abs(from - to) * m.rx * Math.PI / 180));
+  return { line: `M${at(from)}A${m.rx.toFixed(1)} ${m.ry.toFixed(1)} 0 0 ${to > from ? 0 : 1} ${at(to)}`, head: `M${at(back, size * .6)}L${at(to)}L${at(back, -size * .6)}` };
+};
+const theirs = arrow(proteus, 95, 150, 13), his = arrow(triton, 150, 112, 20);
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="own own-side own-streaks pic-first" id="story">
+  <figure>
+    <div class="mark-pic">
+      <img src="/img/worlds/triton-streaks.webp" width="800" height="795" alt="Bright, mottled ice with dozens of short dark streaks across it, all slanting down to the right, and smooth darker ground beyond its edge." loading="lazy" />
+      <svg viewBox="0 0 800 795" aria-hidden="true" focusable="false">
+        {[[367, 598], [283, 652], [335, 312]].map(([x, y]) => <circle class="m-ring" cx={x} cy={y} r="17" />)}
+        <path class="m-wind" d="M560 90L668 198M628 192L668 198L662 158" />
+        <text x="548" y="72" text-anchor="middle">The wind</text>
+      </svg>
+    </div>
+    <figcaption><b data-k="photograph">A photograph, with our marks.</b> Triton’s southern ice from NASA’s Voyager 2 on 25 August 1989. Three of the spots where streaks begin are ringed, and the arrow shows the way the wind blew. Credit: <a href="https://science.nasa.gov/photojournal/triton-south-polar-terrain/" rel="noopener">NASA/JPL</a>. <a class="pic-open" href="/img/worlds/triton-streaks.webp" data-picture data-w="800" data-h="795">See it full screen</a></figcaption>
+  </figure>
+  <Words c={streaks} />
+</section>
+
+<section class="own own-side own-path">
+  <figure data-circles data-second=".3333" data-start="Set them going">
+    <svg viewBox="0 0 720 660" role="img" aria-label="Neptune from above its north pole, with the paths of two inner moons going anticlockwise and the much wider path of Triton going clockwise">
+      {moons.map((m) => <ellipse class:list={['t-path', { me: m.id === 'triton' }]} cx={CX} cy={CY} rx={m.rx} ry={m.ry} />)}
+      <circle class="t-neptune" cx={CX} cy={CY} r={neptune} />
+      <path class="t-arrow" d={theirs.line} /><path class="t-arrow" d={theirs.head} />
+      <path class="t-arrow me" d={his.line} /><path class="t-arrow me" d={his.head} />
+      <text x={CX} y={CY + 142} text-anchor="middle">The inner moons</text>
+      <text x={CX} y={CY + neptune + 24} text-anchor="middle">Neptune</text>
+      {moons.map((m) => <g class:list={['t-moon', { me: m.id === 'triton' }]} data-rx={m.rx.toFixed(2)} data-ry={m.ry.toFixed(2)} data-days={m.days} data-way={m.way} data-from={m.from} data-name={m.name} transform={`translate(${m.x.toFixed(1)} ${m.y.toFixed(1)})`}><circle r={m.id === 'triton' ? 11 : 6} />{m.id === 'triton' && <text x="20" y="7">Triton</text>}</g>)}
+    </svg>
+    <figcaption><b data-k="diagram">A diagram.</b> The paths and Neptune are to scale, seen from above Neptune’s north pole. Triton’s path is almost a perfect circle. It looks a little oval because it is tilted, as a plate does when it is not seen square on. The moons are drawn far too large. <span class="cap-credit">Drawn by Heliocodex from JPL’s figures.</span></figcaption>
+  </figure>
+  <Words c={path} />
+</section>
+
+<section class="own own-fall">
+  <Words c={{ ...fall, from: undefined }} />
+  <ol>
+    <li>
+      <svg viewBox="0 0 340 150" aria-hidden="true"><path class="f-way" d="M0 118Q170 60 340 92" /><circle class="f-triton" cx="150" cy="82" r="15" /><circle class="f-other" cx="188" cy="60" r="9" /></svg>
+      <b>{fall.dates![0][0]}</b><span>{fall.dates![0][1]}</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 340 150" aria-hidden="true"><circle class="t-neptune" cx="250" cy="75" r="34" /><path class="f-path" d="M75.4 0A190 190 0 0 0 75.4 150" /><circle class="f-triton" cx="60" cy="75" r="15" /></svg>
+      <b>{fall.dates![1][0]}</b><span>{fall.dates![1][1]}</span>
+    </li>
+    <li>
+      <svg viewBox="0 0 340 150" aria-hidden="true"><path class="f-ring" d="M85 75A85 20 0 0 1 255 75" /><circle class="t-neptune" cx="170" cy="75" r="50" /><path class="f-ring" d="M85 75A85 20 0 0 0 255 75" /></svg>
+      <b>{fall.dates![2][0]}</b><span>{fall.dates![2][1]}</span>
+    </li>
+  </ol>
+  <p class="own-note"><b data-k="diagram">Three sketches.</b> They are not to scale, and nobody knows what such a ring would look like. <span class="cap-credit">Drawn by Heliocodex.</span></p>
+  <p class="own-from">{fall.from!.map((s, i) => <>{i > 0 && ' '}<a href={s.url} rel="noopener">{s.label}</a></>)}</p>
+</section>
+
+<section class="own own-side own-near pic-first">
+  <Words c={once} />
+  <figure>
+    <img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
+    <figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
+  </figure>
+  <GoOn world="triton" name="Triton" lesson="what-a-moon-is" />
+</section>
+
+{plain.map((c) => <section class="row"><div class="hang"><h2>{c.title}</h2></div><div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div></section>)}
+<script is:inline src="/own-way.js" defer></script>

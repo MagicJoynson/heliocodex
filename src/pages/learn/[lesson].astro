@@ -277,6 +277,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   .opener { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: center; margin: 0 0 clamp(40px, 6vw, 72px); }
   .opener.no-pic { grid-template-columns: minmax(0, 46rem); }
   .opener h1 { font: 300 clamp(2.3rem, 5vw, 4rem)/1.04 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1.1rem; text-wrap: balance; }
+  @media (max-width: 19em) { .opener h1 { font-size: min(2.2rem, 13.5vw); } }
   .opener .lead { font: 300 clamp(1.1rem, 1rem + .4vw, 1.3rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
   .op-pic { margin: 0; }
   .signposts { margin: 1.2rem 0 0; max-width: 34rem; }

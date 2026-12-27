@@ -1,0 +1,28 @@
+---
+// Four photographs of one sunset on Mars, stepped through by the reader (public/sunset.js). Nothing is drawn between them.
+import css from '../../styles/sunset.css?inline';
+const SHOTS = [
+  ['The first picture', 'A small pale Sun in a blue-grey evening sky, well above a dark line of hills.'],
+  ['The second picture', 'The Sun lower, the sky darker, with a blue glow close round the Sun.'],
+  ['The third picture', 'The Sun almost touching the hills, dimmer still.'],
+  ['The last, 6 minutes 51 seconds on', 'The Sun has gone behind the hills. The sky is a dim blue-grey.'],
+];
+import GoOn from './GoOn.astro';
+---
+<style is:inline set:html={css}></style>
+<section class="beat dusk" id="sunset" data-p="0.7">
+  <figure data-dusk>
+    <div class="dusk-shots">
+      {SHOTS.map(([say, alt], i) => <img class={i ? undefined : 'on'} src={`/img/worlds/mars-sunset-${i + 1}.webp`} width="1344" height="1080" alt={alt} data-say={say} loading="lazy" decoding="async" />)}
+    </div>
+    <div class="dusk-words">
+      <div>
+        <h2>Sunset is blue here</h2>
+        <p>By day the dust in the air makes the sky a pale butterscotch. At sunset it turns the other way. The finest dust lets blue light through more easily than red, and keeps it close to the Sun, which looks only two-thirds as wide as it does from Earth.</p>
+      </div>
+      <figcaption><b data-k="photograph">Photographs.</b> Four taken by the Curiosity rover in Gale Crater on 15 April 2015, over 6 minutes 51 seconds. NASA calibrated and white-balanced them, to take out what the camera adds, and published them as an animation with few colours, which is why the sky looks grainy. We cropped them and darkened the foot for the words. Nothing is drawn in between. Credit: <a href="https://science.nasa.gov/resource/sunset-sequence-in-mars-gale-crater/" rel="noopener">NASA/JPL-Caltech/MSSS/Texas A&amp;M Univ.</a></figcaption>
+    </div>
+  </figure>
+  <GoOn world="mars" name="Mars" lesson="back-to-the-moon-and-on-to-mars" pad />
+</section>
+<script is:inline src="/sunset.js" defer></script>

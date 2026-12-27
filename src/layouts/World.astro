@@ -269,9 +269,9 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         tick.style.top = `${p * 100}%`;
         // on the first screen the planet stands clear of the words, in the gauge's place: the gauge and the shade over the scene come in as the fall begins
         document.body.classList.toggle('opening', p < 0.01);
-        // the gauge belongs to the scene, so it stands aside while the great photograph is where the gauge would be
-        const photo = document.querySelector('.pphoto')?.getBoundingClientRect();
-        document.body.classList.toggle('on-photo', !!photo && photo.top < innerHeight * .8 && photo.bottom > innerHeight * .15);
+        // the gauge belongs to the scene, so it stands aside while the great photograph, or a part with something to try, is where the gauge would be
+        const covered = [...document.querySelectorAll('.pphoto, .pmoons, .spot, .twice, .drop, .own-shadow, .dusk, .let, .tip, .poles, .hunt')].some((e) => { const r = e.getBoundingClientRect(); return r.top < innerHeight * .8 && r.bottom > innerHeight * .15; });
+        document.body.classList.toggle('on-photo', covered);
         const txt = journey.readout();
         if (txt !== last) {
           alt.textContent = txt; last = txt;
@@ -302,13 +302,15 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .nogl-pic { position: fixed; inset: 0; z-index: 0; background: #000; }
       .nogl-pic img { position: absolute; right: 4vw; top: 50%; translate: 0 -50%; width: min(62vw, 78svh); height: auto; max-height: 86svh; object-fit: contain; }
       .nogl-note { position: fixed; z-index: 4; right: 16px; bottom: 10px; margin: 0; max-width: min(24rem, calc(100vw - 32px)); font: 400 .9375rem/1.4 var(--text); color: var(--ink); text-align: right; text-shadow: 0 0 3px #000, 0 1px 8px #000; transition: opacity .3s; }
+      /* on these two the words stand on the right, so the note goes to the empty left */
+      @media (min-width: 47.5625em) { :is([data-world='venus'], [data-world='uranus']) .nogl-note { right: auto; left: 16px; text-align: left; } }
       body.no-gl #journey, body.no-gl .altitude { display: none; }
       @media (max-width: 47.5em) {
         /* on a phone the picture sits under the note and above the words; a wide one (Saturn and its rings) runs a little past the edges so the globe is not tiny */
         .nogl-pic { overflow: hidden; }
         .nogl-pic img { right: auto; left: 50%; translate: -50% 0; top: 132px; width: auto; max-width: 92vw; max-height: 42svh; }
         .nogl-pic img.wide { max-width: 140vw; }
-        .nogl-note { top: 56px; bottom: auto; left: 0; right: 0; max-width: none; padding: 8px 16px 10px; text-align: left; text-shadow: none; background: rgba(7,8,13,.9); border-bottom: 1px solid rgba(236,231,220,.14); }
+        .nogl-note { top: 56px; bottom: auto; left: 0; right: 0; max-width: none; padding: 8px 16px 10px; font-size: min(.9375rem, 4.2vw); text-align: left; text-shadow: none; background: rgba(7,8,13,.9); border-bottom: 1px solid rgba(236,231,220,.14); }
         body.no-gl-on .nogl-note { opacity: 0; }
       }
       #haze { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
@@ -425,13 +427,13 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .9375rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }
       .aside { font-size: .9375em; color: var(--ink) !important; text-shadow: 0 0 6px rgba(3,6,12,.95), 0 0 16px rgba(3,6,12,.9); }
-      .figure-caption, figcaption { font: 400 .9375rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-soft); margin-top: 8px; max-width: 46em; text-shadow: 0 1px 10px rgba(10,5,4,.8); }
+      figcaption { font: 400 .9375rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-soft); margin-top: 8px; max-width: 46em; text-shadow: 0 1px 10px rgba(10,5,4,.8); }
       .numbers { margin: 0 0 1.6em; display: grid; max-width: 29rem; }
       .numbers div { display: flex; align-items: baseline; gap: 8px; padding: .32em 0; }
       .numbers div::after { content: ''; order: 1; flex: 1; border-bottom: 1px dotted var(--ink-faint); transform: translateY(-.28em); }
       .numbers dt { order: 0; color: var(--ink-soft); }
-      .numbers dd { order: 2; margin: 0; font: 400 .95rem var(--mono); font-variant-numeric: tabular-nums; }
-      .onward { display: flex; justify-content: space-between; gap: 20px; max-width: 29rem; margin: 2.2em 0 2em; font: 400 1.15rem var(--display); }
+      .numbers dd { order: 2; margin: 0; min-width: 0; overflow-wrap: anywhere; font: 400 .95rem var(--mono); font-variant-numeric: tabular-nums; }
+      .onward { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; max-width: 29rem; margin: 2.2em 0 2em; font: 400 1.15rem var(--display); }
       .onward a { color: var(--ink); text-underline-offset: 5px; }
       .onward a:hover { color: var(--accent); }
       a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }

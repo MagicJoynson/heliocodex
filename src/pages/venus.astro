@@ -8,6 +8,7 @@ import { moonCount } from '../data/moon-counts';
 import '@fontsource/bodoni-moda/400.css';
 import '@fontsource/bodoni-moda/400-italic.css';
 import '@fontsource/ibm-plex-mono/400.css';
+import LongDrop from '../components/worlds/LongDrop.astro';
 import World from '../layouts/World.astro';
 import facts from '../data/facts.json';
 import { fmt, daysToYear, hoursToDay } from '../lib/format';
@@ -60,6 +61,8 @@ const rows: [string, string][] = [
     </div>
   </section>
 
+  <LongDrop />
+
   <section class="beat ground" data-p="0.7">
     <div class="copy">
       <h2>Down there</h2>
@@ -104,7 +107,7 @@ const rows: [string, string][] = [
   body .ruler { margin-right: 0; margin-left: 3px; }
   body .ruler::before { right: auto; left: 0; }
   body .ruler i { right: auto; left: -2px; }
-  h1 { font-size: clamp(4.4rem, 18vw, 13rem); font-weight: 400; font-style: italic; letter-spacing: -.02em; margin-bottom: .1em; }
+  h1 { font-size: clamp(min(4.4rem, 18vw), 18vw, 13rem); font-weight: 400; font-style: italic; letter-spacing: -.02em; margin-bottom: .1em; }
   h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
   .lead { font-size: 1.26em; line-height: 1.5; max-width: 21em; }
   .beat { justify-items: end; }

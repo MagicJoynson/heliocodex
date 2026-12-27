@@ -1,16 +1,16 @@
 // The main pages with the browser's own text size doubled, which is how many people make a page readable.
-// Fails when a page scrolls sideways or when two pieces of text lie on top of each other. Text inside drawings
+// Fails when a page scrolls sideways, when words run off its right edge, or when two pieces of text lie on top of each other. Text inside drawings
 // (svg, canvas) is not looked at: it is placed by its own checks.
 // Needs a server on BASE and Playwright (NODE_PATH=$(npm root -g)). Usage: node scripts/check-large-text.mjs
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4321';
-const PAGES = ['/', '/search?q=mars', '/mars', '/spacecraft/cassini-huygens', '/learn/how-stars-live-and-die', '/sky', '/saved', '/atlas', '/stars/compare', '/stars/sirius', '/deep-sky/orion-nebula', '/deep-sky/messier', '/universe', '/exoplanets/pds-70-b', '/accessibility'];
+const PAGES = ['/', '/search?q=mars', '/mars', '/spacecraft/cassini-huygens', '/jupiter', '/saturn', '/neptune', '/worlds/halley', '/worlds/titan', '/deep-sky/andromeda-galaxy', '/telescopes/hubble', '/exoplanets/au-mic-b', '/learn/how-stars-live-and-die', '/sky', '/saved', '/atlas', '/stars/compare', '/stars/sirius', '/deep-sky/orion-nebula', '/deep-sky/messier', '/universe', '/exoplanets/pds-70-b', '/accessibility'];
 const SIZES = [[1366, 768], [1920, 1080], [800, 1000], [390, 844]];
 
 const look = () => {
-  const boxes = [];
+  const boxes = [], off = [];
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   for (let n; (n = walk.nextNode());) {
     const el = n.parentElement;
@@ -28,6 +28,9 @@ const look = () => {
     }
     if (!shown) continue;
     const range = document.createRange(); range.selectNodeContents(n);
+    // a row that is made to be swept sideways may go on past the edge; nothing else may
+    const swept = el.closest('[aria-hidden="true"]') || (() => { for (let e = el; e; e = e.parentElement) if (/auto|scroll/.test(getComputedStyle(e).overflowX) && e !== document.body && e !== document.documentElement) return true; return false; })();
+    if (!swept && off.length < 4 && range.getBoundingClientRect().right > innerWidth + 2) off.push(n.nodeValue.trim().slice(0, 28));
     for (const q of range.getClientRects()) {
       // the middle of each line: tall faces reach past their line boxes without their letters touching
       const l = Math.max(q.left, clip.l), r = Math.min(q.right, clip.r), t = Math.max(q.top + q.height * 0.22, clip.t), b = Math.min(q.bottom - q.height * 0.22, clip.b);
@@ -43,7 +46,7 @@ const look = () => {
       hits.push(`"${a.text}" over "${c.text}"`); break;
     }
   }
-  return { wide: document.documentElement.scrollWidth - document.documentElement.clientWidth, hits };
+  return { wide: document.documentElement.scrollWidth - document.documentElement.clientWidth, hits, off };
 };
 
 const browser = await chromium.launch();
@@ -59,13 +62,14 @@ for (const [width, height] of SIZES) {
     const res = await page.goto(BASE + path, { waitUntil: 'load' });
     if (!res.ok()) bad.push(`${path}: ${res.status()}`);
     await page.waitForTimeout(700);
-    const { wide, hits } = await page.evaluate(look);
+    const { wide, hits, off } = await page.evaluate(look);
     if (wide > 1) bad.push(`${path} at ${width}: scrolls sideways by ${wide} px`);
     for (const h of hits) bad.push(`${path} at ${width}: ${h}`);
+    for (const o of off) bad.push(`${path} at ${width}: "${o}" runs off the edge`);
     await page.close();
   }
   await context.close();
 }
 await browser.close();
 if (bad.length) { console.error(`Text at double size:\n  ${bad.join('\n  ')}`); process.exit(1); }
-console.log(`Text at double size: no overlaps and no sideways scrolling on ${PAGES.length} pages at ${SIZES.map((s) => s[0]).join(', ')}.`);
+console.log(`Text at double size: no overlaps, nothing off the edge and no sideways scrolling on ${PAGES.length} pages at ${SIZES.map((s) => s[0]).join(', ')}.`);

@@ -23,6 +23,8 @@ export interface Craft {
   close?: Craft['picture'];
   /** A second picture, shown with the first chapter: what the craft saw. */
   also?: Craft['picture'];
+  /** What the page's opening picture shows, said before the lead, where the picture needs it. */
+  shows?: string;
   /** The words on the small picture of the craft that stands on the page's opening photograph, which the craft took (CRAFT_OPENINGS). */
   tookIt?: string;
   /** How it got there, beside its path (src/data/craft-routes.ts). */
@@ -40,7 +42,7 @@ export interface Craft {
 export const CRAFT: Craft[] = [
   {
     id: 'voyager-1',
-    checked: { what: 'The launch date, mass and light-day date', on: '24 December 2026' },
+    checked: { what: 'The launch date, mass, distance and light-day date', on: '26 December 2026' },
     name: 'Voyager 1',
     kind: 'Flyby probe, NASA',
     launched: '1977-09-05',
@@ -51,8 +53,8 @@ export const CRAFT: Craft[] = [
     cells: [
       { key: 'found', label: 'Launched', value: '5 September 1977', note: 'From Cape Canaveral, on a Titan IIIE-Centaur rocket.' },
       { key: 'mass', label: 'Mass', value: '722', unit: 'kg', note: 'At launch.' },
-      { key: 'seen', label: 'Status', value: 'Sending science data again', note: 'Science data began to arrive again on 19 December (NASA, 22 December 2026).' },
-      { key: 'distance', label: 'A milestone', value: '1 light-day', note: 'On 18 November 2026 it became the first human-made object to be one light-day from the Earth. A radio message now takes a whole day to reach it.' },
+      { key: 'seen', label: 'Status', value: 'Still sending data', note: 'For five weeks in late 2026 no science data came. It began to arrive again on 19 December (NASA, 22 December 2026).' },
+      { key: 'distance', label: 'How far away', value: 'About 26 billion', unit: 'km from Earth', note: 'On 18 November 2026 it became the first human-made object to be one light-day away, 25.9 billion km. A radio message now takes a whole day to reach it.' },
       { key: 'type', label: 'Kind', value: 'Flyby probe', note: 'It never orbited anything. It flew past each planet once.' },
     ],
     picture: {
@@ -278,7 +280,7 @@ export const CRAFT: Craft[] = [
         link: ['/worlds/titan', 'More about Titan'],
       } },
       { title: 'Water from Enceladus', paras: [
-        'The small moon Enceladus sprays jets of water ice and vapour from cracks near its south pole. They come from an ocean of liquid water below the ice. NASA calls both Enceladus and Titan ocean worlds.',
+        'The small moon Enceladus sprays jets of water ice and vapour from cracks near its south pole. They come from an ocean of liquid water below the ice. Titan was thought to hide an ocean too, but a study of Cassini’s signals in 2025 doubts it.',
       ], view: {
         src: '/img/learn/enceladus-jets-cassini.jpg', width: 1100, height: 680, flip: true,
         alt: 'The dark edge of a moon with bright jets of spray rising from it into space.',

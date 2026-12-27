@@ -75,9 +75,7 @@ export const BATCH_1: Exoplanet[] = [
         'In 2024 the Webb telescope measured its heat. The result does not fit bare rock with only a wisp of rock vapour. It points to real air, probably rich in carbon dioxide or carbon monoxide, fed by molten rock below.',
       ] },
       { title: 'If you stood there', paras: [
-        'You could not. The ground is probably molten on at least one side.',
-        'Its star would look about sixty times as wide as our Sun does from the Earth, filling a great patch of sky.',
-        'You would weigh about two and a third times what you weigh on the Earth. Both figures are worked out from measured sizes.',
+        'You could not: the ground is probably molten on at least one side. The star would look about sixty times as wide as our Sun, and you would weigh about two and a third times what you do here.',
       ] },
       { title: 'What has been seen', paras: [
         'Nobody has seen this planet. Telescopes see the star dim as it passes in front, and the total light drop a little when the planet goes behind.',

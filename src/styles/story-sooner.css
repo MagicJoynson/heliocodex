@@ -1,0 +1,41 @@
+/* A phone comes to the story of a record sooner. Written into the pages that use it. */
+.rec-say, .rec-rest, .by-foot { display: none; }
+.short .rec-sheet ~ .rec-sheet { border-top: 0; }
+@media screen and (max-width: 47.5em) {
+  /* four figures without their notes, then the story; the notes wait behind a press and the other figures come after the story */
+  .rec-top.short, .rec-top.short > div { display: contents; }
+  .short .rec-sheet { margin-top: 0; }
+  .by-foot { display: block; }
+  .short .rec-say { display: block; order: 2; }
+  .short .rec-say summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; list-style: none; font: 400 1rem/1.2 var(--r-serif); color: var(--accent); }
+  .short .rec-say summary::after { content: '+'; margin-left: .5rem; }
+  .short .rec-say[open] summary::after { content: '\2212'; }
+  .short .rec-say:not([open]) + .rec-sheet .rc { grid-column: auto; padding-block: .55rem .6rem; }
+  .short .rec-say:not([open]) + .rec-sheet .rc p, .short .rec-say:not([open]) ~ .wo-data { display: none; }
+  .short .wo-data { order: 1; }
+  .short .rec-rest { display: block; order: 190; margin: 1.6rem 0 0; }
+  .short .rec-rest + .rec-sheet { order: 191; border-top: 1px solid var(--rule); }
+  .short .rec-go { order: 192; margin-bottom: 1.4rem; }
+  /* the Tab key follows the order on the screen, not the order in the page (browsers that do not know this keep the page order) */
+  .rec:has(> .short), .world-record:has(.row[style]) { reading-flow: flex-visual; }
+/* a galaxy, a star, a spacecraft or a telescope: figures, the first part of its story, how big it is, the rest, then the other figures */
+  .rec:has(> .short) { display: flex; flex-direction: column; }
+  .rec:has(> .short):not(.world-record) > :where(section, .scale):not(.short) { order: 10; }
+  .rec:has(> .short):not(.world-record) > :is(.short + .row, .scale + .row, .row:has(.at-story)) { order: 9; }
+  .rec:has(> .short):not(.world-record) > .row:has(.at-story) { order: 8; }
+  .rec:has(> .short):not(.world-record) > .small.small.small, .rec-by { order: 195; }
+  /* where a picture opens the page, the drawing of the star beside the Sun waits until after the story */
+  .rec .short.on-photo > figure { order: 10; margin: 2.4rem 0 0; }
+  .rec .short > .rec-pic { margin-bottom: 1rem; }
+  .rec-now:has(+ .short.on-photo) { margin-bottom: 1.2rem; }
+  .rec-by { margin: 1rem 0 0; }
+  .short > div > p:not(.rec-go) { order: 3; }
+  .short .rec-contents { display: none; }
+  .world-record:has(.short) .scale { order: 11; }
+  .world-record:has(.short) .with-side { display: flex; flex-direction: column; }
+  .world-record:has(.short) .with-side > .prose { display: contents; }
+  .world-record:has(.short) .with-side > .side-pic { order: 1; margin: .4rem 0 1.4rem; }
+  .world-record:has(.short) .with-side > .prose > p:nth-of-type(n+2) { order: 2; }
+  .world-record:has(.short) .with-side > .prose > .closeup { order: 3; }
+  .world-record:has(.short) .with-side > .prose > p:nth-of-type(n+3) { order: 4; }
+}

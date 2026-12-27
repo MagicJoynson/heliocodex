@@ -35,9 +35,7 @@ export const BATCH_2: Exoplanet[] = [
         'In 2024 one was found, and in 2025 a second team confirmed it along with three more, all smaller than the Earth.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would look about eight times as wide as ours does from the Earth.',
-        'Three small neighbours circle close by, on years of a few days.',
-        'It is too hot here for water to stay liquid in the open.',
+        'A red sun, about eight times as wide as ours looks. It is too hot here for water to stay liquid in the open.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} Its star sways by about half a metre a second as the planet goes round.` ] },
     ],
@@ -68,8 +66,7 @@ export const BATCH_2: Exoplanet[] = [
         'Its star has at least two more planets, c and d, further out.',
       ] },
       { title: 'If you stood there', paras: [
-        'A deep red sun would look about five times as wide as ours does from the Earth, and most of its warmth would reach you as infrared.',
-        'If it keeps one face to its star, as planets this close usually do, that sun would hardly move. This has not been measured.',
+        'A deep red sun, nearly five times as wide as ours looks. If the planet keeps one face to it, as planets this close usually do, that sun would hardly move. Nobody has measured this.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} It was found from the sway of its star.` ] },
     ],
@@ -132,8 +129,7 @@ export const BATCH_2: Exoplanet[] = [
         'It is close to the Earth in size and gets about three quarters as much energy. With the right air, water could stay liquid on it.',
       ] },
       { title: 'If you stood there', paras: [
-        'A red sun would look between three and four times as wide as ours does from the Earth.',
-        'An inner planet, about the size of Venus, circles every nine days and would pass between you and that sun.',
+        'A red sun, nearly three times as wide as ours looks. An inner planet, about the size of the Earth, goes round every nine days and would sometimes cross in front of it as a small dark dot.',
       ] },
       { title: 'What has been seen', paras: [ `${lost} Telescopes see its star dim as it passes in front.` ] },
     ],

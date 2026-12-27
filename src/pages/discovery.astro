@@ -194,6 +194,8 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   @media (max-width: 47.5em) { .t-nest.wide { display: none; } .t-nest.narrow:not(.tiny) { display: block; } }
   /* on the smallest phones the drawing is narrower, so that the dates are not scaled below 13 px */
   @media (max-width: 23.375em) { .t-nest.narrow:not(.tiny) { display: none; } .t-nest.tiny { display: block; } }
+  /* with the letters doubled, the names must still fit beside the circles */
+  @media (max-width: 19em) { .narrow .t-name, .t-sub { font-size: .625rem; } .d-part .c-row { margin-inline: 0; padding-inline: 0; } }
   .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
   @media (max-width: 47.5em) {
     .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }
@@ -205,7 +207,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   .t-photo figcaption { margin-top: .8rem; max-width: 40rem; font: 400 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .t-photo b { margin-right: .4em; font-weight: 400; color: var(--accent); }
   @media (min-width: 75em) { .t-pair { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 0 clamp(2rem, 3.5vw, 4.5rem); } .t-nest.wide { width: 100%; } .t-photo { display: flex; flex-direction: column; margin: 0; max-width: none; } .t-photo img { flex: 1 1 0; height: 0; min-height: 0; object-fit: cover; object-position: 54% 50%; } }
-  .t-more { max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
+  .t-more { font-size: 1.0625rem; max-width: 40rem; margin: 0 0 1rem; color: var(--ink-soft); }
   .t-more a { padding-block: .35rem; }
   @media print {
     .c-row { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0 0 8mm; padding: 0; overflow: visible; }
