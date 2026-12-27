@@ -55,7 +55,7 @@ body:has(.reading) { background: #0b0b0c; }
 .prose td { padding: .55rem .9rem .55rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
 .prose td:first-child { color: var(--ink); }
 .prose th:last-child, .prose td:last-child { padding-right: 0; }
-.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 1.5em 0 1.7em; }
+.table-scroll { overflow-x: auto; margin: 1.5em 0 1.7em; }
 .table-scroll table { margin: 0; min-width: 26rem; }
 /* three columns fit a phone if they may wrap a little; a two-column table fits as it is */
 .table-scroll table:not(:has(th:nth-child(4))) { min-width: 20rem; }
@@ -97,7 +97,7 @@ body:has(.reading) { background: #0b0b0c; }
 .prose .table-scroll.stack tbody > tr > [data-label]::before { content: attr(data-label); display: block; font: 400 .8125rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
 
 /* A long equation scrolls sideways inside its own line and leaves the page still. */
-.prose .katex-display { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; margin: 1.4em 0; padding: .3em 0; }
+.prose .katex-display { overflow-x: auto; overflow-y: hidden; margin: 1.4em 0; padding: .3em 0; }
 .prose .katex-display > .katex { white-space: nowrap; }
 /* an equation too wide for its sentence on a phone (ChartFit.astro marks it) */
 .prose .long-eq { display: block; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding: .2em 0; }
@@ -173,9 +173,9 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 
 /* the closed "About this lesson" at the foot of a lesson */
 .about-lesson { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 0 0 clamp(32px, 5vw, 64px); }
-.about-lesson > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: .9rem 0; font: 300 1.2rem/1.45 var(--r-serif, 'Spectral', Georgia, serif); color: var(--ink); }
+.about-lesson > summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 48px; padding: .9rem 0; font: 300 1.2rem/1.45 var(--r-serif); color: var(--ink); }
 .about-lesson > summary::-webkit-details-marker { display: none; }
-.about-lesson > summary::after { content: '+'; font: 300 1.6rem/1 var(--r-serif, 'Spectral', Georgia, serif); color: var(--accent); }
+.about-lesson > summary::after { content: '+'; font: 300 1.6rem/1 var(--r-serif); color: var(--accent); }
 .about-lesson[open] > summary::after { content: '\2212'; }
 .about-lesson > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .about-in { padding: .4rem 0 1.6rem; }
@@ -213,8 +213,8 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
 }
 /* From here a row has room for two columns of text beside its heading. A part is short, so both columns are on screen at once. */
 @media (min-width: 106.25em) {
-  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .log-row, .pairs > *) { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
-  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .log-row, .pairs > *) > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
+  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .log-row, .pairs > *, .wo-words > *, .wo-first > *) { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 1fr); }
+  .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .log-row, .pairs > *, .wo-words > *, .wo-first > *) > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
 }
 .row > .prose p { orphans: 3; widows: 3; }
 .row > .prose :is(figure, table, .table-scroll, details, li) { break-inside: avoid; }

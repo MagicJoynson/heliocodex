@@ -95,7 +95,7 @@
 .rc-prov summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .rc-prov dl { margin: .8rem 0 .3rem; padding: 1rem 1.2rem 1.1rem; background: var(--bg-raised, #0e1018); border: 1px solid var(--rule); border-radius: 6px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem 2rem; }
 .rc-prov dl > div { display: block; padding: 0; border: 0; }
-.rec-sheet .rc-prov dt { font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint, #a8a296); }
+.rec-sheet .rc-prov dt { font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); }
 .rec-sheet .rc-prov dd { margin: .2rem 0 0; font: 400 var(--fs-cap)/1.5 var(--r-serif); color: var(--ink); }
 /* an open panel takes the whole row of the sheet, so its lines are long enough to read; the cell that holds it is set across the sheet */
 .rec-sheet { grid-auto-flow: row dense; }
@@ -104,3 +104,23 @@
 .rc-prov a { color: var(--accent); overflow-wrap: anywhere; }
 
 .rec .row[id] { scroll-margin-top: calc(var(--header-h, 4rem) + 1rem); }
+/* Pictures and drawings beside the words (worlds, galaxies, nebulae, clusters). `left` and `right` say where the picture stands; `words` has none and runs in two columns. */
+:is(.wo-draws, .wo-side, .draw-pair) figure { margin: 0; }
+.wo-draws h2 { font: 400 clamp(1.3rem, 1.1rem + .8vw, 1.6rem)/1.2 var(--r-serif); margin: 0 0 1.4rem; }
+@media screen and (min-width: 47.5625em) {
+  .wo-first, .wo-run { --wo-gap: clamp(2rem, 6vw, 7rem); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--wo-gap); border-top: 1px solid var(--rule); }
+  .wo-first { align-items: center; }
+  .wo-side { order: 20; }
+  .wo-side, .wo-draws { padding: 2rem 0 2.6rem; }
+  :is(.wo-first, .wo-words) > .row { display: block; border: 0; padding-bottom: .4rem; }
+  .wo-words { padding-bottom: 2rem; }
+  :is(.wo-first, .wo-words) .hang { margin-bottom: .8rem; }
+  .wo-run.right .wo-draws { order: 1; }
+  .wo-run:is(.left, .right) .wo-draws > :last-child { position: sticky; top: 5rem; }
+  .wo-run:is(.band, .words) { display: block; }
+  .wo-run:is(.band, .words) .wo-words { columns: 2; column-gap: var(--wo-gap); }
+  .wo-words > * { break-inside: avoid; }
+  .wo-draws figure + figure { margin-top: 2.4rem; }
+  .wo-run.band figure { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--wo-gap); }
+  .wo-run.band svg { grid-column: 1 / -1; }
+}

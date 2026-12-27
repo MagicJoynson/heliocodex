@@ -1,10 +1,9 @@
-/* Where next, on a galaxy's or nebula's page (src/components/WaysOn.astro). */
+/* Where next, on a galaxy's or nebula's page (src/components/WaysOn.astro), and its place in the sky (SkyWhere.astro). */
 .ways { border-top: 1px solid var(--rule); padding: clamp(1.8rem, 3vw, 2.8rem) 0; }
 .ways h2 { margin: 0 0 1.4rem; font: 300 clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem)/1.15 var(--r-serif); }
-.ways-in { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 6fr); gap: clamp(1.6rem, 3vw, 3rem) clamp(1.6rem, 3.6vw, 4rem); }
+.ways-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 3rem) clamp(1.6rem, 3.6vw, 4rem); }
 .ways a { color: var(--ink); text-decoration: none; }
-.ways .w-sky { grid-row: 1 / span 2; }
-.ways .w-map { display: block; position: relative; aspect-ratio: 1; max-width: 40rem; background: radial-gradient(ellipse at center, #0c0e17 0, #07080d 70%); }
+.ways .w-map { display: block; position: relative; aspect-ratio: 1; background: radial-gradient(ellipse at center, #0c0e17 0, #07080d 70%); }
 .ways .w-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ways .w-map .fd-lines { fill: none; stroke: rgba(233, 196, 138, .4); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .ways .w-map .fd-ring { fill: none; stroke: #ffb347; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
@@ -24,8 +23,12 @@
 .ways .w-note b { font-weight: 400; color: var(--ink-soft); }
 @media (max-width: 47.5em) {
   .ways-in { grid-template-columns: minmax(0, 1fr); gap: 1.6rem; }
-  .ways .w-sky { grid-row: auto; }
   .ways .w-then { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 1.1rem; }
   .ways strong { font-size: 1.25rem; }
 }
 @media print { .ways-in { break-inside: avoid; } }
+.ways.w-where { border: 0; padding: 0; }
+.pic-near { display: block; position: relative; overflow: hidden; aspect-ratio: 13 / 11; }
+.pic-near img { position: absolute; max-width: none; height: auto; }
+.wo-draws > figure > img { display: block; width: 100%; height: auto; }
+.wo-draws figcaption { margin-top: .8rem; font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); }

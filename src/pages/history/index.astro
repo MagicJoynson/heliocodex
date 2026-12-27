@@ -65,7 +65,7 @@ const list = [...EPISODES].sort((a, b) => a.year - b.year);
   .m-mark { position: absolute; left: var(--x); top: var(--y); font: 500 1.0625rem/1 var(--r-serif); color: #6b2408; white-space: nowrap; text-shadow: 0 0 3px #d8cfae, 0 0 3px #d8cfae, 0 0 5px #d8cfae; }
   .m-mark.right { transform: translate(1.7rem, -2.6rem); } .m-mark.left { transform: translate(calc(-100% - 1.4rem), -2.6rem); }
   .m-mark::after { content: ''; position: absolute; top: 1.15rem; width: 1.9rem; height: 1px; background: #6b2408; }
-  .m-mark.right::after { left: -.1rem; transform-origin: 0 0; transform: rotate(142deg); } .m-mark.left::after { right: -.1rem; transform-origin: 100% 0; transform: rotate(38deg); right: -1.6rem; }
+  .m-mark.right::after { left: -.1rem; transform-origin: 0 0; transform: rotate(142deg); } .m-mark.left::after { left: calc(100% - .1rem); transform-origin: 0 0; transform: rotate(38deg); }
   .is-page .m-pic, .is-page figcaption { max-width: 52rem; }
   @media (max-width: 47.5em) {
     .m-mark { left: var(--tx); top: var(--ty); }

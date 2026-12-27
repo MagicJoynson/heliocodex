@@ -64,8 +64,9 @@ const woff2Only = {
   AtRule: {
     'font-face': (rule) => {
       const face = rule.toString();
+      // the accented letters of the heading face (global.css takes those from Spectral) and of the figures face (no figure or unit has one),
       // the Venus display face's maths and symbol sets (its headings are plain words), and the maths faces no page uses (Fraktur, script, sans, typewriter, bold and upright italic, extra symbols); check-weight fails if a lesson starts to
-      if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|AMS|Caligraphic-Bold|Main-Bold|Main-Italic|Math-BoldItalic)/.test(face)) rule.remove();
+      if (/files\/[a-z-]+-(cyrillic|vietnamese)(-ext)?-|bodoni-moda-(math|symbols)-|fraunces-latin-ext-wght-|ibm-plex-mono-latin-ext-|KaTeX_(Fraktur|Script|SansSerif|Typewriter|AMS|Caligraphic-Bold|Main-Bold|Main-Italic|Math-BoldItalic)/.test(face)) rule.remove();
     },
   },
   Rule: (rule) => {
@@ -82,6 +83,8 @@ const woff2Only = {
     '*': (d) => {
       if (!SHORT_NAMES || d.prop === '--serif' || d.prop === '--mono' || d.parent?.name === 'font-face') return;
       d.value = d.value.replace(SERIF_LIST, 'var(--serif)').replace(MONO_LIST, 'var(--mono)');
+      // a space after a comma means nothing in a value, except inside words in quotes
+      if (!/['"]/.test(d.value)) d.value = d.value.replace(/,\s+/g, ',');
     },
     src: (d) => { d.value = d.value.replace(/,\s*url\([^)]*\.(?:woff|ttf)['"]?\)\s*format\((['"]?)(?:woff|truetype)\1\)/g, ''); },
   },
@@ -111,10 +114,24 @@ const starVersions = {
   models: version(...readdirSync('public/models').sort().map((f) => `public/models/${f}`)),
 };
 
+// Pages of one kind share one stylesheet instead of having one each, and so do the styles nearly every page needs. Sheets of
+// one kind say much the same things, so together they are about 4 KB smaller, and a second page of the kind loads no more.
+const styles = (...files) => { const names = files.map((f) => `/src/${f}`); return (id) => /type=style|\.css$/.test(id) && names.some((n) => id.includes(n)); };
+const TYPE_FACES = /@fontsource\/(spectral\/(300|400|300-italic)|ibm-plex-mono\/400)\.css$/;
+const everyPage = styles(...['ScaleRail', 'ObjectBar', 'ReaderTools', 'PrintFrom', 'SiteFooter', 'SiteNav', 'SiteSearch', 'ThreeDReturn'].map((c) => `components/${c}.astro`), ...['header', 'object-bar', 'phone-floor', 'print', 'figures'].map((c) => `styles/${c}.css`));
+const SHEETS = [
+  { name: 'site', test: (id) => everyPage(id) || TYPE_FACES.test(id) },
+  { name: 'lesson', test: styles('pages/learn/[lesson]', 'components/learn/', 'styles/lesson.css') },
+  { name: 'learn', test: styles('pages/learn/') },
+  { name: 'fronts', test: styles('pages/discovery.astro', 'pages/universe.astro', 'pages/deep-sky/index.astro', 'pages/exoplanets/index.astro', 'pages/worlds/index.astro', 'components/SolarFront.astro') },
+  { name: 'lists', test: styles('styles/long-table.css', 'pages/deep-sky/messier.astro') },
+  { name: 'papers', test: styles('components/LegalDoc.astro', 'pages/sources.astro') },
+];
+
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
   // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
-  vite: { define: { __STAR_VERSIONS__: JSON.stringify(starVersions) }, plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
+  vite: { define: { __STAR_VERSIONS__: JSON.stringify(starVersions) }, plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { rolldownOptions: { output: { codeSplitting: { groups: SHEETS } } }, assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

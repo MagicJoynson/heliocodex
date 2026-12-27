@@ -21,8 +21,8 @@
   .rec:has(> .short), .world-record:has(.row[style]) { reading-flow: flex-visual; }
 /* a galaxy, a star, a spacecraft or a telescope: figures, the first part of its story, how big it is, the rest, then the other figures */
   .rec:has(> .short) { display: flex; flex-direction: column; }
-  .rec:has(> .short):not(.world-record) > :where(section, .scale):not(.short) { order: 10; }
-  .rec:has(> .short):not(.world-record) > :is(.short + .row, .scale + .row, .row:has(.at-story)) { order: 9; }
+  .rec:has(> .short):not(.world-record) > :where(section, .scale, .ds-run):not(.short) { order: 10; }
+  .rec:has(> .short):not(.world-record) > :is(.short + :is(.row, .ds-run), .scale + :is(.row, .ds-run), .row:has(.at-story)) { order: 9; }
   .rec:has(> .short):not(.world-record) > .row:has(.at-story) { order: 8; }
   .rec:has(> .short):not(.world-record) > .small.small.small, .rec-by { order: 195; }
   /* where a picture opens the page, the drawing of the star beside the Sun waits until after the story */
@@ -36,6 +36,9 @@
   .star > .obj-bar { order: 3; margin: 0 0 .6rem; }
   .star > .rec-head .byline { order: 195; }
   .rec-by { margin: 1rem 0 0; }
+  /* the words, then the picture or the map that stands beside them on a wider screen */
+  .ds-run { display: flex; flex-direction: column-reverse; }
+  .wo-draws:has(.pic-near) { display: none; }
   .short > div > p:not(.rec-go) { order: 3; }
   .short .rec-contents { display: none; }
   .world-record:has(.short) .scale { order: 11; }

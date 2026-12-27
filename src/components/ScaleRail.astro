@@ -48,34 +48,33 @@ const cls = (p: { row: number; flip: boolean }) => [p.row < 3 ? 'up' : 'down', p
   .scale[open] > .scale-say::after { content: '\2212'; }
   .scale[open] > .scale-rule { margin-top: .6rem; }
   .scale { margin: clamp(2rem, 5vw, 3.2rem) 0; padding: 0; border-top: 1px solid rgba(236,231,220,.18); }
-  .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft, #cfc9bc); }
-  .scale-say strong { font-weight: 500; color: var(--ink, #ebe6db); }
+  .scale-say { margin: 0 0 1.3rem; max-width: 60rem; text-wrap: balance; font: 300 1.2rem/1.45 'Spectral', 'Spectral Fallback', serif; color: var(--ink-soft); }
+  .scale-say strong { font-weight: 500; color: var(--ink); }
   /* rows: three above the rule and three below; the build picks them so that nothing touches */
   .scale-rule { --h: 2.85rem; --line: calc((3 - var(--t)) * var(--h)); position: relative; height: calc((var(--b) - var(--t) + 1) * var(--h)); }
   .scale-me, .scale ol li { position: absolute; left: var(--x); margin: 0; box-sizing: border-box; display: flex; flex-direction: column; }
   .scale-me.up, .scale ol li.up { top: calc((var(--r) - var(--t)) * var(--h)); height: calc((3 - var(--r)) * var(--h)); justify-content: flex-start; }
   .scale-me.down, .scale ol li.down { top: var(--line); height: calc((var(--r) - 2) * var(--h)); justify-content: flex-end; }
-  .scale-me { transform: translateX(-1px); border-left: 2px solid var(--accent, #ffb347); z-index: 0; }
-  .scale-me span { width: max-content; padding: 0 0 0 .5rem; font: 400 .9375rem/1.2 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent, #ffb347); }
-  .scale-me.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 2px solid var(--accent, #ffb347); align-items: flex-end; }
+  .scale-me { transform: translateX(-1px); border-left: 2px solid var(--accent); z-index: 0; }
+  .scale-me span { width: max-content; padding: 0 0 0 .5rem; font: 400 .9375rem/1.2 'IBM Plex Mono', ui-monospace, monospace; color: var(--accent); }
+  .scale-me.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 2px solid var(--accent); align-items: flex-end; }
   .scale-me.flip span { padding: 0 .5rem 0 0; }
   .scale-line { position: absolute; left: 0; right: 0; top: var(--line); height: 1px; background: rgba(236,231,220,.45); }
   .scale-line i { position: absolute; left: var(--x); top: -3px; width: 1px; height: 7px; background: rgba(236,231,220,.4); }
   .scale ol { list-style: none; margin: 0; padding: 0; }
-  .scale ol li { z-index: 1; width: max-content; border-left: 1px solid rgba(236,231,220,.55); font: 400 .9375rem/1.25 'Spectral', 'Spectral Fallback', serif; color: var(--ink, #ebe6db); }
-  .scale ol li::before { content: none; }
+  .scale ol li { z-index: 1; width: max-content; border-left: 1px solid rgba(236,231,220,.55); font: 400 .9375rem/1.25 'Spectral', 'Spectral Fallback', serif; color: var(--ink); }
   /* a mark's box can reach over its neighbour's words, so only the words themselves take the press */
   .scale ol li { pointer-events: none; }
   .scale ol li a { pointer-events: auto; }
   .scale ol li.flip { transform: translateX(calc(-100% + 1px)); border-left: 0; border-right: 1px solid rgba(236,231,220,.55); text-align: right; align-items: flex-end; }
   .scale ol a { display: flex; flex-direction: column; align-items: inherit; min-height: 44px; color: inherit; text-decoration: none; }
   .scale ol a span { text-decoration: underline; text-decoration-color: rgba(233, 196, 138, .5); text-underline-offset: .18em; text-decoration-thickness: 1px; }
-  .scale ol a:hover span, .scale ol a:focus-visible span { color: var(--accent, #ffb347); text-decoration-color: var(--accent, #ffb347); }
-  .scale ol a:focus-visible { outline: 2px solid var(--accent, #ffb347); outline-offset: 2px; }
+  .scale ol a:hover span, .scale ol a:focus-visible span { color: var(--accent); text-decoration-color: var(--accent); }
+  .scale ol a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .scale ol span, .scale ol small { display: block; width: max-content; padding: 0 .5rem; }
-  .scale ol small { font: 400 .8125rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
-  .scale-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint, #a59f92); }
-  .scale-go { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink, #ebe6db); font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', serif; }
+  .scale ol small { font: 400 .8125rem/1.3 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint); }
+  .scale-key { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.5rem; margin: 1.3rem 0 .8rem; font: 400 .8125rem/1.4 'IBM Plex Mono', ui-monospace, monospace; color: var(--ink-faint); }
+  .scale-go { display: inline-flex; align-items: center; min-height: 44px; color: var(--ink); font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', serif; }
   @media (max-width: 62.5em) {
     .scale-say { font-size: 1.1rem; }
   }

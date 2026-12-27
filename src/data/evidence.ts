@@ -22,10 +22,10 @@ export const EVIDENCE: Record<string, Evidence> = {
     caption: `<b data-k="photograph">A model of the telescope.</b> Herschel found Uranus with a telescope seven feet long, like this one in the Herschel Museum of Astronomy in Bath. The mirror sits at the bottom of the tube, and he looked in at the side, near the top. Photograph by <a href="${C}HerschelTelescope.jpg">Mike Young</a>, public domain, background removed.`,
   },
   'neptune-1846': {
-    src: '/img/history/neptune-chart.webp', tall: '/img/history/neptune-chart-tall.webp', width: 1310, height: 448, tallSize: [487, 250], shape: 'chart',
+    src: '/img/history/neptune-chart-whole.webp', tall: '/img/history/neptune-chart-tall.webp', width: 1702, height: 582, tallSize: [487, 250], shape: 'chart',
     alt: 'Part of a printed star chart on yellowed paper. A small pencilled square and a small pencilled circle lie close together among the stars, joined by lines to German notes in the margin.',
     caption: `<b data-k="photograph">The chart that gave Neptune away.</b> It was new in 1846, and the planet was a point of light in the sky that was not on it. The square is where Neptune was worked out to be, the circle where it was seen: pencilled in some time after, it is thought by Johann Galle, who found it. The two printed labels are ours. The chart is Carl Bremiker’s and is out of copyright. Our picture of it is figure 6.5 of <a href="https://arxiv.org/abs/2108.06305">Davor Krajnović’s chapter of 2021</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, cropped and darkened slightly. The copy it shows is in the Library of the Leibniz Institute for Astrophysics Potsdam.`,
-    marks: [{ says: 'Worked out', wide: [41.4, 35.9], tall: [67.3, 51.5], side: 'right' }, { says: 'Seen', wide: [34.7, 38.8], tall: [49.4, 56.8], side: 'left' }],
+    marks: [{ says: 'Worked out', wide: [31.9, 50.7], tall: [67.3, 51.5], side: 'right' }, { says: 'Seen', wide: [26.7, 52.9], tall: [49.4, 56.8], side: 'left' }],
   },
 };
 

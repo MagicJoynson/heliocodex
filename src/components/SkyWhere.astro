@@ -1,0 +1,19 @@
+---
+// Where a galaxy, nebula or cluster hangs in its constellation, large; the whole map is one link to the constellation's page.
+// Its styles are in src/styles/ways-on.css, which the page writes in once.
+import type { WaysOn } from '../data/ways-on';
+import { finderAt } from '../lib/sky/con-map';
+interface Props { sky: WaysOn['sky']; name: string; constellation: string; to: string }
+const { sky, name, constellation, to } = Astro.props;
+// the finder map without its own links and caption
+const map = finderAt({ ...sky, words: sky.line, label: name.replace(/^The /, '') }, name, constellation);
+const svg = /<svg[\s\S]*?<\/svg>/.exec(map)![0];
+const names = /<ul>[\s\S]*?<\/ul>/.exec(map)![0].replace(/<\/?a[^>]*>/g, '').replace('<ul>', '<div>').replace('</ul>', '</div>').replace(/<li/g, '<i').replace(/<\/li>/g, '</i>');
+---
+<div class="ways w-where">
+  <a class="w-sky" href={to}>
+    <span class="w-map" aria-hidden="true"><Fragment set:html={svg} /><Fragment set:html={names} /></span>
+    <span class="w-say"><strong>The constellation {constellation}</strong><span>{sky.line}</span></span>
+  </a>
+  <p class="w-note"><b data-k="diagram">The star map is a diagram.</b> Credit: stars, <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; lines, <a href="/sources">d3-celestial</a>.</p>
+</div>

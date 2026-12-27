@@ -125,9 +125,9 @@ const subjects = SUBJECT_ORDER.map((id) => ({ id, name: STRAND_NAMES[id], list: 
   .subject ol { list-style: none; margin: 0; padding: 0; }
   .subject li { border-top: 1px solid var(--rule); max-width: none; }
   .subject li a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 44px; padding: .35rem 0; box-sizing: border-box; color: var(--ink); text-decoration: none; }
-  .c-title { font: 400 1.08rem/1.3 var(--r-serif); }
+  .subject .c-title { font: 400 1.08rem/1.3 var(--r-serif); }
   .subject li a:hover .c-title { color: var(--accent); }
-  li.is-read .c-title::after { content: ' · Read'; font: 400 1.0625rem/1 var(--serif); color: var(--accent); white-space: nowrap; }
+  .subject li.is-read .c-title::after { content: ' · Read'; font: 400 1.0625rem/1 var(--serif); color: var(--accent); white-space: nowrap; }
   @media (max-width: 62.5em) {
     .filters ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid, .grid.one ol { columns: 1; }
