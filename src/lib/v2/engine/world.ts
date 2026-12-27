@@ -25,6 +25,8 @@ import { createCraft, isCraftId, cassiniAt, JUNO_ROLL } from './craft';
 import { viewNote } from '../view-note';
 import { diveDate, diveShot, DIVE_SECONDS } from './craft-dive';
 import { passDate, passRate, passShot, PASS_SECONDS, PASS_STILLS, type Looking } from './juno-pass';
+import * as voyager2 from './voyager-pass';
+import { ridePace } from './ride-pace';
 import { moonFrame } from '../layers/moons';
 import type { KeplerOrbit } from '../atlas/types';
 import { POLES, keplerPosition, eclToEngine } from '../atlas/kepler';
@@ -190,7 +192,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
 
   const local = new THREE.Scene();
   const systems = createPlanetSystems({ scene: local, sharp: quality.tier >= 2, still: matchMedia('(prefers-reduced-motion: reduce)').matches });
-  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter, saturn: () => planetPos.saturn });
+  const craft = createCraft({ scene: local, earth: () => planetPos.earth, jupiter: () => planetPos.jupiter, saturn: () => planetPos.saturn, neptune: () => planetPos.neptune });
   local.add(terrain.group);
   const sunLight = new THREE.DirectionalLight(0xfff3e6, 2.6);
   local.add(sunLight, sunLight.target);
@@ -270,6 +272,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const cloudLow = uniform(0);
   // the camera's exposure for Jupiter during the ride past it: opened up over the dim clouds, the night left dark
   const shutter = uniform(1);
+  // the ride past Neptune: its edge is darkened as a ball's is, and the haze on its face thinned to leave the one fine line
+  const ridden = uniform(0);
   const exposed = (id: string, c: any): any => (id === 'jupiter' ? c.mul(shutter).div(c.mul(shutter.sub(1)).add(1)) : c);
   let cloudSpared = false;
   let simOn = '';
@@ -330,6 +334,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // Saturn's north polar hexagon turned from bluish to golden between 2012 and 2016 (NASA, PIA21049). The map we hold
       // shows it blue-grey, so for the dates around Cassini's last orbits it is warmed
       if (id === 'saturn' && map) base = mix(base, base.mul(vec3(1.3, 1.04, 0.62)), smoothstep(0.93, 0.955, (positionLocal as any).normalize().y).mul(goldHex));
+      if (id === 'neptune') lit = lit.mul(mix(float(1), pow(mu, 0.5).mul(0.62).add(0.34), ridden));
       let seen: any = base.mul(lit.mul(0.9).add(SHAPE_MODELS[id] ? 0.035 : 0.004));
       if (id === 'earth' && map) {
         earth = createEarth({ day: map, big: quality.tier >= 2, geometry: globeGeo, loader, pole: poleOf(id), sun, eclipsed, onDay: () => dayIn.get(id)?.() });
@@ -340,7 +345,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       if (close && isGas(id)) {
         const H = HAZE[id];
         const haze = vec3(...H.tone);
-        const thick = pow(float(1).sub(mu), H.gather).mul(H.most);
+        const thick = pow(float(1).sub(mu), H.gather).mul(id === 'neptune' ? mix(float(H.most), float(0.12), ridden) : float(H.most));
         const col = mix(gasClouds(id, base, simNear), haze, thick.mul(simNear)).mul(lit.mul(0.9).add(0.004));
         close.colorNode = vec4(exposed(id, col).mul(dim), 1);
         close.needsUpdate = true;
@@ -605,7 +610,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     return null;
   }
   /** the way out from a world's centre through that latitude and longitude, now */
-  function onGround(id: string, latDeg: number, lonDeg: number): V3 {
+  function onGround(id: string, latDeg: number, lonDeg: number, jd = system.jd()): V3 {
     const lat = THREE.MathUtils.degToRad(latDeg), lon = THREE.MathUtils.degToRad(lonDeg);
     const v = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
     const b = system.body(id);
@@ -613,7 +618,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     else {
       const [w0, rate] = SPIN[id];
       const Y = poleOf(id), X0 = nodeOf(id), X = X0.sub(Y.clone().multiplyScalar(X0.dot(Y))).normalize();
-      v.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad((w0 + rate * (system.jd() - 2451545)) % 360));
+      v.applyAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad((w0 + rate * (jd - 2451545)) % 360));
       v.applyMatrix4(new THREE.Matrix4().makeBasis(X, Y, new THREE.Vector3().crossVectors(X, Y)));
     }
     return [v.x, v.y, v.z];
@@ -757,7 +762,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   for (const id of Object.keys(GAS)) {
     const ball = globes.get(id)?.children[0] as THREE.Mesh | undefined, L = lits.get(id);
     if (!ball || !L) continue;
-    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.006 : id === 'jupiter' ? 1.004 : 1.004;
+    // (Neptune's stands about 90 km up: its haze lies near 12 millibars, Moses and others 1995, some four and a half of
+    // NASA's 20 km scale heights above the 1 bar level)
+    const s = id === 'saturn' ? 1.006 : id === 'venus' ? 1.006 : id === 'neptune' ? 1.0036 : 1.004;
     const ringless = id !== 'saturn' && id !== 'jupiter';
     const t = (normalView as any).dot(positionViewDirection as any).abs().div(Math.sqrt(1 - 1 / (s * s))).clamp(0, 1);
     // a little past the day's edge, as twilight is, so a thin lit rim shows someone on the night side which way day lies
@@ -1371,10 +1378,24 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const jdIso = (jd: number) => new Date((jd - 2440587.5) * 864e5).toISOString();
   /** the seconds into the dive; with less motion asked for it is four still pictures */
   const diveSecond = () => (reduced || reducedMotion ? [3, 9, 13, 20][Math.min(3, Math.floor(dive!.t / 5))] : Math.min(DIVE_SECONDS, dive!.t));
+  // the Voyager ride and the last dive ease through their turns (ride-pace.ts); worked out once for each shape of screen
+  const paces = new Map<string, (s: number) => number>();
+  const wideHalf = () => (camera.aspect < 1 ? 0 : Math.tan((usualLens() * Math.PI) / 360));
+  const pace = (ride: string, s: number) => {
+    if (ride !== 'voyager' && ride !== 'dive') return 1;
+    const tall = camera.aspect < 1, key = `${ride} ${tall}`;
+    let p = paces.get(key);
+    if (!p) {
+      if (ride === 'voyager') { const toSun = norm(scale(posOf('neptune'), -1)); p = ridePace(voyager2.SECONDS, (t) => voyager2.shot(voyager2.date(t), toSun, radOf('neptune'), tall, usualLens(), { yaw: 0, pitch: 0, zoom: 1 })); }
+      else { const toSun = norm(scale(posOf('saturn'), -1)), pole = where.ringPole(); p = ridePace(DIVE_SECONDS, (t) => { const jd = diveDate(t); return diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), pole, toSun, radOf('saturn'), wideHalf()); }); }
+      paces.set(key, p);
+    }
+    return p(s);
+  };
   const holdDive = () => {
     // (the clock keeps whole milliseconds, in which the craft goes 34 m: the camera must use the clock's own date)
     const t = diveSecond(), jd = system.jd(), s = posOf('saturn');
-    const shot = diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), where.ringPole(), norm(scale(s, -1)), radOf('saturn'));
+    const shot = diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), where.ringPole(), norm(scale(s, -1)), radOf('saturn'), wideHalf());
     craft.fx.turn = shot.turn; craft.fx.fade = shot.fade; craft.fx.path = shot.path; craft.fx.mark = shot.mark;
     flight.standAt(add(s, shot.eye), shot.look, shot.up);
   };
@@ -1394,19 +1415,60 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   o.canvas.addEventListener('wheel', takeFromDive, { capture: true, passive: true });
   addEventListener('keydown', (e) => { if (e.key === 'Escape') takeFromDive(); });
   // Juno's first close pass, ridden fast: the reader may pause, look round, or leave at any time
-  let pass: (Looking & { s: number; paused: boolean; still: number }) | null = null;
-  const passSecond = () => (reduced || reducedMotion ? PASS_STILLS[pass!.still] : Math.min(PASS_SECONDS, pass!.s));
-  const holdPass = () => {
-    const p = posOf('jupiter'), shot = passShot(system.jd(), norm(scale(p, -1)), radOf('jupiter'), camera.aspect < 1, pass!);
-    craft.fx.way = shot.path; craft.fx.name = shot.mark; shutter.value = 1 + 2.2 * shot.near;
-    flight.standAt(add(p, shot.eye), shot.look, shot.up);
+  let pass: (Looking & { s: number; paused: boolean; still: number; kind: 'juno' | 'voyager' }) | null = null;
+  const RIDES = {
+    juno: { craft: 'craft:juno', planet: 'jupiter', date: passDate, rate: passRate, seconds: PASS_SECONDS, stills: PASS_STILLS },
+    voyager: { craft: 'craft:voyager-2', planet: 'neptune', date: voyager2.date, rate: voyager2.rate, seconds: voyager2.SECONDS, stills: voyager2.STILLS },
   };
+  const onPass = () => RIDES[pass!.kind];
+  const passSecond = () => (reduced || reducedMotion ? onPass().stills[pass!.still] : Math.min(onPass().seconds, pass!.s));
+  const usualLens = () => THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78);
+  const holdPass = () => {
+    const p = posOf(onPass().planet), toSun = norm(scale(p, -1)), tall = camera.aspect < 1;
+    if (pass!.kind === 'juno') { const j = passShot(system.jd(), toSun, radOf('jupiter'), tall, pass!); craft.fx.way = j.path; craft.fx.name = j.mark; shutter.value = 1 + 2.2 * j.near; flight.standAt(add(p, j.eye), j.look, j.up); return; }
+    dressNeptune();
+    const v = voyager2.shot(system.jd(), toSun, radOf('neptune'), tall, usualLens(), pass!);
+    setLens(v.lens);
+    flight.standAt(add(p, v.eye), v.look, v.up);
+  };
+  // Neptune's rings (radius and width in km, NSSDC's ring fact sheet: Galle, Le Verrier, Lassell, Adams), drawn wider
+  // and brighter than they are so that the fine ones can be seen at all, and the drawn dark spot
+  let spotPlaced = false;
+  let hoops: { show: { value: number }; mesh: THREE.Group } | null = null;
+  const dressNeptune = () => {
+    const holder = globes.get('neptune'); if (!holder) return;
+    if (!hoops) {
+      const show = uniform(0) as any, mesh = new THREE.Group();
+      for (const [inner, outer, gain] of [[40_900, 42_900, 0.01], [53_050, 53_350, 0.075], [53_200, 57_200, 0.006], [62_800, 63_070, 0.095]]) {
+        const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending });
+        // (soft at both edges, so that a fine ring does not read as a drawn wire)
+        const across = (positionLocal as any).xz.length().sub(inner * 1000).div((outer - inner) * 1000).clamp(0, 1);
+        mat.colorNode = vec4(vec3(0.75, 0.73, 0.7).mul(show.mul(gain)).mul(smoothstep(0, 0.45, across).mul(smoothstep(0.55, 1, across).oneMinus()).mul(1.25)), 1);
+        const ring = new THREE.Mesh(new THREE.RingGeometry(inner * 1000, outer * 1000, 256, 6).rotateX(-Math.PI / 2), mat);
+        ring.frustumCulled = false; ring.renderOrder = 2; mesh.add(ring);
+      }
+      holder.add(mesh);
+      hoops = { show, mesh };
+    }
+    hoops.mesh.visible = true; hoops.show.value = voyager2.ringsAt(passSecond()); ridden.value = 1;
+    if (!spotPlaced) {
+      spotPlaced = true;
+      // the longitude that faces the camera on the way in
+      const p = posOf('neptune'), toSun = norm(scale(p, -1)), then = voyager2.shot(voyager2.APPROACH, toSun, radOf('neptune'), camera.aspect < 1, usualLens(), { yaw: 0, pitch: 0, zoom: 1 });
+      const facing = norm(add(norm(then.eye), scale(toSun, 0.5)));
+      const lons = Array.from({ length: 72 }, (_, i) => i * 5);
+      const best = lons.reduce((a, b) => (vdot(onGround('neptune', -20, b, voyager2.APPROACH), facing) > vdot(onGround('neptune', -20, a, voyager2.APPROACH), facing) ? b : a));
+      gasClouds.spot.value.x = THREE.MathUtils.degToRad(best);
+    }
+    gasClouds.spot.value.y = voyager2.spotAt(passSecond());
+  };
+  const undressNeptune = () => { ridden.value = 0; spotPlaced = false; gasClouds.spot.value.set(0, 0); if (hoops) hoops.mesh.visible = false; };
   const endPass = (back: boolean) => {
     if (!pass) return;
-    pass = null; craft.fx.way = craft.fx.name = 0; shutter.value = 1;
+    const was = onPass().craft; if (pass.kind === 'voyager') { setLens(usualLens()); undressNeptune(); } pass = null; craft.fx.way = craft.fx.name = 0; shutter.value = 1;
     system.setRate(1);
     o.onDive?.(false);
-    if (back) flight.orbitAt(focusOf('craft:juno'), craft.stand('craft:juno', camera.aspect < 1), craft.arrival('craft:juno', system.jd(), camera.aspect < 1));
+    if (back) flight.orbitAt(focusOf(was), craft.stand(was, camera.aspect < 1), craft.arrival(was, system.jd(), camera.aspect < 1));
   };
   // a drag looks round, two fingers or the wheel stand nearer or further, and a tap pauses: none of them reach the
   // flying controls while the ride lasts
@@ -1503,8 +1565,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       system.setTime(k < 1 ? new Date(Date.now() + glide.lag * (1 - k * k * (3 - 2 * k))).toISOString() : null);
       if (k >= 1) glide = null;
     }
-    if (dive) { dive.t += dive.step = wall; system.setTime(jdIso(diveDate(diveSecond()))); }
-    if (pass) { if (!pass.paused) pass.s = Math.min(PASS_SECONDS, pass.s + wall); system.setTime(jdIso(passDate(passSecond()))); }
+    if (dive) { dive.t += dive.step = wall * pace('dive', dive.t); system.setTime(jdIso(diveDate(diveSecond()))); }
+    if (pass) { if (!pass.paused) pass.s = Math.min(onPass().seconds, pass.s + wall * pace(pass.kind, pass.s)); system.setTime(jdIso(onPass().date(passSecond()))); }
     for (const p of PLANETS) { const q = system.pos(p)!; planetPos[p][0] = q[0]; planetPos[p][1] = q[1]; planetPos[p][2] = q[2]; }
     // measured against where the body was last frame, so a jump of the clock (setTime) is followed too
     const nowNear = posOf(nearId);
@@ -1550,7 +1612,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     camera.near = THREE.MathUtils.clamp(f.alt * 0.02, 0.05, 2e5);
     // in the dive the camera stands by the craft, not on any ground: nothing of it may be cut off
     if (dive) camera.near = THREE.MathUtils.clamp(len(sub(craft.pos('craft:cassini', system.jd()), cam)) * 0.2, 0.05, 2e5);
-    if (pass) camera.near = THREE.MathUtils.clamp(len(sub(craft.pos('craft:juno', system.jd()), cam)) * 0.2, 0.05, 2e5);
+    if (pass) camera.near = THREE.MathUtils.clamp(len(sub(craft.pos(onPass().craft, system.jd()), cam)) * 0.2, 0.05, 2e5);
     // nor on the way in to a craft: the nearest world is far off, and its height would clip the craft away until the last moment
     else if (isCraftId(focusKey)) { const d = len(sub(craft.pos(focusKey, system.jd()), cam)); if (d < 1e6) camera.near = Math.min(camera.near, Math.max(0.05, d * 0.2)); }
     // about 67 au, or more from far out so the orbits fit: reversed-z and log depth both keep precision across it
@@ -1576,7 +1638,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // gradual both ways, and never a flash: about a second to open up, a little less to close again
       darkNow += (want - darkNow) * (1 - Math.exp(-wall / (want > darkNow ? 0.9 : 0.6)));
       sky.starGain.value = 1 + 1.3 * darkNow;
-      sky.glowGain.value = (1 - smooth(900, 3000, fromSunPc)) * (1 + 0.8 * darkNow);
+      sky.glowGain.value = (1 - smooth(900, 3000, fromSunPc)) * (1 + 0.8 * darkNow) * (pass?.kind === 'voyager' ? 1 - voyager2.longAt(passSecond()) : 1);
     }
     {
       // the star of a planet system being visited, given by its figures: it is drawn in place of the catalogue one
@@ -1767,8 +1829,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           L.centre.value.set(r[0], r[1], r[2]);
           L.sunTan.value = 695_700_000 / dS;
           if (isGas(p) && L.close) {
-            const height = len(sub(posOf(p), cam)) - radOf(p), shows = gasNear(p, height);
-            if (height < GAS[p].radius * 6) gasClouds.want(shows > 0);
+            const height = len(sub(posOf(p), cam)) - radOf(p), flown = p === 'neptune' && pass?.kind === 'voyager', shows = flown ? 1 : gasNear(p, height);
+            if (flown || height < GAS[p].radius * 6) gasClouds.want(shows > 0);
             const v = shows * gasReady;
             const ball = globes.get(p)?.children[0] as THREE.Mesh | undefined;
             if (L.low) {
@@ -1785,7 +1847,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             const haze = hazes.get(p);
             if (haze) haze.visible = v > 0;
             const glow = shells.get(p);
-            if (glow && p !== 'jupiter' && p !== 'saturn') glow.show.value = 1 - v;
+            if (glow && p !== 'jupiter' && p !== 'saturn') glow.show.value = flown ? 0 : 1 - v;
             if (v > 0) { simNear.value = v; simOn = p; } else if (simOn === p) { simNear.value = 0; simOn = ''; }
           }
           const cs = shadowCasters(p), real = k < 1.02;
@@ -1947,7 +2009,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // where we came to rest at the place we flew to, so that we can say when we have left it far behind
     if (f.mode === 'cruise' || view) homed = null;
     else if (f.mode === 'orbit' && homed?.key !== focusKey) { const c = flight.target.centre; homed = { key: focusKey, centre: c, far: len(sub(c(), cam)) * 5 }; }
-    const strayed = pass ? 'Juno' : !view && homed?.key === focusKey && len(sub(homed.centre(), cam)) > homed.far ? focusName : undefined;
+    const strayed = pass ? (pass.kind === 'juno' ? 'Juno' : 'Voyager 2') : !view && homed?.key === focusKey && len(sub(homed.centre(), cam)) > homed.far ? focusName : undefined;
     // the readout speaks of one thing: what you are circling, or flying yourself, what the Circle button would circle
     const around = f.mode === 'free' ? circleTarget() : null, held = around?.focus ?? flight.target;
     const above = Math.max(0, len(sub(held.centre(), cam)) - held.radius - (held.radius > 0 ? held.ground?.(norm(sub(cam, held.centre()))) ?? 0 : 0));
@@ -1987,7 +2049,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: pass ? `Juno’s real path, 27 August 2016, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 5` : `${passRate(passSecond()).toLocaleString('en-GB')}× life`}. Cloud detail simulated; poles left plain` : dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' && nearId === 'enceladus' ? 'Ice stands about 500 km high or more, measured by Cassini. Each jet is drawn. Circle round and they fade: fine ice shines most with the Sun behind it. The ground is a map from Cassini pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' && nearId === 'io' ? 'New Horizons saw Tvashtar’s plume, about 330 km high, in 2007. It may not be erupting now. Its shape and glow are drawn. The ground is a map from Galileo and Voyager pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: pass?.kind === 'voyager' ? `Voyager 2’s real path, 25 August 1989, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 4` : `${Number((voyager2.rate(passSecond()) * pace('voyager', passSecond())).toPrecision(2)).toLocaleString('en-GB')}× life`}. ${voyager2.moment(passSecond()).words}` : pass ? `Juno’s real path, 27 August 2016, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 5` : `${passRate(passSecond()).toLocaleString('en-GB')}× life`}. Cloud detail simulated; poles left plain` : dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' && nearId === 'enceladus' ? 'Ice stands about 500 km high or more, measured by Cassini. Each jet is drawn. Circle round and they fade: fine ice shines most with the Sun behind it. The ground is a map from Cassini pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' && nearId === 'io' ? 'New Horizons saw Tvashtar’s plume, about 330 km high, in 2007. It may not be erupting now. Its shape and glow are drawn. The ground is a map from Galileo and Voyager pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -2438,12 +2500,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     endOpening,
     get diving() { return !!dive || !!pass; },
     /** the ride past Jupiter, while it lasts */
-    get pass() { return pass ? { paused: pass.paused, over: !(reduced || reducedMotion) && pass.s >= PASS_SECONDS, still: reduced || reducedMotion ? pass.still : -1, rate: passRate(passSecond()), opening: reduced || reducedMotion ? pass.still === 0 : pass.s < 4 } : null; },
-    ridePass() { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; pass = { s: 0, paused: false, still: 0, yaw: 0, pitch: 0, zoom: 1 }; o.onDive?.(true); },
+    get pass() { return pass ? { short: pass.kind === 'voyager' ? voyager2.moment(passSecond()).short : 'cloud detail simulated', kind: pass.kind, of: onPass().stills.length, paused: pass.paused, over: !(reduced || reducedMotion) && pass.s >= onPass().seconds, still: reduced || reducedMotion ? pass.still : -1, rate: onPass().rate(passSecond()), opening: reduced || reducedMotion ? pass.still === 0 : pass.s < 4 } : null; },
+    ridePass(kind: 'juno' | 'voyager' = 'juno') { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; pass = { kind, s: 0, paused: false, still: 0, yaw: 0, pitch: 0, zoom: 1 }; o.onDive?.(true); },
     pausePass() {
       if (!pass) return;
-      if (reduced || reducedMotion) pass.still = (pass.still + 1) % PASS_STILLS.length;
-      else if (pass.s >= PASS_SECONDS) Object.assign(pass, { s: 0, paused: false, yaw: 0, pitch: 0, zoom: 1 });
+      if (reduced || reducedMotion) pass.still = (pass.still + 1) % onPass().stills.length;
+      else if (pass.s >= onPass().seconds) Object.assign(pass, { s: 0, paused: false, yaw: 0, pitch: 0, zoom: 1 });
       else pass.paused = !pass.paused;
     },
     stopPass() { endPass(true); },

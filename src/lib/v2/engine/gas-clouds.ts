@@ -5,7 +5,7 @@
  * to plain grey, so detail appears as you come closer and nothing pops in.
  */
 import * as THREE from 'three/webgpu';
-import { positionLocal, positionView, modelWorldMatrixInverse, texture, vec2, vec3, vec4, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow } from 'three/tsl';
+import { positionLocal, positionView, modelWorldMatrixInverse, texture, vec2, vec3, vec4, float, mix, fract, floor, sin, cos, dot, length, atan, select, fwidth, smoothstep, pow, uniform } from 'three/tsl';
 
 /** mean radius and the lowest you circle it, metres above the drawn cloud tops */
 export const GAS = {
@@ -101,6 +101,10 @@ function noisePicture(sharp: boolean) {
 export function createGasClouds(lite: boolean) {
   let pic: THREE.DataTexture | null = null;
   // the picture is worked out only for someone on the way to a cloudy world
+  // Neptune's Great Dark Spot, drawn for the ride past it: the direction of its middle round the planet (radians) and
+  // how far it shows. Size and latitude as NASA gave them in 1989 (about 13,000 by 6,600 km, 20 degrees south), with the
+  // bright cloud that kept to its southern edge; where it stood in longitude on the day is not taken from any record
+  const spot = uniform(new THREE.Vector2(0, 0)) as any;
   let work: Generator<void> | null = null, wanted = false, urgent = false, drawn = false, ready = 0, last = 0;
   /** the colour of the cloud tops: `base` from the measured map, `near` 0 far off to 1 close in */
   function colour(id: Gas, base: any, near: any, /** Jupiter close up, where cloud shows its height: the way to the Sun and how far that look has come in */ low?: { sun: any; amount: any }): any {
@@ -113,7 +117,7 @@ export function createGasClouds(lite: boolean) {
     const y = p.y.asin().mul(GAS[id].radius / 1e6); // north, thousands of kilometres
     // the picture read at `wide` by `tall` thousand kilometres a tile; a whole number of tiles goes round the world
     const n = (u: any, v: any, wide: number, tall: number, shift = 0) => texture(tex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))).add(shift), v.div(tall).add(shift * 0.7))) as any;
-    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite, low && { cast: sunAlong(p, low.sun), amount: low.amount }) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
+    const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite, low && { cast: sunAlong(p, low.sun), amount: low.amount }) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? darkSpot(neptune(n, x, y, base), p, spot) : venus(n, x, y, base);
     // (no detail toward Jupiter's poles: nothing we have maps them, and the made-up clouds wind into rings there. The
     // detail goes out over a wide, ragged edge, read off the noise picture flat across the pole so that it has no seam)
     if (id !== 'jupiter') return mix(base, c, near);
@@ -121,6 +125,7 @@ export function createGasClouds(lite: boolean) {
     return mix(base, c, near.mul(smoothstep(0.72, 1.3, p.y.asin().abs().add(ragged)).oneMinus()));
   }
   return Object.assign(colour, {
+    spot,
     /** a cloudy world is being headed for; `now` if its cloud detail should already be showing */
     want(now = false) { wanted = true; urgent ||= now; },
     /** once a frame: carries the picture on, and says how far the detail may show, 0 until it is worked out, then up to 1 over about half a second */
@@ -316,6 +321,17 @@ function neptune(n: Read, x: any, y: any, base: any) {
   const where = smoothstep(0.56, 0.72, n(x, y, 75, 26, 0.17).r);
   const streak = smoothstep(0.54, 0.74, n(x.add(w.x.mul(3)), v.add(mid.r.sub(0.5).mul(0.7)), 30, 2.1, 0.83).b);
   return mix(col, vec3(0.74, 0.8, 0.84), streak.mul(where).mul(0.55));
+}
+
+/** an oval `ax` by `by` thousand km (half sizes) at `lat` degrees: 1 inside, fading out over its edge */
+function oval(p: any, lon: any, lat: number, ax: number, by: number) {
+  const R = GAS.neptune.radius / 1e6, la = p.y.asin(), l = atan(p.z.negate(), p.x).sub(lon);
+  const east = atan(l.sin(), l.cos()).mul(la.cos()).mul(R / ax), north = la.sub((lat * Math.PI) / 180).mul(R / by);
+  return smoothstep(0.55, 1.45, east.mul(east).add(north.mul(north)).sqrt()).oneMinus();
+}
+function darkSpot(col: any, p: any, spot: any) {
+  const dark = mix(col, col.mul(vec3(0.5, 0.62, 0.78)), oval(p, spot.x, -20, 6.5, 3.3).mul(spot.y));
+  return mix(dark, vec3(0.8, 0.85, 0.88), oval(p, spot.x.add(0.04), -28.2, 4.2, 0.55).mul(spot.y).mul(0.75));
 }
 
 /** an even, cream deck of cloud: in ordinary light only the gentlest shading shows */
