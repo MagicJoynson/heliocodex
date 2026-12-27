@@ -46,6 +46,7 @@ export function createHeavy(renderer: THREE.WebGPURenderer, effect: HeavyEffect,
   const frame = uniform(0);
   const fresh = uniform(1); // how much of this frame goes into the picture: 1 while moving, less and less once still
   const flat = uniform(0);
+  const kept = uniform(1); // how much of the effect is laid over the sky: less as it is taken away
   const screen = uniform(new THREE.Vector2(1, 1));
 
   const make = () => new THREE.RenderTarget(2, 2, { type: THREE.HalfFloatType, depthBuffer: false });
@@ -115,7 +116,7 @@ export function createHeavy(renderer: THREE.WebGPURenderer, effect: HeavyEffect,
         light.addAssign(vec3(...s.colour).mul(core).mul(dimmed(at)));
       });
     }
-    return vec4(light, got.a);
+    return vec4(light.mul(kept), mix(float(1), got.a, kept));
   });
   const layMat = new THREE.NodeMaterial();
   layMat.fragmentNode = lay();
@@ -138,6 +139,8 @@ export function createHeavy(renderer: THREE.WebGPURenderer, effect: HeavyEffect,
     /** while true, a slow view takes it out of this effect before it lowers the sharpness of everything */
     get canGiveUp() { return !failed && budget.canGiveUp; },
     dimmed,
+    /** 1 is all of it, 0 none */
+    fade(k: number) { kept.value = k; },
     /**
      * Draw it over the sky, into whatever is being drawn into now. `ms` is the wait before this picture.
      * `calm`: draw one finished picture and keep it (less motion, data saver). `always`: march every frame.

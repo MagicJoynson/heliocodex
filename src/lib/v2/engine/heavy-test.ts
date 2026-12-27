@@ -1,7 +1,7 @@
 /**
  * The test address for heavy effects: /explore?heavy=test. A plain cloud with four stars in it is drawn in front of
- * you, and one line says how smooth this device draws it, so that a person can read it out. Nobody else sees it,
- * and none of it is loaded without that address.
+ * you, and one line says how smooth this device draws it, so that a person can read it out; then the cloud fades
+ * away. Nobody else sees it, and none of it is loaded without that address.
  */
 import * as THREE from 'three/webgpu';
 import { float, mix, smoothstep, texture3D, vec3 } from 'three/tsl';
@@ -61,18 +61,28 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
     if (!navigator.clipboard) return byHand();
     navigator.clipboard.writeText(toSend()).then(() => { copy.textContent = 'Copied'; }, byHand);
   });
-  box.append(line, detail, note, ask, copy, shownText);
+  // it moves with you wherever you go, so it has to say that it is not out there
+  const what = document.createElement('div');
+  what.textContent = 'This cloud is only a speed test, not something in space';
+  what.style.marginTop = '8px';
+  box.append(line, detail, note, what, ask, copy, shownText);
   document.body.append(box);
   // the hint and the place names step aside, so that the answer is the only thing to read
   document.body.classList.add('heavy-test');
 
   let settled = 0, seconds = 0, pictures = 0, total = 0, level = heavy.level;
+  let left = 1, done = false; // once there is a result, the cloud goes over two seconds
   return {
     heavy,
     draw(ms: number, rested: boolean) {
+      if (done) {
+        if (left <= 0) return;
+        left -= Math.min(ms, 100) / 2000;
+        heavy.fade(Math.max(0, left));
+      }
       // for the measurement every frame is marched, as it is while someone is moving
       heavy.draw(camera, ms, rested, { always: true });
-      if (rested) return;
+      if (rested || done) return;
       const s = Math.min(ms, 1000) / 1000;
       total += s;
       if (heavy.level !== level) { level = heavy.level; settled = seconds = pictures = 0; return; }
@@ -85,8 +95,7 @@ export function createHeavyTest(renderer: THREE.WebGPURenderer, camera: THREE.Pe
         detail.textContent = said.detail;
         note.textContent = heavy.off ? `This is a flat picture, not the cloud. Drawn with ${o.engine}.` : `Drawn with ${o.engine}.`;
         ask.hidden = copy.hidden = false;
-        copy.textContent = 'Copy the result';
-        seconds = pictures = 0;
+        done = true;
       }
     },
   };
