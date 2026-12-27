@@ -9,9 +9,9 @@ export function barItems(h: Home): { label: string; href: string; here?: boolean
   const items: [string, string | null | undefined][] = [
     ['Story', h.story],
     ['Data', h.data],
-    ['Chart', h.chart],
+    ['Atlas', h.chart],
     [h.goLabel ?? 'In 3D', h.go ? `/explore?go=${h.go.replace(/ /g, '%20')}` : null],
-    ['In the sky', h.sky],
+    ['Sky map', h.sky],
     // one lesson is opened straight away; several are listed further down the page
     [n === 1 ? 'Lesson' : 'Lessons', n === 1 ? `/learn/${h.lessons![0].id}` : n > 1 || (h.lessonsAt && !h.lessons) ? h.lessonsAt : null],
   ];

@@ -100,8 +100,8 @@
         // the title and foot are said in the page; a model's stamp is placed first, then the names
         for (const t of words) if (t.closest('.title, .numeral, .when') || t.querySelector('.title')) t.style.display = 'none';
         const rank = (t: SVGElement) => (t.matches('.stamp') || t.closest('.bar') ? 0 : t.matches('.name') ? 1 : 2);
-        const meets = (r: DOMRect, k: DOMRect) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top;
-        const fits = (r: DOMRect) => r.width > 0 && r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom && !kept.some((k) => meets(r, k));
+        const meets = (r: DOMRect, k: DOMRect, gap = 0) => r.left < k.right + gap && r.right > k.left - gap && r.top < k.bottom && r.bottom > k.top;
+        const fits = (r: DOMRect) => r.width > 0 && r.left >= box.left && r.right <= box.right && r.top >= box.top && r.bottom <= box.bottom && !kept.some((k) => meets(r, k, 7)); // half a letter between two names on one line, or they read as one
         // the drawing's own dots: a ring's label is moved round its ring until it is clear of them
         const dots = [...svg.querySelectorAll<SVGElement>('circle:not(.rings circle)')].map((c) => c.getBoundingClientRect()).filter((r) => r.width < box.width / 20);
         for (const t of words.filter((w) => !w.style.display).sort((a, b) => rank(a) - rank(b))) {
