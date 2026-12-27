@@ -964,6 +964,21 @@ import { groups } from '../lib/nav';
               }
             };
             if (go) goWhenReady();
+            // &ride=1 (the craft pages link with it): once at the craft, its ride starts, by the ride button itself. Not with
+            // reduced motion, where the button waits to be pressed, and not once the reader has taken hold of the view
+            if (params.get('ride') === '1' && go?.startsWith('craft:') && !reducedNow()) {
+              let held = false;
+              for (const e of ['pointerdown', 'keydown', 'wheel']) addEventListener(e, () => { held = true; }, { once: true, capture: true });
+              const until = performance.now() + 180_000;
+              const ride = () => {
+                const b = $('sys-sun');
+                if (held || performance.now() > until) return;
+                if (world.focus.id !== go || !b.dataset.ride || b.hidden) { setTimeout(ride, 300); return; }
+                b.click();
+                const u = new URL(location.href); u.searchParams.delete('ride'); history.replaceState(history.state, '', u);
+              };
+              ride();
+            }
             // ?tour: the home page's guided tour starts once the way in has arrived
             if (params.has('tour') && !go) setTimeout(() => (window as unknown as { __tourStart?: () => void }).__tourStart?.(), 1500);
           },
@@ -1153,29 +1168,37 @@ import { groups } from '../lib/nav';
         more.addEventListener('click', () => { const rest = [...row.querySelectorAll<HTMLElement>('button[hidden]')]; rest.forEach((b) => { b.hidden = false; }); more.remove(); rest[0]?.focus({ preventScroll: true }); });
         const planets = list.querySelector('.goto-planets')!;
         list.prepend(planets.previousElementSibling!, planets, h, row, more); }
-      // Near here, first of all: the moons of the planet you are at, or a star's planets and the named stars round it
-      const nearHead = document.createElement('p'); nearHead.className = 'goto-h'; nearHead.textContent = 'Near here';
-      const nearRow = document.createElement('div'); nearRow.className = 'goto-row';
-      list.prepend(nearHead, nearRow);
+      // Near here, first of all: the moons of the planet you are at, or a star's planets; then the named stars nearest it,
+      // which are light years off and so are not called near
+      const group = (title: string) => {
+        const head = document.createElement('p'); head.className = 'goto-h'; head.textContent = title;
+        const row = document.createElement('div'); row.className = 'goto-row';
+        return [head, row] as const;
+      };
+      const nearGroups = [group('Near here'), group('Nearest named stars')];
+      list.prepend(...nearGroups.flat());
       const moonIds = new Set(PLACES.filter(([head]) => /moons/.test(head)).flatMap(([, ps]) => ps.map(([id]) => id)));
       const parentOf = new Map<string, string>();
-      const nearHere = (): [string, string][] => {
+      const nearHere = (): [string, string][][] => {
         const here = world.focus.id, named = PLACES.flatMap(([, ps]) => ps);
         const nameOf = (id: string): [string, string] => named.find(([p]) => p === id) ?? [id, id];
         if (/^(star|sys):/.test(here)) {
           const host = here.split('.')[0]!;
           const own = named.filter(([p]) => p !== here && (p === host || p.startsWith(`${host}.`)) && world.canFlyTo(p));
           const round = world.nearest(stars.map(([i]) => `star:${i}`), 6).map((id) => [id, stars.find(([i]) => `star:${i}` === id)![1]] as [string, string]);
-          return [...own, ...round];
+          return [own, round];
         }
         const moonsOf = (p: string) => [...moonIds].filter((m) => parentOf.get(m) === p && m !== here && world.canFlyTo(m)).map(nameOf);
         const up = parentOf.get(here);
-        return up && up !== 'sun' && moonIds.has(here) ? [nameOf(up), ...moonsOf(up)] : moonsOf(here);
+        return [up && up !== 'sun' && moonIds.has(here) ? [nameOf(up), ...moonsOf(up)] : moonsOf(here), []];
       };
       function renderNear() {
-        const items = nearHere();
-        nearHead.hidden = nearRow.hidden = !items.length;
-        nearRow.replaceChildren(...items.map(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => { shutPops(); goTo(id); }); return b; }));
+        const found = nearHere();
+        nearGroups.forEach(([head, row], at) => {
+          const items = found[at]!;
+          head.hidden = row.hidden = !items.length;
+          row.replaceChildren(...items.map(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.addEventListener('click', () => { shutPops(); goTo(id); }); return b; }));
+        });
       }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
