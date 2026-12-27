@@ -7,16 +7,22 @@ import { join } from 'node:path';
 import CSS from './first-thing.css?inline';
 
 const W = 3600, H = 520, TOP = 46, HORIZON = 400; // ten units to a degree
-const SUN = 900; // where the Sun stands, along the turn
+const SUN = 900, SUN_UP = 190; // where the Sun stands, along the turn and above the horizon
+// The file's stars are placed by the plane of the planets' paths, where the Sun always is. So the sky is tipped until
+// that plane passes through the Sun drawn here, which is in Gemini.
+const SUN_LONG = (100 * Math.PI) / 180, TIP = ((SUN_UP / 8.4) * Math.PI) / 180;
 const raw = readFileSync(join(process.cwd(), 'public/data/stars.bin'));
 const stars = ['', '', '', ''];
 for (let i = 0; i + 20 <= raw.length; i += 20) {
   const x = raw.readFloatLE(i), y = raw.readFloatLE(i + 4), z = raw.readFloatLE(i + 8), mag = raw.readFloatLE(i + 12);
   if (mag > 6.2) break; // brightest first; with no air, the eye reaches about this far
-  const alt = (Math.asin(y) * 180) / Math.PI, az = ((Math.atan2(-z, x) * 180) / Math.PI + 360) % 360;
+  const ahead = x * Math.cos(SUN_LONG) - z * Math.sin(SUN_LONG), east = -x * Math.sin(SUN_LONG) - z * Math.cos(SUN_LONG);
+  const alt = (Math.asin(ahead * Math.sin(TIP) + y * Math.cos(TIP)) * 180) / Math.PI;
+  const az = (Math.atan2(east, ahead * Math.cos(TIP) - y * Math.sin(TIP)) * 180) / Math.PI;
   if (alt < -2 || alt > TOP) continue;
-  const sx = Math.round(az * 10), sy = Math.round(HORIZON - alt * 8.4);
-  if (Math.hypot(sx - SUN, sy - (HORIZON - 190)) < 80 || (Math.abs(sx - SUN) < 46 && Math.abs(sy - (HORIZON - 113)) < 16)) continue; // lost in the glare, or under the Sun's name
+  const sx = (Math.round(SUN - az * 10) + W) % W, // east is to the left, as it is when you look up at a sky with north at the top
+     sy = Math.round(HORIZON - alt * 8.4);
+  if (Math.hypot(sx - SUN, sy - (HORIZON - SUN_UP)) < 80 || (Math.abs(sx - SUN) < 46 && Math.abs(sy - (HORIZON - 113)) < 16)) continue; // lost in the glare, or under the Sun's name
   stars[mag < 1.5 ? 0 : mag < 3.5 ? 1 : mag < 5 ? 2 : 3] += `M${sx} ${sy}h0`;
 }
 // the same numbers every build
@@ -62,7 +68,7 @@ const rocks = Array.from({ length: 130 }, (_, j) => {
         </defs>
         <g id="ft-turn">
           <path class="ft-s1" d={stars[0]} /><path class="ft-s2" d={stars[1]} /><path class="ft-s3" d={stars[2]} /><path class="ft-s4" d={stars[3]} />
-          <circle cx={SUN} cy={HORIZON - 190} r="70" fill="url(#ft-glare)" />
+          <circle cx={SUN} cy={HORIZON - SUN_UP} r="70" fill="url(#ft-glare)" />
           <text class="ft-sunname" x={SUN} y={HORIZON - 108} text-anchor="middle">The Sun</text>
           <path d={far} fill="#22201d" />
           <path d={near} fill="url(#ft-dust)" />

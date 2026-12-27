@@ -88,12 +88,14 @@
           return s;
         };
         const draw = () => {
-          const a = Number(turn.value), s = shade(a), angle = (a * 10 * Math.PI) / 180;
+          // seen from above the south pole the Sun goes round against the clock, and the pictures are numbered with it;
+          // the round starts at picture 2, which has the most ground in sunlight
+          const step = Number(turn.value), a = (38 - step) % 36, s = shade(a), angle = (a * 10 * Math.PI) / 180;
           ground.drawImage(relief, 0, 0, 300, 300);
           ground.drawImage(s.picture, 0, 0);
           sun.style.left = `${50 + 46 * Math.sin(angle)}%`;
           sun.style.top = `${50 - 46 * Math.cos(angle)}%`;
-          const day = (1 + (a * 29.5) / 36).toFixed(0);
+          const day = Math.floor(1 + (step * 29.5) / 36);
           const words = `Day ${day} of the round: sunlight reaches ${Math.round(s.lit * 100)}% of this square, and none of it reaches the floor of the crater.`;
           say.textContent = words;
           turn.setAttribute('aria-valuetext', `Day ${day} of 29 and a half. ${Math.round(s.lit * 100)}% in sunlight. The floor is dark.`);
@@ -153,6 +155,8 @@
       draw();
     };
     moon.addEventListener('pointerdown', (e) => { stop(); moon.setPointerCapture(e.pointerId); });
+    // touch-action does nothing on part of a drawing, so without this the page scrolls and the drag is lost
+    moon.addEventListener('touchstart', (e) => e.preventDefault(), { passive: false });
     moon.addEventListener('pointermove', (e) => { if (moon.hasPointerCapture(e.pointerId)) follow(e); });
     draw();
   }
