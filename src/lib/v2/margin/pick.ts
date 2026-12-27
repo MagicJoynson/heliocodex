@@ -1,3 +1,4 @@
+import { NEBULAE_3D, nebulaFar, nebulaNote } from '../../../data/nebulae-3d';
 // Choosing what the guide shows for where the camera is. Pure, so it runs in a node test.
 //
 // The engine says what it is near and roughly how far out (Context). From that this picks a
@@ -35,8 +36,7 @@ export const LADDER = ['solar-system', 'oort-cloud', 'neighbourhood', 'night-sky
 /** Two places inside the Milky Way the view can stop at, which are not steps on the ladder. */
 export const INSIDE: Record<string, { /** light years from the Sun, by its one measured distance */ ly: number; name: string; what: string; drawn: string; page: string }> = {
   pleiades: { ly: 444, name: 'The Pleiades', what: 'A young cluster of stars, about 444 light years from the Sun, born together and still travelling together.', drawn: 'The stars are the catalogue’s own. Their directions are measured, and so is the cluster’s distance. How far in front of or behind the middle each one stands is drawn. Haze from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0.', page: '/deep-sky/messier-45' },
-  'ring-nebula': { ly: 2000, name: 'The Ring Nebula', what: 'A shell of gas cast off by a dying star like the Sun, about 2,000 light years away in Lyra.', drawn: 'A Hubble photograph from our side, its colours from filters, with nothing drawn behind it. Picture: NASA, ESA, C. Robert O’Dell and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0, edges faded by us.', page: '/deep-sky/ring-nebula' },
-  'crab-nebula': { ly: 6500, name: 'The Crab Nebula', what: 'The remains of a star that was seen to explode in 1054, about 6,500 light years away in Taurus.', drawn: 'A Hubble photograph from our side, its colours from filters, with nothing drawn behind it. Picture: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0, edges faded by us.', page: '/deep-sky/crab-nebula' },
+  ...Object.fromEntries(NEBULAE_3D.map((n) => [n.id, { ly: n.ly, name: n.name, what: `${n.what} It is ${nebulaFar(n)} away, in ${n.in}.`, drawn: `${nebulaNote(n)}.`, page: n.page ?? '/sources' }])),
   'orion-nebula': { ly: 1270, name: 'The Orion Nebula', what: 'A cloud of gas about 1,300 light years from the Sun where new stars are forming now.', drawn: 'The cloud is a Hubble photograph laid flat at its measured distance, so it has no depth. The stars round it are the catalogue’s. Picture: NASA, ESA, M. Robberto and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0.', page: '/deep-sky/orion-nebula' },
 };
 

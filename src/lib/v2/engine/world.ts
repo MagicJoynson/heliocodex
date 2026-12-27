@@ -38,6 +38,7 @@ import { ownDistance } from '../phone-line';
 import { AU, add, len, norm, scale, sub, cross, smooth, slerp, dot as vdot, type V3 } from './vec';
 import { canPick } from './pick';
 import type { Context, Engine, Layer, View } from './index';
+import { NEBULAE_3D, nebulaNote } from '../../../data/nebulae-3d';
 
 /**
  * Phase 1 engine core: one true-scale solar system with a single walkable test world in Mars's
@@ -1088,7 +1089,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // ---- the Ring and Crab nebulae: a Hubble photograph each, laid flat facing the Sun at the measured distance and at
   // the size it covers there (2.10 and 6.41 arcminutes of sky across our square). `tip`: degrees the picture's up is
   // turned from north towards west
-  const NEBULAE = ([['ring-nebula', 'nebula-ring', 283.396, 33.029, 2000, 2.1, 11.7, 1.15, 0.78], ['crab-nebula', 'nebula-crab', 83.6355, 22.0152, 6500, 6.41, 0, 1.55, 0.95]] as const).map(([id, file, ra, dec, lys, arcmin, tip, high, across]) => {
+  const NEBULAE = NEBULAE_3D.map(({ id, file, ra, dec, ly: lys, arcmin, tip, high, across }) => {
     const dir = norm(radecToEngine(ra, dec)), north = norm(sub(radecToEngine(ra, dec + 0.01), radecToEngine(ra, dec - 0.01))), west = norm(sub(radecToEngine(ra - 0.01, dec), radecToEngine(ra + 0.01, dec)));
     const t = (tip * Math.PI) / 180, up = norm(add(scale(north, Math.cos(t)), scale(west, Math.sin(t))));
     const dist = lys * 9.4607e15, width = dist * 2 * Math.tan(THREE.MathUtils.degToRad(arcmin / 120));
@@ -1114,7 +1115,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     for (const n of NEBULAE) {
       const r = sub(n.at, cam), d = len(r);
       const a = (1 - smooth(250 * n.width, 900 * n.width, d)) * smooth(0.12 * n.width, 0.4 * n.width, d) * smooth(0.5, 0.85, vdot(norm(r), n.dir));
-      if (a <= 0.001) { if (n.mesh) n.mesh.visible = false; continue; }
+      if (a <= 0.001 || (!n.mesh && focusKey !== n.id && d > 4 * n.stand)) { if (n.mesh) n.mesh.visible = false; continue; }
       loadNebula(n);
       if (!n.mesh) continue;
       n.mesh.visible = true; (n.mesh.material as THREE.MeshBasicNodeMaterial).opacity = a;
@@ -1202,7 +1203,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const PLACE_NAMES: Record<string, string> = {
     'solar-system': 'the Solar System', 'oort-cloud': 'the Oort cloud', neighbourhood: 'the Sun’s neighbourhood',
     'night-sky': 'the stars of our night sky', 'milky-way': 'the Milky Way', 'local-group': 'the Local Group',
-    'cosmic-web': 'the cosmic web', cmb: 'the edge of what we can see', pleiades: 'the Pleiades', 'orion-nebula': 'the Orion Nebula', 'ring-nebula': 'the Ring Nebula', 'crab-nebula': 'the Crab Nebula',
+    'cosmic-web': 'the cosmic web', cmb: 'the edge of what we can see', pleiades: 'the Pleiades', 'orion-nebula': 'the Orion Nebula', ...Object.fromEntries(NEBULAE_3D.map((n) => [n.id, n.name.replace(/^The /, 'the ')])),
   };
   /** what is drawn from a model rather than measured, out where each place is */
   const PLACE_NOTES: Record<string, string> = {
@@ -1211,8 +1212,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance, so depth within them is drawn. The blue dust is from a photograph, laid flat',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light, glowing clouds and dust lanes are drawn: none of them is a real one',
-    'ring-nebula': 'A photograph from our side, colours from filters, nothing drawn behind it: nobody has seen the other side. Picture: NASA, ESA, C. Robert O’Dell and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0, edges faded by us',
-    'crab-nebula': 'A photograph from our side, colours from filters, nothing drawn behind it: nobody has seen the other side. Picture: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0, edges faded by us',
+    ...Object.fromEntries(NEBULAE_3D.map((n) => [n.id, nebulaNote(n)])),
     'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are photographs, tilted as measured. Their thickness and other sides are our drawing. Rings mark galaxies too faint to see',
     'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow. Of the clusters named, only Coma stands out in this survey. The other names mark measured places, and the galaxies behind them are further off',
     cmb: 'The sphere is 46 billion light years in radius: the comoving distance to where the oldest light started, in today’s stretched-out space, though the universe is only 13.8 billion years old. That light was released about 380,000 years after the Big Bang. Nothing is really this far away, and its tiny differences are shown far stronger than they are',
@@ -2173,7 +2173,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // height above the ground itself where there is ground, as the readout shows
       const h = Math.max(0, id === nearId ? f.alt : d - r);
       const fromSun = len(cam);
-      const inside = fromSun > PC ? (['pleiades', 'orion-nebula', 'ring-nebula', 'crab-nebula'] as const).find((k) => len(sub(PLACES[k].centre(), cam)) < 1.6 * PLACES[k].dist) : undefined;
+      const inside = fromSun > PC ? ['pleiades', 'orion-nebula', ...NEBULAE.map((n) => n.id)].find((k) => len(sub(PLACES[k].centre(), cam)) < 1.6 * PLACES[k].dist) : undefined;
       const far = inside ? { id: inside, band: 'interstellar' as const } : placeAt(fromSun, focusKey.startsWith('galaxy:') ? focusKey : id);
       // beside the star last flown to: within 0.05 pc (about 10,000 au) of it
       const sp = starAim >= 0 ? starOf(`star:${starAim}`) : null;

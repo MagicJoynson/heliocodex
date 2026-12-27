@@ -3,6 +3,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import Base from '../../layouts/Base.astro';
 import facts from '../../data/facts.json';
 import { places, placeById } from '../../lib/v2/atlas/places';
+import { NEBULAE_3D, nebulaFar } from '../../data/nebulae-3d';
 import '../../styles/journey-list.css';
 
 // how far from the Sun each place is, in words (the same distances the 3D view shows)
@@ -24,8 +25,7 @@ const nep = ((Math.max(...au) * 2 * 149597870.7) / 1e9).toFixed(0);
 
 // Clusters and nebulae the 3D view can visit that are not on the list of places.
 const clusters = {
-  'ring-nebula': { name: 'The Ring Nebula', far: 'about 2,000 light years, in Lyra', what: 'A shell of gas cast off by a dying star like the Sun.', drawn: 'Distance from NASA’s Messier catalogue. A Hubble photograph from our side, with nothing drawn behind it: ESA/Hubble, CC BY 4.0.' },
-  'crab-nebula': { name: 'The Crab Nebula', far: 'about 6,500 light years, in Taurus', what: 'The remains of a star seen to explode in 1054.', drawn: 'Distance from ESA/Hubble. A Hubble photograph from our side, with nothing drawn behind it: ESA/Hubble, CC BY 4.0.' },
+  ...Object.fromEntries(NEBULAE_3D.map((n) => [n.id, { name: n.name, far: `${nebulaFar(n)}, in ${n.in}`, what: n.what, drawn: `Distance from ${n.from}. ${n.infrared ? 'An infrared photograph' : 'A photograph'} from our side${n.unstarred ? ' with many stars in front of it removed' : ''}, with nothing drawn behind it: CC BY 4.0.` }])),
   pleiades: { name: 'The Pleiades', far: 'about 136 parsecs (444 light years), in Taurus', what: 'A young star cluster.', drawn: 'Distance from Melis et al. 2014, Science 345, 1029. The stars shown are the catalogue’s own: their directions are measured, and their depth within the cluster is drawn.' },
   'orion-nebula': { name: 'The Orion Nebula', far: 'about 388 parsecs (roughly 1,300 light years)', what: 'The nearest big star nursery.', drawn: 'Distance from Kounkel et al. 2017, the GOBELINS survey (arXiv 1609.04041). The stars shown are the catalogue’s own; the glowing gas is a Hubble photograph laid flat at the nebula’s distance.' },
 };
@@ -58,7 +58,7 @@ const steps: Step[] = [
     pic: { src: '/img/learn/proxima-centauri-hubble.jpg', w: 1100, h: 1079, alt: 'A single bright star with four thin spikes of light, among a few faint stars.', what: 'Proxima Centauri, by the Hubble Space Telescope.', credit: 'ESA/Hubble and NASA, CC BY 4.0' } },
   { id: 'milky-way-step', name: 'The Milky Way', width: 'About 100,000 light years across', go: 'milky-way',
     text: 'Every star you can see by eye belongs to this one galaxy.',
-    records: [['The Orion Nebula', '/deep-sky/orion-nebula'], ['Deep sky records', '/deep-sky']], places: ['night-sky', 'pleiades', 'orion-nebula', 'ring-nebula', 'crab-nebula', 'milky-way'],
+    records: [['The Orion Nebula', '/deep-sky/orion-nebula'], ['Deep sky records', '/deep-sky']], places: ['night-sky', 'pleiades', 'orion-nebula', ...NEBULAE_3D.map((n) => n.id), 'milky-way'],
     pic: { src: '/img/learn/milky-way-panorama-eso.jpg', w: 1100, h: 550, alt: 'The whole sky pieced together, with the Milky Way as a bright band across the middle.', what: 'The Milky Way as seen from the Earth, pieced together from many pictures of the whole sky.', credit: 'ESO/S. Brunier, CC BY 4.0' } },
   { id: 'universe', name: 'The universe we can see', width: 'About 93 billion light years across', go: 'cosmic-web',
     text: 'As the distance is today, it is 46 billion light years each way. The oldest light set out 13.8 billion years ago, and space has stretched since.',

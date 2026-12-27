@@ -424,6 +424,7 @@ import { groups } from '../lib/nav';
       import { STOPS as FAR_STOPS, stopAt, sAt, wideWords } from '../lib/v2/engine/pull-back';
       import { DRAWN, DRAWN_STAR, DRAWN_CLUSTER_STAR, drawnStarDisc, DRAWN_PLAIN, DRAWN_POINT, KIND_LABEL, type DrawnKind } from '../data/drawn-from';
       import { SUN_WIDTH_KM } from '../lib/sun';
+      import { NEBULAE_3D, nebula } from '../data/nebulae-3d';
       import { mountPhoneView, type PhoneView } from '../lib/v2/phone-view';
       const $ = (id: string) => document.getElementById(id)!;
       const body = document.body;
@@ -790,7 +791,8 @@ import { groups } from '../lib/nav';
               const name = midLine(r.of ?? world?.focus.name ?? r.target);
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
               cased($('r-k'), r.far ? 'Your distance from the Sun' : r.away && !world?.ringSystem ? `Distance from ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : r.solid && !world?.ringSystem ? `Height above ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : `Distance to ${name}`.replace(/ ([a-z])$/, '\u00a0$1'));
-              $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
+              // one of them has only a lower figure for its distance, and says so
+              $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist).replace(/^about/, r.far && nebula(world.focus.id)?.over ? 'more than' : 'about'));
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' && !reducedNow() ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
@@ -1915,12 +1917,12 @@ import { groups } from '../lib/nav';
           if (id.startsWith('star:') && besideDisc && !going) return [MW, [name, null]];
           if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
           // the two famous clouds of stars are places of their own, and are named
-          if (/^(pleiades|orion-nebula|ring-nebula|crab-nebula)$/.test(world.focus.id) && L >= 14.5 && L < 18.7) return [MW, [cap(world.focus.name), null]];
+          if ((/^(pleiades|orion-nebula)$/.test(world.focus.id) || nebula(world.focus.id)) && L >= 14.5 && L < 18.7) return [MW, [cap(world.focus.name), null]];
           if (L >= 23.7) return [[UN[0], null]];
           // out among the neighbouring galaxies we are no longer in our own
           if (id.startsWith('galaxy:') && !going) return [UN, ['Local Group', 'local-group'], [name.replace(/^The /, ''), null]];
           if (L >= 21.7) return [UN, ['Local Group', null]];
-          if (/^(pleiades|orion-nebula|ring-nebula|crab-nebula)$/.test(id) && !going) return [MW, [id === 'pleiades' ? 'The Pleiades' : id === 'orion-nebula' ? 'The Orion Nebula' : id === 'ring-nebula' ? 'The Ring Nebula' : 'The Crab Nebula', null]];
+          if ((id === 'pleiades' || id === 'orion-nebula' || nebula(id)) && !going) return [MW, [nebula(id)?.name ?? (id === 'pleiades' ? 'The Pleiades' : 'The Orion Nebula'), null]];
           if (L >= 18.7) return [UN, [MW[0], null]];
           if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
           if (id === 'solar-system') return [MW, [SS[0], null]];
