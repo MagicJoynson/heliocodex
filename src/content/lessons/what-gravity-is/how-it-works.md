@@ -29,7 +29,7 @@ questions:
     a: "No. Mass is how much matter you are made of; weight is how hard gravity pulls on it."
     why: "Mass is the same everywhere, while your weight on the Moon is about a sixth of what it is on the Earth."
 ---
-**Newton's rule.** In 1687 Isaac Newton published one rule that covered falling apples and orbiting moons alike.&#8288;<a class="src" href="https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00301" aria-label="Source: Newton, Principia (1687), book three, the Newton Project"></a> Every pair of objects pulls on each other with a force that depends on two things.
+**Newton's rule.** In 1687 Isaac Newton published one rule that covered falling apples and orbiting moons alike.&#8288;<a class="src" href="https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00301" aria-label="Source: Newton, Principia (1687), book three, the Newton Project"></a> (The story of the apple is not in the book.) The rule still works well enough to send spacecraft to Saturn. Every pair of objects pulls on each other with a force that depends on two things.
 
 - **Mass.** Double the mass of either object and the pull doubles.
 - **Distance.** Move them twice as far apart and the pull falls to a quarter. Three times as far, a ninth. This is an inverse-square law, the same pattern by which light fades.&#8288;<a class="src" href="https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" aria-label="Source: NASA, Basics of Space Flight: gravity and mechanics"></a>
@@ -64,5 +64,7 @@ Distance is measured between centres. Standing on the ground you are about 6,400
 | Starlight passing the Sun | Measured during the eclipse of 1919: the light bends by the amount Einstein predicted&#8288;<a class="src" href="https://arxiv.org/abs/0709.0685" aria-label="Source: Kennefick, Not only because of theory: Dyson, Eddington and the 1919 eclipse"></a> |
 | Clocks | Clocks run slightly faster high up than on the ground. Satellite navigation has to correct for it or it would drift by kilometres a day&#8288;<a class="src" href="https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html" aria-label="Source: Richard Pogge, Ohio State University, real-world relativity: the GPS navigation system"></a> |
 | Gravitational waves | Ripples in space from two black holes colliding, first detected in 2015&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2017/press-release/" aria-label="Source: Nobel Prize in Physics 2017, press release"></a> |
+
+The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
 
 Einstein's picture has passed every test so far. It does not fit together with the physics of the very small, and nobody yet knows how to join the two.
