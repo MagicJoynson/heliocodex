@@ -14,11 +14,11 @@
   "caption": "<b data-k=\"photograph\">A photograph.</b> The total eclipse of the Sun of 21 August 2017, seen from Madras in Oregon. The black disc is the Moon; the white glow is the Sun’s corona. Credit: NASA/Aubrey Gemignani."
  },
  "atoms-and-the-four-forces/how-it-works": {
-  "src": "/img/learn/whirlpool-m51-hubble.jpg",
-  "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
-  "width": 1100,
-  "height": 763,
-  "caption": "<b data-k=\"photograph\">A photograph.</b> A spiral: the Whirlpool Galaxy, about 28 million light years away, by the Hubble Space Telescope in January 2005. It is here for gravity, the weakest of the four forces, which has no limit to its reach and pulls a galaxy together. Credit: NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0."
+   "src": "/img/learn/sun-sunspots-sdo.jpg",
+   "alt": "The whole Sun as an orange disc with a cluster of dark spots below the middle.",
+   "width": 1024,
+   "height": 990,
+   "caption": "<b data-k=\"photograph\">A photograph, with colour added.</b> The Sun in October 2014, by NASA’s Solar Dynamics Observatory. All four forces are at work in making its light. Credit: NASA/SDO."
  },
  "brown-dwarfs/how-it-works": {
   "src": "/img/learn/gliese-229b-discovery.jpg",
