@@ -972,8 +972,10 @@ import { groups } from '../lib/nav';
             const panel = $('stopped');
             if (!panel.hidden) return;
             panel.hidden = false;
-            panel.style.top = `${Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0)}px`;
-            for (let at: Element = panel; at !== body && at.parentElement; at = at.parentElement) for (const e of at.parentElement.children) if (e !== at && e.tagName !== 'HEADER') e.setAttribute('inert', '');
+            // (where the site's header shows, the panel starts under it; on a phone it covers everything, the old distance with it)
+            const top = document.querySelector('header')?.getBoundingClientRect();
+            panel.style.top = `${top && top.height && !narrow.matches ? top.bottom : 0}px`;
+            for (let at: Element = panel; at !== body && at.parentElement; at = at.parentElement) for (const e of at.parentElement.children) if (e !== at && (e.tagName !== 'HEADER' || narrow.matches)) e.setAttribute('inert', '');
             $('reload').focus();
           },
         });
@@ -1010,7 +1012,10 @@ import { groups } from '../lib/nav';
           if (!params.has('gl')) { params.set('gl', ''); location.search = params.toString(); throw e; }
           const at = params.get('go') ?? 'saturn', planet = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(at);
           const to = Object.assign(document.createElement('a'), planet ? { href: `/${at}`, textContent: `Read about ${at[0].toUpperCase()}${at.slice(1)}` } : { href: '/explore/list', textContent: 'See the whole journey as a list' });
-          $('nope').querySelector('p')!.replaceChildren('The 3D view did not start: your browser’s graphics gave no answer. Reloading may help. ', to, '.');
+          $('nope').querySelector('p')!.replaceChildren('The 3D view did not start: your browser’s graphics gave no answer. ', to, '.');
+          const again = Object.assign(document.createElement('button'), { type: 'button', className: 'again', textContent: 'Reload' });
+          again.addEventListener('click', () => location.reload());
+          $('nope').querySelector('p')!.after(again);
         }
         document.documentElement.classList.remove('quick');
         console.error(e);
@@ -2054,7 +2059,8 @@ import { groups } from '../lib/nav';
       .stopped[hidden] { display: none; }
       .stopped p + p, .stopped button + p { margin: 16px 0 0; } .stopped a { color: #ebe6db; display: inline-flex; align-items: center; min-height: 44px; }
       .stopped p { margin: 0 0 20px; max-width: 28em; font: 400 1.125rem/1.5 var(--serif); color: #ebe6db; }
-      .stopped button { min-height: 44px; padding: 0 24px; border: 1px solid #ffb347; border-radius: 999px; background: none; font: 400 1.0625rem var(--serif); color: #ebe6db; cursor: pointer; }
+      .stopped button, .nope .again { min-height: 44px; padding: 0 24px; border: 1px solid #ffb347; border-radius: 999px; background: none; font: 400 1.0625rem var(--serif); color: #ebe6db; cursor: pointer; }
+      .nope .again { margin-bottom: 1.25rem; }
       .note.small { margin-top: 10px; opacity: .8; }
       body.in .note.small { opacity: 0; }
       .note.alt { margin-top: 14px; opacity: .9; } .note.alt a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }

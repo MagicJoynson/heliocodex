@@ -283,7 +283,7 @@ export interface DeepView {
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
+  extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; /** too small to see: a faint ring round its place */ mark?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
   behind?: (dir: V3) => boolean;
   /** the names of a planet system's own things stand on dark plates, where what lies behind them is bright */
@@ -1140,8 +1140,19 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const speck = document.createElement('i');
   speck.style.cssText = 'position:absolute;left:0;top:0;width:6px;height:6px;border:2px solid #ffd294;border-radius:50%;box-shadow:0 0 4px #000;will-change:transform;pointer-events:none;display:none;';
   labels.appendChild(speck);
+  const marks: HTMLElement[] = [];
+  let markN = 0;
+  function ringRound(x: number, y: number) {
+    let el = marks[markN];
+    if (!el) { el = document.createElement('i'); el.style.cssText = 'position:absolute;left:0;top:0;width:14px;height:14px;border:1px solid rgba(236,231,220,.34);border-radius:50%;will-change:transform;pointer-events:none;'; labels.appendChild(el); marks.push(el); }
+    el.style.transform = `translate(${(x - 8).toFixed(1)}px, ${(y - 8).toFixed(1)}px)`;
+    el.style.display = '';
+    markN++;
+  }
   function bodyNames(view: DeepView) {
     speck.style.display = 'none';
+    markN = 0;
+    for (const m of marks) m.style.display = 'none';
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
     const put = (it: (typeof list)[number], slots: number[]) => {
       const { e, p } = it;
@@ -1160,7 +1171,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         // a name must not lie across another world's dot
         const w = e.text.length * CH + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
         if (list.some((o) => o !== it && o.p[0] > x0 - 5 && o.p[0] < x0 + w + 5 && Math.abs(o.p[1] - y0) < 11)) continue;
-        if (tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off)) { slotOf.set(e.text, si); return true; }
+        if (tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off)) { slotOf.set(e.text, si); if (e.mark) ringRound(p[0], p[1]); return true; }
       }
       return false;
     };

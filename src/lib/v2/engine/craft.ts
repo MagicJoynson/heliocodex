@@ -263,6 +263,8 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       return `${CRAFT[id].about}. Sunlight takes ${Math.floor(min / 60)} hours ${min % 60} minutes to reach it`;
     },
     pos: placeAt,
+    /** whether it is out there on this date: launched, and on a path we draw */
+    flying,
     /** the date to set on the way to a craft that is not to be seen on this one */
     day: (id: string, jd: number): string | undefined => (CRAFT[id]?.day && !flying(id, jd) ? CRAFT[id].day : undefined),
     radius: (id: string) => CRAFT[id]?.radius ?? 3,

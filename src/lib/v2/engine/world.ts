@@ -1796,6 +1796,21 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (apart > disc * 2.4 + 14) extra.push({ text: m.name, go: m.id, dir, hot: false, alpha: 0.9, ...{ moon: true } });
       }
     }
+    // things too small to see get a faint ring and their name, three at the most, and none on a phone: the craft and dwarf
+    // planets round the world you are by, and, with the whole system in view, the Voyagers, Ceres and Pluto
+    if (!cruising && !view && !pb && !pass && !dive && o.canvas.clientWidth > 700 && o.canvas.clientHeight > 500) {
+      const far = len(sunRel) > 30 * AU, by = PLANETS.includes(focusKey) ? posOf(focusKey) : null;
+      let marked = 0;
+      for (const id of far ? ['craft:voyager-1', 'craft:voyager-2', 'ceres', 'pluto'] : by ? craft.ids() : []) {
+        const at = isCraftId(id) ? craft.pos(id, system.jd()) : system.pos(id);
+        if (!at || marked >= 3 || id === focusKey || !canFlyTo(id) || (isCraftId(id) && !craft.flying(id, system.jd())) || (!far && len(sub(at, by!)) > 1e10)) continue;
+        const dir = sub(at, cam);
+        // nothing bigger than a speck, and no ring in the Sun's own glare
+        if ((radOf(id) / len(dir)) * pxPerRad0 > 2 || Math.acos(Math.max(-1, Math.min(1, vdot(dir, sunRel) / (len(dir) * len(sunRel))))) * pxPerRad0 < 30) continue;
+        extra.push({ text: craft.name(id) ?? system.body(id)!.name, go: id, dir, hot: false, alpha: 0.8, ...{ moon: true, mark: true } });
+        marked++;
+      }
+    }
     // no aiming ring over a small world that is already in the middle: it would hide what you are looking at
     {
       const ahead = fwdOf(), middle = (id: string) => { const d = sub(posOf(id), cam); return (radOf(id) / len(d)) * pxPerRad0 < 60 && vdot(norm(d), ahead) > Math.cos(30 / pxPerRad0); };
