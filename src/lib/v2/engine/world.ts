@@ -1,5 +1,6 @@
 import { VIEWS, standAt, phaseOf, type View as Composed } from './views';
 import { createFrameAverage } from './governor';
+import { createGroundView } from './ground-view';
 import { frameAt, sAt, FROM, TO, type Way, onward, RINGS } from './pull-back';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
@@ -71,7 +72,7 @@ export interface Readout {
   /** a saved view's own line, without the rest of the note */
   why?: string;
   /** the ground in view is generated, not measured, and close enough to be mistaken for the real thing: say so loudly */
-  illustrative?: boolean; viewing?: boolean; viewLine?: string; viewRun?: 'on' | 'again';
+  illustrative?: boolean; viewing?: boolean; viewLine?: string; viewRun?: 'on' | 'again'; head?: 'turn' | 'back';
   marks?: { name: string; x: number; y: number }[];
   /** out beyond the planets, where the distance that matters is from the Sun */
   far?: boolean;
@@ -392,6 +393,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // fetched when you go in (after the first view has its bandwidth), not before
   const lazyMaps = new Map<string, () => void>(), smallMaps = new Map<string, () => void>();
   const MAP_DIM = 0.54;
+  const PLAIN: Record<string, string> = { mercury: '#a39d96', venus: '#f0dcb0', jupiter: '#e0c9a8', saturn: '#f2dcab', uranus: '#c4e8ee', neptune: '#7fa6f0' };
   // 4096 maps the site already has, for a close look on a computer
   const hiMaps = createHiMaps({ mercury: '/textures/4k_mercury.webp', moon: '/textures/moons/hi/moon.webp' }, quality.tier === 3, (url) => loader.loadAsync(url), () => { stillUntil = performance.now() + 1500; });
   const usualMaps = new Map<string, THREE.Texture>();
@@ -403,6 +405,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // two pictures: a 1k copy, which is enough while the world is small on screen, and the 2k map, which comes when it
     // grows or is flown to
     const [map, soft] = [0, 1].map(() => { const t = new THREE.Texture(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; });
+    // until a map is in, a plain ball in the planet's own colour: never a black hole among its rings
+    const paint = PLAIN[p];
+    if (paint) { const c = document.createElement('canvas'); c.width = c.height = 1; const x = c.getContext('2d')!; x.fillStyle = paint; x.fillRect(0, 0, 1, 1); for (const t of [map, soft]) { t.image = c; t.needsUpdate = true; } }
     const sharp = uniform(0) as any;
     const globe = makeGlobe(p, RADII[p], map, soft, sharp);
     // until a picture arrives the ball is plain grey; when it does, the colour comes up over about a second instead of popping in
@@ -423,7 +428,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const into = big ? map : soft;
       if (!big && full) return;
       // (the Earth's sharper day picture, from earth.ts, may land first and is not put back to this one)
-      if (!(big && (into.image as { width?: number } | null)?.width! > t.image.width)) { into.image = t.image; into.needsUpdate = true; }
+      if (!(big && (into.image as { width?: number } | null)?.width! > t.image.width)) { into.dispose(); into.image = t.image; into.needsUpdate = true; }
       stillUntil = performance.now() + 1500;
       if (big) crossIn(); else comeUp();
     }).catch((e) => { if (!shown) setDim(p, 1); console.error(`the map of ${p} did not load`, e); }); };
@@ -1330,6 +1335,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       sky.paleEarth(v.stand.kind === 'craft');
       sky.plainSun(v.stand.kind === 'transit');
       for (const [id, dot] of sky.glints) dot.visible &&= v.stand.kind !== 'craft' || id === 'earth';
+      if (v.stand.kind !== 'ground') { ground.leave(); flight.turnHead(null); }
       view = v;
       focusId = PLANETS.includes(v.from) ? '' : v.from; focusKey = v.from; focusName = craft.name(v.from) ?? v.name; focusHold = 0;
       entered = true;
@@ -1343,9 +1349,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // The Moon's shadow: we stand still over the place it is darkest longest, and the clock runs the shadow in to there
   let stood: { id: string; off: V3; look: V3; up: V3 } | null = null, sweepTo = 0;
   const endSweep = () => { if (!sweepTo) return; sweepTo = 0; system.setRate(1); };
+  const ground = createGroundView({ renderer, camera, local, stars: sky, canvas: o.canvas, at: (id) => (id === 'sun' ? sunPos : system.pos(id)!), lensFov: (deg) => lensFov(deg), setLens: (fov) => setLens(fov), calm: () => reduced || reducedMotion });
   const holdView = () => {
     if (sweepTo && system.rate !== SWEEP_RATE) sweepTo = 0; // (the reader has taken the clock)
     if (sweepTo && system.timeMs >= sweepTo) { const at = sweepTo; endSweep(); system.setTime(new Date(at).toISOString()); }
+    if (view!.stand.kind === 'ground') { const g = ground.hold(view!.from); flight.turnHead(ground); flight.standAt(g.eye, g.look, g.up); return; }
     const s = stood?.id === view!.id ? { eye: add(posOf(view!.from), stood.off), look: stood.look, up: stood.up } : standAt(view!, where); flight.standAt(s.eye, s.look, s.up); if (view!.lift && !mapFades.some((f) => f.id === view!.at)) { setDim(view!.at, view!.lift); if (view!.at === 'earth') earth?.lift(view!.lift); } // an upright pair needs height, not width
     setLens(view!.stand.kind === 'pair' && camera.aspect < 1 ? view!.lens * 1.3 : lensFov(view!.lens)); };
   /** the picture is let go of: the ordinary lens again */
@@ -1353,7 +1361,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   let clockWas: number | 'live' | null = null;
   const leaveView = () => {
     if (!view) return;
-    endSweep(); stood = null;
+    endSweep(); stood = null; ground.leave(); flight.turnHead(null);
     if (view.lift) { setDim(view.at, 1); earth?.lift(1); }
     compose(null); earth?.lamps(1);
     sky.plainSun(false);
@@ -1382,11 +1390,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const paces = new Map<string, (s: number) => number>();
   const wideHalf = () => (camera.aspect < 1 ? 0 : Math.tan((usualLens() * Math.PI) / 360));
   const pace = (ride: string, s: number) => {
-    if (ride !== 'voyager' && ride !== 'dive') return 1;
     const tall = camera.aspect < 1, key = `${ride} ${tall}`;
     let p = paces.get(key);
     if (!p) {
-      if (ride === 'voyager') { const toSun = norm(scale(posOf('neptune'), -1)); p = ridePace(voyager2.SECONDS, (t) => voyager2.shot(voyager2.date(t), toSun, radOf('neptune'), tall, usualLens(), { yaw: 0, pitch: 0, zoom: 1 })); }
+      if (ride === 'juno') { const toSun = norm(scale(posOf('jupiter'), -1)); p = ridePace(PASS_SECONDS, (t) => passShot(passDate(t), toSun, radOf('jupiter'), tall, { yaw: 0, pitch: 0, zoom: 1 })); }
+      else if (ride === 'voyager') { const toSun = norm(scale(posOf('neptune'), -1)); p = ridePace(voyager2.SECONDS, (t) => voyager2.shot(voyager2.date(t), toSun, radOf('neptune'), tall, usualLens(), { yaw: 0, pitch: 0, zoom: 1 })); }
       else { const toSun = norm(scale(posOf('saturn'), -1)), pole = where.ringPole(); p = ridePace(DIVE_SECONDS, (t) => { const jd = diveDate(t); return diveShot(t, cassiniAt(jd), cassiniAt(jd - 1 / 86400), pole, toSun, radOf('saturn'), wideHalf()); }); }
       paces.set(key, p);
     }
@@ -1517,10 +1525,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     moveDate(clockWas === 'live' ? null : new Date(clockWas).toISOString()); clockWas = null;
   };
   // a drag, a pinch, the wheel or a flying key takes over from where the picture was taken
-  const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view) return; leaveView(); flight.setFree(); };
+  const takeOver = () => { if (pendingView) { pendingView = null; o.onViewLeft?.(); } if (!view || view.stand.kind === 'ground') return; leaveView(); flight.setFree(); };
   o.canvas.addEventListener('pointerdown', takeOver, true);
   o.canvas.addEventListener('wheel', takeOver, { capture: true, passive: true });
-  addEventListener('keydown', (e) => { if ((view || pendingView) && /^(Key[WASDQE]|Arrow)/.test(e.code) && !(e.target as HTMLElement)?.closest?.('input, button, a, [role="tab"]')) takeOver(); }, true);
+  addEventListener('keydown', (e) => {
+    if (!(view || pendingView) || !/^(Key[WASDQE]|Arrow)/.test(e.code) || (e.target as HTMLElement)?.closest?.('input, button, a, [role="tab"]')) return;
+    // standing on a moon the arrows turn your head; a flying key lifts you off
+    if (view?.stand.kind === 'ground') { if (/^Key/.test(e.code)) { leaveView(); flight.setFree(); } return; }
+    takeOver();
+  }, true);
 
   // the doorway is held at half rate (30 a second is plenty for a slow turn) and, with reduced motion or
   // data saving on, drawn only for a moment and then left as a still frame until you go in or resize
@@ -1540,7 +1553,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (riding && ride) { ride.step(dt); ride.draw(renderer, o.canvas.clientWidth, o.canvas.clientHeight, wall * 1000); return; }
     // the governor ignores a one-off stall (a tab switch, a shader compiling), and counts a run of slow pictures
     frameAvg.add(wall * 1000, rested); rested = false;
-    if ((sinceAdjust += dt) > 1.5) {
+    if ((sinceAdjust += Math.min(wall, 0.4)) > 1.5) {
       sinceAdjust = 0;
       const prev = ratio;
       // a heavy effect gives up its own detail first (heavy-budget.ts), so the rest of the view holds while it can
@@ -1601,7 +1614,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // anything that starts a trip takes over from the pull back
     if (pb) { if (f.mode === 'cruise') pb = null; else stepPull(Math.min(wall, 0.25)); }
     if (view) { if (flight.mode === 'idle') holdView(); else leaveView(); }
-    if (entered && !arrived && f.mode !== 'cruise' && (f.mode !== 'idle' || view || pb || opened)) { arrived = true; o.onArrive?.(); }
+    // (the opening's still picture stays until Saturn has its own map, or there would be rings round a hole)
+    const bare = opened && (lits.get('saturn')?.dim.value ?? 1) < 0.99 && performance.now() - openedAt < 30_000;
+    if (entered && !arrived && !bare && f.mode !== 'cruise' && (f.mode !== 'idle' || view || pb || opened)) { arrived = true; o.onArrive?.(); }
     const cam = flight.pos;
     camera.quaternion.copy(flight.q);
     camera.position.set(0, 0, 0);
@@ -2031,6 +2046,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         return v.z < 1 && Math.abs(v.x) < 0.98 && Math.abs(v.y) < 0.98 ? [{ name: PLANET_NAMES[id] ?? 'The Sun', x: (v.x + 1) / 2 * o.canvas.clientWidth, y: (1 - v.y) / 2 * o.canvas.clientHeight }] : [];
       }) : undefined,
       // the shadow, stopped at its longest: it can be let run on, and seen again
+      head: view?.stand.kind === 'ground' ? (ground.away ? 'back' as const : 'turn' as const) : undefined,
       viewRun: view?.stand.kind === 'shadow' && !sweepTo && !reduced && !reducedMotion ? (system.timeMs < Date.parse(view.time!) + (view.stand.out - 1) * 60_000 ? 'on' as const : 'again' as const) : undefined,
       strayed,
       own: f.mode === 'cruise' ? undefined : (() => {
@@ -2049,7 +2065,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: pass?.kind === 'voyager' ? `Voyager 2’s real path, 25 August 1989, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 4` : `${Number((voyager2.rate(passSecond()) * pace('voyager', passSecond())).toPrecision(2)).toLocaleString('en-GB')}× life`}. ${voyager2.moment(passSecond()).words}` : pass ? `Juno’s real path, 27 August 2016, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 5` : `${passRate(passSecond()).toLocaleString('en-GB')}× life`}. Cloud detail simulated; poles left plain` : dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' && nearId === 'enceladus' ? 'Ice stands about 500 km high or more, measured by Cassini. Each jet is drawn. Circle round and they fade: fine ice shines most with the Sun behind it. The ground is a map from Cassini pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' && nearId === 'io' ? 'New Horizons saw Tvashtar’s plume, about 330 km high, in 2007. It may not be erupting now. Its shape and glow are drawn. The ground is a map from Galileo and Voyager pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: pass?.kind === 'voyager' ? `Voyager 2’s real path, 25 August 1989, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 4` : `${Number((voyager2.rate(passSecond()) * pace('voyager', passSecond())).toPrecision(2)).toLocaleString('en-GB')}× life`}. ${voyager2.moment(passSecond()).words}` : pass ? `Juno’s real path, 27 August 2016, ${reduced || reducedMotion ? `picture ${pass.still + 1} of 5` : `${Number((passRate(passSecond()) * pace('juno', passSecond())).toPrecision(2)).toLocaleString('en-GB')}× life`}. Cloud detail simulated; poles left plain` : dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' && nearId === 'enceladus' ? 'Ice stands about 500 km high or more, measured by Cassini. Each jet is drawn. Circle round and they fade: fine ice shines most with the Sun behind it. The ground is a map from Cassini pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' && nearId === 'io' ? 'New Horizons saw Tvashtar’s plume, about 330 km high, in 2007. It may not be erupting now. Its shape and glow are drawn. The ground is a map from Galileo and Voyager pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -2763,6 +2779,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get gear() { return flight.gear; },
     setGear: flight.setGear,
     onGear: flight.onGear,
+    /** standing on a moon: the Look around button turns your head, and then faces you back */
+    turnHead() { ground.button(); },
     onPadFree: flight.onPadFree,
     backend, depthMode,
     /** where the Sun is on screen, for the threshold ring to close onto */

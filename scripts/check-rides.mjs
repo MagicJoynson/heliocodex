@@ -28,10 +28,34 @@ const sunFrom = (lon) => [-Math.cos(lon / deg), 0, Math.sin(lon / deg)];
 const SCREENS = [['a wide screen', 1.6, 55], ['a phone', 390 / 844, 78]];
 const RIDES = {
   'Voyager 2 at Neptune': { paced: true, secs: voyager.SECONDS, at: (s, asp, base) => { const jd = voyager.date(s); return { ...voyager.shot(jd, sunFrom(283), 24_622e3, asp < 1, base, still), craft: voyager.voyagerAt(jd) }; } },
-  'Juno at Jupiter': { secs: juno.PASS_SECONDS, at: (s, asp) => { const jd = juno.passDate(s); return { ...juno.passShot(jd, sunFrom(10), 69_911e3, asp < 1, still), craft: juno.junoPassAt(jd) }; } },
+  'Juno at Jupiter': { paced: true, secs: juno.PASS_SECONDS, at: (s, asp) => { const jd = juno.passDate(s); return { ...juno.passShot(jd, sunFrom(10), 69_911e3, asp < 1, still), craft: juno.junoPassAt(jd), planet: 69_911e3 }; } },
   'Cassini’s last dive': { paced: true, secs: dive.DIVE_SECONDS, lost: 17, at: (s, asp, base) => { const jd = dive.diveDate(s), craft = cassiniAt(jd); return { ...dive.diveShot(s, craft, cassiniAt(jd - 1 / 86400), pole, sunFrom(268), 58_232e3, asp < 1 ? 0 : Math.tan(base / 2 / deg)), craft }; } },
 };
 const bad = [];
+/** a ride that is about a planet as well as a craft keeps the planet in a computer's picture: either it covers a good
+    part of the picture, or a fair share of its ball is there, never only a sliver at an edge */
+for (const [ride, r] of Object.entries(RIDES)) for (const [W, H] of [[1200, 800], [1366, 768], [1440, 900], [1920, 950]]) {
+  let out = 0, spans = [];
+  for (let s = 0; s < r.secs; s += 1 / HZ) {
+    const v = r.at(s, W / H, 55); if (!v.planet) break;
+    const look = norm(v.look), up = norm(sub(v.up, scale(look, dot(v.up, look)))), right = cross(look, up), tan = Math.tan((v.lens ?? 55) / 2 / deg);
+    const to = scale(v.eye, -1), mid = norm(to), ball = Math.cos(Math.asin(Math.min(1, v.planet / len(to))));
+    // how much of the picture looks at the planet, and how much of the planet is in the picture
+    let covered = 0, inside = 0, all = 0;
+    for (let i = 0; i < 24; i++) for (let j = 0; j < 16; j++) {
+      const x = ((i + 0.5) / 12 - 1) * tan * (W / H), y = ((j + 0.5) / 8 - 1) * tan;
+      if (dot(norm([0, 1, 2].map((n) => look[n] + right[n] * x + up[n] * y)), mid) > ball) covered++;
+    }
+    const side = norm(cross(mid, Math.abs(mid[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0])), other = cross(mid, side);
+    for (let i = 0; i < 200; i++) { // spread evenly over the cap of sky the ball fills
+      const c = 1 - ((i + 0.5) / 200) * (1 - ball), k = Math.sqrt(1 - c * c), a = i * 2.399963;
+      const d = [0, 1, 2].map((n) => mid[n] * c + side[n] * k * Math.cos(a) + other[n] * k * Math.sin(a)), deep = dot(d, look);
+      all++; if (deep > 0 && Math.abs(dot(d, right) / deep) < tan * (W / H) && Math.abs(dot(d, up) / deep) < tan) inside++;
+    }
+    if (covered / 384 < 0.05 && inside / all < 0.5) { out += 1 / HZ; const l = spans.at(-1); if (l && s - l[1] < 0.1) l[1] = s; else spans.push([s, s]); }
+  }
+  if (out) bad.push(`${ride}, ${W} wide: the planet is out of the picture for ${out.toFixed(1)} s (${spans.map((a) => a.map((n) => n.toFixed(1)).join(' to ')).join(', ')} into the ride)`);
+}
 /** computer screens on which the craft is held clear of the words at the top left, and how far those reach, px */
 const WIDE = [[1366, 768], [1920, 950]], WORDS = [630, 265];
 for (const [ride, r] of Object.entries(RIDES)) for (const [W, H] of WIDE) {

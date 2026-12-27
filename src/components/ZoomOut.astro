@@ -24,7 +24,7 @@ const plates = [
 ];
 // the words for each step: the headline, one sentence under it, and where "Explore in 3D" goes
 const words = [
-  { h: 'The Earth is 12,742 km across.', t: 'Every ocean, mountain and city we know is on this one world. Start here and step out, one picture at a time, to the edge of what can be seen.', go: 'earth' },
+  { h: 'The Earth is 12,742 km across.', t: 'Every ocean, mountain and city we know is on this one world. Start here and step out, one picture at a time, to the edge of what can be seen.', go: '' },
   { h: 'The Sun is 109 Earths across.', t: 'It is 1.39 million km from edge to edge, and every planet in the Solar System goes round it.', go: 'solar-system' },
   { h: `Neptune’s orbit alone is ${nep} billion kilometres across.`, t: 'The eight planets, each on its own path round the Sun, drawn to one scale.', go: 'solar-system' },
   { h: 'The nearest star beyond the Sun is about 40 trillion kilometres away.', t: 'That is Proxima Centauri, as the Hubble telescope sees it. Its light takes 4.25 years to reach us, and the stars nearest the Sun all lie within about 9 light years.', go: 'neighbourhood' },
@@ -58,7 +58,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
     <p class="zoom-step"><span id="zs-n">Step 1 of 6</span> · <span id="zs-name">The Earth</span></p>
     <h1 id="zoom-h">{words[0].h}</h1>
     <p class="zoom-lede" id="zs-lede">{words[0].t}</p>
-    <p class="zoom-cta"><a class="zoom-enter" id="zs-go" href={`/explore?go=${words[0].go}`}>Explore in 3D</a><a class="zoom-browse" href="/universe">Browse the universe</a></p>
+    <p class="zoom-cta"><a class="zoom-enter" id="zs-go" href="/explore">Explore in 3D</a><a class="zoom-browse" href="/universe">Browse the universe</a></p>
   </div>
   <div class="zoom-foot">
     <p class="zoom-credit" id="zg-credit">{plates[0].says ?? KINDS[plates[0].of]} {plates[0].credit}</p>
@@ -99,7 +99,7 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
       // the last step has nowhere further to go, so its one way on is the view that flies the whole distance
       const last = n === meta.length - 1;
       const go = q('zs-go') as HTMLAnchorElement, next = q('zp-next') as HTMLButtonElement, far = q('zp-far');
-      go.href = last ? '/explore?pull=1' : `/explore?go=${meta[n].go}`;
+      go.href = last ? '/explore?pull=1' : meta[n].go ? `/explore?go=${meta[n].go}` : '/explore';
       go.textContent = last ? 'How big is it all? See it in 3D' : 'Explore in 3D';
       const held = document.activeElement === next;
       root.toggleAttribute('data-last', last);

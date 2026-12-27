@@ -337,7 +337,7 @@ import { groups } from '../lib/nav';
     </div>
     <div class="coach" id="coach" hidden role="note">
       <p><b>1</b><span class="fine-only">Drag to go round it</span><span class="coarse-only">Drag to go round it</span></p>
-      <p><b>2</b><span class="fine-only">Click a world to fly there</span><span class="coarse-only">Tap a world, then Fly here</span></p>
+      <p><b>2</b><span>Go to takes you to other worlds</span></p>
       <p><b>3</b><span class="fine-only">Scroll to go closer or back. W A S D to fly</span><span class="coarse-only">Look around lets you fly</span></p>
       <button type="button" id="coach-ok">Got it</button>
     </div>
@@ -356,7 +356,7 @@ import { groups } from '../lib/nav';
         <button type="button" id="pull-done" class="pull-icon" data-says="Done" aria-label="Done"></button>
       </div>
     </section>
-    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
+    <p class="hint" id="hint" aria-hidden="true"><span class="fine-only">Drag to go round · Scroll to go closer · Go to for other worlds · W A S D to fly</span><span class="coarse-only">Drag to go round · Spread two fingers to go closer · Go to for other worlds</span><span class="brief-only">Drag to go round · Spread to zoom</span></p>
     <section class="tour" id="tour" aria-label="Guided tour" hidden>
       <p class="tour-k" id="tour-k">Stop 1 of 10</p>
       <h2 class="tour-h" id="tour-h">Home</h2>
@@ -368,6 +368,7 @@ import { groups } from '../lib/nav';
       </div>
     </section>
     <p class="sr" id="said" role="status" aria-live="polite"></p>
+    <a id="arrived-read" hidden></a>
 
     <div class="pad" id="pad" aria-hidden="true"><span>Ahead</span><i></i><span>Astern</span></div>
     <p class="tech" id="tech"></p>
@@ -524,6 +525,30 @@ import { groups } from '../lib/nav';
         const d = star ? (r.starDisc ? drawnStarDisc(r.starDisc, !!r.starMottled, r.starBy, inCluster.has(id)) : inCluster.has(id) ? DRAWN_CLUSTER_STAR : DRAWN_STAR) : DRAWN[id] ?? (noSize.has(id) ? DRAWN_POINT : kinds[id] && /^(Moon of|Dwarf|Asteroid|Comet|Small)/.test(kinds[id]) ? DRAWN_PLAIN : undefined);
         if (id === 'titan' && !world?.titanGround) return { kind: 'illustrative', head: `${KIND_LABEL.illustrative} · haze, after Cassini`, full: 'Illustrative: our drawing of the haze that hides Titan’s ground, coloured after Cassini’s photograph. See the ground shows the map underneath.' };
         return d ? { kind: d.kind, tag: (d as { tag?: string }).tag, head: `${KIND_LABEL[d.kind]} · ${d.short}`, full: `${KIND_LABEL[d.kind]}: ${d.line.charAt(0).toLowerCase()}${d.line.slice(1)}.` } : null;
+      };
+      // did the last thing done come from a keyboard or a screen reader (whose click carries no count)?
+      let byKeys = false, jumped = false;
+      addEventListener('keydown', () => { byKeys = true; }, true);
+      addEventListener('pointerdown', () => { byKeys = false; }, true);
+      addEventListener('click', (e) => { byKeys = e.detail === 0; }, true);
+      const worldPages = new Set<string>();
+      import('../lib/worlds').then((w) => { for (const id of w.PLANET_PAGES) worldPages.add(`/${id}`); for (const b of w.outlineWorlds) worldPages.add(`/worlds/${b.id}`); }).catch(() => {});
+      const arrivedAt = (r: Parameters<typeof drawnLine>[0] & { note?: string }) => {
+        const id = focusId;
+        // (a saved view says its own words, and is not a place with a page)
+        if (!id || !world || world.focus.id !== id || VIEWS.some((v) => v.name === world.focus.name)) { $('arrived-read').hidden = true; return; }
+        const name = midLine(world.focus.name), about = drawnLine(r)?.full ?? r.note ?? '';
+        $('said').textContent = `Now at ${name}. ${kinds[id] ? `${kinds[id]}. ` : ''}${about}`;
+        const craft = id.startsWith('craft:') ? id.slice(6).replace('cassini', 'cassini-huygens') : '';
+        const href = craft ? (craft === 'webb' ? '' : `/spacecraft/${craft}`) : [`/${id}`, `/worlds/${id}`].find((p) => worldPages.has(p)) ?? '';
+        const link = $('arrived-read') as HTMLAnchorElement;
+        link.hidden = !href;
+        if (!href) return;
+        link.href = href; link.textContent = `Read about ${name}`;
+        // the keyboard was left on the view (or nowhere) by the control that started the trip
+        // (or on a button in a sheet that has just been put away, which the browser has not caught up with yet)
+        const at = document.activeElement;
+        if (byKeys && (!at || at === body || at === $('space') || !at.getClientRects().length)) link.focus({ preventScroll: true });
       };
       // one unit for the whole of a trip, so the figure can be watched: light years a second between the stars, times light speed nearer home
       let inYears = false;
@@ -741,6 +766,9 @@ import { groups } from '../lib/nav';
           } : undefined,
           forceWebGL: params.has('gl') || (() => { try { return sessionStorage.getItem('hc-gl') === '1'; } catch { return false; } })(),
           onReadout(r) {
+            if (r.mode === 'cruise') $('arrived-read').hidden = true;
+            if ((jumped || (prevMode === 'cruise' && r.mode !== 'cruise')) && r.mode !== 'free' && !body.classList.contains('touring')) arrivedAt(r);
+            jumped = false;
             if ((r.strayed ?? '') !== strayed) { strayed = r.strayed ?? ''; refreshBack(); }
             if (r.mode === 'cruise') {
               cased($('r-k'), `On the way to ${midLine(world?.focus.name ?? r.target)}`);
@@ -769,7 +797,7 @@ import { groups } from '../lib/nav';
               // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
               const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone the note is in the place panel, already opened by a tap, so all of it shows
-              const whole = narrow.matches, cut = !whole && note.startsWith('Gold glints') ? note.indexOf('. ') : -1;
+              const whole = narrow.matches, cut = !whole && (note.startsWith('Gold glints') || note.startsWith('Near Enceladus') && innerWidth < 1400) ? note.indexOf('. ') : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
               const sig = (whole ? 'whole|' : '') + (d ? d.head + '|' + d.full : note);
               if (gen.dataset.sig !== sig) {
@@ -817,11 +845,12 @@ import { groups } from '../lib/nav';
             body.classList.toggle('free', r.mode === 'free');
             {
               const free = r.mode === 'free', group = $('gears') as HTMLElement, pill = gearPill() as HTMLElement;
-              group.hidden = !body.classList.contains('arrived') || (!free && r.mode !== 'orbit');
+              body.classList.toggle('standing', !!r.head);
+              group.hidden = !body.classList.contains('arrived') || (!free && r.mode !== 'orbit' && !r.head);
               if (pill.hidden === free) { pill.hidden = !free; if (!free) shutGear(); }
               const b = $('mode-btn'), name = free && world ? midLine(world.circleName) : '';
-              const label = !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
-              if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', !free ? 'Look around: fly free from here' : `Circle ${name}`); }
+              const label = r.head === 'back' ? 'Face Jupiter' : !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
+              if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', r.head === 'back' ? 'Face Jupiter again' : r.head ? 'Look around: turn all the way round' : !free ? 'Look around: fly free from here' : `Circle ${name}`); }
             }
             $('gear-name').textContent = gearName(r.gear);
             $('gear-name-big').textContent = r.gear > 0 && r.gear < 8 ? gearName(r.gear) : '';
@@ -891,6 +920,7 @@ import { groups } from '../lib/nav';
             const u = new URL(location.href); u.searchParams.set('go', id); u.searchParams.delete('d'); history.replaceState(history.state, '', u);
           },
           onJump() {
+            jumped = true;
             // reduced motion, or a composed view: the camera has jumped; let it come up out of black instead
             const v = $('veil');
             v.classList.remove('lift'); void v.offsetWidth; v.classList.add('lift');
@@ -1013,7 +1043,11 @@ import { groups } from '../lib/nav';
         shutPops(p.sheet);
         if (open && narrow.matches) tourStop(); // on a phone the tour card and a sheet would share the same spot
         p.sheet.hidden = !open; p.btn.setAttribute('aria-expanded', String(open));
-        if (open) (p.sheet.querySelector('button, input') as HTMLElement | null)?.focus();
+        if (open) {
+          // on a touch screen the search box would bring up the keyboard over the pictures: the list takes the focus instead
+          if (p.sheet.id === 'goto-list' && matchMedia('(pointer: coarse)').matches) { p.sheet.tabIndex = -1; p.sheet.focus({ preventScroll: true }); }
+          else (p.sheet.querySelector('button, input') as HTMLElement | null)?.focus();
+        }
       });
       addEventListener('keydown', (e) => { if (e.key === 'Escape') { const o = pops.find((p) => !p.sheet.hidden); if (o) { shutPops(); backTo(o.btn); } } });
       addEventListener('pointerdown', (e) => { if (!pops.some((p) => p.wrap.contains(e.target as Node))) shutPops(); });
@@ -1044,6 +1078,7 @@ import { groups } from '../lib/nav';
           row.appendChild(b);
         }
         if (head === 'Further out') { h.classList.add('goto-far'); row.classList.add('goto-far-row'); }
+        if (head === 'The Sun and planets') row.classList.add('goto-planets');
         list.appendChild(row);
       }
       // the planets, then the places beyond them: a visitor looking for a galaxy should not scroll past fifty moons
@@ -1057,13 +1092,11 @@ import { groups } from '../lib/nav';
       { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
         const row = document.createElement('div'); row.className = 'goto-row';
         for (const v of VIEWS) {
+          if (v.stand.kind === 'ground') continue; // these have their stills, at the top
           const b = document.createElement('button'); b.type = 'button'; b.textContent = v.name;
           b.addEventListener('click', () => openView(v));
           row.appendChild(b);
         }
-        const far = document.createElement('button'); far.type = 'button'; far.textContent = 'How big is it all';
-        far.addEventListener('click', () => { shutPops(); startPull(); ($('pull-play') as HTMLElement).focus({ preventScroll: true }); });
-        row.prepend(far);
         list.prepend(h, row); }
       // Surprise me: somewhere good, from a list chosen by hand. None comes round again until all have been seen, and none is
       // where you are already. The first three are sure winners. Held in memory only: nothing is stored
@@ -1081,6 +1114,26 @@ import { groups } from '../lib/nav';
           if (v) openView(v); else { ($('space') as HTMLElement).focus({ preventScroll: true }); goTo(id); }
         });
         list.prepend(b); }
+      // first of all: the best things, each with a still from this view (fetched only once the list is opened), then the planets
+      { const onward = () => ($('space') as HTMLElement).focus({ preventScroll: true });
+        const top: [string, string, string, () => void][] = [
+          ['juno', 'Ride with Juno', 'Over Jupiter, 2016', () => { world.ridePass('juno'); onward(); }],
+          ['voyager', 'Ride with Voyager 2', 'Past Neptune, 1989', () => { world.ridePass('voyager'); onward(); }],
+          ['cassini', 'Cassini’s last dive', 'Into Saturn, 2017', () => { world.watchDive(); onward(); }],
+          ['europa', 'Standing on Europa', 'Jupiter from the ground', () => openView(VIEWS.find((x) => x.id === 'europa-ground')!)],
+          ['enceladus', 'Standing on Enceladus', 'Saturn over broken ice', () => openView(VIEWS.find((x) => x.id === 'enceladus-ground')!)],
+          ['how-big', 'How big is it all', 'From the Earth to the oldest light', () => { startPull(); ($('pull-play') as HTMLElement).focus({ preventScroll: true }); }],
+        ];
+        const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Rides and great views';
+        const row = document.createElement('div'); row.className = 'goto-row goto-top';
+        for (const [still, name, line, go] of top) {
+          const b = document.createElement('button'); b.type = 'button';
+          const img = document.createElement('img'); img.dataset.src = `/img/explore/goto-${still}.webp`; img.alt = ''; img.width = 84; img.height = 52;
+          const words = document.createElement('span'), small = document.createElement('small'); small.textContent = line; words.append(name, small);
+          b.append(img, words); b.addEventListener('click', () => { shutPops(); go(); }); row.append(b);
+        }
+        const planets = list.querySelector('.goto-planets')!;
+        list.prepend(h, row, planets.previousElementSibling!, planets); }
       // search: type a name, go there. Places and the named stars of the catalogue.
       const find = document.createElement('input');
       find.type = 'search'; find.id = 'goto-find'; find.autocomplete = 'off'; find.placeholder = 'Search: Mars, Sirius…'; find.setAttribute('aria-label', 'Search for a place or a star'); find.className = 'goto-find';
@@ -1183,7 +1236,7 @@ import { groups } from '../lib/nav';
         if ($('sys-compare').dataset.what === 'star') { skyView = skyView === 'star' ? 'day' : 'star'; world.seeSky(skyView); }
         else world.compareOrbit = !world.compareOrbit;
       });
-      $('goto-btn').addEventListener('click', () => { showStars(); loadCatalogue(); renderMarks(); });
+      $('goto-btn').addEventListener('click', () => { list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); showStars(); loadCatalogue(); renderMarks(); });
       find.addEventListener('focus', loadCatalogue);
       // Enter goes to the first result
       find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = results.querySelector('button'); if (first) { e.preventDefault(); first.click(); } } });
@@ -1467,14 +1520,14 @@ import { groups } from '../lib/nav';
       const circleHint = () => {
         const h = $('hint');
         if (narrow.matches) { h.classList.remove('show'); return; }
-        h.querySelector('.fine-only')!.textContent = 'Drag to go round · Scroll to go closer · Click a world to go there · W A S D to fly';
-        h.querySelector('.coarse-only')!.textContent = 'Drag to go round · Spread two fingers to go closer · Tap a world, then Fly here';
+        h.querySelector('.fine-only')!.textContent = 'Drag to go round · Scroll to go closer · Go to for other worlds · W A S D to fly';
+        h.querySelector('.coarse-only')!.textContent = 'Drag to go round · Spread two fingers to go closer · Go to for other worlds';
         h.querySelector('.brief-only')!.textContent = 'Drag to go round · Spread to zoom';
         showHint(6000);
       };
       // (the first tips are done with once you take the controls: left up, they covered the button just pressed and the keyboard lost its place)
       const toggleFly = () => { if (!$('coach').hidden) $('coach-ok').click(); const on = world.mode !== 'free'; world.setFree(on, true); if (on) flyHint(); else circleHint(); $('said').textContent = on ? 'Looking around.' : `${reducedNow() ? 'Now at' : 'Circling'} ${midLine(world.focus.name)}.`; };
-      $('mode-btn').addEventListener('click', toggleFly);
+      $('mode-btn').addEventListener('click', () => { if (body.classList.contains('standing')) world.turnHead(); else toggleFly(); });
       world.onPadFree(() => { if (body.classList.contains('arrived')) toggleFly(); });
       world.onGear((g) => { $('said').textContent = `Speed: ${gearName(g)}.`; if (!$('gears').hidden && !gearPanel().contains(document.activeElement)) openGear(); });
       gearPill().addEventListener('click', () => { if (gearPanel().hidden) { openGear(true); ($('throttle') as HTMLElement).focus({ preventScroll: true }); } else { shutGear(); } });
@@ -2310,6 +2363,13 @@ import { groups } from '../lib/nav';
       .goto-find { width: 100%; min-height: 44px; margin: 0 0 10px; padding: 10px 12px; font: 400 1rem/1.2 var(--serif); color: var(--ink); background: rgba(236,231,220,.06); border: 1px solid var(--line); border-radius: 8px; }
       .goto-find::placeholder { color: var(--faint); }
       .goto-results[hidden], .goto-list [hidden] { display: none; }
+      #arrived-read { position: fixed; left: -9999px; z-index: 30; }
+  @media (min-width: 601px) and (min-height: 501px) { #arrived-read:focus-visible { left: 50%; transform: translateX(-50%); bottom: 7rem; padding: 10px 18px; border: 1px solid var(--amber); border-radius: 24px; background: #07080d; color: var(--ink); } }
+  .goto-row.goto-planets { grid-template-columns: repeat(3, 1fr); }
+      .goto-row.goto-top { grid-template-columns: 1fr; }
+      .goto-row.goto-top button { gap: 12px; min-height: 60px; }
+      .goto-top img { flex: none; object-fit: cover; border-radius: 4px; }
+      .goto-top small { display: block; font-size: .875rem; color: var(--soft); }
       .goto-h { font: 400 1.0625rem/1.3 var(--serif); color: var(--faint); margin: 0 0 6px; }
       .goto-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; margin-bottom: 14px; }
       .goto-row button { text-align: left; display: flex; align-items: center; min-height: 44px; font: 300 1.02rem/1.25 var(--serif); color: var(--soft); padding: 4px 0; border-bottom: 1px solid rgba(236,231,220,.08); }
@@ -2430,7 +2490,7 @@ import { groups } from '../lib/nav';
       .gen .dr { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: var(--soft); font: 400 1.0625rem/1.2 var(--serif); text-align: left; cursor: pointer; pointer-events: auto; text-shadow: 0 1px 8px #000; }
       .gen .dr:hover, .gen .dr:focus-visible { color: var(--warm); }
       /* the glints lie behind their own note, so it has a ground of its own */
-      .gen:has(.dr.more) { background: rgba(8, 8, 10, .72); padding: .3rem .9rem; }
+      .gen:has(.dr.more) { background: rgba(8, 8, 10, .72); padding: 0 .9rem; width: fit-content; }
       .gen .dr-full { display: block; padding-bottom: 6px; pointer-events: none; }
       .gen .dr-full[hidden] { display: none; }
       .gen { position: fixed; z-index: 5; top: calc(var(--top) + 158px); left: var(--gut); right: var(--gut); max-width: min(26rem, max(19rem, 33vw), calc(100vw - 2 * var(--gut) - 48px)); margin: 0; font: 400 .9375rem/1.45 var(--serif); font-style: normal; color: var(--ink); background: rgba(8, 8, 10, .62); border-left: 2px solid rgba(241, 201, 142, .6); padding: .4rem .7rem; text-shadow: 0 1px 8px #000; pointer-events: none; }
