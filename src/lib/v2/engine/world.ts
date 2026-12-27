@@ -2442,7 +2442,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         focusId = ''; focusHold = 0;
         focusKey = id; focusName = PLACE_NAMES[id] ?? ga?.label ?? (sp ? (deep.starName(starAim) ?? 'the star') : id);
         const c = P.centre();
-        const to: Focus = len(c) < 1 ? sunFocus : size ? { centre: () => c, radius: size.radius, hold: size.radius } : { centre: () => c, radius: 0 };
+        // (a galaxy made from a photograph is not to be come closer to than the photograph stays sharp)
+        const near = ga ? ga.stand * PC * 0.6 : undefined;
+        const to: Focus = len(c) < 1 ? sunFocus : size ? { centre: () => c, radius: size.radius, hold: size.radius } : { centre: () => c, radius: 0, floor: near };
         const endDir = P.dir();
         // a galaxy is not circled: you stay where its photograph is good. Andromeda sways from our own angle to edge on and back
         const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
@@ -2456,7 +2458,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // look a little to the right of its middle, so the bright centre and the faint far side balance across the screen
           aside = scale(add(scale(right, Math.cos(roll)), scale(up, Math.sin(roll))), 0.045 * P.dist);
         }
-        flight.startCruise({ to: aside ? { centre: () => add(c, aside), radius: 0 } : to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
+        flight.startCruise({ to: aside ? { centre: () => add(c, aside), radius: 0, floor: near } : to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;

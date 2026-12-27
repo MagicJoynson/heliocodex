@@ -372,7 +372,7 @@ export function createFlight(canvas: HTMLElement) {
     if (len(side) > 0.01 && el) { const w = new THREE.Vector3(...o).applyAxisAngle(new THREE.Vector3(...side), -el); o = [w.x, w.y, w.z]; }
     return clampEl(norm(o));
   }
-  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? f.hold ?? Math.max(f.radius * 0.0012, 400)) : 1e3);
+  const minDistOf = (f: Focus, d: V3) => (f.radius > 0 ? f.radius + (f.flat ? f.ground?.(d) ?? 0 : Math.max(0, f.ground?.(d) ?? 0)) + (f.floor ?? f.hold ?? Math.max(f.radius * 0.0012, 400)) : f.floor ?? 1e3);
   const MAX_DIST = 2e27;
 
   const ease = (u: number) => (u < 0.5 ? 4 * u ** 3 : 1 - Math.pow(-2 * u + 2, 3) / 2);
@@ -653,7 +653,7 @@ export function createFlight(canvas: HTMLElement) {
       dist = Math.max(dist, lo);
       give *= Math.exp(-wall * 4);
       given += (give - given) * (1 - Math.exp(-wall * 12));
-      const p = add(focus.centre(), scale(dir, focus.radius > 0 ? dist - (lo - base) * 0.08 * given : dist));
+      const p = add(focus.centre(), scale(dir, dist - (lo - base) * 0.08 * given));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
       lookAlong(scale(dir, -1), UP);
       if (roll) {
