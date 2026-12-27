@@ -87,6 +87,11 @@
   .first-thing .ft-scale { color: #fff !important; }
   .first-thing .ft-wide text { fill: #000; }
   .first-thing .ft-orbit, .first-thing .ft-ghost { stroke: #555; }
+  /* the wave is dark on white; the strips are backgrounds, which paper leaves blank, so the whole picture speaks for them */
+  .first-thing[data-gw-sound] svg { filter: none; background: #fff !important; }
+  .first-thing[data-gw-sound] svg > path { stroke: #9a5200; }
+  .first-thing[data-gw-sound] [data-hanford] { stroke: #1f5f99; }
+  .first-thing[data-lines] :is(.ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
 }
 
 /* the tides */
@@ -134,7 +139,13 @@
 .first-thing .ft-whole { position: relative; cursor: pointer; margin-top: .8rem; }
 .first-thing .ft-whole img { display: block; width: 100%; height: auto; margin: 0; }
 .first-thing .ft-whole span { position: absolute; left: 0; right: 0; top: calc(var(--row) * 1.997%); height: 1.997%; outline: 2px solid #fff; box-shadow: 0 0 0 3px #000; }
-@media (forced-colors: active) { .first-thing .ft-lamp i { forced-color-adjust: none; } }
+@media (forced-colors: active) {
+  .first-thing :is(.ft-lamp, .ft-sunrow, .ft-whole span) { forced-color-adjust: none; }
+  .first-thing button[aria-pressed=true] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+.first-thing .ft-seconds span:last-child { text-align: right; }
+/* very large letters on a small phone: the names under a line keep apart */
+@media (max-width: 15em) { .first-thing .ft-phases span:nth-child(even), .first-thing .ft-seconds span:nth-child(2) { display: none; } }
 .first-thing .ft-strip + .ft-controls { margin-top: .6rem; }
 .first-thing .ft-harbour + .ft-controls input { flex-basis: 7rem; }
 .first-thing figcaption, .first-thing .cap-credit { overflow-wrap: anywhere; }

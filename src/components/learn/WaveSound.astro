@@ -32,7 +32,7 @@ const lit = (v: number[]) => path(v).split('L').slice(at(from), at(to)).join('L'
       <span style={`display:block;margin-left:${(from / length) * 100}%;width:${((to - from) / length) * 100}%;border-top:1.5px solid var(--accent)`}></span>
       <span style={`display:block;text-align:right;padding-right:${100 - (to / length) * 100}%`}>the two black holes</span>
     </p>
-    <p style="display:flex;justify-content:space-between;margin:.25rem 0 0;font-size:.875rem;color:var(--ink-soft)"><span>0 seconds</span><span>{length / 2}</span><span>{length} seconds</span></p>
+    <p class="ft-seconds" style="display:flex;justify-content:space-between;gap:.5rem;margin:.25rem 0 0;font-size:.875rem;color:var(--ink-soft)"><span>0 seconds</span><span>{length / 2}</span><span>{length} seconds</span></p>
     <div class="ft-controls ft-full" hidden>
       <button type="button" data-hear="0" data-slow="1">Play it</button>
       <button type="button" data-hear="0" data-slow="8">Play it slowly</button>
