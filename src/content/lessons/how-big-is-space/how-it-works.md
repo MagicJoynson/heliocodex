@@ -14,7 +14,7 @@ sources:
   - { label: "Murphy, Lunar laser ranging: the millimeter challenge (Reports on Progress in Physics, 2013)", url: "https://arxiv.org/abs/1309.6294" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
   - { label: "NASA, Pioneer 10", url: "https://science.nasa.gov/mission/pioneer-10/" }
-  - { label: "Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt? (average gap about 965,600 km, quoting a university planetarium)", url: "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" }
+  - { label: "NASA, Dawn FAQ: the average distance between asteroids", url: "https://science.nasa.gov/mission/dawn/faq/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA Science, Messier 31", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/" }
@@ -34,7 +34,7 @@ questions:
     why: "Galaxies are packed far closer for their size than stars are, so they run into each other often, while stars almost never collide."
   - kind: mistake
     q: "Is the asteroid belt a crowded field of rocks that spacecraft must dodge?"
-    a: "No. Neighbouring asteroids are about a million km apart."
+    a: "No. By a NASA estimate, those a mile or more across are about 3 million km apart."
     why: "A million km is more than twice the Earth–Moon gap, so the belt is mostly empty space and spacecraft pass through without trouble."
 ---
 No single ruler works for space. Distances further out are too large to reach, so each one is worked out from a smaller one already measured. It is like a ladder: every rung stands on the rung below.
@@ -100,7 +100,7 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 **The gaps grow.** The planets take up the innermost 30 au. The nearest star, Proxima Centauri, is 4.25 light years away, about 269,000 au.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" aria-label="Source: NASA Imagine the Universe, the nearest star"></a> That is nearly nine thousand times further than Neptune. In between there is, probably, a thinly spread cloud of comets that nobody has ever seen.&#8288;<a class="src" href="https://science.nasa.gov/solar-system/oort-cloud/" aria-label="Source: NASA, the Oort cloud"></a> Stars are so small for the distances between them that they almost never collide. Galaxies are another matter: the Andromeda Galaxy is only about 25 widths of the Milky Way away, so large galaxies run into one another often.
 
-**A common mistake: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon.&#8288;<a class="src" href="https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" aria-label="Source: Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt?"></a> Spacecraft have crossed it many times without trouble.&#8288;<a class="src" href="https://science.nasa.gov/mission/pioneer-10/" aria-label="Source: NASA, Pioneer 10"></a>
+**A common mistake: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that by a NASA estimate those a mile or more across are, on average, about 3 million kilometres apart, nearly eight times the distance from the Earth to the Moon.&#8288;<a class="src" href="https://science.nasa.gov/mission/dawn/faq/" aria-label="Source: NASA, Dawn FAQ"></a> Spacecraft have crossed it many times without trouble.&#8288;<a class="src" href="https://science.nasa.gov/mission/pioneer-10/" aria-label="Source: NASA, Pioneer 10"></a>
 
 <figure class="photo">
   <img src="/img/learn/pale-blue-dot-voyager.jpg" alt="A dark picture crossed by faint bands of light, with one tiny pale speck in the right-hand band." width="1100" height="1088" loading="lazy" />
