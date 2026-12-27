@@ -2276,13 +2276,18 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (pb.s >= 1) pb.playing = false;
     holdPull();
   };
+  // how far off the galaxy fills the room under the scale bar, whatever the window's height: down to the first-visit
+  // tips while they are up (it sits a little high), and down to the buttons once they are gone
+  // (asked of what is stored, not of the card: a link straight here sets off before the card is shown)
+  const tips = () => { try { return !JSON.parse(localStorage.getItem('heliocodex-view') ?? '{}').coached; } catch { return true; } };
+  const mwAway = () => (90_400 * innerHeight) / Math.max(320, innerHeight - (tips() ? 375 : 240));
   const PLACES: Record<string, { centre: () => V3; dist: number; dir: () => V3; /** the way there is a plain pull back */ back?: boolean }> = {
     'solar-system': { centre: () => sunPos, dist: 60 * AU, dir: () => fromAbove(35) },
     'oort-cloud': { centre: () => sunPos, dist: 385_000 * AU, dir: () => fromAbove(35) },
     neighbourhood: { centre: () => sunPos, dist: ly(30), dir: galNorth },
     'night-sky': { centre: () => sunPos, dist: ly(1500), dir: galNorth },
     // (on a computer the first-visit tips lie low in the middle: the galaxy stands further off and a little high, clear of them)
-    'milky-way': { centre: () => (innerWidth < 900 ? scale(GAL_CENTRE, PC) : sub(scale(GAL_CENTRE, PC), scale(add(scale(GAL_Z, Math.cos(0.7)), scale(GAL_X, Math.sin(0.7))), ly(24_000)))), dist: ly(innerWidth < 900 ? 150_000 : 205_000), dir: () => norm(add(scale(GAL_Z, Math.sin(0.7)), scale(GAL_X, -Math.cos(0.7)))), back: true },
+    'milky-way': { centre: () => (innerWidth < 900 ? scale(GAL_CENTRE, PC) : sub(scale(GAL_CENTRE, PC), scale(add(scale(GAL_Z, Math.cos(0.7)), scale(GAL_X, Math.sin(0.7))), ly(tips() ? mwAway() * Math.min(0.26, 190 / innerHeight) : 0)))), get dist() { return ly(innerWidth < 900 ? 108_000 : mwAway()); }, dir: () => norm(add(scale(GAL_Z, Math.sin(0.7)), scale(GAL_X, -Math.cos(0.7)))), back: true },
     'local-group': {
       centre: () => scale(deep.lgCentre() ?? GAL_CENTRE, PC),
       dist: ly(3.5e6),

@@ -1555,15 +1555,22 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     // our galaxy and its neighbours
     {
-      // its name stands above the disc, not on its bright middle: the topmost point of the rim, as it shows on screen
-      const mid = project(rel(mwCentreLabel), view);
-      let top = mid ? mid[1] : 0;
-      if (mid) for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
-        if (p) top = Math.min(top, p[1]);
+      // on the pull back its name stands above the disc, not on its bright middle
+      const R = view.pulling ? (16_000 / Math.max(1, len(rel(mwCentreLabel)))) * pxPerRad.value : 0;
+      const named = smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS));
+      if (view.pulling) tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, [-40, -Math.min(170, R * 0.7 + 24)]);
+      else {
+        // its name stands beside the disc, clear of its light; where there is no room there (a phone), above it
+        const mid = project(rel(mwCentreLabel), view);
+        let top = mid ? mid[1] : 0, right = mid ? mid[0] : 0;
+        if (mid) for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
+          if (p) { top = Math.min(top, p[1]); right = Math.max(right, p[0]); }
+        }
+        const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
+        const beside = !!mid && right + 180 < view.widthPx - 60 && tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, undefined, [right + 24, mid[1]]);
+        if (!beside) tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, lift > 20 ? [-40, -lift] : undefined);
       }
-      const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
-      tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, lift > 20 ? [-40, -lift] : undefined);
     }
     if (lg.length) {
       const glow = dS > 3e5 ? project(rel(mwCentreLabel), view) : null;
