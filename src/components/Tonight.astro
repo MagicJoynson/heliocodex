@@ -19,12 +19,13 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     <p class="tn-when" data-tn-when></p>
     <p class="tn-where" data-tn-where></p>
     <a class="tn-main" href="/sky" data-tn-map>Open the sky map</a>
+    <div class="tn-room" data-tn-room></div>
     <div class="tn-facts">
       <p class="tn-moon"><svg width="44" height="44" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false"><circle r="26" class="dark" /><path class="lit" d="" /></svg><span><b data-tn-moon>The Moon</b> <span data-tn-moon-sub></span></span></p>
       <p class="tn-pl" data-tn-planets></p>
       <ul class="tn-planets" data-tn-list></ul>
     </div>
-    <p class="tn-links"><a class="tn-go" href="/sky/week">Sky this week</a> <a class="tn-go" href="/sky/events">Sky events</a></p>
+    <p class="tn-links"><a class="tn-go" href="/sky/week">Sky this week</a> <a class="tn-go" href="/sky/events">Sky events</a> <a class="tn-go" href="/stars">The stars</a></p>
   </div>
 </section>
 <style is:inline>
@@ -51,9 +52,11 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   .tn-moon svg { flex: none; } .tn-moon .dark { fill: #14161f; stroke: #2c3145; } .tn-moon .lit { fill: var(--ink); }
   .tn-links { margin: 1.2rem 0 0; display: flex; gap: 2rem; }
   .tn-go { font: 400 1.0625rem/1 var(--serif); color: var(--accent); border-bottom: 1px solid rgba(255,179,71,.5); text-decoration: none; padding: 5px 0 3px; }
-  @media (max-width: 47.5em) { .tn-words { padding-bottom: 23rem; } .tn-fig figcaption { left: var(--gutter); text-align: left; } }
+  .tn-change { display: inline-block; white-space: nowrap; }
+  /* on a phone the drawing stands between the button and the Moon, in the room kept for it */
+  @media (max-width: 47.5em) { .tn-words { padding-bottom: 2rem; } .tn-room { height: 21rem; max-width: none; } .tn-fig { position: absolute; left: 0; right: 0; height: 21rem; } .tn-ask { display: none; } .tn-fig figcaption { left: var(--gutter); text-align: left; } .tn-facts { margin-top: .6rem; } }
 </style>
-<noscript><style is:inline>section.tonight { min-height: 0; } .tonight .tn-fig, .tonight .tn-facts, .tonight .tn-change, .tonight .tn-when { display: none; } .tonight .tn-words { padding-bottom: 2rem; }</style></noscript>
+<noscript><style is:inline>section.tonight { min-height: 0; } .tonight .tn-room, .tonight .tn-fig, .tonight .tn-facts, .tonight .tn-change, .tonight .tn-when { display: none; } .tonight .tn-words { padding-bottom: 2rem; }</style></noscript>
 
 <script>
   import { glance, moonLine, planetShort, planetsLine } from '../lib/sky/glance';
@@ -71,7 +74,12 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const g = glance(new Date(), p.lat, p.lon, clock);
     text('tn-h', `Tonight from ${p.from}`);
     const change = root.querySelector<HTMLAnchorElement>('[data-tn-change]');
-    if (change) change.textContent = p.guessed ? 'Not there? Change place' : 'Change place';
+    if (change) {
+      // the question is left off on a phone, where it broke the line
+      const ask = document.createElement('span');
+      ask.className = 'tn-ask'; ask.textContent = 'Not there? ';
+      change.replaceChildren(...(p.guessed ? [ask] : []), 'Change place');
+    }
     text('tn-moon', g.moon.name);
     text('tn-moon-sub', moonLine(g, clock));
     // one line a planet, in the sky map's own words cut short
@@ -135,17 +143,22 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     map.textContent = 'See it on the sky map';
     const { brightSky, drawOpening } = await import('../lib/sky/opening');
     const data = await brightSky();
-    const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!, box = canvas.getBoundingClientRect(), wide = box.width >= 760;
+    const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!;
+    const room = root!.querySelector<HTMLElement>('[data-tn-room]')!, figure = canvas.parentElement!;
+    figure.style.top = room.offsetParent && room.offsetHeight ? `${room.offsetTop}px` : '';
+    const box = canvas.getBoundingClientRect(), wide = !room.offsetHeight;
     const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
     for (const e of words.children) {
       range.selectNodeContents(e);
-      const rs = e.matches('.tn-main, .tn-facts, .tn-links') ? [e.getBoundingClientRect()] : [...range.getClientRects()];
+      const rs = e.matches('.tn-main, .tn-facts, .tn-links, .tn-room') ? [e.getBoundingClientRect()] : [...range.getClientRects()];
       for (const r of rs) if (r.width) over.push([r.left - box.left - 4, r.top - box.top - 4, r.right - box.left + 4, r.bottom - box.top + 4]);
     }
+    // on a phone only the drawing's own caption is in the way
+    if (!wide) over.length = 0;
     if (wide) over.push([0, 0, Math.max(...over.map((o) => o[2])) + 48, box.height]);
-    const last = Math.max(...over.map((o) => o[3]));
+    
     const c = root!.querySelector('figcaption')!.getBoundingClientRect(), at: [number, number, number, number] = [c.left - box.left - 8, c.top - box.top, c.right - box.left + 8, c.bottom - box.top], clear = [...over, at];
-    const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: wide ? 0 : last + 14, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
+    const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: 0, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
     text('tn-cap', out.stand);
     const note = root!.querySelector<HTMLElement>('[data-tn-note]')!; note.textContent = out.note; note.hidden = !out.note;
     map.href = `/sky#${new URLSearchParams({ t: s.look.from.toISOString().slice(0, 16) + 'Z', az: String(Math.round(out.view.azDeg)), alt: String(Math.round(out.view.altDeg)), fov: String(out.view.fovDeg) })}`;
