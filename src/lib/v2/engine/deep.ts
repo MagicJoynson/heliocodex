@@ -283,7 +283,7 @@ export interface DeepView {
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; /** too small to see: a faint ring round its place */ mark?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
+  extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; /** too small to see: a faint ring round its place */ mark?: boolean; /** the world you are at: named before anything else */ here?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
   behind?: (dir: V3) => boolean;
   /** the names of a planet system's own things stand on dark plates, where what lies behind them is bright */
@@ -1140,6 +1140,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const speck = document.createElement('i');
   speck.style.cssText = 'position:absolute;left:0;top:0;width:6px;height:6px;border:2px solid #ffd294;border-radius:50%;box-shadow:0 0 4px #000;will-change:transform;pointer-events:none;display:none;';
   labels.appendChild(speck);
+  /** where the bright stars fall on the screen: names keep off them where there is room on another side */
+  let glare: [number, number][] = [];
   const marks: HTMLElement[] = [];
   let markN = 0;
   function ringRound(x: number, y: number) {
@@ -1154,7 +1156,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     markN = 0;
     for (const m of marks) m.style.display = 'none';
     const list = (view.extra ?? []).filter((e) => e.alpha > 0.02).map((e) => ({ e, p: project(e.dir, view) })).filter((x): x is { e: NonNullable<DeepView['extra']>[number]; p: [number, number] } => !!x.p);
-    const put = (it: (typeof list)[number], slots: number[]) => {
+    const put = (it: (typeof list)[number], slots: number[], clear = false) => {
       const { e, p } = it;
       if (e.off || e.under) {
         slotOf.set(e.text, 0); // it has its own place; a trip still asks which one it took
@@ -1171,6 +1173,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         // a name must not lie across another world's dot
         const w = e.text.length * CH + 14, x0 = off[0] < 0 ? p[0] + off[0] - w + 8 : p[0] + off[0], y0 = p[1] + off[1];
         if (list.some((o) => o !== it && o.p[0] > x0 - 5 && o.p[0] < x0 + w + 5 && Math.abs(o.p[1] - y0) < 11)) continue;
+        if (clear && glare.some(([sx, sy]) => Math.hypot(sx - p[0], sy - p[1]) > 4 && sx > x0 - 2 && sx < x0 + w - 2 && Math.abs(sy - y0) < 10)) continue;
         if (tag(e.text, e.dir, e.alpha, view, 'body', e.go ?? '', !!e.hot, off)) { slotOf.set(e.text, si); if (e.mark) ringRound(p[0], p[1]); return true; }
       }
       return false;
@@ -1194,12 +1197,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // screen a name set aside could otherwise take the only place another world has
     const place = (it: (typeof list)[number]) => {
       const last = slotOf.get(it.e.text), all = SLOTS.map((_, i) => i);
-      if (!put(it, last === undefined ? all : [last, ...all.filter((i) => i !== last)])) slotOf.delete(it.e.text);
+      const order = last === undefined ? all : [last, ...all.filter((i) => i !== last)];
+      if (!put(it, order, true) && !put(it, order)) slotOf.delete(it.e.text);
     };
-    // the Sun first and then the Earth, where everybody starts: they are never the ones left without a name
-    const first = ['sun', 'earth'].flatMap((id) => list.filter((it) => it.e.go === id));
+    // the world you are at first, then the Sun and then the Earth, where everybody starts: never the ones left without a name
+    const first = [...new Set([...list.filter((it) => it.e.here), ...['sun', 'earth'].flatMap((id) => list.filter((it) => it.e.go === id))])];
     first.forEach(place);
-    const rest = list.filter((it) => !first.includes(it) && ((slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0])));
+    const rest = list.filter((it) => !first.includes(it) && ((slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0], true)));
     rest.forEach(place);
     // on a narrow screen the outer planets can lie off to one side of the overview. When most of the family is in view, a world
     // that is out of it gets its name at that edge with an arrow, so all eight can be found (and chosen) without turning the view
@@ -1357,6 +1361,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const rel = (p: V3): V3 => [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
     // the Sun, once it is a star
     tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
+    glare = [];
+    // (the file is in order of brightness from here, so its first few hundred hold all that could drown a name)
+    if (starF && view.extra?.length) for (let i = 0; i < Math.min(600, starF.length / 5) * 5; i += 5) {
+      const d = rel([starF[i], starF[i + 1], starF[i + 2]]);
+      if (starF[i + 3] + 5 * Math.log10(Math.max(1e-5, len(d)) / 10) < 2.6) { const q = project(d, view); if (q) glare.push(q); }
+    }
     bodyNames(view);
     // the Kuiper belt by name, on the part of its ring that stands lowest on the screen, clear of the planets' names
     if (kuiperGain.value > 0.2 && dS > 150 / 206_264.806) { // (from far enough out for the belt to show round its name)

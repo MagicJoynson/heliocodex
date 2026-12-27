@@ -1735,6 +1735,15 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (fine) for (const x of extra) x.alpha = 0;
     // once you have arrived, the only names are the world's own and its moons': a planet far behind it is a stray word
     if (!cruising && !view && flight.mode === 'orbit' && (PLANETS.includes(focusKey) || system.body(focusKey)) && (radOf(focusKey) / len(sub(posOf(focusKey), cam))) * pxPerRad0 > 30) for (const x of extra) if (x.go !== focusKey) x.alpha = 0;
+    // the world you are at is named once it is too small to know by sight, and before anything else
+    if (!cruising && !view && !pb && !pass && !dive && fromSunAU < 250 && (focusKey === 'sun' || PLANETS.includes(focusKey) || system.body(focusKey))) {
+      const dir = sub(posOf(focusKey), cam), disc = (radOf(focusKey) / Math.max(1, len(dir))) * pxPerRad0;
+      if (disc < 10 && !(PLANETS.includes(focusKey) && covered(focusKey))) {
+        const named = { alpha: 0.9, pad: disc, here: true }, own = extra.find((x) => x.go === focusKey);
+        if (own) Object.assign(own, named);
+        else extra.push({ text: focusName, go: focusKey, dir, hot: false, ...named });
+      }
+    }
     // the place a trip is for keeps its name until its own globe can be seen: a far world, and a moon most of all, is
     // too faint a dot to find otherwise
     const toMoon = cruising && !PLANETS.includes(focusKey) && focusKey !== 'sun' && !!system.body(focusKey);
