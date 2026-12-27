@@ -4,13 +4,29 @@ import Reading from '../../layouts/Reading.astro';
 import { properStars, allStars, pageStars } from '../../lib/sky/starlist';
 import { LY_PER_PC, tint, fmtLy, slugOf, starHref } from '../../lib/sky/star';
 import { declination } from '../../lib/sky/starlist';
+import { drawMap } from '../../lib/sky/con-map';
 
 const stars = properStars(), every = allStars(), withPage = pageStars();
 const groups = [...new Set(every.map((s) => s.constellation).filter(Boolean))].sort().map((name) => ({ name, count: every.filter((s) => s.constellation === name && s.appMag <= 6.5).length }));
 const brightest = [...stars].sort((a, b) => a.appMag - b.appMag).slice(0, 20);
 const nearest = [...stars].sort((a, b) => a.distPc - b.distPc).slice(0, 12);
-const letters = [...new Set(stars.map((s) => s.slug[0].toUpperCase()))].sort();
-const byLetter = letters.map((l) => ({ l, stars: stars.filter((s) => s.slug[0].toUpperCase() === l).sort((a, b) => a.slug.localeCompare(b.slug)) }));
+// the brightest as discs: the disc's width goes as the square root of the light that reaches us
+const disc = (m: number) => Math.round(Math.pow(10, -0.2 * (m - brightest[0].appMag)) * 100) / 100;
+// the nearest on one line from the Sun. Stars at the same distance (a pair, to the figure shown) share one name line.
+const LY_PX = 58;
+const along: { ly: number; said: string; bv: number; stars: typeof nearest; y: number; at: number }[] = [];
+for (const s of nearest) {
+  const ly = s.distPc * LY_PER_PC, said = fmtLy(ly), last = along[along.length - 1];
+  if (last && last.said === said) { last.stars.push(s); continue; }
+  const y = Math.round(ly * LY_PX);
+  along.push({ ly, said, bv: s.bv, stars: [s], y, at: Math.max(y, last ? last.at + 50 : y) });
+}
+const lineH = along[along.length - 1].at + 30;
+const shapes = ['Orion', 'Ursa Major', 'Cassiopeia', 'Leo', 'Scorpius', 'Cygnus', 'Taurus', 'Crux'].map((name) => ({ name, map: drawMap(name, 'narrow') }));
+// names that begin with a figure share one heading
+const first = (slug: string) => /\d/.test(slug[0]) ? '0–9' : slug[0].toUpperCase();
+const letters = [...new Set(stars.map((s) => first(s.slug)))].sort();
+const byLetter = letters.map((l) => ({ l, stars: stars.filter((s) => first(s.slug) === l).sort((a, b) => a.slug.localeCompare(b.slug)) }));
 
 // How closely each distance is known decides whether a year may be printed bare. The errors are van Leeuwen's new reduction
 // of Hipparcos (2007), which the star file's distances come from, read on 26 December 2026 from NASA's HEASARC copy.
@@ -62,7 +78,6 @@ for (const d of hr.filter((d) => d.big).sort((a, b) => a.s.appMag - b.s.appMag))
 const dot = (bv: number) => `background:rgb(${tint(bv).join(',')})`;
 // the chart's dots are drawn on one canvas from this list, not as an element each
 const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, d.big ? 5 : 3.2, tint(d.s.bv).join(',')]));
-import { PLANNED_LESSONS } from '../../data/plan';
 ---
 <Reading title="Meet a star" path="/stars" description={`Find the star whose light is as old as you are, and meet any of ${withPage.length.toLocaleString('en-GB')} stars: how far, how bright, how hot, and where in your sky.`}>
   {/* above what it styles, so nothing moves as the page loads */}
@@ -138,47 +153,55 @@ import { PLANNED_LESSONS } from '../../data/plan';
     </figure>
   </section>
 
-  <section class="row wide">
-    <div class="hang"><h2>The brightest</h2><p class="note">The twenty brightest stars in the night sky, as seen from the Earth.</p></div>
-    <ol class="plain-list star-list">
-      {brightest.map((s) => (
-        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{s.constellation}{s.constellation && ', '}{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="row wide">
-    <div class="hang"><h2>The nearest</h2><p class="note">The closest stars that have names. Most are too faint to see by eye.</p></div>
-    <ol class="plain-list star-list">
-      {nearest.map((s) => (
-        <li><i style={dot(s.bv)}></i><a href={`/stars/${s.slug}`}>{s.name}</a><span>{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
-      ))}
-    </ol>
-  </section>
-
-  <section class="row wide" id="constellations">
-    <div class="hang"><h2>Every star, by constellation</h2><p class="note">The sky is divided into 88 constellations, and every star belongs to one. Each list has all its stars that the eye can see.</p></div>
-    <p class="all-d"><a href="/stars/in">All {groups.length} constellations, drawn</a></p>
-  </section>
-
-  <section class="row wide">
-    <div class="hang"><h2>The ones with names</h2><p class="note">{stars.length} stars, in the order of the alphabet.</p></div>
-    <details class="all-d"><summary>Show all {stars.length} names, A to Z</summary>
-    <div class="all">
-      {byLetter.map((g) => (
-        <div class="letter">
-          <h3>{g.l}</h3>
-          <ul class="plain-list">{g.stars.map((s) => <li><a href={`/stars/${s.slug}`}>{s.name}</a></li>)}</ul>
-        </div>
-      ))}
+  <section class="row wide seen" aria-label="The brightest and the nearest stars">
+    <div class="br">
+      <h2>The brightest</h2>
+      <p class="note">The twenty brightest stars in the night sky. Each disc is drawn by how bright the star looks from here, not by how big it is.</p>
+      <ol class="discs">
+        {brightest.map((s) => (
+          <li><a href={`/stars/${s.slug}`} style={`--c:${tint(s.bv).join(',')};--d:${disc(s.appMag)}`}><i></i><b>{s.name}</b></a><span>{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+        ))}
+      </ol>
     </div>
-    </details>
+    <div class="nr">
+      <h2>The nearest</h2>
+      <p class="note">The closest stars that have names, on one line of light years from the Sun. Most are too faint to see by eye.</p>
+      <div class="line" style={`height:${lineH}px`}>
+        <svg width="56" height={lineH} aria-hidden="true">
+          <line x1="12" x2="12" y1="0" y2={lineH} />
+          {along.map((g) => <path d={`M12 ${g.y}L30 ${g.y}L48 ${g.at}H56`} />)}
+          {along.map((g) => <circle cx="12" cy={g.y} r="5" fill={`rgb(${tint(g.bv).join(',')})`} />)}
+        </svg>
+        <p class="sun-at">The Sun</p>
+        <ol>
+          {along.map((g) => (
+            <li style={`top:${g.at}px`}>{g.stars.map((s, i) => <>{i > 0 && ' and '}<a href={`/stars/${s.slug}`}>{s.name}</a></>)} <span>{g.said} light years</span></li>
+          ))}
+        </ol>
+      </div>
+    </div>
   </section>
 
-
-  <section class="row wide planned">
-    <div class="hang"><h2>Still being written</h2><p class="note">Lessons about the stars that are outlined but not yet written. <a href="/learn/subject/stars">See where they fit</a>.</p></div>
-    <ol class="soon">{PLANNED_LESSONS.stars.map((l) => <li><b>{l.title}</b><span>{l.holds}</span></li>)}</ol>
+  <section class="row wide figs" id="constellations">
+    <h2>Every star belongs to a constellation</h2>
+    <p class="note">There are {groups.length}. Each has a page with its map and every star in it that the eye can see.</p>
+    <ul>
+      {shapes.map(({ name, map }) => (
+        <li><a href={`/stars/in/${slugOf(name)}`}>
+          {map && <svg viewBox={`-40 -40 1080 ${map.height + 80}`} aria-hidden="true" focusable="false">
+            <path d={map.lines} />
+            {map.stars.map((d) => d.own && d.s.appMag <= 5 && <circle cx={d.x} cy={d.y} r={Math.round(d.r * 2.2)} fill={d.fill} />)}
+          </svg>}
+          <span>{name}</span>
+        </a></li>
+      ))}
+    </ul>
+    <p class="figs-all"><a href="/stars/in">All {groups.length} constellations, drawn</a></p>
+    <h2 class="az-h">The {stars.length} stars with names</h2>
+    <p class="az">{byLetter.map((g) => <a href={`#az-${g.l === '0–9' ? '0' : g.l.toLowerCase()}`} aria-label={`Names beginning with ${g.l}`}>{g.l}</a>)}</p>
+    {byLetter.map((g) => (
+      <ul class="az-list" id={`az-${g.l === '0–9' ? '0' : g.l.toLowerCase()}`}>{g.stars.map((s) => <li><a href={`/stars/${s.slug}`}>{s.name}</a></li>)}</ul>
+    ))}
   </section>
 
   <section class="row small">
@@ -237,17 +260,41 @@ import { PLANNED_LESSONS } from '../../data/plan';
   #age-out :global(.found) { font: 300 clamp(2rem, 1.6rem + 1.6vw, 3rem)/1.1 var(--r-serif); color: var(--accent); }
   #age-out :global(.age-links) { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; font: 400 1rem/1.4 var(--r-serif); letter-spacing: 0; text-transform: none; }
   #age-out :global(.age-links a) { text-decoration: none; padding: .55rem 0; border-bottom: 1px solid var(--accent); }
-  .star-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2.4rem; }
-  .star-list li { display: grid; grid-template-columns: 1rem minmax(0, 1fr); column-gap: .8rem; align-items: baseline; padding: .7rem 0; border-top: 1px solid var(--rule); }
-  .star-list i { width: .7rem; height: .7rem; border-radius: 50%; align-self: center; grid-row: 1; }
-  .star-list a { justify-self: start; font: 300 1.3rem/1.2 var(--r-serif); text-decoration: none; display: inline-flex; align-items: center; min-height: 24px; }
-  .star-list span { grid-column: 2; font: 300 .95rem/1.4 var(--r-serif); color: var(--ink-faint); }
-  .all { columns: 4 11rem; column-gap: 2.4rem; }
-  .letter { break-inside: avoid; margin-bottom: 1.6rem; }
-  .letter h3 { font: 400 .9375rem/1 var(--r-mono); letter-spacing: .1em; color: var(--accent); margin: 0 0 .5rem; padding-top: .6rem; border-top: 1px solid var(--rule); }
-  .letter li { padding: .12rem 0; }
-  .letter a { font: 300 1.04rem/1.5 var(--r-serif); text-decoration: none; color: var(--ink-soft); display: inline-block; min-width: 24px; padding: .18rem 0; }
-  .letter a:hover { color: var(--accent); }
+  .seen, .figs { display: block; }
+  .seen h2, .figs h2 { margin: 0 0 .5rem; }
+  .seen .note, .figs .note { margin: 0 0 1.6rem; max-width: 36rem; }
+  @media (min-width: 62.5em) { .seen { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 0 4rem; align-items: start; } }
+  .discs { list-style: none; margin: 0 0 2.4rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(7.6rem, 28%), 1fr)); gap: 1.4rem .6rem; }
+  .discs li { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .discs a { display: flex; flex-direction: column; align-items: center; text-decoration: none; }
+  .discs i { height: 7.4rem; width: 7.4rem; max-width: 100%; display: grid; place-items: center; }
+  .discs i::after { content: ''; width: calc(var(--d) * 6rem); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, #fff 0, rgb(var(--c)) 55%, rgba(var(--c), .75) 100%); box-shadow: 0 0 calc(var(--d) * 2.2rem) rgba(var(--c), .55); }
+  .discs b { font: 300 1.2rem/1.2 var(--r-serif); min-height: 24px; }
+  .discs a:hover b, .discs a:focus-visible b { color: var(--accent); }
+  .discs span { font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .line { position: relative; margin-top: 1.4rem; }
+  .line svg { position: absolute; left: 0; top: 0; overflow: visible; }
+  .line line, .line path { stroke: rgba(236,231,220,.35); fill: none; }
+  .line ol { list-style: none; margin: 0; padding: 0; }
+  .line li { position: absolute; left: 64px; right: 0; transform: translateY(-.7rem); font: 300 1.15rem/1.25 var(--r-serif); }
+  .line li a { text-decoration: none; display: inline-block; min-height: 24px; }
+  .line li > span { display: block; font-size: .9375rem; color: var(--ink-faint); }
+  .sun-at { position: absolute; left: 30px; top: 0; transform: translateY(-50%); margin: 0; font: 400 1.0625rem/1.3 var(--r-serif); color: var(--accent); }
+  .figs ul:not(.az-list) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .8rem; }
+  @media (min-width: 47.5em) { .figs ul:not(.az-list) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  @media (min-width: 75em) { .figs ul:not(.az-list) { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+  .figs li a { text-decoration: none; }
+  .figs ul:not(.az-list) a { display: block; text-align: center; color: var(--ink-soft); font: 400 1rem/1.35 var(--r-serif); }
+  .figs svg { display: block; width: 100%; aspect-ratio: 4 / 3; margin-bottom: .35rem; }
+  .figs path { fill: none; stroke: rgba(233,196,138,.45); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .figs-all { margin: 1.2rem 0 0; }
+  .figs h2.az-h { margin-top: 2.8rem; }
+  .az { display: flex; flex-wrap: wrap; gap: 0 .2rem; margin: 0; }
+  .az a { min-width: 44px; min-height: 44px; display: grid; place-items: center; font: 400 1.15rem/1 var(--r-serif); text-decoration: none; }
+  .az-list { display: none; list-style: none; margin: .8rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--rule); columns: 4 12rem; column-gap: 2.4rem; scroll-margin-top: 8rem; }
+  .az-list:target { display: block; }
+  .az-list a { font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); display: inline-block; padding: .18rem 0; }
+  @media print { .az-list { display: block; } }
   .hr { margin: 0; }
   .hr-hint { display: none; margin: 0 0 .6rem; font: 400 1rem/1.3 var(--r-serif); color: var(--accent); }
   @media (max-width: 47.5em) { .hr-hint:not([hidden]) { display: block; } }
@@ -297,10 +344,6 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .hr .sun { fill: none; stroke: #e9c48a; stroke-width: 1.5; }
   .hr .sun-name { fill: #e9c48a; }
   .hr figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1rem; max-width: 30em; }
-  .soon { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-  .soon li { border: 1px dashed rgba(233,196,138,.45); border-radius: 999px; padding: .45rem .9rem; display: flex; flex-direction: column; max-width: 22rem; }
-  .soon b { font: 400 1rem/1.3 var(--r-serif); color: var(--ink-soft); }
-  .soon span { font: 400 .9375rem/1.4 var(--r-mono); color: var(--ink-faint); }
 </style>
 
 <script>
