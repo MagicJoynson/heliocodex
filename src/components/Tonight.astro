@@ -151,6 +151,8 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       const room = root!.querySelector<HTMLElement>('[data-tn-room]')!, figure = canvas.parentElement!;
       figure.style.top = room.offsetParent && room.offsetHeight ? `${room.offsetTop}px` : '';
       const box = canvas.getBoundingClientRect(), wide = !room.offsetHeight;
+      // nothing to draw on while the section has no size (seen once during a full-page capture)
+      if (!box.width || !box.height) return;
       const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
       for (const e of words.children) {
         range.selectNodeContents(e);
