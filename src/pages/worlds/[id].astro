@@ -172,8 +172,10 @@ const REF = D2 < 1.5 ? { name: 'The Shard, 310 m tall', km: 0.31, up: true } : D
 const sk2 = bigOne ? 70 / Math.max(D2 / 2, MOON_KM) : 70 / Math.max(D2 / 2, REF.km / 2);
 const r2 = Math.max(1.2, (D2 / 2) * sk2), c2 = 90;
 const refPx = REF.km * sk2;
+const refSays = REF.name.replace('Mount ', '').split(/(?<=,) /); // its name and its length, on a line each
 const bx = c2 + r2 + 70; // where the length or the Moon sits
 const moonR2 = MOON_KM * sk2;
+const sizeW = Math.round(bigOne ? bx + Math.max(moonR2 * 2, moonR2 + 50) + 8 : Math.max(bx + (REF.up ? 0 : refPx), bx + 16 + Math.max(...refSays.map((t) => t.length)) * 16.4)); // the drawing is as wide as what is in it
 // how big it is, in words, beside the drawing on a page that has no second drawing to stand there
 const ofMoon = (isMoon ? rMe : D2 / 2) / MOON_KM;
 const PARTS: [number, string][] = [[.1, 'a tenth'], [.125, 'an eighth'], [1 / 6, 'a sixth'], [.2, 'a fifth'], [.25, 'a quarter'], [1 / 3, 'a third'], [.5, 'half'], [2 / 3, 'two-thirds']];
@@ -195,6 +197,18 @@ for (const s of [...(page?.sources ?? []), ...(NEXT_WORLD[b.id] ? [NEXT_WORLD[b.
   else if (/(?<!New )Horizons/.test(s.label)) had.label = 'NASA/JPL Horizons, the orbit and size of this moon';
   else if (/[(:]/.test(s.label) || s.label.length > had.label.length) had.label = s.label.replace(' et al.', ' and others');
 }
+// From a tablet's width up the drawings stand beside the words, and each kind of place has its own arrangement: a dwarf planet's path
+// on the left with its story down the right side, an asteroid's drawings on the right, a comet's long path across the whole page.
+const chapters = Own || !page ? [] : page.chapters;
+const told = chapters.slice(1), close = (c: (typeof chapters)[number]) => !!(c.view || c.part);
+// the longest run of parts told in words alone is the one the drawings stand beside; close pictures keep their places before and after it
+let from = 0, to = 0;
+for (let m = 0; m < told.length; m++) { let n = m; while (n < told.length && !close(told[n])) n++; if (n - m > to - from) [from, to] = [m, n]; }
+const before = told.slice(0, from), plain = told.slice(from, to), after = told.slice(to);
+const hasSize = isMoon || sized;
+const sizeFirst = hasSize && !!page && storyFirst && !chapters[0].view && !chapters[0].part && !page.near && !oldGlobe && !closeup; // the first part has room for a drawing beside it
+const beside2 = pathAgain || (hasSize && !sizeFirst); // something is left to stand beside the rest
+const lay = b.kind === 'comet' ? 'band' : b.kind === 'dwarf' ? 'left' : 'right';
 const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString('en-GB')} m` : `${km.toLocaleString('en-GB')} km`);
 ---
 <Reading jsonld={recordLd({ path: `/worlds/${b.id}`, name: b.name, description: metaDesc, kind: metaKind, image: shareFor(`/worlds/${b.id}`, Astro.site).own ? shareFor(`/worlds/${b.id}`, Astro.site).src : undefined, trail: crumbs })} title={(b.kind === 'comet' && /comet/i.test(b.name) ? `${b.name}: orbit and facts` : `${b.name}: ${lowerKind}`).replace(/the Earth/g, 'Earth')} path={`/worlds/${b.id}`} description={metaDesc}>
@@ -216,12 +230,8 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
         )}
       </div>
     </section>
-    {page && storyFirst && <WorldChapter c={page.chapters[0]} i={0} near={page.near} oldGlobe={oldGlobe} closeup={closeup} />}
-    <section class="row wide wo-draw">
-      <div class="hang"><h2>{!pathAgain ? (isMoon || sized ? 'How big it is' : 'How far out it is') : isMoon || sized ? 'Its path and size' : 'Its path'}</h2></div>
-      <div class="wo-draw-in">
-      {(pathAgain || isMoon || sized) && <div class:list={['draw-pair', { one: !isMoon && !sized }]}>
-      {pathAgain && <figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
+    {(() => {
+      const path = pathAgain && (<figure class="wo-orbit" data-e={o.e} data-days={periodDays} data-cx={ecx} data-cy={fy} data-rx={erx} data-ry={ery}>
         <svg viewBox={`0 0 ${W} ${VH}`} role="img" aria-label={`The path of ${b.name} round ${round ? 'the Sun' : nameOf(b.parent)}, drawn to scale`}>
           <defs><clipPath id="frame"><rect x="0" y="0" width={W} height={VH} /></clipPath></defs>
           <g clip-path="url(#frame)">
@@ -235,10 +245,9 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
           <circle cx={ecx + erx} cy={fy} r="5" class="me" />
         </svg>
         <figcaption><b data-k="diagram">A diagram.</b> The path of {midName} round {round ? 'the Sun' : nameOf(b.parent)}, seen from above and drawn to scale. The white dot is {midName} itself, moving round once every 24 seconds; it starts at the nearest point, and if you have asked your device for less motion it stays there.{round && rings.length > 0 && (crossed.length > 0 ? <> It crosses the {crossed.length === 1 ? 'path' : 'paths'} of {and(crossed)}, drawn as dashed rings{uncrossed.length > 0 && <>; the plain {uncrossed.length === 1 ? 'ring is' : 'rings are'} {and(uncrossed)}</>}.</> : <> The faint rings are the paths of {and(rings.map((g) => g.name))}.</>)} Orbit from {b.sources[0]?.label}.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-      </figure>}
-        {isMoon && (
-          <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
+      </figure>);
+      const size = isMoon ? (<figure class="wo-size">
+            <svg viewBox={`0 0 ${Math.round(cmp ? moonCx + Math.max(moonR, 38) + 8 : meCx + meR + 8)} ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${cmp ? 'our Moon and ' : ''}the edge of ${nameOf(b.parent)}`}>
               <defs><clipPath id="sframe"><rect x="0" y="0" width="600" height={SH} /></clipPath><radialGradient id="shade" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient>
                 <radialGradient id="limb" gradientUnits="userSpaceOnUse" cx={parCx} cy={scy} r={parR}><stop offset={Math.max(0, 1 - 140 / parR)} stop-color="#2a2722" stop-opacity="0" /><stop offset="1" stop-color={edge} stop-opacity=".3" /></radialGradient>
                 <linearGradient id="fadev" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity="0" /><stop offset=".22" stop-color="#fff" /><stop offset=".78" stop-color="#fff" /><stop offset="1" stop-color="#fff" stop-opacity="0" /></linearGradient>
@@ -253,11 +262,8 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
               {cmp && <text x={moonCx} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>}
             </svg>
             <figcaption><b data-k="diagram">A diagram.</b> {b.name}, {cmp ? 'our Moon and ' : ''}{nameOf(b.parent)}, drawn to one scale from their measured sizes.{parR > 96 && <> At this scale {nameOf(b.parent)} is so large that only part of it fits.</>}<Fragment set:html={discSays} /> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-          </figure>
-        )}
-        {sized && (
-          <figure class="wo-size">
-            <svg viewBox={`0 0 600 ${parR > 96 ? SH + 30 : SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
+          </figure>) : sized && (<figure class="wo-size">
+            <svg viewBox={`0 0 ${sizeW} ${SH}`} role="img" aria-label={`${b.name} drawn to scale beside ${bigOne ? 'our Moon' : REF.name}`}>
               <defs><radialGradient id="shade2" cx="35%" cy="35%" r="75%"><stop offset="0" stop-color="#d9d3c6" /><stop offset="1" stop-color="#6d685f" /></radialGradient></defs>
               {!outline
                 ? myDisc ? <image href={myDisc.src} x={c2 - r2} y={scy - r2} width={r2 * 2} height={r2 * 2} /> : <circle cx={c2} cy={scy} r={r2} fill="url(#shade2)" />
@@ -272,20 +278,39 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
               <text x={Math.max(c2, b.name.length * 8.1 + 4)} y={SH - 14} text-anchor="middle" class="s-t me">{b.name}</text>
               {bigOne
                 ? <text x={bx + moonR2} y={SH - 14} text-anchor="middle" class="s-t">Our Moon</text>
-                : <text x={REF.up ? bx + 16 : bx} y={REF.up ? scy + 7 : scy + 34} text-anchor="start" class="s-t">{REF.name.replace('Mount ', '')}</text>}
+                : <text x={REF.up ? bx + 16 : bx} y={REF.up ? scy - 6 : scy + 34} text-anchor="start" class="s-t">{refSays.map((t, n) => <tspan x={REF.up ? bx + 16 : bx} dy={n ? '1.3em' : 0}>{t} </tspan>)}</text>}
             </svg>
             <figcaption><b data-k="diagram">A diagram.</b> {b.name} and {bigOne ? 'our Moon' : REF.name.replace(/^The /, 'the ').replace(/^Strait/, 'the Strait')}, drawn to one scale. {outline ? <>{b.name} is a simple outline of its measured length and {outline.seen}, {len(outline.long)} by {len(outline.other)}, from {outline.from}.</> : <>{b.name} is drawn from its mean width, {D2 < 1 ? `${fmt(D2 * 1000)} m` : `${fmt(D2)} km`}.</>}<Fragment set:html={discSays} /> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-          </figure>
-        )}
-        {!pathAgain && <p class="wo-beside" style="align-self:center;margin:0;font-size:1.35rem;max-width:24rem">{beside}</p>}
-      </div>}
+          </figure>);
+      const says = !pathAgain && hasSize && <p class="wo-beside">{beside}</p>;
+      const rail = <>
       {dKm && <ScaleRail name={b.name} size={dKm >= 1e6 ? kmAcross(dKm) : `${fmt(dKm)} km across`} km={dKm} say={b.id === 'titan' ? 'About two fifths of the Earth’s width, and half as wide again as our Moon.' : undefined} />}
       {!dKm && (WORLD_SCALE[b.id]
         ? <ScaleRail {...WORLD_SCALE[b.id]} />
         : <ScaleRail name={b.name} size={round ? `${fmt(aAu, aAu < 10 ? 2 : 1)} au from the Sun on average` : `${fmt(o.aKm)} km from ${parentName} on average`} km={o.aKm} />)}
-      </div>
-    </section>
-    {Own ? null : page ? page.chapters.map((c, i) => (i > 0 || !storyFirst) && <WorldChapter c={c} i={i} near={page.near} oldGlobe={oldGlobe} closeup={closeup} />) : SHOW_OUTLINES && (
+      </>;
+      const chapter = (c: (typeof chapters)[number]) => <WorldChapter c={c} i={chapters.indexOf(c)} near={page!.near} oldGlobe={oldGlobe} closeup={closeup} />;
+      if (!storyFirst) return (
+        <section class="row wide wo-draw">
+          <div class="hang"><h2>{!pathAgain ? (hasSize ? 'How big it is' : 'How far out it is') : hasSize ? 'Its path and size' : 'Its path'}</h2></div>
+          <div class="wo-draw-in">
+            {(pathAgain || hasSize) && <div class="draw-pair">{path}{size}{says}</div>}
+            {rail}
+          </div>
+        </section>
+      );
+      return (<>
+        {sizeFirst ? <div class="wo-first">{chapter(chapters[0])}<div class="wo-side">{size}{says}</div></div> : chapter(chapters[0])}
+        {rail}
+        {before.map(chapter)}
+        <div class:list={['wo-run', beside2 ? lay : 'words']}>
+          {beside2 && <section class="wo-draws"><h2>{pathAgain ? (hasSize && !sizeFirst ? 'Its path and size' : 'Its path') : 'How big it is'}</h2>{path}{!sizeFirst && lay !== 'band' && <>{size}{says}</>}</section>}
+          <div class="wo-words">{!sizeFirst && lay === 'band' && beside2 && <div class="wo-side">{size}{says}</div>}{plain.map(chapter)}</div>
+        </div>
+        {after.map(chapter)}
+      </>);
+    })()}
+    {!Own && !page && SHOW_OUTLINES && (
       <section class="row small">
         <div class="hang"><h2>Being written</h2></div>
         <div class="prose"><p>{CHAPTERS[b.kind].join(' · ')}</p></div>
@@ -324,7 +349,7 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
       const keep: DOMRect[] = [];
       const box = (t: SVGGraphicsElement) => { const b = t.getBBox(); return new DOMRect(b.x - 6, b.y - 3, b.width + 12, b.height + 6); };
       const hit = (a: DOMRect, c: DOMRect) => a.x < c.x + c.width && c.x < a.x + a.width && a.y < c.y + c.height && c.y < a.y + a.height;
-      svg.querySelectorAll<SVGGraphicsElement>('.foc-t, .me-t').forEach((t) => { t.removeAttribute('visibility'); const b = t.getBBox(); const over = Math.max(0, 2 - b.x) - Math.max(0, b.x + b.width - 598); if (over) t.setAttribute('transform', `translate(${over} 0)`); else t.removeAttribute('transform'); keep.push(box(t)); });
+      svg.querySelectorAll<SVGGraphicsElement>('.foc-t').forEach((t) => { t.removeAttribute('visibility'); const b = t.getBBox(); const over = Math.max(0, 2 - b.x) - Math.max(0, b.x + b.width - 598); if (over) t.setAttribute('transform', `translate(${over} 0)`); else t.removeAttribute('transform'); keep.push(box(t)); });
       [...svg.querySelectorAll<SVGGraphicsElement>('.ring-t')].forEach((t) => {
         t.removeAttribute('visibility'); const b = box(t);
         if (b.x < 0 || b.x + b.width > 600 || keep.some((k) => hit(b, k))) t.setAttribute('visibility', 'hidden'); else keep.push(b);
@@ -371,19 +396,23 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
 </script>
 
 <style is:global>
-  .draw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(20px, 3vw, 48px); align-items: start; }
-  .draw-pair figure { margin: 0; }
+  /* the drawings beside the words */
+  .wo-beside { align-self: center; margin: 1rem 0 0; font-size: 1.35rem; max-width: 24rem; }
+  @media screen and (min-width: 47.5625em) {
+    .world-record :is(.wo-side, .wo-draws) .s-t { font-size: 13px; }
+  }
+  .draw-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3vw; align-items: start; }
   /* a phone: the boxes round the drawings are opened up, and each drawing takes its place among the chapters */
   @media (max-width: 47.5em) {
     .world-record:has(.row[style]) { display: flex; flex-direction: column; }
-    .world-record:has(.row[style]) :is(.wo-draw, .wo-draw-in, .draw-pair) { display: contents; }
-    .world-record:has(.row[style]) .wo-draw > .hang { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    .world-record:has(.row[style]) :is(.wo-draw, .wo-draw-in, .draw-pair, .wo-first, .wo-side, .wo-run, .wo-draws, .wo-words) { display: contents; }
+    .world-record:has(.row[style]) :is(.wo-draw > .hang, .wo-draws h2) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
     .world-record .wo-size { order: var(--size-at); }
     .wo-beside { display: none; }
     .world-record .wo-orbit { order: var(--path-at); }
-    .world-record .wo-size, .world-record .wo-orbit { margin: .4rem 0 2.2rem; }
+    .world-record :is(.wo-size, .wo-orbit) { margin: .4rem 0 2.2rem; }
     .world-record .last { order: 200; }
-    .draw-pair { grid-template-columns: minmax(0, 1fr); }
+    .draw-pair { display: block; }
     /* the one photograph in the words waits for the first paragraph */
     .world-record .prose:has(> .closeup) { display: flex; flex-direction: column; }
     .world-record .prose > .op-globe { order: 1; margin-bottom: 1.4rem; }
@@ -397,27 +426,26 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
   .world-record .with-side .prose > .closeup:not(.op-globe) ~ p:nth-of-type(n+3) { order: 4; }
   /* on paper a flex column split over two sheets lays a picture on the last line of the words before it */
   @media print { .world-record .with-side .prose, .world-record .prose:has(> .closeup) { display: block; } }
-  .wo-data, .draw-pair figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
+  .wo-data, :is(.wo-size, .wo-orbit) figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-soft); }
-  .wo-rate button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
-  .draw-pair svg { width: 100%; height: auto; display: block; }
+  .wo-rate button { font: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
+  :is(.wo-size, .wo-orbit) svg { width: 100%; height: auto; display: block; }
   .wo-orbit .ring { fill: none; stroke: rgba(142,174,255,.18); }
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
   .wo-orbit { --u: .5; --l: 13px; } @media (min-width: 112.5em) { .wo-orbit { --l: 17px; } }
-  .wo-orbit .ring-t { font: 400 max(12px, calc(var(--l) / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
+  .wo-orbit .ring-t { fill: rgba(142,174,255,.8); text-anchor: middle; }
   /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
-  .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
-  .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(var(--l) / var(--u))) var(--r-mono); fill: var(--ink-soft); }
+  .wo-orbit :is(.foc-t, .ring-t) { font: calc(var(--l) / var(--u)) var(--r-mono); paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
+  .wo-orbit .foc-t { fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
   .wo-orbit .me { fill: #ece7dc; }
-  .draw-pair.one { grid-template-columns: minmax(0, 1fr); max-width: 44rem; }
   .wo-size .s-par { fill: #2a2722; stroke: rgba(233,196,138,.45); }
   .wo-size .s-limb { fill: none; stroke-width: 1.5; stroke-opacity: .7; }
   /* the two drawings side by side, in boxes of one height */
-  .draw-pair:not(.one) svg { height: clamp(12rem, 20vw, 18rem); }
+  .draw-pair svg { height: clamp(12rem, 20vw, 18rem); }
   .wo-size .s-out { fill: #a8a294; }
   .wo-size .s-bar line { stroke: rgba(236,231,220,.7); stroke-width: 1.5; }
-  .wo-size .s-t { font: 400 20px var(--r-mono); fill: var(--ink-faint); }
+  .wo-size .s-t { font: 20px var(--r-mono); fill: var(--ink-faint); }
   .wo-size .s-t.me { fill: var(--ink); }
 </style>

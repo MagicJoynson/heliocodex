@@ -22,6 +22,9 @@ import parts from '../../styles/rec-contents.css?inline';
 import sooner from '../../styles/story-sooner.css?inline';
 import { bylineHtml } from '../../lib/byline';
 import WaysOn from '../../components/WaysOn.astro';
+import { CLOSE_SPOTS } from '../../data/close-spots';
+import SkyWhere from '../../components/SkyWhere.astro';
+import waysCss from '../../styles/ways-on.css?inline';
 import { waysOn } from '../../data/ways-on';
 import { slugOf } from '../../lib/sky/star';
 import '../../styles/open-photo.css';
@@ -63,11 +66,26 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title) })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown' }] : [])];
 const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3;
+// From a tablet's width up a picture stands beside the words: a cluster's on the right, with its map on the left of "How to see it"; a galaxy's or a nebula's the other way about.
+const cluster = /cluster/i.test(d.kind), galaxy = /galaxy/i.test(d.kind);
+const alone = (c: (typeof d.chapters)[number]) => c !== seeing && !c.view && !c.stars && !c.map && d.photo2?.beside !== c.title; // told in words alone
+let from = 0, to = 0;
+for (let m = 0; m < d.chapters.length; m++) { let n = m; while (n < d.chapters.length && alone(d.chapters[n])) n++; if (n - m > to - from) [from, to] = [m, n]; }
+const run = d.chapters.slice(from, to), oldHere = run.some((c) => c.title === opens?.oldPhotoIn);
+// the picture beside them: the object's own photograph where the page opens on another picture, or a part of the opening photograph, close up
+const own = opens && (opens.over || oldHere), views = d.chapters.some((c) => c.view || c.stars) || !!d.photo2;
+const spot = opens && !own && !views ? CLOSE_SPOTS[d.id] : undefined;
+const near = spot && (() => {
+  const place = (mid: number, all: number, see: number) => Math.min(Math.max(mid * all - see / 2, 0), all - see) / see * 100;
+  return `width:${(opens!.width / spot.wide * 100).toFixed(1)}%;left:-${place(spot.at[0], opens!.width, spot.wide).toFixed(1)}%;top:-${place(spot.at[1], opens!.height, spot.wide * 11 / 13).toFixed(1)}%`;
+})();
+const lay = !own && !near ? 'words' : cluster ? 'right' : 'left';
+const hasMap = !ways || d.chapters.some((c) => c.map); // the page draws its map in its own story
 const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
 ---
 <Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: words, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={words}>
   {d.chapters.some((c) => c.map) && <style is:inline set:html={finderCss}></style>}
-  <style is:inline set:html={parts + sooner}></style>
+  <style is:inline set:html={parts + sooner + (ways ? waysCss : '')}></style>
   <article class="rec deep-record">
     {opens
       ? <OpenPhoto id={openId} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} first={first} lead={d.lead} bar={bar} short />
@@ -106,64 +124,77 @@ const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
       </section>
     )}
     {length && <ScaleRail name={d.name} size={length.size} km={length.km} />}
-    {d.chapters.map((c, i) => c.view ? (
-      <><CloserLook title={c.title} id={slug(c.title)} paras={c.paras} view={c.view} />{c.then && <CloserLook paras={c.then.paras} view={c.then.view} />}</>
-    ) : c.stars ? (
-      <section class="row with-side" id={slug(c.title)}>
-        <div class="hang"><h2>{c.title}</h2></div>
-        <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
-        <div class="side-pic"><StarPaths /></div>
-      </section>
-    ) : c.map ? (
-      <section class="row" id={slug(c.title)}>
-        <div class="hang"><h2>{c.title}</h2></div>
-        <div class="where"><Fragment set:html={finderAt({ ...c.map, words: c.paras.join(' ') }, d.name, d.constellation)} /><div class="where-now">{c.paras.map((t) => <p>{t}</p>)}</div></div>
-      </section>
-    ) : (
-      <section class:list={['row', { 'with-side': d.photo2?.beside === c.title }]} id={slug(c.title)}>
-        <div class="hang"><h2>{c.title}</h2></div>
-        <div class="prose">
-          {i === 0 && d.photo2 && !d.photo2.beside && (
-            <figure class="closeup">
+    {(() => {
+      const part = (c: (typeof d.chapters)[number], i: number) => c.view ? (
+        <><CloserLook title={c.title} id={slug(c.title)} paras={c.paras} view={c.view} />{c.then && <CloserLook paras={c.then.paras} view={c.then.view} />}</>
+      ) : c.stars ? (
+        <section class="row with-side" id={slug(c.title)}>
+          <div class="hang"><h2>{c.title}</h2></div>
+          <div class="prose">{c.paras.map((t) => <p>{t}</p>)}</div>
+          <div class="side-pic"><StarPaths /></div>
+        </section>
+      ) : c.map ? (
+        <section class="row" id={slug(c.title)}>
+          <div class="hang"><h2>{c.title}</h2></div>
+          <div class="where"><Fragment set:html={finderAt({ ...c.map, words: c.paras.join(' ') }, d.name, d.constellation)} /><div class="where-now">{c.paras.map((t) => <p>{t}</p>)}</div></div>
+        </section>
+      ) : (
+        <section class:list={['row', { 'with-side': d.photo2?.beside === c.title }]} id={slug(c.title)}>
+          <div class="hang"><h2>{c.title}</h2></div>
+          <div class="prose">
+            {i === 0 && d.photo2 && !d.photo2.beside && (
+              <figure class="closeup">
+                <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
+                <figcaption set:html={d.photo2.caption} />
+              </figure>
+            )}
+            {c.paras.map((t) => <p>{t}</p>)}
+            {opens?.oldPhotoIn === c.title && !oldHere && (
+              <figure class="op-second">
+                <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} loading="lazy" />
+                <figcaption set:html={d.photo.caption} />
+                <a class="pic-open" href={d.photo.src} data-picture data-w={d.photo.width} data-h={d.photo.height}>See this picture full screen</a>
+              </figure>
+            )}
+          </div>
+          {d.photo2 && d.photo2.beside === c.title && (
+            <figure class="side-pic">
               <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
               <figcaption set:html={d.photo2.caption} />
             </figure>
           )}
-          {c === seeing && <div class="tonight" id="tonight" data-tonight={tonight}>{!said && <p>{needWords(need, d.id)}</p>}</div>}
-          {c.paras.map((t) => <p>{t}</p>)}
-          {c === seeing && smudge && <p>{SMUDGE}</p>}
-          {opens?.oldPhotoIn === c.title && (
-            <figure class="op-second">
-              <img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} loading="lazy" />
-              <figcaption set:html={d.photo.caption} />
-              <a class="pic-open" href={d.photo.src} data-picture data-w={d.photo.width} data-h={d.photo.height}>See this picture full screen</a>
-            </figure>
-          )}
-        </div>
-        {d.photo2 && d.photo2.beside === c.title && (
-          <figure class="side-pic">
-            <img src={d.photo2.src} alt={d.photo2.alt} width={d.photo2.width} height={d.photo2.height} loading="lazy" />
-            <figcaption set:html={d.photo2.caption} />
-          </figure>
-        )}
-      </section>
-    ))}
-    {!seeing && (
-      <section class="row" id="how-to-see-it">
-        <div class="hang"><h2>How to see it</h2></div>
-        <div class="prose">
-          <div class="tonight" id="tonight" data-tonight={tonight}><p>{needWords(need, d.id)}</p></div>
-          {smudge && <p>{SMUDGE}</p>}
-        </div>
-      </section>
-    )}
+        </section>
+      );
+      const see = (<>
+        <section class="row" id={seeing ? slug(seeing.title) : 'how-to-see-it'}>
+          <div class="hang"><h2>{seeing?.title ?? 'How to see it'}</h2></div>
+          <div class="prose">
+            <div class="tonight" id="tonight" data-tonight={tonight}>{!said && <p>{needWords(need, d.id)}</p>}</div>
+            {seeing?.paras.map((t) => <p>{t}</p>)}
+            {smudge && <p>{SMUDGE}</p>}
+          </div>
+        </section>
+      </>);
+      return (<>
+        {d.chapters.map((c, i) => i > from && i < to ? null : i === from && to > from ? (
+          <div class:list={['wo-run ds-run', lay]}>
+            {lay !== 'words' && <div class="wo-draws">
+              {own ? <figure><img src={d.photo.src} alt={d.photo.alt} width={d.photo.width} height={d.photo.height} loading="lazy" /><figcaption set:html={d.photo.caption} /><a class="pic-open" href={d.photo.src} data-picture data-w={d.photo.width} data-h={d.photo.height}>See this picture full screen</a></figure>
+                : <figure><span class="pic-near"><img src={`/img/open/${openId}.webp`} style={near} alt={`${spot!.says}.`} width={opens!.width} height={opens!.height} loading="lazy" /></span><figcaption><b data-k={opens!.kind}>{opens!.kindSays}</b> {spot!.says}. Part of the picture at the top of this page, close up. Credit: <a href={opens!.source} rel="noopener">{opens!.credit}</a>, cropped.</figcaption></figure>}
+            </div>}
+            <div class="wo-words">{run.map((r, n) => part(r, from + n))}</div>
+          </div>
+        ) : c === seeing ? null : part(c, i))}
+        {hasMap ? see : <div class:list={['wo-run ds-run', cluster ? 'left' : 'right']}><div class="wo-draws"><SkyWhere sky={ways!.sky} name={d.name} constellation={mapIn} to={`/stars/in/${slugOf(mapIn)}`} /></div><div class="wo-words">{see}</div></div>}
+      </>);
+    })()}
     {d.unknown && d.unknown.length > 0 && !d.chapters.some((c) => c.title === 'What is still unknown') && (
       <section class="row" id="what-is-still-unknown">
         <div class="hang"><h2>What is still unknown</h2></div>
         <div class="prose">{d.unknown.map((t) => <p>{t}</p>)}</div>
       </section>
     )}
-    {ways && <WaysOn ways={ways} name={d.name} constellation={mapIn} to={`/stars/in/${slugOf(mapIn)}`} />}
+    {ways && <WaysOn ways={ways} />}
     <section class="row small">
       <div class="hang"><h2>Where this comes from</h2></div>
       <div class="prose">

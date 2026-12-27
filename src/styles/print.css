@@ -91,6 +91,10 @@
   .wo-orbit .path { stroke-dashoffset: 0 !important; }
   .wo-orbit .me { opacity: 1 !important; }
   .wo-size svg:has(image) .s-t { fill: #000 !important; }
+  /* a picture, a drawing or a star map from beside the words: no wider than half the sheet, and whole; a second look at the opening picture is left out */
+  .wo-draws, .wo-side { max-width: 9cm !important; break-inside: avoid; }
+  .band .wo-draws { max-width: none !important; }
+  .wo-draws:has(.pic-near) { display: none !important; }
   figcaption { font-size: 9pt !important; }
   /* the address of each outside link, so a printed page can still be followed */
   main a[href^='http']::after, .reader-tools a[href^='http']::after { content: ' (' attr(href) ')'; font-size: .85em; word-break: break-all; font-weight: 400; font-style: normal; }
@@ -100,5 +104,5 @@
   .reader-tools { display: none !important; }
   .print-from { display: block !important; font: 8.5pt/1.4 Georgia, serif; margin: 0 0 4mm !important; padding-bottom: 2mm; border-bottom: .5pt solid #999; }
   /* the edge of the planet beside its moon: a plain line on paper, where the soft shading comes out as a smudge */
-  .s-edge { mask: none; } .s-edge :first-child { display: none; } .s-edge .s-limb { stroke: #555; stroke-opacity: 1; } .wo-size svg:has(.s-edge) { overflow: hidden; } .wo-size .s-t { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+  .s-edge { mask: none; } .s-edge :first-child { display: none; } .s-edge .s-limb { stroke: #555; stroke-opacity: 1; } .wo-size svg:has(.s-edge) { overflow: hidden; } .wo-size svg:has(image) .s-t { paint-order: stroke; stroke: #fff; stroke-width: 4px; }
 }
