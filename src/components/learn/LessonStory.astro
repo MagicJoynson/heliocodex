@@ -1,5 +1,6 @@
 ---
 import { LINK_WORDS } from '../../data/link-cards';
+import { tinyPicture } from '../../lib/tiny-picture';
 import { eagerFirst } from '../../lib/learn/first-picture';
 import PicShort from './PicShort.astro';
 import { KINDS, creditOf } from '../../lib/figcap';
@@ -91,13 +92,14 @@ const PHONE_STAGE: Record<string, [number, number]> = {
   'when-galaxies-collide': [240, 130], 'from-a-still-earth-to-a-moving-one': [160, 0],
 };
 const stage = PHONE_STAGE[lesson.id];
+const blur = lensScene?.src ? await tinyPicture(lensScene.src) : null;
 const title = (id: string) => lessons.find((l) => l.id === id)!.data.title;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 <Base title={lesson.data.title} path={`/learn/${lesson.id}`} description={LINK_WORDS[`/learn/${lesson.id}`] ?? lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   <article class="lesson" data-lesson={lesson.id}>
     <header class="l-hero" data-stage style={stage && `--stage-h:${stage[0]}px;--stage-spare:${stage[1]}px`}>
-      <canvas aria-hidden="true"></canvas>
+      <canvas aria-hidden="true" style={blur && `background:${blur} center/cover`}></canvas>
       <div class="l-hero-words">
         <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
         {ASKS[lesson.id] && <p class="asked" hidden>You asked: {ASKS[lesson.id]}</p>}
@@ -273,7 +275,9 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
   if (page && load) {
     load().then(({ lens, steps: declared }) => {
       const list = resolveSteps(declared);
-      mount(page.querySelector<HTMLElement>('.l-hero')!, lens);
+      const hero = page.querySelector<HTMLElement>('.l-hero')!;
+      mount(hero, lens);
+      lens.ready?.then(() => { hero.querySelector('canvas')!.style.background = ''; }); // the blurred copy gives way to the picture
       page.querySelectorAll<HTMLElement>('[data-run]').forEach((run) => story(run, list));
       // the height of the words in each run, which the picture beside them may grow to (styles/lesson.css)
       const tall = new ResizeObserver((all) => all.forEach((e) => (e.target.parentElement as HTMLElement).style.setProperty('--steps-h', `${Math.round(e.borderBoxSize[0].blockSize)}px`)));

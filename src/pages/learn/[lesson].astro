@@ -8,6 +8,7 @@ import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import FirstThing from '../../components/learn/FirstThing.astro';
+import { tinyPicture } from '../../lib/tiny-picture';
 import { ASKS } from '../../lib/learn/finds';
 import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
@@ -73,6 +74,7 @@ const worldName = worldPage ? (worldPage === 'sun' ? 'the Sun' : worldPage === '
 // the first idea comes before anything to try or guess: its paragraph is lifted to the top of the words
 const lead = firstHtml.replace(/<figure\b[\s\S]*?<\/figure>/g, '').match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
 const after = firstHtml.replace(lead, '');
+const blur = pic && /\.(jpe?g|webp)$/.test(pic.src) ? await tinyPicture(pic.src) : null;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
@@ -109,7 +111,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </div>
     {pic && (
       <figure class:list={['op-pic', { strip: shape > 2, square: shape > 0 && shape < 1.15 }]}>
-        <span class="op-frame"><img src={pic.src} alt="" loading="eager" fetchpriority="high" /></span>
+        <span class="op-frame" style={blur && `background:${blur} center/cover`}><img src={pic.src} alt="" loading="eager" fetchpriority="high" /></span>
         {pic.caption && <figcaption set:html={pic.caption} />}
         {pic.caption && <PicShort kind={/<b\b[^>]*>(.*?)<\/b>/.exec(pic.caption)?.[1] ?? 'A photograph.'} credit={creditOf(pic.caption) ?? ''} full={pic.caption.replace(/<\/?(span|b)\b[^>]*>/g, ' ')} />}
       </figure>

@@ -9,12 +9,27 @@ export const TAU = Math.PI * 2;
 
 interface Loaded { img: HTMLImageElement | null; ready: Promise<void> }
 const loaded = new Map<string, Loaded>();
-/** Fetch a photograph once, however many scenes show it. */
-export function photo(src: string): Loaded {
+/**
+ * The file to fetch for a photograph: a lighter WebP copy the build makes (scripts/responsive-images.mjs). A phone takes one
+ * 960 pixels wide; a wider screen, or a picture that fills the window, takes one with the original's own pixels.
+ */
+function lighter(src: string, whole: boolean): string {
+  if (!/^\/img\/learn\/.*\.jpe?g$/.test(src)) return src;
+  const phone = !whole && Math.min(innerWidth, screen.width) <= 480;
+  return src.replace(/\.jpe?g$/, phone ? '-960w.webp' : '-s.webp');
+}
+/** Fetch a photograph once, however many scenes show it. `whole` keeps every pixel, for a picture that fills the window. */
+export function photo(src: string, whole = false): Loaded {
   let l = loaded.get(src);
   if (!l) {
     const img = typeof Image === 'undefined' ? null : new Image();
-    const ready = new Promise<void>((done) => { if (!img) return done(); img.onload = img.onerror = () => done(); img.src = src; });
+    const ready = new Promise<void>((done) => {
+      if (!img) return done();
+      const file = lighter(src, whole);
+      img.onload = () => done();
+      img.onerror = () => { if (img.getAttribute('src') === src) done(); else img.src = src; }; // no copy (a dev server): the original
+      img.src = file;
+    });
     loaded.set(src, l = { img, ready });
   }
   return l;
@@ -90,11 +105,12 @@ const GLOBES: Record<string, number> = {
 
 /** A scene that shows a real photograph, drifting slowly closer, with its edges melted into the page. */
 export function photoScene(o: PhotoOptions): Scene {
-  const p = photo(o.src);
+  const p = photo(o.src, o.hero || o.cover);
   return {
     caption: o.caption,
     kind: kindOf(o.src),
     words: o.words ?? wordsOf(o.src),
+    src: o.src,
     stillAt: 12,
     ready: p.ready,
     draw(f) {

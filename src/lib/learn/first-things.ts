@@ -14,7 +14,7 @@
     for (const id of ['moon', 'sun']) {
       const part = leg(id), secs = (id === 'moon' ? 384400 : 149597871) / 299792.458;
       const send = part.querySelector<HTMLButtonElement>('[data-send]')!, skip = part.querySelector<HTMLButtonElement>('[data-skip]');
-      const say = part.querySelector<HTMLElement>('[data-say]')!, status = part.querySelector<HTMLElement>('[data-status]')!;
+      const say = part.querySelector<HTMLElement>('.first-thing[data-say]')!, status = part.querySelector<HTMLElement>('[data-status]')!;
       const flashes = [...part.querySelectorAll<SVGCircleElement>('[data-flash]')], beams = [...part.querySelectorAll<SVGLineElement>('[data-beam]')];
       const arrived = id === 'moon' ? 'Arrived, after 1.3 seconds. An answer would reach you 2.6 seconds after you sent.' : 'Arrived, after 8 minutes 19 seconds. The sunlight you see is that old.';
       let from = 0, timer = 0;
@@ -63,7 +63,7 @@
   if (root) {
     const canvas = root.querySelector('canvas')!, ground = canvas.getContext('2d')!;
     const turn = root.querySelector('input')!, round = root.querySelector<HTMLButtonElement>('[data-round]')!;
-    const say = root.querySelector<HTMLElement>('[data-say]')!, sun = root.querySelector<HTMLElement>('.ft-sun')!;
+    const say = root.querySelector<HTMLElement>('.first-thing[data-say]')!, sun = root.querySelector<HTMLElement>('.ft-sun')!;
     const load = (src: string) => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
     // the pictures are only fetched once the reader is near them
     new IntersectionObserver((seen, watch) => {
@@ -124,7 +124,7 @@
   const root = document.querySelector<HTMLElement>('.first-thing[data-tide]');
   if (root) {
     const controls = root.querySelector<HTMLElement>('.ft-controls')!, lap = root.querySelector('input')!, round = root.querySelector<HTMLButtonElement>('[data-lap]')!;
-    const moon = root.querySelector<SVGGElement>('[data-moon]')!, svg = root.querySelector('svg')!, say = root.querySelector<HTMLElement>('[data-say]')!;
+    const moon = root.querySelector<SVGGElement>('[data-moon]')!, svg = root.querySelector('svg')!, say = root.querySelector<HTMLElement>('.first-thing[data-say]')!;
     const orbit: number[][] = JSON.parse(controls.dataset.orbit!);
     const draw = () => {
       const k = Number(lap.value), [x, y, rx, ry, turn] = orbit[k];
@@ -166,8 +166,8 @@
   const root = document.querySelector<HTMLElement>('.first-thing[data-dips]');
   if (root) {
     const dips: number[] = JSON.parse(root.dataset.dips!), days = Number(root.dataset.days);
-    const day = root.querySelector('input')!, plot = root.querySelector<HTMLElement>('.ft-plot')!, say = root.querySelector<HTMLElement>('[data-say]')!;
-    const cursor = root.querySelector<HTMLElement>('[data-cursor]')!, marks = root.querySelector<HTMLElement>('[data-marks]')!;
+    const day = root.querySelector('input')!, plot = root.querySelector<HTMLElement>('.ft-plot')!, say = root.querySelector<HTMLElement>('.first-thing[data-say]')!;
+    const cursor = root.querySelector<HTMLElement>('.first-thing[data-cursor]')!, marks = root.querySelector<HTMLElement>('[data-marks]')!;
     const found = new Set<number>();
     const planet = root.querySelector<SVGCircleElement>('[data-planet]')!;
     const look = (at: number) => {
@@ -225,8 +225,8 @@
 
     // the answer waits until the reader has looked all the way round, or asks for it
     const root = look.closest<HTMLElement>('[data-rock]')!;
-    const seen = root.querySelector<HTMLElement>('[data-seen]')!, words = seen.querySelector<HTMLElement>('[data-seen-words]')!;
-    const answer = root.querySelector<HTMLElement>('[data-answer]')!, more = root.querySelector<HTMLElement>('[data-more]')!, tell = seen.querySelector<HTMLButtonElement>('[data-tell]')!;
+    const seen = root.querySelector<HTMLElement>('.first-thing[data-seen]')!, words = seen.querySelector<HTMLElement>('[data-seen-words]')!;
+    const answer = root.querySelector<HTMLElement>('.first-thing[data-answer]')!, more = root.querySelector<HTMLElement>('[data-more]')!, tell = seen.querySelector<HTMLButtonElement>('[data-tell]')!;
     const searched = new Set<number>();
     let told = false;
     // the answer lands on the sky the reader is searching
@@ -358,7 +358,7 @@ export {};
   // the first gravitational wave, played only when asked
   const root = document.querySelector<HTMLElement>('.first-thing[data-gw-sound]');
   if (root) import('../../data/gw150914.json').then(({ default: W }) => {
-    const say = root.querySelector<HTMLElement>('[data-say]')!, cursor = root.querySelector<HTMLElement>('[data-cursor]')!;
+    const say = root.querySelector<HTMLElement>('.first-thing[data-say]')!, cursor = root.querySelector<HTMLElement>('[data-cursor]')!;
     const hanford = root.querySelector<SVGElement>('[data-hanford]')!, both = root.querySelector<HTMLButtonElement>('[data-both]')!;
     const rate = 1 / W.step, n = W.clear.livingston.length;
     // The signal is split into its pitches and rebuilt: slowed without dropping in pitch, and raised if asked.
@@ -439,7 +439,7 @@ export {};
   // the neighbours: take away all that eyes cannot find
   const root = document.querySelector<HTMLElement>('.first-thing[data-near]');
   if (root) {
-    const button = root.querySelector<HTMLButtonElement>('[data-eyes]')!, say = root.querySelector<HTMLElement>('[data-say]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-eyes]')!, say = root.querySelector<HTMLElement>('.first-thing[data-say]')!;
     const all = say.textContent!;
     button.addEventListener('click', () => {
       const on = root.toggleAttribute('data-eyes-only');
