@@ -2,6 +2,7 @@
  * The sights worth going out for in the coming days from one place, and each one drawn as you would face it.
  * Shared by Sky this week, the home page's sky band and the sky map's glance, so they never disagree.
  */
+import { dayText } from '../day';
 import { STARS_BRIGHT } from '../star-files';
 import { moment, toSky, planetFromEarth, moonSky, sunFromEarth, equatorToSky, fromEngine } from './place';
 import { dayIn, clockIn, clocksDiffer } from './cities';
@@ -197,7 +198,7 @@ const stardata = () => (starFile ??= fetch(STARS_BRIGHT).then((r) => { if (!r.ok
 /** When to go out, as two parts: the day (marked when it is after midnight) and the time. */
 export function whenWords(x: Sight, zone: string): [string, string] {
   const from = x.look!.from, early = +clockIn(from, zone).slice(0, 2) < 12;
-  const day = from.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
+  const day = dayText(from, { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
   return [`${early ? 'Before dawn, ' : ''}${day}`, `${x.venus ? 'best around' : 'from about'} ${clockIn(from, zone)}${clocksDiffer(from, zone) ? ' local time' : ''}`];
 }
 

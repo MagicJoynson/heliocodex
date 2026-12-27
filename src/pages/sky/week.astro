@@ -268,6 +268,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 
 <script>
   import { showerNight } from '../../lib/sky/upcoming';
+  import { dayText } from '../../lib/day';
   import { herePlace, keepPlace } from '../../lib/sky/remember';
   import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
@@ -318,7 +319,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   });
 
   const now = () => new Date();
-  const longDay = (d: Date, zone: string) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
+  const longDay = (d: Date, zone: string) => dayText(d, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
   const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== '0.0' ? `−${t}` : t; };
 
   function moonIcon(lit: number, waxing: boolean, north: boolean): SVGSVGElement {
@@ -453,7 +454,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       const lit = Math.abs(night.evening.getTime() - d.start.getTime() - 18 * 3600000) < 9 * 3600000 ? night.moon.lit : d.moon.lit;
       const moonText = `Moon ${Math.round(lit * 100)}%${d.moon.rises ? `, rises ${about(d.moon.rises)}` : d.moon.sets ? (d.moon.waxing ? `, sets ${about(d.moon.sets)}` : ', rises after midnight') : ''}`;
       const dark = d.darkFrom ? `dark from ${hm(d.darkFrom)}` : d.sunNote === 'The Sun stays up all day' ? 'never dark' : 'not fully dark';
-      row.append(el('b', undefined, d.start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: zone }).replace(',', '')), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
+      row.append(el('b', undefined, dayText(d.start, { weekday: 'short', day: 'numeric', timeZone: zone })), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
       const on = sights.filter((x) => x.night === dayIn(d.start, zone)).map((x) => (x.look && +clockIn(x.look.from, zone).slice(0, 2) < 12 ? `${x.title}, after midnight` : x.title));
       if (on.length) row.append(el('em', undefined, on.join(' · ')));
       dbox.append(row);

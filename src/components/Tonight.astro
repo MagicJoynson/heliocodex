@@ -1,4 +1,5 @@
 ---
+import { dayText } from '../lib/day';
 // "Tonight" strip for the home page. Filled in by the visitor's own device from the sky sums
 // (src/lib/sky/tonight.ts), for the same place every other page uses (src/lib/sky/remember.ts herePlace),
 // with times as the clocks read there. Nothing is sent anywhere.
@@ -31,7 +32,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     <a class="tn-go" href="/sky/events">Sky events</a>
   </div>
   <p class="tn-next" data-tn-next hidden></p>
-  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {new Date(ahead[0].at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
+  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {dayText(new Date(ahead[0].at), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
 </section>
 <style is:inline set:html={VIEW_CSS}></style>
 <style is:inline>
@@ -51,6 +52,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 <noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
 
 <script>
+  import { dayText } from '../lib/day';
   import { glance, moonLine, planetsHead, upFrom } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
@@ -91,7 +93,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
         const a = document.createElement('a');
         a.href = '/sky/events';
         a.textContent = nx.title;
-        const when = new Date(nx.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        const when = dayText(new Date(nx.at), { weekday: 'short', day: 'numeric', month: 'short' });
         box.replaceChildren('Next up: ', a, `, ${when}`);
         box.hidden = false;
       }

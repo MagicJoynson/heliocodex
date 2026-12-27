@@ -1,3 +1,4 @@
+import { dayText } from '../day';
 // Places to choose from when the visitor would rather not share where they are.
 // Latitude north, longitude east, in degrees, to the nearest hundredth.
 export const CITIES: [string, number, number][] = [
@@ -88,7 +89,7 @@ export function clockIn(d: Date, zone: string): string {
 }
 /** A day as it reads in a zone, such as "Thursday 26 November". */
 export function dayIn(d: Date, zone: string): string {
-  try { return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone }); } catch { return d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }); }
+  try { return dayText(d, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone }); } catch { return dayText(d, { weekday: 'long', day: 'numeric', month: 'long' }); }
 }
 /** true when the zone's clocks read differently from the device's at this moment, so a time needs "local time" after it. */
 export function clocksDiffer(d: Date, zone: string): boolean {
