@@ -52,6 +52,12 @@ export function allStars(): PageStar[] {
     for (const t of titled) { const c = s.dir[0] * t.dir[0] + s.dir[1] * t.dir[1] + s.dir[2] * t.dir[2]; if (c > gap) { gap = c; best = t; } }
     if (best) { s.companionOf = { name: best.name, href: starHref(best) }; s.name = `A companion of ${best.name}`; }
   }
+  // two stars closer than three quarters of an arcminute look like one to the eye, so the fainter names the brighter
+  const ONE = Math.cos((0.75 / 60) * Math.PI / 180), byEye = titled.filter((s) => s.appMag <= 6.5);
+  for (const s of byEye) {
+    const t = byEye.filter((o) => o !== s && o.appMag < s.appMag && s.dir[0] * o.dir[0] + s.dir[1] * o.dir[1] + s.dir[2] * o.dir[2] > ONE).sort((a, b) => a.appMag - b.appMag)[0];
+    if (t) s.beside = t.name;
+  }
   // brightness ranks count each star system once, so companions are left out
   let rank = 0;
   for (const s of out) s.rank = s.companionOf ? undefined : ++rank;
