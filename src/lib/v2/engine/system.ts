@@ -4,6 +4,23 @@ import type { Body, KeplerOrbit } from '../atlas/types';
 import { AU, eclToWorld, type V3 } from './vec';
 
 /**
+ * Halley on its way round in 1986: JPL Horizons' elements for 1P/Halley at 14 March 1986 (JD 2446503.5). A comet's own
+ * jets push it off any one orbit, so the catalogue's 1968 elements are about 7 million km out by then. Used in full for
+ * the months either side, and eased into the catalogue orbit beyond them
+ */
+export const HALLEY_1986: KeplerOrbit = {
+  type: 'kepler', frame: 'ecliptic-j2000', epochJd: 2446470.958944, aKm: 2683967213, e: 0.9672762507, iDeg: 162.2422023,
+  nodeDeg: 58.86005708, periDeg: 111.8656357, mDeg: 0, periodDays: 27757.23, retrograde: true,
+};
+function halley(o: KeplerOrbit, at: number, out: V3): void {
+  const off = Math.abs(at - 2446503.5), share = off < 150 ? 1 : off > 250 ? 0 : (250 - off) / 100;
+  keplerPosition(o, 'sun', at, out);
+  if (share === 0) return;
+  const near = keplerPosition(HALLEY_1986, 'sun', at);
+  for (let k = 0; k < 3; k++) out[k] += (near[k] - out[k]) * share;
+}
+
+/**
  * Where everything is, on the engine's clock. Heliocentric, metres, engine frame (y = ecliptic
  * north). The clock follows real time unless set; it can run faster or backwards.
  *
@@ -46,7 +63,8 @@ export function createSystem(bodies: Body[]) {
     } else if (o.type === 'kepler' && b.parent) {
       const parent = pos(b.parent);
       if (parent) {
-        keplerPosition(o as KeplerOrbit, b.parent, jd(), ecl);
+        if (id === 'halley') halley(o as KeplerOrbit, jd(), ecl);
+        else keplerPosition(o as KeplerOrbit, b.parent, jd(), ecl);
         const e = eclToEngine(ecl[0], ecl[1], ecl[2]);
         p = [parent[0] + e[0] * 1000, parent[1] + e[1] * 1000, parent[2] + e[2] * 1000];
       }
