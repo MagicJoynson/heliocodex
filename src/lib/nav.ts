@@ -18,7 +18,7 @@ export const sections: Section[] = [
   { href: '/exoplanets', group: 'universe', label: 'Planets round other stars', about: 'Photographed where we can, drawn from what is measured where we can’t', match: (p) => p.startsWith('/exoplanets') },
   { href: '/deep-sky', group: 'universe', label: 'Galaxies and nebulae', about: 'A real photograph and the measured figures for each', match: (p) => p.startsWith('/deep-sky') && !p.startsWith('/deep-sky/messier') },
   { href: '/deep-sky/messier', group: 'universe', label: 'Messier catalogue', about: 'Galaxies, nebulae and clusters with a Messier number, in one table', match: (p) => p.startsWith('/deep-sky/messier') },
-  { href: '/stars#constellations', group: 'sky', label: 'Constellations', about: 'All 88, and the stars in each', match: (p) => p.startsWith('/stars/in/') },
+  { href: '/stars/in', group: 'sky', label: 'Constellations', about: 'All 88, and the stars in each', match: (p) => p === '/stars/in' || p.startsWith('/stars/in/') },
   { href: '/learn', group: 'learn', label: 'Lessons', about: 'From a first look to the deep end', match: (p) => p.startsWith('/learn') && !p.startsWith('/learn/facts') && !p.startsWith('/learn/packs/start-here') },
   { href: '/learn/packs/start-here', group: 'learn', label: 'Space in ten lessons', about: 'The shortest way round the whole subject, from how big it all is to how it began', match: (p) => p.startsWith('/learn/packs/start-here') },
   { href: '/glossary', group: 'ref', label: 'Glossary', about: 'Every word, plainly', match: (p) => p.startsWith('/glossary') },

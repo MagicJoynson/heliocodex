@@ -1,0 +1,41 @@
+---
+// All 88 constellations, each as its own figure in the sky. The drawings are the constellation pages' own maps,
+// cut down to the stars of the figure.
+import Crumbs from '../../../components/Crumbs.astro';
+import Reading from '../../../layouts/Reading.astro';
+import { allStars } from '../../../lib/sky/starlist';
+import { drawMap } from '../../../lib/sky/con-map';
+import { slugOf } from '../../../lib/sky/star';
+
+const figures = [...new Set(allStars().map((s) => s.constellation))].filter(Boolean).sort((a, b) => a.localeCompare(b))
+  .map((name) => ({ name, map: drawMap(name, 'narrow') }));
+---
+<Reading title="Constellations" path="/stars/in" description="All 88 constellations, each drawn as its figure in the sky, with a map and every star the eye can see.">
+  <header class="reading-head">
+    <Crumbs trail={[['Stars', '/stars'], ['Constellations', null]]} />
+    <h1>The 88 constellations</h1>
+    <p class="lead">Each drawing is one figure, north at the top, as you see it from below. Choose one for its map and stars, or <a href="/sky">see which are up now</a>.</p>
+  </header>
+  <ul class="skies">
+    {figures.map(({ name, map }) => (
+      <li><a href={`/stars/in/${slugOf(name)}`}>
+        {map && <svg viewBox={`-40 -40 1080 ${map.height + 80}`} aria-hidden="true" focusable="false">
+          <path d={map.lines} />
+          {map.stars.map((d) => d.own && d.s.appMag <= 5.6 && <circle cx={d.x} cy={d.y} r={Math.round(d.r * 2.2)} fill={d.fill} />)}
+        </svg>}
+        <span>{name}</span>
+      </a></li>
+    ))}
+  </ul>
+  <p class="skies-credit">Stars: <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG 4.4</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>. Lines: <a href="/sources">d3-celestial, BSD 3-Clause</a>.</p>
+</Reading>
+
+<style>
+  .skies { grid-column: 1 / -1; width: 100%; max-width: var(--page); list-style: none; padding: 0; margin: 0 auto 1.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(6.4rem, 1fr)); gap: 1.6rem .8rem; }
+  .skies a { display: block; text-align: center; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.35 var(--r-serif); }
+  .skies svg { display: block; width: 100%; aspect-ratio: 1; margin-bottom: .35rem; }
+  .skies path { fill: none; stroke: rgba(233, 196, 138, .42); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+  .skies a:hover, .skies a:focus-visible { color: var(--accent); }
+  .skies a:hover path, .skies a:focus-visible path { stroke: var(--accent); }
+  .skies-credit { font: 400 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
+</style>

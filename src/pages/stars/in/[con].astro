@@ -67,9 +67,9 @@ const mapAt = `/sky#at=${(shape.ra * 15).toFixed(1)},${shape.dec.toFixed(1)}&nam
 const dot = (s: PageStar) => `background:rgb(${(s.bv === null ? [236, 231, 220] : tint(s.bv)).join(',')})`;
 const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212')}, ${fmtLy(s.distPc * LY_PER_PC)} ly`;
 ---
-<Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars#constellations']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
+<Reading jsonld={recordLd({ path: `/stars/in/${slugOf(name)}`, name, description: `All ${byEye} stars in the constellation ${name} that the eye can see, brightest first.`, kind: 'A constellation', trail: [['Stars', '/stars'], ['Constellations', '/stars/in']] })} title={`The stars of ${name}`} path={`/stars/in/${slugOf(name)}`} description={`All ${byEye} stars in the constellation ${name} that the eye can see, brightest first, each with a page of its own.`}>
   <ConstellationMap name={name}>
-    <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars#constellations'], [name, null]]} />
+    <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars/in'], [name, null]]} />
     <h1>{name}</h1>
   </ConstellationMap>
   <header class="reading-head">

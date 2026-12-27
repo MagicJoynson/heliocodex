@@ -70,22 +70,52 @@
     document.fonts.ready.then(() => { for (const box of document.querySelectorAll<HTMLElement>('.prose .table-scroll')) if (!box.closest('.legal')) stack(box); });
   });
 
-  // Atlas plates are drawn on a 1000-unit sheet, so on a phone their words would come out under 6px.
-  // The stylesheet keeps each plate at a readable width inside a frame that scrolls sideways; here the
-  // frame is made reachable from the keyboard and starts with the middle of the drawing in view.
+  // Atlas plates are drawn on a 1000-unit sheet, so on a phone their words come out under 13px. A phone is first
+  // shown the whole drawing, with as many of its words as fit at 13px; "Closer look" gives the full-size sheet in a
+  // frame that scrolls sideways. Without this script the stylesheet gives the closer look.
+  const phone = matchMedia('screen and (max-width: 47.5em)');
   for (const svg of document.querySelectorAll<SVGSVGElement>('svg.plate')) {
     const frame = svg.closest<HTMLElement>('.plate-holder');
     if (!frame || frame.dataset.framed) continue;
     frame.dataset.framed = '1';
-    frame.setAttribute('aria-label', `${svg.querySelector('.title')?.textContent ?? 'Drawing'}. This drawing scrolls sideways on a narrow screen.`);
-    // only a frame that really scrolls is a stop for the keyboard
-    const sync = () => {
-      const scrolls = frame.scrollWidth > frame.clientWidth + 1;
-      if (scrolls) { frame.tabIndex = 0; if (!frame.dataset.centred) { frame.dataset.centred = '1'; frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; } }
+    const title = svg.querySelector('.title')?.textContent ?? 'Drawing';
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'print-button';
+    frame.after(more);
+    let close = false;
+    const words = [...svg.querySelectorAll<SVGTextElement>('text')];
+    const draw = () => {
+      const whole = phone.matches && !close;
+      frame.classList.toggle('whole', whole);
+      more.hidden = !phone.matches;
+      more.textContent = close ? 'Whole drawing' : 'Closer look';
+      for (const t of words) { t.style.display = ''; t.style.fontSize = ''; }
+      frame.setAttribute('aria-label', close && phone.matches ? `${title}. This drawing scrolls sideways.` : title);
+      const box = svg.getBoundingClientRect();
+      if (whole && box.width) {
+        const kept: DOMRect[] = [], size = `${(13.1 * 1000 / box.width).toFixed(1)}px`;
+        // the title and foot are said in the page; a model's stamp is placed first, then the names
+        for (const t of words) if (t.closest('.title, .numeral, .when') || t.querySelector('.title')) t.style.display = 'none';
+        const rank = (t: SVGElement) => (t.matches('.stamp') || t.closest('.bar') ? 0 : t.matches('.name') ? 1 : 2);
+        for (const t of words.filter((w) => !w.style.display).sort((a, b) => rank(a) - rank(b))) {
+          t.style.fontSize = size;
+          const r = t.getBoundingClientRect();
+          if (!r.width || r.left < box.left || r.right > box.right || r.top < box.top || r.bottom > box.bottom || kept.some((k) => r.left < k.right && r.right > k.left && r.top < k.bottom && r.bottom > k.top)) t.style.display = 'none';
+          else kept.push(r);
+        }
+      }
+      // an arrow with no words points at nothing
+      for (const g of svg.querySelectorAll<SVGElement>('.sunward')) { const t = g.querySelector('text'), a = g.querySelector('path'); if (t && a) a.style.display = t.style.display; }
+      // only a frame that really scrolls is a stop for the keyboard
+      if (frame.scrollWidth > frame.clientWidth + 1) { frame.tabIndex = 0; frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2; }
       else frame.removeAttribute('tabindex');
     };
-    sync();
-    new ResizeObserver(sync).observe(frame);
+    more.addEventListener('click', () => { close = !close; draw(); });
+    let seen = 0;
+    new ResizeObserver(() => { if (frame.clientWidth !== seen) { seen = frame.clientWidth; requestAnimationFrame(draw); } }).observe(frame);
+    document.fonts.ready.then(draw);
+    addEventListener('beforeprint', () => { for (const t of svg.querySelectorAll<SVGElement>('text, .sunward path')) { t.style.display = ''; t.style.fontSize = ''; } });
+    addEventListener('afterprint', draw);
   }
 
   // An equation inside a sentence cannot break across lines, so a long one would push a phone's page sideways.
