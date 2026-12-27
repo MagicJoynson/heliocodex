@@ -147,7 +147,6 @@ export const LESSON_CROPS: Record<string, { whole?: boolean; at?: string; close?
 /** the thing in the picture, lettered first, where the title alone would let a stand-in pass for the subject */
 export const LESSON_SHOWS: Record<string, string> = {
   'dark-matter-and-dark-energy': 'The Bullet Cluster',
-  'magnetars-and-gamma-ray-bursts': 'A ring of dust round a magnetar, seen in infrared',
   'active-galaxies-and-quasars': 'The galaxy M87 and its jet',
   'air-and-the-greenhouse': 'Venus',
   'are-we-alone': 'Saturn’s moon Enceladus',

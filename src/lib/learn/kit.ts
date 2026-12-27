@@ -72,6 +72,8 @@ export interface PhotoOptions {
   pointers?: Pointer[];
   /** The small word in the corner, for a picture that is real data but not a photograph. */
   tag?: string;
+  /** The kind line under the picture, where the reader must be told what they are looking at. */
+  words?: string;
   /** Anything more to draw over the photograph. `box` is where it was put: left, top, width, height. */
   over?(f: Frame, box: [number, number, number, number]): void;
 }
@@ -92,7 +94,7 @@ export function photoScene(o: PhotoOptions): Scene {
   return {
     caption: o.caption,
     kind: kindOf(o.src),
-    words: wordsOf(o.src),
+    words: o.words ?? wordsOf(o.src),
     stillAt: 12,
     ready: p.ready,
     draw(f) {

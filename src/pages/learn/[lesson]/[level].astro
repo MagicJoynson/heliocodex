@@ -90,7 +90,7 @@ const prose = ((lessonHtml.includes('class="src"') ? '<p class="src-hint">Tap a 
     <div class:list={['level-top', { 'with-pic': lead }]}>
       <header class="reading-head">
         <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
-        <h1>{lesson.data.title}</h1>
+        <h1>{lesson.data.title.split(/(\S+-\S+)/).map((w) => (/\S-\S/.test(w) && w.length < 14 ? <span style="white-space:nowrap">{w}</span> : w))}</h1>
         <h2 class="level-name">{LEVEL_NAMES[level].name}</h2>
         <p class="lead">{LEVEL_NAMES[level].reader}.</p>
         <Byline date={dateOfLevel(lesson, level)} />

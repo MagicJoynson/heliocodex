@@ -7,9 +7,9 @@ import { hold, type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1967);
-const RING = 'A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech.';
+const RING = 'A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright patch in the middle is a cluster of young stars, not the magnetar. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech.';
 
-export const lens = photoScene({ src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg', caption: RING, say: ['', ''], hero: true, cover: true, zoom: [1.2, 1.3], focus: [0.2, 0.5] });
+export const lens = photoScene({ src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg', caption: RING, words: 'A ring of dust round a magnetar, in infrared. The bright spot is a cluster of young stars.', say: ['', ''], hero: true, cover: true, zoom: [1.2, 1.3], focus: [0.2, 0.5] });
 
 // ---- 1. the ladder of magnets
 const MAGNETS: [string, string, number][] = [['The Earth’s field', '0.00005', 5e-5], ['A strong hand magnet', '1.25', 1.25], ['An ordinary neutron star', '100 million', 1e8], ['A magnetar', 'up to 100 billion', 1e11]];
