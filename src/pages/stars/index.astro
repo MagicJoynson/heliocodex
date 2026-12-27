@@ -12,10 +12,19 @@ const nearest = [...stars].sort((a, b) => a.distPc - b.distPc).slice(0, 12);
 const letters = [...new Set(stars.map((s) => s.slug[0].toUpperCase()))].sort();
 const byLetter = letters.map((l) => ({ l, stars: stars.filter((s) => s.slug[0].toUpperCase() === l).sort((a, b) => a.slug.localeCompare(b.slug)) }));
 
+// How closely each distance is known decides whether a year may be printed bare. The errors are van Leeuwen's new reduction
+// of Hipparcos (2007), which the star file's distances come from, read on 26 December 2026 from NASA's HEASARC copy.
+// Nearer than 70 light years nearly every one is known to within a year: these, by Hipparcos number, are not.
+const LOOSE = new Set([171, 2762, 2941, 12843, 21421, 31711, 36850, 39903, 46509, 79607, 84709, 95149, 104440, 107089, 110778, 115126]);
+// farther out only these bright ones are taken as known to a year; every other star's year is given as "about"
+const CLOSE = new Set([3092, 3419, 6686, 9236, 27628, 28360, 42913, 45238, 49669, 53910, 58001, 60965, 61084, 62956, 63608, 67301, 68895, 71075, 72607, 72622, 75458, 76267, 77070, 79882, 80331, 83000, 84379, 86742, 87261, 88635, 90496, 93747, 94376, 101772, 102488, 109268]);
+const sure = (s: { hip: number | null; distPc: number }) => !!s.hip && (s.distPc * LY_PER_PC < 70 ? !LOOSE.has(s.hip) : CLOSE.has(s.hip));
 // for the birthday star: every star the eye can see within about 120 light years, named or not
 const near = every
-  .filter((s) => s.appMag <= 6.5 && s.distPc * LY_PER_PC <= 121)
-  .map((s) => [s.name, Math.round(s.distPc * LY_PER_PC * 10) / 10, Math.round(s.appMag * 10) / 10, starHref(s), s.index, Math.round(declination(s.index))]);
+  // (the lesser star of a pair, such as Castor B, cannot be told from its partner by eye)
+  .filter((s) => s.appMag <= 6.5 && !/ [B-Z]$/.test(s.name) && s.distPc * LY_PER_PC <= 121)
+  .map((s) => [s.name, Math.round(s.distPc * LY_PER_PC * 10) / 10, Math.round(s.appMag * 10) / 10, starHref(s), s.index, Math.round(declination(s.index)), sure(s) ? 1 : 0]);
+const years = every.filter((s) => s.appMag < 3.3 && sure(s)).map((s) => s.index);
 // the named stars by colour and true brightness: a Hertzsprung-Russell diagram you can click
 const W = 1000, H = 560, PADL = 100, PADB = 46;
 const BV0 = -0.35, BV1 = 2.0, M0 = -9, M1 = 16;
@@ -72,31 +81,26 @@ import { PLANNED_LESSONS } from '../../data/plan';
     }
   </style>
   <header class="starhead">
-    <div class="starmap" id="starmap">
-      <canvas id="starmap-canvas" role="img" aria-label="The whole sky, drawn from the star catalogue for your place. Touch a named star to meet it."></canvas>
-      <a class="starpick" id="starpick" hidden></a>
-    </div>
     <div class="sh-words" id="sh-words">
       <h1>The stars</h1>
-      <p class="lead"><span class="h-sub">Pick one and say hello.</span><span class="long">Every star you can see is a sun, with its own distance, colour and story. </span>{withPage.length.toLocaleString('en-GB')} of them have a page here, {stars.length} have a name, and here is the sky tonight with them in place.</p>
-      <p class="place" id="sh-place"></p>
-      <button type="button" class="sh-now" id="sh-now" hidden>Show the sky as it is now</button>
-      <p class="go"><a class="btn" href="/sky">Open the sky map</a><a class="btn alt" href="/stars/table">Every star in a table</a><a class="btn alt" href="/stars/compare">Compare two stars</a></p>
-    </div>
-  </header>
-
-  <section class="row">
-    <div class="hang"><h2>Your birthday star</h2></div>
-    <div class="prose">
-      <p>Light takes time to cross space. Somewhere up there is a star whose light, arriving tonight, set off in the year you were born.</p>
-      <form class="age" id="age-form" data-near={JSON.stringify(near)}>
-        <label for="age">How old are you?</label>
-        <input id="age" type="number" min="1" max="120" step="1" inputmode="numeric" required />
+      <p class="lead">The light you see from a star left it years ago. <span class="on-map">The map says which year, for the bright stars whose distance is known well enough. One star’s light set off in the year you were born.</span></p>
+      <form class="age" id="age-form" novalidate data-near={JSON.stringify(near)} data-years={JSON.stringify(years)}>
+        <label for="born">What year were you born?</label>
+        <input id="born" type="text" maxlength="4" inputmode="numeric" autocomplete="off" />
         <button type="submit">Find my star</button>
       </form>
       <div id="age-out" aria-live="polite"></div>
     </div>
-  </section>
+    <div class="starmap" id="starmap">
+      <canvas id="starmap-canvas" role="img" aria-label="The whole sky, drawn from the star catalogue for your place, with the year its light set off beside each near star. Touch a named star to meet it."></canvas>
+      <a class="starpick" id="starpick" hidden></a>
+    </div>
+    <div class="sh-under">
+      <p class="place" id="sh-place"></p>
+      <button type="button" class="sh-now" id="sh-now" hidden>Show the sky as it is now</button>
+    </div>
+  </header>
+  <p class="sh-more">{withPage.length.toLocaleString('en-GB')} stars have a page here, and {stars.length} have a name. <a href="/sky">Open the sky map</a>, see <a href="/stars/table">every star in a table</a> or <a href="/stars/compare">compare two stars</a>.</p>
 
   <section class="row wide" id="map">
     <div class="hang"><h2>Every named star, by colour and true brightness</h2><p class="note">How bright each star really is, not how bright it looks from here, against how hot it is. Most stars, the Sun among them, fall on one band; the giants and the dead stars sit apart. Touch or click a dot to meet that star.</p></div>
@@ -184,6 +188,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
   <section class="row small">
     <div class="hang"><h2>Where this comes from</h2></div>
     <div class="prose">
+      <p>A year is written on the map only where the star’s distance is known to within one light year, by the measured error in the Hipparcos catalogue (<a href="https://heasarc.gsfc.nasa.gov/w3browse/all/hipnewcat.html" rel="noopener">van Leeuwen’s new reduction, 2007</a>), so it may still be a year out. The birthday star gives “about” a year for the others. We checked the bright stars out to 130 light years one by one. Every fainter star beyond 70 is given as “about”.</p>
       <p>The stars and their measurements are from the <a href="https://codeberg.org/astronexus/hyg" rel="noopener">HYG star database, version 4.4</a>, by David Nash, shared under a <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">Creative Commons Attribution-ShareAlike 4.0</a> licence. The names are the ones approved by the International Astronomical Union, as that database lists them. To see which stars are up tonight, open <a href="/sky">the sky map</a>.</p>
     </div>
   </section>
@@ -191,24 +196,26 @@ import { PLANNED_LESSONS } from '../../data/plan';
 
 <style>
   body:has(.starhead) { overflow-x: clip; }
-  .starhead { position: relative; margin-inline: calc(50% - 50vw); margin-top: calc(-1 * var(--top-pad, 0px)); min-height: clamp(30rem, 82svh, 48rem); display: grid; align-items: end; background: #05070c; isolation: isolate; margin-bottom: clamp(28px, 4vw, 48px); }
-  .starmap { position: absolute; inset: 0; z-index: -1; }
+  .starhead { position: relative; margin-inline: calc(50% - 50vw); margin-top: calc(-1 * var(--top-pad, 0px)); background: #05070c; isolation: isolate; }
+  .starmap { position: relative; height: min(104vw, 34rem); }
   .starmap canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: default; }
-  .sh-words { position: relative; padding: clamp(3rem, 10vw, 7rem) var(--gutter) clamp(1.4rem, 3vw, 2.4rem); max-width: calc(var(--page)); width: 100%; margin: 0 auto; background: linear-gradient(to top, rgba(5,7,12,.94) 0%, rgba(5,7,12,.82) 55%, rgba(5,7,12,0) 100%); }
-  @media (min-width: 56.25em) { .sh-words { width: auto; max-width: 34rem; margin: 0 auto 0 max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); padding: 0 0 clamp(2rem, 5vw, 4rem); background: none; } }
-  .sh-words h1 { font: 300 clamp(2.5rem, 6.4vw, 4.8rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 1rem; text-wrap: balance; max-width: 40rem; }
-  .sh-words .place { min-height: 4.2em; margin: .5rem 0 0; font: 400 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .sh-words .sh-now { display: inline-block; min-height: 44px; padding: 0; margin: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink, #ebe6db); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
-  .sh-words .sh-now:hover { color: var(--accent, #ffb347); }
-  .sh-words .sh-now[hidden] { display: none; }
-  .sh-words .lead { font: 300 clamp(1.12rem, 1rem + .45vw, 1.3rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 38rem; }
-  @media (max-width: 37.4375em) { .sh-words { padding-top: 1.5rem; } .sh-words h1 { font-size: 2.3rem; margin-bottom: .6rem; } .sh-words .lead { font-size: 1rem; } .sh-words .place { min-height: 5.6em; } .sh-words .long { display: none; } .sh-words .go { gap: 8px; margin-top: 1rem; } .sh-words .go .btn { min-height: 44px; padding: 0 1rem; font-size: .95rem; } }
+  .sh-words, .sh-under { padding: 1rem var(--gutter) 0; } .sh-under { padding: .4rem var(--gutter) 1rem; }
+  .sh-words h1 { font: 300 clamp(2.3rem, 1.4rem + 3.6vw, 4.6rem)/1 var(--r-serif); letter-spacing: -.02em; margin: 0 0 .7rem; }
+  .sh-words .lead { font: 300 clamp(1.0625rem, 1rem + .3vw, 1.25rem)/1.5 var(--r-serif); color: var(--ink-soft); margin: 0; }
+  .sh-under .place { margin: 0; font: 400 1rem/1.45 var(--r-serif); color: var(--ink-soft); }
+  .sh-now { min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: 400 1.0625rem/1.3 var(--r-serif); color: var(--ink); text-decoration: underline; text-decoration-color: rgba(255,179,71,.6); text-underline-offset: .18em; }
+  .sh-now:hover { color: var(--accent); }
+  .sh-now[hidden] { display: none; }
+  .sh-more { font: 300 1.125rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 1.6rem 0 2.4rem; }
+  @media (min-width: 56.25em) {
+    .starhead { display: grid; align-content: start; min-height: clamp(34rem, 100svh - 7.4rem, 62rem); }
+    .starmap { position: absolute; inset: 0; height: auto; z-index: -1; }
+    .sh-words, .sh-under { width: 31rem; padding: 0; margin-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter))); }
+    .sh-words { padding-top: clamp(1.6rem, 11vh, 9rem); } .sh-under { padding: 1.4rem 0 1.4rem; }
+  }
+  @media print { .starhead { display: block; min-height: 0; margin: 0; background: none; } .sh-words, .sh-under { width: auto; padding: 0; margin: 0; } .sh-words .age, .starmap, .sh-under, .on-map { display: none; } }
   .starpick { position: absolute; z-index: 2; transform: translate(-50%, -135%); padding: .55rem .9rem; border-radius: 999px; background: rgba(9,10,14,.94); border: 1px solid rgba(255,255,255,.28); color: var(--ink); font: 400 1rem/1 var(--r-serif); text-decoration: none; white-space: nowrap; min-height: 44px; display: inline-flex; align-items: center; }
   .starpick[hidden] { display: none; }
-  .go { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.4rem 0 0; }
-  .go .btn { display: inline-flex; align-items: center; min-height: 48px; padding: 0 1.3rem; border-radius: 999px; background: var(--accent); color: #0a0a0c; font: 500 1rem/1 var(--r-serif); text-decoration: none; }
-  .go .btn.alt { background: transparent; color: var(--ink); border: 1px solid rgba(255,255,255,.3); }
-  .go .btn:hover, .go .btn:focus-visible { filter: brightness(1.12); }
   .all-d > summary { cursor: pointer; display: inline-flex; align-items: center; min-height: 44px; font: 400 1.05rem/1.3 var(--r-serif); color: var(--accent); }
   .all-d[open] > summary { margin-bottom: 1rem; }
 </style>
@@ -220,50 +227,18 @@ import { PLANNED_LESSONS } from '../../data/plan';
   import { chart } from '../../lib/sky/hrchart';
   const plot = document.getElementById('hr-plot');
   if (plot) chart(plot);
-  import { herePlace } from '../../lib/sky/remember';
-  type Near = [name: string, ly: number, mag: number, href: string, index: number, dec: number];
-  const form = document.getElementById('age-form') as HTMLFormElement, out = document.getElementById('age-out')!;
-  const near = JSON.parse(form.dataset.near!) as Near[];
-  const p = (html: string) => { const e = document.createElement('p'); e.innerHTML = html; return e; };
-  const safe = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const age = Math.round(Number((document.getElementById('age') as HTMLInputElement).value));
-    if (!(age >= 1 && age <= 120)) return;
-    if (age < 4) {
-      out.replaceChildren(p(`No star is that close. The nearest one to the Sun, <a href="/stars/proxima-centauri">Proxima Centauri</a>, is 4.25 light years away, so the light arriving from it tonight set off before you were born. Come back when you are four.`));
-      return;
-    }
-    // light that left during the year you were born has travelled between age and age + 1 years
-    const born = new Date().getFullYear() - age;
-    // stars that climb well clear of the horizon from the visitor's place come first, then the brightest
-    const here = herePlace();
-    const top = (s: Near) => 90 - Math.abs(here.lat - s[5]), seen = (s: Near) => top(s) >= 15;
-    const exact = near.filter((s) => Math.abs(s[1] - age) <= 0.5).sort((a, b) => Number(seen(b)) - Number(seen(a)) || a[2] - b[2]);
-    const star = exact[0] ?? [...near].sort((a, b) => Math.abs(a[1] - age) - Math.abs(b[1] - age))[0];
-    const [name, ly, mag, href, index] = star, from = here.from;
-    const n = safe(name), sight = !seen(star) ? '' : mag <= 2 ? 'It is one of the bright stars, easy to pick out.' : mag <= 4.5 ? 'It is easy to see by eye on a clear night.' : 'It is faint, and needs a dark sky to see by eye.';
-    const parts = [p(`<strong class="found">${n}</strong>`)];
-    parts.push(p(exact.length
-      ? `${n} is ${ly.toFixed(1)} light years away. The light you see from it tonight set off in about ${born}, around the time you were born, and has been on its way ever since. ${sight}`
-      : `No star you can see by eye is exactly ${age} light years away. The closest match is ${n}, at ${ly.toFixed(1)} light years. ${sight}`));
-    if (!seen(star)) parts.push(p(top(star) < 0 ? `It never rises from ${safe(from)}. You would have to travel ${here.lat > 0 ? 'south' : 'north'} to see it.` : `From ${safe(from)} it only just clears the horizon, so it is hard to see.`));
-    const links = [`<a href="${href}">Meet ${n}</a>`, mag < 4.5 ? `<a href="/sky?star=${index}">Find it on the sky map</a>` : '', `<a href="/explore?go=star:${index}">Fly to it in 3D</a>`].filter(Boolean);
-    const row = p(links.join('')); row.className = 'age-links'; parts.push(row);
-    if (exact.length > 1) parts.push(p(`${exact.length - 1 === 1 ? 'One other star' : `${exact.length - 1} other stars`} you can see by eye ${exact.length - 1 === 1 ? 'is' : 'are'} at the same distance: ${exact.slice(1, 5).map((s) => `<a href="${s[3]}">${safe(s[0])}</a>`).join(', ')}${exact.length > 5 ? ' and more' : ''}.`));
-    if (age > 60) parts.push(p('For stars this far away the distance is known to about one light year, so the year is close but not exact.'));
-    out.replaceChildren(...parts);
-  });
 </script>
 
 <style>
-  .age { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.2rem; margin: 1.4rem 0 1.6rem; }
-  .age label { font: 400 1rem/1.4 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--ink-faint); flex-basis: 100%; }
-  .age input { font: 300 1.6rem var(--r-serif); color: var(--ink); background: #131315; border: 1px solid var(--rule); border-radius: 2px; padding: .35rem .7rem; width: 7rem; min-height: 48px; font-variant-numeric: lining-nums; }
-  .age button { font: 400 1rem/1 var(--r-serif); letter-spacing: 0; text-transform: none; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--accent); padding: 1rem 0 .7rem; cursor: pointer; min-height: 48px; }
-  .age button:hover { color: var(--accent); }
-  #age-out :global(.found) { font: italic 300 clamp(2rem, 5vw, 3rem)/1.1 var(--r-serif); color: var(--ink); }
+  .age { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .8rem; margin: 1.1rem 0 .4rem; }
+  .age label { font: 400 1.25rem/1.4 var(--r-serif); color: var(--ink); flex-basis: 100%; }
+  .age input { font: 300 1.7rem/1.2 var(--r-serif); color: var(--ink); background: #0b0d14; border: 1px solid var(--ink-soft); border-radius: 0; padding: .3rem .7rem; width: 5.4rem; min-height: 50px; font-variant-numeric: lining-nums; }
+  .age input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .age button { font: 400 1.0625rem/1 var(--r-serif); color: #14100a; background: var(--accent); border: 0; padding: 0 1.2rem; cursor: pointer; min-height: 50px; }
+  .age button:hover { filter: brightness(1.12); }
+  .age button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  #age-out :global(p) { margin: .5rem 0 0; } #age-out :global(.found) { margin-top: 1rem; }
+  #age-out :global(.found) { font: 300 clamp(2rem, 1.6rem + 1.6vw, 3rem)/1.1 var(--r-serif); color: var(--accent); }
   #age-out :global(.age-links) { display: flex; flex-wrap: wrap; gap: .4rem 1.8rem; font: 400 1rem/1.4 var(--r-serif); letter-spacing: 0; text-transform: none; }
   #age-out :global(.age-links a) { text-decoration: none; padding: .55rem 0; border-bottom: 1px solid var(--accent); }
   .star-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr)); gap: 0 2.4rem; }
@@ -318,7 +293,6 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .hr-panel :global(a:first-of-type) { border-color: #e9c48a; }
   .hr-ring, .hr-touch { fill: none; stroke: #e9c48a; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
   .hr-ring { stroke-width: 2.5; }
-  .hr .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .hr-touch { stroke-dasharray: 3 3; }
   .hr .tick line { stroke: rgba(236,231,220,.08); }
   .hr .tick text, .hr .axis { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); letter-spacing: .04em; }
@@ -338,7 +312,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
 
 <script>
   import { draw, load, wholeSky, type Mark, type SkyData, type Room } from '../../lib/sky/chart';
-  import { moment } from '../../lib/sky/place';
+  import { moment, toSky, fromEngine, sunFromEarth } from '../../lib/sky/place';
+  import { heightOf, wayOf } from '../../lib/sky/words';
   import { evening } from '../../lib/sky/evening';
   import { CITIES, guess } from '../../lib/sky/cities';
   import { readPlace } from '../../lib/sky/remember';
@@ -356,11 +331,14 @@ import { PLANNED_LESSONS } from '../../data/plan';
     const lat = kept ? kept.lat : g[1], lon = kept ? kept.lon : g[2];
     // the page opens on a dark sky, so there are stars to see at any hour of the day; the switch goes to this moment
     const dusk = evening(new Date(), lat, lon);
-    let showNow = false;
+    // `later`: the hour the map has gone to, when the star someone asked for is not up yet
+    let showNow = false, mine: Mark | null = null, later: Date | null = null, whose = '';
+    const known = new Set(JSON.parse(document.getElementById('age-form')!.dataset.years!) as number[]), BY_EYE = ['mercury', 'venus', 'mars', 'jupiter', 'saturn'];
+    const shownAt = () => (showNow ? new Date() : later ?? dusk.at), yearNow = () => { const d = new Date(), y = d.getFullYear(), from = Date.UTC(y, 0); return y + (d.getTime() - from) / (Date.UTC(y + 1, 0) - from); };
     const note = document.getElementById('sh-place'), swap = document.getElementById('sh-now') as HTMLButtonElement | null;
-    const clock = () => {
+    const clock = (at = dusk.at) => {
       // for a place on the far side of the world the time is read off that place's own Sun
-      const d = dusk.there ? new Date(dusk.at.getTime() + (lon / 15) * 3_600_000) : dusk.at;
+      const d = dusk.there ? new Date(at.getTime() + (lon / 15) * 3_600_000) : at;
       const h = dusk.there ? d.getUTCHours() : d.getHours(), m = dusk.there ? d.getUTCMinutes() : d.getMinutes();
       return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}${dusk.there ? ' there' : ''}`;
     };
@@ -368,6 +346,7 @@ import { PLANNED_LESSONS } from '../../data/plan';
       if (!note) return;
       const from = kept ? `from ${hereName}, the place you chose on the sky map` : `from ${hereName}, a guess from your device\u2019s clock`;
       const when = showNow ? `The sky now ${from}.`
+        : later ? `The sky at ${clock(later)}, when ${whose} is up, ${from}.`
         : dusk.kind === 'nine' ? `Tonight at ${clock()} ${from}.`
         : dusk.kind === 'later' ? `Tonight at ${clock()}, when it first gets dark enough to look, ${from}.`
         : dusk.kind === 'darkest' ? `It does not get dark tonight. This is the darkest time, ${clock()}, ${from}.`
@@ -384,16 +363,16 @@ import { PLANNED_LESSONS } from '../../data/plan';
       if (!W || !h) return;
       canvas.width = Math.round(W * ratio); canvas.height = Math.round(h * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      // on a wide screen the words sit at the left and the sky is drawn in the room beside them; on a phone the words run along the foot
-      const r = words.getBoundingClientRect(), side = W >= 900;
+      // on a wide screen the words sit at the left and the sky is drawn in the room beside them; on a phone it stands between them
+      const r = words.getBoundingClientRect(), side = matchMedia('(min-width: 56.25em)').matches;
       off = side ? Math.min(W * 0.52, r.right - b.left + 16) : 0;
       const w = W - off;
       ctx.translate(off, 0);
       // the sky is drawn beside the words, so its left edge fades out rather than ending on a line
       const fade = off ? `linear-gradient(to right, transparent ${Math.max(0, off - 40)}px, #000 ${off + 120}px)` : 'none';
       canvas.style.webkitMaskImage = fade; canvas.style.maskImage = fade;
-      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: r.top - b.top - 8, clear: [], top: 0 };
-      marks = draw(ctx, w, h, data, moment(showNow ? new Date() : dusk.at, lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true, groups: W >= 600 }, null, room);
+      const room: Room = side ? { foot: h, clear: [], top: 0 } : { foot: h, clear: [], top: 0 };
+      marks = draw(ctx, w, h, data, moment(shownAt(), lat, lon), wholeSky(w, h, room), { figures: true, names: true, path: true, groups: false, light: { now: yearNow(), sure: known }, planets: BY_EYE }, mine, room);
     };
     const near = (x: number, y: number) => marks.filter((m) => (m.kind === 'star' && m.name) || m.kind === 'planet').map((m) => ({ m, d: Math.hypot(m.x + off - x, m.y - y) })).filter((c) => c.d <= Math.max(18, c.m.r + 12)).sort((a, b) => a.d - b.d)[0]?.m;
     canvas.addEventListener('pointermove', (e) => { const b = canvas.getBoundingClientRect(); canvas.style.cursor = near(e.clientX - b.left, e.clientY - b.top) ? 'pointer' : 'default'; });
@@ -404,8 +383,52 @@ import { PLANNED_LESSONS } from '../../data/plan';
       pick.textContent = `Meet ${m.name} \u2192`;
       pick.style.left = `${m.x + off}px`; pick.style.top = `${m.y}px`; pick.hidden = false;
     });
+
+    // ---- the birthday star. Only the year is asked for, and it goes nowhere but into this sum.
+    type Near = [name: string, ly: number, mag: number, href: string, index: number, dec: number, sure: number];
+    const form = document.getElementById('age-form') as HTMLFormElement, out = document.getElementById('age-out')!, box2 = document.getElementById('born') as HTMLInputElement;
+    const all = JSON.parse(form.dataset.near!) as Near[];
+    const line = (html: string, cls = '') => { const e = document.createElement('p'); e.innerHTML = html; e.className = cls; return e; };
+    const safe = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), from = kept ? hereName : g[0];
+    const show = (parts: HTMLElement[], star: Mark | null, at: Date | null = null) => { out.replaceChildren(...parts); mine = star; later = at; pick.hidden = true; say(); paint(); };
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const now = yearNow(), born = Number(box2.value), first = Math.floor(now) - 120;
+      if (!(Number.isInteger(born) && born >= first && born <= now)) return show([line(`Type a year from ${first} to ${Math.floor(now)}.`)], null);
+      if (now - born < 4.3) return show([line(`No star is near enough. The nearest one to the Sun, <a href="/stars/proxima-centauri">Proxima Centauri</a>, is 4.25 light years away, so its light tonight set off in ${Math.floor(now - 4.25)}.`)], null);
+      later = null;
+      const altAt = (s: Near, d: Date) => { if (!data) return null; const [x, y, z] = data.stars.subarray(s[4] * 5, s[4] * 5 + 3); return toSky(fromEngine(x, y, z), moment(d, lat, lon)); };
+      // first a bright star that is up at some dark hour tonight, then one easily seen in the sky as it is drawn here, then the bright ones that come up at another hour, then the faint
+      const tonight = (s: Near) => { for (let k = 0; k <= 84; k += 3) { const d = new Date(dusk.at.getTime() + k * 600_000), ms = moment(d, lat, lon); if ((altAt(s, d)?.altDeg ?? 0) >= 15 && toSky(sunFromEarth(ms.T), ms).altDeg < -8) return true; } return false; };
+      const top = (s: Near) => 90 - Math.abs(lat - s[5]), rank = (s: Near) => { const up = (altAt(s, shownAt())?.altDeg ?? 0) >= 12; return s[2] <= 2 && (up || (!showNow && tonight(s))) ? 4 : up && s[2] <= 4.5 ? 3 : top(s) >= 20 && s[2] <= 3 ? 2 : up || top(s) >= 20 ? 1 : 0; };
+      const set = (s: Near) => Math.floor(now - s[1]), exact = all.filter((s) => set(s) === born).sort((a, b) => rank(b) - rank(a) || a[2] - b[2]);
+      const star = exact[0] ?? [...all].sort((a, b) => Math.abs(now - a[1] - born - 0.5) - Math.abs(now - b[1] - born - 0.5))[0];
+      const [name, ly, mag, href, index, , known] = star, about = known ? '' : 'about ', n = safe(name), far = `${known ? ly.toFixed(1) : Math.round(ly)} light years`;
+      // not up yet: the first dark hour tonight when it stands clear of the ground, and the map goes there
+      let at = altAt(star, shownAt()), then: Date | null = null;
+      if (at && at.altDeg < 12 && !showNow) for (let k = 1; k <= 84; k++) {
+        const d = new Date(dusk.at.getTime() + k * 600_000), a = altAt(star, d)!, ms = moment(d, lat, lon);
+        if (a.altDeg >= 15 && toSky(sunFromEarth(ms.T), ms).altDeg < -8) { at = a; then = d; break; }
+      }
+      const parts = [line(n, 'found'), line(exact.length
+        ? `The light you see from it ${showNow ? 'now' : 'tonight'} set off in ${about}${born} and has crossed ${far} to reach you.`
+        : `No star you can see by eye has light from ${born}. This is the closest, ${far} away: its light set off in ${about}${set(star)}.`)];
+      const bright = mag <= 2 ? 'It is one of the bright stars.' : mag <= 3.5 ? 'It is easy to see by eye on a clear night.' : mag <= 4.5 ? 'You can see it by eye on a clear night, away from street lights.' : 'It is faint, and needs a dark sky to see by eye.';
+      const when = showNow ? 'now' : `at ${clock(then ?? dusk.at)}`;
+      parts.push(line(top(star) < 0 ? `It never rises from ${safe(from)}. You would have to travel ${lat > 0 ? 'south' : 'north'} to see it.`
+        : top(star) < 20 ? `From ${safe(from)} it only just clears the horizon, so it is hard to see.`
+        : at && at.altDeg >= 12 ? `Look ${heightOf(at.altDeg)}${at.altDeg < 75 ? ` in the ${wayOf(at.azDeg)}` : ''} ${when}. ${bright}`
+        : showNow ? `It is ${at && at.altDeg > 0 ? 'too low to see well' : 'below the horizon'} now. ${bright}` : `It is not up while the sky is dark tonight, so look for it at another time of year. ${bright}`));
+      parts.push(line([`<a href="${href}">Meet ${n}</a>`, mag < 4.5 ? `<a href="/sky?star=${index}">Find it on the sky map</a>` : '', `<a href="/explore?go=star:${index}">Fly to it in 3D</a>`].filter(Boolean).join(''), 'age-links'));
+      if (!known) parts.push(line('How far it is may not be known to within one light year, so the year may not be exact.', 'age-note'));
+      box2.blur();
+      // a faint star has no name of its own on the map, so it is given one while it is the one chosen
+      if (data && !data.names.has(index)) data.names.set(index, name);
+      whose = name;
+      show(parts, { kind: 'star', id: `star:${index}`, index } as Mark, then);
+    });
     load().then((d) => { data = d; paint(); if (swap) swap.hidden = false; }).catch(() => {});
-    swap?.addEventListener('click', () => { showNow = !showNow; pick.hidden = true; say(); paint(); });
+    swap?.addEventListener('click', () => { showNow = !showNow; pick.hidden = true; say(); if (mine) form.requestSubmit(); else paint(); });
     document.fonts?.ready.then(paint);
     let rz = 0; addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(paint, 150); });
   }

@@ -4,6 +4,7 @@
 import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
 import { evening } from './evening';
+import { chooseSights, nextSight, whenSaid } from './sights';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
@@ -346,6 +347,20 @@ test('Stars page: it opens on a dark sky', () => {
   must(june.kind === 'later' && sunAlt(june.at, 48, lon) < -12, 'June: the first dark time after nine');
   must(evening(new Date(2027, 5, 21, 13), 57, lon).kind === 'darkest', 'no properly dark sky in a northern June');
   must(evening(new Date(2027, 5, 21, 13), 70, lon).kind === 'light', 'midnight Sun');
+});
+// The opening of Sky this week: a sight that is still to come, said in words that fit the sky at that hour.
+test('Sky this week opens on a sight to come, and says when in words that fit', () => {
+  for (const [name, lat, lon, zone] of [['London', 51.5, -0.13, 'Europe/London'], ['Tromso', 69.65, 18.96, 'Europe/Oslo'], ['Sydney', -33.87, 151.2, 'Australia/Sydney'], ['Quito', -0.2, -78.5, 'America/Guayaquil']] as const) for (let k = 0; k < 40; k++) {
+    const now = new Date(Date.UTC(2027, 0, 3 + k * 9, (k * 7) % 24)), p = { lat, lon, zone }, s = nextSight(now, p), where = `${name} ${now.toISOString()}`;
+    if (!s?.look) throw new Error(`${where}: nothing in half a year`);
+    const { from, until } = s.look, said = whenSaid(s, now, p), m = momentAt(from, lat, lon), sun = skyOf(sunFromEarth(m.T), m).altDeg;
+    if (until <= now) throw new Error(`${where}: ${s.title} is over`);
+    if (sun > -1 && !/daylight|Now/.test(said.day)) throw new Error(`${where}: ${s.title} "${said.day}" with the Sun at ${sun.toFixed(1)}`);
+    if (sun <= -1 && said.day.includes('daylight')) throw new Error(`${where}: ${s.title} is called daylight in the dark`);
+    if (said.soon && from.getTime() - now.getTime() > 36 * 3600000) throw new Error(`${where}: ${s.title} is called tonight's, ${from.toISOString()}`);
+    // the best of tonight is never passed over for something later
+    if (!said.soon && chooseSights(now, p).coming.some((x) => whenSaid(x, now, p).soon)) throw new Error(`${where}: tonight's sight was passed over`);
+  }
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

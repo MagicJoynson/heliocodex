@@ -13,7 +13,7 @@ import { nightEdges, planetsWeek, moonLit, phaseName, crossings, type Naked } fr
 
 const MIN = 60000;
 /** A time to the nearest ten minutes, as the object pages give it, so one night has one figure. */
-const ten = (d: Date) => new Date(Math.round(d.getTime() / (10 * MIN)) * 10 * MIN);
+export const ten = (d: Date) => new Date(Math.round(d.getTime() / (10 * MIN)) * 10 * MIN);
 /** One rule for every page: a planet counts as up once it is at least this many degrees above the horizon. */
 export const UP = 10;
 
@@ -39,7 +39,8 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
   const edges = nightEdges(from, lat, lon, -18, 0);
   // on a summer night far from the equator it never gets astronomically dark: the Moon and planets are then taken over the twilight night
   const night = edges.dark ? edges : nightEdges(from, lat, lon, -6, 0), { evening, morning } = night;
-  const moonAlt = (d: Date) => moonSky(moment(d, lat, lon)).altDeg;
+  // up from the moment its top edge shows, as Sky this week and the almanacs have it
+  const moonAlt = (d: Date) => moonSky(moment(d, lat, lon)).altDeg + 0.83;
   const { lit, waxing } = moonLit(new Date((evening.getTime() + morning.getTime()) / 2));
   const cr = crossings(moonAlt, evening, morning, 10 * MIN);
   const rises = cr.find((c) => c.up)?.at ?? null, sets = cr.find((c) => !c.up)?.at ?? null;

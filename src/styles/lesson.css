@@ -1,9 +1,7 @@
 /* Lessons in the visual style. Same family as the reading pages (Spectral, Plex Mono, hairlines),
    with room for a picture that stays in view while the words go past. */
 .lesson {
-  --ink: #ece7dc; --ink-soft: #d8d2c5; --ink-faint: #a8a296; --accent: #e9c48a;
-  --r-serif: 'Spectral', 'Spectral Fallback', Georgia, serif; --r-mono: 'IBM Plex Mono', 'Plex Fallback', ui-monospace, monospace;
-  --rule: rgba(236, 231, 220, .14); --night: #0b0b0c;
+  --night: #0b0b0c;
   font-family: var(--r-serif); color: var(--ink); background: var(--night);
 }
 body:has(.lesson) { background: #0b0b0c; }
@@ -43,7 +41,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .say [data-say='1'] { color: var(--ink-soft); }
 .say [data-say='2'] { color: var(--accent); }
 .story-steps { grid-area: steps; list-style: none; margin: 0; padding: 0; }
-.story-steps li { padding: 0; }
+.story-steps > li { padding: 0; }
 .story-steps li + li { margin-top: var(--gap); }
 .story-steps .prose { font: 300 clamp(1.3rem, 1rem + .6vw, 1.55rem)/1.42 var(--r-serif); color: var(--ink); max-width: 38rem; }
 .run-text .story-steps .prose { max-width: 40rem; }
@@ -154,15 +152,15 @@ body:has(.lesson) { background: #0b0b0c; }
 .lesson .deeper li a:hover .deeper-name { color: var(--accent); }
 .lesson .deeper li a .label { margin-left: auto; }
 @media (max-width: 47.5em) { .lesson .deeper .deeper-for { flex-basis: 100%; } }
-@media (max-width: 47.5em) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } .about-lesson { margin-bottom: 1rem; } }
+@media (max-width: 47.5em) { .lesson .endq.endq { margin: 1rem 0; padding: 1.2rem 0; } .lesson .endq.endq h2 { font-size: 1.45rem; margin-bottom: .4rem; } .lesson .endq .endq-why { display: none; } .lesson .endq.endq summary { padding: .8rem 0; } .lesson .endq.endq .a { margin-bottom: .8rem; } }
 
 .lesson .aside, .level .aside { font: 300 1.1rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
-.lesson .words { margin: 0; display: grid; gap: 1.1rem; }
-.lesson .words dt { font: 400 1.1rem/1.3 var(--r-serif); }
-.lesson .words dd { margin: .15rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
-.lesson .facts { display: grid; gap: 1.5rem; }
-.lesson .facts p:first-child { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink); margin: 0 0 .4rem; }
-.lesson .sources, .level .sources { display: grid; gap: .45rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .02em; }
+:is(.lesson, .back) .words { margin: 0; display: grid; gap: 1.1rem; }
+:is(.lesson, .back) .words dt { font: 400 1.1rem/1.3 var(--r-serif); }
+:is(.lesson, .back) .words dd { margin: .15rem 0 0; font: 300 1.04rem/1.5 var(--r-serif); color: var(--ink-soft); }
+:is(.lesson, .back) .facts { display: grid; gap: 1.5rem; }
+:is(.lesson, .back) .facts p:first-child { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink); margin: 0 0 .4rem; }
+:is(.lesson, .level, .back) .sources { display: grid; gap: .45rem; font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .02em; }
 .lesson .small-note, .level .small-note { font-size: .98rem; color: var(--ink-faint); margin: 1.1rem 0 0; }
 .lesson .onward ul, .level .onward ul { display: grid; gap: 1.1rem; }
 .lesson .onward li, .level .onward li { display: grid; gap: .2rem; }
@@ -329,10 +327,7 @@ body:has(.lesson) { background: #0b0b0c; }
 .working { margin: 2rem 0 0; border-top: 1px solid var(--rule); padding-top: 1rem; }
 .working summary { font: 400 1.0625rem/1.4 var(--serif); color: var(--ink-soft); cursor: pointer; padding: .4rem 0; }
 .working summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
-.working ul { margin: .8rem 0 0; padding-left: 1.2rem; }
-.working li { margin: 0 0 .6rem; }
 .handoff-line { font: 300 1.3rem/1.5 var(--r-serif); margin: 0; max-width: 34rem; }
-.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .calc-body { display: grid; gap: 1.1rem; min-width: 0; }
 .calc-fields { display: flex; flex-wrap: wrap; gap: .8rem 1.8rem; }
 .calc-fields label { font: 400 1.0625rem/1.2 var(--serif); color: var(--ink-soft); display: flex; align-items: center; gap: .6rem; }

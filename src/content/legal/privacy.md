@@ -2,7 +2,7 @@
 title: "Privacy policy"
 description: "What personal data Heliocodex handles, why, who sees it, how long it is kept and what your rights are. In short, almost none."
 lead: "Heliocodex is built so that it does not need to know who you are. This page says exactly what does reach us, what stays on your own device, and what you can do about either."
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 <div class="short-version">
@@ -96,7 +96,7 @@ In every case the position is used inside your browser. We don't receive it, we 
 
 When you choose a place yourself, the page remembers it in your browser's local storage, so that the star pages, the birthday-star finder and the "Tonight" strip on the home page can use it too and so that the sky map is ready next time (the home page only reads it; it never saves a place of its own, and uses London if you have not chosen one). What is kept is the name of the place and its latitude and longitude. If you used your device's position, we round it to about 11 km before keeping it, which is more than precise enough for the sky. It stays on your device until you tap **Forget my place** on the sky map, clear this site's data in your browser, or your browser clears it. It is never sent to us. Our [cookies and storage page](/cookies) has the details and the legal basis.
 
-If you type your age into the birthday-star finder on the stars page, it is used by the page to pick a star and is thrown away. It isn't sent anywhere and it isn't kept.
+If you type the year you were born into the birthday-star finder on the stars page, it is used by the page to pick a star and is thrown away. It isn't sent anywhere and it isn't kept.
 
 There is one exception. A link copied from the sky map before 24 December 2026 has the place after a ? in its address. Opening such a link sends that address, place included, to our host, Cloudflare, which may record it in its server logs. Links copied since then put the place after a #, which your browser does not send to the host.
 
@@ -263,7 +263,7 @@ Email privacy@fallinghippo.com with "Privacy request" in the subject line, or wr
 
 ## 15. Automated decisions
 
-We don't make any decisions about you by automated means alone, and we don't use your data to build a profile of you. The sky map and the birthday-star finder do sums with the place and age you give them, but only to draw a sky and pick a star. Nothing is decided about you.
+We don't make any decisions about you by automated means alone, and we don't use your data to build a profile of you. The sky map and the birthday-star finder do sums with the place and the year of birth you give them, but only to draw a sky and pick a star. Nothing is decided about you.
 
 ## 16. Children
 
@@ -289,6 +289,7 @@ You also have the right to complain to the Information Commission, which regulat
 
 We review this policy at least once a year and whenever we change how the site handles personal data. If we make a change, we'll update this page before the change takes effect and change the date at the top. If a change significantly affects how we use data we already hold about you, and we have your contact details, we'll tell you directly. Earlier versions are available on request.
 
+- **27 December 2026.** Said that the birthday-star finder asks for the year you were born, where it used to ask for your age. It is still not sent anywhere or kept.
 - **25 December 2026.** Said that the Saved and read page loads small pictures for what you saved from our site, and that we keep no copy of the list.
 - **24 December 2026.** Said that an older sky map link sends the place in it to our host when it is opened, and that new links do not.
 - **23 December 2026.** Added the "Reduce motion" switch, which keeps one word in your browser.

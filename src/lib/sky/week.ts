@@ -266,7 +266,8 @@ export function day(start: Date, lat: number, lon: number): Day {
   const darkFrom = first(sun, -18, noon, next, false), darkTo = darkFrom ? first(sun, -18, darkFrom, next, true) : null;
   let sunNote: Day['sunNote'] = '';
   if (!sunrise && !sunset) sunNote = sun(noon) > 0 ? 'The Sun stays up all day' : 'The Sun stays down all day';
-  const eve = new Date(start.getTime() + 20 * 3600000), { lit, waxing } = moonLit(eve);
+  // as it stands in the middle of the night that follows, the same moment tonight's line uses
+  const { lit, waxing } = moonLit(end);
   return { start, sunrise, sunset, darkFrom, darkTo, sunNote, moon: { lit, waxing, name: phaseName(lit, waxing), rises: first(mo, -0.83, start, end, true), sets: first(mo, -0.83, start, end, false) } };
 }
 

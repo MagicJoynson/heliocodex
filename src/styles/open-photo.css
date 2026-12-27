@@ -1,3 +1,4 @@
+@import './record.css';
 /* A record that opens on its photograph (src/components/OpenPhoto.astro). */
 body:has(.op) { overflow-x: clip; }
 .reading:has(.op) { padding-top: 0; }
@@ -46,7 +47,6 @@ body:has(.op) { overflow-x: clip; }
 @media (min-width: 68.75em) { .op-section h1 { max-width: none; } }
 .op-open { grid-column: 2; grid-row: 2; justify-self: end; align-self: start; margin-top: .8rem; display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.1rem; box-sizing: border-box; font: 400 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
 .op-open:hover { border-color: var(--accent); color: var(--accent); }
-.op a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .op-credit { overflow-wrap: anywhere; }
 @media (forced-colors: active) { .opp text { stroke: none !important; fill: CanvasText !important; } }
 .op .op-fig figcaption, .op-second figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin: .8rem 0 0; max-width: 62rem !important; }
@@ -54,7 +54,6 @@ body:has(.op) { overflow-x: clip; }
 .op-how summary::-webkit-details-marker { display: none; }
 .op-how summary::after { content: '+'; margin-left: .5em; }
 .op-how[open] summary::after { content: '\2212'; }
-.op-how summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .op-how p { margin: 0 0 .6rem; }
 .op-second { margin: 1.8rem 0 0; }
 .op-second img { display: block; width: 100%; height: auto; }

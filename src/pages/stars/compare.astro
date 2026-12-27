@@ -5,23 +5,24 @@ import Crumbs from '../../components/Crumbs.astro';
 // colour, light and distance from the HYG star file (Hipparcos) and the corrected distances this site uses for the
 // well-known stars. Mass and lifetime are left out on purpose: the star file does not hold them, and a figure worked
 // out for each star would be a guess. The two choices live in the address; nothing is stored on the device.
+import '../../styles/long-table.css';
 import Reading from '../../layouts/Reading.astro';
 import { compareEntries as all } from '../../lib/sky/compare';
 ---
 <Reading title="Compare two stars" path="/stars/compare" description={`Put any two of ${all.length} named stars side by side: how wide each is, how hot, how much light it gives out and how far away it is, drawn to scale.`}>
-  <header class="cmp-head">
+  <header class="cat-head">
     <Crumbs trail={[['Stars', '/stars'], ['Compare stars', null]]} />
     <h1>Compare two stars</h1>
     <p class="lead">Choose two. Each is drawn to the same scale, so the width you see is the width it has. When one dwarfs the other, switch to the log scale to see both at once.</p>
   </header>
 
-  <form class="cmp-pick" data-form data-no-submit aria-label="Choose two stars">
+  <form class="cat-controls cmp-pick" data-form data-no-submit aria-label="Choose two stars">
     <label class="f"><span>First star</span><select name="a">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
-    <button type="button" class="swap" data-swap aria-label="Swap the two stars">Swap</button>
+    <button type="button" class="swap reset" data-swap aria-label="Swap the two stars">Swap</button>
     <label class="f"><span>Second star</span><select name="b">{all.map((e) => <option value={e.id}>{e.name}</option>)}</select></label>
     <fieldset class="scale"><legend>Scale</legend>
-      <label><input type="radio" name="scale" value="true" checked /> <span>True proportion</span></label>
-      <label><input type="radio" name="scale" value="log" /> <span>Log scale</span></label>
+      <label class="c"><input type="radio" name="scale" value="true" checked /> <span>True proportion</span></label>
+      <label class="c"><input type="radio" name="scale" value="log" /> <span>Log scale</span></label>
     </fieldset>
   </form>
 
@@ -64,8 +65,8 @@ import { compareEntries as all } from '../../lib/sky/compare';
   </div>
   <p class="cmp-links"><a data-link="a"></a> <a data-link="b"></a></p>
 
-  <noscript><p class="cmp-note">This page needs JavaScript to draw the two stars. <a href="/stars/table">Every star in a table</a> lists the same figures without it.</p></noscript>
-  <p class="cmp-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Visible light given out is in Suns and leaves out the infrared and ultraviolet, so a cool star such as Mira or Proxima gives out far more in total than its row shows. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
+  <noscript><p class="cat-note">This page needs JavaScript to draw the two stars. <a href="/stars/table">Every star in a table</a> lists the same figures without it.</p></noscript>
+  <p class="cat-note">Width is the star's measured or estimated angular size in our sky times its distance (JMMC Measured Stellar Diameters Catalogue, or its Stellar Diameters Catalogue v2 where marked “estimated”). The Sun is 1,391,400 km across. Temperature is read from the star's spectral type, or worked out from its colour, so it is a guide and not a measurement; the Sun's is NASA's effective temperature. Visible light given out is in Suns and leaves out the infrared and ultraviolet, so a cool star such as Mira or Proxima gives out far more in total than its row shows. Proxima Centauri's width is the interferometer measurement of Ségransan and others (2003, Astronomy and Astrophysics 397, L5): 0.145 ± 0.011 Suns. Distances are in light years: the Hipparcos figure, or a modern one for the well-known stars. Mass and lifetime are not shown: the star file this page uses does not hold them, and a figure worked out for each star would be a guess. The discs are flat circles in each star's colour as seen from here; the real surfaces are not so even.</p>
   <script type="application/json" id="cmp-data" set:html={JSON.stringify(all)}></script>
 </Reading>
 
@@ -202,18 +203,12 @@ import { compareEntries as all } from '../../lib/sky/compare';
 <style>
   .cmp-kind .cap-credit { font: inherit; letter-spacing: 0; }
   .cmp-kind { grid-column: 1 / -1; margin: .8rem 0 0; font: 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
-  .cmp-head { max-width: 52rem; margin-bottom: clamp(20px, 3vw, 32px); }
-  .cmp-head h1 { font: 300 clamp(1.8rem, 3.2vw, 2.6rem)/1.1 var(--r-serif); margin: 0 0 .9rem; text-wrap: balance; }
-  .cmp-head .lead { font: 300 clamp(1.08rem, 1rem + .3vw, 1.25rem)/1.55 var(--r-serif); color: var(--ink-soft); margin: 0; }
-  .cmp-pick { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: end; padding: 14px 0 18px; border-top: 1px solid var(--rule); }
-  .f { display: grid; gap: 5px; font: 400 1.0625rem/1 var(--serif); color: var(--ink-faint); }
-  .f select { font: 400 1rem/1.2 var(--r-serif); color: var(--ink); background: transparent; border: 1px solid var(--rule); border-radius: 3px; padding: 9px 10px; min-height: 44px; min-width: 15rem; letter-spacing: 0; text-transform: none; }
-  .f select option { background: #0e1018; color: var(--ink); }
-  .swap { font: 400 1.0625rem/1 var(--serif); color: var(--accent); background: none; border: 0; border-bottom: 1px solid rgba(255,179,71,.5); padding: 12px 6px 8px; cursor: pointer; min-height: 44px; min-width: 44px; }
+  .cmp-pick { padding: 14px 0 18px; border: solid var(--rule); border-width: 1px 0 0; }
+  .f select { min-width: 15rem; }
+  .cmp-pick .swap { padding: 12px 6px 8px; min-width: 44px; }
   .scale { border: 0; padding: 0; margin: 0 0 0 auto; display: flex; flex-wrap: wrap; gap: 4px 18px; align-items: center; }
+  .scale .c { flex: none; }
   .scale legend { float: left; margin-right: 14px; padding: 0; font: 400 1.0625rem/44px var(--serif); color: var(--ink-faint); }
-  .scale label { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font: 400 1rem/1.2 var(--r-serif); color: var(--ink-soft); }
-  .scale input { width: 20px; height: 20px; accent-color: var(--accent); }
   .cmp-stage { margin: 0; padding: clamp(12px, 2vw, 24px) 0 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); background: #05060a; }
   .cmp-stage svg { display: block; width: 100%; height: auto; max-height: 60vh; }
   .cmp-stage :global(.ruler line), .cmp-stage :global(.ring line) { stroke: rgba(235,230,219,.45); stroke-width: 1; }
@@ -222,7 +217,7 @@ import { compareEntries as all } from '../../lib/sky/compare';
   .cmp-stage :global(.ruler .mark) { stroke: none; }
   .cmp-stage .axis { stroke: rgba(235,230,219,.16); stroke-width: 1; stroke-dasharray: 2 6; }
   .cmp-stage circle[data-disc] { stroke: none; }
-  .names { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(8px, 2vw, 24px) 6px; text-align: center; }
+  .names { max-width: none !important; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 0 clamp(8px, 2vw, 24px) 6px; text-align: center; }
   .names b { display: block; font: 400 clamp(1.15rem, 1rem + .6vw, 1.5rem)/1.2 var(--r-serif); color: var(--ink); }
   .names span { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; color: var(--ink-faint); }
   .verdict { font: 300 clamp(1.15rem, 1rem + .6vw, 1.45rem)/1.4 var(--r-serif); color: var(--ink); text-align: center; margin: 14px 12px 4px; }
@@ -236,12 +231,10 @@ import { compareEntries as all } from '../../lib/sky/compare';
   .cmp td { color: var(--ink); font-variant-numeric: tabular-nums; }
   .cmp td:last-child { color: var(--ink-soft); }
   .cmp :global(small) { font: 400 .9375rem/1.3 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); margin-left: .35rem; }
-  .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .cmp-links { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 14px 0 0; }
   .cmp-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1.0625rem/1.2 var(--serif); color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(255,179,71,.45); }
-  .cmp-note { font: 300 .95rem/1.55 var(--r-serif); color: var(--ink-faint); max-width: 46rem; margin: 1.4rem 0 0; }
   @media (max-width: 47.5em) {
-    .f, .f select { width: 100%; min-width: 0; } .f { flex: 1 1 100%; } .swap { order: 3; } .scale { margin: 0; }
+    .f select { min-width: 0; } .cmp-pick .f { flex: 1 1 100%; } .swap { order: 3; } .scale { margin: 0; }
     .cmp th, .cmp td { padding-right: 8px; font-size: .95rem; }
     .cmp thead th:last-child, .cmp td:last-child { display: none; }
     .cmp tbody th { white-space: normal; }

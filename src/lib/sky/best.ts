@@ -62,7 +62,8 @@ export function bestLook(e: Event, lat: number, lon: number, now: Date): Look | 
     // hours, not the moment of the top, which often comes minutes before daylight. The rest: from the first good moment
     const top = night.reduce((a, b) => (b.low > a.low ? b : a)), good = Math.sin(top.low * RAD) * 0.8;
     const span = e.kind === 'meteors' ? night.filter((s) => Math.sin(s.low * RAD) >= good) : night;
-    const pick = e.kind === 'meteors' ? top : night[0];
+    // the direction is the one at the hour given, which is also how the sight is drawn
+    const pick = span[0];
     return { seen: true, from: new Date(span[0].at), until: new Date(span[span.length - 1].at + STEP), alt: pick.low, az: pick.az, where: `${heightOf(pick.low)} in the ${wayOf(pick.az)}` };
   }
   const are = t.list.length > 1 ? 'are' : 'is';

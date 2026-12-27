@@ -19,7 +19,7 @@ export interface SkyData {
   names: Map<number, string>;
   figures: Figure[];
 }
-export interface Shown { figures: boolean; names: boolean; path: boolean; /** false leaves the constellations' own names off a small chart */ groups?: boolean; /** galaxies, nebulae and clusters to mark: Messier number (or 0), and where each is */ objects?: { id: string; m: number; name: string; ra: number; dec: number }[] }
+export interface Shown { /** the time as a year and a part of one, and the stars whose distance is known to a year: the year its light set off is then written after the name of each of them */ light?: { now: number; sure: Set<number> }; /** only these planets are marked */ planets?: readonly string[]; figures: boolean; names: boolean; path: boolean; /** the largest the Moon may be drawn, in pixels from its middle, where a planet stands close beside it */ moonMost?: number; /** false leaves the constellations' own names off a small chart */ groups?: boolean; /** galaxies, nebulae and clusters to mark: Messier number (or 0), and where each is */ objects?: { id: string; m: number; name: string; ra: number; dec: number }[] }
 /** Which way the eye is turned: bearing (north 0°, east 90°), height above the horizon, and how many degrees fit across the shorter side of the picture. */
 export interface View { azDeg: number; altDeg: number; fovDeg: number }
 export interface Mark {
@@ -72,7 +72,7 @@ function standing(data: SkyData, m: Moment) {
 }
 
 /** Room the page needs kept: how far down the sky may reach before the controls begin, and boxes no name should be written in. */
-export interface Room { foot: number; clear: [number, number, number, number][]; /** Each line of the words over the picture (and the card), for the names that are written wherever there is room at all. */ words?: [number, number, number, number][]; /** The same lines without the card: what is drawn in the sky fades out behind these. */ over?: [number, number, number, number][]; /** Where the round chart may begin, when words run right across the top. */ top?: number }
+export interface Room { foot: number; clear: [number, number, number, number][]; /** Each line of the words over the picture (and the card), for the names that are written wherever there is room at all. */ words?: [number, number, number, number][]; /** The same lines without the card: what is drawn in the sky fades out behind these. */ over?: [number, number, number, number][]; /** Where the round chart may begin, when words run right across the top. */ top?: number; /** A picture and not the map (the opening of Sky this week): the eight ways stand along the skyline, a star behind the land goes without its dot and name, lines fade out before they reach the words, and only what the eye could see is marked, down to this magnitude. */ eye?: { faintest: number; planets: string[]; /** the height in the picture where the middle of the view goes, in a small one that looks high */ at?: number } }
 
 /** The widest view worth having: the whole sky as a round chart that fits the room. */
 export function wholeSky(w: number, h: number, room: Room): View {
@@ -91,7 +91,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   const S = short / 2 / (2 * Math.tan((view.fovDeg / 4) * RAD));
   // looking low, the horizon is set near the foot of the picture, so the sky fills it; looking high, the view centres itself
   const high = Math.max(0, Math.min(1, (view.altDeg - 30) / 40)), k0 = high * high * (3 - 2 * high);
-  const cy = (room.foot - 26 - 2 * S * Math.tan(alt0 / 2)) * (1 - k0) + ((room.foot + (room.top ?? 0)) / 2 + 6) * k0;
+  const cy = room.eye?.at ?? (room.foot - 26 - 2 * S * Math.tan(alt0 / 2)) * (1 - k0) + ((room.foot + (room.top ?? 0)) / 2 + 6) * k0;
   const put = (e: number, n: number, up: number, least = -0.72): [number, number] | null => {
     const d = e * f[0] + n * f[1] + up * f[2];
     if (d < least) return null;
@@ -133,7 +133,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   }
 
   // names are placed at the end, most important first, and one that would sit on another is left out
-  const wanted: { text: string; x: number; y: number; font: string; colour: string; centred: boolean; rank: number; endAt?: number; must?: number; disc?: number; back?: number }[] = [];
+  const wanted: { text: string; x: number; y: number; font: string; colour: string; centred: boolean; rank: number; endAt?: number; must?: number; disc?: number; back?: number; /** the end of the text, written in the accent colour */ year?: string }[] = [];
   // fainter stars come in as the view closes in, so a wide view is not a blur of dots
   const faintest = Math.max(4.6, Math.min(6.5, 2.1 + 1.7 * Math.log10(S))), grow = Math.max(0.8, Math.min(1.5, Math.sqrt(S / 300)));
   // by day the stars are all but lost in the blue: far fainter, and so are their names and lines; planets, Moon and Sun stay clear
@@ -148,6 +148,9 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     for (const t of room.over ?? []) near = Math.min(near, (Math.hypot(Math.max(t[0] - x, 0, x - t[2]), Math.max(t[1] - y, 0, y - t[3])) - rad) / 18);
     return Math.max(0, near);
   };
+  // the land's own height, in degrees, and whether something stands behind it
+  const lie = (az: number) => 0.5 + 0.34 * Math.sin(az * 0.061 + 1.3) + 0.22 * Math.sin(az * 0.173 + 4.1) + 0.12 * Math.sin(az * 0.47 + 0.6) + 0.06 * Math.sin(az * 1.31 + 2.2);
+  const behindLand = (altDeg: number, azDeg: number) => !!room.eye && altDeg < lie(azDeg) + 16 / (S * RAD);
   const besideWords = (line: Path2D) => {
     ctx.save(); ctx.beginPath();
     for (const t of room.over ?? []) { ctx.rect(-2, -2, w + 4, h + 4); ctx.rect(t[0], t[1], t[2] - t[0], t[3] - t[1]); ctx.clip('evenodd'); ctx.beginPath(); }
@@ -172,7 +175,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     }
     at[i * 2] = p[0]; at[i * 2 + 1] = p[1]; up[i] = 1;
     const mag = mags[i];
-    if (mag > faintest || !onScreen(p[0], p[1])) continue;
+    if (mag > Math.min(faintest, room.eye?.faintest ?? 99) || !onScreen(p[0], p[1]) || (room.eye && behindLand(Math.asin(z) / RAD, ((Math.atan2(e, no) / RAD) + 360) % 360))) continue;
     // a brighter star is a bigger dot; low down, the thicker air dims it
     const low = Math.min(1, 0.45 + z * 4), size = Math.max(0.55, 3.5 * Math.pow(10, -0.155 * mag)) * grow, rgb = tint(data.stars[i * 5 + 4]);
     const fade = clearOf(p[0], p[1], size), alpha = Math.min(1, (0.34 + (faintest - mag) * 0.2) * dim * low) * fade;
@@ -183,7 +186,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     }
     ctx.fillStyle = `rgba(${rgb},${alpha})`;
     ctx.beginPath(); ctx.arc(p[0], p[1], size, 0, Math.PI * 2); ctx.fill();
-    if (mag < 4.8 && z > 0) marks.push({ kind: 'star', id: i < data.placed ? `star:${i}` : `star:u${i - data.placed}`, index: i, name: data.names.get(i) ?? '', x: p[0], y: p[1], r: size, altDeg: Math.asin(z) / RAD, azDeg: ((Math.atan2(e, no) / RAD) + 360) % 360, mag, ...(i < data.placed && { ly: Math.hypot(data.stars[i * 5], data.stars[i * 5 + 1], data.stars[i * 5 + 2]) * LY_PER_PC, suns: Math.pow(10, (4.83 - data.stars[i * 5 + 3]) / 2.5) }), colour: data.stars[i * 5 + 4], hid: fade < 0.15 });
+    if ((mag < 4.8 || (picked && picked.index === i)) && z > 0) marks.push({ kind: 'star', id: i < data.placed ? `star:${i}` : `star:u${i - data.placed}`, index: i, name: data.names.get(i) ?? '', x: p[0], y: p[1], r: size, altDeg: Math.asin(z) / RAD, azDeg: ((Math.atan2(e, no) / RAD) + 360) % 360, mag, ...(i < data.placed && { ly: Math.hypot(data.stars[i * 5], data.stars[i * 5 + 1], data.stars[i * 5 + 2]) * LY_PER_PC, suns: Math.pow(10, (4.83 - data.stars[i * 5 + 3]) / 2.5) }), colour: data.stars[i * 5 + 4], hid: fade < 0.15 });
   }
 
   // by day, looking at the whole sky: the air round the Sun scatters its light, a wide pale glow that fades into the blue, so the dome is not one flat colour
@@ -225,12 +228,35 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     }
     if (count >= total * 0.6 && count > 0) labels.push({ name: fig.name, x: sx / count, y: sy / count });
   }
-  if (shown.figures) besideWords(drawn);
+  if (shown.figures && room.eye) {
+    // in short lengths, each fainter the nearer it is to the words
+    for (const fig of data.figures) for (const [a, b] of fig.lines) {
+      if (a >= n || b >= n || !up[a] || !up[b]) continue;
+      const [x0, y0, x1, y1] = [at[a * 2], at[a * 2 + 1], at[b * 2], at[b * 2 + 1]], parts = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / 10));
+      for (let k = 0; k < parts; k++) {
+        const x = x0 + ((x1 - x0) * (k + 0.5)) / parts, y = y0 + ((y1 - y0) * (k + 0.5)) / parts;
+        if (!onScreen(x, y, 12)) continue;
+        let near = 1;
+        for (const t of room.over ?? []) near = Math.min(near, Math.hypot(Math.max(t[0] - x, 0, x - t[2]), Math.max(t[1] - y, 0, y - t[3])) / 110 - 0.06);
+        if (near <= 0) continue;
+        ctx.globalAlpha = near * near * (3 - 2 * near);
+        ctx.beginPath(); ctx.moveTo(x0 + ((x1 - x0) * k) / parts, y0 + ((y1 - y0) * k) / parts); ctx.lineTo(x0 + ((x1 - x0) * (k + 1)) / parts, y0 + ((y1 - y0) * (k + 1)) / parts); ctx.stroke();
+      }
+    }
+    ctx.globalAlpha = 1;
+  } else if (shown.figures) besideWords(drawn);
   if (shown.names) {
     const phone = w < 600, figureFont = `italic 300 ${Math.max(phone ? 13 : 12, Math.min(17, S / 22))}px ${SERIF}`, starFont = `400 ${Math.max(phone ? 13 : 9.5, Math.min(11.5, S / 34))}px ${MONO}`;
     const named = S > 260 ? 2.7 : 2.1;
     if (shown.groups !== false) for (const l of labels) if (onScreen(l.x, l.y, -20)) wanted.push({ text: l.name, x: l.x, y: l.y, font: figureFont, colour: `rgba(${INK},${(0.5 * (1 - 0.8 * day)).toFixed(3)})`, centred: true, rank: 3 });
-    for (const s of marks) if (s.kind === 'star' && s.name && !s.hid && ((s.mag ?? 9) < named || s.id === picked?.id)) wanted.push({ text: s.name.toUpperCase(), x: s.x + s.r + 6, y: s.y + 1, font: starFont, colour: `rgba(${INK},${(0.72 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: 2 + (s.mag ?? 0) / 10, back: 2 * (s.r + 6) });
+    for (const s of marks) if (s.kind === 'star' && s.name && !s.hid && ((s.mag ?? 9) < named || s.id === picked?.id)) {
+      // where the years are written, the star someone asked for is named first, larger and outside its ring
+      const light = shown.light, asked = !!light && s.id === picked?.id, sure = light?.sure.has(s.index ?? -1), gap = asked ? 15 : 6;
+      wanted.push({
+        text: s.name.toUpperCase(), year: !light ? undefined : s.ly && (sure || asked) ? `${sure ? '' : ' ABOUT'} ${Math.floor(light.now - s.ly)}` : '',
+        x: s.x + s.r + gap, y: s.y + 1, font: asked ? `400 16px ${MONO}` : starFont, colour: asked ? ACCENT : `rgba(${INK},${(0.72 * (1 - 0.8 * day)).toFixed(3)})`, centred: false, rank: asked ? -1 : 2 + (s.mag ?? 0) / 10, back: 2 * (s.r + gap),
+      });
+    }
   }
 
   // the planets, Moon and Sun are drawn over the ground when the whole sky is in view (so the dark band never veils them), and under it otherwise
@@ -249,7 +275,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   const bodies = () => {
     // ---- planets
     const bodyFont = `400 ${Math.max(13, Math.min(17, S / 20))}px ${SERIF}`;
-    const seen = PLANETS.map((id) => { const p = planetFromEarth(id, m.T), s = toSky(p.dir, m); return { id, p, s, at: s.altDeg < 0 ? null : place(s.altDeg, s.azDeg) }; }).filter((k) => k.at);
+    const seen = PLANETS.filter((id) => (room.eye?.planets ?? shown.planets ?? PLANETS).includes(id)).map((id) => { const p = planetFromEarth(id, m.T), s = toSky(p.dir, m); return { id, p, s, at: s.altDeg < 0 || behindLand(s.altDeg, s.azDeg) ? null : place(s.altDeg, s.azDeg) }; }).filter((k) => k.at);
     for (const { id, p, s, at: [px, py] = [0, 0] } of seen as { id: string; p: { au: number }; s: { altDeg: number; azDeg: number }; at: [number, number] }[]) {
       const eye = BY_EYE.has(id), rad = (eye ? 4 : 2.2) * grow, fade = clearOf(px, py, rad + 4);
       ctx.globalAlpha = fade;
@@ -270,7 +296,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     // ---- the Moon, with the right amount of its face lit and the lit edge turned towards the Sun
     const moon = moonSky(m), moonAt = moon.altDeg > -1 ? place(moon.altDeg, moon.azDeg) : null;
     if (moonAt) {
-      const [px, py] = moonAt, rad = Math.max(8, S / 34), fade = clearOf(px, py, rad);
+      const [px, py] = moonAt, rad = Math.min(shown.moonMost ?? Infinity, Math.max(8, S / 34)), fade = clearOf(px, py, rad);
       ctx.globalAlpha = fade;
       const sunAt = place(sun.altDeg, sun.azDeg, -2)!, turn = Math.atan2(sunAt[1] - py, sunAt[0] - px);
       if (dim > 0.3) {
@@ -307,7 +333,6 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   const rim: [number, number][] = [];
   for (let az = 0; az < 360; az += 2) rim.push(place(0, az, -2)!);
   // a low, rolling skyline (a few slow waves, never a real place) so the horizon is land and not a drawn edge
-  const lie = (az: number) => 0.5 + 0.34 * Math.sin(az * 0.061 + 1.3) + 0.22 * Math.sin(az * 0.173 + 4.1) + 0.12 * Math.sin(az * 0.47 + 0.6) + 0.06 * Math.sin(az * 1.31 + 2.2);
   const land: [number, number][] = [], stepAz = 3;
   for (let az = 0; az < 360; az += stepAz) land.push(place(Math.max(0.05, (1 - W) * lie(az)), az, -2)!);
   // airglow hugging the horizon: a soft band of light that thins upwards, pale at night, warmer towards the Sun's side at dusk
@@ -393,16 +418,22 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   }
   // the eight ways, written on the ground under the horizon
   const wayFont = `400 ${Math.max(w < 600 ? 13 : 10, Math.min(12, S / 30))}px ${MONO}`, drop = Math.min(5, view.fovDeg / 26);
+  const waysAt: [number, number, number, number][] = [];
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const [word, az] of [['N', 0], ['NE', 45], ['E', 90], ['SE', 135], ['S', 180], ['SW', 225], ['W', 270], ['NW', 315]] as const) {
-    const p = place(-drop, az, -0.3);
-    if (!p || !onScreen(p[0], p[1], -8) || p[1] > room.foot - (w < 600 ? 44 : 6)) continue;
+    const p = room.eye ? place(lie(az), az, -0.3) : place(-drop, az, -0.3);
+    // on the map just under the horizon; in a picture standing on the skyline, clear of whatever is written on the land
+    if (p && room.eye) p[1] -= 9;
+    if (!p || !onScreen(p[0], p[1], -8) || (!room.eye && p[1] > room.foot - (w < 600 ? 44 : 6))) continue;
     if (behindWords([p[0] - 10, p[1] - 8, p[0] + 10, p[1] + 8])) continue;
-    ctx.font = wayFont; ctx.fillStyle = word.length === 1 ? ACCENT : `rgba(${INK},.55)`; ctx.fillText(word, p[0], p[1]);
+    ctx.font = wayFont; ctx.fillStyle = word.length === 1 || room.eye ? ACCENT : `rgba(${INK},.55)`;
+    if (room.eye && day > 0.3) { ctx.strokeStyle = 'rgba(7,8,13,.8)'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(word, p[0], p[1]); }
+    ctx.fillText(word, p[0], p[1]);
+    if (room.eye) waysAt.push([p[0] - 14, p[1] - 10, p[0] + 14, p[1] + 9]);
   }
 
   // ---- names
-  const taken: [number, number, number, number][] = [...room.clear, [0, room.foot - 24, w, h]];
+  const taken: [number, number, number, number][] = [...room.clear, ...waysAt, [0, room.foot - 24, w, h]];
   if (capBox) taken.push(capBox);
   ctx.textBaseline = 'middle';
   // a name must not run down into the ground: it has to sit inside the line of the horizon
@@ -454,16 +485,21 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
     if (l.must !== undefined) continue;
     ctx.font = l.font;
     // a star's name goes to its left when there is no room on the right
-    const wide = ctx.measureText(l.text).width, xs = [l.centred ? l.x - wide / 2 : l.x, ...(l.back !== undefined ? [l.x - l.back - wide] : [])];
-    const boxAt = (x: number): Box => [x - 3, l.y - 8, x + wide + 3, l.y + 8];
-    const x = xs.find((x) => { const b = boxAt(x); return x > 6 && x + wide < w - 6 && l.y > 12 && l.y < h - 12 && sits(b, true) && clear(b) && !lines.some((k) => cuts(k!, b)); });
+    const wide = ctx.measureText(l.text + (l.year ?? '')).width, xs = [l.centred ? l.x - wide / 2 : l.x, ...(l.back !== undefined ? [l.x - l.back - wide] : [])];
+    const tall = l.rank < 0 ? 12 : 8, boxAt = (x: number): Box => [x - 3, l.y - tall, x + wide + 3, l.y + tall];
+    const fits = (x: number) => { const b = boxAt(x); return x > 6 && x + wide < w - 6 && l.y > 12 && l.y < h - 12 && sits(b, true) && clear(b) && !lines.some((k) => cuts(k!, b)); };
+    // a year must not have another star's dot in it if there is a side where it has none
+    const dotless = (x: number) => { const b = boxAt(x); return !wanted.some((k) => k !== l && k.back && k.x - k.back / 2 > b[0] - 2 && k.x - k.back / 2 < b[2] + 2 && k.y > b[1] && k.y < b[3]); };
+    const x = (l.year && l.rank >= 0 ? xs.find((x) => fits(x) && dotless(x)) : undefined) ?? xs.find(fits);
     if (x === undefined) continue;
     taken.push(boxAt(x));
+    if (l.rank < 0) { ctx.strokeStyle = 'rgba(7,8,13,.9)'; ctx.lineWidth = 5; ctx.lineJoin = 'round'; ctx.strokeText(l.text + (l.year ?? ''), x, l.y); }
     ctx.fillStyle = l.colour; ctx.fillText(l.text, x, l.y);
+    if (l.year) { ctx.fillStyle = ACCENT; ctx.fillText(l.year, x + ctx.measureText(l.text).width, l.y); }
   }
   if (picked) {
     const now = marks.find((k) => k.id === picked.id);
-    if (now && !now.hid) { ctx.strokeStyle = ACCENT; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(now.x, now.y, now.r + 9, 0, Math.PI * 2); ctx.stroke(); }
+    if (now && !now.hid) { ctx.strokeStyle = ACCENT; ctx.lineWidth = shown.light ? 2 : 1; ctx.beginPath(); ctx.arc(now.x, now.y, now.r + 9, 0, Math.PI * 2); ctx.stroke(); }
   }
   return marks;
 }

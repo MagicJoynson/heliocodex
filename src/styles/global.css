@@ -93,21 +93,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .site-header { column-gap: 14px; }
 
 
-.controls {
-  position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%);
-  display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; justify-content: center;
-  padding: 8px 12px; width: max-content; max-width: calc(100% - 24px);
-  background: color-mix(in srgb, var(--bg-raised) 92%, transparent); border: 1px solid var(--line); border-radius: 10px;
-  font-size: .9375rem;
-}
-.controls .group { display: flex; align-items: center; gap: 4px; }
-.controls .date { font: 400 0.85rem var(--mono); min-width: 11ch; color: var(--ink); }
-.btn {
-  font: inherit; color: var(--ink-soft); background: transparent; border: 1px solid var(--line);
-  border-radius: 6px; padding: 5px 10px; cursor: pointer;
-}
-.btn:hover { color: var(--ink); border-color: var(--ink-faint); }
-.btn[aria-pressed='true'] { color: #111; background: var(--accent); border-color: var(--accent); }
 
 
 /* index rows */
@@ -122,11 +107,7 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .bars { display: grid; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: 9rem 1fr auto; gap: 10px; align-items: center; font-size: 0.88rem; }
 .note { color: var(--ink-faint); font-size: .9375rem; margin-top: 10px; }
-.moons li { padding: 10px 0; border-bottom: 1px solid var(--line); list-style: none; font-size: 0.92rem; }
 .moons { padding: 0; margin: 0; }
-.moons b { font-family: var(--serif); font-weight: 400; font-size: 1.05rem; }
-.quick { padding-left: 1.1em; color: var(--ink-soft); font-size: 0.95rem; }
-.quick li { margin: 6px 0; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
@@ -142,8 +123,7 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 /* Reading measure. Running text sits in a column of at most --measure (about 65 characters a line) on every page; notes, credits and the
    footer statement are --fs-cap. Wide bands keep their width, the text inside them does not. */
 .reading > p, .reading > ul, .reading > ol { max-width: var(--measure); }
-.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .reading .cat-head .lead { max-width: var(--measure); }
-.reading .fine, .reading .u-credit, .reading .cat-note, .reading .ms-note, .reading .rt-note, .rt-note { font-size: var(--fs-cap) !important; line-height: 1.55; max-width: 30em !important; }
+.reading .fine, .reading .u-credit, .reading .cat-note, .reading .rt-note, .rt-note { font-size: var(--fs-cap) !important; line-height: 1.55; max-width: 30em !important; }
 .reading .prose > p, .reading .prose > ul, .reading .prose > ol, .reading .row.wide > .prose { max-width: var(--measure); }
 .reading figcaption, .reading .hang .note { max-width: 30em !important; }
 .sec-head p { max-width: 34em !important; }
@@ -157,7 +137,6 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
 .byline a:hover { color: var(--accent); }
 /* the date has its own line at every width: run on after the names, a wrap could leave its dot starting a line */
 .byline .by-date { display: block; }
-.byline-date { margin: 0 0 1rem; }
 @media print { .byline a { text-decoration: none; } }
 
 /* a heading names its subject; the page's own line sits just beneath it */
@@ -171,3 +150,6 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
   .stage-fig:has(> canvas) { forced-color-adjust: none; background: #07080d; color: #ebe6db; } /* the moving drawings in lessons */
   input:focus-visible { outline: 2px solid Highlight !important; } /* some find boxes mark focus by a colour change, which a contrast theme takes away */
 }
+.reading .cat-head .lead { max-width: var(--measure); }
+/* words for a screen reader only */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
