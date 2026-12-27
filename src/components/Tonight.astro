@@ -30,7 +30,9 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 </section>
 <style is:inline>
   section.tonight { --tall: clamp(33rem, 100svh - 9rem, 58rem); position: relative; display: grid; min-height: var(--tall); background: linear-gradient(#05070e, #0b1020 62%, #1b2140); border-block: 1px solid var(--line); }
-  .tn-fig { grid-area: 1 / 1; margin: 0; }
+  /* nothing of the drawing or its caption shows until it has been placed and drawn */
+  .tn-fig { grid-area: 1 / 1; margin: 0; visibility: hidden; }
+  .tn-fig.drawn { visibility: visible; }
   .tn-fig canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
   .tn-fig::after { content: ''; position: absolute; inset: auto 0 0; height: 6rem; background: linear-gradient(transparent, rgba(7,8,13,.8) 45%); pointer-events: none; }
   .tn-fig figcaption { position: absolute; z-index: 2; right: max(var(--gutter), 50vw - var(--page) / 2); bottom: .55rem; max-width: 40rem; font: 300 .875rem/1.4 var(--serif); color: var(--ink-soft); text-align: right; }
@@ -50,7 +52,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   .tn-facts .tn-moon { display: flex; gap: .8rem; align-items: center; margin-bottom: .9rem; } .tn-moon b { display: block; }
   .tn-planets { list-style: none; margin: 0; padding: 0; }
   .tn-moon svg { flex: none; } .tn-moon .dark { fill: #14161f; stroke: #2c3145; } .tn-moon .lit { fill: var(--ink); }
-  .tn-links { margin: 1.2rem 0 0; display: flex; gap: 2rem; }
+  .tn-links { margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
   .tn-go { font: 400 1.0625rem/1 var(--serif); color: var(--accent); border-bottom: 1px solid rgba(255,179,71,.5); text-decoration: none; padding: 5px 0 3px; }
   .tn-change { display: inline-block; white-space: nowrap; }
   /* on a phone the drawing stands between the button and the Moon, in the room kept for it */
@@ -62,7 +64,6 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   import { glance, moonLine, planetShort, planetsLine } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
-  import { moment, toSky, planetFromEarth } from '../lib/sky/place';
 
   const root = document.querySelector<HTMLElement>('[data-tonight]');
   const text = (k: string, t: string) => { const e = root?.querySelector(`[data-${k}]`); if (e) e.textContent = t; };
@@ -109,6 +110,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const idle = () => ('requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 1500 }) : setTimeout(go, 200));
     if (document.readyState === 'complete') idle(); else addEventListener('load', idle, { once: true });
   };
+  let again: ResizeObserver | null = null;
   let seen = false, pending: (() => void) | null = null;
   function near(go: () => void): void {
     if (seen || !root || !('IntersectionObserver' in window)) return go();
@@ -143,25 +145,38 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     map.textContent = 'See it on the sky map';
     const { brightSky, drawOpening } = await import('../lib/sky/opening');
     const data = await brightSky();
-    const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!;
-    const room = root!.querySelector<HTMLElement>('[data-tn-room]')!, figure = canvas.parentElement!;
-    figure.style.top = room.offsetParent && room.offsetHeight ? `${room.offsetTop}px` : '';
-    const box = canvas.getBoundingClientRect(), wide = !room.offsetHeight;
-    const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
-    for (const e of words.children) {
-      range.selectNodeContents(e);
-      const rs = e.matches('.tn-main, .tn-facts, .tn-links, .tn-room') ? [e.getBoundingClientRect()] : [...range.getClientRects()];
-      for (const r of rs) if (r.width) over.push([r.left - box.left - 4, r.top - box.top - 4, r.right - box.left + 4, r.bottom - box.top + 4]);
-    }
-    // on a phone only the drawing's own caption is in the way
-    if (!wide) over.length = 0;
-    if (wide) over.push([0, 0, Math.max(...over.map((o) => o[2])) + 48, box.height]);
-    
-    const c = root!.querySelector('figcaption')!.getBoundingClientRect(), at: [number, number, number, number] = [c.left - box.left - 8, c.top - box.top, c.right - box.left + 8, c.bottom - box.top], clear = [...over, at];
-    const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: 0, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
-    text('tn-cap', out.stand);
-    const note = root!.querySelector<HTMLElement>('[data-tn-note]')!; note.textContent = out.note; note.hidden = !out.note;
-    map.href = `/sky#${new URLSearchParams({ t: s.look.from.toISOString().slice(0, 16) + 'Z', az: String(Math.round(out.view.azDeg)), alt: String(Math.round(out.view.altDeg)), fov: String(out.view.fovDeg) })}`;
+    const from = s.look.from;
+    const paint = () => {
+      const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!;
+      const room = root!.querySelector<HTMLElement>('[data-tn-room]')!, figure = canvas.parentElement!;
+      figure.style.top = room.offsetParent && room.offsetHeight ? `${room.offsetTop}px` : '';
+      const box = canvas.getBoundingClientRect(), wide = !room.offsetHeight;
+      const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
+      for (const e of words.children) {
+        range.selectNodeContents(e);
+        const rs = e.matches('.tn-main, .tn-facts, .tn-links, .tn-room') ? [e.getBoundingClientRect()] : [...range.getClientRects()];
+        for (const r of rs) if (r.width) over.push([r.left - box.left - 4, r.top - box.top - 4, r.right - box.left + 4, r.bottom - box.top + 4]);
+      }
+      // on a phone only the drawing's own caption is in the way
+      if (!wide) over.length = 0;
+      if (wide) over.push([0, 0, Math.max(...over.map((o) => o[2])) + 48, box.height]);
+      const c = root!.querySelector('figcaption')!.getBoundingClientRect(), at: [number, number, number, number] = [c.left - box.left - 8, c.top - box.top, c.right - box.left + 8, c.bottom - box.top], clear = [...over, at];
+      const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: 0, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
+      text('tn-cap', out.stand);
+      const note = root!.querySelector<HTMLElement>('[data-tn-note]')!; note.textContent = out.note; note.hidden = !out.note;
+      map.href = `/sky#${new URLSearchParams({ t: from.toISOString().slice(0, 16) + 'Z', az: String(Math.round(out.view.azDeg)), alt: String(Math.round(out.view.altDeg)), fov: String(out.view.fovDeg) })}`;
+      figure.classList.add('drawn');
+    };
+    paint();
+    // drawn again when the section changes size: a turned phone, a wider window, larger text
+    again?.disconnect();
+    let was = '';
+    again = new ResizeObserver(() => {
+      const now = `${root!.clientWidth} ${root!.clientHeight}`;
+      if (was && now !== was) paint();
+      was = now;
+    });
+    again.observe(root!);
   }
   fill();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) fill(); });
