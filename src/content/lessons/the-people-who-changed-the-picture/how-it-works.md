@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "Kirsch and others, The Pulsar in the Crab Nebula (arXiv)", url: "https://arxiv.org/pdf/1511.05211" }
   - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }

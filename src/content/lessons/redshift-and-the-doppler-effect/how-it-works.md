@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "Butler and others, Catalog of Nearby Exoplanets (2006), arXiv", url: "https://arxiv.org/abs/astro-ph/0607493" }
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }

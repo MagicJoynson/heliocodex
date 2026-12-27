@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "ESA/Hubble, Out of this whirl: the Whirlpool Galaxy (M51) and companion galaxy (2005)", url: "https://esahubble.org/images/heic0506a/" }
   - { label: "NASA, The Milky Way galaxy", url: "https://science.nasa.gov/resource/the-milky-way-galaxy/" }

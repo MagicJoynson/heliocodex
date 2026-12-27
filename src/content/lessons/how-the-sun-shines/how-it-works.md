@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-25
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Nobel Prize in Physics 2002 (solar neutrinos detected)", url: "https://www.nobelprize.org/prizes/physics/2002/summary/" }

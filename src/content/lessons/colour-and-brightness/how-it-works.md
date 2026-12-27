@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-25
 sources:
   - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }

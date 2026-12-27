@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "HyperPhysics, Fundamental Forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/funfor.html" }
   - { label: "IAEA Nuclear Data Section, Live Chart of Nuclides (oganesson-294)", url: "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html" }

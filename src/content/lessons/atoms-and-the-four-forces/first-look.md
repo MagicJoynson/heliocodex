@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA NSSDC, Sun Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NIST, Periodic Table of the Elements", url: "https://physics.nist.gov/PhysRefData/Elements/per_noframes.html" }
