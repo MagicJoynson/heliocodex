@@ -50,7 +50,7 @@ export const LESSON_PICTURES: Record<string, [string]> = {
   'listening-for-someone-else': ['/img/learn/orion-over-alma-eso.jpg'],
   'living-in-space': ['/img/learn/iss-over-earth.jpg'],
   'looking-for-life-in-the-solar-system': ['/img/learn/mars-cheyava-falls-perseverance.jpg'],
-  'magnetars-and-gamma-ray-bursts': ['/img/learn/grb-221009a-swift-rings.jpg'],
+  'magnetars-and-gamma-ray-bursts': ['/img/learn/magnetar-sgr-1900-ring-spitzer.jpg'],
   'measuring-distance': ['/img/learn/pale-blue-dot-voyager.jpg'],
   'messengers-other-than-light': ['/img/learn/icecube-lab-south-pole.jpg'],
   'moons-in-step': ['/img/learn/galilean-moons-galileo.jpg'],
@@ -147,7 +147,7 @@ export const LESSON_CROPS: Record<string, { whole?: boolean; at?: string; close?
 /** the thing in the picture, lettered first, where the title alone would let a stand-in pass for the subject */
 export const LESSON_SHOWS: Record<string, string> = {
   'dark-matter-and-dark-energy': 'The Bullet Cluster',
-  'magnetars-and-gamma-ray-bursts': 'Rings of X-rays round a gamma-ray burst',
+  'magnetars-and-gamma-ray-bursts': 'A ring of dust round a magnetar, seen in infrared',
   'active-galaxies-and-quasars': 'The galaxy M87 and its jet',
   'air-and-the-greenhouse': 'Venus',
   'are-we-alone': 'Saturn’s moon Enceladus',

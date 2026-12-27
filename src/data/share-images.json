@@ -244,10 +244,10 @@
  },
  "/learn/magnetars-and-gamma-ray-bursts": {
   "src": "/img/share/learn-magnetars-and-gamma-ray-bursts.jpg",
-  "alt": "A real X-ray picture from NASA’s Swift satellite, taken about an hour after the burst GRB 221009A was first detected on 9 October 2022",
-  "kind": "Rings of X-rays round a gamma-ray burst. A photograph.",
-  "credit": "NASA/Swift/A. Beardmore (University of Leicester)",
-  "from": "/img/learn/grb-221009a-swift-rings.jpg"
+  "alt": "A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away",
+  "kind": "A ring of dust round a magnetar, seen in infrared. A photograph.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/learn/magnetar-sgr-1900-ring-spitzer.jpg"
  },
  "/learn/measuring-distance": {
   "src": "/img/share/learn-measuring-distance.jpg",
