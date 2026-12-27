@@ -8,6 +8,9 @@ import { draw, isAbout, plan, say } from './compare-draw';
 import { evening } from './evening';
 import { nextSeen, seenAt, tonightAt, tonightWords, whichEvening } from './tonight';
 import { planetLine } from './planet-tonight';
+import { upcoming } from './upcoming';
+import { eventSky, seenFrom, LONDON } from './event-sky';
+import { SKY } from './event-sky-files';
 import { chooseSights, nextSight, whenSaid } from './sights';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, fromEquator2000, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
@@ -462,5 +465,22 @@ test('Compare: the heading is true for any two stars, and "about" stands whereve
   must(!/NaN/.test(draw(plan(of('sun'), of('spica'), frames[0]), frames[0], 0)), 'a star with no width is drawn');
 });
 
+// Sky events: what can be seen from a place, and the drawing of it.
+test('Sky events: a night is only offered where it can be seen, and is drawn from there', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const list = upcoming(new Date('2027-01-01T00:00:00Z'), new Date('2028-12-31T00:00:00Z')), sydney = { lat: -33.87, lon: 151.21, zone: 'Australia/Sydney', from: 'Sydney' }, tromso = { lat: 69.65, lon: 18.96, zone: 'Europe/Oslo', from: 'Tromsø' };
+  const on = (day: string, title: string) => { const e = list.find((x) => x.at.toISOString().startsWith(day) && x.title.startsWith(title)); if (!e) throw new Error(`no ${title} on ${day}`); return e; };
+  const australia = on('2028-07-22', 'Total solar'), egypt = on('2027-08-02', 'Total solar'), perseids = on('2028-08-1', 'Perseids'), pair = on('2027-05-07', 'Venus and Saturn'), july = on('2028-07-06', 'Partial lunar');
+  must(seenFrom(australia, sydney).seen && !seenFrom(australia, LONDON).seen, 'the eclipse of July 2028 is Australia’s');
+  must(seenFrom(egypt, LONDON).seen && !seenFrom(egypt, sydney).seen, 'the eclipse of August 2027 is part seen from London');
+  must(seenFrom(july, sydney).seen && !seenFrom(july, LONDON).seen, 'the Moon is down in London on 6 July 2028');
+  must(seenFrom(perseids, LONDON).seen && /does not rise there/.test(seenFrom(perseids, sydney).words), 'the Perseids are a northern shower');
+  must(!seenFrom(pair, LONDON).seen && seenFrom(pair, sydney).seen, 'Venus and Saturn in May 2027 are too low from London');
+  must(/dark enough/.test(seenFrom(on('2028-06-13', 'Venus and Mars'), tromso).words), 'no dark sky in Tromsø in June');
+  // from London the pair is drawn from the south and says so; a place that sees it is drawn itself
+  const there = eventSky(SKY, pair, LONDON)!, here = eventSky(SKY, pair, sydney)!;
+  must(there.away && there.caption.includes('from Sydney') && !here.away, 'the drawing names the place it is drawn for');
+  for (const e of list.filter((x) => ['elongation', 'opposition', 'pair', 'meteors'].includes(x.kind))) for (const p of [LONDON, sydney, tromso]) { const s = eventSky(SKY, e, p); must(!s || !/NaN|undefined/.test(s.svg + s.caption + s.alt), `${e.title} from ${p.from}`); }
+});
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

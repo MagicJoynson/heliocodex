@@ -31,7 +31,7 @@ export function showerNight(at: Date, zone = 'UTC'): { words: string; short: str
 export function showers(start: Date, end: Date): Item[] {
   return events(start, end).filter((e) => e.kind === 'meteors').map((e) => {
     const s = SHOWERS.find((x) => e.title === `${x.name} peak`)!, lit = moonLit(e.at).lit, pct = Math.round(lit * 100);
-    const moon = lit < 0.3 ? `The Moon, ${pct}% lit, will hardly get in the way.` : lit < 0.65 ? `The Moon, ${pct}% lit, may hide the fainter ones while it is up.` : `The Moon, ${pct}% lit, will hide all but the brighter ones.`;
+    const moon = pct < 2 ? 'There is no Moon that night.' : lit < 0.3 ? `The Moon, ${pct}% lit, will hardly get in the way.` : lit < 0.65 ? `The Moon, ${pct}% lit, may hide the fainter ones while it is up.` : `The Moon, ${pct}% lit, will hide all but the brighter ones.`;
     const north = s.dec > 30 ? ' Far better seen from north of the equator.' : '';
     return { at: e.at, kind: 'meteors' as const, title: `${s.name} meteor shower`, text: `Up to about ${s.zhr} an hour under a perfect dark sky; most people see far fewer. ${moon}${north}`, figure: 'Peak known to within about a day' };
   });

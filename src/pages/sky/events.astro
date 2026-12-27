@@ -5,10 +5,14 @@ import Crumbs from '../../components/Crumbs.astro';
 // and nothing is stored. The page hides what has already passed when it loads.
 import Reading from '../../layouts/Reading.astro';
 import { upcoming, showerNight } from '../../lib/sky/upcoming';
-import { moonLit, SHOWERS } from '../../lib/sky/week';
+import { moonLit, SHOWERS, eastOfSun } from '../../lib/sky/week';
 import type { Item } from '../../lib/sky/calendar';
 import { see3d } from '../../lib/sky/see3d';
 import { eventMark } from '../../lib/sky/event-mark';
+import { eventSky, seenFrom, LONDON } from '../../lib/sky/event-sky';
+import { band, type Night } from '../../lib/sky/event-band';
+import { SKY } from '../../lib/sky/event-sky-files';
+import '../../styles/events.css';
 
 const start = new Date(Date.now() - 2 * 86400000), end = new Date(start.getTime() + 2 * 365.25 * 86400000);
 const all = upcoming(start, end);
@@ -16,16 +20,6 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const day = (d: Date) => `${d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)}`;
 const clock = (d: Date) => `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UT`;
 
-interface Month { key: string; name: string; year: number; ends: number; list: Item[]; moon: Item[] }
-const months: Month[] = [];
-for (const it of all) {
-  const key = `${it.at.getUTCFullYear()}-${it.at.getUTCMonth()}`;
-  let m = months.find((x) => x.key === key);
-  if (!m) { m = { key, name: MONTHS[it.at.getUTCMonth()], year: it.at.getUTCFullYear(), ends: Date.UTC(it.at.getUTCFullYear(), it.at.getUTCMonth() + 1, 1), list: [], moon: [] }; months.push(m); }
-  (it.kind === 'near' || it.kind === 'far' ? m.moon : m.list).push(it);
-}
-// a month with no planet event is left out: the Moon's line alone is not worth a heading
-const shown = months.filter((m) => m.list.length > 0);
 // What someone new would go outside for, in plain words, or nothing: Mercury and the outer two planets are too hard
 // to find for a first try, and a shower under a bright Moon or with few meteors disappoints.
 const plain = (e: Item): string | undefined => {
@@ -38,147 +32,159 @@ const plain = (e: Item): string | undefined => {
   const s = SHOWERS.find((x) => e.title === `${x.name} meteor shower`);
   return s && s.zhr >= 40 && moonLit(e.at).lit < 0.65 ? `Shooting stars: the ${s.name}` : undefined;
 };
-// A planet is bright for weeks, so the moment alone would mislead: say the span, and keep the moment under it
-const go = (e: Item): string | undefined => {
-  const on = `${e.at.getUTCDate()} ${MONTHS[e.at.getUTCMonth()]}`;
-  if (e.kind === 'elongation') return `Any clear ${e.title.endsWith('east') ? 'evening' : 'morning'} around ${on}, ${e.title.endsWith('east') ? 'after sunset' : 'before sunrise'}`;
-  if (e.kind === 'opposition') return `Any clear night around ${on}`;
-  return e.kind === 'pair' ? `Around ${on}` : undefined;
-};
-const first = all.find((i) => i.at.getTime() >= Date.now() && plain(i));
+// A planet is bright for weeks, so the exact moment alone would mislead: say the span of nights, and keep the moment under it
+const on = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
+const part = (e: Item) => { const east = eastOfSun(e.title.split(' ')[0].toLowerCase(), e.at); return e.kind === 'opposition' || Math.abs(east) > 120 ? 'night' : east > 0 ? 'evening' : 'morning'; };
+const go = (e: Item): string | undefined => (e.kind === 'meteors' ? `Night of ${showerNight(e.at).words}. ${showerNight(e.at).best}`
+  : e.kind === 'eclipse' || e.kind === 'near' || e.kind === 'far' ? undefined
+  : `Any clear ${part(e)} around ${on(e.at)}${{ evening: ', after sunset', morning: ', before sunrise', night: '' }[part(e)]}.`);
+const look = (e: Item) => (e.kind === 'meteors' ? `Night of ${showerNight(e.at).words}` : e.kind === 'opposition' ? `All night, around ${on(e.at)}` : `${{ evening: 'Evenings', morning: 'Mornings', night: 'Nights' }[part(e)]} around ${on(e.at)}`);
+// which way, where the sky was drawn for the event itself
+const which = (e: Item, s: ReturnType<typeof eventSky>) => (s && !s.away && (e.kind === 'elongation' || e.kind === 'pair') ? ` Look ${s.high < 15 ? 'low in the ' : ''}${s.way}.` : '');
+const first = all.find((i) => i.at.getTime() >= Date.now() && plain(i) && seenFrom(i, LONDON).seen);
 const built = start.toISOString();
 
-// the best event of a month, by a fixed rule: eclipses first (the Sun's before the Moon's, the fuller before the
-// less), then a planet at its brightest, then two planets close, then the rest
-const rank = (e: Item) => {
-  if (e.kind === 'eclipse') return ['Total solar', 'Hybrid solar', 'Annular solar', 'Partial solar', 'Total lunar', 'Partial lunar', 'Penumbral lunar'].findIndex((k) => e.title.startsWith(k));
-  if (e.kind === 'opposition') return 10 + ['Mars', 'Jupiter', 'Saturn', 'Uranus', 'Neptune'].findIndex((n) => e.title.startsWith(n));
-  return e.kind === 'pair' ? 20 : e.kind === 'meteors' ? 25 : e.kind === 'elongation' ? 30 : 40;
-};
 // "Total solar eclipse" reads better as "Total eclipse of the Sun"
-const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, how, of) => `${how} eclipse of the ${of === 'solar' ? 'Sun' : 'Moon'}`);
+const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, how, of) => `${how === 'Annular' ? 'Ring' : how} eclipse of the ${of === 'solar' ? 'Sun' : 'Moon'}`);
+// Where an eclipse is seen from, as NASA Goddard's tables give it (eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html and LEdecade/LEdecade2021.html)
+const WHERE: Record<string, string> = {
+  '2027-02-06': 'The ring is seen along a track over Chile, Argentina and the Atlantic. A part eclipse is seen from much of South America and from west and south Africa.',
+  '2027-02-20': 'The Moon is up for it in the Americas, Europe, Africa and Asia. The shading is slight.',
+  '2027-08-17': 'The Moon is up for it over the Pacific and the Americas. The shading is slight.',
+  '2028-01-12': 'Seen from the Americas, Europe and Africa. Only a sliver of the Moon goes dark.',
+  '2028-01-26': 'The ring is seen along a track over Ecuador, Peru, Brazil, Suriname, Spain and Portugal. A part eclipse is seen from the Americas, western Europe and north-west Africa.',
+  '2028-07-06': 'Seen from Europe, Africa, Asia and Australia, wherever the Moon is up.',
+  '2028-07-22': 'The Moon hides the whole Sun along a track across Australia and New Zealand, for as long as 5 minutes 10 seconds.',
+};
+const where = (e: Item) => (e.kind === 'eclipse' ? WHERE[e.at.toISOString().slice(0, 10)] : undefined);
+
+// How much a night is worth planning for, by one fixed rule: a total eclipse first, then the bright planets at their best, a great
+// shower on a dark night, and two bright planets closer than the Moon is wide or nearly so.
+const zhr = (e: Item) => SHOWERS.find((x) => e.title === `${x.name} meteor shower`)?.zhr ?? 0;
+const worth = (e: Item): number => {
+  if (e.kind === 'eclipse') return e.title.startsWith('Total solar') ? 100 : e.title.startsWith('Total') ? 90 : /^(Annular|Hybrid)/.test(e.title) ? 60 : parseFloat(e.figure!.replace('Magnitude ', '')) > 0.3 && e.title.startsWith('Partial') ? 50 : 0;
+  if (!plain(e)) return 0;
+  if (e.kind === 'opposition') return e.title.startsWith('Saturn') ? 80 : 82;
+  if (e.kind === 'meteors') return zhr(e) >= 100 && moonLit(e.at).lit < 0.3 ? 81 : 50;
+  return e.kind === 'pair' ? (parseFloat(e.figure ?? '9') < 1 ? 75 : 45) : 55;
+};
+const headline = (e: Item) => (e.kind === 'eclipse' ? short(e) : plain(e) ?? short(e));
+const when = (e: Item) => (e.kind === 'meteors' ? showerNight(e.at).short : day(e.at));
+const tech = (e: Item) => [e.kind === 'eclipse' ? e.title : e.title.replace(' meteor shower', ' peak'), e.kind !== 'meteors' && e.figure?.replace('Magnitude', 'magnitude')].filter(Boolean).join(', ');
+const key = (e: Item) => `${e.at.toISOString().slice(0, 10)}-${e.title.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+
+// a quarter of a year at a time, each led by the best night that can be seen from London (the script leads with another where the reader's own sky needs it); a subject that led one of the last three gives way to the next best
+const quarters: { id: string; name: string; year: number; lead: Item; good: Item[]; score: (e: Item) => number; rest: Item[]; moon: Item[] }[] = [], led: string[] = [];
+for (let t = new Date(Date.UTC(start.getUTCFullYear(), Math.floor(start.getUTCMonth() / 3) * 3, 1)); t < end; t = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 3, 1))) {
+  const ends = Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 3, 1), here = all.filter((e) => e.at >= t && e.at.getTime() < ends && e.at.getTime() > Date.now()), list = here.filter((e) => e.kind !== 'near' && e.kind !== 'far');
+  if (!list.length) continue;
+  const subject = (e: Item) => e.title.split(' ')[0], score = (e: Item) => worth(e) - (led.slice(-5).includes(subject(e)) && worth(e) < 90 ? 10 : 0);
+  const best = [...list].sort((a, b) => score(b) - score(a)), lead = best.find((e) => worth(e) >= 45 && seenFrom(e, LONDON).seen) ?? best[0];
+  const marks = new Map(list.map((e) => [e, score(e)]));
+  led.push(subject(lead));
+  quarters.push({ id: `${t.getUTCFullYear()}-q${t.getUTCMonth() / 3 + 1}`, name: `${MONTHS[t.getUTCMonth()]} to ${MONTHS[t.getUTCMonth() + 2]}`, year: t.getUTCFullYear(), lead, score: (e) => marks.get(e)!, good: list.filter((e) => e !== lead && worth(e) >= 45), rest: list.filter((e) => e !== lead && worth(e) < 45), moon: here.filter((e) => e.kind === 'near' || e.kind === 'far') });
+}
+
+// what each looks like: a photograph of the same kind of sight, or the real sky of that night, drawn
+interface Pic { src?: string; w?: number; h?: number; svg?: string; alt: string; says: string; kind: string; cap: string; credit: string }
+const PHOTO: Record<string, Pic> = {
+  total: { src: '/img/learn/total-solar-eclipse-2017.jpg', w: 1100, h: 872, alt: 'A black disc surrounded by a soft white glow with faint streamers reaching outward, on a dark sky.', kind: 'photograph', says: 'A photograph.', cap: 'Totality on 21 August 2017, from Madras in Oregon.', credit: 'NASA/Aubrey Gemignani' },
+  total2: { src: '/img/open/eclipse-2019.webp', w: 2560, h: 1746, alt: 'The black disc of the Moon with a bright white edge, and pale streamers spreading from it across a grey sky.', kind: 'composite', says: 'Many exposures put together.', cap: 'The Sun’s outer air at the eclipse of 2 July 2019, from La Silla in Chile.', credit: 'P. Horálek/ESO, CC BY 4.0, cropped' },
+  meteor: { src: '/img/learn/perseid-meteor-2021.jpg', w: 1100, h: 926, alt: 'A thin bright streak in a sky full of stars and the Milky Way, above the black shapes of fir trees.', kind: 'photograph', says: 'A photograph.', cap: 'A Perseid meteor, upper right, on 11 August 2021 over West Virginia. The shutter was open for 30 seconds; the streak lasted about one.', credit: 'NASA/Bill Ingalls' },
+  Jupiter: { src: '/img/learn/jupiter-juno-2019.jpg', w: 900, h: 900, alt: 'Jupiter as a globe banded in cream, orange and blue-grey, with the Great Red Spot.', kind: 'photograph', says: 'A photograph.', cap: 'Jupiter from the Juno spacecraft, 2019. By eye it is a steady bright point; a small telescope shows the two dark belts and four moons.', credit: 'NASA/JPL-Caltech/SwRI/MSSS/Kevin M. Gill, CC BY' },
+  Mars: { src: '/img/learn/mars-hubble-2018.jpg', w: 869, h: 900, alt: 'Mars as an orange globe with darker markings and a bright cap.', kind: 'photograph', says: 'A photograph.', cap: 'Mars from the Hubble telescope, 2018. By eye it is a steady orange point.', credit: 'NASA, ESA and STScI' },
+  Saturn: { src: '/img/learn/saturn-cassini-portrait-2004.jpg', w: 1100, h: 562, alt: 'Saturn in soft gold inside wide grey-brown rings.', kind: 'photograph', says: 'A photograph, joined from many.', cap: 'Saturn from the Cassini spacecraft, 2004. By eye it is a steady pale point; a small telescope shows the rings.', credit: 'NASA/JPL/Space Science Institute' },
+};
+function ring(e: Item): Pic {
+  // the Moon's width over the Sun's is the magnitude NASA gives for an annular eclipse
+  const k = parseFloat(e.figure!.replace('Magnitude ', '')), R = 210;
+  return { svg: `<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A thin bright ring round a black disc."><defs><radialGradient id="r${e.at.getTime().toString(36)}"><stop offset=".6" stop-color="#ffb347" stop-opacity=".35"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient></defs><rect width="1200" height="760" fill="#05060a"/><circle cx="600" cy="370" r="330" fill="url(#r${e.at.getTime().toString(36)})"/><circle cx="600" cy="370" r="${R}" fill="#ffd28a"/><circle cx="600" cy="370" r="${(R * k).toFixed(1)}" fill="#05060a"/></svg>`, alt: '', kind: 'diagram', says: 'A drawing, to scale.', cap: `The Sun with the Moon in front of it at the middle of this eclipse. The Moon looks ${Math.round(k * 100)}% as wide as the Sun, so a ring is left. Seen through eclipse glasses.`, credit: 'Heliocodex, from NASA Goddard’s figures' };
+}
+function bitten(e: Item): Pic {
+  const k = parseFloat(e.figure!.replace('Magnitude ', '')), R = 200, U = R * 2.65, y = 370 - R + 2 * R * k - U;
+  const id = `b${e.at.getTime().toString(36)}`;
+  return { svg: `<svg viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The full Moon with its upper part in dark red shadow."><defs><clipPath id="${id}"><circle cx="600" cy="370" r="${R}"/></clipPath></defs><rect width="1200" height="760" fill="#05060a"/><circle cx="600" cy="370" r="${R}" fill="#d8d4cb"/><circle cx="600" cy="${y.toFixed(1)}" r="${U}" fill="#3a1a12" fill-opacity=".92" clip-path="url(#${id})"/></svg>`, alt: '', kind: 'diagram', says: 'A drawing.', cap: `${Math.round(k * 100)}% of the Moon’s width is inside the Earth’s shadow at the deepest. Which side goes dark is not worked out here.`, credit: 'Heliocodex, from NASA Goddard’s figures' };
+}
+const seen = new Set<Pic>();
+// each photograph is used once: the second time round, the planet is shown in the sky it stands in
+const once = (p?: Pic) => (p && !seen.has(p) ? (seen.add(p), p) : undefined);
+const pic = (e: Item, lead: boolean): (Pic & { sky?: true; which?: string }) | null => {
+  if (e.kind === 'eclipse') return e.title.startsWith('Total solar') ? once(PHOTO.total) ?? PHOTO.total2 : e.title.startsWith('Annular') ? ring(e) : e.title.startsWith('Partial lunar') ? bitten(e) : null;
+  const shot = e.kind === 'opposition' ? once(PHOTO[e.title.split(' ')[0]]) : e.kind === 'meteors' && lead ? once(PHOTO.meteor) : undefined;
+  if (shot) return shot;
+  const s = eventSky(SKY, e, LONDON);
+  return s && { svg: s.svg, alt: '', kind: 'diagram', says: 'A drawing.', cap: s.caption, credit: 'Heliocodex; stars: HYG, CC BY-SA 4.0', sky: true, which: which(e, s) };
+};
+// a lesser event in one line, in plain words, with its proper name after it
+const line = (e: Item): [string, string] => {
+  const p = e.title.split(' ')[0], evening = e.title.endsWith('east');
+  if (e.kind === 'sun') return [e.title.includes('inferior') ? `${p} passes between us and the Sun` : `${p} goes behind the Sun`, e.title.includes('inferior') ? 'inferior conjunction' : /superior/.test(e.title) ? 'superior conjunction' : 'conjunction'];
+  if (e.kind === 'elongation') return [`${p} at its best in the ${evening ? 'evening' : 'morning'}, ${e.figure}`, `greatest elongation ${evening ? 'east' : 'west'}`];
+  if (e.kind === 'opposition') return [`${p} at its best, for a telescope`, `opposition, ${e.figure}`];
+  if (e.kind === 'meteors') return [`${e.title.replace(' meteor shower', '')} shooting stars${moonLit(e.at).lit >= 0.65 ? ', mostly lost in moonlight' : ', a thin shower'}`, `up to ${zhr(e)} an hour`];
+  if (e.kind === 'pair') return [e.title.replace(' close', ' side by side'), e.figure ?? ''];
+  return [short(e), (e.figure ?? '').toLowerCase()];
+};
+const why = (e: Item) => (e.kind === 'meteors' ? `${showerNight(e.at).best} ${e.text}` : where(e) ?? e.text);
+
+const t0 = Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + (start.getUTCDate() > 20 ? 1 : 0), 1), t1 = new Date(t0).setUTCFullYear(new Date(t0).getUTCFullYear() + 2);
+const SHORT = (e: Item) => (e.kind === 'eclipse' ? (e.title.startsWith('Total solar') ? 'Total eclipse' : e.title.startsWith('Annular') ? 'Ring eclipse' : 'Eclipse of the Moon') : e.kind === 'meteors' ? e.title.replace(' meteor shower', '') : e.kind === 'pair' ? e.title.replace(' close', '').replace(' and ', ' + ') : e.title.split(' ')[0]);
+const nights: Night[] = all.filter((e) => e.kind !== 'near' && e.kind !== 'far').map((e) => ({ at: e.at.getTime(), name: SHORT(e), key: key(e), worth: worth(e), seen: worth(e) < 45 || seenFrom(e, LONDON).seen }));
+const mid = new Date(t0).setUTCFullYear(new Date(t0).getUTCFullYear() + 1);
+const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, foot: 0.7 });
+
 ---
 <Reading title="Sky events" path="/sky/events" description="Planet oppositions, greatest elongations, close pairings, eclipses, meteor showers and the Moon's nearest and farthest points over the next two years, worked out from real orbits and checked against NASA/JPL Horizons.">
-  {/* above what it styles, so nothing moves as the page loads */}
-  <style is:inline>
-    .reading .ev-mark { display: block; width: 32px; height: 32px; }
-    .reading .ev-next .ev-mark { margin: .5rem 0 .1rem; }
-    .reading .ev-next-tech { font: 300 1.0625rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: -.2rem 0 .6rem; }
-    .reading .ev-next-tech[hidden], .reading .ev-next-go[hidden] { display: none; }
-    .reading .ev-next-go { font: 300 1.125rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); margin: 0 0 .9rem; max-width: 34em; }
-    .reading .evs .evi { grid-template-columns: 8rem minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: .7rem; align-content: start; }
-    .reading .evi .when { grid-area: 1 / 1; }
-    .reading .evi .ev-mark { grid-area: 2 / 1; }
-    .reading .evi .what { grid-area: 1 / 2 / span 2; }
-    .reading .ev-month .moonline .mn { display: block; }
-    .reading .ev-month .moonline .mn[hidden] { display: none; }
-    .reading .mn::before { content: ''; display: inline-block; box-sizing: border-box; width: 12px; height: 12px; margin-right: .55rem; border-radius: 50%; background: #d8d4cb; vertical-align: -1px; }
-    .reading .mn[data-kind=far]::before { width: 8px; height: 8px; margin: 0 calc(.55rem + 2px) 0 2px; vertical-align: 0; }
-    .reading .ev-fold { grid-column: 1 / -1; display: flex; align-items: center; gap: .7rem; width: 100%; min-height: 44px; padding: 0; text-align: left; background: none; border: 0; cursor: pointer; font: 300 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-soft); }
-    .reading .ev-fold .ev-mark { flex: none; }
-    .reading .ev-fold::after { content: '+' / ''; margin-left: auto; color: var(--accent); font-size: 1.4rem; }
-    .reading .ev-fold[aria-expanded=true]::after { content: '−' / ''; }
-    .reading .ev-fold[aria-expanded=true] .ev-mark { display: none; }
-    .reading .ev-fold[aria-expanded=true] { color: var(--accent); }
-    .reading .ev-great { display: grid; gap: 1.4rem 3rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); }
-    .reading .ev-great[hidden] { display: none; }
-    .reading .ev-great { margin: 2.2rem 0 0; }
-    @media (min-width: 68.75em) { .reading .ev-head > .ev-great { grid-column: 1 / -1; grid-row: 5; margin: 1.6rem 0 1rem; } }
-    .reading .ev-great figure { margin: 0; }
-    .reading .ev-great img { display: block; width: 100%; height: auto; }
-    .reading .ev-great figcaption, .reading .ev-great .ev-src { font: 300 .9375rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: .6rem 0 0; }
-    .reading .ev-great h2 { font: 400 clamp(1.9rem, 3.4vw, 2.6rem)/1.15 var(--r-serif); margin: .3rem 0 .8rem; }
-    .reading .ev-great p:not([class]) { font: 300 1.125rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; max-width: 34em; }
-    .reading .ev-great strong { font-weight: 400; color: var(--ink); }
-    .reading .ev-great .ev-links { display: flex; flex-wrap: wrap; gap: 0 1.6rem; margin: 0; }
-    .reading .ev-great .ev-links a { display: inline-block; padding: .6rem 0; min-height: 44px; box-sizing: border-box; font: 400 1.0625rem/1.4 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--accent); }
-    @media (min-width: 56.25em) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
-    @media (max-width: 47.5em) {
-      /* what is next, in three lines, so that the great event below is still near the top */
-      .reading .ev-head .ev-next { margin: 1.4rem 0 1.8rem; padding: 1rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
-      .reading .ev-next h2 { font-size: 1.4rem; margin: .15rem 0 .2rem; }
-      .reading .ev-next h2::after, .reading .ev-next .ev-mark, .reading .ev-next-why, .reading .ev-next .fig, .reading .ev-next .see3d, .reading .ev-next .ev-tz { display: none; }
-      .reading .row.ev-shut { padding-block: .7rem .35rem; row-gap: 0; }
-      .reading .ev-shut .hang { row-gap: .2rem; }
-      .reading .ev-shut .hang h2 { font-size: 1.3rem; margin: 0; }
-      .reading .ev-shut .hang h2::after { display: none; }
-      .reading .ev-shut .moonline { display: none; }
-    }
-    @media (max-width: 40em) {
-      .reading .evs .evi { grid-template-columns: 32px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: .9rem; row-gap: .25rem; }
-      .reading .evi .ev-mark { grid-area: 1 / 1 / span 2; }
-      .reading .evi .when { grid-area: 1 / 2; }
-      .reading .evi .what { grid-area: 2 / 2; }
-    }
-  </style>
-  <header class="reading-head own-head ev-head">
-    <Crumbs trail={[['Tonight’s sky', '/sky'], ['This week', '/sky/week'], ['Two years ahead', null]]} />
-    <h1>Sky events</h1>
-    {first && (
-      <div class="ev-next" id="ev-next">
+  <header class="ev-open">
+    {front && <div class="ev-sky" set:html={front.svg} />}
+    <div class="ev-words">
+      <Crumbs trail={[['Tonight’s sky', '/sky'], ['This week', '/sky/week'], ['Two years ahead', null]]} />
+      <h1>Sky events</h1>
+      {first && <div class="ev-next" id="ev-next" data-key={key(first)}>
         <p class="label">Next to go out for</p>
-        <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
         <h2 id="ev-next-t">{plain(first)}</h2>
-        <p class="ev-next-go" id="ev-next-go" hidden={!go(first)}>{go(first)}</p>
-        <p class="ev-next-tech" id="ev-next-tech" hidden={plain(first) === first.title}>{first.title}</p>
-        <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{first.kind === 'meteors' ? showerNight(first.at).short : day(first.at)}</b> <span>{first.kind === 'meteors' ? 'overnight' : clock(first.at)}</span></time>
-        <p class="ev-next-why" id="ev-next-why">{first.kind === 'meteors' ? `Night of ${showerNight(first.at).words}. ${showerNight(first.at).best} ` : ''}{first.text}</p>
-        {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
-        <p class="see3d" id="ev-next-3d" hidden><a href="/explore"></a></p>
-        <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
-      </div>
-    )}
-    <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, meteor showers, and the Moon at its nearest and farthest.</p>
-    <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>
-    {/* The next great event, written by hand. Britain's figures are worked out from NASA Goddard's Besselian elements
-        for 2 August 2027 (eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html), at sea level. */}
-    <section class="ev-great" id="ev-great" data-until={Date.parse('2027-08-02T12:00:00Z')} aria-labelledby="h-great">
-      <figure>
-        <img src="/img/learn/total-solar-eclipse-2017.jpg" alt="A black disc surrounded by a soft white glow with faint streamers reaching outward, on a dark sky." width="1100" height="872" />
-        <figcaption><b data-k="photograph">A photograph.</b> Totality on 21 August 2017, from Madras in Oregon. Credit: NASA/Aubrey Gemignani.</figcaption>
-      </figure>
-      <div>
-        <p class="label">The next great event</p>
-        <h2 id="h-great">Total eclipse of the Sun, 2 August 2027</h2>
-        <p>The Moon hides the whole Sun along a narrow track across southern Spain, North Africa and Saudi Arabia. Near Luxor in Egypt the darkness lasts more than six minutes.</p>
-        <p><strong>From Britain it is a partial eclipse,</strong> in the morning. From London the Moon covers about 42% of the Sun. It starts about 09:05, is deepest about 10:00 and ends about 11:00, British Summer Time.</p>
-        <p>The south west sees more, about 47% from Penzance. The north sees less: about 27% from Edinburgh and 15% from Lerwick.</p>
-        <p>Never look at the Sun without proper eclipse glasses, even when part of it is covered.</p>
-        <p class="ev-links"><a href="/learn/phases-and-eclipses">How eclipses work</a> <a href="https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2027Aug02Tpath.html" rel="noopener">NASA’s table of the track</a></p>
-        <p>Elsewhere, <a href="https://www.timeanddate.com/eclipse/solar/2027-august-2" rel="noopener">timeanddate.com’s page on this eclipse</a> gives times and coverage for your own town.</p>
-      <p class="ev-src">British figures worked out by Heliocodex from Eclipse Predictions by Fred Espenak (NASA’s GSFC).</p>
-      </div>
-    </section>
+        <p class="ev-go" id="ev-next-go">{go(first)}{which(first, front ?? null)}</p>
+        <p class="ev-more"><a href={`#${key(first)}`}>More about it</a></p>
+      </div>}
+      <p class="ev-place">Worked out for <b id="ev-from">London</b>. <a href="/sky#where">Change place</a></p>
+      {front && <p class="ev-cap"><b data-k="diagram">A drawing.</b> <span id="ev-cap-t">{front.caption}</span> <span class="cap-credit">Heliocodex; stars: HYG, CC BY-SA 4.0</span></p>}
+    </div>
+    <nav class="ev-band" data-nights={JSON.stringify(nights.map((n) => [n.at, n.name, n.key, n.worth]))} aria-label="The best nights of the next two years">
+      {[[t0, t1, 1120, 186, 14, 50], [t0, mid, 360, 150, 14.5, 60], [mid, t1, 360, 150, 14.5, 60]].map(([a, b, w, h, size, least], i) => <svg class={i ? 'thin' : 'wide'} viewBox={`0 0 ${w} ${h}`} data-line={JSON.stringify([a, b, w, h, size, least])} set:html={band(nights, a, b, w, h, size, least)} />)}
+      <p class="ev-key">The grey waves are moonlight, deepest at full Moon. The gaps between them are the dark nights. Nights that cannot be seen well from <span id="ev-from-line">London</span> have no name.</p>
+    </nav>
   </header>
 
-
-  <p class="ev-gone" id="ev-gone" hidden></p>
-
-  {shown.map((m) => (
-    <section class={`row wide ev-month${m.list.length ? '' : ' ev-quiet'}`} data-ends={m.ends} aria-labelledby={`m-${m.key}`}>
-      <div class="hang">
-        <h2 id={`m-${m.key}`}>{m.name} <span>{m.year}</span></h2>
-        {m.moon.length > 0 && <p class="note moonline">Moon: {m.moon.map((i) => <span class="mn" data-at={i.at.getTime()} data-kind={i.kind} data-km={i.figure}>{i.kind === 'near' ? 'nearest' : 'farthest'} {i.at.getUTCDate()} {m.name.slice(0, 3)}, {i.figure}</span>)}</p>}
-      </div>
-      {m.list.length > 0 ? (
-        <ol class="evs">
-          {m.list.map((e) => (
-            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)} data-plain={plain(e)} data-go={go(e)}>
-              <span class="ev-mark" set:html={eventMark(e)} />
-              <time class="when" datetime={e.at.toISOString()}><b>{e.kind === 'meteors' ? showerNight(e.at).short : day(e.at)}</b><span>{e.kind === 'meteors' ? 'overnight' : clock(e.at)}</span></time>
-              <div class="what">
-                <h3>{e.title}</h3>
-                <p>{e.kind === 'meteors' && <span class="ev-night">{`Night of ${showerNight(e.at).words}. ${showerNight(e.at).best} `}</span>}{e.text}</p>
-                {e.figure && <p class="fig">{e.figure}</p>}
-                {(() => { const v = see3d(e.title, e.at); return v ? <p class="see3d"><a href={v.href}>See {v.planet} in 3D on this date</a></p> : null; })()}
-              </div>
-            </li>
-          ))}
-        </ol>
-      ) : null}
+  {quarters.map((q) => (
+    <section class="ev-q" aria-labelledby={q.id}>
+      <h2 class="ev-qh" id={q.id}>{q.name} <span>{q.year}</span></h2>
+      {[q.lead, ...q.good].map((e, i) => { const p = pic(e, !i), v = see3d(e.title, e.at), great = e.title.startsWith('Total solar') && e.at.toISOString().startsWith('2027-08-02'); return (
+        <article class={i ? 'ev-good' : 'ev-lead'} id={key(e)} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-e={JSON.stringify([e.kind, e.title, e.at.getTime()])} data-worth={q.score(e)} data-plain={plain(e)} data-go={go(e)}>
+          {p && <figure data-sky={p.sky}>
+            {p.src ? <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" class={/jupiter|mars|saturn/.test(p.src) ? 'globe' : undefined} /> : <div set:html={p.svg} />}
+            <figcaption><b data-k={p.kind}>{p.says}</b> <span class="ev-cap-t">{p.cap}</span> <span class="cap-credit">Credit: {p.credit}.</span></figcaption>
+          </figure>}
+          <div class="ev-what">
+            <p class="ev-when">{e.kind === 'eclipse' ? <time datetime={e.at.toISOString()} data-clock><b>{when(e)}</b> deepest anywhere at <span>{clock(e.at)}</span></time> : <b>{look(e)}</b>}</p>
+            <h3>{headline(e)}</h3>
+            <p class="ev-tech">{tech(e)}{e.kind !== 'eclipse' && e.kind !== 'meteors' && <>, <time datetime={e.at.toISOString()} data-clock><b>{when(e)}</b> <span>{clock(e.at)}</span></time></>}</p>
+            {e.kind !== 'eclipse' && <p class="ev-from" hidden={!seenFrom(e, LONDON).words}>{seenFrom(e, LONDON).words}</p>}
+            {great ? <>
+              <p>The Moon hides the whole Sun along a narrow track across southern Spain, North Africa and Saudi Arabia. Near Luxor in Egypt the darkness lasts more than six minutes.</p>
+              <p data-britain><strong>From Britain it is a partial eclipse,</strong> in the morning. From London the Moon covers about 42% of the Sun. It starts about 09:05, is deepest about 10:00 and ends about 11:00, British Summer Time. The south west sees more, about 47% from Penzance. The north sees less: about 27% from Edinburgh and 15% from Lerwick.</p>
+              <p>Never look at the Sun without proper eclipse glasses, even when part of it is covered.</p>
+            </> : <p>{why(e)}{p?.which && <span class="ev-which">{p.which}</span>}</p>}
+            {e.kind === 'eclipse' && <p class="ev-from" hidden={great || !seenFrom(e, LONDON).words}>{seenFrom(e, LONDON).words}</p>}
+            {e.kind === 'eclipse' && e.title.includes('solar') && !great && !seenFrom(e, LONDON).words.includes('glasses') && <p>Never look at the Sun without proper eclipse glasses.</p>}
+            {v && <p class="ev-more"><a href={v.href}>See {v.planet} in 3D on this date</a></p>}
+          </div>
+        </article>
+      ); })}
+      {q.rest.length > 0 && <details class="ev-rest" open><summary>Also in these months</summary><ul>
+        {q.rest.map((e) => <li data-at={e.at.getTime()} id={key(e)}><span set:html={eventMark(e)} /><time datetime={e.at.toISOString()}>{when(e)}</time> <span>{line(e)[0]} <small>{line(e)[1]}</small></span></li>)}
+      </ul><p class="ev-moon">{(['near', 'far'] as const).map((k, n) => { const m = q.moon.filter((i) => i.kind === k); return m.length ? `${n ? ' Farthest: ' : 'The Moon at its nearest: '}${m.map((i) => `${i.at.getUTCDate()} ${MONTHS[i.at.getUTCMonth()].slice(0, 3)} (${i.figure})`).join(', ')}.` : ''; })}</p></details>}
     </section>
   ))}
-
   <section class="row wide" aria-labelledby="h-how">
     <div class="hang"><h2 id="h-how">How it is worked out</h2></div>
     <div class="prose">
@@ -187,7 +193,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <li>An opposition is the moment a planet is exactly opposite the Sun along the ecliptic. The planet is then at its nearest to us this time round, though the closest approach can fall some days away.</li>
         <li>A greatest elongation is when Mercury or Venus is farthest from the Sun in the sky. The time is the least certain thing here, because the angle hardly changes for a day or two on either side.</li>
         <li>Two planets are "close" when they come within 3 degrees. The angle is measured from the centre of the Earth, and pairs lost in the Sun's glare are left out.</li>
-        <li>Eclipses are Eclipse Predictions by Fred Espenak and Jean Meeus, <a href="https://eclipse.gsfc.nasa.gov/">NASA's GSFC</a>, at the moment of greatest eclipse. Penumbral lunar eclipses too faint to notice (below magnitude 0.1) are left out. More in <a href="/sources">Sources</a>.</li>
+        <li>Eclipses are Eclipse Predictions by Fred Espenak and Jean Meeus, <a href="https://eclipse.gsfc.nasa.gov/">NASA's GSFC</a>, at the moment of greatest eclipse. Penumbral lunar eclipses too faint to notice (below magnitude 0.1) are left out. The parts of the Earth named come from its tables of <a href="https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html">solar</a> and <a href="https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html">lunar</a> eclipses. More in <a href="/sources">Sources</a>.</li>
+        <li>What can be seen from your place, and the drawings of the sky, are worked out on your own device from the place you chose on the <a href="/sky#where">sky map</a>. If you have chosen none, it is a guess from your device's clock. Nothing about it is sent to us.</li>
         <li>Meteor showers are the main ones of the International Meteor Organization's list, with its rate for a perfect sky; the peak is the moment the Earth reaches the same point of its orbit as in that list, and the night named is the one whose morning is nearest the best hours after it.</li>
         <li>The Moon's nearest and farthest points are its distance from the centre of the Earth, and are given to the nearest 100 km.</li>
       </ul>
@@ -196,157 +203,72 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   </section>
 </Reading>
 
-<script define:vars={{ built }}>
-  // what has gone by is hidden; the list was made when the site was built, so it may start a little before today
-  const now = Date.now();
-  let gone = 0;
-  document.querySelectorAll('.ev-month').forEach((s) => {
-    s.querySelectorAll('.evi').forEach((li) => { if (+li.dataset.at < now) { li.hidden = true; gone++; } });
-    if (+s.dataset.ends < now) s.hidden = true;
-    else if (!s.querySelector('.evi:not([hidden])') && s.querySelector('.evs')) s.querySelector('.evs').remove();
-  });
-  // times in the visitor's own zone, named (BST, GMT, ...), with Universal Time kept underneath
-  document.querySelectorAll('.evi .when').forEach((t) => {
-    const at = new Date(t.dateTime), b = t.querySelector('b'), sp = t.querySelector('span');
-    if (!b || !sp || isNaN(+at)) return;
-    let day, clock;
-    try {
-      day = at.toLocaleDateString('en-GB', { weekday: 'short' }) + ' ' + at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
-      clock = at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' });
-    } catch { return; }
-    const ut = sp.textContent, utDay = b.textContent;
-    if (/\b(UTC|UT)\b/.test(clock) && day === utDay) return;
-    if (t.closest('.evi-meteors')) return; // a shower is a night, not a moment: named above
-    b.textContent = day;
-    sp.textContent = clock;
-    if (at.getTimezoneOffset() === 0) return; // already the same clock as UT
-    const u = document.createElement('span'); u.className = 'ut'; u.textContent = (day === utDay ? '' : utDay + ' ') + ut; t.append(u);
-  });
-  // a shower is a night: named by the reader's own dates (the sum is showerNight's, in lib/sky/upcoming.ts)
-  document.querySelectorAll('.evi-meteors').forEach((li) => {
-    const morning = new Date(+li.dataset.peak + 8 * 3600000), evening = new Date(+morning - 86400000);
-    const month = (d, how) => d.toLocaleDateString('en-GB', { month: how }), a = evening.getDate(), b = morning.getDate(), one = evening.getMonth() === morning.getMonth();
-    const nth = b + (b % 100 > 10 && b % 100 < 14 ? 'th' : ['th', 'st', 'nd', 'rd'][b % 10] || 'th');
-    li.querySelector('.when b').textContent = a + (one ? '' : ' ' + month(evening, 'short')) + '–' + b + ' ' + month(morning, 'short');
-    li.querySelector('.ev-night').textContent = 'Night of ' + a + (one ? '' : ' ' + month(evening, 'long')) + ' to ' + b + ' ' + month(morning, 'long') + '. Best before dawn on the ' + nth + '. ';
-  });
-  // the Moon's line: what has passed is dropped, and the days are the visitor's own
-  // up top: the next thing someone new would go outside for, in plain words, with its proper name under it
-  const nx = document.querySelector('.evi[data-plain]:not([hidden])');
-  const box = document.getElementById('ev-next');
-  if (nx && box) {
-    box.querySelector('#ev-next-t').textContent = nx.dataset.plain;
-    const say = box.querySelector('#ev-next-go'); say.textContent = nx.dataset.go || ''; say.hidden = !nx.dataset.go;
-    box.dataset.at = nx.dataset.at;
-    const tech = box.querySelector('#ev-next-tech'); tech.textContent = nx.querySelector('h3').textContent; tech.hidden = tech.textContent === nx.dataset.plain;
-    box.querySelector('#ev-next-why').textContent = nx.querySelector('.what p').textContent;
-    box.querySelector('#ev-next-mark').innerHTML = nx.querySelector('.ev-mark').innerHTML;
-    const f = nx.querySelector('.fig'), ff = box.querySelector('#ev-next-fig');
-    if (f) { if (ff) ff.textContent = f.textContent; } else if (ff) ff.remove();
-    const w = box.querySelector('#ev-next-when'), t = nx.querySelector('.when');
-    w.replaceChildren(...[...t.children].map((c) => c.cloneNode(true)));
-    w.dateTime = t.dateTime;
-    const l3 = nx.querySelector('.see3d a'), b3 = box.querySelector('#ev-next-3d');
-    if (b3) { if (l3) { b3.querySelector('a').href = l3.href; b3.querySelector('a').textContent = l3.textContent; b3.hidden = false; } else b3.hidden = true; }
-    const z = box.querySelector('#ev-tz'); if (z) z.textContent = t.querySelector('.ut') ? 'Shown on your own clock, with Universal Time (UT) underneath.' : 'Times are in Universal Time (UT).';
-  } else if (box) box.hidden = true;
-  document.querySelectorAll('.mn').forEach((m) => {
-    if (+m.dataset.at < now) { m.hidden = true; return; }
-    try { const d = new Date(+m.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }); m.textContent = (m.dataset.kind === 'near' ? 'nearest ' : 'farthest ') + d + ', ' + m.dataset.km; } catch { /* keep UT */ }
-  });
-  document.querySelectorAll('.moonline').forEach((p) => { if (!p.querySelector('.mn:not([hidden])')) p.hidden = true; });
-  // a month with no event left goes, whatever the Moon is doing
-  document.querySelectorAll('.ev-month').forEach((m) => { if (!m.querySelector('.evi:not([hidden])')) m.hidden = true; });
-  const great = document.getElementById('ev-great');
-  if (great && +great.dataset.until < now) great.hidden = true;
-  if (gone) { const g = document.getElementById('ev-gone'); g.textContent = 'This list was worked out when the site was last built, and what has already passed is hidden.'; g.hidden = false; }
-  // on a phone the next month stays open and the rest fold: one button on each month's heading opens it
-  (function () {
-    if (!matchMedia('(max-width: 47.5em)').matches) return;
-    var months = [].slice.call(document.querySelectorAll('.ev-month:not([hidden])')).filter(function (m) { return m.querySelector('.evs'); });
-    months.forEach(function (m, i) {
-      if (i < 1) return;
-      var list = m.querySelector('.evs'), n = list.querySelectorAll('.evi:not([hidden])').length, id = 'evs-' + i;
-      list.id = id; list.hidden = true;
-      var b = document.createElement('button'); b.type = 'button'; b.className = 'ev-fold';
-      b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', id);
-      // a folded month names its best event, with its mark and date, then says how many more there are
-      var evs = [].slice.call(list.querySelectorAll('.evi:not([hidden])'));
-      var best = evs.filter(function (e) { return !e.classList.contains('evi-sun'); }).sort(function (x, y) { return +x.dataset.rank - +y.dataset.rank || +x.dataset.at - +y.dataset.at; })[0];
-      var when = best && (best.dataset.peak ? best.querySelector('.when b').textContent : new Date(+best.dataset.at).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }));
-      var said = best ? best.dataset.short + ', ' + when + (n > 1 ? ', and ' + (n - 1) + ' more' : '') : 'A quiet month, ' + n + (n === 1 ? ' event' : ' events');
-      var month = m.querySelector('h2').textContent.trim().split(/\s+/)[0];
-      var word = document.createElement('span'), mark = best ? best.querySelector('.ev-mark').cloneNode(true) : '';
-      var say = function (t) { word.textContent = t; };
-      b.append(mark, word); say(said);
-      m.classList.add('ev-shut');
-      b.addEventListener('click', function () { var open = list.hidden; list.hidden = !open; b.setAttribute('aria-expanded', String(open)); say(open ? 'Close ' + month : said); m.classList.toggle('ev-shut', !open); });
-      m.querySelector('.hang').appendChild(b);
-    });
-  })();
-</script>
-
 <script>
-  // which way to look for Venus, from the place chosen on the sky map, or else the guess every page makes
   import { herePlace } from '../../lib/sky/remember';
-  import { day } from '../../lib/sky/week';
-  import { moment, toSky, planetFromEarth } from '../../lib/sky/place';
-  import { wayOf } from '../../lib/sky/words';
-  const box = document.getElementById('ev-next'), say = document.getElementById('ev-next-go');
-  const title = document.getElementById('ev-next-t')?.textContent ?? '';
-  if (box && say && title.startsWith('Venus, bright')) {
-    const at = new Date(box.dataset.at ? +box.dataset.at : document.querySelector('#ev-next-when')!.getAttribute('datetime')!);
-    const here = herePlace(), evening = title.includes('evening');
-    // the day there, from about its own midnight
-    const d = day(new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()) - (here.lon / 15) * 3600000), here.lat, here.lon);
-    const sun = evening ? d.sunset : d.sunrise;
-    if (sun) {
-      const m = moment(new Date(sun.getTime() + (evening ? 60 : -60) * 60000), here.lat, here.lon), there = toSky(planetFromEarth('venus', m.T).dir, m);
-      say.textContent += there.altDeg < 3 ? `. From ${here.from} it is too low to see well` : `. Look ${there.altDeg < 15 ? 'low in the ' : ''}${wayOf(there.azDeg)}${here.guessed ? ` (from ${here.from})` : ''}`;
+  import type { Item } from '../../lib/sky/calendar';
+  import { eventSky, seenFrom, skyStuff, LONDON } from '../../lib/sky/event-sky';
+  import { band } from '../../lib/sky/event-band';
+  import { brightSky } from '../../lib/sky/opening';
+  const $ = <T extends Element = HTMLElement>(q: string, from: ParentNode = document) => from.querySelector<T>(q), all = <T extends Element = HTMLElement>(q: string, from: ParentNode = document) => [...from.querySelectorAll<T>(q)];
+  const now = Date.now(), here = herePlace(), moved = Math.abs(here.lat - LONDON.lat) > 0.3 || Math.abs(here.lon - LONDON.lon) > 0.5;
+  const item = (a: HTMLElement): Item => { const [kind, title, at] = JSON.parse(a.dataset.e!); return { kind, title, at: new Date(at), text: '' }; };
+  // the page was drawn when the site was built: what has gone by since then goes
+  for (const e of all<HTMLElement | SVGElement>('.ev-q [data-at], .ev-band [data-at]')) if (+e.dataset.at! < now) e.remove();
+  for (const q of all('.ev-q')) if (!$('article, li', q)) q.remove();
+  $('#ev-from')!.textContent = here.from;
+  const cards = all('article[data-e]'), sees = new Map<HTMLElement, boolean>();
+  for (const a of cards) {
+    const e = item(a), s = seenFrom(e, here), p = $('.ev-from', a)!;
+    sees.set(a, s.seen);
+    if (!moved) continue;
+    p.textContent = s.words; p.hidden = !s.words;
+    const home = $('[data-britain]', a);
+    // the counties' own figures are for a reader in Britain or Ireland
+    if (home) { home.hidden = !(here.lat > 49.8 && here.lat < 61 && here.lon > -10.8 && here.lon < 2); if (!home.hidden) p.hidden = true; }
+  }
+  if (moved) {
+    $('#ev-from-line')!.textContent = here.from;
+    const seen = new Map(cards.map((a) => [a.id, sees.get(a)!])), list = (JSON.parse($('.ev-band')!.dataset.nights!) as [number, string, string, number][]).filter(([at]) => at > now).map(([at, name, key, worth]) => ({ at, name, key, worth, seen: seen.get(key) ?? true }));
+    for (const line of all<SVGElement>('[data-line]')) { const [a, b, w, h, size, least] = JSON.parse(line.dataset.line!); line.innerHTML = band(list, a, b, w, h, size, least); }
+  }
+  // each quarter leads with the best night that can be seen from here
+  for (const q of all('.ev-q')) {
+    const mine = all('article', q), lead = $('.ev-lead', q);
+    if (!mine.length || (lead && sees.get(lead) !== false)) continue;
+    const best = mine.filter((a) => sees.get(a) !== false && +a.dataset.worth! >= 45).sort((a, b) => +b.dataset.worth! - +a.dataset.worth!)[0] ?? lead ?? mine[0];
+    if (best === lead) continue;
+    lead?.classList.replace('ev-lead', 'ev-good');
+    best.classList.replace('ev-good', 'ev-lead');
+    const after = mine.filter((a) => a !== best).sort((a, b) => +a.dataset.at! - +b.dataset.at!);
+    $('.ev-qh', q)!.after(best, ...after);
+  }
+  const next = cards.filter((a) => a.isConnected && a.dataset.plain && sees.get(a) !== false).sort((a, b) => +a.dataset.at! - +b.dataset.at!)[0], box = $('#ev-next'), later = !!box && !!next && box.dataset.key !== next.id;
+  const turn = (a: HTMLElement, s: ReturnType<typeof eventSky>) => (s && !s.away && /elongation|pair/.test(a.dataset.e!) ? ` Look ${s.high < 15 ? 'low in the ' : ''}${s.way}.` : '');
+  if (later) {
+    $('#ev-next-t')!.textContent = next.dataset.plain!; $('#ev-next-go')!.textContent = next.dataset.go ?? $('.ev-when', next)!.textContent;
+    $<HTMLAnchorElement>('.ev-more a', box!)!.href = `#${next.id}`;
+  }
+  // the sky is drawn again where the page's own drawing is of another place or another night
+  if (next && (moved || later)) brightSky().then((d) => {
+    const sky = skyStuff(d.stars, (n) => d.stars[n * 5 + 3], d.names, d.figures);
+    const front = eventSky(sky, item(next), here, { W: 1900, H: 900, x: 0.66, foot: 0.7 });
+    if (front) {
+      $('.ev-sky')!.innerHTML = front.svg; $('#ev-cap-t')!.textContent = front.caption;
+      $('#ev-next-go')!.textContent = `${next.dataset.go}${turn(next, front)}`;
     }
+    if (moved) for (const a of cards.filter((c) => c.isConnected)) {
+      const f = $('figure[data-sky]', a), s = f && eventSky(sky, item(a), here);
+      if (!s) continue;
+      $('div', f!)!.innerHTML = s.svg; $('.ev-cap-t', f!)!.textContent = s.caption;
+      const w = $('.ev-which', a); if (w) w.textContent = turn(a, s);
+    }
+  }).catch(() => { $('#ev-from')!.textContent = 'London'; });
+  // times on the reader's own clock, named, with Universal Time kept where it differs
+  for (const t of all<HTMLTimeElement>('time[data-clock]')) {
+    const at = new Date(t.dateTime), b = $('b', t)!, s = $('span', t)!, day = b.textContent!, ut = s.textContent!;
+    try { b.textContent = `${at.toLocaleDateString('en-GB', { weekday: 'short' })} ${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}`.replace('Sept', 'Sep'); s.textContent = at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' }).replace('GMT+0', 'GMT'); } catch { continue; }
+    if (at.getTimezoneOffset()) s.textContent += ` (${b.textContent === day ? '' : `${day} `}${ut})`;
   }
+  // on a phone the small print of each quarter starts folded
+  if (matchMedia('(max-width: 60em)').matches) for (const d of all<HTMLDetailsElement>('details.ev-rest')) d.open = false;
 </script>
-
-<style is:global>
-  .reading .evi .what p, .reading .ev-how, .reading .ev-next-why { max-width: 34em; }
-  .ev-how { font: 300 1rem/1.55 var(--r-serif); color: var(--ink-soft); max-width: 34em; margin: 1.2rem 0 0; }
-  .ev-how a, .ev-gone a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
-  .ev-gone { font: 400 var(--fs-cap)/1.5 var(--r-serif); color: var(--ink-faint); margin: 0 0 1.6rem; }
-  .ev-next { margin: 2.2rem 0 2.6rem; padding: 1.6rem 0 0; border-top: 1px solid var(--rule); max-width: 46rem; }
-  .ev-next[hidden] { display: none; }
-  .ev-next h2 { font: 400 clamp(1.9rem, 4.5vw, 2.8rem)/1.15 var(--r-serif); color: var(--ink); margin: .3rem 0 .6rem; }
-  .ev-next-when { display: block; font: 400 .95rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
-  .ev-next-when b { font-weight: 400; color: var(--accent); margin-right: .9rem; }
-  .ev-next-when span { display: inline-block; margin-right: .8rem; }
-  .ev-next-when .ut { display: inline-block; text-transform: none; letter-spacing: .03em; opacity: .75; }
-  .ev-next-why { font: 300 1.2rem/1.6 var(--r-serif); color: var(--ink-soft); margin: .9rem 0 0; max-width: 34em; }
-  .ev-next .fig { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--accent); margin: .6rem 0 0; }
-  .see3d[hidden] { display: none; }
-  .evi p.see3d, .ev-next .see3d { font: 400 1.0625rem/1.5 var(--serif); margin: .7rem 0 0; }
-  .see3d a { display: inline-block; padding: .35rem 0; color: var(--accent); text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px; }
-  .see3d a:hover, .see3d a:focus-visible { color: var(--ink); }
-  .ev-tz { font: 400 var(--fs-cap)/1.5 var(--r-serif); color: var(--ink-faint); margin: 1.1rem 0 0; }
-  .ev-month[hidden] { display: none !important; }
-  .evs[hidden] { display: none; }
-  .ev-month h2 span { color: var(--ink-faint); font-weight: 300; }
-  .ev-month .moonline { font: 400 .9375rem/1.6 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin: .8rem 0 0; }
-  .evs { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
-  .evi { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: .3rem 2.2rem; padding: 1.2rem 0 1.35rem; border-top: 1px solid var(--rule); }
-  .evi:first-child { border-top: 0; padding-top: .2rem; }
-  .evi[hidden] { display: none; }
-  /* two events to a line where there is room, in date order across and then down */
-  @media (min-width: 68.75em) {
-    .evs { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; }
-    .evi, .evi:first-child { grid-template-columns: 8rem minmax(0, 1fr); gap: .3rem 1.4rem; align-content: start; border-top: 1px solid var(--rule); padding: 1.2rem 0 1.35rem; }
-    /* the next event stands beside the title */
-    .ev-head { max-width: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto auto 1fr; column-gap: 4rem; align-items: start; }
-    .ev-head > * { grid-column: 1; }
-    .ev-head > .ev-next { grid-column: 2; grid-row: 2 / span 3; margin: 0; }
-  }
-  .evi .when { display: block; font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
-  .evi .when .ut { display: block; text-transform: none; letter-spacing: .03em; opacity: .75; }
-  .evi .when b { display: block; font-weight: 400; color: var(--accent); }
-  .evi h3 { font: 400 1.4rem/1.25 var(--r-serif); margin: 0 0 .35rem; color: var(--ink); }
-  .evi p { font: 300 1.08rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0; max-width: 40rem; }
-  .evi p.fig { font: 400 .9375rem/1.5 var(--r-mono); letter-spacing: .04em; color: var(--accent); margin-top: .4rem; }
-  </style>
