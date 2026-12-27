@@ -14,14 +14,15 @@ import { LINK_WORDS } from '../data/link-cards';
 import Reading from '../layouts/Reading.astro';
 import type { Craft } from '../data/spacecraft';
 import { barHtml, chartFor } from '../lib/object-home';
-import { shortSheet, head } from '../lib/record';
+import { shortSheet } from '../lib/record';
 import '../styles/open-photo.css';
 import '../styles/picture-view.css';
 
 interface Props { c: Craft & { differs?: string }; home: [name: string, href: string]; opens?: { id: string; photo: OpenPhotoData } }
 const { c, home, opens } = Astro.props;
+if (!opens) throw new Error(`${c.id} needs a photograph to open on (CRAFT_OPENINGS or SCOPE_OPENINGS)`);
 const crumbs: [string, string][] = [home];
-const route = opens && ROUTES.find((r) => r.id === c.id);
+const route = ROUTES.find((r) => r.id === c.id);
 // the story in its own order: the path comes first only where the path is the story
 const parts: ('way' | (typeof c.chapters)[number])[] = [...c.chapters];
 if (route) parts.splice(c.wayAfter ?? 0, 0, 'way');
@@ -46,7 +47,7 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
       </OpenPhoto>
     <section class="rec-top short no-pic" id="data">
       <div>
-        <Fragment set:html={shortSheet(opens ? c.cells.filter((x) => x.key !== 'type') : c.cells)} />
+        <Fragment set:html={shortSheet(c.cells.filter((x) => x.key !== 'type'))} />
         <p class="rec-go" id="lessons">
           {c.more.map(([label, href]) => <a href={href}>{label}</a>)}
         </p>
@@ -78,7 +79,7 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
         {c.differs && <p>{c.differs}</p>}
       </div>
     </section>
-    {opens && <div class="by-foot rec-by" set:html={bylineHtml()} />}
+    <div class="by-foot rec-by" set:html={bylineHtml()} />
   </article>
 </Reading>
 

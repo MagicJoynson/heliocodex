@@ -208,7 +208,7 @@ export function surfaceTemperature(star: Star) {
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
-export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string; top: { kind: string; lead?: string; crumbs: [string, string][]; bar: string } } {
+export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string; top: { byEye: boolean; kind: string; lead?: string; crumbs: [string, string][]; bar: string } } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = fmtLy(ly);
