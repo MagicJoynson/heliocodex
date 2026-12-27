@@ -1,12 +1,12 @@
 /** The figures of "At the telescope" for galaxy, nebula, cluster and star pages, shared with search's answers. Build time only. */
 import { bestFigure, whereFigure, magnitude, needByMagnitude, skySize, moonBeside, equator, type Figure } from './telescope';
-import { needWords, type Need } from './sky/tonight';
+import { needWords } from './sky/tonight';
 import PLACES from '../data/deep-sky-places.json';
 import WIDE from '../data/deep-sky-sizes.json';
-import CONTENTS from '../data/constellation-contents.json';
+import { needOf } from '../data/what-it-takes';
+import { DEEP_SKY } from '../data/deep-sky';
 import STAR_SIZES from '../data/star-sizes.json';
 
-const NEED = Object.fromEntries(Object.values(CONTENTS as Record<string, { id: string; need: Need }[]>).flat().map((x) => [x.id, x.need]));
 
 // Where OpenNGC's outline and the page's own width differ by 1.6 times or more, a width stated by NASA or NOIRLab for that
 // object is printed with its credit, and where there is none the size is left out.
@@ -29,11 +29,12 @@ export function deepCredit(id: string): string {
 export function deepFigures(id: string): Figure[] {
   const place = (PLACES as unknown as Record<string, number[]>)[id];
   // Sagittarius A* is in no optical catalogue and no telescope of the reader's shows it
-  if (!place || NEED[id] === 'radio') return [];
+  const d = DEEP_SKY.find((x) => x.id === id);
+  if (!place || !d || needOf(d) === 'radio') return [];
   const [ra, dec, mag] = place, wide = (WIDE as unknown as Record<string, number[]>)[id];
   // the Pillars have no brightness of their own: the catalogue's is for the whole of Messier 16
   const bright = mag < 98 && id !== 'pillars-of-creation';
-  const need = needWords(NEED[id] ?? 'telescope', id);
+  const need = needWords(needOf(d), id);
   return [
     whereFigure(ra, dec, ''),
     ...(bright ? [{ label: 'Brightness', value: magnitude(mag), unit: 'magnitude', note: need }] : []),
