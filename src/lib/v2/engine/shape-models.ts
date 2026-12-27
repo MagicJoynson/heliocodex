@@ -186,7 +186,7 @@ async function drawHalley(): Promise<Drawn> {
     if (document.hidden || t - since < turn) return;
     await new Promise((go) => setTimeout(go));
     since = performance.now();
-    turn = Math.max(12, Math.min(60, since - t));
+    turn = Math.max(12, Math.min(150, since - t));
   };
   const g = new THREE.SphereGeometry(1, 160, 100), pos = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {

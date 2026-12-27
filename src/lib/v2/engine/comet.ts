@@ -80,7 +80,9 @@ export function createComet() {
     update(rel: V3, sun: V3, going: V3, pxPerRad: number): void {
       const away = norm(sub(rel, sun)), back = scale(norm(going), -1), d = len(rel);
       // the tails come up within a couple of times the Earth's distance from the Sun
-      const lit = 1 - THREE.MathUtils.smoothstep(len(sub(rel, sun)) / 149_597_870_700, 1.8, 3);
+      // and go as the view leaves the inner planets: from further off they are a few pixels at most, and at the distance
+      // of the stars the strips are finer than the sums that place them, which left a pale shape over the Sun
+      const lit = (1 - THREE.MathUtils.smoothstep(len(sub(rel, sun)) / 149_597_870_700, 1.8, 3)) * (1 - THREE.MathUtils.smoothstep(Math.log10(d), 11.4, 11.9));
       group.visible = lit > 0.001;
       if (!group.visible) return;
       // from close beside the nucleus the whole-comet shapes would be a wall of light, so they give way to jets and haze

@@ -2272,8 +2272,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
         // (on a wide screen Juno is turned a little, and stood a little further off, so that its upper wing clears the words at the top)
         const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: JUNO_ROLL } : {};
-        // (on a narrow screen the tails would run off both sides: the view is turned so they lie nearly upright)
-        if (id === 'halley' && halleyNearSun() && camera.aspect < 1) Object.assign(turned, { roll: 1.25 });
+        // (on a narrow screen the tails would run off both sides: the view is turned so they lie nearly upright.
+        // On a wide one it is turned a little, so that their ends pass under the words at the top left)
+        if (id === 'halley' && halleyNearSun()) Object.assign(turned, { roll: camera.aspect < 1 ? 1.25 : -0.45 });
         flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(id === 'enceladus' || id === 'io' ? { swing: 18 } : face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id), ...(id === 'io' ? { tilt: ioTilt } : {}) }, endDist: id === 'craft:juno' && 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
       }
       cruising = true;
