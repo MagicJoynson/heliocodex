@@ -6,6 +6,7 @@ import Crumbs from '../../components/Crumbs.astro';
 import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
+import FirstThing from '../../components/learn/FirstThing.astro';
 import ReaderTools from '../../components/ReaderTools.astro';
 import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
@@ -111,6 +112,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
   </header>
 
+  <FirstThing id={lesson.id} />
   <Recall id={lesson.id} />
 
   {levels.filter((l) => l.id === 'first-look').map((l) => (

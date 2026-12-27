@@ -1,0 +1,86 @@
+---
+// The first thing on "Rubble and ice": stand on an asteroid and look all round. The stars are the real ones, placed
+// from public/data/stars.bin (HYG, CC BY-SA 4.0); the ground is drawn. It scrolls sideways, so it can be swiped or
+// keyed round with no script at all.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import CSS from './first-thing.css?inline';
+
+const W = 3600, H = 520, TOP = 46, HORIZON = 400; // ten units to a degree
+const SUN = 900; // where the Sun stands, along the turn
+const raw = readFileSync(join(process.cwd(), 'public/data/stars.bin'));
+const stars = ['', '', '', ''];
+for (let i = 0; i + 20 <= raw.length; i += 20) {
+  const x = raw.readFloatLE(i), y = raw.readFloatLE(i + 4), z = raw.readFloatLE(i + 8), mag = raw.readFloatLE(i + 12);
+  if (mag > 6.2) break; // brightest first; with no air, the eye reaches about this far
+  const alt = (Math.asin(y) * 180) / Math.PI, az = ((Math.atan2(-z, x) * 180) / Math.PI + 360) % 360;
+  if (alt < -2 || alt > TOP) continue;
+  const sx = Math.round(az * 10), sy = Math.round(HORIZON - alt * 8.4);
+  if (Math.hypot(sx - SUN, sy - (HORIZON - 190)) < 80 || (Math.abs(sx - SUN) < 46 && Math.abs(sy - (HORIZON - 113)) < 16)) continue; // lost in the glare, or under the Sun's name
+  stars[mag < 1.5 ? 0 : mag < 3.5 ? 1 : mag < 5 ? 2 : 3] += `M${sx} ${sy}h0`;
+}
+// the same numbers every build
+let seed = 7;
+const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+// a ridge that meets itself after one turn and reaches a little past its ends; the near one further, so that it covers the far one's edge
+const ridge = (base: number, rough: number, over: number) => {
+  const waves = [3, 7, 13, 29, 61].map((n, i) => ({ n, a: (rough / (i + 1)) * (0.6 + rnd() * 0.8), p: rnd() * 6.283 }));
+  let d = `M${-over} ${H}`;
+  let first = 0, last = 0;
+  for (let x = 0; x <= W; x += 15) {
+    last = Math.round(base + waves.reduce((t, w) => t + w.a * Math.sin((x / W) * 6.283 * w.n + w.p), 0) + (x % W ? (rnd() - 0.5) * rough * 0.25 : 0));
+    if (!x) { first = last; d += `L${-over} ${first}`; }
+    d += `L${x} ${last}`;
+  }
+  return `${d}L${W + over} ${last}L${W + over} ${H}Z`;
+};
+const far = ridge(HORIZON - 8, 12, 3), near = ridge(HORIZON + 34, 17, 7);
+// boulders, each with a face towards the Sun and a shadow away from it
+const rocks = Array.from({ length: 130 }, (_, j) => {
+  const big = j < 7;
+  const y = big ? HORIZON + 74 + rnd() * 40 : HORIZON + 30 + rnd() ** 1.5 * 86;
+  const r = big ? 17 + rnd() * 17 : 2 + rnd() ** 3 * ((y - HORIZON) / 4);
+  const x = Math.round(140 + rnd() * (W - 280)); // clear of the join, shadow and all
+  const way = ((SUN - x + 5400) % W) - 1800 > 0 ? 1 : -1; // which side the Sun is
+  const n = 9, pts = Array.from({ length: n }, (_, i) => { const a = Math.PI + (i / n) * 6.283, k = r * (0.75 + rnd() * 0.45); return [x + Math.cos(a) * k * 1.25, y + Math.sin(a) * k * (Math.sin(a) < 0 ? 0.85 : 0.4)]; });
+  const path = (list: number[][]) => `M${list.map((p) => p.map((v) => v.toFixed(0)).join(' ')).join('L')}Z`;
+  const face = pts.filter((p) => (p[0] - x) * way > -r * 0.15);
+  return { y, x, r, body: path(pts), lit: path([...face, [x + way * r * 0.12, y - r * 0.2]]), shade: { cx: x - way * r * 1.5, rx: r * 2.1, ry: r * 0.34 } };
+}).sort((a, b) => a.y - b.y);
+---
+<section class="first-thing" data-rock aria-labelledby="ft-rock">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-rock">Stand on an asteroid</h2>
+  <p>You are standing on one asteroid in the middle of the belt. Search the sky for the next one.</p>
+  <figure class="ft-map ft-full">
+    <div class="ft-view">
+    <div class="ft-look" tabindex="0" role="region" aria-label="The view from an asteroid, all the way round. Use the left and right arrow keys to turn.">
+      <svg viewBox={`0 0 ${2 * W} ${H}`} role="img" aria-label="A black sky full of stars over a grey rocky horizon. The Sun is small and very bright. Nothing else in the sky is bigger than a point.">
+        <defs>
+          <radialGradient id="ft-glare"><stop offset="0" stop-color="#fff" /><stop offset=".08" stop-color="#fff6de" /><stop offset=".25" stop-color="#ffd98f" stop-opacity=".35" /><stop offset="1" stop-color="#ffd98f" stop-opacity="0" /></radialGradient>
+          <linearGradient id="ft-dust" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4640" /><stop offset="1" stop-color="#121110" /></linearGradient>
+        </defs>
+        <g id="ft-turn">
+          <path class="ft-s1" d={stars[0]} /><path class="ft-s2" d={stars[1]} /><path class="ft-s3" d={stars[2]} /><path class="ft-s4" d={stars[3]} />
+          <circle cx={SUN} cy={HORIZON - 190} r="70" fill="url(#ft-glare)" />
+          <text class="ft-sunname" x={SUN} y={HORIZON - 108} text-anchor="middle">The Sun</text>
+          <path d={far} fill="#22201d" />
+          <path d={near} fill="url(#ft-dust)" />
+          {rocks.map((r) => (
+            <g>
+              <ellipse cx={r.shade.cx.toFixed(0)} cy={(r.y + r.r * 0.3).toFixed(0)} rx={r.shade.rx.toFixed(0)} ry={r.shade.ry.toFixed(1)} class="ft-shade" />
+              <path d={r.body} class="ft-rock-dark" /><path d={r.lit} class="ft-rock-lit" />
+            </g>
+          ))}
+        </g>
+        <use href="#ft-turn" x={W} />
+      </svg>
+    </div>
+      <div aria-live="polite"><p class="ft-big" data-answer tabindex="-1">There is no other asteroid close enough to see as more than a star.</p></div>
+    </div>
+    <p class="ft-hint" aria-hidden="true">Drag or swipe to turn</p>
+    <p class="ft-seen" data-seen hidden><span data-seen-words></span> <button type="button" data-tell>Tell me now</button></p>
+    <p class="ft-note" data-more>A typical gap between asteroids is put at about a million kilometres. A NASA estimate that counts only those a mile or more across makes it about three million. The Sun looks about a third as wide as it does from Earth.</p>
+    <figcaption><b data-k="diagram">A drawing with the real stars.</b> Stars you could see by eye, in their true places. The ground is drawn: nobody has stood there. <span class="cap-credit">Stars: HYG database, CC BY-SA 4.0. Drawn by Heliocodex.</span></figcaption>
+  </figure>
+</section>

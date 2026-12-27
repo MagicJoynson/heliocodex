@@ -1,0 +1,42 @@
+---
+// The first thing on "Planets round other stars": twenty days of one real star's light, and the dips where its planet crossed.
+// Data: NASA's Kepler mission, from the MAST archive (CC0), built by scripts/data/build-kepler6.py.
+import CSS from './first-thing.css?inline';
+import LIGHT from '../../data/kepler6.json';
+const W = 800, H = 260, TOP = 1.002, BOTTOM = 0.987;
+const x = (d: number) => (d / LIGHT.days) * W;
+const y = (f: number) => ((TOP - f) / (TOP - BOTTOM)) * H;
+const dots = LIGHT.points.map(([d, f]) => `M${x(d).toFixed(1)} ${y(f).toFixed(1)}h0`).join('');
+---
+<section class="first-thing" data-dips={JSON.stringify(LIGHT.dips)} data-days={LIGHT.days} aria-labelledby="ft-dips">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-dips">Find the planet in the light</h2>
+  <p>This is twenty days of light from the star Kepler-6, measured every half hour. Each time a planet passes in front, the star dims a little. Find a dip.</p>
+  <svg class="ft-star-view" viewBox="0 0 400 190" role="img" aria-label="A drawing of the star Kepler-6 with its planet, a dark disc a tenth as wide, crossing in front of it.">
+    <defs><radialGradient id="ft-starlight"><stop offset="0" stop-color="#fffaf0" /><stop offset=".75" stop-color="#ffd98f" /><stop offset="1" stop-color="#f0a54a" /></radialGradient></defs>
+    <circle cx="200" cy="95" r="90" fill="url(#ft-starlight)" />
+    <circle data-planet cx="200" cy="117" r="9" fill="#0b0b0b" />
+  </svg>
+  <figure class="ft-map ft-full">
+    <div class="ft-chart">
+      <span class="ft-y" style={`top:${(y(1) / H) * 100}%`} aria-hidden="true">100%</span>
+      <span class="ft-y" style={`top:${(y(0.99) / H) * 100}%`} aria-hidden="true">99%</span>
+      <div class="ft-plot">
+        <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" role="img" aria-label={`The star’s brightness over ${LIGHT.days} days. It stays level but for ${LIGHT.dips.length} short dips of about 1%, one every 3.2 days.`}>
+          <path class="ft-grid" d={`M0 ${y(1).toFixed(1)}H${W}M0 ${y(0.99).toFixed(1)}H${W}`} />
+          <path class="ft-dots" d={dots} />
+        </svg>
+        <span class="ft-marks" data-marks aria-hidden="true"></span>
+        <span class="ft-cursor" data-cursor aria-hidden="true" hidden></span>
+      </div>
+    </div>
+    <p class="ft-days" aria-hidden="true"><span>Day 0</span><span>Day 10</span><span>Day 20</span></p>
+    <div class="ft-controls ft-full" hidden>
+      <label for="ft-day">Move along the days</label>
+      <input id="ft-day" type="range" min="0" max="1000" step="1" value="0" />
+    </div>
+    <figcaption><b data-k="measured">A chart of measurements.</b> The brightness of Kepler-6, with the mission’s own corrections for the telescope. 100% is its usual brightness. <span class="cap-credit">Data: NASA Kepler mission, from the MAST archive, CC0. Chart by Heliocodex.</span></figcaption>
+  </figure>
+  <p class="ft-say" data-say>The dips come every 3.2 days. That is one trip of the planet, Kepler-6 b, round its star.</p>
+  <p class="ft-note">Each dip takes about 1% of the light, so the planet is about a tenth as wide as its star. The picture of the star and planet is drawn: nobody has seen them as more than a point.</p>
+</section>

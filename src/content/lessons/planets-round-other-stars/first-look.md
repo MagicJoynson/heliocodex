@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "MAST, Kepler light curves of Kepler-6 (quarter 2)", url: "https://archive.stsci.edu/missions/kepler/lightcurves/0108/010874614/" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
 questions:
   - kind: recall

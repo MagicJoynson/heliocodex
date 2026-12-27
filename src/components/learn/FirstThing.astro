@@ -1,0 +1,19 @@
+---
+// The one thing to do at the top of a first look that had only a picture to begin with. Each is written so that the
+// words stand without the script, it works from the keyboard, and it stays still for readers who ask for less motion.
+import LightWait from './LightWait.astro';
+import CraterShadow from './CraterShadow.astro';
+import EuropaTide from './EuropaTide.astro';
+import StarDips from './StarDips.astro';
+import RockView from './RockView.astro';
+interface Props { id: string }
+const { id } = Astro.props;
+---
+{id === 'measuring-distance' && <LightWait />}
+{id === 'back-to-the-moon-and-on-to-mars' && <CraterShadow />}
+{id === 'ocean-moons' && <EuropaTide />}
+{id === 'planets-round-other-stars' && <StarDips />}
+{id === 'rubble-and-ice' && <RockView />}
+<script>
+  import '../../lib/learn/first-things';
+</script>

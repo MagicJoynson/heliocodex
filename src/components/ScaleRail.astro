@@ -80,5 +80,14 @@ const cls = (p: { row: number; flip: boolean }) => [p.row < 3 ? 'up' : 'down', p
     .scale-say { font-size: 1.1rem; }
   }
   @media (max-width: 22.5em) { .scale-me span { font-size: min(.8125rem, 4.2vw); } }
+  /* text made much larger on a small phone: there is no room for names along the rule, so they are listed under it, each from the left */
+  @media (max-width: 19.9em) {
+    .scale .scale-rule { display: flex; flex-direction: column; gap: .7rem; height: auto; }
+    .scale .scale-rule .scale-line { position: relative; order: -1; top: 0; flex: none; margin: .5rem 0; }
+    .scale .scale-rule :is(.scale-me, ol li) { position: static; width: auto; height: auto; transform: none; text-align: left; align-items: flex-start; border: 0; border-left: 2px solid rgba(236,231,220,.55); }
+    .scale .scale-rule .scale-me { border-left-color: var(--accent, #ffb347); }
+    .scale .scale-rule ol { display: flex; flex-direction: column; gap: .7rem; }
+    .scale .scale-rule :is(.scale-me span, ol span, ol small) { width: auto; padding: 0 0 0 .5rem; overflow-wrap: break-word; }
+  }
   @media print { .scale::details-content { content-visibility: visible; block-size: auto; } .scale-go, .scale > .scale-say::after { display: none; } .scale-line, .scale-line i { border: 0 solid #777; border-width: 1px 0 0 1px; } }
 </style>
