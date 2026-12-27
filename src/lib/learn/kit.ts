@@ -152,7 +152,7 @@ export function photoScene(o: PhotoOptions): Scene {
       ctx.fillStyle = 'rgb(11,11,12)';
       ctx.fillRect(0, 0, l, h); ctx.fillRect(r, 0, w - r, h); ctx.fillRect(0, 0, w, top); ctx.fillRect(0, bot, w, h - bot);
       fade(l, 0, l + soft, 0, l - 1, 0, soft + 1, h); fade(r, 0, r - soft, 0, r - soft, 0, soft + 1, h);
-      if (!o.hero) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
+      if (!o.hero || o.most) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
       const k = ease((t - 2) / 1.5);
       if (k > 0 && o.pointers) {
         ctx.globalAlpha = k;

@@ -43,7 +43,7 @@ export const lens: Scene = {
     const a = -0.5, lx = cx + Math.cos(a) * reach, ly = cy + Math.sin(a) * reach;
     // both figures from one moment, to a tenth of a second; the ring stands that far out from the Sun's surface
     const tenth = Math.round(age * 10) / 10;
-    const gone = `${nf(Math.round((tenth * LIGHT_KM_S) / 100000) * 100000)} km gone. Earth: 8 min 19 s`;
+    const gone = `${nf(Math.round((tenth * LIGHT_KM_S) / 10000) * 10000)} km gone. Earth: 8 min 19 s`;
     if (w < 520) {                                                // on a phone the two lines sit together at the foot, not on the moving light
       label(ctx, `Light, ${tenth.toFixed(1)} s after leaving`, 16, 26, { colour: ACCENT });
       label(ctx, gone, 16, 46);
