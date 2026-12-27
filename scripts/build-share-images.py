@@ -34,24 +34,7 @@ def credit_ok(caption):
 
 pages = {}   # path -> (source, alt, caption)
 
-# lessons: the first good photograph, as the page itself shows it (see cover() in src/lib/learn/map.ts)
-for d in sorted(glob.glob('src/content/lessons/*')):
-    lid = os.path.basename(d)
-    found = False
-    for f in sorted(glob.glob(d + '/*.md')):
-        s = open(f, encoding='utf-8').read()
-        for m in re.finditer(r'<figure[^>]*>([\s\S]*?)</figure>', s):
-            body = m.group(1)
-            src = re.search(r'src="(/img/learn/(?!charts/)[^"]+\.(?:jpg|png|webp))"', body)
-            if not src or tones.get(src.group(1), 1) < 0.08:
-                continue
-            alt = re.search(r'alt="([^"]*)"', body)
-            cap = re.search(r'<figcaption>([\s\S]*?)</figcaption>', body)
-            pages['/learn/' + lid] = (src.group(1), html.unescape(alt.group(1)) if alt else '', cap.group(1) if cap else '')
-            found = True
-            break
-        if found:
-            break
+# lessons are made by scripts/build-link-pictures.mjs (src/data/lesson-link-cards.ts)
 
 # the planet pages have their own layout: pick the picture each one leads with by hand
 PLANETS = {
@@ -108,7 +91,7 @@ os.makedirs(OUT, exist_ok=True)
 only = sys.argv[1:]
 manifest, left = json.load(open('src/data/share-images.json', encoding='utf-8')), []
 if not only:
-    for path in [p for p in manifest if p.startswith('/learn/') or p in PLANETS]:
+    for path in [p for p in manifest if p in PLANETS]:
         os.remove('public' + manifest.pop(path)['src'])
 for path in sorted(only or pages):
     src, alt, cap = pages[path]

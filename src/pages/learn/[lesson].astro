@@ -1,4 +1,5 @@
 ---
+import { LINK_WORDS } from '../../data/link-cards';
 import { eagerFirst } from '../../lib/learn/first-picture';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { LESSON_SCALE } from '../../data/scale-subjects';
@@ -72,7 +73,7 @@ const worldName = worldPage ? (worldPage === 'sun' ? 'the Sun' : worldPage === '
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
-<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
+<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={LINK_WORDS[`/learn/${lesson.id}`] ?? lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
   <div class="read-progress" aria-hidden="true"></div>
   <header class:list={['opener', { 'no-pic': !pic }]}>

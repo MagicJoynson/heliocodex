@@ -1,4 +1,6 @@
 // Prints what each link picture is made from, as JSON. Used by scripts/build-link-pictures.mjs.
+import { readdirSync, readFileSync } from 'node:fs';
+import { LESSON_CREDITS, LESSON_PICTURES } from '../src/data/lesson-link-cards';
 import { OPEN_PHOTOS, OWN_OPENINGS, SCOPE_OPENINGS, CRAFT_OPENINGS, STAR_OPENINGS, CLOSER_OPENINGS, type OpenPhoto } from '../src/data/open-photos';
 import { deepOpening } from '../src/data/deep-openings';
 import { DEEP_SKY } from '../src/data/deep-sky';
@@ -11,7 +13,17 @@ type Card = { path: string; src?: string; width?: number; height?: number; kindS
 const of = (path: string, id: string, p: OpenPhoto): Card => ({
   path, src: `/img/open/${id}.webp`, width: p.width, height: p.height, kindSays: p.kindSays, credit: p.credit, alt: p.alt, at: p.at, whole: !!p.shift || !!p.ball, sky: !!(p.sky || p.over), changed: p.changed, middle: p.middle,
 });
+// a lesson's picture, with the kind and credit its own caption gives
+const words = readdirSync('src/content/lessons', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('.md')).sort().map((f) => readFileSync(`src/content/lessons/${f}`, 'utf8')).join('\n');
+const figures = words.match(/<figure[^>]*>[\s\S]*?<\/figure>/g) ?? [];
+const lesson = ([id, [src, whole]]: [string, [string, boolean?]]): Card => {
+  const fig = figures.find((f) => f.includes(`src="${src}"`)) ?? '';
+  const kindSays = fig.match(/<b data-k="\w+">(.*?)<\/b>/)?.[1];
+  const credit = LESSON_CREDITS[src] ?? fig.match(/Credit: ([\s\S]*?)\.?(?:<\/span>|<\/figcaption>)/)?.[1].replace(/<[^>]+>/g, '').replace(/\.$/, '');
+  return { path: `/learn/${id}`, src, whole, kindSays, credit, alt: fig.match(/alt="([^"]*)"/)?.[1] };
+};
 const cards: Card[] = [
+  ...Object.entries(LESSON_PICTURES).map(lesson),
   ...[...Object.keys(WORLD_PAGES), '2012-vp113', 'leleakuhonua'].map((id): Card => {
     const own = OWN_OPENINGS[id], p = OPEN_PHOTOS[id], path = `/worlds/${id}`;
     return own ? of(path, own.id, own.photo) : p ? of(path, id, p) : { path, drawn: true };
