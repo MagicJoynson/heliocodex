@@ -1,7 +1,7 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
-  - { label: "OpenStax Astronomy 2e: the spectra of stars", url: "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" }
+  - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "ESA, Gaia's Hertzsprung-Russell diagram", url: "https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_Hertzsprung-Russell_diagram" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
@@ -30,7 +30,7 @@ questions:
 ---
 **Colour is temperature.** Anything hot and dense glows, and the hotter it is the bluer its light. So the colour of a star gives the temperature of its surface, with no need to go there. Temperatures here are in kelvin: the same size of degree as Celsius, counted from absolute zero.
 
-Astronomers sort stars into seven main classes by the pattern of dark lines in their light, which turns out to be an order of temperature.&#8288;<a class="src" href="https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" aria-label="Source: OpenStax Astronomy 2e: the spectra of stars"></a>
+Astronomers sort stars into seven main classes by the pattern of dark lines in their light, which turns out to be an order of temperature.&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar spectral types"></a>
 
 | Class | Colour | Surface temperature | An example |
 |---|---|---|---|

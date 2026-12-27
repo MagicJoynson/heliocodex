@@ -1,9 +1,10 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Kirsch and others, The Pulsar in the Crab Nebula (arXiv)", url: "https://arxiv.org/pdf/1511.05211" }
   - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
-  - { label: "OpenStax Astronomy 2e, The Spectra of Stars", url: "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" }
+  - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
+  - { label: "National Women's History Museum, Annie Jump Cannon", url: "https://www.womenshistory.org/stories/biographies/annie-jump-cannon" }
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
   - { label: "Choudhuri, How the Saha Ionization Equation Was Discovered (arXiv)", url: "https://arxiv.org/pdf/1810.10898" }
   - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }

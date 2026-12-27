@@ -1,14 +1,13 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
-  - { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
-  - { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
+  - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
+  - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
+  - { label: "McGuire, 2021 census of interstellar and circumstellar molecules (arXiv:2109.13848)", url: "https://arxiv.org/abs/2109.13848" }
   - { label: "ESO, How to become a star: the dark cloud Barnard 68 (2001)", url: "https://www.eso.org/public/news/eso0102/" }
   - { label: "Hartmann, Investigations on the spectrum and orbit of delta Orionis, Astrophysical Journal 19, 268 (1904; scan in Internet Archive)", url: "https://archive.org/details/sim_astrophysical-journal_1904-05_19_4" }
   - { label: "Harvard CfA, A 1,000-light-year-wide bubble surrounds Earth (Local Bubble, 2022)", url: "https://www.cfa.harvard.edu/news/1000-light-year-wide-bubble-surrounding-earth-source-all-nearby-young-stars" }
   - { label: "Zucker et al., The Local Bubble's origin in star formation and supernovae (Nature 2022, arXiv)", url: "https://arxiv.org/abs/2201.05124" }
-  - { label: "OpenStax Astronomy 2e, 20.3 Cosmic dust", url: "https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust" }
-  - { label: "OpenStax Astronomy 2e, 25.4 The centre of the galaxy", url: "https://openstax.org/books/astronomy-2e/pages/25-4-the-center-of-the-galaxy" }
   - { label: "Schödel and others, Peering through the veil: near-infrared photometry and extinction for the Galactic nuclear star cluster (2010)", url: "https://arxiv.org/abs/0912.1273" }
   - { label: "Trumpler, Absorption of light in the galactic system (Publications of the Astronomical Society of the Pacific, 1930)", url: "https://astronomia-estelar-unlp.github.io/web/pbworks-export/files/125441288_1930PASP...42..214T.pdf" }
 questions:
@@ -25,7 +24,7 @@ questions:
     a: "No. It comes from cold hydrogen when the electron’s spin flips to the lower-energy direction."
     why: "Cold hydrogen gives out no ordinary light, only this faint radio signal."
 ---
-**How much is there.** Of the material between the stars, about 99 parts in 100 are gas and about 1 is dust. All of it together comes to roughly 15 per cent of the mass of the galaxy's stars, about 10 billion times the mass of the Sun.
+**How much is there.** Of the material between the stars, about 99 parts in 100 are gas and about 1 is dust. All of it together comes to about 10 to 15 per cent of the mass of the galaxy's disc, about 10 billion times the mass of the Sun.
 
 **The gas comes in very different states.**
 
@@ -36,7 +35,7 @@ questions:
 | Glowing gas round hot stars | About 10,000 degrees | Bright nebulae such as the one in Orion |
 | Very hot, very thin gas | A million degrees or more | Bubbles blown by exploding stars |
 
-**How little dust there is.** A cubic kilometre of space holds only a few hundred to a few thousand grains of dust, and each grain is less than a ten-thousandth of a millimetre across. Each has a core of rock or soot with a coat of ice. It blocks the view only because the distances are so long: a line of sight thousands of light years deep passes enough grains to hide what lies behind.
+**How little dust there is.** Dust is about 1 part in 100 of the matter between the stars, or less. The grains are tiny. Their radii start at a few millionths of a millimetre, the small ones far outnumber the large, and even the largest are only about a thousandth of a millimetre. They are made of rocky or carbon-rich material, and in cold clouds they pick up a coat of ice. It blocks the view only because the distances are so long: a line of sight thousands of light years deep passes enough grains to hide what lies behind.
 
 **Why dust reddens.** The grains are about the size of the waves of visible light, and they scatter blue light more than red. A star seen through dust looks both fainter and redder than it is. Infrared waves are longer than the grains are wide and mostly pass by. That is why infrared telescopes can see into dark clouds and through to the centre of the galaxy.
 
@@ -44,7 +43,7 @@ questions:
 
 **The 21 centimetre signal.** A hydrogen atom is one proton with one electron. Each behaves like a tiny magnet, and the two can point the same way or opposite ways. Opposite has slightly less energy. When an atom drops from one to the other it gives out a radio wave 21 centimetres long. A Dutch student, Hendrik van de Hulst, worked out in 1944 that this should happen, and it was first picked up in 1951. Radio waves pass through dust, so this one signal lets astronomers map the gas right across the Milky Way.
 
-**Molecules.** In the coldest clouds, atoms join into molecules. Hundreds of different kinds have been found in space by the radio waves they give out, the largest of them built of 60 or 70 carbon atoms.
+**Molecules.** In the coldest clouds, atoms join into molecules. Hundreds of different kinds have been found in space, most of them by their radio waves. The largest, built of 60 or 70 carbon atoms, were found by their infrared light.
 
 <figure class="photo">
   <img src="/img/learn/charts/how-empty-space-is.svg" alt="A chart of four bars: air in a room, 50 million million million atoms in a cubic centimetre; a thick cloud between the stars, 1,000 or more; space between the stars on average, about 1; space round the Sun, about 0.1." width="800" height="506" loading="lazy" />

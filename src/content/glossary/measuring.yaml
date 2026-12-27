@@ -198,9 +198,9 @@ terms:
     more: "Five magnitudes is a factor of exactly 100 in brightness. Sirius is −1.44, and the faintest stars the eye can see from a dark place are about 6."
     see: [absolute-magnitude, luminosity]
     checked:
-      on: "24 December 2026"
+      on: "27 December 2026"
       against:
-        - { label: "OpenStax, Astronomy: the brightness of stars", url: "https://openstax.org/books/astronomy-2e/pages/17-1-the-brightness-of-stars" }
+        - { label: "NASA Night Sky Network, Check your sky quality with Orion", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/check-your-sky-quality-with-orion/" }
         - { label: "Heliocodex, Sirius, from the HYG catalogue", url: "https://heliocodex.com/stars/sirius" }
   - id: absolute-magnitude
     term: Absolute magnitude

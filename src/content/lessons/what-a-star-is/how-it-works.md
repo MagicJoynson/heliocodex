@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
@@ -11,11 +11,10 @@ sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NOIRLab, Sharpest image ever of the most massive known star", url: "https://www.noirlab.edu/public/news/noirlab2220/" }
   - { label: "Raghavan and others, Multiplicity of Solar-Type Stars (2010)", url: "https://arxiv.org/abs/1007.0414" }
-  - { label: "OpenStax, Astronomy 2e, The H-R diagram (main-sequence table, red dwarf Ross 614B)", url: "https://openstax.org/books/astronomy-2e/pages/18-4-the-h-r-diagram" }
+  - { label: "von Boetticher and others, A Saturn-size low-mass star at the hydrogen-burning limit (arXiv:1706.08781, 2017)", url: "https://arxiv.org/abs/1706.08781" }
+  - { label: "HyperPhysics (Georgia State University), Stellar lifetimes", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" }
   - { label: "NASA, Watch the Skies: How low can they go? (Perseid meteors burn up about 90 km up)", url: "https://www.nasa.gov/blogs/watch-the-skies/2010/08/12/how-low-can-they-go/" }
   - { label: "Adams and Laughlin, A dying universe (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
-  - { label: "OpenStax Astronomy, lifetimes of stars", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
-  - { label: "OpenStax Astronomy, mass and light", url: "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" }
   - { label: "Chapman, First light: switching on stars at the dawn of time (2022)", url: "https://arxiv.org/abs/2212.00733" }
   - { label: "National Women's History Museum, Cecilia Payne-Gaposchkin", url: "https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" }
 questions:
@@ -45,8 +44,8 @@ The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 mi
 | Mass (Sun = 1) | What it is like | Light given out (Sun = 1) | Time spent burning hydrogen |
 |---|---|---|---|
 | 0.1 | A red dwarf, cool and faint | About a thousandth | Trillions of years&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9701131" aria-label="Source: Adams and Laughlin, A dying universe (1997)"></a> |
-| 1 | A star like the Sun | 1 | About 10 billion years&#8288;<a class="src" href="https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" aria-label="Source: OpenStax Astronomy, lifetimes of stars"></a> |
-| 10 | A hot blue-white star | Several thousand&#8288;<a class="src" href="https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" aria-label="Source: Our own sum from OpenStax's mass and light rule"></a> | About 30 million years&#8288;<a class="src" href="https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" aria-label="Source: Our own sum between the rows of OpenStax's lifetime table"></a> |
+| 1 | A star like the Sun | 1 | About 10 billion years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
+| 10 | A hot blue-white star | Several thousand&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> | About 30 million years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
 
 <figure class="photo">
   <img src="/img/learn/charts/star-lifetimes.svg" alt="Three bars on a scale where each line is ten times longer. A star of 0.1 Suns has the longest bar, running off the right-hand edge. The Sun's bar is shorter, at 10 billion years, and a star of 10 Suns has the shortest, at 30 million years." width="800" height="352" loading="lazy" />
