@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
@@ -8,6 +8,9 @@ sources:
   - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC, Apollo 15: the dates on the Moon", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C" }
+  - { label: "CERN, the standard model (gravity is the weakest of the four forces)", url: "https://home.cern/science/physics/standard-model" }
+  - { label: "IAU 2006 resolutions (a planet’s own gravity pulls it nearly round)", url: "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx" }
+  - { label: "NASA, the Moon crossing the face of the Earth, seen from DSCOVR a million miles away", url: "https://science.nasa.gov/resource/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth/" }
 questions:
   - kind: recall
     q: "If you go twice as far from the middle of the Earth, what happens to the pull of gravity?"

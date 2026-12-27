@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Science, types of stars: red dwarfs are about three quarters of the Milky Way's stars, each a fraction of the Sun's size and mass", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
