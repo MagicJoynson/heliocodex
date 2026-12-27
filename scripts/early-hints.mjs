@@ -29,9 +29,16 @@ for (const page of readdirSync(dist, { recursive: true }).filter((f) => f.endsWi
     .filter((tag) => !/\s(defer|async|type="module")/.test(tag)).map((tag) => `<link rel="preload" as="script" href="${attr(tag, 'src')}">`);
   // the picture a page marks as its main one
   const main = /<img\b[^>]*\sfetchpriority="high"[^>]*>/.exec(body)?.[0];
-  const picture = main && !/<picture\b(?:(?!<\/picture>)[\s\S])*$/.test(body.slice(0, body.indexOf(main)))
-    ? [`<link rel="preload" as="image" href="${attr(main, 'src')}"${attr(main, 'srcset') ? ` imagesrcset="${attr(main, 'srcset')}" imagesizes="${attr(main, 'sizes') ?? '100vw'}"` : ''} fetchpriority="high">`]
-    : [];
+  // in a <picture> the phone and the wide screen have their own files: each is named under its own media query
+  const inside = main && /<picture\b(?:(?!<\/picture>)[\s\S])*$/.exec(body.slice(0, body.indexOf(main)))?.[0];
+  const sources = inside ? [...inside.matchAll(/<source\b[^>]*>/g)].map((m) => m[0]) : [];
+  const ask = (srcset, sizes, media, href) => `<link rel="preload" as="image"${href ? ` href="${href}"` : ''}${srcset ? ` imagesrcset="${srcset}" imagesizes="${sizes ?? '100vw'}"` : ''}${media ? ` media="${media}"` : ''} fetchpriority="high">`;
+  // only the one shape the site's openings use (one <source>, chosen by width): anything else is left to the page
+  const picture = !main ? []
+    : !inside ? [ask(attr(main, 'srcset'), attr(main, 'sizes'), '', attr(main, 'src'))]
+    : sources.length === 1 && attr(sources[0], 'media') && !attr(sources[0], 'type')
+      ? [ask(attr(sources[0], 'srcset'), attr(sources[0], 'sizes'), attr(sources[0], 'media')), ask(attr(main, 'srcset'), attr(main, 'sizes'), `not all and ${attr(sources[0], 'media')}`, attr(main, 'src'))]
+      : [];
   const named = [...new Set([...moved, ...styles, ...scripts, ...picture])].join('');
   if (!named) continue;
   // the viewport goes ahead with them: read before it, a picture's sizes are worked out for a desktop-wide window and a phone fetches the biggest copy
