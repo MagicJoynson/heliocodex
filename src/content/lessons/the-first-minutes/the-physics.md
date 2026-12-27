@@ -49,6 +49,11 @@ $$
 \frac{n}{p} \simeq \frac{1}{7}
 $$
 
+<figure class="photo">
+  <img src="/img/learn/charts/neutrons-to-protons.svg" alt="The number of neutrons for each proton against falling temperature. A curve drops from nearly 1 at 10 MeV to one sixth at about 0.7 MeV, where it freezes out. A nearly level line then sags to one seventh at 0.1 MeV. A dashed line shows the ratio falling to nothing had the balance held." width="800" height="710" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>The ratio freezes.</b> An MeV, a million electron volts, is used here as a temperature: 1 MeV is 11.6 billion kelvin. The blue curve is our own sum, the formula for the balance. The real freeze-out is gradual, so the sharp corner is a simplification. The review puts it at about 1 MeV and the ratio at about 1/6.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a> Our curve reaches exactly 1/6 at about 0.7 MeV, so the corner is drawn there. The slow fall to about 1/7 is free neutrons decaying. Only its two ends are worked out, and the line between them is straight for simplicity. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
 **Counting the helium.** Once deuterium survives, the rest goes quickly, and nearly every neutron ends up in helium-4. Each helium nucleus takes two neutrons and two protons, so the fraction of all the mass that ends up as helium is
 
 $$
@@ -56,11 +61,6 @@ Y_p = \frac{2\,(n/p)}{1 + n/p}
 $$
 
 With ${n/p = 1/7}$ this is ${\tfrac{2}{7} \div \tfrac{8}{7} = 0.25}$. The measured value is ${Y_p = 0.245 \pm 0.003}$.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a>
-
-<figure class="photo">
-  <img src="/img/learn/charts/counting-the-helium.svg" alt="Sixteen small balls, fourteen gold protons and two blue neutrons, become one helium nucleus of two protons and two neutrons, and twelve single gold protons, which are hydrogen." width="800" height="600" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram.</b> <b>Counting the helium.</b> Take 16 particles with one neutron for every seven protons: 2 neutrons and 14 protons. Each helium nucleus needs two of each, so the two neutrons make one helium and use up two protons. That leaves 12 protons as hydrogen. A neutron and a proton weigh almost the same, so helium has 4 of the 16 shares of the mass: 25 per cent. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-</figure>
 
 The answer hardly depends on how fast the nuclear reactions go. It depends on the mass difference $Q$, the neutron's lifetime and the rate of expansion, which is why the helium fraction is such a clean test.
 

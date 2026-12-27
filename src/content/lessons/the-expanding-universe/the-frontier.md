@@ -4,13 +4,14 @@ sources:
   - { label: "Riess and others 2022, the Hubble constant from Cepheids and supernovae", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Planck Collaboration 2020, cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Riess and others 2024, Webb observations of Cepheids", url: "https://arxiv.org/abs/2401.04773" }
-  - { label: "Freedman and others 2019, the Hubble constant from the tip of the red giant branch", url: "https://arxiv.org/abs/1907.05922" }
-  - { label: "Freedman and others 2024, status report with Hubble and Webb", url: "https://arxiv.org/abs/2408.06153" }
-  - { label: "Wong and others 2020, the Hubble constant from lensed quasars", url: "https://arxiv.org/abs/1907.04869" }
-  - { label: "LIGO and Virgo 2017, a gravitational-wave measurement of the Hubble constant", url: "https://arxiv.org/abs/1710.05835" }
-  - { label: "DESI Collaboration 2024, results from baryon acoustic oscillations", url: "https://arxiv.org/abs/2404.03002" }
+  - { label: "Freedman and others 2025, status report with Hubble and Webb", url: "https://arxiv.org/abs/2408.06153" }
   - { label: "Di Valentino and others 2021, a review of solutions to the Hubble tension", url: "https://arxiv.org/abs/2103.01183" }
   - { label: "Poulin and others 2019, early dark energy", url: "https://arxiv.org/abs/1811.04083" }
+  - { label: "Local Distance Network 2026, a community measurement of the Hubble constant", url: "https://arxiv.org/abs/2510.23823" }
+  - { label: "TDCOSMO 2025, time delays in lensed quasars", url: "https://arxiv.org/abs/2506.03023" }
+  - { label: "Pesce and others 2020, water masers", url: "https://arxiv.org/abs/2001.09213" }
+  - { label: "LIGO, Virgo and KAGRA 2026, the Hubble constant from gravitational waves", url: "https://arxiv.org/abs/2605.27227" }
+  - { label: "DESI Collaboration 2025, second data release", url: "https://arxiv.org/abs/2503.14738" }
 questions:
   - kind: recall
     q: "How big is the gap between the SH0ES value and Planck’s?"
@@ -55,21 +56,24 @@ $$
 
 This is a prediction for today's rate from the state of the universe at 380,000 years. It is only as good as the model that carries it across 13.8 billion years.
 
-**The size of the gap.** The two differ by 5.6 km/s/Mpc, which is 8 per cent of the lower figure, and about five times the combined uncertainty. The SH0ES paper puts it at 5 sigma. Its authors tried about 70 variations of their analysis and found none that closes the gap.&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a>
+**The size of the gap.** The two main results differ by 5.6 km/s/Mpc, which is 8 per cent of the lower figure, and about five times the combined uncertainty. The SH0ES paper puts it at 5 sigma. Its authors tried about 70 variations of their analysis and found none that closes the gap.&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a>
 
-**Other measurements.** Several other methods have been brought in to break the tie.
+**Seven measurements.** Other methods have been brought in to break the tie. The drawing sets seven of them side by side, each with the year of its paper.
 
-| Method | Year | $H_0$ (km/s/Mpc) |
-| --- | --- | --- |
-| Cepheids and supernovae (SH0ES) | 2022 | 73.04 ± 1.04&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a> |
-| Time delays in six lensed quasars (H0LiCOW) | 2020 | 73.3, +1.7 −1.8&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
-| Brightest red giants and supernovae (Freedman and others) | 2019 | 69.8 ± 0.8 ± 1.7&#8288;<a class="src" href="https://arxiv.org/abs/1907.05922" aria-label="Source: Freedman and others 2019, the Hubble constant from the tip of the red giant branch"></a> |
-| Brightest red giants, Hubble and Webb together (Freedman and others) | 2024 | 70.39 ± 1.22 ± 1.33 ± 0.70&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> |
-| One neutron star merger, by gravitational waves | 2017 | 70.0, +12.0 −8.0&#8288;<a class="src" href="https://arxiv.org/abs/1710.05835" aria-label="Source: LIGO and Virgo 2017, a gravitational-wave measurement of the Hubble constant"></a> |
-| Galaxy clustering with the sound horizon (DESI) | 2024 | 68.52 ± 0.62&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> |
-| The oldest light with the standard model (Planck) | 2018 | 67.4 ± 0.5&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a> |
+<figure class="photo">
+  <img src="/img/learn/charts/seven-expansion-rates.svg" alt="Seven measurements of the Hubble constant with error bars. Measured from nearer by: several distance methods, 73.5; red giant stars, 70.4; gravitational lenses, 71.6; water masers, 73.9; gravitational waves, 71.7, with the longest bar. Using early-universe physics: the DESI galaxy map, 68.5; the oldest light, 67.4." width="800" height="840" loading="lazy" />
+  <figcaption><b data-k="diagram">A chart.</b> <b>Seven answers.</b> Each bar is the range that holds 68 per cent of the probability in the authors' own analysis, about one standard deviation. The rows are not all independent. The first takes in red giant and maser data, which also have rows of their own. <span class="cap-credit">Drawn by Heliocodex from the published values.</span></figcaption>
+</figure>
 
-Where more than one uncertainty is given, the first is statistical and the second systematic. The third in the 2024 figure is the scatter among the supernovae. The pattern is not tidy. Methods that lean on the sound horizon give 67 to 69. Cepheids and lensed quasars give 73. The red giant method, which replaces Cepheids with a different kind of star but keeps the supernovae, lands in between, and its authors say their results need no new physics.&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> The gravitational-wave measurement uses no ladder at all, but one event is too few to decide anything.
+- **Several distance methods.** The Local Distance Network joins Cepheids, red giants, other stars, water masers and more into one network, and finds 73.50 ± 0.81.&#8288;<a class="src" href="https://arxiv.org/abs/2510.23823" aria-label="Source: Local Distance Network 2026, a community measurement of the Hubble constant"></a>
+- **Red giant stars.** These replace the Cepheids and keep the supernovae: 70.39, with uncertainties that come to 1.9 when combined by our own sum.&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2025, status report with Hubble and Webb"></a>
+- **Gravitational lenses.** A lensed quasar flickers at different times in its different images, and the delays give a distance: 71.6, +3.9 −3.3.&#8288;<a class="src" href="https://arxiv.org/abs/2506.03023" aria-label="Source: TDCOSMO 2025, time delays in lensed quasars"></a>
+- **Water masers.** Natural microwave beacons circling black holes give distances straight from geometry, with no ladder: 73.9 ± 3.0.&#8288;<a class="src" href="https://arxiv.org/abs/2001.09213" aria-label="Source: Pesce and others 2020, water masers"></a>
+- **Gravitational waves.** The waves from merging objects carry their own distance. From 236 sources the answer is 71.7, +9.4 −7.5.&#8288;<a class="src" href="https://arxiv.org/abs/2605.27227" aria-label="Source: LIGO, Virgo and KAGRA 2026, the Hubble constant from gravitational waves"></a>
+- **The galaxy map.** DESI's spacing of galaxies, with the amount of ordinary matter taken from the helium and deuterium of the first minutes, gives 68.51 ± 0.58.&#8288;<a class="src" href="https://arxiv.org/abs/2503.14738" aria-label="Source: DESI Collaboration 2025, second data release"></a>
+- **The oldest light.** Planck's value is 67.4 ± 0.5.&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a>
+
+The pattern is not tidy. The two that use the physics of the early universe sit between 67 and 69. The five measured from nearer by lie between 70 and 74, and three of them have bars wide enough to reach the lower pair. Which of these differences matters is still argued over.
 
 **Is it a mistake in the Cepheids?** The most often suggested fault was crowding: in a distant galaxy a Cepheid's light is blended with its neighbours', which could make it seem brighter and nearer. The Webb telescope has much sharper sight than Hubble in the infrared. In 2024 the SH0ES team reported Webb measurements of more than 1,000 Cepheids, found no significant difference from Hubble's, and ruled out crowding as the cause at 8.2 sigma.&#8288;<a class="src" href="https://arxiv.org/abs/2401.04773" aria-label="Source: Riess and others 2024, Webb observations of Cepheids"></a>
 
