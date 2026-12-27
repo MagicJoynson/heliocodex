@@ -28,6 +28,7 @@ const WIDE_OUT = 0.24, WIDE_HOLD = 0.44;
 export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, world: World): Journey {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, logarithmicDepthBuffer: true });
   const small = innerWidth < 760;
+  const ruler = document.querySelector<HTMLElement>('.altitude');
   renderer.setPixelRatio(Math.min(devicePixelRatio, small ? 2 : 1.5));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.shadowMap.type = THREE.PCFShadowMap;
@@ -267,6 +268,8 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       camA.updateMatrixWorld();
       let inView = 0;
       const middle = new THREE.Vector3().project(camA).x; // the planet's own place across the screen
+      // names stop short of the altitude ruler, or of the edge of the screen where there is no ruler
+      const rightEdge = ruler?.offsetWidth ? ruler.offsetLeft - 16 : innerWidth - 8;
       const named: [number, number, number][] = []; // where the names stand this frame, so that none is written over another
       for (const { m, mesh, ring, tag } of moons) {
         const a = m.phase + tSim * m.speed;
@@ -288,8 +291,11 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
             // the name stands on the side of its moon away from the planet, unless the edge of the screen would cut it off there
             const x = ((v.x + 1) / 2) * innerWidth, w = tag.offsetWidth;
             const off = 8 + (m.map ? (m.size / (1 + h) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2))) * innerHeight / 2 : 0);
-            const right = x + off + w <= innerWidth - (innerWidth > 760 ? 120 : 8), fits = x - off - w >= 8;
+            const right = x + off + w <= rightEdge, fits = x - off - w >= 8;
             const left = right && (v.x >= middle || !fits) ? x + off : x - off - w;
+            const behind = left + w > rightEdge; // its moon is passing behind the ruler
+            tag.style.visibility = behind ? 'hidden' : '';
+            if (behind) continue;
             let top = ((1 - v.y) / 2) * innerHeight - 16;
             for (let i = 0; i < 4 && named.some(([l, r, t]) => left < r + 6 && left + w > l - 6 && Math.abs(top - t) < 15); i++) top += 15;
             named.push([left, left + w, top]);

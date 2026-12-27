@@ -11,6 +11,8 @@
 .rec-top.no-pic .rec-sheet .rc { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
 .rec-top.no-pic .rec-sheet .rc:nth-child(4n+1) { padding-left: 0; border-left: 0; }
 .rec-top.no-pic .rec-sheet .rc:last-child:nth-child(odd) { grid-column: auto; }
+/* a row of two or three figures fills the page, as the rules above and below it do */
+@media (min-width: 68.8125em) { .rec-top.no-pic .rec-sheet:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } .rec-top.no-pic .rec-sheet:has(> :nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .rec-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(20px, 3.4vw, 48px); align-items: start; padding: clamp(18px, 2.4vw, 28px) 0 clamp(24px, 3vw, 36px); border-top: 1px solid var(--rule); }
 .rec-pic { margin: 0; }
 .rec-pic img { display: block; width: 100%; height: auto; border-radius: 2px; }

@@ -10,7 +10,7 @@ import importlib.util, json, math, re, sys
 from multiprocessing import Pool
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 spec = importlib.util.spec_from_file_location('skies', Path(__file__).with_name('build-star-skies.py'))
 S = importlib.util.module_from_spec(spec); spec.loader.exec_module(S)
@@ -66,9 +66,14 @@ def picture(light):
 
 
 def calm(pic, top=.2):
-    """where the Milky Way is bright it is turned down, so that the names on it can be read"""
+    """where the Milky Way is bright its glow is turned down, so that the names on it can be read; the stars keep their light"""
     small = np.asarray(Image.fromarray((pic * 255).astype(np.uint8)).resize((40, 40), Image.BOX), np.float32) / 255
-    return pic * min(1, top / np.percentile(small.mean(-1), 92))
+    k = min(1, top / np.percentile(small.mean(-1), 92))
+    if k == 1: return pic
+    # the glow is what is left once every point of light is taken out
+    glow = Image.fromarray((np.clip(pic, 0, 1) * 255).astype(np.uint8)).filter(ImageFilter.MinFilter(13)).filter(ImageFilter.MaxFilter(13)).filter(ImageFilter.GaussianBlur(5))
+    glow = np.minimum(np.asarray(glow, np.float32) / 255, pic)
+    return glow * k + (pic - glow)
 
 
 def black_sky(pic):

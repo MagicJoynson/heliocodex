@@ -3,11 +3,11 @@
 .ways h2 { margin: 0 0 1.4rem; font: 300 clamp(1.7rem, 1.3rem + 1.2vw, 2.4rem)/1.15 var(--r-serif); }
 .ways-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.6rem, 3vw, 3rem) clamp(1.6rem, 3.6vw, 4rem); }
 .ways a { color: var(--ink); text-decoration: none; }
-.ways .w-map { display: block; position: relative; aspect-ratio: 1; background: radial-gradient(ellipse at center, #0c0e17 0, #07080d 70%); }
+.ways .w-map { container-type: inline-size; display: block; position: relative; aspect-ratio: 1; background: radial-gradient(ellipse at center, #0c0e17 0, #07080d 70%); }
 .ways .w-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .ways .w-map .fd-lines { fill: none; stroke: rgba(233, 196, 138, .4); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 .ways .w-map .fd-ring { fill: none; stroke: #ffb347; stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-.ways .w-map i { position: absolute; white-space: nowrap; font: 300 min(1rem, 4.6vw)/1.2 var(--r-serif); color: #c9c3b6; text-shadow: 0 0 4px #07080d, 0 0 8px #07080d; }
+.ways .w-map i { position: absolute; white-space: nowrap; font: 300 clamp(13px, 4.67cqw, 1rem)/1.2 var(--r-serif); color: #c9c3b6; text-shadow: 0 0 4px #07080d, 0 0 8px #07080d; }
 .ways .w-map .fd-me { color: #ffb347; font-weight: 400; }
 .ways .w-then { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.4rem; align-items: center; }
 .ways .w-then img { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; object-position: 50% 15%; }

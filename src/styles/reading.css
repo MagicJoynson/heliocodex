@@ -217,6 +217,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
   .reading:not(:has(> :is(.opener, .level))) .row:not(.wide, .with-side, .legal, .log-row, .pairs > *, .wo-words > *, .wo-first > *) > .prose:has(> :nth-child(2)) { max-width: none; columns: 2; column-gap: 4rem; }
 }
 .row > .prose p { orphans: 3; widows: 3; }
+@media screen { .row > .prose p { break-inside: avoid; } } /* Firefox and Safari split a paragraph between the columns without this */
 .row > .prose :is(figure, table, .table-scroll, details, li) { break-inside: avoid; }
 .row > .prose :is(h3, h4) { break-after: avoid; }
 /* text at double size on a phone: long words and names may break, titles step down so that they need not, and side by side becomes one under the other */
