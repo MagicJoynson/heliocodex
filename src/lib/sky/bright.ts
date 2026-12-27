@@ -11,7 +11,7 @@ const slug = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g,
 
 /** `stars` is the sky map's own list, five numbers a star; `called` gives a star's name and, where it has one, its page. */
 export function brightest(m: Moment, at: Date, stars: Float32Array, placed: number, called: (i: number) => [string, string?] | null, most = 8): Bright[] {
-  const out: Bright[] = [], moon = moonSky(m);
+  const out: Bright[] = [], moon = moonSky(m), dirs = new Map<Bright, [number, number, number]>();
   if (moon.altDeg >= UP) out.push({ name: 'Moon', kind: 'the Moon', alt: moon.altDeg, az: moon.azDeg, mag: -13, href: '/worlds/moon' });
   for (const id of NAKED) {
     const p = toSky(planetFromEarth(id, m.T).dir, m), { mag } = planetLook(id, at);
@@ -28,7 +28,10 @@ export function brightest(m: Moment, at: Date, stars: Float32Array, placed: numb
     const s = toSky(fromEngine(x, y, z), m);
     if (s.altDeg < UP) continue;
     const [name, page] = who;
-    out.push({ name, kind: 'star', alt: s.altDeg, az: s.azDeg, mag, href: i < placed ? `/stars/${page || slug(name)}` : null });
+    const star: Bright = { name, kind: 'star', alt: s.altDeg, az: s.azDeg, mag, href: i < placed ? `/stars/${page || slug(name)}` : null }, d = Math.hypot(x, y, z);
+    out.push(star); dirs.set(star, [x / d, y / d, z / d]);
   }
-  return out.sort((a, b) => a.mag - b.mag).filter((b, i, all) => all.findIndex((o) => o.name === b.name) === i).slice(0, most);
+  // two stars closer than the eye can part (0.75 arcminutes) are one light to it: only the brighter is listed
+  const beside = (a: Bright, b: Bright) => { const p = dirs.get(a), q = dirs.get(b); return !!p && !!q && p[0] * q[0] + p[1] * q[1] + p[2] * q[2] > Math.cos((0.75 / 60) * (Math.PI / 180)); };
+  return out.sort((a, b) => a.mag - b.mag).filter((b, i, all) => all.findIndex((o) => o.name === b.name) === i && !all.slice(0, i).some((o) => beside(o, b))).slice(0, most);
 }

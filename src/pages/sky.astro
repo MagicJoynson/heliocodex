@@ -154,6 +154,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
 </Base>
 
 <script>
+  import { fades } from '../data/star-variables';
   import { draw, load, wayOf, heightOf, PLANET_NAMES, wholeSky, type Mark, type SkyData, type View, type Room } from '../lib/sky/chart';
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
@@ -379,6 +380,8 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
       const far = Number(k.ly!.toPrecision(2));
       lines.push(k.ly! < 200 ? `It is ${nf(k.ly!, k.ly! < 100 ? 1 : 0)} light years away. The light reaching you now left it in about ${year}.` : `It is about ${nf(far)} light years away. The light reaching you now left it about ${nf(far)} years ago.`);
       lines.push(k.suns! >= 1.5 ? `It gives out about ${nf(Number(k.suns!.toPrecision(2)))} times as much visible light as the Sun.` : k.suns! > 0.67 ? 'It gives out about as much visible light as the Sun.' : `It gives out about ${nf(k.suns! * 100)} per cent of the Sun's visible light.`);
+      // a star that fades out of sight for part of its cycle: the reader may look for it and find nothing
+      if (called && fades(Array.isArray(known) && known[1] ? known[1] : slug(called))) lines.push('Its brightness changes, so it may be too faint to see by eye tonight.');
     } else if (k.kind === 'planet') {
       lines.push(`It is ${nf(k.au! * 149.5978707, k.au! < 1 ? 1 : 0)} million km from the Earth at this moment, and its light takes ${nf(k.au! * 8.3168, k.au! < 3 ? 1 : 0)} minutes to arrive.`);
       if (k.id === 'uranus' || k.id === 'neptune') lines.push('It is too faint to see without binoculars or a telescope.');
