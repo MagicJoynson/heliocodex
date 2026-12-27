@@ -149,9 +149,8 @@ const BROWSE: [string, string, string, string][] = [
 </style>
 <script>
   import { loadIndex, rank, extras, byThisName, asked, slips } from '../lib/search';
-  import { herePlace } from '../lib/sky/remember';
   import { ownImage } from '../lib/page-picture';
-  import { tint } from '../lib/sky/star';
+  import { tint } from '../lib/sky/tint';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const ol = document.querySelector('.search-results')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -173,6 +172,7 @@ const BROWSE: [string, string, string, string][] = [
     const said = own.innerHTML.split(/(?:Credit|Image):\s*/);
     return said.length > 1 ? said.pop()!.replace(/<\/?span[^>]*>/g, '').trim() : '';
   };
+  let squares: Promise<Record<string, string>> | null = null;
   const fill = async (url: string, card: HTMLElement) => {
     const r = await fetch(url).catch(() => null);
     if (!r?.ok) return;
@@ -190,7 +190,7 @@ const BROWSE: [string, string, string, string][] = [
     const HARD = /parsec|arcsecond|seconds? of arc|10²¹|nested pairs/;
     if (figs) figs.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${about && /distance|size/.test(c.getAttribute('data-k') ?? '') ? 'about ' : ''}${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
-    const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
+    const cards = await (squares ??= fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Promise<Record<string, string>>);
     const stars = card.classList.contains('best') && url.startsWith('/stars/in/') ? [...page.querySelectorAll<HTMLAnchorElement>('li > i + a[href^="/stars/"]')].slice(0, 4) : [];
     const under = stars.length ? document.querySelector<HTMLElement>('.onward.belongs') : null;
     if (under) {
@@ -233,7 +233,11 @@ const BROWSE: [string, string, string, string][] = [
       if (!row.querySelector('details')) row.insertAdjacentHTML('beforeend', '<details class="bm-credits"><summary>Credits</summary><ul></ul></details>');
       row.querySelector('details ul')!.insertAdjacentHTML('beforeend', `<li>${esc(card.querySelector('.ow-name')!.textContent!)}: ${by}</li>`);
     }
-    if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
+    if (src) {
+      pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async"${card.classList.contains('best') ? ' fetchpriority="high"' : ''}>`;
+      // the answer's picture comes before anything under it is asked for
+      if (card.classList.contains('best')) await pic.querySelector('img')!.decode().catch(() => {});
+    }
     else if (!url.startsWith('/stars/')) { pic.remove(); card.classList.add('words'); }
     else {
       // a star has no photograph: it is shown as a light of its own colour
@@ -246,7 +250,7 @@ const BROWSE: [string, string, string, string][] = [
   const question = asked(q);
   const answered = question ? import('../lib/sky/answers').then(async (m) => (question.what === 'figure'
     ? m.figureAnswer(question, new Date(), await fetch('/figures.json').then((r) => r.json()))
-    : m.answer(question, new Date(), herePlace()))).catch(() => null) : Promise.resolve(null);
+    : m.answer(question, new Date(), (await import('../lib/sky/remember')).herePlace()))).catch(() => null) : Promise.resolve(null);
   Promise.all([loadIndex(), answered]).catch((e) => { cols.classList.add('ready'); throw e; }).then(([all, a]) => {
     const first_ = a ? `<li class="best words answer"><div><p class="bm-kind">${esc(a.kind)}</p><h2>${esc(a.title)}</h2><p class="bm-line">${esc(a.text)}</p><p class="also">${a.links.map(([href, t]) => `<a href="${esc(href)}">${esc(t)}</a>`).join('')}</p></div></li>` : '';
     queueMicrotask(() => cols.classList.add('ready'));
@@ -331,8 +335,8 @@ const BROWSE: [string, string, string, string][] = [
       cols.classList.add('found');
       cols.classList.toggle('led', lead);
       ol.classList.toggle('alone', lead && !lists);
-      ol.querySelectorAll<HTMLElement>('.best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
-      ol.querySelectorAll<HTMLElement>('.onward:not(.stars)').forEach((r) => { const g = r.classList.contains('belongs') ? belongs[1] : onward; r.querySelectorAll<HTMLElement>('li').forEach((el, i) => fill(g[i][2], el)); });
+      const answers = [...ol.querySelectorAll<HTMLElement>('.best:not(.answer)')].map((el, i) => { if (cards.length > 1) el.classList.add('pairing'); return fill(cards[i][2], el); });
+      Promise.all(answers).finally(() => ol.querySelectorAll<HTMLElement>('.onward:not(.stars)').forEach((r) => { const g = r.classList.contains('belongs') ? belongs[1] : onward; r.querySelectorAll<HTMLElement>('li').forEach((el, i) => fill(g[i][2], el)); }));
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.

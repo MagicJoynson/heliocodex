@@ -11,6 +11,7 @@ import DISTANCES from '../../data/star-distances.json';
 import TEMPERATURES from '../../data/star-temperatures.json';
 import { STAR_STORIES } from '../../data/star-stories';
 import { temperature } from './temperature';
+import { tint } from './tint';
 import { STAR_VARIABLES, rangeSight } from '../../data/star-variables';
 import { STAR_PHOTOS } from '../../data/star-photos';
 import { STAR_OPENINGS } from '../../data/open-photos';
@@ -32,15 +33,8 @@ export function atOf([x, y, z]: [number, number, number]): string {
 }
 export const slugOf = (name: string) => name.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export { temperature };
-
-/** The colour a star of this colour index looks, as red, green, blue. */
-export function tint(bv: number): [number, number, number] {
-  const t = Math.max(-0.3, Math.min(1.8, bv));
-  if (t < 0.3) { const k = (t + 0.3) / 0.6; return [Math.round(185 + 55 * k), Math.round(205 + 35 * k), 255]; }
-  if (t < 0.8) { const k = (t - 0.3) / 0.5; return [255, Math.round(244 - 14 * k), Math.round(236 - 46 * k)]; }
-  const k = t - 0.8; return [255, Math.round(230 - 50 * k), Math.round(190 - 80 * k)];
-}
+// in a file of its own, so that a page's script can take the colour without the whole of this file's data
+export { temperature, tint };
 
 const CLASSES: Record<string, string> = {
   O: 'a blue star, among the hottest there are', B: 'a blue-white star, far hotter than the Sun', A: 'a white star, hotter than the Sun',
