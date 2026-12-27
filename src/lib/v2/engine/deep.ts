@@ -413,6 +413,8 @@ export interface DeepView {
   bare?: boolean;
   /** catalogue stars the page names itself */
   skip?: number[];
+  /** 0 to 1: how far the model of our galaxy has stood aside */
+  noBand?: number;
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
   extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; /** too small to see: a faint ring round its place */ mark?: boolean; /** the world you are at: named before anything else */ here?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
@@ -1471,6 +1473,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       webGain.value *= 1 - 0.96 * small;
       homeGain.value *= 1 - 0.75 * small;
     }
+    // beside a remnant that lies in the plane, the disc seen edge-on looks like a tail coming out of it
+    galGain.value *= 1 - (view.noBand ?? 0);
     dustGain.value = galGain.value * (0.3 + 0.7 * smooth(8000, 3e4, dS));
     for (const x of gated) x.s.visible = x.g.value > 0.002;
 

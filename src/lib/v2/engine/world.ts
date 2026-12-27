@@ -38,7 +38,7 @@ import { ownDistance } from '../phone-line';
 import { AU, add, len, norm, scale, sub, cross, smooth, slerp, dot as vdot, type V3 } from './vec';
 import { canPick } from './pick';
 import type { Context, Engine, Layer, View } from './index';
-import { NEBULAE_3D, nebulaNote } from '../../../data/nebulae-3d';
+import { NEBULAE_3D, nebula, nebulaNote } from '../../../data/nebulae-3d';
 
 /**
  * Phase 1 engine core: one true-scale solar system with a single walkable test world in Mars's
@@ -1962,7 +1962,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     }
     rings = pb ? ringsNow(cam) : [];
     { const now = performance.now(); hush += ((cruising ? 1 : 0) - hush) * (1 - Math.exp(-Math.min(0.1, (now - hushAt) / 1000) / 0.25)); hushAt = now; if (hush < 0.01) hush = 0; }
-    deep.update({ here: !cruising && focusKey.startsWith('galaxy:') ? focusKey.slice(7) : undefined, pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) || hush > 0.5 ? undefined : exo.holds, hush, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
+    deep.update({ noBand: Math.max(0, ...NEBULAE.filter((n) => nebula(n.id)?.inBand).map((n) => 1 - smooth(8 * n.width, 60 * n.width, len(sub(n.at, cam))))), here: !cruising && focusKey.startsWith('galaxy:') ? focusKey.slice(7) : undefined, pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) || hush > 0.5 ? undefined : exo.holds, hush, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
       discs: faces });
     exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam), aside: len(sub(HAZE_AT, cam)) < 30 * PC,
@@ -2503,7 +2503,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // it rests a little high, clear of the first-visit tips
           aside = scale(neb.up, -(camera.aspect < 1 ? 0.02 : 0.06) * neb.spread * P!.dist);
           // on a laptop it stands a little to the right as well, so that the note does not lie on it
-          if (camera.aspect >= 1 && o.canvas.clientWidth < 1600) aside = add(aside, scale(right, -0.06 * neb.spread * camera.aspect * P!.dist));
+          // (the screen's right once the view has turned to hold the photograph upright)
+          if (camera.aspect >= 1 && o.canvas.clientWidth < 1600) aside = add(aside, scale(norm(cross(scale(endDir, -1), neb.up)), -0.06 * neb.spread * camera.aspect * P!.dist));
           loadNebula(neb);
         }
         if (corner && ga?.long) {

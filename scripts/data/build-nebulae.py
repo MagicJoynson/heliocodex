@@ -117,10 +117,12 @@ for name, src, side, edge, oval, keep in NEBULAE:
         inner, outer = 1 / np.hypot(cos / x0, sin / y0), 1 / np.hypot(cos / x1, sin / y1)
         square *= (1 - smooth((r - inner) / np.maximum(outer - inner, 1e-9)))[..., None]
     if name == 'dumbbell':
-        # its sky is so thick with stars that a round fade reads as a ball of them: here the fade follows the glow of the
-        # nebula itself (what is left once small points are set aside), so the sky round it goes dark
-        glow = Image.fromarray(square.round().astype(np.uint8)).convert('L').filter(ImageFilter.MinFilter(11)).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(14))
-        square *= smooth((np.asarray(glow, np.float32) - 12) / 40)[..., None]
+        # its middle is close to white in the photograph, though the detail is there: the bright parts are brought down.
+        # Its sky is so thick with stars that a round fade reads as a ball of them, so here the fade follows the glow of
+        # the nebula itself (what is left once small points are set aside), gently, and the sky round it goes dark
+        glow = Image.fromarray(square.round().astype(np.uint8)).convert('L').filter(ImageFilter.MinFilter(11)).filter(ImageFilter.MaxFilter(11)).filter(ImageFilter.GaussianBlur(30))
+        mask = smooth((np.asarray(glow, np.float32) - 4) / 70)
+        square = 255 * (square / 255) ** 1.65 * 0.92 * np.sqrt(mask)[..., None]
     out = f'public/textures/nebula-{name}.webp'
     Image.fromarray(square.round().astype(np.uint8)).save(out, quality=84 if name in ('ring', 'crab') else 82, method=6)
     print(out, os.path.getsize(out))
