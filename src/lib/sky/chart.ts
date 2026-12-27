@@ -21,7 +21,7 @@ export interface SkyData {
 }
 export interface Shown { /** the time as a year and a part of one, and the stars whose distance is known to a year: the year its light set off is then written after the name of each of them */ light?: { now: number; sure: Set<number> }; /** only these planets are marked */ planets?: readonly string[]; figures: boolean; names: boolean; path: boolean; /** the largest the Moon may be drawn, in pixels from its middle, where a planet stands close beside it */ moonMost?: number; /** false leaves the constellations' own names off a small chart */ groups?: boolean; /** galaxies, nebulae and clusters to mark: Messier number (or 0), and where each is */ objects?: { id: string; m: number; name: string; ra: number; dec: number }[] }
 /** Which way the eye is turned: bearing (north 0°, east 90°), height above the horizon, and how many degrees fit across the shorter side of the picture. */
-export interface View { azDeg: number; altDeg: number; fovDeg: number }
+export interface View { azDeg: number; altDeg: number; fovDeg: number; /** looking low: how far the horizon is lifted from the foot, as a part of the picture's height, to leave ground under a low thing */ lift?: number }
 export interface Mark {
   kind: 'star' | 'planet' | 'moon' | 'sun' | 'dso';
   id: string;
@@ -91,7 +91,7 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
   const S = short / 2 / (2 * Math.tan((view.fovDeg / 4) * RAD));
   // looking low, the horizon is set near the foot of the picture, so the sky fills it; looking high, the view centres itself
   const high = Math.max(0, Math.min(1, (view.altDeg - 30) / 40)), k0 = high * high * (3 - 2 * high);
-  const cy = room.eye?.at ?? (room.foot - 26 - 2 * S * Math.tan(alt0 / 2)) * (1 - k0) + ((room.foot + (room.top ?? 0)) / 2 + 6) * k0;
+  const cy = room.eye?.at ?? (room.foot - 26 - (view.lift ?? 0) * room.foot - 2 * S * Math.tan(alt0 / 2)) * (1 - k0) + ((room.foot + (room.top ?? 0)) / 2 + 6) * k0;
   const put = (e: number, n: number, up: number, least = -0.72): [number, number] | null => {
     const d = e * f[0] + n * f[1] + up * f[2];
     if (d < least) return null;

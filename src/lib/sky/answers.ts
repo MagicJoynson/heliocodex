@@ -52,7 +52,7 @@ export function answer(a: Asked, now: Date, here: Here): Answer | null {
   const place = `${here.guessed ? ` ${here.name} is a guess from your device’s clock.` : ''}`;
   const change: [string, string] = ['/sky#where', 'Change place'];
   if (a.what === 'bright') return { kind: 'In the sky', title: 'The brightest things up now', text: `The sky map lists them in order, the Moon, planets and stars, each with its direction and height from ${here.from}.${place}`, links: [['/sky#brightest', 'See the list and the sky map'], change] };
-  if (a.what === 'station') return { kind: 'The space station', title: 'We can’t show where the space station is', text: 'Its orbit changes often, and we hold no current one, so we cannot work out when it passes over you.', links: [['/sky', 'What we can show in tonight’s sky']] };
+  if (a.what === 'station') return { kind: 'The space station', title: 'We can’t show where the space station is', text: 'Its orbit changes often, and we hold no current one, so we cannot work out when it passes over you. To the eye it is like an aeroplane or a very bright star crossing the sky in a few minutes, with a steady light and no flashing.', links: [['https://www.nasa.gov/spot-the-station/', 'NASA’s Spot the Station'], ['/sky', 'What we can show in tonight’s sky']] };
   if (a.what === 'planet') {
     const l = planetLine(a.id, now, here, (d) => clockIn(d, here.zone)), name = a.id[0].toUpperCase() + a.id.slice(1);
     return { kind: `${name} tonight`, title: l.long.replace(/^Tonight from [^:]+: /, '').replace(/^./, (c) => c.toUpperCase()).replace(/\.$/, ''), text: `${here.guessed ? place : `From ${here.from}.`} ${l.needs}`.trim(), links: [[l.href, 'Show it on the sky map'], [`/${a.id}`, name], change] };

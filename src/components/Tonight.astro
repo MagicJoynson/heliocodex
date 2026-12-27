@@ -115,7 +115,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const box = root?.querySelector('[data-tn-pic]');
     // what is up as the dark begins (or now) is drawn first; the next thing worth going out for is said under it
     const clock = (d: Date) => clockIn(d, p.zone), g = glance(new Date(), p.lat, p.lon, clock);
-    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000);
+    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000 && (x.atStart || upFrom(g, new Date(), clock) !== 'now'));
     if ((!first?.look && !up) || !box) throw new Error('nothing to draw');
     let drawing: SVGSVGElement;
     if (up) {
@@ -132,7 +132,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     text('tn-cap', `Facing ${drawing.dataset.facing}.`);
     // the sky map opens facing what has just been drawn, at the same moment. The place is the one both pages already hold, so none is put in the address.
     const moment_ = up ? (upFrom(g, new Date(), clock) === 'now' ? null : up.from!) : first!.look!.from;
-    const map = `/sky#az=${drawing.dataset.az}&alt=${Math.max(20, Math.min(70, Number(drawing.dataset.alt)))}${moment_ ? `&t=${moment_.toISOString().slice(0, 16)}Z` : ''}`;
+    const map = `/sky#az=${drawing.dataset.az}&alt=${Math.max(4, Math.min(70, Number(drawing.dataset.alt)))}${moment_ ? `&t=${moment_.toISOString().slice(0, 16)}Z` : ''}`;
     for (const a of root!.querySelectorAll<HTMLAnchorElement>(up ? '[data-tn-map], [data-tn-view]' : '[data-tn-map]')) a.href = map;
     box.replaceChildren(drawing);
     const line = root!.querySelector<HTMLElement>('[data-tn-next]');

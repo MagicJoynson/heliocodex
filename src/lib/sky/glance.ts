@@ -17,7 +17,7 @@ export const ten = (d: Date) => new Date(Math.round(d.getTime() / (10 * MIN)) * 
 /** One rule for every page: a planet counts as up once it is at least this many degrees above the horizon. */
 export const UP = 10;
 
-export interface GlancePlanet { id: Naked; name: string; mag: number; text: string; from: Date | null; to: Date | null; /** where it stands at `from` */ where: string }
+export interface GlancePlanet { id: Naked; name: string; mag: number; text: string; from: Date | null; to: Date | null; /** where it stands at `from` */ where: string; /** it is up as the night begins */ atStart: boolean }
 export interface Glance {
   /** The Sun gets far enough down for a dark sky tonight. */
   dark: boolean;
@@ -36,21 +36,24 @@ export interface Glance {
 }
 
 /** When a planet is well up in one night, and the words for it. Home, Sky this week, the planet pages and search all take it from here. */
-export function upIn(id: string, from: Date, night: { evening: Date; morning: Date }, lat: number, lon: number, clock: (d: Date) => string): { text: string; from: Date; to: Date; where: string } | null {
+export function upIn(id: string, from: Date, night: { evening: Date; morning: Date }, lat: number, lon: number, clock: (d: Date) => string): { atStart: boolean; text: string; from: Date; to: Date; where: string } | null {
   const alt = (d: Date) => { const m = moment(d, lat, lon); return toSky(planetFromEarth(id, m.T).dir, m).altDeg; };
   let first: Date | null = null, last: Date | null = null;
   // looked at on the clock's ten minutes, so that two pages opened a moment apart give the same times
   const begin = night.evening.getTime(), end = night.morning.getTime();
   for (let t = Math.ceil(begin / (10 * MIN)) * 10 * MIN; t <= end; t += 10 * MIN) { if (alt(new Date(t)) >= UP) { first ??= new Date(t); last = new Date(t); } }
   if (!first || !last) return null;
-  const wholeNight = first.getTime() - begin < 20 * MIN && end - last.getTime() < 20 * MIN;
   const now = begin === from.getTime();
+  // whether it is up as the night begins: asked about this very moment, a thing that rises a few minutes from now is not yet up
+  const atStart = !now || alt(night.evening) >= UP;
+  const early = atStart && first.getTime() - begin < 20 * MIN;
+  const wholeNight = early && end - last.getTime() < 20 * MIN;
   const text = wholeNight ? (now ? 'up for the rest of the night' : 'up all night')
-    : first.getTime() - begin < 20 * MIN ? `in the evening sky, well up until about ${clock(last)}`
+    : early ? `in the evening sky, well up until about ${clock(last)}`
     : end - last.getTime() < 20 * MIN ? `well up from about ${clock(first)} until dawn`
     : `well up from about ${clock(first)} to ${clock(last)}`;
   const m = moment(first, lat, lon), there = toSky(planetFromEarth(id, m.T).dir, m);
-  return { text, from: first, to: last, where: `${heightOf(there.altDeg)} in the ${wayOf(there.azDeg)}` };
+  return { text, atStart, from: first, to: last, where: `${heightOf(there.altDeg)} in the ${wayOf(there.azDeg)}` };
 }
 
 export function glance(from: Date, lat: number, lon: number, clock: (d: Date) => string): Glance {
@@ -113,8 +116,8 @@ export const upFrom = (g: Glance, now: Date, clock: (d: Date) => string) => (g.e
 /** The large line and the line under it on the home page. */
 export function planetsHead(g: Glance, now: Date, clock: (d: Date) => string): { head: string; sub: string } {
   // those up as the dark begins are named large; the line under it is the sky map's own, word for word
-  const first = g.planets.filter((p) => soon(g, p)).map((p) => p.name);
   const when = upFrom(g, now, clock);
+  const first = g.planets.filter((p) => soon(g, p) && (when !== 'now' || p.atStart)).map((p) => p.name);
   // (one already above the horizon when dark comes is "in view" from then: "up from" is kept for one that rises later)
   const head = first.length ? `${names(first)} ${first.length > 1 ? 'are' : 'is'} ${when === 'now' ? 'up now' : `in view ${when}`}` : g.planets.length ? 'The planets come up later tonight' : g.night ? 'No bright planet tonight' : 'It does not get dark tonight';
   return { head, sub: planetsLine(g) };
