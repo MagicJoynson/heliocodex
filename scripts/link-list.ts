@@ -1,6 +1,6 @@
 // Prints what each link picture is made from, as JSON. Used by scripts/build-link-pictures.mjs.
 import { readdirSync, readFileSync } from 'node:fs';
-import { LESSON_CREDITS, LESSON_CROPS, LESSON_PICTURES } from '../src/data/lesson-link-cards';
+import { LESSON_CREDITS, LESSON_CROPS, LESSON_PICTURES, LESSON_SHOWS } from '../src/data/lesson-link-cards';
 import { OPEN_PHOTOS, OWN_OPENINGS, SCOPE_OPENINGS, CRAFT_OPENINGS, STAR_OPENINGS, CLOSER_OPENINGS, type OpenPhoto } from '../src/data/open-photos';
 import { deepOpening } from '../src/data/deep-openings';
 import { DEEP_SKY } from '../src/data/deep-sky';
@@ -27,7 +27,7 @@ const lesson = ([id, [src]]: [string, [string]]): Card => {
   const fig = figures.find((f) => f.includes(`src="${src}"`) && /<b data-k=/.test(f)), from = fig ? undefined : opening(id);
   const kindSays = fig?.match(/<b data-k="\w+">(.*?)<\/b>/)?.[1] ?? from?.kind;
   const credit = LESSON_CREDITS[src] ?? fig?.match(/Credit: ([\s\S]*?)\.?(?:<\/span>|<\/figcaption>)/)?.[1].replace(/<[^>]+>/g, '').replace(/\.$/, '') ?? from?.credit;
-  return { path: `/learn/${id}`, src, kindSays, credit, alt: fig?.match(/alt="([^"]*)"/)?.[1] ?? from?.alt, ...LESSON_CROPS[id] };
+  return { path: `/learn/${id}`, src, kindSays: LESSON_SHOWS[id] ? `${LESSON_SHOWS[id]}. ${kindSays}` : kindSays, credit, alt: fig?.match(/alt="([^"]*)"/)?.[1] ?? from?.alt, ...LESSON_CROPS[id] };
 };
 const cards: Card[] = [
   ...Object.entries(LESSON_PICTURES).map(lesson),
