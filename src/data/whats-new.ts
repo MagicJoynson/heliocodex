@@ -1,6 +1,13 @@
-/** The short dated list on the home page. Newest first. Add a line when something a visitor can use goes live; keep the wording plain and true. */
+/** The short dated list on the About page, which shows the newest six. Newest first. Add a line when something a visitor can use goes live; keep the wording plain and true. */
 export interface News { date: string; text: string; href: string }
 export const WHATS_NEW: News[] = [
+  { date: '2026-12-27', text: 'Type the year you were born and find a star whose light set off that year.', href: '/stars' },
+  { date: '2026-12-27', text: 'Halley’s Comet in the 3D view, as it was in 1986: a dark, lumpy heart and a long tail.', href: '/explore?go=halley' },
+  { date: '2026-12-26', text: 'Five places worth seeing in the 3D view, and a button that picks somewhere for you.', href: '/explore' },
+  { date: '2026-12-26', text: 'Space in ten lessons: one trip, from the ground to the edge of what can be seen.', href: '/learn/packs/start-here' },
+  { date: '2026-12-26', text: 'Galaxies, nebulae and clusters say when and where to look for them tonight.', href: '/deep-sky/messier' },
+  { date: '2026-12-26', text: 'Follow Cassini’s last orbits of Saturn in 3D, down to its dive into the planet.', href: '/explore?go=craft:cassini' },
+  { date: '2026-12-26', text: 'All 88 constellations have a map, and the things worth finding inside each.', href: '/stars#constellations' },
   { date: '2026-12-14', text: 'The Stars page opens on a live map of tonight’s sky.', href: '/stars' },
   { date: '2026-12-14', text: 'Worlds shows each planet as a large round picture, in order from the Sun.', href: '/worlds' },
   { date: '2026-12-14', text: 'Deep sky is laid out as a mosaic, with the Messier objects in a compact list.', href: '/deep-sky' },

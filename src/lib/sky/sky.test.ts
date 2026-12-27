@@ -236,11 +236,13 @@ test('Glance: the three pages take their planet words from here', () => {
 // every named star's link-preview card says the same distance as its page: the card's alt text is written beside the
 // drawn card by scripts/build-star-share-images.py from the same formatter the page uses, so a stale alt means a stale card
 test('star share cards give the same distance as the star pages', () => {
-  const manifest = JSON.parse(readFileSync('src/data/share-images.json', 'utf8')) as Record<string, { src: string; alt: string }>;
+  const manifest = JSON.parse(readFileSync('src/data/share-images.json', 'utf8')) as Record<string, { src: string; alt: string; kind?: string }>;
   const bad: string[] = [];
   for (const s of properStars()) {
     const m = manifest['/stars/' + s.slug], want = `${fmtLy(s.distPc * LY_PER_PC)} light years away`;
     if (!m) bad.push(`${s.slug}: no card`);
+    // a star that opens on a picture has that picture on its link, which gives no distance (scripts/check-link-cards.mjs reads those)
+    else if (m.kind) { if (/light years away/.test(m.alt)) bad.push(`${s.slug}: a picture with a distance on it`); }
     else if (!m.alt.endsWith(', ' + want)) bad.push(`${s.slug}: card says "${m.alt.replace(/^.*, (?=[\d.,]+ light)/, '')}", page says "${want}"`);
   }
   if (bad.length) throw new Error(`${bad.length} cards differ, rerun python3 -I scripts/build-star-share-images.py and keep the changed ones:\n      ${bad.slice(0, 12).join('\n      ')}`);

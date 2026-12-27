@@ -1,6 +1,5 @@
 /* The reading pages: lessons, glossary, facts. Same family as the Sources ledger:
    Spectral for prose, Plex Mono for labels and figures, hairline rules, a hanging left margin. */
-@import '@fontsource/spectral/300-italic.css';
 
 /* one set of colours and faces for every page that is read: Base.astro loads this sheet everywhere but the nine planet pages */
 .reading, .lesson, .ledger, .sky {
@@ -114,9 +113,9 @@ body:has(.reading) { background: #0b0b0c; }
 
 body:has(.reading-head.with-pic) { overflow-x: clip; }
 /* an index page's opening: the words on the left, a real picture behind them on the right, fading into the page */
-.reading-head.with-pic { position: relative; max-width: none; min-height: clamp(14rem, 21vw, 19rem); display: grid; align-content: end; isolation: isolate; }
+.reading-head.with-pic { --out: calc(-1 * max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter))); position: relative; max-width: none; min-height: clamp(14rem, 21vw, 19rem); display: grid; align-content: end; isolation: isolate; }
 .reading-head.with-pic > * { max-width: 38rem; }
-.reading-head.with-pic::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--top-pad)); right: calc(-1 * max(var(--gutter), (100vw - var(--page)) / 2 + var(--gutter))); bottom: -1rem; width: min(62vw, 56rem);
+.reading-head.with-pic::before { content: ''; position: absolute; z-index: -1; top: calc(-1 * var(--top-pad)); right: var(--out); bottom: -1rem; width: min(62vw, 56rem);
   background: var(--pic) center / cover no-repeat;
   /* faded on the left and along the foot, so the picture has no hard edge anywhere: the two fades are multiplied together */
   -webkit-mask-image: linear-gradient(to left, #000 35%, transparent), linear-gradient(to top, transparent, #000 35%); -webkit-mask-composite: source-in;
@@ -124,7 +123,7 @@ body:has(.reading-head.with-pic) { overflow-x: clip; }
   opacity: .85; }
 @media (max-width: 47.5em) {
   .reading-head.with-pic { min-height: 0; padding-top: 9rem; }
-  .reading-head.with-pic::before { width: auto; left: calc(-1 * var(--gutter)); bottom: 45%; -webkit-mask-image: linear-gradient(to top, transparent, #000 60%); mask-image: linear-gradient(to top, transparent, #000 60%); opacity: .7; }
+  .reading-head.with-pic::before { width: auto; left: var(--out); bottom: auto; height: calc(var(--top-pad) + 14rem); -webkit-mask-image: linear-gradient(to top, transparent, #000 60%); mask-image: linear-gradient(to top, transparent, #000 60%); opacity: .7; }
 }
 
 /* drawn charts, put into the page at build time (src/lib/charts.mjs) so they are set in the site's own type */

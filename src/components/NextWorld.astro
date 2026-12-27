@@ -1,0 +1,24 @@
+---
+// The end of a world's page: one wide picture of one other world, and the reason to go there next (src/data/next-world.ts). Its styles are at the end of open-photo.css.
+import { NEXT_WORLD, NEXT_LOOK } from '../data/next-world';
+import { OPEN_PHOTOS, OWN_OPENINGS } from '../data/open-photos';
+import { body } from '../data/bodies/index';
+/** `reason`: say here where the reason can be checked. A planet's page has no list of sources of its own for it to join */
+interface Props { world: string; reason?: boolean }
+const n = NEXT_WORLD[Astro.props.world];
+const { photo = n.id, side = 'left', down = .1, sky } = NEXT_LOOK[n.id] ?? {};
+const p = photo === n.id ? OPEN_PHOTOS[n.id] : OWN_OPENINGS[n.id].photo;
+const name = body(n.id)!.name;
+---
+<section class="nw" data-side={side} data-sky={sky} style={`--down:${down};--shape:${(p.width / p.height).toFixed(3)}`}>
+  <div class="nw-words">
+    <h2><a href={`/worlds/${n.id}`}>{name}</a></h2>
+    <p>{n.why}</p>
+    <span class="nw-go" aria-hidden="true">Go to {name}</span>
+  </div>
+  <picture>
+    <source media="(max-width: 760px)" srcset={`/img/open/${photo}-tall.webp`} width={p.tallWidth} height={p.tallHeight} />
+    <img src={`/img/open/${photo}.webp`} alt={p.alt} width={p.width} height={p.height} loading="lazy" decoding="async" />
+  </picture>
+  <p class="nw-from"><b data-k={p.kind}>{p.kindSays}</b> Credit: <a href={p.source} rel="noopener">{p.credit}</a>{p.changed && `, ${p.changed}`}.{Astro.props.reason && <> The reason: <a href={n.from.url} rel="noopener">{n.from.label}</a>{n.and && <>; <a href={n.and.url} rel="noopener">{n.and.label}</a></>}.</>}</p>
+</section>

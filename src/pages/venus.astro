@@ -3,7 +3,6 @@ import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/bodoni-moda/400.css';
 import '@fontsource/bodoni-moda/400-italic.css';
@@ -37,7 +36,6 @@ const rows: [string, string][] = [
       <ObjectBar world="venus" name="Venus" />
       <p class="lead">Nearly the same size as Earth, and the hottest planet there is. Almost everything we know about the ground comes from machines that lasted a couple of hours.</p>
       <Byline />
-      <WorldGlance world="venus" />
     </div>
   </section>
 
@@ -89,7 +87,6 @@ const rows: [string, string][] = [
       <h2>More numbers</h2>
       <dl class="numbers">{rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="aside">NASA NSSDC Venus Fact Sheet and JPL orbital elements. Magellan image from NASA/JPL.</p>
-      <nav class="onward"><a href="/mercury">← Mercury</a><a href="/earth">Earth →</a></nav>
     </div>
   </section>
 </World>
@@ -107,7 +104,7 @@ const rows: [string, string][] = [
   body .ruler { margin-right: 0; margin-left: 3px; }
   body .ruler::before { right: auto; left: 0; }
   body .ruler i { right: auto; left: -2px; }
-  h1 { font-size: clamp(min(4.4rem, 18vw), 18vw, 13rem); font-weight: 400; font-style: italic; letter-spacing: -.02em; margin-bottom: .1em; }
+  h1 { font-size: clamp(min(4.4rem, 18vw), 18vw, 13rem); font-weight: 400; font-style: italic; letter-spacing: -.02em; margin-bottom: -.3em; }
   h2 { font-size: clamp(2rem, 4.6vw, 3.2rem); font-weight: 400; font-style: italic; letter-spacing: -.01em; }
   .lead { font-size: 1.26em; line-height: 1.5; max-width: 21em; }
   .beat { justify-items: end; }
@@ -116,7 +113,6 @@ const rows: [string, string][] = [
   .plate { margin: 0; max-width: 46rem; margin-left: auto; }
   .plate img { display: block; width: 100%; height: auto; border: 1px solid rgba(251,239,210,.3); box-shadow: 0 18px 60px rgba(10,4,0,.6); }
   .ground .copy p, .ground h2 { text-shadow: 0 1px 2px rgba(20,8,2,.6), 0 2px 28px rgba(20,8,2,.75); }
-  .onward { margin-left: auto; }
   .numbers { margin-left: auto; }
   @media (max-width: 47.5em) { :root { --shade: linear-gradient(180deg, rgba(20,11,4,.2) 0%, rgba(20,11,4,.6) 55%, rgba(20,11,4,.78) 100%); } .copy { margin-left: 0; } .beat { justify-items: start; } }
 </style>

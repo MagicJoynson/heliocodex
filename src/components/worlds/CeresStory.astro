@@ -29,7 +29,7 @@ import GoOn from './GoOn.astro';
 
 <section class="own own-wide">
   <figure>
-    <img src={page.near!.src} alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
+    <img src={page.near!.src} srcset={`${page.near!.src} 1100w, /img/worlds/ceres-occator-wide.webp 1800w`} sizes="min(100vw, 1650px)" alt={page.near!.alt} width={page.near!.width} height={page.near!.height} loading="lazy" />
     <figcaption><Fragment set:html={page.near!.caption} /> <a class="pic-open" href={page.near!.src} data-picture data-w={page.near!.width} data-h={page.near!.height}>See it full screen</a></figcaption>
   </figure>
   <Words c={salt} />

@@ -25,8 +25,8 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   /* the first scene after the sheet starts close under it, not after a screen of empty sky */
   :global(:is(.psheet, .pphoto) + .beat) { min-height: 100svh; padding-top: clamp(40px, 8vh, 90px); align-content: start; }
   .psheet-in { padding: clamp(36px, 6vw, 72px) var(--pad, 24px); }
-  .psheet h2 { font: 300 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0 0 1.2rem; color: var(--ink); text-shadow: none; }
-  .psheet h2::before { display: none !important; }
+  .psheet h2 { font: 300 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--r-serif); letter-spacing: -.01em; margin: 0 0 1.2rem; color: var(--ink); text-shadow: none; font-family: var(--display, var(--r-serif)); display: block; position: static; padding: 0; }
+  .psheet h2::before, .psheet h2::after { display: none !important; }
   .psheet :global(.rec-sheet) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .psheet :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
   .psheet :global(.rec-sheet .rc:nth-child(4n+1)) { padding-left: 0; border-left: 0; }
@@ -36,9 +36,6 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   @media (max-width: 40em) { .psheet-src a { display: block; margin: .2rem 0 0; } }
 
   /* each world sets the sheet in its own face and arrangement; the cells and figures are the same for all */
-  .psheet h2 { font-family: var(--display, var(--r-serif)); display: block; position: static; padding: 0; }
-  .psheet h2::after { display: none !important; }
-  .psheet-src a { color: var(--accent); }
   /* long values (a temperature range, "About 5,500 degrees") wrap inside their cell instead of running into the next */
   .psheet :global(.rec-sheet dd) { font-size: clamp(1.3rem, 1.05rem + .55vw, 1.55rem); overflow-wrap: anywhere; }
   .psheet :global(.rec-sheet dd > span) { display: inline-block; max-width: 100%; font-size: max(13px, .62em); }
@@ -48,10 +45,9 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .psheet :global(.rec-sheet .rc-prov dd) { font-size: var(--fs-cap); line-height: 1.5; }
   .psheet :global(.rec-sheet .rc-prov dl) { text-align: left; }
   /* two columns, set to one side, for the two worlds whose opening copy sits to the right */
-  .psheet[data-world='venus'] :global(.rec-sheet), .psheet[data-world='uranus'] :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-left: auto; }
-  .psheet[data-world='venus'] :global(.rec-sheet .rc), .psheet[data-world='uranus'] :global(.rec-sheet .rc) { padding-left: 1.2rem; border-left: 1px solid var(--rule); }
-  .psheet[data-world='venus'] :global(.rec-sheet .rc:nth-child(odd)), .psheet[data-world='uranus'] :global(.rec-sheet .rc:nth-child(odd)) { padding-left: 0; border-left: 0; }
-  .psheet[data-world='venus'] h2, .psheet[data-world='venus'] .psheet-src, .psheet[data-world='uranus'] h2, .psheet[data-world='uranus'] .psheet-src { text-align: right; }
+  .psheet:is([data-world='venus'], [data-world='uranus']) :global(.rec-sheet) { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 46rem; margin-left: auto; }
+  .psheet:is([data-world='venus'], [data-world='uranus']) :global(.rec-sheet .rc:nth-child(odd)) { padding-left: 0; border-left: 0; }
+  .psheet:is([data-world='venus'], [data-world='uranus']) :is(h2, .psheet-src) { text-align: right; }
   .psheet[data-world='venus'] h2 { font-style: italic; }
   /* Mercury: caps, ruled like an instrument table */
   .psheet[data-world='mercury'] h2 { text-transform: uppercase; font-stretch: 125%; letter-spacing: .04em; font-size: clamp(1.3rem, 2.2vw, 1.8rem); }
@@ -86,13 +82,9 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   /* on a phone the opening screen has just given the distance, the size and the temperature: four others stand here, and a press shows all eight */
   .psheet :global(.sheet-fold) { display: none; }
   @media screen and (max-width: 47.5em) {
-    .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc:is(:nth-child(-n+3), :nth-child(7))) { display: none; }
+    .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc:is(:nth-child(6), :nth-child(7))) { display: none; }
     .psheet:has(:global(.sheet-fold:not([open]))) :global(.rec-sheet > .rc) { grid-column: auto !important; }
     .psheet :global(.sheet-fold) { display: block; margin-top: .4rem; }
-    .psheet :global(.sheet-fold summary) { width: fit-content; margin-inline: auto; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--accent); }
-    .psheet :global(.sheet-fold summary::-webkit-details-marker) { display: none; }
-    .psheet :global(.sheet-fold summary::after) { content: '+'; margin-left: .5rem; }
-    .psheet :global(.sheet-fold[open] summary::after) { content: '\2212'; }
   }
   .together :global(.rec-sheet) { row-gap: 0; }
   .together :global(.rec-sheet .rc) { padding-block: clamp(1.1rem, 2vw, 1.8rem); border-bottom: 1px solid var(--rule); }
@@ -100,10 +92,12 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
   .together :global(.rec-sheet > .rc > dd > span) { font-size: max(1.0625rem, .4em); }
   .together :global(.rec-sheet > .rc > dd > p) { text-wrap: balance; }
   .together :global(.rc-all) { margin-top: .6rem; }
-  .together :global(.rc-all summary) { width: fit-content; margin-inline: auto; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--accent); border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
-  .together :global(.rc-all summary::-webkit-details-marker) { display: none; }
-  .together :global(.rc-all summary::after) { content: '+'; margin-left: .5rem; }
-  .together :global(.rc-all[open] summary::after) { content: '\2212'; }
+  /* the presses that open more: four figures' neighbours on a phone, the table of sources everywhere */
+  .psheet :global(:is(.sheet-fold, .rc-all) summary) { width: fit-content; margin-inline: auto; min-height: 44px; display: flex; align-items: center; cursor: pointer; list-style: none; font: 400 1.0625rem/1.2 var(--r-serif); color: var(--accent); }
+  .psheet :global(:is(.sheet-fold, .rc-all) summary::-webkit-details-marker) { display: none; }
+  .psheet :global(:is(.sheet-fold, .rc-all) summary::after) { content: '+'; margin-left: .5rem; }
+  .psheet :global(:is(.sheet-fold, .rc-all)[open] summary::after) { content: '\2212'; }
+  .together :global(.rc-all summary) { border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
   .together :global(.rc-all summary:focus-visible) { outline: 2px solid var(--accent); outline-offset: 3px; }
   .together :global(.rc-all table) { width: 100%; border-collapse: collapse; margin-top: 1rem; font: 400 1rem/1.45 var(--r-serif); text-align: left; }
   .together :global(.rc-all :is(th, td)) { padding: .7rem 1.4rem .7rem 0; border-bottom: 1px solid var(--rule); vertical-align: top; font-weight: 400; color: var(--ink-soft); }

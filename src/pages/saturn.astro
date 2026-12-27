@@ -6,7 +6,6 @@ import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import RingTilt from '../components/worlds/RingTilt.astro';
 import FallPicture from '../components/FallPicture.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/italiana';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -37,7 +36,6 @@ const rows: [string, string][] = [
       <ObjectBar world="saturn" name="Saturn" />
       <p class="lead">Nine times as wide as Earth and so light for its size that it would float, given a big enough bath. Fall towards it and the rings stop being a picture and become a roof.</p>
       <Byline />
-      <WorldGlance world="saturn" />
     </div>
   </section>
 
@@ -96,10 +94,6 @@ const rows: [string, string][] = [
         {rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <p class="aside">NASA NSSDC Saturn Fact Sheet and JPL orbital elements. Ring edges from the NASA Saturnian Rings Fact Sheet. Cassini orbited Saturn from 2004 until 15 September 2017, when it was steered into the planet. In 2025 the rings were edge-on to Earth and almost vanished in small telescopes.</p>
-      <nav class="onward">
-        <a href="/jupiter">← Jupiter</a>
-        <a href="/uranus">Uranus →</a>
-      </nav>
       <p class="aside">The clouds here are generated. The rings in the sky are worked out from the real ring edges and Saturn’s real shape, for 40° north on a late summer afternoon.</p>
     </div>
   </section>
@@ -119,7 +113,7 @@ const rows: [string, string][] = [
   .copy { max-width: 33rem; }
   /* the opening words stand on the left, so the planet and its rings have the rest of the window */
   .beat[data-p="0"] { justify-items: start; text-align: left; }
-  .beat[data-p="0"] :is(.lead, .wglance) { margin-left: 0 !important; margin-right: 0 !important; }
+  .beat[data-p="0"] .lead { margin-left: 0 !important; margin-right: 0 !important; }
   .beat[data-p="0"] .kicker { text-align: left; }
   .copy p { text-wrap: balance; }
   h1 { font-size: clamp(min(4.6rem, 18.9vw), 12.5vw, 11rem); letter-spacing: .04em; line-height: .95; margin-bottom: .2em; position: relative; }
@@ -130,9 +124,7 @@ const rows: [string, string][] = [
   .plate img { display: block; width: 100%; height: auto; border-radius: 2px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
   main .beat .plate figcaption { margin-inline: auto; text-align: center; width: fit-content; max-width: min(46em, 100%); background: rgba(8, 8, 10, .76); padding: .45rem .85rem; color: var(--ink); font-size: .9375rem; text-shadow: none; }
   .numbers { margin-inline: auto; text-align: left; }
-  .onward { margin-inline: auto; }
   .aside { max-width: 30em; margin-inline: auto !important; }
   .sky .copy p, .sky h2 { text-shadow: 0 1px 2px rgba(20,14,6,.65), 0 2px 26px rgba(20,14,6,.75); }
   @media (max-width: 47.5em) { :root { --shade: linear-gradient(180deg, rgba(10,9,12,.2) 0%, rgba(10,9,12,.55) 55%, rgba(10,9,12,.75) 100%); } }
-  :global(.wglance) { margin-left: auto !important; margin-right: auto !important; }
 </style>

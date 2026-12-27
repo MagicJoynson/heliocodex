@@ -11,7 +11,7 @@ const across = v.wide || (!!v.marks && !v.beside);
 <section class:list={['row', 'wide', 'look', { 'look-across': across, 'look-first': v.wide, 'look-flip': v.flip }]} id={id} style={order && `order:${order}`}>
   <figure>
     <div class="look-pic" style={v.width < 900 && `max-width:${v.width * 1.5}px`}>
-      <img src={v.src} alt={v.alt} width={v.width} height={v.height} loading="lazy" class:list={[v.short && 'look-short']} style={v.short && `object-position:${v.short}`} data-steps={across ? '800 1280' : '800'} sizes={across ? '(max-width: 760px) 180vw, 100vw' : '(max-width: 960px) 100vw, 60vw'} />
+      <img src={v.src} alt={v.alt} width={v.width} height={v.height} loading="lazy" class:list={[v.short && 'look-short']} style={v.short && `object-position:${v.short}`} data-steps={across ? '800 1280 2120' : '800'} sizes={across ? '(max-width: 760px) 180vw, 100vw' : '(max-width: 960px) 100vw, 60vw'} />
       {v.marks?.map(([x, y, t, up]) => <span class:list={['look-mark', up]} style={`--x:${x};--y:${y}`}>{t}</span>)}
     </div>
     <figcaption><Fragment set:html={v.caption} /> <a class="pic-open" href={v.src} data-picture data-w={v.width} data-h={v.height}>See this {whole ? 'picture' : 'close view'} full screen</a></figcaption>

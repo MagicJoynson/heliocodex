@@ -9,9 +9,8 @@ import Reading from '../../layouts/Reading.astro';
 import { DEEP_SKY } from '../../data/deep-sky';
 import SHAPES from '../../data/messier-wall.json';
 import PLACES from '../../data/deep-sky-places.json';
-import CONTENTS from '../../data/constellation-contents.json';
-const NEEDS = new Map(Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().map((x) => [x.id, x.need]));
-const sky = (id: string) => ({ 'data-id': id, 'data-pos': (PLACES as unknown as Record<string, number[]>)[id].join(','), 'data-need': NEEDS.get(id) ?? 'telescope' });
+import { needOf } from '../../data/what-it-takes';
+const sky = (id: string) => ({ 'data-id': id, 'data-pos': (PLACES as unknown as Record<string, number[]>)[id].join(','), 'data-need': needOf(DEEP_SKY.find((d) => d.id === id)!) });
 const family = (k: string) => (/galaxy/i.test(k) ? 'galaxy' : /cluster$|star cloud/i.test(k) && !/nebula/i.test(k) ? 'cluster' : 'nebula');
 const rows = DEEP_SKY.filter((d) => d.m)
   .map((d) => {
@@ -154,10 +153,10 @@ const absent = Array.from({ length: 110 }, (_, i) => i + 1).filter((n) => !rows.
       const found = new Map(tiles.map((t) => [t.dataset.id!, seen(night, t.dataset.pos!.split(',').map(Number) as Pos)]));
       // under a bright Moon a galaxy that needs binoculars is not an easy thing
       const washed = (t: HTMLElement) => t.dataset.family === 'galaxy' && t.dataset.need === 'binoculars' && night.moon >= 0.4 && found.get(t.dataset.id!)!.moon !== 'no';
-      const easy = (t: HTMLElement) => (t.dataset.need === 'eye' || t.dataset.need === 'binoculars') && !LARGE_FAINT.has(t.dataset.id!) && !washed(t) && found.get(t.dataset.id!)!.best!.alt >= 20;
+      const easy = (t: HTMLElement) => /^(eye|edge|binoculars)$/.test(t.dataset.need!) && !LARGE_FAINT.has(t.dataset.id!) && !washed(t) && found.get(t.dataset.id!)!.best!.alt >= 20;
       // the three a beginner should try first (the Pleiades, the Orion Nebula, Andromeda), then by eye before binoculars, brightest first
       const FIRST = ['messier-45', 'orion-nebula', 'andromeda-galaxy'];
-      const rank = (t: HTMLElement) => { const i = FIRST.indexOf(t.dataset.id!); return i >= 0 ? i : (t.dataset.need === 'eye' ? 100 : 200) + Number(t.dataset.pos!.split(',')[2]); };
+      const rank = (t: HTMLElement) => { const i = FIRST.indexOf(t.dataset.id!); return i >= 0 ? i : ({ eye: 100, edge: 150 }[t.dataset.need!] ?? 200) + Number(t.dataset.pos!.split(',')[2]); };
       const easiest = (a: HTMLElement, b: HTMLElement) => rank(a) - rank(b) || byNumber(a, b);
       const up = tiles.filter((t) => found.get(t.dataset.id!)!.kind === 'up');
       const height = (el: HTMLElement) => found.get(el.dataset.id!)?.best?.alt ?? -90;

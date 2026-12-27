@@ -66,10 +66,13 @@ const QUESTIONS: { id: string; look: string; pic: Shown; sizes: string; seen?: s
   { id: 'the-expanding-universe', look: 'deep', pic: opening('webb-deep-field', SUBJECT_OPENINGS['the-universe'].photo), sizes: '100vw', seen: SUBJECT_OPENINGS['the-universe'].photo.caption },
 ];
 if ([...ten].sort().join() !== QUESTIONS.map((q) => q.id).sort().join()) throw new Error('/learn: the ten questions are not the lessons of Space in ten lessons');
+// a picture that runs to its own edges fills the opening, when a returning reader's page opens on it; the others stand whole on black
+const FILLS = ['stars', 'speck', 'heart', 'deep'];
 const name = (id: string) => byId.get(id)!.data.title;
 ---
 <Reading title="Lessons" path="/learn" description={`${n} astronomy lessons on ${subjects.length} subjects, gathered into routes that start from nothing and go on as far as the equations.`}>
   <script is:inline src="/continue.js" slot="head"></script>
+  <script is:inline src="/learn-open.js" slot="head"></script>
   <header class="q-head">
     <h1>Astronomy lessons</h1>
     <p>Start with a question, or <a href="#routes-h">pick a subject</a>.</p>
@@ -78,7 +81,7 @@ const name = (id: string) => byId.get(id)!.data.title;
   <ul class="qs">
     {QUESTIONS.map((q, i) => (
       <li class={`q q-${q.look}`}>
-        <figure>
+        <figure class={FILLS.includes(q.look) ? 'fills' : undefined}>
           <a href={`/learn/${q.id}`}>
             <span class="q-pic">
               {q.look === 'pair' && <img class="q-mars" src={mars.src} alt="" width={mars.w} height={mars.h} sizes="40px" loading="lazy" decoding="async" />}
@@ -98,6 +101,7 @@ const name = (id: string) => byId.get(id)!.data.title;
       </li>
     ))}
   </ul>
+  <script is:inline src="/learn-open.js"></script>
 
   <p class="q-order">These ten also make a short course. <a href={`/learn/packs/${first.id}`}>{first.name}, in order</a>, takes about {packMinutes(ten)} minutes.</p>
 
@@ -155,7 +159,7 @@ const name = (id: string) => byId.get(id)!.data.title;
   .q h2::after { content: none !important; }
   .q-words { display: block; margin-top: 1rem; }
   .q-name { display: block; font: 400 1.125rem/1.4 var(--r-serif); color: var(--accent); margin-top: .5rem; }
-  .q-min { color: var(--ink-faint); }
+  .q-min { color: var(--ink-faint); white-space: nowrap; }
   .q a:hover h2 { color: var(--accent); }
   .q figcaption { font: 300 .875rem/1.45 var(--r-serif); color: var(--ink-faint); margin: .7rem 0 0; max-width: 46rem; text-wrap: pretty; }
   .q figcaption b { font-weight: 400; } .q figcaption a { display: inline; text-decoration: underline; text-underline-offset: .2em; color: inherit; } .seen { color: var(--ink-soft); }
@@ -165,6 +169,14 @@ const name = (id: string) => byId.get(id)!.data.title;
   .q-ring .q-pic { height: max(25rem, min(100svh - 11rem, 62vw)); overflow: hidden; background: #000; }
   .q-ring img { height: 100%; width: 76%; margin-left: auto; object-fit: cover; }
   .q-ring h2 { font-size: clamp(2.8rem, 1rem + 5vw, 6.4rem); line-height: 1; max-width: 6.5em; }
+  /* a returning reader's opening: another question's picture in the first place (public/learn-open.js), whole on black or to its own edges */
+  :global(html.opens-later) .q-ring figure { visibility: hidden; }
+  .q-ring .came img { object-fit: contain; object-position: 86% 50%; }
+  .q-ring .came:not(:has(.q-mars)) img { object-position: 100% 50%; }
+  .q-ring .came.fills:not(:has(.q-mars)) img { width: 100%; object-fit: cover; object-position: 50% 50%; }
+  .q-ring .came:has(.q-mars) h2 { max-width: 7.5em; }
+  .q-ring .came .q-pic::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to right, rgba(5, 6, 10, .88) 8%, rgba(5, 6, 10, .62) 34%, transparent 62%); }
+  .q-ring .came .q-mars { width: auto !important; height: 3.4%; left: auto; right: 3%; bottom: 30%; }
   .q-speck .q-pic, .q-deep .q-pic { height: clamp(22rem, 44vw, 52rem); max-height: 92svh; }
   .q-speck img, .q-deep img { height: 100%; object-fit: cover; }
   .q-moon h2, .q-speck h2, .q-deep h2 { font-size: clamp(2.1rem, 1rem + 3.2vw, 4.6rem); }
@@ -206,16 +218,18 @@ const name = (id: string) => byId.get(id)!.data.title;
   .choose li a:hover, .routes a:hover { color: var(--accent); }
   .look { font: 300 1.02rem/1.6 var(--r-serif); color: var(--ink-faint); margin: 1.2rem 0 0; }
 
-  @media print {
-    .qs { margin: 1rem 0 0; } .q { margin: 0 0 6mm; } .qs, .q figure > a { display: block !important; } .q-head, .q-words { position: static !important; } .q { break-inside: avoid; } .q figcaption { margin: 0 !important; min-height: 0 !important; }
-    .q figure > a, .q-pic, .q picture { margin: 0 !important; height: auto !important; aspect-ratio: auto !important; } .q-pic img { width: 70mm !important; height: auto !important; margin: 0; mix-blend-mode: normal !important; }
-    .q-pic .q-mars { width: 3mm !important; left: 74mm; } .q .q-words { padding: 2mm 0 0 !important; }
-  }
   @media (max-width: 47.5em) {
     .qs { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 2.4rem 1rem; }
     .q { grid-column: 1 / -1; margin-block: 0 !important; }
-    .q-ring .q-pic { height: calc(100svh - 17.5rem); min-height: max(72vw + 16.4rem, 29rem); } .q-ring img { width: 100%; object-position: 50% 0; object-fit: contain; padding-top: 4.4rem; box-sizing: border-box; }
-    .q-ring h2 { font-size: 3rem; } .q-ring .q-words { padding-bottom: 1rem; background: linear-gradient(to top, #000 55%, transparent); }
+    /* The words and the picture share one cell, so that large text makes it taller rather than running over the page's name. */
+    .q-ring figure > a { display: grid; } .q-ring .q-pic, .q-ring .q-words { grid-area: 1 / 1; }
+    .q-ring .q-pic { height: auto; min-height: max(100svh - 17.5rem, 72vw + 16.4rem, 29rem); } .q-ring .q-words { position: relative; align-self: end; margin-top: 10.4rem; }
+    .q-ring .q-pic img:not(.q-mars) { position: absolute; inset: 0; } .q-ring img { width: 100%; object-position: 50% 0; object-fit: contain; padding-top: 4.4rem; box-sizing: border-box; }
+    .q-ring .came img, .q-ring .came:not(:has(.q-mars)) img { object-position: 50% 0; }
+    .q-ring .came.fills:not(:has(.q-mars)) img { padding-top: 0; }
+    .q-ring .came .q-pic::after { background: linear-gradient(to bottom, rgba(5, 6, 10, .85) 5.5rem, transparent 11rem); }
+    .q-ring .came .q-mars { height: 13px; padding: 0; right: 1.2rem; bottom: 52%; }
+    .q-ring h2 { font-size: min(3rem, 27vw); } .q-ring .q-words { padding-bottom: 1rem; background: linear-gradient(to top, #000 55%, transparent); }
     .q-speck .q-pic, .q-deep .q-pic { height: 78vw; }
     .q-stars .q-pic, .q-heart .q-pic { margin-inline: calc(-1 * var(--gutter)); }
     .q-stars .q-pic { height: 62vw; } .q-stars picture, .q-stars img { display: block; height: 100%; object-fit: cover; }
@@ -224,5 +238,11 @@ const name = (id: string) => byId.get(id)!.data.title;
     .q-sun .q-pic { margin: 0 -30% 0 12%; } .q-heart .q-pic { aspect-ratio: 1; }
     .routes ul { columns: 1; } .r-topics { display: none; }
     .choose ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
+  }
+  @media print {
+    .q-ring .came .q-pic::after { display: none; } .q-ring .q-pic { position: relative; min-height: 0; overflow: visible; background: none; } .q-ring .q-pic img:not(.q-mars) { position: static; margin: 0; padding: 0; } .q-ring .q-words { margin: 0; background: none; } .q-ring .came .q-mars { width: 2.5mm !important; height: auto !important; left: 74mm; right: auto; bottom: 30%; }
+    .qs { margin: 1rem 0 0; } .q { margin: 0 0 6mm; } .qs, .q figure > a { display: block !important; } .q-head, .q-words { position: static !important; } .q { break-inside: avoid; } .q figcaption { margin: 0 !important; min-height: 0 !important; }
+    .q figure > a, .q-pic, .q picture { margin: 0 !important; height: auto !important; aspect-ratio: auto !important; } .q-pic img { width: 70mm !important; height: auto !important; margin: 0; mix-blend-mode: normal !important; }
+    .q-pic .q-mars { width: 3mm !important; left: 74mm; } .q .q-words { padding: 2mm 0 0 !important; }
   }
 </style>

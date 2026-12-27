@@ -6,7 +6,6 @@ import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import PoleDay from '../components/worlds/PoleDay.astro';
 import FallPicture from '../components/FallPicture.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/instrument-serif/400.css';
 import '@fontsource/instrument-serif/400-italic.css';
@@ -39,7 +38,6 @@ const rows: [string, string][] = [
       <ObjectBar world="uranus" name="Uranus" />
       <p class="lead">The planet that goes round the Sun lying on its side. It was the first one ever found with a telescope, and only one spacecraft has been to see it. Keep going and you will sink into the haze at 45° north, where at the moment the Sun never sets.</p>
       <Byline />
-      <WorldGlance world="uranus" />
     </div>
   </section>
 
@@ -63,9 +61,14 @@ const rows: [string, string][] = [
       <h2>Inside the haze</h2>
       <p>The air is mostly hydrogen and helium, with a little methane. Methane soaks up red light, so what comes back out is this pale blue-green. A layer of haze hides most of the cloud below, which is why the planet looks so smooth from outside.</p>
       <p>It is the middle of the night here, and the Sun is up. At 45° north in this season it never sets. It is behind you, 29° above the northern horizon, a hard point of light giving about a 370th of the sunshine we get at home.</p>
-      <p>Ahead, to the south, the five largest moons sit along one curve across the sky, because they all orbit over Uranus’s equator. Even Titania, the biggest, is only a bright dot from here.</p>
     </div>
     <FallPicture id="uranus-haze" />
+  </section>
+
+  <section class="beat clear in-3d" data-p="0.78">
+    <div class="copy">
+      <p>The dots overhead, to the south, are moons. The five largest sit along one curve across the sky, because they all orbit over Uranus’s equator. Even Titania, the biggest, is only a bright dot from here. A narrow screen shows part of the curve.</p>
+    </div>
   </section>
 
   <section class="beat wide haze" data-p="0.86">
@@ -99,10 +102,6 @@ const rows: [string, string][] = [
         {rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <p class="aside">NASA NSSDC Uranus Fact Sheet and JPL orbital elements. Most of the moons are named after characters from Shakespeare and Alexander Pope. In 2022 American planetary scientists picked an orbiter and probe for Uranus as the next big mission they most wanted NASA to fly.</p>
-      <nav class="onward">
-        <a href="/saturn">← Saturn</a>
-        <a href="/neptune">Neptune →</a>
-      </nav>
       <p class="aside">The clouds here are generated. The Sun’s place in the sky is worked out from JPL Horizons for 45° north at local midnight on 9 November 2026. Miranda, Ariel, Umbriel, Titania and Oberon are drawn at their true sizes and distances, placed along their orbits by hand.</p>
     </div>
   </section>
@@ -134,7 +133,6 @@ const rows: [string, string][] = [
   .plate img { display: block; width: 100%; height: auto; border-radius: 50%; }
   .plate figcaption { font-size: 1rem; }
   .haze .copy p, .haze h2 { text-shadow: 0 1px 2px rgba(6,26,30,.6), 0 2px 24px rgba(6,26,30,.7); }
-  .onward { font: italic 400 1.3rem var(--display); }
   @media (min-width: 61.3125em) { .copy { margin-right: 7rem; } .beat.wide { grid-template-columns: minmax(0, 34rem) minmax(0, 30rem); align-items: center; column-gap: 6vw; justify-content: end; } .beat.wide .plate { order: -1; } }
   @media (max-width: 47.5em) { .beat { justify-items: start; } :root { --shade: linear-gradient(180deg, rgba(6,18,22,.2) 0%, rgba(6,18,22,.58) 55%, rgba(6,18,22,.78) 100%); } }
 </style>

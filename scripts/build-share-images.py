@@ -1,4 +1,5 @@
-"""Makes the link-preview picture for pages that open with a photograph.
+"""Makes the link-preview picture for the lessons and the planet pages. Worlds, galaxies, nebulae, clusters, spacecraft, telescopes
+and the stars that open on a picture have theirs from scripts/build-link-pictures.mjs, and this script leaves those alone.
 
 Each preview is the page's own opening picture, cut to 1200 x 630, so the credit for it is already on the page.
 A picture is used only if its credit names a source whose licence allows cropping and resizing (NASA and other US
@@ -7,7 +8,7 @@ public-domain notice), and is passed over if it is on the skip list below. Pages
 keep the site card.
 
 Run from the repository root:  python3 scripts/build-share-images.py
-Name pages after it (/worlds/io /deep-sky/crab-nebula) to make only those and leave every other preview as it is.
+Name pages after it (/mars /learn/tides) to make only those and leave every other preview as it is.
 Writes public/img/share/*.jpg and src/data/share-images.json, and prints what it used and what it left out.
 """
 import glob, html, json, os, re, sys
@@ -52,18 +53,6 @@ for d in sorted(glob.glob('src/content/lessons/*')):
         if found:
             break
 
-# worlds with a written page: the lead picture (the whole world where one is given, else the picture)
-wp = open('src/data/world-pages.ts', encoding='utf-8').read()
-for m in re.finditer(r"^  ([a-z0-9-]+): \{\n", wp, re.M):
-    start = m.end()
-    nxt = re.search(r"^  [a-z0-9-]+: \{\n", wp[start:], re.M)
-    block = wp[start:start + nxt.start()] if nxt else wp[start:]
-    for key in ('globe', 'picture'):
-        pm = re.search(key + r": \{\s*src: '([^']+)'[\s\S]*?alt:\s*'((?:[^'\\]|\\.)*)',\s*caption:\s*'((?:[^'\\]|\\.)*)'", block)
-        if pm:
-            pages['/worlds/' + m.group(1)] = (pm.group(1), pm.group(2).replace("\\'", "'"), pm.group(3).replace("\\'", "'"))
-            break
-
 # the planet pages have their own layout: pick the picture each one leads with by hand
 PLANETS = {
     '/sun': ('/img/sun/giant-sunspot-2014.jpg', 'The Sun as an orange disc with a large cluster of dark sunspots below the middle.', 'Image: NASA/SDO/HMI.'),
@@ -79,18 +68,6 @@ PLANETS = {
 PLANETS['/mars'] = ('/img/bodies/mars.jpg', 'A rust-orange globe with dark markings, a white polar cap and a long canyon across its middle.', 'Credit: NASA/JPL/USGS.')
 PLANETS['/jupiter'] = ('/img/bodies/jupiter.jpg', 'A globe banded in cream, orange and rust, with the round Great Red Spot below the middle.', 'Credit: NASA, ESA, A. Simon (Goddard Space Flight Center) and M. H. Wong (University of California, Berkeley), CC BY 4.0.')
 pages.update(PLANETS)
-
-# pages that open on a photograph across the whole window (src/data/open-photos.ts)
-OPEN, GLOBE = {}, set()  # where the subject sits from top to bottom; whole objects on black, never cut
-for m in re.finditer(r"^  '?([a-z0-9-]+)'?: \{\n([\s\S]*?)^  \},", open('src/data/open-photos.ts', encoding='utf-8').read(), re.M):
-    b = m.group(2)
-    get = lambda k: re.search(k + r": '([^']*)'", b).group(1)
-    path = ('/worlds/' if re.search(r"^  '?" + m.group(1) + r"'?: \{", wp, re.M) else '/deep-sky/') + m.group(1)
-    pages[path] = (f'/img/open/{m.group(1)}.webp', get('alt'), 'Credit: ' + get('credit') + '.')
-    if 'shift:' in b:
-        GLOBE.add(pages[path][0])
-    elif m.group(1) != 'europa':
-        OPEN[pages[path][0]] = float(get('at').split()[1].rstrip('%')) / 100
 
 ROUND = {'/img/bodies/mars.jpg'}
 
@@ -112,10 +89,10 @@ def make(src_path, dest):
     edge = [im.getpixel((x, y)) for x in (0, w - 1) for y in range(0, h, max(1, h // 24))] + [im.getpixel((x, y)) for y in (0, h - 1) for x in range(0, w, max(1, w // 24))]
     mid = tuple(sorted(c[i] for c in edge)[len(edge) // 2] for i in range(3))
     canvas = Image.new('RGB', (W, H), mid if sum(mid) / 3 < 40 else BG)
-    if cover <= 1.35 and (kept >= 0.62 or src_path in OPEN) and src_path not in GLOBE:
+    if cover <= 1.35 and kept >= 0.62:
         nw, nh = round(w * cover), round(h * cover)
         im = im.resize((nw, nh), Image.LANCZOS)
-        x, y = (nw - W) // 2, round((nh - H) * OPEN.get(src_path, 0.5))
+        x, y = (nw - W) // 2, round((nh - H) * 0.5)
         canvas = im.crop((x, y, x + W, y + H))
         mode = 'fill'
     else:
@@ -129,10 +106,10 @@ def make(src_path, dest):
 
 os.makedirs(OUT, exist_ok=True)
 only = sys.argv[1:]
-manifest, left = (json.load(open('src/data/share-images.json', encoding='utf-8')) if only else {}), []
+manifest, left = json.load(open('src/data/share-images.json', encoding='utf-8')), []
 if not only:
-    for f in glob.glob(OUT + '/*.jpg'):
-        os.remove(f)
+    for path in [p for p in manifest if p.startswith('/learn/') or p in PLANETS]:
+        os.remove('public' + manifest.pop(path)['src'])
 for path in sorted(only or pages):
     src, alt, cap = pages[path]
     if not os.path.exists('public' + src):
@@ -148,7 +125,7 @@ for path in sorted(only or pages):
 with open('src/data/share-images.json', 'w', encoding='utf-8') as fh:
     json.dump(manifest, fh, indent=1, ensure_ascii=False)
     fh.write('\n')
-print(len(manifest), 'previews;', sum(1 for v in manifest.values() if v['mode'] == 'fill'), 'filled,', sum(1 for v in manifest.values() if v['mode'] == 'whole'), 'shown whole')
+print(len(manifest), 'previews;', sum(1 for v in manifest.values() if v.get('mode') == 'fill'), 'filled,', sum(1 for v in manifest.values() if v.get('mode') == 'whole'), 'shown whole')
 print('left out:')
 for p, why in left:
     print(' ', p, '-', why)

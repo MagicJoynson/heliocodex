@@ -88,7 +88,7 @@ export function createClouds(p: CloudParams): LowerScene {
   const U = {
     time: { value: 0 }, sunDir: { value: sunDir }, camPos: { value: new THREE.Vector3() },
     flash: { value: 0 }, flashPos: { value: new THREE.Vector2(0, -400) },
-    ioDir: { value: new THREE.Vector3(0.42, 0.21, -0.88).normalize() },
+    ioDir: { value: new THREE.Vector3(0.12, 0.21, -0.88).normalize() },
   };
 
   // ---- sky with Io ---------------------------------------------------------
@@ -265,6 +265,7 @@ export function createClouds(p: CloudParams): LowerScene {
     scene, camera,
     toneMapping: THREE.ACESFilmicToneMapping,
     exposure: 0.85,
+    moons: [U.ioDir.value],
     update(g, dt, t, pointer, reduce) {
       U.time.value = reduce ? 0 : t;
       const z = -g * 420;

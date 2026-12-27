@@ -6,7 +6,6 @@ import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../comp
 import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import Sunset from '../components/worlds/Sunset.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/young-serif';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -37,7 +36,6 @@ const rows: [string, string][] = [
           <ObjectBar world="mars" name="Mars" />
           <p class="lead">Half the width of Earth, cold, dry and very quiet. Keep scrolling and you will fall all the way to the ground.</p>
       <Byline />
-      <WorldGlance world="mars" />
         </div>
       </section>
 
@@ -50,11 +48,11 @@ const rows: [string, string][] = [
           <h2>Two small moons</h2>
           <p>Phobos is about 27 km long and shaped like a potato someone sat on. It goes round Mars in under eight hours, faster than Mars turns, so from the ground it rises in the west and sets in the east, more than twice a day.</p>
           <p>It is also falling inwards, by around two metres a century. In some tens of millions of years it will break apart or hit the surface. Deimos, the other moon, is smaller and much farther out.</p>
-          <p class="aside">Moons drawn larger than life so you can see them. Their orbits are to scale.</p>
+          <p class="aside in-3d">The moons are drawn many times larger than life so you can see them. Their paths are to scale.</p>
         </div>
       </section>
 
-      <section class="beat" data-p="0.4">
+      <section class="beat falls" data-p="0.4">
         <div class="copy">
           <h2>Going down is the hard part</h2>
           <p>Mars has an atmosphere, but only just. It is 95 per cent carbon dioxide, and at the surface the pressure is about 0.6 per cent of Earth’s, so a fast Martian wind pushes on you about as hard as a breeze at home. That is too much air to ignore and far too little to land on parachutes alone, which is why most missions to the surface have failed or nearly did.</p>
@@ -115,10 +113,6 @@ const rows: [string, string][] = [
             {rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
           </dl>
           <p class="aside">NASA NSSDC Mars Fact Sheet and JPL orbital elements. Missions to Mars so far include Viking, Pathfinder, Spirit, Opportunity, Curiosity, Perseverance, Tianwen-1 and Hope.</p>
-          <nav class="onward">
-            <a href="/earth">← Earth</a>
-            <a href="/jupiter">Jupiter →</a>
-          </nav>
           <p class="aside">The ground and sky here are generated, modelled on Curiosity’s view in Gale Crater at dusk: Mount Sharp to the left, low flat-topped buttes in front, the crater rim on the far horizon.</p>
         </div>
       </section>
@@ -131,7 +125,7 @@ const rows: [string, string][] = [
         --shade: linear-gradient(90deg, rgba(14,7,5,.72) 0%, rgba(14,7,5,.4) 38%, rgba(14,7,5,0) 66%);
         --tshadow: 0 1px 14px rgba(10,5,4,.6);
       }
-      h1 { font-size: clamp(min(4.5rem, 18.4vw), 17vw, 12rem); margin-bottom: .12em; letter-spacing: -.01em; }
+      h1 { font-size: clamp(min(4.5rem, 18.4vw), 17vw, 12rem); margin-bottom: -.28em; letter-spacing: -.01em; }
       h2 { font-size: clamp(1.9rem, 4.4vw, 3rem); letter-spacing: -.01em; }
       .lead { font-size: 1.28em; line-height: 1.45; max-width: 22em; }
       .ground .copy p, .ground h2 { text-shadow: 0 1px 2px rgba(20,8,4,.55), 0 2px 24px rgba(20,8,4,.7); }

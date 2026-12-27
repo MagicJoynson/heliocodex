@@ -10,6 +10,7 @@ import ScaleRail from './ScaleRail.astro';
 import { CRAFT_SCALE } from '../data/scale-subjects';
 // The page of one spacecraft or telescope: what it saw across the top, a data sheet, a short account of what it was for,
 // what it found and where it is now, and the pages every statement comes from.
+import { LINK_WORDS } from '../data/link-cards';
 import Reading from '../layouts/Reading.astro';
 import type { Craft } from '../data/spacecraft';
 import { barHtml, chartFor } from '../lib/object-home';
@@ -30,7 +31,7 @@ const lead = opens ? undefined : c.picture;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const lessons = c.more.filter(([, href]) => href.startsWith('/learn/')).map(([, href]) => ({ id: href.slice(7) }));
 const bar = barHtml({ story: '#story', data: '#data', chart: chartFor(c.id), lessons, lessonsAt: '#lessons' }, c.name);
-const desc = c.lead.slice(0, 158);
+const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
 ---
 <Reading title={c.name} path={`${home[1]}/${c.id}`} description={desc}>
   <style is:inline set:html={sooner}></style>

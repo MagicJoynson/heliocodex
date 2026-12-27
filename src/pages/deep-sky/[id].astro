@@ -1,4 +1,5 @@
 ---
+import { LINK_WORDS } from '../../data/link-cards';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { lightYearSize, lightYearsAway } from '../../lib/scale';
 // A galaxy or nebula with a page of its own, in the record layout. The text and figures are written by hand in
@@ -12,10 +13,11 @@ import { recordLd } from '../../lib/site';
 import StarPaths from '../../components/StarPaths.astro';
 import CloserLook from '../../components/CloserLook.astro';
 import OpenPhoto from '../../components/OpenPhoto.astro';
-import { OPEN_PHOTOS } from '../../data/open-photos';
+import { CLOSER_OPENINGS, OPEN_PHOTOS } from '../../data/open-photos';
+import { deepOpening } from '../../data/deep-openings';
 import PLACES from '../../data/deep-sky-places.json';
-import CONTENTS from '../../data/constellation-contents.json';
-import { needWords, type Need, type Pos } from '../../lib/sky/tonight';
+import { needOf } from '../../data/what-it-takes';
+import { needWords, type Pos } from '../../lib/sky/tonight';
 import parts from '../../styles/rec-contents.css?inline';
 import sooner from '../../styles/story-sooner.css?inline';
 import { bylineHtml } from '../../lib/byline';
@@ -39,7 +41,7 @@ const lessons = (await allLessons()).filter((l) => d.lessons.includes(l.id));
 const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
 // tonight's sky: where the object is, and what it takes to see it (both as the constellation pages have them)
 const pos = (PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2) as Pos;
-const need = (Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().find((x) => x.id === d.id)?.need ?? 'telescope') as Need;
+const need = needOf(d);
 const seeing = d.chapters.find((c) => c.title === 'How to see it' || c.title === 'Seeing it');
 // where the page's own words already say what it takes to see it, the line about tonight does not say it again
 const said = !!seeing && /\beye|binocular|telescope/i.test(seeing.paras.join(' '));
@@ -53,19 +55,22 @@ const crumbs: [string, string][] = [['Galaxies and nebulae', '/deep-sky']];
 const kindLine = `${d.m && !d.name.startsWith('Messier') ? `Messier ${d.m}, ${d.kind.charAt(0).toLowerCase()}${d.kind.slice(1)}` : d.kind} in ${d.constellation}`;
 const headHtml = head({ crumbs, name: d.name, kind: kindLine, lead: d.lead });
 const wide = d.photo.width / d.photo.height > 2;
-const opens = OPEN_PHOTOS[d.id]; // the photograph this page opens on, across the whole width
+const [openId, opens] = CLOSER_OPENINGS[d.id] ?? [d.id, OPEN_PHOTOS[d.id] ?? deepOpening(d)]; // the photograph this page opens on, across the whole width
+// a page that opens on its place in the sky says first where to look and what it takes, as the line about tonight does
+const line = ways?.sky.line ?? '', first = opens?.over ? `Where to look: ${/^(In|At|North-east|North-west|South-east|South-west|On|Under|Beside|North|South|East|West|Between|Inside|Just|Along|Halfway|Almost|Down|Straight|Follow|A|One|Six|It) /.test(line) ? line.charAt(0).toLowerCase() + line.slice(1) : line} ${needWords(need, d.id)}` : undefined;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title) })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown' }] : [])];
 const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3;
+const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
 ---
-<Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: d.summary, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={d.summary}>
+<Reading jsonld={recordLd({ path: `/deep-sky/${d.id}`, name: d.name, description: words, kind: d.kind, trail: crumbs })} title={`${d.name}: ${d.kind.toLowerCase()}`} path={`/deep-sky/${d.id}`} description={words}>
   {d.chapters.some((c) => c.map) && <style is:inline set:html={finderCss}></style>}
   <style is:inline set:html={parts + sooner}></style>
   <article class="rec deep-record">
     {opens
-      ? <OpenPhoto id={d.id} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} lead={d.lead} bar={bar} short />
+      ? <OpenPhoto id={openId} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} first={first} lead={d.lead} bar={bar} short />
       : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
     <section class:list={['rec-top short', { 'no-pic': wide || opens }]} id="data">
       {!wide && !opens && (

@@ -14,9 +14,11 @@ export interface LowerScene {
   toneMapping?: THREE.ToneMapping;
   exposure?: number;
   shadows?: boolean;
+  /** which way the moons in this sky stand, seen from the camera */
+  moons?: THREE.Vector3[];
 }
 
-export interface Moon { orbitR: number; size: number; color: number; seed: number; speed: number; phase: number; /** shown beside the moon while the camera is pulled back */ name?: string }
+export interface Moon { orbitR: number; size: number; color: number; seed: number; speed: number; phase: number; /** shown beside the moon while the camera is pulled back */ name?: string; /** a round moon with a map, drawn at its true size against the planet and without its path */ map?: string }
 
 export interface OrbitConfig {
   look: PlanetLook;
@@ -36,7 +38,15 @@ export interface OrbitConfig {
   };
   moons: Moon[];
   /** pull back early in the descent until the orbit of this radius (in planet radii) fits the screen, then fall */
-  wide?: { fit: number };
+  wide?: {
+    fit: number;
+    /** the same for an upright screen, when only part of the orbit has to show */
+    fitTall?: number;
+    /** where the planet stands meanwhile, as a share of the width to the right (or left, below 0) of the middle */
+    aside?: number; asideTall?: number;
+    /** the share of the descent by which the fall begins: later where the words about the moons stay longer */
+    hold?: number;
+  };
 }
 
 export interface World {

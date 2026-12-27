@@ -3,7 +3,7 @@
  * or the middle of a constellation. The same sums as the sky map (place.ts) and the same night as Home, the map and
  * Sky this week (week.ts, nightEdges). Nothing is fetched or stored.
  */
-import { fromEquator2000, moment, moonSky, toSky } from './place';
+import { fromEquator2000, moment, moonSky, toSky, type Vec } from './place';
 import { nightEdges, moonLit } from './week';
 import { wayOf } from './words';
 
@@ -13,7 +13,8 @@ const UP = 10;
 
 /** Right ascension and declination in degrees, for the year 2000. */
 export type Pos = [number, number];
-export type Need = 'eye' | 'binoculars' | 'telescope' | 'radio';
+/** 'edge': at the limit of sight. 'nasa': a telescope by our rule, but NASA says binoculars show it. The rule is in src/data/what-it-takes.ts. */
+export type Need = 'eye' | 'edge' | 'binoculars' | 'nasa' | 'telescope' | 'radio';
 
 /** Large and spread thin: the magnitude makes these sound much easier than they are. */
 export const LARGE_FAINT = new Set(['triangulum-galaxy', 'southern-pinwheel', 'messier-74', 'helix-nebula']);
@@ -47,8 +48,11 @@ export interface Seen {
   moon: 'no' | 'yes' | 'rises' | 'sets'; moonAt?: Date;
 }
 
-export function seen(n: Night, pos: Pos): Seen {
-  const dir = fromEquator2000(...pos), top = 90 - Math.abs(n.lat - pos[1]), always = n.lat >= 0 ? pos[1] > 90 - n.lat : pos[1] < -90 - n.lat;
+export const seen = (n: Night, pos: Pos): Seen => seenAt(n, fromEquator2000(...pos), pos[1]);
+
+/** The same for a direction in the frame `toSky` takes, with its declination in degrees. */
+export function seenAt(n: Night, dir: Vec, dec: number): Seen {
+  const top = 90 - Math.abs(n.lat - dec), always = n.lat >= 0 ? dec > 90 - n.lat : dec < -90 - n.lat;
   const none = (kind: Seen['kind']): Seen => ({ kind, always, moon: 'no' });
   if (top < 0) return none('never');
   if (top < UP) return none('horizon');
@@ -74,6 +78,17 @@ export function seen(n: Night, pos: Pos): Seen {
   }
   return { kind: 'up', always, first, best, last, moon, moonAt };
 }
+
+/** The first night in the year ahead, looked at week by week, when it stands well up in a dark sky for an hour or more. */
+export function nextSeen(from: Date, lat: number, lon: number, dir: Vec, dec: number): Date | null {
+  for (let week = 1; week <= 52; week++) {
+    const night = tonightAt(new Date(from.getTime() + week * 7 * 864e5), lat, lon), s = seenAt(night, dir, dec);
+    if (s.kind === 'up' && s.last!.at.getTime() - s.first!.at.getTime() >= 60 * MIN) return s.first!.at;
+  }
+  return null;
+}
+/** "early March" */
+export const partOfMonth = (d: Date): string => `${d.getUTCDate() <= 10 ? 'early' : d.getUTCDate() <= 20 ? 'the middle of' : 'late'} ${d.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}`;
 
 /** "about 3 fists up": a fist held at arm's length covers about 10 degrees. */
 export const fists = (alt: number) => (alt >= 75 ? 'almost overhead' : alt < 15 ? 'about a fist up' : `about ${Math.round(alt / 10)} fists up`);
@@ -108,5 +123,6 @@ export function tonightWords(n: Night, s: Seen, from: string, write: (d: Date) =
 export function needWords(need: Need, id?: string): string {
   if (need === 'radio') return 'Only radio telescopes can see it.';
   if (id && LARGE_FAINT.has(id)) return 'It is large and faint, much harder than its magnitude suggests: it needs a really dark sky and no Moon.';
-  return need === 'eye' ? 'You can see it by eye from a dark place.' : need === 'binoculars' ? 'You need binoculars.' : 'You need a telescope.';
+  return { eye: 'You can see it by eye from a dark place.', edge: 'It is just visible by eye from a very dark place, and easier in binoculars.', binoculars: 'You need binoculars.',
+    nasa: 'A telescope is best, but NASA says binoculars will do.', telescope: 'You need a telescope.' }[need];
 }

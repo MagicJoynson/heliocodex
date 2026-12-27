@@ -69,10 +69,11 @@ def tint(v):
 RGB = tint(bv)
 
 
-def sky(name, size, field, x, y, row, zoom, left, side0=1):
+def draw(size, field, x, y, p, zoom, row=-1):
+    """the stars and the Milky Way round a direction, as light: before it is turned into a picture"""
     W, H = size
     # a stereographic view centred on the star: north up, east left
-    p = eq[row]; e = np.array([-p[1], p[0], 0]); e /= np.linalg.norm(e); n = np.cross(p, e)
+    e = np.array([-p[1], p[0], 0]); e /= np.linalg.norm(e); n = np.cross(p, e)
     scale = W / (4 * math.tan(math.radians(field) / 4))
     X0, Y0 = W * x, H * y
     w = 2 / (1 + np.clip(eq @ p, -.9, 1))
@@ -109,6 +110,13 @@ def sky(name, size, field, x, y, row, zoom, left, side0=1):
         if amp > .8: light = light + .2 * amp / (1 + q / (3.2 * core) ** 2) ** 1.7 * np.clip(1 - q / (R * R), 0, 1)
         if own: light = light + (.95 / (1 + q / (34 * zoom) ** 2) ** 1.05) * np.clip(1 - q / (R * R), 0, 1) ** 2
         img[y0:y1, x0:x1] += (light[..., None] * RGB[i]).astype(np.float32)
+    return img, px, py, front, shown
+
+
+def sky(name, size, field, x, y, row, zoom, left, side0=1):
+    W, H = size
+    X0, Y0 = W * x, H * y
+    img, px, py, front, shown = draw(size, field, x, y, eq[row], zoom, row)
     img = 1 - np.exp(-img * 1.15)
     img = np.clip(img, 0, 1) ** (1 / 1.35)
     rng = np.random.default_rng(1)
@@ -135,7 +143,7 @@ def sky(name, size, field, x, y, row, zoom, left, side0=1):
     letter, tallness = (24, 30) if H > W else (18, 21)
     own = 28 * len(meta['stars'][row][F['proper']])
     names, taken = [], [(X0 - 60 * zoom, X0 + 60 * zoom, Y0 - 45, Y0 + 45), tuple(sorted((X0 + side0 * 60, X0 + side0 * (84 + own)))) + (Y0 - 32, Y0 + 32)]
-    title = lambda a, b: b > .7 * H if H > W else a < .47 * W and b > .62 * H
+    title = lambda a, b: b > .7 * H if H > W else a < .525 * W and b > .62 * H
     known = sorted((m for m in meta['stars'] if m[0] != row and m[F['proper']] and not m[F['proper']].endswith(' B')
                     and mag[m[0]] < (3.1 if m[F['con']] == fig['id'] else 2.3) and front[m[0]]), key=lambda m: mag[m[0]])
     for m in known:

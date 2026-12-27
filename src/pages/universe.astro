@@ -13,19 +13,37 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   { name: 'The Solar System', scale: 'Out to Neptune, 4.5 billion km from the Sun', text: 'The Sun, the eight planets and their moons, with the small worlds between and beyond, each on a page of its own.', src: '/img/home/universe-jupiter.webp', alt: jupiter.alt, credit: `Jupiter, ${plainCredit(jupiter.credit)}`, links: [['Every world, by distance', '/worlds'], ['Catalogue of worlds', '/worlds/catalogue'], ['Fly it in 3D', '/explore?go=solar-system']] },
   { name: 'Stars', scale: 'From the Sun to stars thousands of light years away', text: 'The stars you can see with the eye, and many you cannot, with how far, how bright and how hot each one is.', src: '/img/learn/proxima-centauri-hubble.jpg', alt: 'A single bright star with four thin spikes of light, among a few faint stars.', credit: 'Proxima Centauri, ESA/Hubble and NASA, CC BY 4.0', links: [['Meet a star', '/stars'], ['Compare two stars', '/stars/compare'], ['Fly to the nearest stars', '/explore?go=neighbourhood']] },
   { name: 'Other worlds', scale: 'From 4 light years to hundreds', text: 'Planets round other stars: some photographed, some hot enough to melt rock, some where water could be. Each with its figures and sources.', src: '/img/exoplanets/pds-70-b.jpg', alt: 'An orange ring of dust seen at a slant, with a young planet as a bright point inside it.', credit: 'PDS 70 b, ESO/A. Müller et al., CC BY 4.0', links: [['Choose a world', '/exoplanets']] },
-  { name: 'Galaxies and nebulae', scale: 'From the Milky Way out to other galaxies', text: 'One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where each figure comes from.', src: whirl.photo.src, alt: whirl.photo.alt, credit: `${whirl.name}, ${plainCredit(whirl.photo.caption)}`, links: [['All the galaxies and nebulae', '/deep-sky'], ['Messier catalogue', '/deep-sky/messier'], ['Charts of the galaxies', '/atlas/galaxies']] },
   { name: 'Black holes', scale: 'The nearest known is 1,560 light years away', text: 'Two have had their picture taken: the one at the middle of our own galaxy, and a far heavier one in Messier 87. The lessons say what they are, and what it would be like to fall in.', src: '/img/learn/m87-black-hole-eht.jpg', alt: 'A soft orange ring of light, brighter along its lower edge, round a dark middle.', credit: 'Messier 87’s black hole, Event Horizon Telescope Collaboration, CC BY 4.0', links: [['Ours: Sagittarius A*', '/deep-sky/sagittarius-a-star'], ['Messier 87', '/deep-sky/messier-87'], ['What a black hole is', '/learn/what-a-black-hole-is'], ['Falling in', '/learn/falling-into-a-black-hole']] },
+  { name: 'Galaxies and nebulae', scale: 'From the Milky Way out to other galaxies', text: 'One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where each figure comes from.', src: whirl.photo.src, alt: whirl.photo.alt, credit: `${whirl.name}, ${plainCredit(whirl.photo.caption)}`, links: [['All the galaxies and nebulae', '/deep-sky'], ['Messier catalogue', '/deep-sky/messier'], ['Charts of the galaxies', '/atlas/galaxies']] },
   { name: 'As far as anyone can see', scale: 'Light that set out more than 13 billion years ago', text: 'The farthest galaxies are red smudges, seen as they were when the universe was young. Behind them, in every direction, is the oldest light there is.', src: '/img/learn/hubble-ultra-deep-field.jpg', alt: 'Hundreds of small galaxies of many shapes and colours, scattered over black.', credit: 'The Hubble Ultra Deep Field, NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0', links: [['The oldest light', '/learn/the-oldest-light'], ['How big is the universe?', '/learn/how-big-is-the-universe'], ['Its history so far', '/learn/the-history-of-the-universe']] },
 ];
+const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, '-');
+// one landmark for each part, by how many years its light takes to reach us. The line's scale steps by tens; `up` stands a label over the line where two would touch.
+const stops: { part: string; name?: string; years: number; far: string; what: string; up?: boolean }[] = [
+  { part: 'The Solar System', years: 4.17 / 8766, far: '4 hours', what: 'from Neptune' },
+  { part: 'Stars', years: 4.25, far: '4 years', what: 'from Proxima' },
+  { part: 'Other worlds', years: 40.7, far: '41 years', what: 'from TRAPPIST-1', up: true },
+  { part: 'Black holes', years: 1560, far: '1,560 years', what: 'from Gaia BH1' },
+  { part: 'Galaxies and nebulae', years: 2.5e6, far: '2.5 million years', what: 'from Andromeda' },
+  { part: 'As far as anyone can see', name: 'The oldest light', years: 13.8e9, far: '13.8 billion years', what: 'on its way', up: true },
+];
+const [from, to] = [Math.log10(stops[0].years), Math.log10(stops[5].years)];
+const along = (years: number) => ((Math.log10(years) - from) / (to - from)) * 100;
+const tens = Array.from({ length: Math.floor(to) - Math.ceil(from) + 1 }, (_, i) => along(10 ** (Math.ceil(from) + i)));
 ---
 <Reading title="The Universe" path="/universe" description="Every place on Heliocodex in order of distance: the Solar System, the stars, and the galaxies and nebulae beyond, each with real photographs and measured figures.">
-  <OpenPhoto id="milky-way" photo={SECTION_PHOTOS['milky-way']} name="The universe" kind="The Milky Way, the whole way round the sky" kindHref="/learn/the-milky-way">
-    <p>Everything here is a place, in order of distance. Start with your own neighbourhood, or fly out to the oldest light there is.</p>
+  <OpenPhoto id="milky-way-band" photo={SECTION_PHOTOS['milky-way']} name="The universe" kind="The Milky Way, our own galaxy from inside" kindHref="/learn/the-milky-way">
+    <p>Light is the fastest thing there is, and it needs four hours to reach Neptune. To cross to the next big galaxy it needs two and a half million years.</p>
     <a slot="go" class="u-btn" href="/explore?enter=1">Enter the universe in 3D</a>
+    <nav slot="line" class="op-marks u-line" aria-labelledby="u-line-h">
+      <p id="u-line-h">How long light takes to get here <span>Each mark is ten times the one before</span></p>
+      <div aria-hidden="true">{tens.map((x) => <i style={`left:${x.toFixed(1)}%`} />)}</div>
+      <ol>{stops.map((s) => <li class={s.up ? 'up' : undefined} style={`--x:${along(s.years).toFixed(1)}%`}><a href={`#${slug(s.part)}`}><b>{s.name ?? s.part}</b> <span>{s.far}<em> {s.what}</em></span></a></li>)}</ol>
+    </nav>
   </OpenPhoto>
   <ol class="u-list">
     {parts.map((p) => (
-      <li class="u-part">
+      <li class="u-part" id={slug(p.name)}>
         <img src={p.src} alt={p.alt} class:list={{ whole: p.src.includes('universe-jupiter') }} loading="lazy" decoding="async" />
         <div class="u-t">
           <p class="u-scale">{p.scale}</p>
@@ -51,17 +69,41 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-btn:hover { background: #ffc673; }
   /* very large text on a computer or tablet: the words stand clear above the button */
   @media (min-width: 761px) and (max-width: 47.5em) { :global(.op:has(.op-go) .op-words) { padding-bottom: calc(46px + 3rem); } }
-  .u-list { max-width: none; list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: 3rem; }
-  .u-part { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
-  .u-part:nth-child(even) img { order: 2; }
-  .u-part img { width: 100%; height: clamp(240px, 28vw, 380px); object-fit: cover; display: block; background: #000; }
+  .u-line p { margin: 0; font: 400 1.0625rem/1.3 var(--serif); }
+  .u-line :is(p span, em) { font-style: normal; color: var(--ink-soft); }
+  /* a wide window lays the stops along the foot of the picture, each at its own distance */
+  @media (min-width: 62.5em) {
+    .u-line { grid-area: 1 / 1 / auto / -1; align-self: end; z-index: 3; position: relative; height: 11rem; white-space: nowrap; }
+    .u-line::before { content: ''; position: absolute; inset: 0 calc(50% - 50vw); background: linear-gradient(transparent, rgba(0, 0, 0, .8) 60%); }
+    .u-line p { position: absolute; bottom: 6.9rem; }
+    .u-line span { display: block; }
+    .u-line div { position: absolute; inset: 5rem 0 auto; border-top: 1px solid; }
+    .u-line i { position: absolute; height: .4rem; }
+    .u-line :is(div, i) { border-color: var(--accent); }
+    .u-line :is(i, li) { border-left: 1px solid var(--accent); }
+    :global(.op) .u-line li { position: absolute; left: var(--x); top: 5rem; padding: .9rem .6rem 0; }
+    .u-line li::before { content: ''; position: absolute; left: -.3rem; top: -.27rem; width: .55rem; aspect-ratio: 1; border-radius: 50%; background: var(--accent); }
+    :global(.op) .u-line .up { top: auto; bottom: 6rem; padding: 0 .6rem .9rem; }
+    .u-line .up::before { top: auto; bottom: -.27rem; }
+    /* the last stop reads back from the end of the line */
+    :global(.op) .u-line li:last-child { left: auto; right: 0; border-width: 0; border-right: 1px solid var(--accent); text-align: right; }
+    .u-line li:last-child::before { left: auto; right: -.3rem; }
+    :global(.op:has(.u-line) .op-go) { align-self: start; margin: clamp(1.6rem, 4vw, 3.4rem) 0 0; }
+  }
+  @media (max-width: 78em) { .u-line em { display: none; } }
+  @media (max-width: 62.4375em) { .u-line :is(p span, div) { display: none; } .u-line { grid-column: 1 / -1; margin-top: 1rem; } :global(.op) .u-line ol { display: flex; flex-flow: row wrap; gap: .4rem 2rem; } }
+  @media (max-width: 47.5em) { :global(.op) .u-line ol { display: block; } }
+  .u-list { max-width: none; list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: clamp(2.2rem, 4vw, 3rem); }
+  .u-part { display: grid; gap: .9rem clamp(3rem, 4.8vw, 4.5rem); align-items: center; }
+  .u-part img { width: 100%; height: clamp(168px, 28vw, 440px); object-fit: cover; display: block; background: #000; }
+  @media (min-width: 47.5625em) { .u-part { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); } .u-part:nth-child(even) img { order: 2; } }
   .u-part img.whole { object-fit: contain; }
   .u-scale { font: 400 .9375rem/1.4 var(--mono); letter-spacing: .06em; color: var(--accent); margin: 0 0 .4rem; }
   .u-t h2 { font: 350 clamp(1.7rem, 3vw, 2.4rem)/1.1 'Fraunces Variable', 'Fraunces Fallback', Georgia, serif; margin: 0 0 .6rem; }
   .u-text { font: 400 1.08rem/1.55 var(--serif); color: var(--ink-soft); margin: 0 0 1rem; max-width: 34rem; }
   .u-links { display: flex; flex-wrap: wrap; gap: .2rem 1.4rem; margin: 0; }
-  .u-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1rem/1.2 var(--serif); letter-spacing: 0; text-transform: none; color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
-  .u-links a:hover, .u-links a:focus-visible { border-bottom-color: var(--accent); }
+  .u-links a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1rem/1.2 var(--serif); color: var(--accent); text-decoration: none; }
+  .u-links a:is(:hover, :focus-visible) { text-decoration: underline; }
   .u-credit { margin: 2rem 0 0; font: 300 .875rem/1.5 var(--serif); color: var(--ink-faint); }
   .u-more { margin-top: 4rem; }
   .u-how { list-style: none; margin: 1.4rem 0 0; padding: 0; max-width: none; display: grid; grid-template-columns: 1.5fr 1.2fr 1fr .8fr; gap: 1.6rem clamp(1rem, 2vw, 2rem); }
@@ -73,6 +115,4 @@ const parts: { name: string; scale: string; text: string; src: string; alt: stri
   .u-how span { display: block; margin-top: .45rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--ink-soft); }
   @media (max-width: 47.5em) { .u-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } .u-how img { height: 150px; } }
   @media (max-width: 19em) { .u-how { grid-template-columns: minmax(0, 1fr); } }
-  @media (min-width: 93.75em) { .u-part img { height: 440px; } .u-part { gap: 2rem 4.5rem; } }
-  @media (max-width: 47.5em) { .u-part { grid-template-columns: minmax(0, 1fr); } .u-part:nth-child(even) img { order: 0; } .u-list { gap: 2.2rem; } .u-part { gap: .9rem; } .u-part img { height: 168px; } .u-text { margin-bottom: .4rem; } }
 </style>

@@ -6,14 +6,21 @@ import { OPEN_PHOTOS, SECTION_PHOTOS } from '../../data/open-photos';
 import '../../styles/picture-view.css';
 import { DEEP_SKY } from '../../data/deep-sky';
 const dist = (d: (typeof DEEP_SKY)[number]) => { const c = d.cells.find((x) => x.key === 'distance'); return c ? `${c.value} ${c.unit}`.replace(/^[A-Z](?=[a-z])/, (l) => l.toLowerCase()) : ''; };
-// the first galaxy fills the top of the page, so it is not repeated in the list
-const FIRST = 'andromeda-galaxy', first = DEEP_SKY.find((d) => d.id === FIRST)!;
+// this galaxy fills the top of the page, so it is not repeated in the list
+const FIRST = 'southern-pinwheel', first = DEEP_SKY.find((d) => d.id === FIRST)!;
 const galaxies = DEEP_SKY.filter((d) => /galaxy/i.test(d.kind) && d.id !== FIRST);
 const clusters = DEEP_SKY.filter((d) => /^(globular|open) cluster|star cloud/i.test(d.kind));
 const nebulae = DEEP_SKY.filter((d) => d.id !== FIRST && !galaxies.includes(d) && !clusters.includes(d));
 // a large tile for an object known by a name and with a picture that can carry it; the rest of the catalogue is a compact list
 const large = (d: (typeof DEEP_SKY)[number]) => !/^Messier \d/.test(d.name) && (!!OPEN_PHOTOS[d.id] || !d.id.startsWith('messier-'));
-const groups = [['Galaxies', galaxies], ['Nebulae and their remains', nebulae], ['Star clusters and clouds', clusters]] as const;
+const groups = [['galaxies', 'Galaxies', galaxies, 'galaxies'], ['nebulae', 'Nebulae and their remains', nebulae, 'nebulae'], ['clusters', 'Star clusters and clouds', clusters, 'clusters and clouds']] as const;
+// one picture holds all three kinds: where each stands in it, as shares of its width and height
+const p = SECTION_PHOTOS[FIRST];
+const pins = [
+  ['galaxies', 'Galaxies', 'The whole of this is one', .476, .487, ''],
+  ['nebulae', 'Nebulae', 'The pink patches', .655, .745, ''],
+  ['clusters', 'Star clusters', 'Among the blue grains', .829, .37, 'to-left'],
+] as const;
 // these two end a row on many screens and grow wider than their share, so a larger copy is asked for
 const GROWS = ['sagittarius-a-star', 'messier-45'];
 // Every picture keeps its own shape: a row is as many as fit at about one height, so a picture's width follows its shape.
@@ -28,12 +35,15 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
 ---
 <Reading title="Galaxies and nebulae" path="/deep-sky" description="Pages on single galaxies and nebulae: the Andromeda Galaxy, the Crab and Orion nebulae, the Pillars of Creation, the Large Magellanic Cloud and the Whirlpool Galaxy.">
   <OpenPhoto id={FIRST} photo={SECTION_PHOTOS[FIRST]} name="Galaxies and nebulae" kind={`${first.name}, ${dist(first)}`} kindHref={`/deep-sky/${FIRST}`}>
-    <p>One page for each famous object beyond the stars: its distance, size and kind, a real photograph, and where the figures come from. More are added as they are written. The <a href="/deep-sky/messier">Messier catalogue</a> lists the ones that carry a Messier number in one sortable table.</p>
+    <p>Binoculars show this galaxy as a faint smudge in the constellation Hydra. The Hubble Space Telescope shows what it is made of: clouds of gas that glow pink, and young stars, many of them gathered in clusters, that shine blue.</p>
+    <nav slot="line" class="op-marks ds-pins" aria-label="The three kinds of object" style={`--shape:${(p.width / p.height).toFixed(4)}`}>
+      <ul>{pins.map(([id, t, what, x, y, side]) => <li class={side || undefined} style={`--x:${x};--y:${y}`}><a href={`#${id}`}><b>{t}</b> <span>{what}</span></a></li>)}</ul>
+    </nav>
   </OpenPhoto>
-  <p class="ds-how">Press a picture to see it full screen, and go from one to the next. Its name leads to its page.</p>
-  {groups.map(([title, list]) => (
+  <p class="ds-how">Press a picture to see it full screen, and go from one to the next. Its name leads to its page. <a href="/deep-sky/messier">The Messier catalogue</a> has the ones with a Messier number in one table.</p>
+  {groups.map(([id, title, list, plural]) => (
     <section class="ds-group">
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       <ul class="ds-list">
         {list.filter(large).map((d) => (
           <li style={`--a:${tile(d).a}`}>
@@ -49,9 +59,9 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
         ))}
       </ul>
       {list.some((d) => !large(d)) && (
-        <>
-          <h3 class="ds-more">More from the Messier catalogue</h3>
-          <ul class="ds-compact" data-phone-fold="4" data-phone-fold-what="from the Messier catalogue">
+        <details class="ds-rest">
+          <summary>{list.filter((d) => !large(d)).length} more {plural} from the Messier catalogue</summary>
+          <ul class="ds-compact">
             {list.filter((d) => !large(d)).map((d) => (
               <li>
                 <a href={`/deep-sky/${d.id}`}>
@@ -63,44 +73,53 @@ const tile = (d: (typeof DEEP_SKY)[number]) => {
               </li>
             ))}
           </ul>
-        </>
+        </details>
       )}
     </section>
   ))}
   <Onward links={[['The Messier catalogue', '/deep-sky/messier', 'Every object with a Messier number, in one sortable table'], ['Galaxies in the Atlas', '/atlas/galaxies', 'Where they sit, drawn to scale'], ['Kinds of galaxy', '/learn/kinds-of-galaxy', 'Spirals, ellipticals, irregulars and how they gather']]} />
-  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <style>
   .ds-group { margin-top: clamp(32px, 5vw, 56px); }
-  .ds-group h2 { font: 300 clamp(1.5rem, 3vw, 2rem)/1.2 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }
+  .ds-group h2 { font: 300 clamp(1.5rem, 3vw, 2rem)/1.2 var(--r-serif); color: var(--ink); margin: 0 0 1rem; scroll-margin-top: 5rem; }
   .ds-how { margin: clamp(24px, 3vw, 40px) 0 0; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .ds-how + .ds-group { margin-top: 1.6rem; }
   /* a loose wall: the pictures of a row share one height, and each is as wide as its own shape makes it */
   .ds-list { --h: clamp(15rem, 21vw, 27rem); list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: clamp(28px, 3vw, 48px) clamp(16px, 2vw, 32px); }
   .ds-list li { flex: var(--a) 1 calc(var(--a) * var(--h)); max-width: calc(var(--a) * var(--h) * 1.9); min-width: 0; }
+  /* a last picture on its own does not grow past the rest */
+  .ds-list li:last-child { max-width: calc(var(--a) * var(--h) * 1.2); }
   .ds-list figure { margin: 0; }
   .ds-pic { display: block; cursor: zoom-in; }
   .ds-pic img { display: block; width: 100%; height: auto; aspect-ratio: var(--a); }
-  .ds-pic:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
   .ds-name { display: inline-block; position: relative; margin: .6rem 0 .3rem; font: 300 1.5rem/1.2 var(--r-serif); color: var(--ink); text-decoration: none; }
   .ds-name::after { content: ''; position: absolute; inset: -.55rem 0 -.45rem; }
-  .ds-name:hover, .ds-name:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+  .ds-name:is(:hover, :focus-visible) { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
   .ds-meta { display: block; font: 300 .95rem/1.45 var(--r-serif); color: var(--ink-soft); }
-  .ds-more { font: 300 1.15rem/1.3 var(--r-serif); color: var(--ink-soft); margin: clamp(28px, 4vw, 44px) 0 .8rem; padding-top: .9rem; border-top: 1px solid var(--rule); }
+  .ds-rest { margin-top: clamp(24px, 3vw, 40px); border-block: 1px solid var(--rule); }
+  .ds-rest summary { padding: .8rem 0; font: 400 1.15rem/1.3 var(--r-serif); color: var(--ink); cursor: pointer; }
+  .ds-rest summary:is(:hover, :focus-visible) { color: var(--accent); }
+  @media screen and (min-width: 47.5625em) {
+    /* laid over the picture exactly, so that each ring stays on its place however the window cuts it */
+    .ds-pins { position: relative; grid-area: 1 / 1 / auto / -1; z-index: 3; margin-inline: calc(50% - 50vw); overflow: hidden; container-type: size; pointer-events: none; }
+    :global(.op) .ds-pins li { --w: max(100cqw, 100cqh * var(--shape)); position: absolute; left: calc(50% + (var(--x) - .5) * var(--w)); top: calc(50% + (var(--y) - .5) * var(--w) / var(--shape)); }
+    .ds-pins li::before { content: ''; position: absolute; left: -1rem; top: -1rem; width: 2rem; aspect-ratio: 1; box-sizing: border-box; border: 3px solid var(--ink); border-radius: 50%; box-shadow: 0 0 0 2px rgba(0, 0, 0, .75), inset 0 0 0 2px rgba(0, 0, 0, .75); }
+    .ds-pins a { position: absolute; left: 1.5rem; top: -1.7rem; padding: .3rem .8rem .4rem; white-space: nowrap; background: rgba(0, 0, 0, .62); box-shadow: 0 0 .7rem .3rem rgba(0, 0, 0, .62); border-radius: .6rem; pointer-events: auto; }
+    .ds-pins .to-left a { left: auto; right: 1.5rem; }
+    .ds-pins :is(b, span) { display: block; }
+  }
   .ds-compact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); gap: 0 clamp(16px, 2.4vw, 32px); }
-  .ds-compact a { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-areas: "i n" "i m" "i m2"; column-gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid rgba(236,231,220,.08); text-decoration: none; color: inherit; }
-  .ds-compact img { grid-area: i; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; display: block; background: #0b0c12; }
-  .ds-cn { grid-area: n; font: 400 1.1rem/1.25 var(--r-serif); align-self: end; }
-  .ds-compact a { grid-template-rows: auto auto auto; }
-  .ds-cm { grid-area: m; font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-soft); align-self: start; }
-  .ds-cm + .ds-cm { grid-area: m2; }
-  .ds-compact a:hover .ds-cn, .ds-compact a:focus-visible .ds-cn { color: var(--accent); }
+  .ds-compact a { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto auto auto; column-gap: .9rem; align-items: center; padding: .6rem 0; border-bottom: 1px solid rgba(236,231,220,.08); text-decoration: none; color: inherit; }
+  .ds-compact img { grid-row: 1 / 4; width: 64px; height: 64px; object-fit: cover; border-radius: 50%; display: block; background: #0b0c12; }
+  .ds-cn { font: 400 1.1rem/1.25 var(--r-serif); align-self: end; }
+  .ds-cm { font: 300 .9375rem/1.4 var(--r-serif); color: var(--ink-soft); align-self: start; }
+  .ds-compact a:is(:hover, :focus-visible) .ds-cn { color: var(--accent); }
   @media (max-width: 37.5em) {
     .ds-list { --h: 29vw; gap: 22px 12px; }
     .ds-list li { max-width: calc(var(--a) * 68vw); }
     .ds-name { font-size: 1.1rem; }
   }
   /* on paper there is no full screen, so each picture's own words and credit stand under it */
-  @media print { .ds-how { display: none; } .ds-list { --h: 4.5cm; } .ds-list [data-cap] { display: block; font: 300 .8rem/1.35 var(--r-serif); } .ds-list .pv-name { display: none; } }
+  @media print { :is(.ds-how, .ds-pins) { display: none; } .ds-list { --h: 4.5cm; } .ds-list [data-cap] { display: block; font: 300 .8rem/1.35 var(--r-serif); } .ds-list .pv-name { display: none; } }
 </style>

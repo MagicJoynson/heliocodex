@@ -208,6 +208,7 @@ void main(){
     float wet = texture2D(waterMap, vUv).r;
     vec3 Hh = normalize(L + V);
     float sp = pow(max(dot(N, Hh), 0.0), 140.0) * 2.4 + pow(max(dot(N, Hh), 0.0), 18.0) * 0.12;
+    sp *= mix(0.22, 1.0, smoothstep(0.1, 0.75, ndv)); // low over the sea the glint spreads, and would burn out
     col += wet * sp * vec3(1.0, 0.92, 0.8) * smoothstep(0.0, 0.1, ndlG);
     col = mix(col, col * vec3(0.78, 0.9, 1.05), wet * 0.6);
   }
@@ -246,7 +247,7 @@ void main(){
 const SHELL_FRAG = /* glsl */ `
 #include <common>
 #include <logdepthbuf_pars_fragment>
-uniform vec3 air; uniform vec3 sunDir; uniform float strength;
+uniform vec3 air; uniform vec3 sunDir; uniform float strength; uniform vec3 eye; uniform float top; uniform float low;
 varying vec3 vObj; varying vec3 vWorld; varying vec3 vN; varying vec2 vUv;
 void main(){
   #include <logdepthbuf_fragment>
@@ -254,6 +255,13 @@ void main(){
   vec3 V = normalize(cameraPosition - vWorld);
   float rim = 1.0 - abs(dot(N, V));
   float glow = pow(rim, 4.5) * 1.3 + pow(rim, 12.0) * 1.6;
+  // from a few hundred kilometres up the air is seen edge on: brightest along the ground, thinning away upwards with no edge of its own.
+  // up: how high above the ground this line of sight passes, in planet radii
+  if (low > 0.0) {
+    float up = length(cross(eye, normalize(vObj - eye))) - 1.0;
+    float skin = up > 0.0 ? exp(-up / (top * 0.17)) * smoothstep(top, top * 0.45, up) : 0.4 * exp(up / 0.012) + 0.6 * exp(up / 0.0012);
+    glow = mix(glow, skin * 1.15, low);
+  }
   float lit = smoothstep(-0.35, 0.45, dot(N, normalize(sunDir)));
   vec3 c = air * glow * lit * strength;
   gl_FragColor = vec4(c, 1.0);
@@ -389,7 +397,7 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
     group.add(cloudMesh);
   }
 
-  const shellUni = { air: uni.air, sunDir: { value: sun }, strength: { value: 1 } };
+  const shellUni = { air: uni.air, sunDir: { value: sun }, strength: { value: 1 }, eye: { value: new THREE.Vector3() }, top: { value: look.airHeight }, low: { value: 0 } };
   const shell = new THREE.Mesh(
     new THREE.SphereGeometry(1 + look.airHeight, 192, 96),
     new THREE.ShaderMaterial({
@@ -477,6 +485,8 @@ export function createPlanet(look: PlanetLook, maxTex: number, wantHi: boolean):
       const m = look.airDensity > 0 ? THREE.MathUtils.smoothstep(look.skyTop - alt, 0, look.skyTop * 0.85) : 0;
       skyUni.mixAmt.value = m;
       shellUni.strength.value = open * (look.rim ?? 1) * (1 - THREE.MathUtils.smoothstep(look.airHeight * 1.2 - alt, 0, look.airHeight));
+      shellUni.low.value = THREE.MathUtils.smoothstep(0.3 - alt, 0, 0.18);
+      shell.worldToLocal(shellUni.eye.value.copy(cam.position));
       if (cloudMesh) cloudUni.opacity.value = 1 - THREE.MathUtils.smoothstep(0.0024 - alt, 0, 0.0012) * 0.6;
     },
   };

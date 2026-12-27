@@ -1365,8 +1365,8 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Hale-Bopp’s nucleus is one of the largest comets seen in modern times, possibly 60 km across, several times the size of the nucleus of Halley’s comet. That is why it was so bright, and why it was visible for so long. At its best it had two tails, a long curving tail of dust and a straight, blue tail of gas, and a third, a faint tail of sodium, which had not been seen before in a comet.',
       ] },
       { title: 'Its path round the Sun', paras: [
-        'Its path is a very long oval, tilted nearly at right angles to the planets’. Its last visit was about 4,200 years ago, and it will not return for about 2,300 years. Its nearest approach to the Sun was 0.91 au on 1 April 1997, and its nearest to the Earth was 1.3 au on 22 March 1997, about 200 million km.',
-        'A pass near Jupiter in 1996 shortened its period, from about 4,200 years to about 2,500.',
+        'Its path is a very long oval, tilted nearly at right angles to the planets’. Its last visit was about 4,200 years ago, and it will not return for more than two thousand years. Its nearest approach to the Sun was 0.91 au on 1 April 1997, and its nearest to the Earth was 1.3 au on 22 March 1997, about 200 million km.',
+        'A pass near Jupiter in 1996 shortened its period, from about 4,200 years to about 2,400.',
       ] },
       { title: 'How it was found', paras: [
         'Two Americans found it independently, on the same night, 23 July 1995. Alan Hale, near Cloudcroft in New Mexico, saw it by chance while he was observing another comet. Thomas Bopp, in the Arizona desert, found it with a friend’s telescope. The comet was still far out, beyond Jupiter’s orbit, and much brighter than a comet should be at that distance, which showed it would be a great one.',
@@ -1558,7 +1558,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'No spacecraft has been near it, so all that is known comes from telescopes. Makemake is about 1,430 km across, measured when it passed in front of a star in 2011. It probably turns once in about 23 hours. It is very bright and has a reddish-brown colour.',
       ] },
       { title: 'What it is made of', paras: [
-        'Its surface is covered in frozen methane, with some ethane and probably other ices. The 2011 observation also showed that it has no thick air like Pluto’s, although a thin one cannot be ruled out. On average it is about 46 times further from the Sun than the Earth is.',
+        'Its surface is covered in frozen methane, with some ethane and probably other ices. The 2011 observation also showed that it has no air as thick as Pluto’s. In 2025 astronomers using the Webb telescope reported a trace of methane gas there, the first found at any world beyond Neptune except Pluto. It may be an extremely thin air, or gas escaping from one place: they could not yet tell which. On average it is about 46 times further from the Sun than the Earth is.',
       ] },
       { title: 'How it was found and named', paras: [
         'Mike Brown, Chad Trujillo and David Rabinowitz found it in pictures taken on 31 March 2005 at the Palomar Observatory in California, and announced it that July. In 2008 the International Astronomical Union named it a dwarf planet. The name is that of the creator god of the Rapa Nui, the people of Easter Island, because it was found soon after Easter.',
@@ -1567,13 +1567,14 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'One, found in Hubble pictures taken in April 2015 and announced in 2016. It is nicknamed MK 2 and is about 160 km wide. It is about 1,300 times fainter than Makemake, and it goes round at roughly 21,000 km, a distance that is still known only roughly.',
       ] },
       { title: 'What is still unknown', paras: [
-        'The moon’s exact orbit, which would give Makemake’s mass and so its density, and what the surface is like. Nothing is on its way there.',
+        'The moon’s exact orbit, which would give Makemake’s mass and so its density, what the surface is like, and where the methane gas comes from. Nothing is on its way there.',
       ] },
     ],
     sources: [
       { label: 'ESA/Hubble, Makemake and its moon', url: 'https://esahubble.org/images/opo1618b/' },
       { label: 'NASA, Makemake', url: 'https://science.nasa.gov/dwarf-planets/makemake/' },
       { label: 'Ortiz and others 2012, Nature 491, 566', url: 'https://doi.org/10.1038/nature11597' },
+      { label: 'Protopapa and others 2025, methane gas on Makemake (arXiv 2509.06772)', url: 'https://arxiv.org/abs/2509.06772' },
     ],
   },
   eris: {
@@ -2108,7 +2109,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     },
     chapters: [
       { title: 'What it looks like up close', paras: [
-        'Tethys is covered in craters, and one is huge. Odysseus is about 400 km across, two-fifths of the moon’s width, and has a ring of mountains, called Scheria Montes, at its centre, where the surface sprang back after the impact.',
+        'Tethys is covered in craters, and one is huge. Odysseus is about 450 km across, more than two-fifths of the moon’s width, and has a ring of mountains, called Scheria Montes, at its centre, where the surface sprang back after the impact.',
         'A second great feature is Ithaca Chasma, a canyon about 100 km wide and 2,000 km long, which runs about three-quarters of the way round the moon. It may have formed as the inside froze and swelled. An older idea ties it to the Odysseus impact, but crater counts suggest the chasma is older.',
       ] },
       { title: 'What it is made of', paras: [
@@ -2126,6 +2127,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
     ],
     sources: [
+      { label: 'NASA, Mighty Odysseus (PIA21613)', url: 'https://images.nasa.gov/details/PIA21613' },
       { label: 'NASA, Tethys', url: 'https://science.nasa.gov/saturn/moons/tethys/' },
       { label: 'NASA, Here Looking at You, Tethys (PIA20518)', url: 'https://images.nasa.gov/details/PIA20518' },
     ],
@@ -2362,7 +2364,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'New Horizons, which flew past Pluto on 14 July 2015 and took the first and only close pictures.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Why it tumbles. It does not spin at a steady rate, because of the pull of Pluto and Charon, so its days are never the same length. It goes round Pluto in about 25 days, at about 49,300 km.',
+        'Which way it will be facing next year. The shifting pull of Pluto and Charon keeps it tumbling, so its days are never the same length. It goes round Pluto in about 25 days, at about 49,300 km.',
       ] },
     ],
     sources: [

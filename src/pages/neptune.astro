@@ -6,7 +6,6 @@ import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import NotOnTheMap from '../components/worlds/NotOnTheMap.astro';
 import FallPicture from '../components/FallPicture.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource-variable/big-shoulders-display/wght';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -38,7 +37,6 @@ const rows: [string, string][] = [
       <ObjectBar world="neptune" name="Neptune" />
       <p class="lead">The farthest planet, thirty times as far from the Sun as we are, and the windiest. Fall in and you will come out above the clouds at 29° north, the same latitude where Voyager 2 photographed long white streaks throwing shadows on the cloud below.</p>
       <Byline />
-      <WorldGlance world="neptune" />
     </div>
   </section>
 
@@ -97,10 +95,6 @@ const rows: [string, string][] = [
         {rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <p class="aside">NASA NSSDC Neptune Fact Sheet and JPL orbital elements. A year on Neptune is so long that it only finished its first lap round the Sun since being found in July 2011.</p>
-      <nav class="onward">
-        <a href="/uranus">← Uranus</a>
-        <a href="/sun">The Sun →</a>
-      </nav>
       <p class="aside">The clouds here are generated. The Sun’s place in the sky is worked out from JPL Horizons for 29° north on the afternoon of 9 November 2026.</p>
     </div>
   </section>
@@ -125,7 +119,6 @@ const rows: [string, string][] = [
   .plate { margin: 0; max-width: 38rem; }
   .plate img { display: block; width: 100%; height: auto; }
   .deep .copy p, .deep h2 { text-shadow: 0 1px 2px rgba(2,6,22,.7), 0 2px 22px rgba(2,6,22,.8); }
-  .onward { font: 700 1.25rem var(--display); text-transform: uppercase; letter-spacing: .05em; }
   @media (min-width: 61.3125em) { .beat.wide { grid-template-columns: minmax(0, 32rem) minmax(0, 36rem); align-items: start; column-gap: 6vw; } }
   @media (max-width: 47.5em) { :root { --shade: linear-gradient(180deg, rgba(3,8,24,.2) 0%, rgba(3,8,24,.6) 55%, rgba(3,8,24,.8) 100%); } }
 </style>

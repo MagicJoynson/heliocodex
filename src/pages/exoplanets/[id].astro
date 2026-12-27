@@ -128,7 +128,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(
   .exo-checked { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
   .exo-scale { margin: 0; --u: min(2.1rem, 8.6vw); } /* the drawing grows with the text only while it fits */
   .exo-scale .pair { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem; }
-  .exo-scale .seven { display: flex; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
+  .exo-scale .seven { display: flex; flex-wrap: wrap; gap: .4rem; align-items: flex-end; justify-content: space-between; max-width: 26rem; list-style: none; margin: 0; padding: 0; }
   .exo-scale .seven li { margin: 0; padding: 0; }
   .exo-scale .seven li::before { content: none; }
   .exo-scale .one { display: flex; flex-direction: column; align-items: center; gap: .35rem; min-width: min(2.5rem, 11vw); min-height: 2.75rem; justify-content: flex-end; text-decoration: none; color: var(--ink-soft); font: 400 .9375rem/1.2 var(--r-serif); }

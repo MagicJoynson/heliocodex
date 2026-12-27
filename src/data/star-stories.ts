@@ -81,10 +81,10 @@ export const STAR_STORIES: Record<string, StarStory> = {
   },
   polaris: {
     paras: [
-      'The name is Latin for the pole star. Polaris sits very close to the point in the sky that the Earth’s axis points at, so as the night turns the other stars wheel around it while it hardly moves. It is not the brightest star, but it is the one that tells you where north is.',
+      'The name is Latin for the pole star, and it is also called the North Star. Polaris sits very close to the point in the sky that the Earth’s axis points at, so as the night turns the other stars wheel around it while it hardly moves. It is not the brightest star, but it is the one that tells you where north is.',
       'It is a Cepheid, a star that swells and shrinks and so changes a little in brightness. In 2008 astronomers using the Hubble Space Telescope saw its close companion, Polaris Ab, for the first time, and by following it they made the first direct estimate of the mass of a Cepheid, though it is still uncertain. The companion goes round the main star in about 30 years.',
     ],
-    sources: [['Evans and others (2008), Direct detection of the close companion of Polaris with the Hubble Space Telescope', 'https://arxiv.org/abs/0806.4904'], ['Evans and others (2018), The orbit of the close companion of Polaris', 'https://arxiv.org/abs/1807.06115'], IAU],
+    sources: [['NASA: What is the North Star and how do you find it?', 'https://science.nasa.gov/solar-system/what-is-the-north-star-and-how-do-you-find-it/'], ['Evans and others (2008), Direct detection of the close companion of Polaris with the Hubble Space Telescope', 'https://arxiv.org/abs/0806.4904'], ['Evans and others (2018), The orbit of the close companion of Polaris', 'https://arxiv.org/abs/1807.06115'], IAU],
   },
   antares: {
     paras: [
