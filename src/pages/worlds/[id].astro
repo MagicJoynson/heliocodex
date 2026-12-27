@@ -403,11 +403,11 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
   .draw-pair svg { width: 100%; height: auto; display: block; }
   .wo-orbit .ring { fill: none; stroke: rgba(142,174,255,.18); }
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
-  .wo-orbit { --u: .5; }
-  .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
+  .wo-orbit { --u: .5; --l: 13px; } @media (min-width: 112.5em) { .wo-orbit { --l: 17px; } }
+  .wo-orbit .ring-t { font: 400 max(12px, calc(var(--l) / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
   /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
   .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
-  .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(13px / var(--u))) var(--r-mono); fill: var(--ink-soft); }
+  .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(var(--l) / var(--u))) var(--r-mono); fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
   .wo-orbit .me { fill: #ece7dc; }

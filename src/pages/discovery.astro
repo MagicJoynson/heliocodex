@@ -196,6 +196,7 @@ const NESTS = [{ cls: 'wide', W: 760, LX: 552, ...nest(460, 62, true) }, { cls: 
   @media (max-width: 23.375em) { .t-nest.narrow:not(.tiny) { display: none; } .t-nest.tiny { display: block; } }
   /* with the letters doubled, the names must still fit beside the circles */
   @media (max-width: 19em) { .narrow .t-name, .t-sub { font-size: .625rem; } .d-part .c-row { margin-inline: 0; padding-inline: 0; } }
+  @media (min-width: 112.5em) { .wide .t-sub { font-size: 14px; } } /* the drawing grows, so its letters need not */
   .t-note { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: 1.4rem; }
   @media (max-width: 47.5em) {
     .m-line { height: auto; border-top: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: .8rem; }

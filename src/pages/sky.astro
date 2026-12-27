@@ -813,6 +813,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   .up-ring :global(.r-moon circle) { fill: #e8e3d6; }
   .up-ring :global(.r-planet circle) { fill: #e9c48a; }
   .up-ring :global(.r-faint circle) { fill: #8eaeff; }
+  @media (min-width: 112.5em) { .up-ring :global(g text) { font-size: 17px; } }
   .up-ring :global(.r-faint text) { fill: var(--ink-faint); font-size: .9375rem; }
   .up-ring :global(g.below) { opacity: .35; }
   .colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(48px, 7vw, 96px); padding-top: 2rem; border-top: 1px solid var(--rule); }

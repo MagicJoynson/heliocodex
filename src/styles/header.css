@@ -46,3 +46,9 @@
 .skip-to { position: fixed; z-index: 100; left: 12px; top: -64px; padding: 10px 14px; background: var(--hd-raised); color: var(--hd-ink); border: 1px solid var(--hd-accent); font: 400 .9375rem/1 var(--hd-sans); }
 .skip-to:focus { top: 12px; }
 main:focus { outline: none; }
+/* A wide screen, from 1,800 px: all the site's writing grows with the window (19 px to the rem at 1,920, 22 at 2,560) and the page is let out with it.
+   The query is in em, so a reader who has made their browser's text larger keeps their own size. */
+@media (min-width: 112.5em) {
+  html { font-size: min(150%, calc(66% + .447vw)); }
+  :root:root { --page: min(85vw, 2300px); }
+}

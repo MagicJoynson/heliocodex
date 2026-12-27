@@ -190,6 +190,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   .cw-kind { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
   .cw-line { margin-top: .4rem; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .cw-credit { margin: .4rem 0 0; font: italic 400 .8125rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  @media (min-width: 112.5em) { .cw-credit { font-size: .9rem; } }
   .cw .cw-lead { grid-column: 1 / -1; padding-top: 0; border-top: 0; }
   .cw .cw-lead a { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.6rem; }
   .cw .cw-lead img { width: 100%; height: auto; max-height: 24rem; aspect-ratio: 3 / 2; }
