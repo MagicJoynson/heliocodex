@@ -49,7 +49,7 @@ export function starFigures(star: { dir: [number, number, number]; appMag: numbe
   const wide = ang ? ang[0] / 1000 : 0;
   return [
     whereFigure(ra, dec, ''),
-    { label: 'Brightness', value: magnitude(star.appMag), unit: 'magnitude', note: needWords(needByMagnitude(star.appMag)) },
+    { label: 'Brightness', value: magnitude(star.appMag), unit: 'magnitude', note: needWords(needByMagnitude(star.appMag), undefined, star.appMag) },
     ...(ang ? [{ label: 'Size in the sky', value: wide >= 0.001 ? wide.toFixed(4) : wide.toPrecision(2), unit: 'arcseconds', note: `${ang[1] === 'm' ? 'Measured' : 'Estimated'}. Too small to show a disc.` }] : []),
     bestFigure(ra),
   ];

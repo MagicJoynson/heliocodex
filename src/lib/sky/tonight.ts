@@ -120,9 +120,11 @@ export function tonightWords(n: Night, s: Seen, from: string, write: (d: Date) =
   return out.join(' ');
 }
 
-export function needWords(need: Need, id?: string): string {
+/** `mag` is for a star or a planet: a bright one needs no dark place, and nor do the Pleiades. */
+export function needWords(need: Need, id?: string, mag?: number): string {
   if (need === 'radio') return 'Only radio telescopes can see it.';
   if (id && LARGE_FAINT.has(id)) return 'It is large and faint, much harder than its magnitude suggests: it needs a really dark sky and no Moon.';
+  if (need === 'eye' && (id === 'messier-45' || (mag !== undefined && mag <= 3))) return 'You can see it by eye.';
   return { eye: 'You can see it by eye from a dark place.', edge: 'It is just visible by eye from a very dark place, and easier in binoculars.', binoculars: 'You need binoculars.',
     nasa: 'A telescope is best, but NASA says binoculars will do.', telescope: 'You need a telescope.' }[need];
 }

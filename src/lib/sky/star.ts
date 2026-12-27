@@ -316,7 +316,7 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
       ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${shortSheet(cells)}</div>
     </section>`,
-    `<section class="row" id="telescope"><div class="hang"><h2>At the telescope</h2></div><div>${DOUBLES[star.slug] ? `<p>${DOUBLES[star.slug].words} <a href="${DOUBLES[star.slug].url}" rel="noopener">${DOUBLES[star.slug].by}</a>.</p>` : ''}${figures(starFigures(star))}<p data-never="${equator(star.dir)[1].toFixed(2)}" hidden></p></div></section>`,
+    `<section class="row" id="telescope"><div class="hang"><h2>At the telescope</h2></div><div>${DOUBLES[star.slug] ? `<p>${DOUBLES[star.slug].words} <a href="${DOUBLES[star.slug].url}" rel="noopener">${DOUBLES[star.slug].by}</a>.</p>` : ''}${figures(starFigures(star))}<p data-never="${equator(star.dir)[1].toFixed(2)}" style="margin-top:1.2rem" hidden></p></div></section>`,
     '<!--rail-->',
     // where a picture takes the top of the page, the drawing of the star beside the Sun comes here instead
     photoLead && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
