@@ -184,7 +184,7 @@ const ROWS: Record<string, Row> = {
     'star-clusters', 'Why some clusters hold together for twelve billion years and others drift apart.'],
   'dumbbell-nebula': [299.9, 22.72, ['Albireo', 'Altair', 'Sham'],
     'In the faint fox, north of the small arrow of Sagitta.',
-    'messier-76', 'A smaller, fainter one of the same shape, in Perseus.',
+    'messier-76', 'One of the same shape in Perseus that looks smaller and fainter.',
     'how-stars-live-and-die', 'What makes a star throw off its outside, and which stars do.'],
   'lagoon-nebula': [270.95, -24.38, ['Alnasl', 'Nunki'],
     'Above the spout of the Sagittarius teapot, where the Milky Way looks like steam.',
