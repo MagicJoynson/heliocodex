@@ -91,7 +91,7 @@
   .first-thing[data-gw-sound] svg { filter: none; background: #fff !important; }
   .first-thing[data-gw-sound] svg > path { stroke: #9a5200; }
   .first-thing[data-gw-sound] [data-hanford] { stroke: #1f5f99; }
-  .first-thing[data-lines] :is(.ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
+  .first-thing[data-lines] :is([data-lead], .ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
 }
 
 /* the tides */
@@ -158,3 +158,5 @@
 /* eyes only: the red dwarfs, the grey neighbours and their names go out */
 .first-thing[data-eyes-only] .ft-near svg :is(circle[fill="#e8825f"], circle[fill="#8b877c"], text[fill="#8b877c"], text:has([href$="rigil-kentaurus"]):not(.ft-one), text:has([href$="toliman"]), text:has([href$="barnard-s-star"], [href$="ross-154"], [href$="lalande-21185"], [href$="wolf-359"], [href$="proxima-centauri"])) { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .first-thing .ft-near svg * { transition: none; } }
+/* a finger's worth of room round the star names on the nearest-stars map */
+.first-thing[data-near] svg a { stroke: transparent; stroke-width: 14; pointer-events: all; }

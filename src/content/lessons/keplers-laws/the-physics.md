@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, orbits and Kepler’s laws", url: "https://science.nasa.gov/solar-system/orbits-and-keplers-laws/" }
   - { label: "JPL Horizons, positions of Mars from the Sun", url: "https://ssd.jpl.nasa.gov/horizons/" }

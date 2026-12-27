@@ -101,7 +101,7 @@
           turn.setAttribute('aria-valuetext', `Day ${day} of 29 and a half. ${Math.round(s.lit * 100)}% in sunlight. The floor is dark.`);
         };
         canvas.hidden = sun.hidden = false;
-        root.querySelector<HTMLElement>('.ft-controls')!.hidden = false;
+        root.querySelectorAll<HTMLElement>('.ft-controls, [data-do]').forEach((c) => { c.hidden = false; });
         let going = 0;
         const stop = () => { clearInterval(going); going = 0; round.textContent = 'Go round once'; };
         turn.addEventListener('input', () => { stop(); draw(); });
@@ -307,7 +307,7 @@
     const motion = () => { el('play').hidden = still.matches; if (still.matches) stop(); };
     still.addEventListener('change', motion);
     motion();
-    root.querySelectorAll<HTMLElement>('.ft-controls').forEach((c) => { c.hidden = false; });
+    root.querySelectorAll<HTMLElement>('.ft-controls, [data-do]').forEach((c) => { c.hidden = false; });
     choose(at);
   });
 }

@@ -45,7 +45,7 @@ The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 mi
 |---|---|---|---|
 | 0.1 | A red dwarf, cool and faint | About a thousandth | Trillions of years&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9701131" aria-label="Source: Adams and Laughlin, A dying universe (1997)"></a> |
 | 1 | A star like the Sun | 1 | About 10 billion years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
-| 10 | A hot blue-white star | Several thousand&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> | About 30 million years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
+| 10 | A hot blue-white star | Several thousand, by our own sum | About 30 million years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
 
 <figure class="photo">
   <img src="/img/learn/charts/star-lifetimes.svg" alt="Three bars on a scale where each line is ten times longer. A star of 0.1 Suns has the longest bar, running off the right-hand edge. The Sun's bar is shorter, at 10 billion years, and a star of 10 Suns has the shortest, at 30 million years." width="800" height="352" loading="lazy" />

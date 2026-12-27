@@ -24,7 +24,7 @@ questions:
     a: "No. It comes from cold hydrogen when the electron’s spin flips to the lower-energy direction."
     why: "Cold hydrogen gives out no ordinary light, only this faint radio signal."
 ---
-**How much is there.** Of the material between the stars, about 99 parts in 100 are gas and about 1 is dust. All of it together comes to about 10 to 15 per cent of the mass of the galaxy's disc, about 10 billion times the mass of the Sun.
+**How much is there.** Of the material between the stars, at least 99 parts in 100 are gas. Dust is only between a half and 1 part in 100. All of it together comes to about 10 to 15 per cent of the mass of the galaxy's disc, about 10 billion times the mass of the Sun.
 
 **The gas comes in very different states.**
 
