@@ -166,3 +166,11 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
   p > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
   .ti-sunname { translate: -.75rem 0; }
 }
+
+/* Firefox draws the unused part of a slider's track bright white: there, the slider is drawn here instead, dim beyond the thumb */
+@supports (-moz-appearance: none) {
+  input[type='range'] { appearance: none; background: transparent; }
+  input[type='range']::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(236, 231, 220, .24); }
+  input[type='range']::-moz-range-progress { height: 6px; border-radius: 3px; background: var(--range, #e9c48a); }
+  input[type='range']::-moz-range-thumb { width: 18px; height: 18px; border: 0; border-radius: 50%; background: var(--range, #e9c48a); }
+}
