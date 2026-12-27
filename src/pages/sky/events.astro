@@ -38,6 +38,13 @@ const plain = (e: Item): string | undefined => {
   const s = SHOWERS.find((x) => e.title === `${x.name} meteor shower`);
   return s && s.zhr >= 40 && moonLit(e.at).lit < 0.65 ? `Shooting stars: the ${s.name}` : undefined;
 };
+// A planet is bright for weeks, so the moment alone would mislead: say the span, and keep the moment under it
+const go = (e: Item): string | undefined => {
+  const on = `${e.at.getUTCDate()} ${MONTHS[e.at.getUTCMonth()]}`;
+  if (e.kind === 'elongation') return `Any clear ${e.title.endsWith('east') ? 'evening' : 'morning'} around ${on}, ${e.title.endsWith('east') ? 'after sunset' : 'before sunrise'}`;
+  if (e.kind === 'opposition') return `Any clear night around ${on}`;
+  return e.kind === 'pair' ? `Around ${on}` : undefined;
+};
 const first = all.find((i) => i.at.getTime() >= Date.now() && plain(i));
 const built = start.toISOString();
 
@@ -57,7 +64,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     .reading .ev-mark { display: block; width: 32px; height: 32px; }
     .reading .ev-next .ev-mark { margin: .5rem 0 .1rem; }
     .reading .ev-next-tech { font: 300 1.0625rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: -.2rem 0 .6rem; }
-    .reading .ev-next-tech[hidden] { display: none; }
+    .reading .ev-next-tech[hidden], .reading .ev-next-go[hidden] { display: none; }
+    .reading .ev-next-go { font: 300 1.125rem/1.5 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink); margin: 0 0 .9rem; max-width: 34em; }
     .reading .evs .evi { grid-template-columns: 8rem minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: .7rem; align-content: start; }
     .reading .evi .when { grid-area: 1 / 1; }
     .reading .evi .ev-mark { grid-area: 2 / 1; }
@@ -111,6 +119,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <p class="label">Next to go out for</p>
         <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
         <h2 id="ev-next-t">{plain(first)}</h2>
+        <p class="ev-next-go" id="ev-next-go" hidden={!go(first)}>{go(first)}</p>
         <p class="ev-next-tech" id="ev-next-tech" hidden={plain(first) === first.title}>{first.title}</p>
         <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{first.kind === 'meteors' ? showerNight(first.at).short : day(first.at)}</b> <span>{first.kind === 'meteors' ? 'overnight' : clock(first.at)}</span></time>
         <p class="ev-next-why" id="ev-next-why">{first.kind === 'meteors' ? `Night of ${showerNight(first.at).words}. ${showerNight(first.at).best} ` : ''}{first.text}</p>
@@ -154,7 +163,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       {m.list.length > 0 ? (
         <ol class="evs">
           {m.list.map((e) => (
-            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)} data-plain={plain(e)}>
+            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)} data-plain={plain(e)} data-go={go(e)}>
               <span class="ev-mark" set:html={eventMark(e)} />
               <time class="when" datetime={e.at.toISOString()}><b>{e.kind === 'meteors' ? showerNight(e.at).short : day(e.at)}</b><span>{e.kind === 'meteors' ? 'overnight' : clock(e.at)}</span></time>
               <div class="what">
@@ -227,6 +236,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   const box = document.getElementById('ev-next');
   if (nx && box) {
     box.querySelector('#ev-next-t').textContent = nx.dataset.plain;
+    const say = box.querySelector('#ev-next-go'); say.textContent = nx.dataset.go || ''; say.hidden = !nx.dataset.go;
+    box.dataset.at = nx.dataset.at;
     const tech = box.querySelector('#ev-next-tech'); tech.textContent = nx.querySelector('h3').textContent; tech.hidden = tech.textContent === nx.dataset.plain;
     box.querySelector('#ev-next-why').textContent = nx.querySelector('.what p').textContent;
     box.querySelector('#ev-next-mark').innerHTML = nx.querySelector('.ev-mark').innerHTML;
@@ -273,6 +284,27 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       m.querySelector('.hang').appendChild(b);
     });
   })();
+</script>
+
+<script>
+  // which way to look for Venus, from the place chosen on the sky map, or else the guess every page makes
+  import { herePlace } from '../../lib/sky/remember';
+  import { day } from '../../lib/sky/week';
+  import { moment, toSky, planetFromEarth } from '../../lib/sky/place';
+  import { wayOf } from '../../lib/sky/words';
+  const box = document.getElementById('ev-next'), say = document.getElementById('ev-next-go');
+  const title = document.getElementById('ev-next-t')?.textContent ?? '';
+  if (box && say && title.startsWith('Venus, bright')) {
+    const at = new Date(box.dataset.at ? +box.dataset.at : document.querySelector('#ev-next-when')!.getAttribute('datetime')!);
+    const here = herePlace(), evening = title.includes('evening');
+    // the day there, from about its own midnight
+    const d = day(new Date(Date.UTC(at.getUTCFullYear(), at.getUTCMonth(), at.getUTCDate()) - (here.lon / 15) * 3600000), here.lat, here.lon);
+    const sun = evening ? d.sunset : d.sunrise;
+    if (sun) {
+      const m = moment(new Date(sun.getTime() + (evening ? 60 : -60) * 60000), here.lat, here.lon), there = toSky(planetFromEarth('venus', m.T).dir, m);
+      say.textContent += there.altDeg < 3 ? `. From ${here.from} it is too low to see well` : `. Look ${there.altDeg < 15 ? 'low in the ' : ''}${wayOf(there.azDeg)}${here.guessed ? ` (from ${here.from})` : ''}`;
+    }
+  }
 </script>
 
 <style is:global>
