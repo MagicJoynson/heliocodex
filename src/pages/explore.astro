@@ -91,6 +91,14 @@ import { groups } from '../lib/nav';
       </div>
     </section>
 
+    <div class="stopped" id="stopped" role="alert" hidden>
+      <div>
+        <p>The graphics stopped, so the 3D view cannot carry on as it is.</p>
+        <button type="button" id="reload">Reload</button>
+        <p><a href="/explore/list">Or travel the universe as a list</a></p>
+      </div>
+    </div>
+
     <section class="threshold" id="threshold">
       <div class="th-top">
       <h1 class="name">Fly the universe</h1>
@@ -750,6 +758,7 @@ import { groups } from '../lib/nav';
       const midLine = (n: string) => n === 'Moon' ? 'the Moon' : n.replace(/^The /, 'the ');
       const lightText = (m: number) => { const sec = m / 299_792_458; return sec < 1 ? '' : sec < 90 ? `Light takes ${Math.round(sec)} s` : sec < 5400 ? `Light takes ${Math.round(sec / 60)} min` : sec < 172800 ? `Light takes ${(sec / 3600).toFixed(1)} h` : ''; };
       const startedAt = performance.now();
+      $('reload').addEventListener('click', () => location.reload());
       try {
         world = await createWorld({
           // during the last dive only its words, the date and Stop stay on the picture
@@ -959,13 +968,13 @@ import { groups } from '../lib/nav';
             let tried = false;
             try { tried = sessionStorage.getItem('hc-gl') === '1'; sessionStorage.setItem('hc-gl', '1'); } catch {}
             if (early && !params.has('gl') && !tried) { params.set('gl', ''); location.search = params.toString(); return; }
-            $('status').textContent = 'The graphics stopped. Reload the page to carry on.';
-            $('enter').hidden = true;
-            body.classList.remove('in', 'arrived');
-            document.documentElement.classList.remove('quick');
-            $('controls').setAttribute('inert', '');
-            $('step-back').setAttribute('inert', ''); $('crumbs').setAttribute('inert', '');
-            $('threshold').removeAttribute('inert');
+            // a panel over the whole view, so nothing that no longer works is left to press; the site's header stays
+            const panel = $('stopped');
+            if (!panel.hidden) return;
+            panel.hidden = false;
+            panel.style.top = `${Math.max(0, document.querySelector('header')?.getBoundingClientRect().bottom ?? 0)}px`;
+            for (let at: Element = panel; at !== body && at.parentElement; at = at.parentElement) for (const e of at.parentElement.children) if (e !== at && e.tagName !== 'HEADER') e.setAttribute('inert', '');
+            $('reload').focus();
           },
         });
         phone = mountPhoneView(narrow, coarse);
@@ -996,6 +1005,13 @@ import { groups } from '../lib/nav';
         $('status').hidden = true;
         $('enter').hidden = true;
         $('nope').hidden = false;
+        // no answer from the graphics at all: try once on WebGL 2, then say so and point the way on
+        if ((e as Error).message === 'graphics-silent') {
+          if (!params.has('gl')) { params.set('gl', ''); location.search = params.toString(); throw e; }
+          const at = params.get('go') ?? 'saturn', planet = ['mercury', 'venus', 'earth', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(at);
+          const to = Object.assign(document.createElement('a'), planet ? { href: `/${at}`, textContent: `Read about ${at[0].toUpperCase()}${at.slice(1)}` } : { href: '/explore/list', textContent: 'See the whole journey as a list' });
+          $('nope').querySelector('p')!.replaceChildren('The 3D view did not start: your browser’s graphics gave no answer. Reloading may help. ', to, '.');
+        }
         document.documentElement.classList.remove('quick');
         console.error(e);
         throw e;
@@ -2034,6 +2050,11 @@ import { groups } from '../lib/nav';
       /* the planet labels stay off until you are in: they sat under the title, the intro and the Enter ring */
       .deep-labels { transition: opacity .6s ease; } body:not(.arrived) .deep-labels { opacity: 0; }
       @media (max-height: 32.5em) { .threshold { padding-top: 62px; padding-bottom: 12px; } .name { font-size: 2.4rem; margin-bottom: .4rem; } .line { font-size: 1rem; margin-bottom: 12px; max-width: 40em; } .note { margin-top: 10px; } }
+      .stopped { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 24px; background: #07080d; text-align: center; }
+      .stopped[hidden] { display: none; }
+      .stopped p + p, .stopped button + p { margin: 16px 0 0; } .stopped a { color: #ebe6db; display: inline-flex; align-items: center; min-height: 44px; }
+      .stopped p { margin: 0 0 20px; max-width: 28em; font: 400 1.125rem/1.5 var(--serif); color: #ebe6db; }
+      .stopped button { min-height: 44px; padding: 0 24px; border: 1px solid #ffb347; border-radius: 999px; background: none; font: 400 1.0625rem var(--serif); color: #ebe6db; cursor: pointer; }
       .note.small { margin-top: 10px; opacity: .8; }
       body.in .note.small { opacity: 0; }
       .note.alt { margin-top: 14px; opacity: .9; } .note.alt a { color: var(--soft); display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; }
@@ -2120,7 +2141,7 @@ import { groups } from '../lib/nav';
       .centre { position: fixed; z-index: 4; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; pointer-events: none; opacity: 0; transition: opacity .6s ease; }
       .centre svg { display: block; width: 100%; height: 100%; fill: none; stroke: rgba(236,231,220,.7); stroke-width: 1; stroke-linecap: round; }
       body.arrived.free .centre { opacity: .38; }
-      body.no-centre .centre, body.tripping .centre, body.ui-hidden .centre, body.help-open .centre, body.aimed .centre { opacity: 0; }
+      body.no-centre .centre, body.tripping .centre, body.ui-hidden .centre, body.help-open .centre, body.aimed.free .centre { opacity: 0; }
       .clock { position: fixed; z-index: 14; left: 50%; transform: translateX(-50%); bottom: calc(var(--bot) + 14px); margin: 0; display: none; gap: 2px 14px; flex-wrap: nowrap; white-space: nowrap; font: 400 .9375rem/1.4 var(--mono); letter-spacing: .05em; color: var(--soft); text-shadow: 0 0 8px rgba(0,0,0,.9); pointer-events: none; }
       body.in .clock { display: flex; }
       .clock.live #clock-mode { color: var(--warm); }

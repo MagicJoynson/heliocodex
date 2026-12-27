@@ -112,7 +112,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // Reversed-z only gains precision with a float depth buffer, which three.js gives us on WebGPU.
   // On WebGL 2 the canvas depth is 24-bit integer, so there a logarithmic buffer is the better choice.
   const renderer = new THREE.WebGPURenderer({ canvas: o.canvas, antialias: quality.antialias, forceWebGL: o.forceWebGL, reversedDepthBuffer: true });
-  await renderer.init();
+  // a graphics system that never answers must not leave the page on its still picture for ever
+  let silent = 0;
+  await Promise.race([renderer.init(), new Promise<never>((_, no) => { silent = window.setTimeout(() => no(new Error('graphics-silent')), 12_000); })]);
+  clearTimeout(silent);
   if (!(renderer.backend as { isWebGPUBackend?: boolean }).isWebGPUBackend) {
     // WebGL 2: switch reversed-z back off before anything is drawn and use log depth instead
     const r = renderer as unknown as { reversedDepthBuffer: boolean; logarithmicDepthBuffer: boolean; backend: { state?: { setReversedDepth?(v: boolean): void } } };

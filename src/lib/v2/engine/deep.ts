@@ -1181,11 +1181,15 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     // first the names that fit right beside their worlds, then the ones that have to be set to one side: on a small
     // screen a name set aside could otherwise take the only place another world has
-    const rest = list.filter((it) => (slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0]));
-    for (const it of rest) {
+    const place = (it: (typeof list)[number]) => {
       const last = slotOf.get(it.e.text), all = SLOTS.map((_, i) => i);
       if (!put(it, last === undefined ? all : [last, ...all.filter((i) => i !== last)])) slotOf.delete(it.e.text);
-    }
+    };
+    // the Sun first and then the Earth, where everybody starts: they are never the ones left without a name
+    const first = ['sun', 'earth'].flatMap((id) => list.filter((it) => it.e.go === id));
+    first.forEach(place);
+    const rest = list.filter((it) => !first.includes(it) && ((slotOf.get(it.e.text) ?? 0) !== 0 || !put(it, [0])));
+    rest.forEach(place);
     // on a narrow screen the outer planets can lie off to one side of the overview. When most of the family is in view, a world
     // that is out of it gets its name at that edge with an arrow, so all eight can be found (and chosen) without turning the view
     if (list.length >= 4) for (const e of view.extra ?? []) {
@@ -1344,7 +1348,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     bodyNames(view);
     // the Kuiper belt by name, on the part of its ring that stands lowest on the screen, clear of the planets' names
-    if (kuiperGain.value > 0.2) {
+    if (kuiperGain.value > 0.2 && dS > 150 / 206_264.806) { // (from far enough out for the belt to show round its name)
       const spots = Array.from({ length: 16 }, (_, i): V3 => rel([(45 * Math.cos((i * Math.PI) / 8)) / 206_264.806, 0, (45 * Math.sin((i * Math.PI) / 8)) / 206_264.806]))
         .map((d) => ({ d, at: project(d, view) }))
         .filter((s) => s.at && s.at[0] > view.widthPx * 0.15 && s.at[0] < view.widthPx * 0.85 && s.at[1] > view.heightPx * 0.2 && s.at[1] < view.heightPx * 0.85)
