@@ -17,11 +17,10 @@ const disc = (m: number) => Math.round(Math.pow(10, -0.2 * (m - brightest[0].app
 // Every star within 11 light years of the Sun, on one line. The named ones come from the star file; Luyten 726-8, a pair
 // too faint for a page, is from the same HYG file (Gl 65A and B: 2.6 parsecs, B−V 1.85).
 const LY_PX = 58;
-type Near = { ly: number; bv: number; stars: { name: string; slug?: string }[]; more?: string };
-const byName = (n: string) => stars.find((s) => s.name === n)!;
-const within: Near[] = stars.filter((s) => s.distPc * LY_PER_PC < 11 && s.name !== 'Toliman').map((s) => ({ ly: s.distPc * LY_PER_PC, bv: s.bv, stars: [{ name: known(s), slug: s.slug }] }));
-within.find((g) => g.stars[0].slug === 'rigil-kentaurus')!.stars.push({ name: byName('Toliman').name, slug: byName('Toliman').slug });
-within.push({ ly: 8.57, bv: 1.85, stars: [{ name: 'Luyten 726-8' }], more: ', a pair' });
+type Near = { ly: number; bv: number; star: { name: string; slug?: string }; more?: string };
+const within: Near[] = stars.filter((s) => s.distPc * LY_PER_PC < 11 && s.name !== 'Toliman' /* one of Alpha Centauri’s two */).map((s) => ({ ly: s.distPc * LY_PER_PC, bv: s.bv, star: { name: known(s), slug: s.slug } }));
+within.find((g) => g.star.slug === 'rigil-kentaurus')!.more = ', a pair';
+within.push({ ly: 8.57, bv: 1.85, star: { name: 'Luyten 726-8' }, more: ', a pair' });
 let last = -Infinity;
 const along = within.sort((a, b) => a.ly - b.ly).map((g) => { const y = Math.round(g.ly * LY_PX), at = Math.max(y, last + 50); last = at; return { ...g, y, at }; });
 const lineH = along[along.length - 1].at + 30;
@@ -160,10 +159,10 @@ const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 
   <section class="row wide seen" aria-label="The brightest and the nearest stars">
     <div class="br">
       <h2>The brightest</h2>
-      <p class="note">The twenty brightest stars in the night sky, drawn by how bright they look, not how big they are.</p>
+      <p class="note">The twenty brightest stars in the night sky, drawn by how bright they look, not how big they are. Under each is its distance in light years.</p>
       <ol class="discs">
         {brightest.map((s) => (
-          <li><a href={`/stars/${s.slug}`} style={`--c:${tint(s.bv).join(',')};--d:${disc(s.appMag)}`}><i></i><b>{known(s)}</b></a><span>{fmtLy(s.distPc * LY_PER_PC)} light years</span></li>
+          <li><a href={`/stars/${s.slug}`} style={`--c:${tint(s.bv).join(',')};--d:${disc(s.appMag)}`}><i></i><b>{known(s)}</b></a><span>{fmtLy(s.distPc * LY_PER_PC)}</span></li>
         ))}
       </ol>
     </div>
@@ -179,7 +178,7 @@ const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 
         <p class="sun-at">The Sun</p>
         <ol>
           {along.map((g) => (
-            <li style={`top:${g.at}px`}>{g.stars.map((s, i) => <>{i > 0 && ' and '}{s.slug ? <a href={`/stars/${s.slug}`}>{s.name}</a> : s.name}</>)}{g.more} <span>{g.ly.toFixed(2)} light years</span></li>
+            <li style={`top:${g.at}px`}>{g.star.slug ? <a href={`/stars/${g.star.slug}`}>{g.star.name}</a> : g.star.name}{g.more} <span>{g.ly.toFixed(2)} light years</span></li>
           ))}
         </ol>
       </div>
