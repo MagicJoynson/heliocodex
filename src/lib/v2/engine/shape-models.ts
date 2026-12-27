@@ -178,7 +178,7 @@ function ground(x: number, y: number, z: number, fine: boolean): { R: number; sm
 type Drawn = { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement };
 let drawn: Promise<Drawn> | null = null;
 const halley = () => (drawn ??= drawHalley());
-/** worked out a little at a time, so the flight there does not stop for it: about half of each moment, however slow the machine */
+/** worked out a little at a time, so the flight there does not stop for it: about half of each moment, on a slow machine too */
 async function drawHalley(): Promise<Drawn> {
   let since = performance.now(), turn = 12;
   const rest = async () => {
@@ -186,7 +186,7 @@ async function drawHalley(): Promise<Drawn> {
     if (document.hidden || t - since < turn) return;
     await new Promise((go) => setTimeout(go));
     since = performance.now();
-    turn = Math.max(12, Math.min(150, since - t));
+    turn = Math.max(12, Math.min(400, since - t));
   };
   const g = new THREE.SphereGeometry(1, 160, 100), pos = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
