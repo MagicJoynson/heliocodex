@@ -108,9 +108,9 @@ const rows: [string, string][] = [
     --scrim: rgba(12,4,2,.55);
   }
   /* The Sun: a soft, heavy serif, and headings that glow as if lit from inside */
-  body { font-variation-settings: 'opsz' 14, 'SOFT' 50, 'WONK' 0; font-weight: 360; }
-  h1, h2 { font-weight: 640; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.012em; }
-  h1 { font-size: clamp(min(4.4rem, 18vw), 15vw, 11.5rem); line-height: .88; margin-bottom: -.1em; text-shadow: 0 0 .35em rgba(255,170,80,.45), 0 0 1.2em rgba(255,120,40,.25); }
+  body { font-variation-settings: 'opsz' 14, 'SOFT' 50, 'WONK' 0; }
+  h1, h2 { font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.012em; }
+  h1 { font-size: clamp(min(4.4rem, 18vw), 15vw, 11.5rem); line-height: .88; margin-bottom: .14em; text-shadow: 0 0 .35em rgba(255,170,80,.45), 0 0 1.2em rgba(255,120,40,.25); }
   @media (min-width: 61.3125em), (min-width: 47.5625em) and (min-aspect-ratio: 10/11) { h1 { font-size: clamp(4rem, 8vw, 7.2rem); } }
   h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.02; text-shadow: 0 0 .5em rgba(255,160,70,.5), 0 0 1.4em rgba(255,110,30,.3); }
   .lead { font-size: 1.2em; line-height: 1.5; max-width: 24em; }

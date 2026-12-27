@@ -91,6 +91,7 @@ const tens = Array.from({ length: Math.floor(to) - Math.ceil(from) + 1 }, (_, i)
     :global(.op:has(.u-line) .op-go) { align-self: start; margin: clamp(1.6rem, 4vw, 3.4rem) 0 0; }
   }
   @media (max-width: 78em) { .u-line em { display: none; } }
+  @media (forced-colors: active) { .u-line span { background: Canvas; } }
   @media (max-width: 62.4375em) { .u-line :is(p span, div) { display: none; } .u-line { grid-column: 1 / -1; margin-top: 1rem; } :global(.op) .u-line ol { display: flex; flex-flow: row wrap; gap: .4rem 2rem; } }
   @media (max-width: 47.5em) { :global(.op) .u-line ol { display: block; } }
   .u-list { max-width: none; list-style: none; margin: 2.4rem 0 0; padding: 0; display: grid; gap: clamp(2.2rem, 4vw, 3rem); }

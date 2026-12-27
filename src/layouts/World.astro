@@ -298,7 +298,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       :root { --page: clamp(1180px, 80vw, 1760px); --pad: max(clamp(16px, 4vw, 88px), calc((100vw - var(--page)) / 2 + clamp(16px, 4vw, 48px))); }
       * { box-sizing: border-box; }
       html { background: var(--night); }
-      body { margin: 0; color: var(--ink); font: 400 clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem)/1.62 var(--text); -webkit-font-smoothing: antialiased; }
+      :where(body) { margin: 0; color: var(--ink); font: 400 clamp(1.02rem, 0.96rem + 0.3vw, 1.2rem)/1.62 var(--text); -webkit-font-smoothing: antialiased; }
       #journey { position: fixed; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; }
       .nogl[hidden] { display: none; }
       .nogl-pic { position: fixed; inset: 0; z-index: 0; background: #000; }
@@ -424,7 +424,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       main .beat .plate figcaption { font: 400 1rem/1.5 var(--serif); letter-spacing: 0; }
       main .beat figcaption { background: rgba(5,6,9,.68); border-radius: 3px; padding: 6px 10px; margin-inline: -10px; }
       main .beat figcaption a { color: inherit; }
-      .beat { min-height: 120svh; display: grid; align-content: center; gap: 56px; padding: 18svh var(--pad); }
+      :where(.beat) { min-height: 120svh; display: grid; align-content: center; gap: 56px; padding: 18svh var(--pad); }
       /* room for the fall itself, between the words about the moons and the next ones */
       .beat.falls { padding-top: 170svh; }
       /* a few words at the foot of the screen, with the sky they talk about open above them */
@@ -435,7 +435,7 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       @media (max-aspect-ratio: 10/11) { .beat[data-p="0"] { align-content: start; min-height: 0; padding-top: calc(66px + min(62vw, 40svh) + 1.4rem); padding-bottom: 3.5rem; } }
       .beat.wide { min-height: 100svh; padding-block: 11svh; }
       .beat.last { min-height: 80svh; align-content: end; padding-block: 12svh; }
-      .copy { max-width: 31rem; position: relative; }
+      :where(.copy) { max-width: 31rem; position: relative; }
       /* a soft dark cloud behind every block of copy: shade that thins out, with no edge to see anywhere.
          Under the text it holds about .7, which keeps 4.5:1 over the brightest scene pixels (white clouds, the sun's glint, a pale planet limb). */
       .copy { isolation: isolate; }
@@ -443,15 +443,16 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
       .copy::before { content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -42% -60%; --s: 4 7 12; background: radial-gradient(closest-side, rgb(var(--s) / var(--back, .7)) 46%, rgb(var(--s) / calc(var(--back, .7) * .93)) 58%, rgb(var(--s) / calc(var(--back, .7) * .78)) 68%, rgb(var(--s) / calc(var(--back, .7) * .5)) 79%, rgb(var(--s) / calc(var(--back, .7) * .22)) 89%, rgb(var(--s) / calc(var(--back, .7) * .06)) 96%, transparent); }
       /* on a phone the words fill the width: only the top and bottom can fade */
       @media (max-width: 47.5em) { .copy::before { inset: -2.2rem -4.8rem; border-radius: 5rem; background: rgb(var(--s) / var(--back, .46)); filter: blur(1.7rem); } }
-      .beat.wide .copy { max-width: 36rem; }
+      .beat.wide :where(.copy) { max-width: 36rem; }
       /* on a phone the picture runs from edge to edge */
       @media (max-width: 47.5em) { .beat { min-height: 100svh; } .beat.wide { grid-template-columns: minmax(0, 1fr); gap: 34px; } main .beat.wide .plate:not([data-inset]) { margin-inline: calc(var(--pad) * -1); } main .beat.wide .plate:not([data-inset]) figcaption { margin-inline: var(--pad); } }
-      h1, h2 { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
+      /* :where() keeps the rules a page may change (these, .beat, .copy, .numbers and body) weaker than the page's own, whichever sheet loads last */
+      :where(h1, h2) { font-family: var(--display); font-weight: 400; margin: 0 0 .5em; line-height: 1.04; text-wrap: balance; }
       .copy p { margin: 0 0 1em; color: var(--ink); text-shadow: var(--tshadow); text-wrap: pretty; }
       .kicker { font: 400 .9375rem/1.2 var(--mono) !important; letter-spacing: .1em; text-transform: uppercase; color: var(--accent) !important; margin-bottom: 1.2em !important; }
       .aside { font-size: .9375em; color: var(--ink) !important; text-shadow: 0 0 6px rgba(3,6,12,.95), 0 0 16px rgba(3,6,12,.9); }
       figcaption { font: 400 .9375rem/1.5 var(--mono); letter-spacing: .03em; color: var(--ink-soft); margin-top: 8px; max-width: 46em; text-shadow: 0 1px 10px rgba(10,5,4,.8); }
-      .numbers { margin: 0 0 1.6em; display: grid; max-width: 29rem; }
+      :where(.numbers) { margin: 0 0 1.6em; display: grid; max-width: 29rem; }
       .numbers div { display: flex; align-items: baseline; gap: 8px; padding: .32em 0; }
       .numbers div::after { content: ''; order: 1; flex: 1; border-bottom: 1px dotted var(--ink-faint); transform: translateY(-.28em); }
       .numbers dt { order: 0; color: var(--ink-soft); }
