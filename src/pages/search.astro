@@ -315,7 +315,7 @@ const BROWSE: [string, string, string, string][] = [
       };
       const row = (cls: string, title: string, g: typeof hits) => `<li class="onward ${cls}"${g.length ? '' : ' hidden'}><h2>${title}</h2><ul>${g.map((h) => tile(h[0], h[2], h[1])).join('')}</ul></li>`;
       const like = lead && top1[1] === 'Star' ? (top1[8]?.split(';')[3] ?? '').split(',').map((slug) => all.find((e) => e[2] === `/stars/${slug}`)).filter((e) => !!e) : [];
-      const likeRow = like.length ? `<li class="onward stars"><h2>Stars like it</h2><ul>${like.map((h) => { const [, mag, bv] = h[8]!.split(';'); return dot(h[0], h[2], mag, `rgb(${tint(Number(bv)).join(',')})`); }).join('')}</ul></li>` : '';
+      const likeRow = like.length ? `<li class="onward stars"><h2>${top1[8]!.split(';')[5] ? `Other ${esc(top1[8]!.split(';')[5])}` : 'Stars like it'}</h2><ul>${like.map((h) => { const [, mag, bv] = h[8]!.split(';'); return dot(h[0], h[2], mag, `rgb(${tint(Number(bv)).join(',')})`); }).join('')}</ul></li>` : '';
       const under = belongs[0] === 'Its brightest stars' ? '<li class="onward belongs stars" hidden><h2>Its brightest stars</h2><ul></ul></li>' : belongs[0] && belongs[1].length ? row('belongs', belongs[0], belongs[1]) : '';
       const tiles = under + likeRow + (onward.length ? row('next', 'Go on to', onward) : '');
       rest = rest.filter((h) => !like.includes(h));

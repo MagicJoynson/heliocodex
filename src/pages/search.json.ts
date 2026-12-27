@@ -77,7 +77,9 @@ export const GET: APIRoute = async () => {
       // the same colour and size first, then others of the same size, the nearest in brightness leading
       const size = (k: string) => k.slice(1), off = (o: (typeof proper)[number]) => (kindOf(o.spect) === kind ? 0 : 100) + Math.abs(o.appMag - s.appMag);
       const like = proper.filter((o) => o !== s && (kindOf(o.spect) === kind || (!!size(kind) && size(kindOf(o.spect)) === size(kind)))).sort((a, b) => off(a) - off(b)).slice(0, 3);
-      out.at(-1)![8] = [s.constellation, s.appMag.toFixed(1), s.bv, like.map((o) => o.slug).join(','), compareEntries.some((e) => e.id === s.slug) ? '1' : ''].join(';');
+      out.at(-1)![8] = [s.constellation, s.appMag.toFixed(1), s.bv, like.map((o) => o.slug).join(','), compareEntries.some((e) => e.id === s.slug) ? '1' : '',
+        // where some match in size alone, the row is named for the size, not called "like it"
+        like.every((o) => kindOf(o.spect) === kind) ? '' : ({ I: 'supergiants', II: 'bright giants', III: 'giants', IV: 'subgiants', V: 'main sequence stars' } as Record<string, string>)[size(kind)]].join(';');
     }
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
