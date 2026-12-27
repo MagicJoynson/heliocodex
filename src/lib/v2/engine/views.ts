@@ -22,6 +22,7 @@ export interface View {
   time?: string;
   orbitHours?: number;
   stand:
+    | { kind: 'ground' /* standing on the moon itself, where the head turns and the eye stays put: ground-view.ts */ }
     | { kind: 'horizon'; height: number /* km */; above: number /* degrees from the horizon to the subject's middle */; low: number /* degrees the middle of the picture lies under the subject */; aside?: number; round?: number }
     | { kind: 'rings'; radii: number; lift: number; round: number }
     | { kind: 'pair'; radii: number; off: number /* times the distance between them */ }
@@ -47,6 +48,8 @@ export const VIEWS: View[] = [
   { id: 'saturn-from-iapetus', line: 'Seen from Iapetus', name: 'Saturn from Iapetus', from: 'iapetus', at: 'saturn', lens: 8, orbitHours: 1904, trailing: true, why: 'Its tilted path gives Iapetus a view of the rings the inner moons never get', stand: { kind: 'horizon', height: 3000, above: 2.6, low: 1 } },
   { id: 'neptune-from-triton', line: 'Seen from Triton', name: 'Neptune from Triton', from: 'triton', at: 'neptune', lens: 24, orbitHours: 141, why: 'Triton is the only large moon that goes round its planet backwards', stand: { kind: 'horizon', height: 1400, above: 7, low: 1.5, round: 90 } },
   { id: 'pluto-and-charon', line: 'With Charon', name: 'Pluto and Charon', from: 'pluto', at: 'charon', lens: 32, orbitHours: 153.3, why: 'Charon is half Pluto’s width, and they always show each other the same face', stand: { kind: 'pair', radii: 4.4, off: 22 } },
+  { id: 'europa-ground', line: 'Standing on Europa', name: 'Standing on Europa', from: 'europa', at: 'jupiter', lens: 48, time: '2027-02-11T08:00:00Z', why: 'Jupiter from Europa, seen from 17 m up. The ground is drawn, and the stars are brighter than eyes would see them', stand: { kind: 'ground' } },
+  { id: 'enceladus-ground', line: 'Standing on Enceladus', name: 'Standing on Enceladus', from: 'enceladus', at: 'saturn', lens: 48, time: '2027-02-12T08:00:00Z', why: 'Near Enceladus’s south pole. Its jets rise here; they are not drawn. The ground is drawn and the stars brightened', stand: { kind: 'ground' } },
 ];
 
 export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; spot: () => V3; north: V3; tall: () => boolean }
@@ -127,6 +130,8 @@ export function standAt(v: View, w: Where): Stand {
     const look = norm(sub(scale(sun, Math.cos(d)), scale(north, Math.sin(d))));
     return { eye, look, up: square(north, look, w.north) };
   }
+  // (standing on the moon itself has its own eye: ground-view.ts)
+  if (s.kind === 'ground') return { eye: from, look: norm(sub(at, from)), up: w.north };
   // close behind the nearer one, the other beyond its edge, seen from the Sun's side of the line between them
   const line = norm(sub(at, from)), side = square(norm(sub(w.sun(), from)), line, w.north);
   const t = s.off * D, eye = add(from, scale(sub(scale(side, Math.sin(t)), scale(line, Math.cos(t))), w.radius(v.from) * s.radii));

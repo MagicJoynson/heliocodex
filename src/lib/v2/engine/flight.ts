@@ -135,6 +135,8 @@ export function createFlight(canvas: HTMLElement) {
   let gear = 0; // 0 local, 1..GEARS.length the fixed speeds
   let onGear: ((g: number) => void) | null = null;
   let onPadFree: (() => void) | null = null;
+  /** while set, and the view is held still, drags and the wheel turn and zoom the head instead of the camera */
+  let head: { drag(dx: number, dy: number): void; zoom(by: number): void } | null = null;
   /** asks the world what the pointer is on, when the line through it meets nothing: a world too small to hit */
   let onAim: ((x: number, y: number) => { way: V3; far: number } | null) | null = null;
   let fovDeg = 55;
@@ -240,6 +242,7 @@ export function createFlight(canvas: HTMLElement) {
       }
     if (pointers.size === 1) {
       if (resting) { if (Math.hypot(e.clientX - resting.x, e.clientY - resting.y) > 12) resting = null; }
+      else if (head && mode === 'idle') head.drag(e.clientX - p.x, e.clientY - p.y);
       else { look.dx += e.clientX - p.x; look.dy += e.clientY - p.y; }
     }
     p.x = e.clientX; p.y = e.clientY;
@@ -249,7 +252,8 @@ export function createFlight(canvas: HTMLElement) {
       if (pinch0 > 0 && d > 0) {
         // two fingertips almost touching: a pixel there would be a leap, so the gap counts as at least 40 pixels
         const by = Math.max(40, pinch0) / Math.max(40, d);
-        if (mode === 'orbit') zoomBy *= by;
+        if (head && mode === 'idle') head.zoom(by);
+        else if (mode === 'orbit') zoomBy *= by;
         else if (mode === 'free') { pinchLeft = clamp(pinchLeft + Math.log(by), -3, 3); zoomAt = null; }
       }
       pinch0 = d;
@@ -286,7 +290,8 @@ export function createFlight(canvas: HTMLElement) {
     const own = (e as WheelEvent & { wheelDeltaY?: number }).wheelDeltaY;
     wheelNotched &&= !e.ctrlKey && (e.deltaMode === 1 || (!!own && own % 120 === 0));
     const by = notches * 0.18 * (wheelNotched ? 1 + clamp((wheelRun - 4) / 4, 0, 3) : 1);
-    if (mode === 'free') {
+    if (head && mode === 'idle') head.zoom(Math.exp(by));
+    else if (mode === 'free') {
       pinchLeft = clamp(pinchLeft + by, -3, 3);
       zoomAt = by < 0 ? { x: e.clientX, y: e.clientY } : null;
     } else zoomBy *= Math.exp(by);
@@ -782,7 +787,15 @@ export function createFlight(canvas: HTMLElement) {
         const go = reduced || Math.abs(pinchLeft) < 1e-3 ? pinchLeft : pinchLeft * (1 - Math.exp(-wall * 9));
         pinchLeft -= go;
         const mid = pinchTo(near.ahead, near.radius, alt, upLocal);
-        const { way, far } = zoomAt && go < 0 ? pointerTo(zoomAt, mid, near.ahead, near.radius, alt, upLocal) : mid;
+        let { way, far } = zoomAt && go < 0 ? pointerTo(zoomAt, mid, near.ahead, near.radius, alt, upLocal) : mid;
+        // backing out after a look round: the world you left turns gently to the middle as it shrinks, so you never
+        // end up in empty space wondering where it went. Not down among its hills, or close to some other world.
+        const home = sub(focus.centre(), pos), hd = len(home);
+        if (go > 0 && alt > near.radius / 2 && hd > focus.radius && (alt > 20 * near.radius || len(sub(near.centre, focus.centre())) <= focus.radius)) {
+          way = scale(home, 1 / hd); far = hd - focus.radius;
+          const off = Math.acos(clamp(dot(fwd(), way), -1, 1)), axis = cross(fwd(), way);
+          if (len(axis) > 1e-6) { rotate(norm(axis), off * (1 - Math.exp(-go * 2))); lastLookAt = performance.now(); }
+        }
         let by = far * (1 - Math.exp(go)); // metres towards it, or away if below 0
         const d = by < 0 ? scale(way, -1) : way;
         // never into whatever is in the way, in front or behind, and never more than most of the way down to the ground
@@ -886,6 +899,7 @@ export function createFlight(canvas: HTMLElement) {
     setGear,
     onGear(cb: (g: number) => void) { onGear = cb; },
     onPadFree(cb: () => void) { onPadFree = cb; },
+    turnHead(h: typeof head) { head = h; },
     /** names and lines of text lie over the view: a drag or a pinch that begins on one works as it does beside it */
     dragFrom(el: HTMLElement, when: () => boolean = () => true) {
       el.addEventListener('pointerdown', (e) => { if ((e.pointerType === 'touch' || (e.pointerType === 'mouse' && e.button === 0)) && when()) down(e, true); });

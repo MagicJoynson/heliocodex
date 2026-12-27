@@ -1,6 +1,7 @@
 // Cassini's last morning, played in twenty seconds: the whole of Saturn with the craft coming in along its path, down
 // beside it over the cloud tops, then the tumble and the fading out. The clock and the camera are worked out from the
 // seconds gone; the places are the same ones the rest of the view uses.
+import { belowWords } from './ride-pace';
 import { add, cross, dot, len, norm, scale, sub, type V3 } from './vec';
 
 /** how long it takes, seconds */
@@ -23,7 +24,7 @@ export function diveDate(t: number): number {
 }
 
 /** Where to stand and what to look at. `craft` is where Cassini is from Saturn's middle, `was` where it was a second of its own time before. */
-export function diveShot(t: number, craft: V3, was: V3, pole: V3, toSun: V3, radius: number) {
+export function diveShot(t: number, craft: V3, was: V3, pole: V3, toSun: V3, radius: number, /** on a wide screen, the tangent of half the lens’s height */ words = 0) {
   const north = scale(pole, dot(pole, toSun) >= 0 ? 1 : -1); // the side of the rings the Sun is on
   // far off: above the lit side of the rings, Saturn in the middle
   const wide = scale(norm(add(add(scale(toSun, 0.7), scale(north, 0.55)), scale(norm(cross(north, toSun)), 0.45))), radius * 6.5);
@@ -49,6 +50,7 @@ export function diveShot(t: number, craft: V3, was: V3, pole: V3, toSun: V3, rad
   const off = Math.acos(Math.min(1, dot(look, toCraft)));
   const most = 0.42 - 0.12 * k;
   if (off > most) look = norm(mix(toCraft, look, most / off));
+  if (words) look = belowWords(look, top, sub(craft, eye), words);
   // (the dish holds on the Earth until the last minute, from 17 seconds in; then it tumbles and is lost to sight)
   return { eye, look, up: norm(sub(top, scale(look, dot(top, look)))), turn: Math.max(0, t - 17) ** 2 * 0.45, fade: ease((t - 18) / 1.5), path: 1 - ease((t - 7) / 2), mark: 1 - ease((t - 9.6) / 0.8) };
 }

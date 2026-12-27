@@ -1,3 +1,4 @@
+import { tritonAt } from './voyager-pass';
 import { positionAU, centuriesSinceJ2000 } from '../../orbit';
 import { keplerPosition, eclToEngine } from '../atlas/kepler';
 import type { Body, KeplerOrbit } from '../atlas/types';
@@ -56,6 +57,9 @@ export function createSystem(bodies: Body[]) {
     if (!b || b.orientationUnknown) return null;
     let p: V3 | null = null;
     const o = b.orbit;
+    // round Voyager 2's flyby Triton is where JPL puts it: our fitted orbit is for this century
+    const flyby = id === 'triton' ? tritonAt(jd()) : null;
+    if (flyby) { const n = pos('neptune')!; p = [n[0] + flyby[0], n[1] + flyby[1], n[2] + flyby[2]]; cache.set(id, { tick, p }); return p; }
     if (o.type === 'fixed') p = [0, 0, 0];
     else if (o.type === 'jpl-approx') {
       const a = eclToWorld(positionAU(o.slug, centuriesSinceJ2000(simMs)));

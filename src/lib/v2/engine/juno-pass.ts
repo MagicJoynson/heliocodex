@@ -93,7 +93,7 @@ export function passShot(/** the clock's own date: it keeps whole milliseconds, 
   // (by where Jupiter stands from the craft, which changes slowly, so the turning is slow as well)
   const gap = Math.acos(Math.min(1, Math.max(-1, dot(look, middle)))), most = (tall ? 0.42 : 0.4) + 0.7 * Math.asin(Math.min(1, radius / len(craft)));
   if (gap > most) {
-    const axis = norm(cross(look, middle)), by = (gap - most) * ease(k * 3);
+    const axis = norm(cross(look, middle)), by = (gap - most) * ease(k * (tall ? 3 : 9));
     look = turn(look, axis, by); top = turn(top, axis, by); from = turn(from, axis, by);
   }
 
