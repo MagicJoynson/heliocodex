@@ -559,6 +559,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="photograph">A photograph of the central part of the galaxy.</b> A Hubble mosaic of the Triangulum Galaxy, cut down in size. Credit: NASA, ESA, and M. Durbin, J. Dalcanton, and B. F. Williams (University of Washington), CC BY 4.0.',
     },
     go: 'galaxy:Triangulum',
+    atlas: '/atlas/galaxies',
     lessons: ['kinds-of-galaxy', 'how-galaxies-form-and-change'],
     sources: [
       { label: 'ESO, eso1424: Triangulum galaxy snapped by VST', url: 'https://www.eso.org/public/news/eso1424/' },
@@ -668,6 +669,7 @@ export const DEEP_SKY: DeepSky[] = [
     id: 'small-magellanic-cloud',
     name: 'The Small Magellanic Cloud',
     go: 'galaxy:SMC',
+    atlas: '/atlas/galaxies',
     kind: 'Irregular dwarf galaxy',
     summary: 'The Small Magellanic Cloud is a dwarf galaxy about 200,000 light years away in the constellation Tucana, the smaller twin of the Large Magellanic Cloud.',
     lead: 'A dwarf galaxy and the smaller twin of the Large Magellanic Cloud, among the closest galaxies to the Milky Way.',
@@ -3409,6 +3411,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="photograph">A photograph.</b> Messier 110, from a ground-based telescope, cropped and reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
+    atlas: '/atlas/galaxies',
     sources: [
       { label: 'NASA, Hubble Messier catalog: M110', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-110/' },
       { label: 'ESA/Hubble, potw1937a: Not So Dead After All', url: 'https://esahubble.org/images/potw1937a/' },
@@ -4694,6 +4697,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="photograph">A photograph.</b> Messier 32, the small oval near the bottom, beside the Andromeda Galaxy. From a ground-based telescope, cropped and reduced in size. Credit: Bill Schoening, Vanessa Harvey/REU program/NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy'],
+    atlas: '/atlas/galaxies',
     sources: [
       { label: 'NOIRLab, image noao-02326: M32', url: 'https://noirlab.edu/public/images/noao-02326/' },
       { label: 'NASA, Hubble’s Messier Catalog: Messier 32', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-32/' },
@@ -4962,6 +4966,7 @@ export const DEEP_SKY: DeepSky[] = [
     id: 'messier-45',
     name: 'The Pleiades',
     go: 'pleiades',
+    atlas: '/atlas#mark-pleiades',
     kind: 'Open cluster',
     summary: 'Messier 45, the Pleiades, is an open cluster in Taurus, easy to see without a telescope and wrapped in blue nebulosity.',
     lead: 'Also called the Seven Sisters: hot, bright stars lit up in a blue haze of dust.',
@@ -5248,6 +5253,7 @@ export const DEEP_SKY: DeepSky[] = [
       caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet and infrared.</b> The centre of M87. The blue streak is the jet of particles thrown out from just outside the black hole. Credit: The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0.',
     },
     lessons: ['kinds-of-galaxy', 'active-galaxies-and-quasars'],
+    atlas: '/atlas#mark-m87',
     sources: [
       { label: 'NASA, Astronomy Picture of the Day, 20 May 2010: M87', url: 'https://science.nasa.gov/image-article/apod-2010-may-20-m87-elliptical-galaxy-with-jet/' },
       { label: 'NASA, Hubble Messier catalog: M87', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/' },
@@ -5261,6 +5267,7 @@ export const DEEP_SKY: DeepSky[] = [
     name: 'Sagittarius A*',
     go: 'milky-way',
     goLabel: 'See where it lies in the galaxy',
+    atlas: '/atlas#mark-galactic-centre',
     kind: 'Supermassive black hole',
     summary: 'Sagittarius A* is the black hole at the centre of the Milky Way, about 27,000 light years away and about four million times the mass of the Sun, in the direction of the constellation Sagittarius.',
     lead: 'The black hole at the middle of our own galaxy, seen as a dark shadow inside a ring of glowing gas.',

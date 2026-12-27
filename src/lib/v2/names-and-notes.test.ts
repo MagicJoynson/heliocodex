@@ -6,6 +6,7 @@ import { PLACES, ALIASES } from './goto-places';
 import { missingPlaces } from './missing-places';
 import { allBodies } from '../../data/bodies/index';
 import { viewNote } from './view-note';
+import { landmarks } from './atlas/landmarks';
 
 const failed: string[] = [];
 const found = (typed: string) => GALAXY_NAMES.filter(([, name, others]) => answersTo(typed, name, others)).map(([, name]) => name);
@@ -48,6 +49,20 @@ if (viewNote('Under the rings', undefined) !== 'Under the rings') failed.push('a
   for (const [names] of missingPlaces) for (const n of names) {
     const hit = all.find(([, shown, hay]) => nearness(n, shown, hay) < 2);
     if (hit) failed.push(`"${n}" is listed as not drawn, yet Go to has ${hit[1]} (${hit[0]})`);
+  }
+}
+
+// A galaxy or nebula page offers In 3D exactly where the view draws it (M32 and NGC 205 are only a ring marking the
+// place, so their pages offer none), and only charts that exist.
+{
+  const by3d = DEEP_SKY.filter((d) => d.go).map((d) => d.id).sort().join();
+  const want = 'andromeda-galaxy,large-magellanic-cloud,messier-45,orion-nebula,sagittarius-a-star,small-magellanic-cloud,triangulum-galaxy';
+  if (by3d !== want) failed.push(`pages with In 3D are ${by3d}`);
+  const goes = new Set(['milky-way', 'orion-nebula', 'pleiades', ...GALAXY_NAMES.map(([id]) => id)]);
+  const marks = new Set(landmarks.map((l) => `/atlas#mark-${l.id}`));
+  for (const d of DEEP_SKY) {
+    if (d.go && !goes.has(d.go)) failed.push(`${d.id} flies to ${d.go}, which is not a place`);
+    if (d.atlas && d.atlas !== '/atlas/galaxies' && !marks.has(d.atlas)) failed.push(`${d.id}: no such chart, ${d.atlas}`);
   }
 }
 
