@@ -30,6 +30,9 @@ for (const width of [1440, 390]) {
   for (const name of pages) {
     await page.goto(`${base}/atlas/${name}`);
     await page.waitForTimeout(1200);
+    // the drawings' script must have run, or the rest of this check passes on a page it never changed
+    const idle = await page.locator('.plate-holder:not([data-framed])').count();
+    if (idle) { bad++; console.log(`${width}px  /atlas/${name}  ${idle} drawing(s) the page's script never reached`); }
     const shift = await page.evaluate(() => window.__shift);
     if (shift > 0.05) { bad++; console.log(`${width}px  /atlas/${name}  jumps as it loads  ${shift.toFixed(3)}`); }
     const result = await page.evaluate(() => {
