@@ -7,6 +7,7 @@ import { outlineWorlds, PLANET_PAGES, KIND_NAMES, kindName, nameOf } from '../li
 import { allStars, pageStars } from '../lib/sky/starlist';
 import { slugOf } from '../lib/sky/star';
 import { COMMON_NAMES, calledBy } from '../data/common-names';
+import { compareEntries } from '../lib/sky/compare';
 import { allTerms, allLessons, allFacts } from '../lib/v2/margin/content';
 import { sections } from '../lib/nav';
 import { landmarks } from '../lib/v2/atlas/landmarks';
@@ -26,7 +27,7 @@ const NICKNAME: Record<string, string> = {
 };
 
 export const GET: APIRoute = async () => {
-  type E = [string, string, string, string?, string?, string?, string?, string[]?];
+  type E = [string, string, string, string?, string?, string?, string?, string[]?, string?];
   const out: E[] = [];
   const lessonList = await allLessons();
   const factList = await allFacts();
@@ -60,12 +61,24 @@ export const GET: APIRoute = async () => {
   for (const s of sections) out.push([s.label, 'Page', s.href, PAGE_ALSO[s.href]]);
   out.push(['A fact at a time', 'Page', '/learn/facts/random', 'random fact surprising']);
   out.push(['Saved and read', 'Page', '/saved', 'bookmarks saved pages progress lessons read forget']);
+  // a star's spectral class and how big it is for its class, as in "M1Ia" or "A0V"
+  const kindOf = (sp: string | null) => { const t = (sp ?? '').trim(); return /^D/.test(t) ? 'D' : (t[0] ?? '') + (/(III|II|IV|Ia|Ib|I|V)(?![IV])/.exec(t.slice(1))?.[1].replace(/^I[ab]$/, 'I') ?? ''); };
+  const proper = pageStars().filter((s) => s.proper);
   for (const s of pageStars()) {
     // "Alpha-1 Centauri" is also found as "Alpha Centauri", the way people type a double star's name
     const plain = s.catalogue?.replace(/^(\w+)-\d+ /, '$1 ');
     const also = [...new Set([s.catalogue, plain])].filter((x) => x && x !== s.name).concat([s.hip ? `HIP ${s.hip}` : '', s.hd ? `HD ${s.hd}` : '']).filter(Boolean).join(' ');
     out.push([s.name, s.proper ? 'Star' : 'Star (catalogue)', `/stars/${s.slug}`, also || undefined, undefined, goStar(s.index)]);
     if (COMMON_NAMES[s.slug]) out.at(-1)![7] = calledBy(s.slug);
+    // under a named star's answer: the lesson that explains its kind, its constellation and the named stars most like it
+    if (s.proper) {
+      const kind = kindOf(s.spect);
+      out.at(-1)![6] = /D/.test(kind) ? 'white-dwarfs' : /I/.test(kind.slice(1)) && !/IV|V/.test(kind) ? 'giants-and-supergiants' : /^M.*V$/.test(kind) ? 'red-dwarfs' : 'what-a-star-is';
+      // the same colour and size first, then others of the same size, the nearest in brightness leading
+      const size = (k: string) => k.slice(1), off = (o: (typeof proper)[number]) => (kindOf(o.spect) === kind ? 0 : 100) + Math.abs(o.appMag - s.appMag);
+      const like = proper.filter((o) => o !== s && (kindOf(o.spect) === kind || (!!size(kind) && size(kindOf(o.spect)) === size(kind)))).sort((a, b) => off(a) - off(b)).slice(0, 3);
+      out.at(-1)![8] = [s.constellation, s.appMag.toFixed(1), s.bv, like.map((o) => o.slug).join(','), compareEntries.some((e) => e.id === s.slug) ? '1' : ''].join(';');
+    }
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
   for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : /black hole/i.test(d.kind) ? 'Black hole' : /star cloud/i.test(d.kind) ? 'Star cloud' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
@@ -96,6 +109,6 @@ export const GET: APIRoute = async () => {
   const LOCAL_GROUP: Record<string, string> = { 'andromeda galaxy': 'galaxy:Andromeda', 'triangulum galaxy': 'galaxy:Triangulum', 'large magellanic cloud': 'galaxy:LMC', 'small magellanic cloud': 'galaxy:SMC', 'magellanic clouds': 'local-group' };
   for (const e of out) if (!e[5]) e[5] = LOCAL_GROUP[e[0].toLowerCase()];
   // Trailing empty fields are left off, so most entries stay three or four items long.
-  const trim = (e: E) => { const a: (string | string[] | undefined)[] = [e[0], e[1], e[2], e[3] ?? '', e[4] ?? '', e[5] ?? '', e[6] ?? '', e[7] ?? '']; while (a.length > 3 && !a[a.length - 1]) a.pop(); return a; };
+  const trim = (e: E) => { const a: (string | string[] | undefined)[] = [e[0], e[1], e[2], e[3] ?? '', e[4] ?? '', e[5] ?? '', e[6] ?? '', e[7] ?? '', e[8] ?? '']; while (a.length > 3 && !a[a.length - 1]) a.pop(); return a; };
   return new Response(JSON.stringify(out.map(trim)), { headers: { 'content-type': 'application/json' } });
 };
