@@ -5342,5 +5342,117 @@
   "kind": "A photograph in X-rays, with the colours chosen.",
   "credit": "NASA/CXC/SAO",
   "from": "/img/open/chandra-cassiopeia-a.webp"
+ },
+ "/learn/galaxy-clusters": {
+  "src": "/img/share/learn-galaxy-clusters.jpg",
+  "alt": "A black field scattered with dozens of soft yellow oval galaxies of different sizes, one tilted blue spiral, and many tiny distant galaxies between them.",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0",
+  "from": "/img/learn/coma-cluster-hubble.jpg"
+ },
+ "/learn/finding-the-size-of-everything": {
+  "src": "/img/share/learn-finding-the-size-of-everything.jpg",
+  "alt": "A real picture from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012",
+  "kind": "A photograph.",
+  "credit": "NASA/SDO, HMI",
+  "from": "/img/learn/venus-transit-2012-sdo.jpg"
+ },
+ "/learn/do-black-holes-last-for-ever": {
+  "src": "/img/share/learn-do-black-holes-last-for-ever.jpg",
+  "alt": "A glowing orange ring round a dark centre",
+  "kind": "A picture made from radio signals.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/learn/m87-black-hole-eht.jpg"
+ },
+ "/learn/gravitational-waves": {
+  "src": "/img/share/learn-gravitational-waves.jpg",
+  "alt": "Two views from above, each showing two long straight lines meeting at a corner: one in pale desert, one among forest shown in red",
+  "kind": "A composite: two satellite pictures, in false colour.",
+  "credit": "NASA/METI/AIST/Japan Space Systems and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/ligo-hanford-livingston-aster.jpg"
+ },
+ "/learn/how-a-rocket-works": {
+  "src": "/img/share/learn-how-a-rocket-works.jpg",
+  "alt": "the Saturn V rocket carrying Apollo 11 lifts off from the Kennedy Space Center in Florida on 16 July 1969",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/apollo-11-launch-1969.jpg"
+ },
+ "/learn/gravity-as-bent-space-and-time": {
+  "src": "/img/share/learn-gravity-as-bent-space-and-time.jpg",
+  "alt": "A black disc surrounded by a soft white glow with streamers, in a dark sky.",
+  "kind": "A photograph.",
+  "credit": "NASA/Aubrey Gemignani",
+  "from": "/img/learn/total-solar-eclipse-2017.jpg"
+ },
+ "/learn/how-we-know-there-was-a-big-bang": {
+  "src": "/img/share/learn-how-we-know-there-was-a-big-bang.jpg",
+  "alt": "An oval map of the whole sky mottled evenly in blue, green, yellow and red specks.",
+  "kind": "A diagram: a map in chosen colours, not a photograph.",
+  "credit": "NASA/WMAP Science Team",
+  "from": "/img/learn/cmb-wmap-9-year.jpg"
+ },
+ "/learn/looking-up-for-yourself": {
+  "src": "/img/share/learn-looking-up-for-yourself.jpg",
+  "alt": "A wide strip of sky with a bright, dusty band of stars running straight across the middle, thickest and brightest at the centre, with two small fuzzy patches below it.",
+  "kind": "A photograph, stitched together from many.",
+  "credit": "ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/learn/milky-way-panorama-eso.jpg"
+ },
+ "/learn/how-galaxies-form-and-change": {
+  "src": "/img/share/learn-how-galaxies-form-and-change.jpg",
+  "alt": "Bode’s Galaxy, a spiral about 11.6 million light years away, by the Hubble Space Telescope",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0",
+  "from": "/img/learn/bodes-galaxy-hubble.jpg"
+ },
+ "/learn/seasons": {
+  "src": "/img/share/learn-seasons.jpg",
+  "alt": "Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge.",
+  "kind": "A composite.",
+  "credit": "NASA EPIC Team, from the DSCOVR spacecraft",
+  "from": "/img/learn/earth-epic-june-december-2025.jpg"
+ },
+ "/learn/space-and-time-are-not-fixed": {
+  "src": "/img/share/learn-space-and-time-are-not-fixed.jpg",
+  "alt": "A view from above of green fields and towns beside a blue lake, with a large yellow circle drawn over the land and an airport runway beside it",
+  "kind": "A photograph from a satellite, in false colour, with the ring drawn on.",
+  "credit": "NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/cern-lhc-ring-from-space-aster.jpg"
+ },
+ "/learn/redshift-and-the-doppler-effect": {
+  "src": "/img/share/learn-redshift-and-the-doppler-effect.jpg",
+  "alt": "A crowd of yellow galaxies with thin blue arcs of light curving among them",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA/Hubble, HST Frontier Fields, CC BY 4.0",
+  "from": "/img/learn/abell-370-hubble.jpg"
+ },
+ "/learn/the-expanding-universe": {
+  "src": "/img/share/learn-the-expanding-universe.jpg",
+  "alt": "Thousands of galaxies of every colour, some stretched into arcs, with a few spiked stars in front",
+  "kind": "A photograph, in infrared light.",
+  "credit": "NASA, ESA, CSA, STScI, CC BY 4.0",
+  "from": "/img/learn/webb-first-deep-field.jpg"
+ },
+ "/learn/the-people-who-changed-the-picture": {
+  "src": "/img/share/learn-the-people-who-changed-the-picture.jpg",
+  "alt": "Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks.",
+  "kind": "A picture made from a spectrograph’s readings.",
+  "credit": "N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0",
+  "from": "/img/learn/solar-spectrum-kitt-peak.jpg"
+ },
+ "/learn/the-earth-as-a-planet": {
+  "src": "/img/share/learn-the-earth-as-a-planet.jpg",
+  "alt": "The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom.",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/earth-blue-marble-apollo-17.jpg"
+ },
+ "/learn/tides": {
+  "src": "/img/share/learn-tides.jpg",
+  "alt": "Two satellite pictures of the same bay, one above the other. In the top one the bay is full of purple water. In the bottom one most of it is bare mud and sand with winding channels.",
+  "kind": "A composite: two satellite pictures, with chosen colours.",
+  "credit": "NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/bay-of-fundy-tides-aster.jpg"
  }
 }
