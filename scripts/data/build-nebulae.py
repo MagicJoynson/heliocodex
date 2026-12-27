@@ -87,7 +87,7 @@ NEBULAE = (
     ('southern-ring', 'public/img/open/southern-ring.webp', 1200, 0.06, (0.49, 0.48, 0.36, 0.34, 0.52, 0.5), None),
     ('little-dumbbell', 'public/img/learn/m76-little-dumbbell-hubble.jpg', 1100, 0.06, (0.5, 0.5, 0.41, 0.28, 0.52, 0.38), None),
     ('owl', 'public/img/learn/m97-owl-nebula-gemini.jpg', 1100, 0.04, (0.505, 0.49, 0.42, 0.41, 0.49, 0.48), None),
-    ('cas-a', 'public/img/learn/cassiopeia-a-webb.jpg', 1100, 0.07, (0.48, 0.48, 0.38, 0.42, 0.5, 0.55), None),
+    ('cas-a', 'public/img/learn/cassiopeia-a-webb.jpg', 1100, 0.07, (0.485, 0.49, 0.29, 0.32, 0.415, 0.47), None),
 )
 
 for name, src, side, edge, oval, keep in NEBULAE:
