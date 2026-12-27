@@ -21,13 +21,11 @@ import '../styles/picture-view.css';
 interface Props { c: Craft & { differs?: string }; home: [name: string, href: string]; opens?: { id: string; photo: OpenPhotoData } }
 const { c, home, opens } = Astro.props;
 const crumbs: [string, string][] = [home];
-const headHtml = head({ crumbs, name: c.name, kind: c.kind, lead: c.lead });
 const route = opens && ROUTES.find((r) => r.id === c.id);
 // the story in its own order: the path comes first only where the path is the story
 const parts: ('way' | (typeof c.chapters)[number])[] = [...c.chapters];
 if (route) parts.splice(c.wayAfter ?? 0, 0, 'way');
 const craftBy = c.picture?.caption.match(/Credit: (.*?)\.?$/)?.[1].replace(/<[^>]+>/g, '');
-const lead = opens ? undefined : c.picture;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // the craft that stand in the 3D view, and what there is to do there; the others have no link, since it would open a planet instead
 const IN_3D: Record<string, [id: string, ride: boolean]> = { 'voyager-1': ['voyager-1', false], 'voyager-2': ['voyager-2', true], juno: ['juno', true], 'cassini-huygens': ['cassini', true], webb: ['webb', false] };
@@ -40,27 +38,13 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
 <Reading title={c.name} path={`${home[1]}/${c.id}`} description={desc}>
   <style is:inline set:html={sooner}></style>
   <article class:list={['rec craft-record', { 'scope-record': home[1] === '/telescopes' }]}>
-    {opens ? (
       <OpenPhoto id={opens.id} photo={opens.photo} crumbs={crumbs} name={c.name} kind={c.kind} first={c.shows} lead={c.lead} bar={bar} short>
         {go && <p slot="next" class="craft-go"><a href={`/explore?go=craft:${go}`}>{goSays}</a></p>}
         {/* the craft itself stands on the picture it took, so that the page does not look like the planet's; on a phone it goes under the picture, which stays whole */}
         {c.tookIt && home[1] !== '/telescopes' && <a slot="inset" class="craft-inset" href={c.picture!.src} data-picture data-w={c.picture!.width} data-h={c.picture!.height} data-say={c.picture!.caption} aria-label={`${c.tookIt}. Credit: ${craftBy} See it full screen`}><img src={(c.close ?? c.picture)!.src} alt={c.picture!.alt} width={(c.close ?? c.picture)!.width} height={(c.close ?? c.picture)!.height} /><span>{c.tookIt}. <small>Credit: {craftBy!.split('/').map((t, i) => <>{i > 0 && <>/<wbr /></>}{t}</>)}</small></span></a>}
         {c.tookIt && <a class:list={['craft-under', { stands: (c.close ?? c.picture)!.height > (c.close ?? c.picture)!.width * 1.2 }]} href={c.picture!.src} data-picture data-w={c.picture!.width} data-h={c.picture!.height} data-say={c.picture!.caption} aria-label={`${c.tookIt}. Credit: ${craftBy} See it full screen`}><img src={(c.close ?? c.picture)!.src} alt={c.picture!.alt} width={(c.close ?? c.picture)!.width} height={(c.close ?? c.picture)!.height} /><span>{c.tookIt}. <small>Credit: {craftBy!.split('/').map((t, i) => <>{i > 0 && <>/<wbr /></>}{t}</>)}</small></span></a>}
       </OpenPhoto>
-    ) : (
-      <>
-        <Fragment set:html={headHtml} />
-        <Fragment set:html={bar} />
-      </>
-    )}
-    <section class:list={['rec-top short', { 'no-pic': !lead }]} id="data">
-      {lead && (
-        <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
-          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
-          <a class="craft-open" href={lead.src} data-picture data-w={lead.width} data-h={lead.height}>See it full screen</a>
-          <figcaption set:html={lead.caption} />
-        </figure>
-      )}
+    <section class="rec-top short no-pic" id="data">
       <div>
         <Fragment set:html={shortSheet(opens ? c.cells.filter((x) => x.key !== 'type') : c.cells)} />
         <p class="rec-go" id="lessons">
@@ -102,13 +86,7 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
 
 <style is:global>
   .rec-sheet dd b { white-space: normal; overflow-wrap: anywhere; }
-  .craft-record .rec-top > .rec-pic { order: 0; }
-  /* the photograph fills its column and is shown whole, so nothing of the craft is trimmed; never wider than its own pixels */
-  .craft-record .rec-pic img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; aspect-ratio: auto; max-height: none; }
-  /* the same button as the other pages that open a picture full screen */
-  .craft-open { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; margin-top: .8rem; padding: 0 1.1rem; font: 400 1.0625rem/1.2 var(--serif); color: var(--ink); text-decoration: none; border: 1px solid rgba(235, 230, 219, .55); border-radius: 999px; }
-  .craft-open:hover { border-color: var(--accent); color: var(--accent); }
-  @media print { .craft-open, .craft-inset { display: none; } }
+  @media print { .craft-inset { display: none; } }
   .craft-inset { position: absolute; z-index: 3; right: calc(50% - min(50%, var(--page) / 2) + var(--gutter)); bottom: clamp(1.2rem, 2.6vw, 2.2rem); width: clamp(min(9rem, 18vw), 13vw, 15rem); color: var(--ink); text-decoration: none; font: 400 1rem/1.35 var(--r-serif); }
   .craft-go { margin-top: .9rem !important; font-size: 1.0625rem; }
   .craft-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: var(--accent); color: #1a1205; font: 500 1rem/1.2 var(--serif); text-decoration: none; }
@@ -131,13 +109,18 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
   .scope-record .op-words .op-kind, .scope-record .op-words .crumbs { text-shadow: 0 0 .15em #000, 0 0 .2em #000, 0 0 .4em rgba(0, 0, 0, .9); }
   /* a telescope's name is long, so its own picture stands under the one it took, beside the first words */
   @media (min-width: 761px) {
-    .scope-record .op-fig .op-lead:has(> .craft-under) { display: block; grid-area: 3 / 1 / auto / -1; justify-self: end; width: 19rem; font-size: 1rem; }
-    .scope-record .op-fig .op-lead:not(:has(> .craft-under)) { max-width: min(48rem, calc(100% - 21rem)); }
+    .scope-record .op-fig .op-lead:has(> .craft-under) { display: block; width: min(19rem, 100%); font-size: 1rem; }
     .scope-record .craft-under { grid-template-columns: 7.5rem 1fr; }
     .scope-record .craft-under img { height: 6rem; }
     .scope-record .craft-under.stands { grid-template-columns: 6.5rem 1fr; }
     .scope-record .craft-under.stands img { height: 9.1rem; }
   }
+  @media (min-width: 761px) and (max-width: 62.49em) {
+    .scope-record .op-fig .op-lead:has(> .craft-under) { grid-area: 3 / 1 / auto / -1; justify-self: end; }
+    .scope-record .op-fig .op-lead:not(:has(> .craft-under)) { max-width: min(48rem, calc(100% - 21rem)); }
+  }
+  /* where the first words stand beside the caption, it goes under the caption */
+  @media (min-width: 62.5em) { .scope-record .op-fig:has(.op-next) { grid-template-rows: auto auto auto 1fr; } .scope-record .op-fig .op-next { grid-row: 2 / 5; } .scope-record .op-fig .op-lead:has(> .craft-under) { grid-area: 4 / 2; margin-top: 1rem; } }
   @media (min-width: 761px) and (max-width: 47.5em) { .scope-record .op-fig .op-lead:has(> .craft-under) { grid-area: 4 / 1 / auto / -1; justify-self: start; } .scope-record .op-fig .op-lead:not(:has(> .craft-under)) { max-width: none; } }
   .craft-way .cr { margin: 0; }
   .craft-way h2 { margin: 0 0 .8rem; }

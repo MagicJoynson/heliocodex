@@ -91,7 +91,8 @@ for px, name in ((1100, 'earth-whole'), (720, 'earth-whole-720')):
     whole.resize((px, px), Image.LANCZOS).save(f'{PLANETS}{name}.webp', quality=76, method=6)
 for name in ('mercury', 'venus', 'earth', 'mars', 'jupiter', 'neptune'):
     im = whole if name == 'earth' else Image.open(f'{PLANETS}{name}-tall.webp').convert('RGB')
-    im.resize((960, round(960 * im.height / im.width)), Image.LANCZOS).save(f'{PLANETS}{name}-phone.webp', quality=72, method=6)
+    w, q = (960, 72) if name in ('jupiter', 'neptune') else (800, 66)  # rock and cloud are heavy, and these four load while the first screen is still coming in
+    im.resize((w, round(w * im.height / im.width)), Image.LANCZOS).save(f'{PLANETS}{name}-phone.webp', quality=q, method=6)
 for name in ('mercury', 'venus'):  # two to a row, so half a window each
     im = Image.open(f'{PLANETS}{name}.webp').convert('RGB')
     im.resize((1000, round(1000 * im.height / im.width)), Image.LANCZOS).save(f'{PLANETS}{name}-1000.webp', quality=76, method=6)

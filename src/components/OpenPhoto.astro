@@ -10,8 +10,8 @@ import '../styles/picture-view.css';
 // An object's page has a trail, a kind and a bar of tabs. A section's page has none of them: `kind` can be a link to the object in the picture (`kindHref`), and its lead comes in the slot, since it may hold links.
 // `first`: one sentence on what the picture shows, before the lead; the lead alone is still what search and the page's description use.
 // `short`: on a phone the caption waits behind one press, and what kind of picture it is and who made it stay in sight.
-interface Props { short?: boolean; id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; first?: string; lead?: string; bar?: string }
-const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short } = Astro.props;
+interface Props { short?: boolean; /** the slot `next` comes before the first words, not after them */ nextFirst?: boolean; id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; first?: string; lead?: string; bar?: string }
+const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short, nextFirst } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
 const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${short ? '<details class="op-say"><summary>About this picture</summary></details>' : ''}<span class="op-cap">${p.caption}</span> <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky || p.over ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
@@ -65,7 +65,7 @@ const waits = (s: Sky, k: string, own: string) => {
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
     {/* the one best thing to do next (when it is up tonight, or a ride in 3D) goes straight under those words, before the credit; where the first words tell the reader where to look, it goes before them */}
     {(lead || Astro.slots.has('next')) && (Astro.slots.has('next')
-      ? <div class:list={['op-lead', 'op-next', { 'op-first': first }]}>{first ? <><slot name="next" /><p>{first} <span class="rec-lead">{lead}</span></p></> : <>{lead && <p class="rec-lead">{lead}</p>}<slot name="next" /></>}</div>
+      ? <div class:list={['op-lead', 'op-next', { 'op-first': first, 'op-now-first': nextFirst }]}>{nextFirst && <slot name="next" />}{first ? <p>{first} <span class="rec-lead">{lead}</span></p> : lead && <p class="rec-lead">{lead}</p>}{!nextFirst && <slot name="next" />}</div>
       : first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
     <slot name="line" />
