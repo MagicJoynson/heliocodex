@@ -80,6 +80,8 @@ export interface PhotoOptions {
   cover?: boolean;
   /** For the top of a page: keep the picture to the right, clear of the words. */
   hero?: boolean;
+  /** The widest, in CSS pixels, that a picture holding little detail may be drawn. It is shown whole on the dark ground. */
+  most?: number;
   /** At the top of a page on a wide screen: how much farther right to move it, as a share of the width, for a bright picture whose own edges are black. */
   aside?: number;
   /** How much of the usual melting-in of the edges to keep, from 0 to 1. A picture whose own edges are clean can use less. */
@@ -127,7 +129,7 @@ export function photoScene(o: PhotoOptions): Scene {
       const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
       // a strip of pictures that only makes sense whole is not cropped on a narrow screen
       const all = o.whole && w <= 760;
-      const ph = all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
+      const ph = o.most ? Math.min(o.most, roomW, h * 0.9 * ratio) / ratio : all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
       let x = roomX + roomW / 2 - pw * fx, y = h * (o.hero ? 0.5 : 0.49) - ph * fy;
       // room above it for the word in the corner
       if (margin !== undefined) y = Math.max(y, h * 0.05);

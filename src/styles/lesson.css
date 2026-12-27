@@ -375,3 +375,5 @@ body:has(.lesson) { background: #0b0b0c; }
 }
 /* with doubled text the opening words stop short of the drawing of the Sun; at normal size this changes nothing */
 @media (min-width: 47.5625em) { .lesson[data-lesson='how-big-is-space'] .l-hero-words { max-width: min(60rem, max(48vw, 880px)); } }
+/* the two-clusters chart and its key are seen together in one window on a computer */
+@media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 1030'] { display: block; width: auto; max-width: 100%; height: calc(100svh - var(--header-h) - 2rem); margin-inline: auto; } }

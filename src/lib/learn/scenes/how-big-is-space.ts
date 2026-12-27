@@ -41,15 +41,17 @@ export const lens: Scene = {
     ring(ctx, cx, cy, reach, `rgba(233,196,138,${0.75 * (1 - age / loop) * fade})`, 1.2);
     sun(ctx, cx, cy, R);
     const a = -0.5, lx = cx + Math.cos(a) * reach, ly = cy + Math.sin(a) * reach;
-    const gone = `${nf(Math.round((age * LIGHT_KM_S) / 100000) * 100000)} km gone. Earth: 8 min 19 s`;
+    // both figures from one moment, to a tenth of a second; the ring stands that far out from the Sun's surface
+    const tenth = Math.round(age * 10) / 10;
+    const gone = `${nf(Math.round((tenth * LIGHT_KM_S) / 100000) * 100000)} km gone. Earth: 8 min 19 s`;
     if (w < 520) {                                                // on a phone the two lines sit together at the foot, not on the moving light
-      label(ctx, `Light, ${nf(age)} s after leaving`, 16, 26, { colour: ACCENT });
+      label(ctx, `Light, ${tenth.toFixed(1)} s after leaving`, 16, 26, { colour: ACCENT });
       label(ctx, gone, 16, 46);
     } else if (ly > 40) {
       // the longer line is about 7.5 px a letter: on the right of the light if it fits, otherwise on its left, so it never runs off the canvas
       const need = gone.length * 7.5 + 12, onRight = lx + 8 + need < w;
       const ax = onRight ? lx + 8 : lx - 8, al = onRight ? 'left' : 'right';
-      label(ctx, `Light, ${nf(age)} s after leaving`, ax, ly - 8, { colour: ACCENT, align: al });
+      label(ctx, `Light, ${tenth.toFixed(1)} s after leaving`, ax, ly - 8, { colour: ACCENT, align: al });
       label(ctx, gone, ax, ly + 8, { align: al });
     }
   },
