@@ -7,7 +7,7 @@ import { modelFile } from '../../star-files';
  * view never goes inside. `radiusKm` is for a body whose sheet gives none (Arrokoth: the radius of a ball with the
  * volume of Porter's 2024 shape).
  */
-export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** made here from published sizes, with no file to fetch: our own drawing */ made?: () => { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement }; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
+export const SHAPE_MODELS: Record<string, { reach: number; map: string; radiusKm?: number; /** how low you may go, in mean radii: lower than this the picture turns soft */ low: number; /** times the lighting is evened out between neighbouring corners */ smooth?: number; /** which way the ground faces at every point of the picture, finer than the shape itself can show: the shape's own x, y and z, 0 to 1 */ relief?: string; /** made here from published sizes, with no file to fetch: our own drawing */ made?: () => Promise<{ shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement }>; /** how far daylight is carried past the edge of day, where rough ground would break that edge into black holes */ wrap?: number }> = {
   bennu: { reach: 1.177, map: '/textures/worlds/bennu.webp', low: 0.4 },
   eros: { reach: 2.091, map: '/textures/worlds/eros.webp', relief: '/textures/worlds/eros-relief.webp', low: 1.6, smooth: 4, wrap: 0.5 },
   // Halley's nucleus, about 15 by 8 km and darker than coal (NASA): our own drawing, made below
@@ -73,7 +73,7 @@ export function shapeRadius(id: string, x: number, y: number, z: number): number
 export async function loadShape(id: string): Promise<THREE.BufferGeometry> {
   const made = SHAPE_MODELS[id].made;
   if (made) {
-    const g = made().shape;
+    const g = (await made()).shape;
     grids.set(id, survey(g.getAttribute('position').array as Float32Array, g.getIndex()!.array as Uint16Array));
     return g;
   }
@@ -150,7 +150,7 @@ function pit(x: number, y: number, z: number, share: number): number {
  */
 const PITS = Array.from({ length: 30 }, (_, i) => {
   const y = 2 * at(i, 1, 2) - 1, a = 2 * Math.PI * at(i, 3, 4), r = Math.sqrt(1 - y * y), wide = 0.1 + 0.32 * at(i, 5, 6) ** 3;
-  return { d: [r * Math.cos(a), y, r * Math.sin(a)], wide, deep: wide * 0.26 };
+  return { d: [r * Math.cos(a), y, r * Math.sin(a)], wide, deep: wide * 0.26, edge: Math.cos(1.4 * wide) };
 });
 function ground(x: number, y: number, z: number, fine: boolean): { R: number; smooth: number; dip: number } {
   // an ellipsoid pinched off centre, so one end is the larger
@@ -162,8 +162,10 @@ function ground(x: number, y: number, z: number, fine: boolean): { R: number; sm
   let n = (lumps(x * 2.3 + 9, y * 2.3, z * 2.3) - 0.5) * 0.2 + ((lumps(x * 5.5, y * 5.5 + 3, z * 5.5) - 0.5) * 0.08 + (ridge(4.2, 3) - 0.3) * 0.055) * rough;
   let dip = 0;
   for (const p of PITS) {
-    const t = Math.acos(Math.max(-1, Math.min(1, x * p.d[0] + y * p.d[1] + z * p.d[2]))) / p.wide;
-    if (t < 1.4) dip += p.deep * (t < 1 ? Math.min(0, t * t * t * t - 1) : 0) + p.deep * 0.3 * Math.exp(-(((t - 1) / 0.16) ** 2));
+    const near = x * p.d[0] + y * p.d[1] + z * p.d[2];
+    if (near < p.edge) continue; // most of the ground is in no hollow
+    const t = Math.acos(Math.min(1, near)) / p.wide;
+    dip += p.deep * (t < 1 ? Math.min(0, t * t * t * t - 1) : 0) + p.deep * 0.3 * Math.exp(-(((t - 1) / 0.16) ** 2));
   }
   dip += pit(x * 7, y * 7, z * 7, 0.45) * 0.035 * rough;
   if (fine) {
@@ -173,11 +175,22 @@ function ground(x: number, y: number, z: number, fine: boolean): { R: number; sm
   return { R: R * (1 + n + dip), smooth, dip };
 }
 
-let drawn: { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement } | null = null;
-function halley() {
-  if (drawn) return drawn;
+type Drawn = { shape: THREE.BufferGeometry; picture: HTMLCanvasElement; relief: HTMLCanvasElement };
+let drawn: Promise<Drawn> | null = null;
+const halley = () => (drawn ??= drawHalley());
+/** worked out a little at a time, so the flight there does not stop for it: about half of each moment, however slow the machine */
+async function drawHalley(): Promise<Drawn> {
+  let since = performance.now(), turn = 12;
+  const rest = async () => {
+    const t = performance.now();
+    if (document.hidden || t - since < turn) return;
+    await new Promise((go) => setTimeout(go));
+    since = performance.now();
+    turn = Math.max(12, Math.min(60, since - t));
+  };
   const g = new THREE.SphereGeometry(1, 160, 100), pos = g.getAttribute('position') as THREE.BufferAttribute;
   for (let i = 0; i < pos.count; i++) {
+    if (i % 161 === 0) await rest();
     const x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i), R = ground(x, y, z, false).R;
     pos.setXYZ(i, x * R, y * R, z * R);
   }
@@ -197,6 +210,7 @@ function halley() {
   };
   const e = 0.004;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
+    if (i % 128 === 0) await rest();
     const lat = (0.5 - (j + 0.5) / H) * Math.PI, lon = ((i + 0.5) / W) * 2 * Math.PI;
     const p = at3(lat, lon), q = at3(lat, lon + e / Math.max(0.05, Math.cos(lat))), s = at3(lat + e, lon);
     const ax = q[0] - p[0], ay = q[1] - p[1], az = q[2] - p[2], bx = s[0] - p[0], by = s[1] - p[1], bz = s[2] - p[2];
@@ -210,7 +224,7 @@ function halley() {
     img.data[o] = 66 + v; img.data[o + 1] = 60 + v * 0.95; img.data[o + 2] = 55 + v * 0.9; img.data[o + 3] = 255;
   }
   c.putImageData(img, 0, 0); r.putImageData(faces, 0, 0);
-  return (drawn = { shape: g, picture, relief });
+  return { shape: g, picture, relief };
 }
 
 /** its picture of the ground, ready for the shape above (a place on the map may lie past one edge) */
