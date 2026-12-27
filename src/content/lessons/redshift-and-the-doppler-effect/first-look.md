@@ -1,15 +1,13 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
   - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
   - { label: "NASA, Imagine the Universe! Dictionary (redshift, cosmological redshift, z)", url: "https://imagine.gsfc.nasa.gov/resources/dictionary.html" }
   - { label: "NASA Science, Hubble Cosmological Redshift", url: "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-cosmological-redshift/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
-  - { label: "OpenStax, Astronomy 2e, 5.6 The Doppler Effect", url: "https://openstax.org/books/astronomy-2e/pages/5-6-the-doppler-effect" }
-  - { label: "OpenStax, Astronomy 2e, 21.4 Planets beyond the Solar System: Search and Discovery", url: "https://openstax.org/books/astronomy-2e/pages/21-4-planets-beyond-the-solar-system-search-and-discovery" }
-  - { label: "OpenStax, Astronomy 2e, 18.2 Measuring Stellar Masses", url: "https://openstax.org/books/astronomy-2e/pages/18-2-measuring-stellar-masses" }
-  - { label: "OpenStax, Astronomy 2e, 26.3 Properties of Galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-3-properties-of-galaxies" }
+  - { label: "NASA, Universe glossary (Doppler effect)", url: "https://science.nasa.gov/universe/glossary/" }
+  - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/opinion/seeing-dark-matter-in-the-andromeda-galaxy" }
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "O’Raifeartaigh, The contribution of VM Slipher to the discovery of the expanding universe (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }

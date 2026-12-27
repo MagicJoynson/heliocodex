@@ -1,15 +1,15 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESA/Hubble, Out of this whirl: the Whirlpool Galaxy (M51) and companion galaxy (2005)", url: "https://esahubble.org/images/heic0506a/" }
-  - { label: "OpenStax Astronomy 2e, 25.2 Spiral structure", url: "https://openstax.org/books/astronomy-2e/pages/25-2-spiral-structure" }
+  - { label: "NASA, The Milky Way galaxy", url: "https://science.nasa.gov/resource/the-milky-way-galaxy/" }
+  - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "Dobbs and Baba 2014, Dawes Review 4: Spiral structures in disc galaxies", url: "https://arxiv.org/abs/1407.5062" }
   - { label: "ESA/Hubble, The barred spiral galaxy NGC 1300 (2005)", url: "https://esahubble.org/images/opo0501a/" }
   - { label: "NASA, Galaxy types", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "ESO, A postcard from extragalactic space? NGC 6744 (2011)", url: "https://www.eso.org/public/news/eso1118/" }
   - { label: "NASA, Messier 51", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-51/" }
   - { label: "NASA, Out of this whirl: the Whirlpool Galaxy", url: "https://science.nasa.gov/asset/hubble/out-of-this-whirl-the-whirlpool-galaxy-m51-and-companion-galaxy/" }
-  - { label: "OpenStax Astronomy 2e, 26.2 Types of galaxies", url: "https://openstax.org/books/astronomy-2e/pages/26-2-types-of-galaxies" }
   - { label: "McQuinn and others 2016, The distance to M51", url: "https://arxiv.org/abs/1606.04120" }
   - { label: "Csörnyei and others 2023, Independent and precise distances to M51", url: "https://arxiv.org/abs/2305.13943" }
 questions:
@@ -36,7 +36,7 @@ The crowding alone is not what makes the arms stand out. What does is the gas. S
 
 Something has to set the pattern going. In the Whirlpool it is thought to be the small yellow galaxy at the end of one arm, which has been drifting past for hundreds of millions of years and stirring the disc with its gravity. In other galaxies a bar does the job. This one, NGC 1300, has a straight bar of stars across its middle and an arm starting from each end. About two spirals in three have a bar.
 
-Our own galaxy has a bar too, and two main arms, Scutum-Centaurus and Perseus, growing from its ends, with several lesser ones. Nobody has seen them from outside, and working out the pattern from inside is slow, hard work. Dust blocks visible light, so astronomers use radio waves of 21-centimetre wavelength, which pass straight through it and show hydrogen atoms throughout the Galaxy, as well as infrared surveys of the stars. This galaxy, NGC 6744, is thought to look much as ours would, though ESO says it extends to almost twice the Milky Way's 100,000 light years and shines with the light of about 60 billion Suns. The Sun sits near the inner edge of a short spur between two arms, the Orion-Cygnus Arm, about 10,000 light years long and home to the Cygnus Rift and the Orion Nebula, on a road it has been round about twenty times.
+Our own galaxy has a bar too, and two main arms, Scutum-Centaurus and Perseus, growing from its ends, with several lesser ones. Nobody has seen them from outside, and working out the pattern from inside is slow, hard work. Dust blocks visible light, so astronomers use radio waves of 21-centimetre wavelength, which pass straight through it and show hydrogen atoms throughout the Galaxy, as well as infrared surveys of the stars. This galaxy, NGC 6744, is thought to look much as ours would, though ESO says it extends to almost twice the Milky Way's 100,000 light years and shines with the light of about 60 billion Suns. The Sun sits near the inner edge of a short, partial arm between two larger ones, the Orion Arm or Orion Spur, on a road it has been round about twenty times.
 
 Not every spiral is as neat as the Whirlpool. ESA's Hubble team calls its two clean, curving arms a hallmark of "grand-design" spirals, and points out that many spiral galaxies have numerous, loosely shaped arms that make the spiral less pronounced. Across an arm the picture is laid out like an assembly line: dark clouds of gas on the inner edge, then bright pink star-forming regions, then brilliant blue star clusters along the outer edge.
 

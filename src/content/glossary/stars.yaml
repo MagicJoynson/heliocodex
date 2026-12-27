@@ -36,9 +36,10 @@ terms:
     see: [spectrum, spectral-line, hr-diagram]
     lesson: colour-and-brightness
     checked:
-      on: "24 December 2026"
+      on: "27 December 2026"
       against:
-        - { label: "OpenStax, Astronomy: the spectra of stars", url: "https://openstax.org/books/astronomy-2e/pages/17-3-the-spectra-of-stars-and-brown-dwarfs" }
+        - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
+        - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
         - { label: "NASA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - id: hr-diagram
     term: Hertzsprung-Russell diagram

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
@@ -10,9 +10,8 @@ sources:
   - { label: "NASA, Hubble Messier catalog: M57, the Ring Nebula", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-57/" }
   - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
   - { label: "NASA, Webb finds evidence for a neutron star in Supernova 1987A", url: "https://science.nasa.gov/missions/webb/webb-finds-evidence-for-neutron-star-at-heart-of-young-supernova-remnant/" }
-  - { label: "OpenStax, Astronomy 2e, From the main sequence to red giants (stars spend an average of 90% of their lives on the main sequence)", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
-  - { label: "OpenStax, Astronomy 2e, Further evolution of stars (planetary nebula shells ejected within the past 5,000 years)", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
   - { label: "NASA, Supernova explosion animation (supernovae can briefly outshine an entire galaxy)", url: "https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" }
+  - { label: "Schools Observatory (Liverpool John Moores University), Stellar evolution", url: "https://www.schoolsobservatory.org/learn/space/stars/evolution" }
 questions:
   - kind: recall
     q: "How far through its life is the Sun?"

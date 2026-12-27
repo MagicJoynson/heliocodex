@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "HyperPhysics, Fundamental Forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/funfor.html" }
   - { label: "IAEA Nuclear Data Section, Live Chart of Nuclides (oganesson-294)", url: "https://www-nds.iaea.org/relnsd/vcharthtml/VChartHTML.html" }
@@ -7,11 +7,8 @@ sources:
   - { label: "Rutherford, The scattering of alpha and beta particles by matter and the structure of the atom (Philosophical Magazine 21, 1911), transcription at ChemTeam", url: "https://chemteam.info/Chem-History/Rutherford-1911/Rutherford-1911.html" }
   - { label: "American Institute of Physics, Alpha particles and the atom (Rutherford, Geiger and Marsden)", url: "https://history.aip.org/exhibits/rutherford/sections/alpha-particles-atom.html" }
   - { label: "HyperPhysics (Georgia State University), Coupling constants for the fundamental forces", url: "https://hyperphysics.gsu.edu/hbase/Forces/couple.html" }
-  - { label: "OpenStax, Organic Chemistry, 1.1 Atomic Structure: The Nucleus (typical atom about 200 pm across)", url: "https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus" }
-  - { label: "OpenStax, Chemistry 2e, 2.1 Early Ideas in Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-1-early-ideas-in-atomic-theory" }
-  - { label: "OpenStax, Chemistry 2e, 2.2 Evolution of Atomic Theory", url: "https://openstax.org/books/chemistry-2e/pages/2-2-evolution-of-atomic-theory" }
-  - { label: "OpenStax, University Physics Volume 3, 10.1 Properties of Nuclei", url: "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei" }
-  - { label: "OpenStax, University Physics Volume 3, 11.1 Introduction to Particle Physics", url: "https://openstax.org/books/university-physics-volume-3/pages/11-1-introduction-to-particle-physics" }
+  - { label: "Stanford Encyclopedia of Philosophy, Ancient atomism", url: "https://plato.stanford.edu/entries/atomism-ancient/" }
+  - { label: "HyperPhysics (Georgia State University), Nuclear units (sizes of atoms and nuclei)", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Nuclear/nucuni.html" }
   - { label: "John Dalton, A New System of Chemical Philosophy (1808), Internet Archive", url: "https://archive.org/details/newsystemofchemi01daltuoft" }
   - { label: "J. J. Thomson, Cathode Rays, Philosophical Magazine 44 (1897), transcription on Wikisource", url: "https://en.wikisource.org/wiki/Cathode_Rays" }
   - { label: "NIST, CODATA proton-electron mass ratio", url: "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme" }

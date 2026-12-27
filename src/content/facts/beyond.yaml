@@ -194,11 +194,11 @@ facts:
     text: "A cubic centimetre of the air you breathe holds about 25 million million million molecules. The same cube of space in our galaxy, with its gas spread out evenly, holds about one atom."
     about: [the-stuff-between-the-stars, milky-way]
     basis: worked-out
-    source: { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
+    source: { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - id: hydrogen-21-cm
     text: "Cold hydrogen gas gives out no light, but now and then an atom lets go of a radio wave about 21 centimetres long. Radio telescopes tuned to it have mapped the gas across the whole galaxy, through dust that hides the stars."
     about: [the-stuff-between-the-stars]
-    source: { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
+    source: { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - id: barnard-68
     text: "Barnard 68, 410 light years away, is a cloud of cold gas and dust with about twice the mass of the Sun. It looks like a hole in the sky, because it hides every star behind it. Infrared light slips through, and about 3,700 stars show."
     about: [the-stuff-between-the-stars]

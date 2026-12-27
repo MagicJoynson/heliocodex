@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
@@ -15,7 +15,6 @@ sources:
   - { label: "Muñoz-Sánchez and others, The dramatic transition of the extreme red supergiant WOH G64 to a yellow hypergiant (Nature Astronomy, 2026; first posted on arXiv, 2024)", url: "https://arxiv.org/abs/2411.19329" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "JMMC catalogues of stellar angular diameters, used with the HYG distances", url: "https://www.jmmc.fr/" }
-  - { label: "OpenStax, Astronomy 2e, 22.1: evolution from the main sequence to red giants", url: "https://openstax.org/books/astronomy-2e/pages/22-1-evolution-from-the-main-sequence-to-red-giants" }
 questions:
   - kind: recall
     q: "Why does a star that runs out of hydrogen in its centre swell?"

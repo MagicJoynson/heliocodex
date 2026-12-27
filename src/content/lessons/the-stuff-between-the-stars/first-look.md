@@ -1,10 +1,11 @@
 ---
 lastChecked: 2026-12-22
 sources:
-  - { label: "OpenStax Astronomy 2e, 20.1 The interstellar medium", url: "https://openstax.org/books/astronomy-2e/pages/20-1-the-interstellar-medium" }
-  - { label: "OpenStax Astronomy 2e, 20.2 Interstellar gas", url: "https://openstax.org/books/astronomy-2e/pages/20-2-interstellar-gas" }
+  - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
+  - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
+  - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
+  - { label: "HyperPhysics (Georgia State University), Measured hydrogen spectrum", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html" }
   - { label: "ESO, How to become a star: the dark cloud Barnard 68 (2001)", url: "https://www.eso.org/public/news/eso0102/" }
-  - { label: "OpenStax Astronomy 2e, 20.3 Cosmic dust", url: "https://openstax.org/books/astronomy-2e/pages/20-3-cosmic-dust" }
 questions:
   - kind: recall
     q: "What is most of the stuff between the stars?"
@@ -31,8 +32,8 @@ Most of the stuff between the stars is hydrogen gas, and cold hydrogen gives out
 
 All of this matters because it is what stars are made of. Where the gas is thickest and coldest it falls together into new stars, as in these pillars. When stars die they throw much of their gas back out, with new elements added. The same atoms go round again and again.
 
-Astronomers call all of it the interstellar medium, and a giant cloud of it a nebula. These clouds do not last for ever. Like clouds on the Earth they shift, merge, grow and break up. About 99 per cent of the material is gas, mostly hydrogen and helium with a little of the other elements. The remaining 1 per cent is dust: tiny frozen grains, each with a core of rock-like material or graphite wrapped in a coat of ices such as water, methane and ammonia. Dust is far scarcer than gas. A cubic kilometre of space holds only a few hundred to a few thousand grains, each less than a ten-thousandth of a millimetre across.
+Astronomers call all of it the interstellar medium, and the large clouds in it where stars form are called molecular clouds. About 99 per cent of the material is gas, mostly hydrogen and helium with a little of the other elements. The remaining 1 per cent is dust: tiny solid grains of rocky or carbon-rich material, which in cold clouds pick up a coat of ice. Dust is far scarcer than gas. Most are far too small to see. Their radii start at a few millionths of a millimetre, the small ones far outnumber the large, and even the largest are only about a thousandth of a millimetre.
 
-Those are averages, and the real thing is patchy. In some clouds the gas and dust are a thousand times thicker than average or more, and still thinner than any vacuum we can make on the Earth. Space is mostly empty because the stars take up so little of it. Light crosses the width of the Sun in about four and a half seconds, but takes more than four years to reach the nearest star. In all that room, the gas and dust of the Milky Way add up to about 15 per cent of the mass of its stars, or about 10 billion times the mass of the Sun.
+Those are averages, and the real thing is patchy. In some clouds the gas and dust are a thousand times thicker than average or more, and still thinner than any vacuum we can make on the Earth. Space is mostly empty because the stars take up so little of it. Light crosses the width of the Sun in about four and a half seconds, but takes more than four years to reach the nearest star. In all that room, the gas and dust of the Milky Way make up about 10 to 15 per cent of the mass of its disc, or about 10 billion times the mass of the Sun.
 
-Some of the gas can be seen. Near a hot young star, ultraviolet light strips the electron from hydrogen atoms and heats the gas to close to 10,000 degrees. The electrons are then recaptured, and as they settle back into the atom they give out light. The strongest line in the visible part of hydrogen's spectrum is red, which is why nebulae like the one in Orion glow red. Most of the gas is not close to hot stars, though. Cool hydrogen gives out no visible light. Other elements mixed into the gas do leave their mark, in dark lines in the light of a star behind the cloud, and some of the strongest of those lines come from calcium and sodium.
+Some of the gas can be seen. Near a hot young star, ultraviolet light strips the electron from hydrogen atoms and heats the gas to close to 10,000 degrees. The electrons are then recaptured, and as they settle back into the atom they give out light. The strongest line in the visible part of hydrogen's spectrum is red, which is why nebulae like the one in Orion glow red. Most of the gas is not close to hot stars, though. Cool hydrogen gives out no visible light. Other elements mixed into the gas do leave their mark, in dark lines in the light of a star behind the cloud, and the best known of those lines come from calcium and sodium.

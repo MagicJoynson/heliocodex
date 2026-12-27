@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Nobel Prize in Physics 2002 (solar neutrinos detected)", url: "https://www.nobelprize.org/prizes/physics/2002/summary/" }
@@ -12,7 +12,6 @@ sources:
   - { label: "Nobel Prize, Hans Bethe, facts (fusion in stars, 1938)", url: "https://www.nobelprize.org/prizes/physics/1967/bethe/facts/" }
   - { label: "Nobel Prize, Raymond Davis Jr., Nobel lecture summary (the Homestake tank)", url: "https://www.nobelprize.org/prizes/physics/2002/davis/lecture/" }
   - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0204008" }
-  - { label: "OpenStax, Astronomy (a main-sequence star fuses about 10% of its hydrogen, only in the core)", url: "https://openstax.org/books/astronomy/pages/22-figuring-for-yourself" }
   - { label: "NIST, atomic weights and isotopic compositions (hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
 questions:
   - kind: recall
@@ -61,7 +60,7 @@ Burning: coal gives about 30 million joules a kilogram, and the Sun has a mass o
 
 Mass into energy: Einstein's rule says that energy is mass times the speed of light squared. Divide the Sun's output by the speed of light squared and the answer is 4.3 million tonnes a second.
 
-Lifetime: a star like the Sun fuses only about a tenth of its hydrogen, the part in its hot core.&#8288;<a class="src" href="https://openstax.org/books/astronomy/pages/22-figuring-for-yourself" aria-label="Source: OpenStax Astronomy, main-sequence lifetimes"></a> Fusion turns 0.7 per cent of that into energy, and that store, divided by the output, would last about 8 billion years. The sum is a rough estimate, and it comes out lower than the 10 billion years that real models give, and that this site uses elsewhere, because a tenth is only a round figure for how much hydrogen is used. The Sun is 4.6 billion years old, and NASA puts it a little less than halfway through its life.
+Lifetime: suppose a star like the Sun fuses only about a tenth of its hydrogen, the part in its hot core. Fusion turns 0.7 per cent of that into energy, and that store, divided by the output, would last about 8 billion years. The sum is a rough estimate, and it comes out lower than the 10 billion years that real models give, and that this site uses elsewhere, because a tenth is only a round figure for how much hydrogen is used. The Sun is 4.6 billion years old, and NASA puts it a little less than halfway through its life.
 
 **A surprisingly feeble furnace.** The Sun's core is not a raging explosion. At the very centre, each cubic metre makes about 276 watts. Volume for volume, that is about what a warm compost heap gives off.&#8288;<a class="src" href="http://www.abc.net.au/science/articles/2012/04/17/3478276.htm" aria-label="Source: ABC Science, Lazy Sun is less energetic than compost"></a> The Sun is bright because it is huge and because the heat takes so long to get out, not because any one part of it is working hard.
 

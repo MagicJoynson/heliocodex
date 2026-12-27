@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, the Juno mission", url: "https://science.nasa.gov/mission/juno/" }
@@ -9,7 +9,7 @@ sources:
   - { label: "NASA, Io: orbit and discovery", url: "https://solarsystem.nasa.gov/moons/jupiter-moons/io/in-depth.amp" }
   - { label: "NASA JPL Solar System Dynamics, planetary satellite mean elements (Io 421,800 km)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
   - { label: "NASA JPL Horizons (Io period 1.769 days, mean distance about 421,800 km)", url: "https://ssd.jpl.nasa.gov/horizons/" }
-  - { label: "OpenStax, Astronomy, chapter 11 summary (cores about 10 Earth masses; internal heat)", url: "https://openstax.org/books/astronomy/pages/11-summary" }
+  - { label: "Guillot, The interiors of giant planets (arXiv:astro-ph/0502068, 2005)", url: "https://arxiv.org/abs/astro-ph/0502068" }
   - { label: "Morf and Helled 2025, Astronomy and Astrophysics (thin-shell dynamo models, Stanley and Bloxham)", url: "https://arxiv.org/abs/2510.00175" }
   - { label: "NASA, Uranus gets warmer: Irwin et al. 2025 re-analysis", url: "https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/" }
   - { label: "NASA Science, Mercury facts (core 85% of radius)", url: "https://science.nasa.gov/mercury/facts/" }
@@ -60,7 +60,7 @@ Rock is about 3 times as dense as water and iron about 8. The four inner planets
 
 - *Gravity, mapped closely.* A spacecraft in orbit speeds up and slows down very slightly as it passes over denser and lighter parts of a planet. Tracking its radio signal shows how the mass is arranged inside. That is how Juno found Jupiter's smeared-out core.&#8288;<a class="src" href="https://science.nasa.gov/mission/juno/" aria-label="Source: NASA, the Juno mission"></a>
 - *Magnetism.* A magnetic field needs something inside that conducts electricity and is moving. The Earth's comes from liquid iron and Jupiter's from liquid hydrogen. Uranus and Neptune have lopsided fields, tilted by about 60 and 47 degrees from their axes.&#8288;<a class="src" href="https://science.nasa.gov/uranus/facts/" aria-label="Source: NASA, Uranus facts"></a>&#8288;<a class="src" href="https://science.nasa.gov/neptune/facts/" aria-label="Source: NASA, Neptune facts"></a> Models in which the field is made in a thin shell of conducting fluid, not through the whole interior, can explain fields like that.&#8288;<a class="src" href="https://arxiv.org/abs/2510.00175" aria-label="Source: Morf and Helled 2025, on thin-shell dynamo models"></a>
-- *Heat.* Jupiter, Saturn and Neptune each give out more heat than they take in from the Sun. They are still cooling and settling from the time they formed.&#8288;<a class="src" href="https://openstax.org/books/astronomy/pages/11-summary" aria-label="Source: OpenStax, Astronomy, chapter 11 summary"></a> Uranus gives out very little, and nobody is sure why. Voyager 2 found none to measure, and a 2025 re-analysis found a small amount.&#8288;<a class="src" href="https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/" aria-label="Source: NASA, Uranus gets warmer: Irwin et al. 2025 re-analysis"></a>
+- *Heat.* Jupiter, Saturn and Neptune each give out more heat than they take in from the Sun. They are still cooling and settling from the time they formed.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/0502068" aria-label="Source: Guillot, The interiors of giant planets (arXiv:astro-ph/0502068, 2005)"></a> Uranus gives out very little, and nobody is sure why. Voyager 2 found none to measure, and a 2025 re-analysis found a small amount.&#8288;<a class="src" href="https://science.nasa.gov/missions/hubble/nasa-oxford-discover-warmer-uranus-than-once-thought/" aria-label="Source: NASA, Uranus gets warmer: Irwin et al. 2025 re-analysis"></a>
 - *Spin and shape.* Jupiter turns once in under 10 hours and Saturn in under 11, and both bulge at the equator. How much a spinning planet bulges depends on how its mass is spread inside.
 
 **Seen up close only once.** Much of this is thin for the two ice giants. A single spacecraft, Voyager 2, has been to them: it flew past Uranus in January 1986 and Neptune in August 1989, and did not stop.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/voyager-2/" aria-label="Source: NASA, Voyager 2"></a> Nearly everything known about their insides comes from those two days and from telescopes.

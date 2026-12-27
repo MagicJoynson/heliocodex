@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
   - { label: "Ramírez and Allende Prieto, Fundamental parameters and chemical composition of Arcturus (ApJ, 2011)", url: "https://arxiv.org/abs/1109.4425" }
@@ -16,7 +16,7 @@ sources:
   - { label: "ESO, Vigorous atmospheric motions in the red supergiant Antares (eso1726)", url: "https://www.eso.org/public/news/eso1726/" }
   - { label: "Ohnaka and others, High spectral resolution imaging of the dynamical atmosphere of Antares (A&A, 2013)", url: "https://arxiv.org/abs/1304.4800" }
   - { label: "ESO, First close-up picture of a star outside our galaxy", url: "https://www.eso.org/public/news/eso2417/" }
-  - { label: "OpenStax, Astronomy 2e, 22.4: further evolution of stars", url: "https://openstax.org/books/astronomy-2e/pages/22-4-further-evolution-of-stars" }
+  - { label: "HyperPhysics (Georgia State University), Helium fusion", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/helfus.html" }
   - { label: "Sackmann, Boothroyd and Kraemer, Our Sun III: present and future (ApJ, 1993)", url: "https://doi.org/10.1086/173407" }
   - { label: "Levesque and others, The effective temperature scale of Galactic red supergiants (ApJ, 2005)", url: "https://arxiv.org/abs/astro-ph/0504337" }
   - { label: "Sigismondi and others, Monitoring Betelgeuse at its brightest (Astronomer’s Telegram 16001, 2023)", url: "https://www.astronomerstelegram.org/?read=16001" }
