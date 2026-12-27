@@ -1965,7 +1965,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     deep.update({ here: !cruising && focusKey.startsWith('galaxy:') ? focusKey.slice(7) : undefined, pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) || hush > 0.5 ? undefined : exo.holds, hush, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),
       // no far-off name is written across a star's face, nor across a world of the system you are in
       discs: faces });
-    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam), aside: len(sub(HAZE_AT, cam)) < 30 * PC, hush });
+    exo.update({ cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, discs: faces, quiet: !!systems.near(cam), aside: len(sub(HAZE_AT, cam)) < 30 * PC,
+      // beside a nebula the gold marks look like dirt on the photograph, so they fade out going in and come back on leaving
+      hush: Math.max(hush, ...[...NEBULAE.map((n) => [n.at, n.width] as const), [ORION, orionW] as const].map(([at, w]) => 1 - smooth(8 * w, 60 * w, len(sub(at, cam))))) });
 
     // light: from the Sun's direction (only the direction matters)
     // the walkable ground is lit from where the Sun is as seen from that world, not from the camera
