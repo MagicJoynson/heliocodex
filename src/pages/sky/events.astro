@@ -5,13 +5,13 @@ import Crumbs from '../../components/Crumbs.astro';
 // and nothing is stored. The page hides what has already passed when it loads.
 import Reading from '../../layouts/Reading.astro';
 import { upcoming, showerNight } from '../../lib/sky/upcoming';
+import { moonLit, SHOWERS } from '../../lib/sky/week';
 import type { Item } from '../../lib/sky/calendar';
 import { see3d } from '../../lib/sky/see3d';
 import { eventMark } from '../../lib/sky/event-mark';
 
 const start = new Date(Date.now() - 2 * 86400000), end = new Date(start.getTime() + 2 * 365.25 * 86400000);
 const all = upcoming(start, end);
-const first = all.find((i) => i.at.getTime() >= Date.now() && !['sun', 'near', 'far'].includes(i.kind));
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const day = (d: Date) => `${d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)}`;
 const clock = (d: Date) => `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UT`;
@@ -26,6 +26,19 @@ for (const it of all) {
 }
 // a month with no planet event is left out: the Moon's line alone is not worth a heading
 const shown = months.filter((m) => m.list.length > 0);
+// What someone new would go outside for, in plain words, or nothing: Mercury and the outer two planets are too hard
+// to find for a first try, and a shower under a bright Moon or with few meteors disappoints.
+const plain = (e: Item): string | undefined => {
+  // (an eclipse of the Sun is seen only along a part of the Earth we cannot know is the reader's: the next great one has its own place below)
+  if (e.kind === 'eclipse') return /^(Total|Partial) lunar/.test(e.title) ? short(e) : undefined;
+  if (e.kind === 'pair') return /Uranus|Neptune|Mercury/.test(e.title) ? undefined : e.title.replace(' close', ' side by side');
+  if (e.kind === 'elongation') return e.title.startsWith('Venus') ? `Venus, bright in the ${e.title.endsWith('east') ? 'evening' : 'morning'} sky` : undefined;
+  if (e.kind === 'opposition') return /^(Uranus|Neptune)/.test(e.title) ? undefined : `${e.title.split(' ')[0]} at its best, all night`;
+  if (e.kind !== 'meteors') return undefined;
+  const s = SHOWERS.find((x) => e.title === `${x.name} meteor shower`);
+  return s && s.zhr >= 40 && moonLit(e.at).lit < 0.65 ? `Shooting stars: the ${s.name}` : undefined;
+};
+const first = all.find((i) => i.at.getTime() >= Date.now() && plain(i));
 const built = start.toISOString();
 
 // the best event of a month, by a fixed rule: eclipses first (the Sun's before the Moon's, the fuller before the
@@ -43,6 +56,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   <style is:inline>
     .reading .ev-mark { display: block; width: 32px; height: 32px; }
     .reading .ev-next .ev-mark { margin: .5rem 0 .1rem; }
+    .reading .ev-next-tech { font: 300 1.0625rem/1.45 'Spectral', 'Spectral Fallback', Georgia, serif; color: var(--ink-faint); margin: -.2rem 0 .6rem; }
+    .reading .ev-next-tech[hidden] { display: none; }
     .reading .evs .evi { grid-template-columns: 8rem minmax(0, 1fr); grid-template-rows: auto 1fr; row-gap: .7rem; align-content: start; }
     .reading .evi .when { grid-area: 1 / 1; }
     .reading .evi .ev-mark { grid-area: 2 / 1; }
@@ -72,7 +87,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     @media (min-width: 56.25em) { .reading .ev-great { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: start; } }
     @media (max-width: 47.5em) {
       /* what is next, in three lines, so that the great event below is still near the top */
-      .reading .ev-head .ev-next { margin: 1.4rem 0 0; padding-top: 1rem; }
+      .reading .ev-head .ev-next { margin: 1.4rem 0 1.8rem; padding: 1rem 0 1.2rem; border-bottom: 1px solid var(--rule); }
       .reading .ev-next h2 { font-size: 1.4rem; margin: .15rem 0 .2rem; }
       .reading .ev-next h2::after, .reading .ev-next .ev-mark, .reading .ev-next-why, .reading .ev-next .fig, .reading .ev-next .see3d, .reading .ev-next .ev-tz { display: none; }
       .reading .row.ev-shut { padding-block: .7rem .35rem; row-gap: 0; }
@@ -91,13 +106,12 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
   <header class="reading-head own-head ev-head">
     <Crumbs trail={[['Tonight’s sky', '/sky'], ['This week', '/sky/week'], ['Two years ahead', null]]} />
     <h1>Sky events</h1>
-    <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, meteor showers, and the Moon at its nearest and farthest.</p>
-    <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>
     {first && (
       <div class="ev-next" id="ev-next">
-        <p class="label">Next up</p>
+        <p class="label">Next to go out for</p>
         <span class="ev-mark" id="ev-next-mark" set:html={eventMark(first)} />
-        <h2 id="ev-next-t">{first.title}</h2>
+        <h2 id="ev-next-t">{plain(first)}</h2>
+        <p class="ev-next-tech" id="ev-next-tech" hidden={plain(first) === first.title}>{first.title}</p>
         <time class="ev-next-when" id="ev-next-when" datetime={first.at.toISOString()}><b>{first.kind === 'meteors' ? showerNight(first.at).short : day(first.at)}</b> <span>{first.kind === 'meteors' ? 'overnight' : clock(first.at)}</span></time>
         <p class="ev-next-why" id="ev-next-why">{first.kind === 'meteors' ? `Night of ${showerNight(first.at).words}. ${showerNight(first.at).best} ` : ''}{first.text}</p>
         {first.figure && <p class="fig" id="ev-next-fig">{first.figure}</p>}
@@ -105,6 +119,8 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
         <p class="ev-tz" id="ev-tz">Times are in Universal Time (UT); your own clock comes first where your browser knows it.</p>
       </div>
     )}
+    <p class="lead">The moments worth planning a night around over the next two years: planets at their best, pairs that pass close, eclipses, meteor showers, and the Moon at its nearest and farthest.</p>
+    <p class="ev-how">Whether you can see an event depends on where you stand: <a href="/sky">the sky map</a> and <a href="/sky/week">Sky this week</a> show your own sky.</p>
     {/* The next great event, written by hand. Britain's figures are worked out from NASA Goddard's Besselian elements
         for 2 August 2027 (eclipse.gsfc.nasa.gov/SEbeselm/SEbeselm2001/SE2027Aug02Tbeselm.html), at sea level. */}
     <section class="ev-great" id="ev-great" data-until={Date.parse('2027-08-02T12:00:00Z')} aria-labelledby="h-great">
@@ -138,7 +154,7 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
       {m.list.length > 0 ? (
         <ol class="evs">
           {m.list.map((e) => (
-            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)}>
+            <li class={`evi evi-${e.kind}`} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-peak={e.kind === 'meteors' ? e.at.getTime() : undefined} data-rank={rank(e)} data-short={short(e)} data-plain={plain(e)}>
               <span class="ev-mark" set:html={eventMark(e)} />
               <time class="when" datetime={e.at.toISOString()}><b>{e.kind === 'meteors' ? showerNight(e.at).short : day(e.at)}</b><span>{e.kind === 'meteors' ? 'overnight' : clock(e.at)}</span></time>
               <div class="what">
@@ -206,11 +222,12 @@ const short = (e: Item) => e.title.replace(/^(\w+) (solar|lunar) eclipse$/, (_, 
     li.querySelector('.ev-night').textContent = 'Night of ' + a + (one ? '' : ' ' + month(evening, 'long')) + ' to ' + b + ' ' + month(morning, 'long') + '. Best before dawn on the ' + nth + '. ';
   });
   // the Moon's line: what has passed is dropped, and the days are the visitor's own
-  // the next real event, up top: the first still to come that is not a Sun conjunction (those cannot be seen)
-  const nx = [...document.querySelectorAll('.evi:not([hidden]):not(.evi-sun)')][0];
+  // up top: the next thing someone new would go outside for, in plain words, with its proper name under it
+  const nx = document.querySelector('.evi[data-plain]:not([hidden])');
   const box = document.getElementById('ev-next');
   if (nx && box) {
-    box.querySelector('#ev-next-t').textContent = nx.querySelector('h3').textContent;
+    box.querySelector('#ev-next-t').textContent = nx.dataset.plain;
+    const tech = box.querySelector('#ev-next-tech'); tech.textContent = nx.querySelector('h3').textContent; tech.hidden = tech.textContent === nx.dataset.plain;
     box.querySelector('#ev-next-why').textContent = nx.querySelector('.what p').textContent;
     box.querySelector('#ev-next-mark').innerHTML = nx.querySelector('.ev-mark').innerHTML;
     const f = nx.querySelector('.fig'), ff = box.querySelector('#ev-next-fig');
