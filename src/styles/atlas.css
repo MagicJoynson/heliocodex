@@ -5,7 +5,7 @@
 
 /* The Atlas charts of paths: each drawing held in view on the right while the list of its worlds goes by on the left. */
 .reading:has(.at) { padding-top: 0; }
-.at { --d: max(575px, min(calc(100svh - var(--header-h) - 6.4rem), 56vw)); display: grid; grid-template-columns: minmax(0, 1fr) var(--d); gap: 0 clamp(2rem, 4vw, 5rem); padding: 1.6rem 0 3rem; border-top: 1px solid var(--rule); }
+.at { --d: max(575px, min(calc(100svh - var(--header-h) - 6.4rem), 56vw)); display: grid; --gap: clamp(2rem, 4vw, 5rem); grid-template-columns: minmax(0, 1fr) min(var(--d), max(575px, 100% - 21.5rem - var(--gap))); gap: 0 var(--gap); padding: 1.6rem 0 3rem; border-top: 1px solid var(--rule); }
 .at:first-child { border: 0; }
 .at-fig { grid-column: 2; grid-row: 1 / span 9; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; margin: 0; }
 .at .at-fig figcaption { display: block; max-width: none !important; margin-top: .3rem; }
@@ -90,7 +90,7 @@ svg.sheet { display: block; width: 100%; height: auto; font-family: var(--r-seri
 /* a star or galaxy in the list has a plain dot: a ring would say that its picture is missing */
 .at:has(.deep) .ar i { width: 6px; height: 6px; border: 0; background: var(--ink-soft); }
 
-.ar-heads, .ar summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 6.7rem 6.4rem; gap: 0 .7rem; }
+.ar-heads, .ar summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 6.7rem 5rem; gap: 0 .4rem; }
 .ar-heads { margin: 0; padding: 0 0 .35rem; }
 .ar-heads span:first-child { grid-column: 1 / 3; }
 .ar-heads span + span, .ar summary > span { text-align: right; }
@@ -104,7 +104,7 @@ svg.sheet { display: block; width: 100%; height: auto; font-family: var(--r-seri
 .ar i, .at-key i { display: block; width: 9px; height: 9px; border: 1.3px solid var(--ink-soft); border-radius: 50%; justify-self: center; }
 .ar summary:hover b, .ar details[open] summary b, .ar details.on summary b { color: var(--accent); }
 /* a link to one world lands on this, so it stops with the line above it in view */
-.ar details p { display: flow-root; scroll-margin-top: calc(var(--header-h) + 4rem); color: var(--ink); margin: 0; padding: 0 0 .8rem calc(30px + .7rem); }
+.ar details p { display: flow-root; scroll-margin-top: calc(var(--header-h) + 4rem); color: var(--ink); margin: 0; padding: 0 0 .8rem calc(30px + .4rem); }
 .ar .k { color: var(--ink-faint); }
 .ar p a { margin-right: .8rem; white-space: nowrap; }
 .ar-note, .ag-in > p { color: var(--ink-faint); margin: .7rem 0 0; }
