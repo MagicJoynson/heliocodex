@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-25
 sources:
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }

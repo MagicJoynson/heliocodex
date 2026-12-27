@@ -1,0 +1,28 @@
+// Prints what each link picture is made from, as JSON. Used by scripts/build-link-pictures.mjs.
+import { OPEN_PHOTOS, OWN_OPENINGS, SCOPE_OPENINGS, CRAFT_OPENINGS, STAR_OPENINGS, CLOSER_OPENINGS, type OpenPhoto } from '../src/data/open-photos';
+import { deepOpening } from '../src/data/deep-openings';
+import { DEEP_SKY } from '../src/data/deep-sky';
+import { WORLD_PAGES } from '../src/data/world-pages';
+import { LINK_CLOSE, LINK_PICTURES } from '../src/data/link-cards';
+
+type Card = { path: string; src?: string; width?: number; height?: number; kindSays?: string; credit?: string; alt?: string; at?: string; whole?: boolean; drawn?: boolean; sky?: boolean; changed?: string; close?: number; middle?: [number, number]; ring?: string;
+  /** shown by itself where the drawn sky's credit would run past two lines */
+  photo?: { src: string; alt: string; caption: string } };
+const of = (path: string, id: string, p: OpenPhoto): Card => ({
+  path, src: `/img/open/${id}.webp`, width: p.width, height: p.height, kindSays: p.kindSays, credit: p.credit, alt: p.alt, at: p.at, whole: !!p.shift || !!p.ball, sky: !!(p.sky || p.over), changed: p.changed, middle: p.middle,
+});
+const cards: Card[] = [
+  ...[...Object.keys(WORLD_PAGES), '2012-vp113', 'leleakuhonua'].map((id): Card => {
+    const own = OWN_OPENINGS[id], p = OPEN_PHOTOS[id], path = `/worlds/${id}`;
+    return own ? of(path, own.id, own.photo) : p ? of(path, id, p) : { path, drawn: true };
+  }),
+  ...DEEP_SKY.map((d) => {
+    const [id, p] = CLOSER_OPENINGS[d.id] ?? [d.id, OPEN_PHOTOS[d.id] ?? deepOpening(d)], card = of(`/deep-sky/${d.id}`, id, p!);
+    // a page that opens on its place in the sky: the drawn sky has makers of its own, beside the photograph's
+    return p!.over ? { ...card, photo: d.photo, kindSays: /circle/.test(p!.kindSays) ? 'A drawn sky; photograph in the circle.' : 'A photograph beside a drawn sky.', credit: `${p!.credit}. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0` } : card;
+  }),
+  ...Object.entries(CRAFT_OPENINGS).map(([id, o]) => of(`/spacecraft/${id}`, o.id, o.photo)),
+  ...Object.entries(SCOPE_OPENINGS).map(([id, o]) => of(`/telescopes/${id}`, o.id, o.photo)),
+  ...Object.entries(STAR_OPENINGS).map(([id, p]) => of(`/stars/${id}`, id, p)),
+].map((c) => { const mine = LINK_PICTURES[c.path]; const near = LINK_CLOSE[c.path]; return mine ? { path: c.path, ...mine } : near ? { ...c, close: near[0], middle: [near[1], near[2]] as [number, number] } : c; });
+process.stdout.write(JSON.stringify(cards));

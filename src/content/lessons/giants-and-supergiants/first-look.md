@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }

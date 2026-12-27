@@ -6,7 +6,6 @@ import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
 import LetGo from '../components/worlds/LetGo.astro';
 import FallPicture from '../components/FallPicture.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { MOONS_AS_OF_TEXT, moonCount } from '../data/moon-counts';
 import '@fontsource/bevan';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -36,7 +35,6 @@ const rows: [string, string][] = [
       <ObjectBar world="jupiter" name="Jupiter" />
       <p class="lead">More than twice as heavy as everything else that orbits the Sun, put together. There is no ground to land on, so this time you will fall into the sky.</p>
       <Byline />
-      <WorldGlance world="jupiter" />
     </div>
   </section>
 
@@ -46,12 +44,12 @@ const rows: [string, string][] = [
 
   <LetGo />
 
-  <section class="beat" data-p="0.17">
+  <section class="beat" data-p="0.15">
     <div class="copy">
       <h2>Four moons, found in 1610</h2>
       <p>Galileo pointed a telescope at Jupiter and saw four small lights that changed place from night to night. They were moons going round it, the first proof that not everything in the sky goes round Earth.</p>
       <p>Io is the most volcanic place we know. Europa hides an ocean under its ice. Ganymede is the biggest moon in the solar system, bigger than Mercury. Callisto is old and cratered.</p>
-      <p class="aside">Their orbits are to scale. Their sizes are not.</p>
+      <p class="aside in-3d">Their orbits are to scale. Their sizes are not.</p>
     </div>
   </section>
 
@@ -69,9 +67,16 @@ const rows: [string, string][] = [
       <h2>Belts, zones and lightning</h2>
       <p>The light stripes are zones where gas rises. The dark ones are belts where it sinks. Neighbouring stripes blow in opposite directions at up to 150 metres a second, which is about 540 km/h.</p>
       <p>Lightning is real here. Voyager 1 saw flashes in 1979, and Juno has recorded them since, mostly near the poles.</p>
-      <p class="aside">The clouds here are generated. You are over the northern edge of the Great Red Spot, with its pale rim ahead. The small moon is Io, drawn at its true size: about as big as our Moon looks from Earth. Pressure is counted in bars, and one bar is the air pressure at sea level on Earth.</p>
+      <p class="aside">Pressure is counted in bars, and one bar is the air pressure at sea level on Earth.</p>
     </div>
     <FallPicture id="jupiter-lightning" />
+  </section>
+
+  <section class="beat clear in-3d" data-p="0.8">
+    <div class="copy">
+      <p>You are over the northern edge of the Great Red Spot, with its pale rim ahead. The small moon above is Io, drawn at its true size: about as big as our Moon looks from Earth.</p>
+      <p class="aside">The clouds here are generated.</p>
+    </div>
   </section>
 
   <section class="beat wide sky" data-p="0.9">
@@ -93,7 +98,6 @@ const rows: [string, string][] = [
       <h2>More numbers</h2>
       <dl class="numbers">{rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="aside">NASA NSSDC Jupiter Fact Sheet and JPL orbital elements. Moon counts change as new moons are confirmed. Juno has been orbiting since 2016.</p>
-      <nav class="onward"><a href="/mars">← Mars</a><a href="/saturn">Saturn →</a></nav>
     </div>
   </section>
 </World>

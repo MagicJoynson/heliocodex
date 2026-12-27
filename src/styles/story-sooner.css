@@ -15,6 +15,7 @@
   .short .wo-data { order: 1; }
   .short .rec-rest { display: block; order: 190; margin: 1.6rem 0 0; }
   .short .rec-rest + .rec-sheet { order: 191; border-top: 1px solid var(--rule); }
+  .rec:has(> .short) > .nw { order: 193; }
   .short .rec-go { order: 192; margin-bottom: 1.4rem; }
   /* the Tab key follows the order on the screen, not the order in the page (browsers that do not know this keep the page order) */
   .rec:has(> .short), .world-record:has(.row[style]) { reading-flow: flex-visual; }
@@ -28,6 +29,12 @@
   .rec .short.on-photo > figure { order: 10; margin: 2.4rem 0 0; }
   .rec .short > .rec-pic { margin-bottom: 1rem; }
   .rec-now:has(+ .short.on-photo) { margin-bottom: 1.2rem; }
+  /* a star with no picture to open on: its name and its map first, then the trail, the tabs and who wrote it */
+  .star > .rec-head { display: contents; }
+  .star > .rec-head .crumbs { order: 2; margin: 0; }
+  .star > .rec-head .crumbs :is(li:last-child, li:nth-last-child(2) .sep) { display: none; }
+  .star > .obj-bar { order: 3; margin: 0 0 .6rem; }
+  .star > .rec-head .byline { order: 195; }
   .rec-by { margin: 1rem 0 0; }
   .short > div > p:not(.rec-go) { order: 3; }
   .short .rec-contents { display: none; }

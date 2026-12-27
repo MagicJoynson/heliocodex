@@ -1485,9 +1485,9 @@ export const DEEP_SKY: DeepSky[] = [
         title: 'Where the stars are young',
         paras: ['Dark dust winds along the arm, and new stars form in clusters at its edges. The youngest are only a few million years old. Their ultraviolet light makes the hydrogen round them glow pink. Slightly older clusters have blown their gas away and shine blue.'],
         view: {
-          src: '/img/open/pinwheel-dust-lane.webp', width: 2048, height: 976, wide: true,
-          alt: 'Pink clouds and clusters of blue stars crowded along ragged lanes of dark dust.',
-          caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> Part of one arm of the Southern Pinwheel. Credit: <a href="https://esahubble.org/images/heic1403a/" rel="noopener">NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0</a>, a small part of the picture.',
+          src: '/img/open/southern-pinwheel.webp', width: 2560, height: 1665, wide: true,
+          alt: 'A spiral galaxy filling the frame, with a yellow-white core and curving arms full of pink clouds, blue stars and dark dust.',
+          caption: '<b data-k="photograph">A photograph in colours built from filters, some ultraviolet.</b> The Southern Pinwheel, with the arm above at the foot of the picture. Credit: <a href="https://esahubble.org/images/heic1403a/" rel="noopener">NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0</a>, cut down in size.',
         },
       },
       {
@@ -4662,20 +4662,20 @@ export const DEEP_SKY: DeepSky[] = [
     id: 'messier-32',
     name: 'Messier 32',
     kind: 'Dwarf elliptical galaxy',
-    summary: 'Messier 32 is a dwarf elliptical galaxy in Andromeda, a companion of the Andromeda Galaxy and only 2,400 light years across.',
+    summary: 'Messier 32 is a dwarf elliptical galaxy in Andromeda, a companion of the Andromeda Galaxy and only about 5,600 light years long.',
     lead: 'A small elliptical companion of the Andromeda Galaxy.',
     constellation: 'Andromeda',
     m: 32,
     also: 'M32 Messier 32 NGC 221 dwarf elliptical galaxy Andromeda companion of M31',
     cells: [
-      { key: 'size', value: '2,400', unit: 'light years across', note: 'A dwarf by galactic standards.' },
+      { key: 'size', value: 'About 5,600', unit: 'light years long', note: 'Our sum, from its length on the sky in OpenNGC and NASA’s distance of 2.5 million light years. NOIRLab gives 2,400 across, without saying how much of the galaxy that covers.' },
       { key: 'type', value: 'Dwarf elliptical galaxy', note: 'A small, smooth galaxy with no arms. E2 is its shape class: a mildly flattened oval.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 32 (NGC 221) is a dwarf elliptical galaxy of type E2, one of the companions of the great Andromeda Galaxy, M31. It also lies in the constellation Andromeda. By galaxy standards it is tiny, only 2,400 light years across.',
+          'Messier 32 (NGC 221) is a dwarf elliptical galaxy of type E2, one of the companions of the great Andromeda Galaxy, M31. It also lies in the constellation Andromeda. By galaxy standards it is tiny, only about 5,600 light years from end to end.',
         ],
       },
       {
@@ -4693,6 +4693,8 @@ export const DEEP_SKY: DeepSky[] = [
     lessons: ['kinds-of-galaxy'],
     sources: [
       { label: 'NOIRLab, image noao-02326: M32', url: 'https://noirlab.edu/public/images/noao-02326/' },
+      { label: 'NASA, Hubble’s Messier Catalog: Messier 32', url: 'https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-32/' },
+      { label: 'OpenNGC, by Mattia Verga: NGC 221, 7.74 arcminutes long (CC BY-SA 4.0)', url: 'https://github.com/mattiaverga/OpenNGC' },
       { label: 'NOIRLab, noao0001a: The Andromeda Galaxy', url: 'https://noirlab.edu/public/images/noao0001a/' },
     ],
   },
@@ -4708,7 +4710,7 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M67 Messier 67 NGC 2682 open cluster Cancer',
     cells: [
       { key: 'distance', value: 'About 2,800', unit: 'light years', note: 'NASA’s figure.' },
-      { key: 'size', value: '12', unit: 'light years across', note: 'NOIRLab’s figure.' },
+      { key: 'size', value: '12', unit: 'light years across', note: 'NOIRLab’s figure, which fits only its bright middle. OpenNGC gives the whole cluster about the width of the full Moon on the sky.' },
       { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
       { key: 'seen', label: 'Age', value: 'About 4 billion', unit: 'years', note: 'NASA’s figure. Very old for an open cluster: the Sun is about 4.6 billion.' },
     ],
@@ -4728,7 +4730,7 @@ export const DEEP_SKY: DeepSky[] = [
     ],
     photo: {
       src: '/img/learn/m67-noirlab.jpg', width: 1100, height: 880,
-      alt: 'A rich, rounded cluster of many white and golden stars, concentrated towards the centre of the frame.',
+      alt: 'A rounded cluster of many white stars on a dark sky, closest together near the middle of the frame.',
       caption: '<b data-k="photograph">A photograph.</b> Messier 67, from a ground-based telescope, reduced in size. Credit: NOIRLab/NSF/AURA. CC BY 4.0.',
     },
     lessons: ['star-clusters'],

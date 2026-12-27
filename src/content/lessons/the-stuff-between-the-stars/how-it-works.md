@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }

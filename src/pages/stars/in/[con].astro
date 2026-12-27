@@ -9,6 +9,7 @@ import { LY_PER_PC, tint, fmtLy, slugOf, starHref } from '../../../lib/sky/star'
 import { findingIt, type Shape } from '../../../lib/sky/finding';
 import { recordLd } from '../../../lib/site';
 import { DEEP_SKY } from '../../../data/deep-sky';
+import { needOf } from '../../../data/what-it-takes';
 import contents from '../../../data/constellation-contents.json';
 import { OPEN_PHOTOS } from '../../../data/open-photos';
 import { CONSTELLATION_NAMES } from '../../../data/constellation-names';
@@ -25,8 +26,8 @@ const PHOTOS: Record<string, { src: string; width: number; height: number; alt: 
 };
 const photo = PHOTOS[name];
 // the nebulae, clusters and galaxies we have a page for that lie inside this constellation's boundary, brightest first
-const NEEDS: Record<string, string> = { eye: 'Seen by eye from a dark place', binoculars: 'Binoculars', telescope: 'A telescope', radio: 'Radio telescopes only' };
-const here = ((contents as Record<string, { id: string; need: string }[]>)[name] ?? []).map(({ id, need }) => ({ d: DEEP_SKY.find((x) => x.id === id)!, need: NEEDS[need] })).map(({ d, need }) => ({
+const NEEDS: Record<string, string> = { eye: 'Seen by eye from a dark place', edge: 'Just visible by eye, easier in binoculars', binoculars: 'Binoculars', nasa: 'A telescope, or good binoculars', telescope: 'A telescope', radio: 'Radio telescopes only' };
+const here = ((contents as Record<string, { id: string }[]>)[name] ?? []).map(({ id }) => DEEP_SKY.find((x) => x.id === id)!).map((d) => ({ d, need: NEEDS[needOf(d)] })).map(({ d, need }) => ({
   need,
   id: d.id, name: d.name.replace(/^The /, ''), kind: d.kind,
   lead: d.lead,
@@ -189,6 +190,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
   .cw-kind { font: 400 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); }
   .cw-line { margin-top: .4rem; font: 300 1.0625rem/1.5 var(--r-serif); color: var(--ink-soft); }
   .cw-credit { margin: .4rem 0 0; font: italic 400 .8125rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  @media (min-width: 112.5em) { .cw-credit { font-size: .9rem; } }
   .cw .cw-lead { grid-column: 1 / -1; padding-top: 0; border-top: 0; }
   .cw .cw-lead a { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 1.6rem; }
   .cw .cw-lead img { width: 100%; height: auto; max-height: 24rem; aspect-ratio: 3 / 2; }

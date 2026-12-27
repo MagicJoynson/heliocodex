@@ -2,7 +2,7 @@
 import { SKY_STARS_FILE } from '../lib/star-files';
 import { DEEP_SKY } from '../data/deep-sky';
 import PLACES from '../data/deep-sky-places.json';
-import CONTENTS from '../data/constellation-contents.json';
+import { needOf } from '../data/what-it-takes';
 // The sky above the visitor: every star the eye can see, the planets, the Moon and the
 // constellation figures, worked out in the page for their place and time, and drawn the way the
 // sky is seen from the ground. The view can be turned, and tipped back to show the whole sky.
@@ -15,8 +15,7 @@ import { MODERN, LY_PER_PC } from '../lib/sky/star';
 // stars whose distance here is a newer one than the star file's, so the card and the star's page agree
 const newer = Object.fromEntries(pageStars().filter((s) => MODERN[s.slug]).map((s) => [s.index, [s.distPc * LY_PER_PC, s.lumSun]]));
 // what the map can mark beyond the planets and stars: [id, Messier number, name, right ascension, declination, seen by eye or binoculars]
-const NEEDS = new Map(Object.values(CONTENTS as Record<string, { id: string; need: string }[]>).flat().map((x) => [x.id, x.need]));
-const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio').map((d) => [d.id, d.m ?? 0, d.name.replace(/^The /, ''), ...(PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2), d.m && (NEEDS.get(d.id) === 'eye' || NEEDS.get(d.id) === 'binoculars') ? 1 : 0]));
+const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map((d) => [d.id, d.m ?? 0, d.name.replace(/^The /, ''), ...(PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2), d.m && /^(eye|edge|binoculars)$/.test(needOf(d)) ? 1 : 0]));
 ---
 <Base title="The sky tonight" path="/sky" description="The sky above you tonight: stars, planets, the Moon and constellations, worked out for where you are. Look up, and touch anything to find out what it is.">
   {/* asked for with the page itself, not after its scripts have run */}
@@ -814,6 +813,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => NEEDS.get(d.id) !== 'radio
   .up-ring :global(.r-moon circle) { fill: #e8e3d6; }
   .up-ring :global(.r-planet circle) { fill: #e9c48a; }
   .up-ring :global(.r-faint circle) { fill: #8eaeff; }
+  @media (min-width: 112.5em) { .up-ring :global(g text) { font-size: 17px; } }
   .up-ring :global(.r-faint text) { fill: var(--ink-faint); font-size: .9375rem; }
   .up-ring :global(g.below) { opacity: .35; }
   .colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(48px, 7vw, 96px); padding-top: 2rem; border-top: 1px solid var(--rule); }

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "Schröder and Smith, Distant future of the Sun and Earth revisited (MNRAS, 2008)", url: "https://arxiv.org/abs/0801.4031" }
   - { label: "Ramírez and Allende Prieto, Fundamental parameters and chemical composition of Arcturus (ApJ, 2011)", url: "https://arxiv.org/abs/1109.4425" }

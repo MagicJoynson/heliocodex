@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }

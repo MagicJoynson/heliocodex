@@ -100,9 +100,11 @@ export const worlds: Record<string, World> = {
       target: { lat: -5.4, lon: 137.8 }, startYaw: 1.2, startTilt: 0.26,
       landing: { sunElev: 5.7, sunYaw: 30, faceYaw: 180, pitch: 3 },
       moons: [
-        { orbitR: 2.76, size: 0.05, color: 0x7d7068, seed: 3, speed: 0.22, phase: 0.55 },
-        { orbitR: 6.9, size: 0.034, color: 0x8a7d72, seed: 9, speed: 0.06, phase: 2.6 },
+        { orbitR: 2.76, size: 0.065, color: 0x7d7068, seed: 3, speed: 0.22, phase: 0.55, name: 'Phobos' },
+        { orbitR: 6.9, size: 0.037, color: 0x8a7d72, seed: 9, speed: 0.056, phase: 5.6, name: 'Deimos' },
       ],
+      // 'Two small moons' says you can see them, with their orbits to scale, so both paths must be in view there
+      wide: { fit: 9, fitTall: 7.4, aside: 0.12, hold: 0.6 },
     },
     buildLower: () => createTerrain({
       planetRadiusM: 3389500,
@@ -191,7 +193,9 @@ export const worlds: Record<string, World> = {
       radiusKm: 6371, startAltRadii: 2.0, handoverAlt: 0.0026,
       target: { lat: 21, lon: -157 }, startYaw: 1.4, startTilt: 0.3,
       landing: { sunElev: 7.5, sunYaw: 25, faceYaw: 180, pitch: 3 },
-      moons: [{ orbitR: 7.5, size: 0.27, color: 0xb9b4ac, seed: 4, speed: 0.04, phase: 0.6 }],
+      // the Moon at its true size (0.273 of the Earth's), eight times closer than the real 60.3 Earth radii: the page says so
+      moons: [{ orbitR: 7.5, size: 0.273, color: 0xffffff, seed: 4, speed: 0, phase: 0, name: 'The Moon', map: '/textures/half_moon.webp' }],
+      wide: { fit: 9.6, fitTall: 5.2, aside: 0.08, asideTall: -0.3, hold: 0.6 },
     },
     buildLower: () => createOcean({
       sunDir: [0.42, 0.13, -0.9],
@@ -218,7 +222,7 @@ export const worlds: Record<string, World> = {
         { orbitR: 26.3, size: 0.065, color: 0x5a5148, seed: 8, speed: 0.036, phase: 5.0, name: 'Callisto' },
       ],
       // the 'Four moons' step says the orbits are to scale, so all four must be in view there
-      wide: { fit: 26.3 },
+      wide: { fit: 27.5, fitTall: 26.3, aside: 0.1 },
     },
     buildLower: () => createClouds({
       sunDir: [-0.85, 0.42, 0.31],

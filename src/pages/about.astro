@@ -4,10 +4,11 @@ import { WHATS_NEW } from '../data/whats-new';
 const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 <Reading title="About Heliocodex" path="/about" description="Who runs Heliocodex, what it is for, where its facts come from, and how to reach us with a correction or a question.">
-  <header class="reading-head">
+  <header class="reading-head with-pic venus" style="--pic: url(/img/home/about.webp)">
     <p class="label">About</p>
     <h1>About Heliocodex</h1>
     <p class="lead">A place to look up the Sun, its worlds and the stars, learn how they work, and fly out to them in 3D.</p>
+    <p class="src"><b data-k="photograph">The photograph,</b> in ultraviolet light and coloured gold: Venus, the small black disc, about to cross the Sun on 5 June 2012. The same event, a dark world crossing the Sun, is the mark at the top of every page. Credit: <a href="https://images.nasa.gov/details/GSFC_20171208_Archive_e001745" rel="noopener">NASA/SDO, AIA</a>, cut down in size.</p>
   </header>
   <div class="pairs">
     <section class="row">
@@ -48,3 +49,13 @@ const when = (d: string) => new Date(`${d}T12:00:00Z`).toLocaleDateString('en-GB
     </section>
   </div>
 </Reading>
+
+<style>
+  /* the small black disc of Venus stays in sight, up and to the left, and the words stop before the bright edge of the Sun */
+  .venus .src { margin-top: 1rem; }
+  .venus.reading-head::before { background-position: 0 0; }
+  @media (min-width: 47.5625em) {
+    .venus > p { max-width: min(38rem, 42vw); }
+    .venus.reading-head::before { width: min(50vw, 56rem); -webkit-mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, transparent, #000 35%); mask-image: linear-gradient(to left, #000 80%, transparent), linear-gradient(to top, transparent, #000 35%); }
+  }
+</style>

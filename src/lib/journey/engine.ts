@@ -20,6 +20,8 @@ export interface Journey {
 }
 
 export const HANDOVER = 0.5;
+/** 0 to 1 at one speed, gathering it over the first `s` and losing it over the last */
+const even = (x: number, s = 0.16) => (x < s ? x * x / (2 * s) : x > 1 - s ? 1 - s - (1 - x) ** 2 / (2 * s) : x - s / 2) / (1 - s);
 /** for a world with `wide`: the share of the descent spent pulling back, and where the fall begins */
 const WIDE_OUT = 0.24, WIDE_HOLD = 0.44;
 
@@ -79,11 +81,13 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   // seen from a little above the plane; a world with `wide` is seen from higher so its orbits read as rings
   const mTilt = o.wide ? 0.26 : 0.1, mDepth = Math.sqrt(1 - mTilt * mTilt);
   const moons = o.moons.map((m) => {
-    const mesh = potato(m.size, m.seed, m.color);
+    const mesh = m.map
+      ? new THREE.Mesh(new THREE.SphereGeometry(m.size, 48, 32), new THREE.MeshStandardMaterial({ color: m.color, roughness: 1 }))
+      : potato(m.size, m.seed, m.color);
     A.add(mesh);
     // a faint ring along the orbit, shown only while the camera is pulled back far enough to see it whole
     let ring: THREE.LineLoop | null = null;
-    if (o.wide) {
+    if (o.wide && !m.map) {
       const pts: THREE.Vector3[] = [];
       for (let i = 0; i < 160; i++) pts.push(moonPos((i / 160) * Math.PI * 2, m.orbitR, new THREE.Vector3()));
       ring = new THREE.LineLoop(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0xd8d2c4, transparent: true, opacity: 0, depthWrite: false }));
@@ -105,12 +109,27 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
     return out.copy(mRight).multiplyScalar(Math.cos(a) * r).addScaledVector(startDir, Math.sin(a) * r * mDepth).addScaledVector(mUp, Math.sin(a) * r * mTilt);
   }
 
+  // a moon's map is fetched when the fall begins, and by its own loader, so the first screen never waits for it
+  let mapped = false;
+  function mapMoons() {
+    mapped = true;
+    for (const { m, mesh } of moons) {
+      if (!m.map) continue;
+      new THREE.TextureLoader(new THREE.LoadingManager()).load(m.map, (t) => {
+        t.colorSpace = THREE.SRGBColorSpace;
+        const mat = mesh.material as THREE.MeshStandardMaterial;
+        mat.map = t; mat.needsUpdate = true;
+      });
+    }
+  }
+
   // ---- lower scene --------------------------------------------------------
   const lower = world.buildLower();
   const lowerFov = lower.camera.fov;
 
   // ---- driver -------------------------------------------------------------
   let progress = 0;
+  const wideHold = o.wide?.hold ?? WIDE_HOLD;
   // with motion reduced the fall is a set of still views, one for each block of words: scrolling picks the nearest and it fades in
   const stops = reduce ? [...document.querySelectorAll<HTMLElement>('.beat[data-p]')].map((b) => Number(b.dataset.p)) : [];
   const pointer: Pointer = { x: 0, y: 0, sx: 0, sy: 0 };
@@ -135,7 +154,7 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
   const rings = !!o.look.rings;
   const RINGS = 2.35; // Saturn's rings reach well beyond the globe
   const beside = { W: 0, H: 0, at: 0, x: 0, zoom: 1 };
-  const discRadius = (H: number) => ((H / 2) * Math.tan(Math.asin(1 / (1 + o.startAltRadii)))) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2));
+  const discRadius = (H: number, h = o.startAltRadii) => ((H / 2) * Math.tan(Math.asin(1 / (1 + h)))) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2));
   function placeBeside(W: number, H: number, now: number) {
     if (beside.W === W && beside.H === H && now - beside.at < 700) return beside;
     beside.W = W; beside.H = H; beside.at = now;
@@ -152,6 +171,23 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
     beside.zoom = Math.min(1, across / 2 / (discRadius(H) * (rings ? RINGS : 1)));
     return beside;
   }
+  // words and pictures never pass over the globe while it is still a ball in the window, nor over a moon's name: it goes dark as
+  // they come to it and is back once they are clear. Close to, it fills the window and is the ground they stand on.
+  const passing = [...document.querySelectorAll<HTMLElement>('.beat:not([data-p="0"]) > *, .pphoto')];
+  const middleOf = new THREE.Vector3();
+  function keepClear(h: number, r: number, wideOn: number) {
+    const ball = clamp01((h - 0.15) / 0.35), going = ball ? passing.map((e) => e.getBoundingClientRect()).filter((b) => b.bottom > 0 && b.top < innerHeight) : [];
+    const room = (l: number, t: number, r2: number, b2: number) => going.reduce((least, b) => Math.min(least, clamp01(Math.max((l - b.right) / 24, (b.left - r2) / 24, (t - b.bottom) / 60, (b.top - b2) / 60))), 1);
+    middleOf.set(0, 0, 0).project(camA);
+    const x = ((middleOf.x + 1) / 2) * innerWidth, y = ((1 - middleOf.y) / 2) * innerHeight;
+    canvas.style.opacity = String(1 - ball * (1 - room(x - r, y - r, x + r, y + r)));
+    canvas.dataset.ball = ball > 0.9 ? [x, y, r].map(Math.round).join() : ''; // for scripts/check-moons.mjs
+    if (wideOn > 0.02) for (const { m, mesh, tag } of moons) if (tag) {
+      const b = tag.getBoundingClientRect(), free = room(b.left, b.top, b.right, b.bottom);
+      tag.style.opacity = String(wideOn * free);
+      if (!m.map) mesh.scale.multiplyScalar(Math.max(free, 0.001)); // a small moon goes with its name
+    }
+  }
   // the lean towards the pointer waits until the still picture has faded out (public/globe-still.js), or the two would
   // not sit in the same place
   let handed = Infinity;
@@ -166,20 +202,23 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       pointer.sy += (pointer.y - pointer.sy) * 0.05;
     }
 
+    if (!mapped && p > 0.02) mapMoons();
     if (p < HANDOVER + 0.03) {
       const e0 = clamp01(p / HANDOVER);
-      let e = e0, h: number;
+      let e = e0, h: number, out = 0; // out: how far pulled back, 0 to 1
       if (o.wide) {
         // pull back until the widest orbit fits across the screen (with a margin), hold there, then fall
         const half = Math.atan(Math.tan(THREE.MathUtils.degToRad(camA.fov / 2)) * camA.aspect);
-        const wideAlt = Math.max(o.startAltRadii, (o.wide.fit * 1.15) / Math.tan(half));
-        if (e0 < WIDE_HOLD) {
+        const wideAlt = Math.max(o.startAltRadii, ((camA.aspect < 1 && o.wide.fitTall || o.wide.fit) * 1.15) / Math.tan(half));
+        if (e0 < wideHold) {
           e = 0;
           h = o.startAltRadii * Math.pow(wideAlt / o.startAltRadii, ease(clamp01(e0 / WIDE_OUT)));
         } else {
-          e = (e0 - WIDE_HOLD) / (1 - WIDE_HOLD);
-          h = endAlt * Math.pow(wideAlt / endAlt, Math.pow(1 - ease(e), 1.15));
+          e = (e0 - wideHold) / (1 - wideHold);
+          // an even fall, soft only at its two ends: every stretch of scroll shrinks the height by the same share, so the air's edge is not rushed past
+          h = endAlt * Math.pow(wideAlt / endAlt, 1 - even(e));
         }
+        out = ease(clamp01((h - o.startAltRadii) / (wideAlt - o.startAltRadii)));
       } else {
         // altitude falls off exponentially so each stretch of scroll covers a similar change in view
         h = endAlt * Math.pow(o.startAltRadii / endAlt, Math.pow(1 - ease(e), 1.15));
@@ -199,14 +238,15 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
 
       // where to look: the planet's centre, turning to the horizon as we get low
       const dip = Math.acos(1 / (1 + h));
-      const pitch = THREE.MathUtils.lerp(Math.PI / 2, dip + THREE.MathUtils.degToRad(L.pitch), ease(clamp01((e - 0.5) / 0.5)));
+      const pitch = THREE.MathUtils.lerp(Math.PI / 2, dip + THREE.MathUtils.degToRad(L.pitch), ease(clamp01(o.wide?.hold ? (e - 0.36) / 0.34 : (e - 0.5) / 0.5)));
       // facing: blend travel direction into the final facing direction
       q.setFromUnitVectors(target, dir);
       fwd.copy(faceDir).applyQuaternion(q);
       fwd.addScaledVector(dir, -fwd.dot(dir)).normalize();
       look.copy(fwd).multiplyScalar(Math.cos(pitch)).addScaledVector(dir, -Math.sin(pitch));
       const toCentre = dir.clone().negate();
-      const w = ease(clamp01((e - 0.45) / 0.35));
+      // a long fall turns to the horizon sooner, so that the edge of the air is seen from a few hundred kilometres up
+      const w = ease(clamp01(o.wide?.hold ? (e - 0.34) / 0.26 : (e - 0.45) / 0.35));
       look.lerp(toCentre, 1 - w).normalize();
       camA.up.copy(w > 0.01 ? dir : up);
       camA.lookAt(pos.clone().add(look));
@@ -225,25 +265,31 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       const wideOn = o.wide ? clamp01((h - 6) / 10) : 0;
       const ringOn = wideOn * (small ? 0.62 : 0.32);
       camA.updateMatrixWorld();
+      let inView = 0;
+      const middle = new THREE.Vector3().project(camA).x; // the planet's own place across the screen
       const named: [number, number, number][] = []; // where the names stand this frame, so that none is written over another
       for (const { m, mesh, ring, tag } of moons) {
         const a = m.phase + tSim * m.speed;
         moonPos(a, m.orbitR, mesh.position);
-        mesh.rotation.y = a;
-        mesh.scale.setScalar(grow);
+        // a round moon keeps its near side (the middle of its map) towards the planet
+        mesh.rotation.y = m.map ? Math.atan2(mesh.position.z, -mesh.position.x) : a;
+        if (!m.map) mesh.scale.setScalar(grow);
         if (ring) {
           (ring.material as THREE.LineBasicMaterial).opacity = ringOn; ring.visible = ringOn > 0.005;
           const mat = mesh.material as THREE.MeshStandardMaterial;
           mat.emissive.setHex(m.color); mat.emissiveIntensity = wideOn * (small ? 0.7 : 0.3);
         }
+        const v = mesh.position.clone().project(camA);
+        if (wideOn > 0.02 && v.z < 1 && Math.abs(v.x) < 0.98 && v.y > -0.98 && v.y < 0.86) inView++;
         if (tag) {
-          const v = mesh.position.clone().project(camA);
           const show = wideOn > 0.02 && v.z < 1;
           tag.style.opacity = show ? String(wideOn) : '0';
           if (show) {
-            // the name stands to the right of its moon, or to the left where the edge of the screen would cut it off
+            // the name stands on the side of its moon away from the planet, unless the edge of the screen would cut it off there
             const x = ((v.x + 1) / 2) * innerWidth, w = tag.offsetWidth;
-            const left = x + 8 + w > innerWidth - 8 ? x - 8 - w : x + 8;
+            const off = 8 + (m.map ? (m.size / (1 + h) / Math.tan(THREE.MathUtils.degToRad(camA.fov / 2))) * innerHeight / 2 : 0);
+            const right = x + off + w <= innerWidth - (innerWidth > 760 ? 120 : 8), fits = x - off - w >= 8;
+            const left = right && (v.x >= middle || !fits) ? x + off : x - off - w;
             let top = ((1 - v.y) / 2) * innerHeight - 16;
             for (let i = 0; i < 4 && named.some(([l, r, t]) => left < r + 6 && left + w > l - 6 && Math.abs(top - t) < 15); i++) top += 15;
             named.push([left, left + w, top]);
@@ -251,6 +297,10 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
           }
         }
       }
+      // for scripts/check-moons.mjs: how many moons stand inside the picture just now
+      if (o.wide && canvas.dataset.moons !== String(inView)) canvas.dataset.moons = String(inView);
+      // while it is a ball against a black sky the page keeps its shades off it (World.astro)
+      canvas.toggleAttribute('data-far', !!o.wide && p > 0.05 && h > 0.4);
       renderer.toneMapping = THREE.NoToneMapping;
       renderer.toneMappingExposure = 1;
       renderer.shadowMap.enabled = false;
@@ -261,7 +311,9 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
         let sh = 0, zm = 1, sy = 0;
         if (k > 0) { const b = placeBeside(W, H, now); sh = b.x * k; zm = 1 - (1 - b.zoom) * k; }
         // on a phone or an upright tablet the planet starts as a whole disc in the space above the words, not behind them, and eases to full size as the fall begins
-        const kp = upright ? 1 - ease(clamp01(p / 0.12)) : 0;
+        // while the opening words are on the screen it goes up the page with them, so they never pass over it; the figures cover the screen before it is wanted again
+        const opening = upright && scrollY < (document.querySelector<HTMLElement>('.beat[data-p="0"]')?.offsetHeight ?? 0);
+        const kp = opening ? 1 : upright ? 1 - ease(clamp01(p / 0.12)) : 0;
         planet.setOpening?.(W >= 761 ? Math.max(k, kp) : 0); // a phone keeps the shade over the scene instead
         if (upright) {
           if (kp > 0) {
@@ -269,20 +321,22 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
             const top = 66, bottom = (first ? first.getBoundingClientRect().top + scrollY : H * 0.4) - 12;
             // Saturn is measured across its rings, which are seen at a slant and so are only about half as tall as they are wide
             const D = Math.max(80, rings ? Math.min((bottom - top) / 0.5, W * 0.96) : Math.min(bottom - top, W * 0.78)), cy = top + Math.max(0, bottom - top) / 2;
-            const z0 = Math.min(1, D / 2 / (discRadius(H) * (rings ? RINGS : 1)));
-            zm = 1 - (1 - z0) * kp; sy = (H / 2 - cy) * kp;
+            const z0 = Math.min(1, D / 2 / (discRadius(H, h) * (rings ? RINGS : 1)));
+            zm = 1 - (1 - z0) * kp; sy = (H / 2 - cy) * kp + (opening ? scrollY : 0);
           }
         }
+        if (out > 0) sh += out * W * ((W < H ? o.wide!.asideTall : o.wide!.aside) ?? 0);
         if (Math.abs(sh - shifted) > 0.25 || Math.abs(sy - shiftedY) > 0.25 || Math.abs(zm - zoomed) > 0.002) {
           shifted = sh; shiftedY = sy; zoomed = zm; camA.zoom = zm;
           if (sh === 0 && sy === 0) camA.clearViewOffset(); else camA.setViewOffset(W, H, -sh, sy, W, H);
           camA.updateProjectionMatrix();
         }
       }
+      if (p > 0.05) keepClear(h, discRadius(innerHeight, h) * camA.zoom, wideOn);
       renderer.render(A, camA);
       if (!mapsComing && drawn < 3 && ++drawn === 3) { handed = now; dispatchEvent(new Event('hc-globe')); }
     }
-    else for (const { tag } of moons) if (tag) tag.style.opacity = '0';
+    else { canvas.style.opacity = ''; if (canvas.dataset.moons) canvas.dataset.moons = '0'; canvas.removeAttribute('data-far'); for (const { tag } of moons) if (tag) tag.style.opacity = '0'; }
     const hz = p < HANDOVER ? ease(clamp01((p - (HANDOVER - 0.035)) / 0.035)) : 1 - ease(clamp01((p - HANDOVER) / 0.05));
     haze.style.opacity = String(hz);
 
@@ -294,6 +348,12 @@ export function createJourney(canvas: HTMLCanvasElement, haze: HTMLElement, worl
       renderer.toneMappingExposure = lower.exposure ?? 1;
       renderer.shadowMap.enabled = !!lower.shadows;
       renderer.render(lower.scene, lower.camera);
+      // for scripts/check-moons.mjs: where the moons in this sky stand on the screen, in pixels
+      if (lower.moons) {
+        const at = lower.moons.map((d) => d.clone().add(lower.camera.position).project(lower.camera)).filter((q) => q.z < 1 && Math.abs(q.x) < 1 && Math.abs(q.y) < 1);
+        const s = at.map((q) => `${Math.round((q.x + 1) / 2 * innerWidth)},${Math.round((1 - q.y) / 2 * innerHeight)}`).join(' ');
+        if (canvas.dataset.sky !== s) canvas.dataset.sky = s;
+      }
     }
     requestAnimationFrame(frame);
   }

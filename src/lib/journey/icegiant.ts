@@ -253,6 +253,7 @@ export function createIceGiant(p: IceGiantParams): LowerScene {
     scene, camera,
     toneMapping: THREE.ACESFilmicToneMapping,
     exposure: p.exposure,
+    moons: moons.map((m) => m.d),
     update(g, _dt, t, pointer, reduce) {
       U.time.value = reduce ? 0 : t;
       // drift forward along the view while sinking towards the cirrus

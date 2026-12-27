@@ -3,7 +3,6 @@ import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import '@fontsource-variable/fraunces/full';
 import '@fontsource-variable/fraunces/full-italic';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -29,9 +28,8 @@ const rows: [string, string][] = [
       <p class="kicker">Our star · 1 au away</p>
       <h1>The Sun</h1>
       <ObjectBar world="sun" name="Sun" />
-      <Byline />
-      <WorldGlance world="sun" />
       <p class="lead">A ball of hot gas 109 times as wide as the Earth, holding almost everything in the solar system. Keep scrolling and you will drop to a few thousand kilometres above its surface, drifting towards a sunspot.</p>
+      <Byline />
     </div>
   </section>
 
@@ -95,10 +93,6 @@ const rows: [string, string][] = [
         {rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
       </dl>
       <p class="aside">NASA NSSDC Sun Fact Sheet and NASA Science. Never look at the Sun directly, through binoculars or a telescope without a proper solar filter: it can blind you in seconds.</p>
-      <nav class="onward">
-        <a href="/worlds">← The Solar System</a>
-        <a href="/mercury">Mercury →</a>
-      </nav>
       <p class="aside">The surface here is generated, from what solar telescopes show: granules at their real size, the larger supergranule network, sunspots with their umbra, penumbra and Wilson depression, and the darkening towards the edge of the disc. It shows the Sun in visible light. The colour is ours.</p>
     </div>
   </section>
@@ -114,9 +108,10 @@ const rows: [string, string][] = [
     --scrim: rgba(12,4,2,.55);
   }
   /* The Sun: a soft, heavy serif, and headings that glow as if lit from inside */
-  body { font-variation-settings: 'opsz' 14, 'SOFT' 50, 'WONK' 0; font-weight: 360; }
-  h1, h2 { font-weight: 640; font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.012em; }
+  body { font-variation-settings: 'opsz' 14, 'SOFT' 50, 'WONK' 0; }
+  h1, h2 { font-variation-settings: 'opsz' 144, 'SOFT' 100, 'WONK' 1; letter-spacing: -.012em; }
   h1 { font-size: clamp(min(4.4rem, 18vw), 15vw, 11.5rem); line-height: .88; margin-bottom: .14em; text-shadow: 0 0 .35em rgba(255,170,80,.45), 0 0 1.2em rgba(255,120,40,.25); }
+  @media (min-width: 61.3125em), (min-width: 47.5625em) and (min-aspect-ratio: 10/11) { h1 { font-size: clamp(4rem, 8vw, 7.2rem); } }
   h2 { font-size: clamp(2.2rem, 4.6vw, 3.4rem); line-height: 1.02; text-shadow: 0 0 .5em rgba(255,160,70,.5), 0 0 1.4em rgba(255,110,30,.3); }
   .lead { font-size: 1.2em; line-height: 1.5; max-width: 24em; }
   .copy p { line-height: 1.62; }
@@ -127,8 +122,6 @@ const rows: [string, string][] = [
   .surface h2 { text-shadow: 0 0 .5em rgba(255,160,70,.45), 0 1px 2px rgba(10,3,1,.7), 0 2px 24px rgba(10,3,1,.8); }
   .surface .aside { color: var(--ink-soft) !important; text-shadow: 0 1px 2px rgba(10,3,1,.9), 0 2px 18px rgba(10,3,1,.9); }
   .surface figcaption { background: rgba(12,5,2,.62); padding: .5em .7em; border-radius: 2px; }
-  .onward { font: italic 500 1.25rem var(--display); }
   @media (min-width: 61.3125em) { .beat.wide { grid-template-columns: minmax(0, 32rem) minmax(0, 38rem); align-items: center; column-gap: 6vw; } }
   @media (max-width: 47.5em) { :root { --shade: linear-gradient(180deg, rgba(10,4,2,.2) 0%, rgba(10,4,2,.62) 55%, rgba(10,4,2,.82) 100%); } }
-  :global(.wglance) { margin: 1.4rem 0 1.6rem !important; }
 </style>

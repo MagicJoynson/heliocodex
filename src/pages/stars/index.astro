@@ -298,6 +298,8 @@ import { PLANNED_LESSONS } from '../../data/plan';
   .hr .tick text, .hr .axis { font: 400 .9375rem var(--r-mono); fill: var(--ink-faint); letter-spacing: .04em; }
   .hr .zone { font: italic 300 17px var(--r-serif); fill: rgba(236,231,220,.42); }
   .hr .name { font: 400 .9375rem var(--r-serif); fill: var(--ink-soft); pointer-events: none; paint-order: stroke; stroke: #0d0d10; stroke-width: 3px; stroke-linejoin: round; }
+  /* on a wide screen the drawing itself is larger, so its letters must not grow twice */
+  @media (min-width: 112.5em) { .hr .tick text, .hr .axis, .hr .name { font-size: 13px; } .hr .zone { font-size: 15px; } }
   .hr .hov { fill: #ece7dc; }
   /* the script places the star names once the dots are drawn, so they are not shown before */
   .hr-plot:not([data-placed]) text[data-star] { display: none; }

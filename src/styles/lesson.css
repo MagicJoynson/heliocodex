@@ -363,3 +363,10 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (min-width: 73.75em) { .lesson .l-hero:has(> .cap) .reader-tools { padding-right: max(min(22rem + var(--edge) + 1rem, (1rem - 17px) * 999), calc((100% - var(--page)) / 2 + clamp(16px, 4vw, 48px))); } }
 /* on a tablet there is no room beside the words, so the picture has the space above them (src/lib/learn/beside.ts) */
 @media (min-width: 47.5625em) and (max-width: 1023px) { .lesson:is([data-lesson='how-we-know-there-was-a-big-bang'], [data-lesson='phases-and-eclipses'], [data-lesson='what-counts-as-a-planet'], [data-lesson='the-first-minutes']) .l-hero-words { padding-top: min(46vw, 46svh); } }
+/* a wide screen: the words keep to the left of the picture, which comes up out of the dark beside them */
+@media (min-width: 112.5em) {
+  .l-hero::before { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(11, 11, 12, .86) 32%, rgba(11, 11, 12, 0) 56%); }
+  .l-hero .l-hero-words { padding-top: 2.75rem; }
+  .l-hero h1 { font-size: min(5vw, 10.5svh); max-width: 38vw; }
+  .l-hero .lead { max-width: 31vw; }
+}

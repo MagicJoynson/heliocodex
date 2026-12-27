@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-27
+lastChecked: 2026-12-22
 sources:
   - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }
   - { label: "NASA, The Milky Way galaxy", url: "https://science.nasa.gov/resource/the-milky-way-galaxy/" }

@@ -226,7 +226,7 @@ const drawing = (name: string, alt: string) => inline(`<img alt="${alt}">`, `/im
   [hidden] { display: none !important; }
   @media (max-width: 47.5em) {
     .letter .hang h2 { font-size: 2.2rem; }
-    .letter { grid-template-columns: minmax(0, 1fr); padding-block: 1.6rem 1.4rem; }
+    .letter { grid-template-columns: minmax(0, 1fr); gap: .4rem; padding-block: 1rem .6rem; }
     .also { display: none; }
     dl { columns: auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.2rem; }
     .term { padding: 0; border-top: 1px solid var(--rule); }

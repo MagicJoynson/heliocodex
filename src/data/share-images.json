@@ -584,326 +584,380 @@
  "/worlds/ariel": {
   "src": "/img/share/worlds-ariel.jpg",
   "alt": "Ariel lit from the left, a grey moon speckled with craters and cut by long straight valleys, the deepest near the edge of night.",
-  "from": "/img/open/ariel.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from four.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/ariel.webp"
  },
  "/worlds/bennu": {
   "src": "/img/share/worlds-bennu.jpg",
-  "alt": "A rough grey surface strewn with rocks of every size, with two smaller close-up views at the right, one of rubble and one of a smoother patch.",
-  "from": "/img/learn/bennu-osiris-rex-regolith.jpg",
-  "mode": "fill"
+  "alt": "A dark grey asteroid shaped like a spinning top, its whole surface rough with rocks, and one large boulder standing out at the lower right.",
+  "kind": "A photograph, put together from twelve.",
+  "credit": "NASA/Goddard/University of Arizona",
+  "from": "/img/open/bennu.webp"
  },
  "/worlds/borrelly": {
   "src": "/img/share/worlds-borrelly.jpg",
   "alt": "A bright white, elongated, bowling-pin-shaped comet nucleus on black, with faint jets of dust streaming from it to the lower left.",
-  "from": "/img/learn/borrelly-deep-space-1-2001.jpg",
-  "mode": "whole"
+  "kind": "A photograph, brightened.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/borrelly.webp"
  },
  "/worlds/callisto": {
   "src": "/img/share/worlds-callisto.jpg",
   "alt": "Callisto as a dark brown globe scattered all over with bright white and pale blue specks.",
-  "from": "/img/open/callisto.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL/DLR",
+  "from": "/img/open/callisto.webp"
  },
  "/worlds/ceres": {
   "src": "/img/share/worlds-ceres.jpg",
-  "alt": "Ceres as a plain grey-brown globe covered in small craters, with a bright spot near its lower right edge.",
-  "from": "/img/open/ceres.webp",
-  "mode": "whole"
+  "alt": "The curved edge of a dark grey world against black. A wide crater lies near the edge with a brilliant white patch in the middle of its floor.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+  "from": "/img/open/ceres-occator.webp"
  },
  "/worlds/charon": {
   "src": "/img/share/worlds-charon.jpg",
   "alt": "A grey globe with a rust-red cap at the top, a broad belt of cracked ground across its middle and craters scattered below.",
-  "from": "/img/open/charon.webp",
-  "mode": "whole"
+  "kind": "A photograph, with the colours stretched.",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "from": "/img/open/charon.webp"
  },
  "/worlds/deimos": {
   "src": "/img/share/worlds-deimos.jpg",
-  "alt": "Two views of the same small, pale, egg-shaped moon on black, with a few craters and a scale bar of 2 kilometres.",
-  "from": "/img/learn/deimos-mro-2009.jpg",
-  "mode": "fill"
+  "alt": "A small, smooth, cream-coloured moon shaped like a pebble, with a few shallow craters and a dip along its lower side.",
+  "kind": "A photograph, with processed colour.",
+  "credit": "NASA/JPL-Caltech/University of Arizona",
+  "from": "/img/open/deimos.webp"
  },
  "/worlds/didymos": {
   "src": "/img/share/worlds-didymos.jpg",
   "alt": "A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture.",
-  "from": "/img/learn/dimorphos-dart-2-seconds.jpg",
-  "mode": "whole"
+  "kind": "A photograph of the ground on its small moon, Dimorphos.",
+  "credit": "NASA/Johns Hopkins APL",
+  "from": "/img/open/didymos.webp"
  },
  "/worlds/dione": {
   "src": "/img/share/worlds-dione.jpg",
   "alt": "Dione as a whole pale grey ball covered in craters, with thin straight cracks near the right edge and faint bright streaks at the left.",
-  "from": "/img/open/dione.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/dione.webp"
  },
  "/worlds/enceladus": {
   "src": "/img/share/worlds-enceladus.jpg",
-  "alt": "A white, icy globe, smooth in places and cratered in others, with long blue-green cracks running down to its south pole.",
-  "from": "/img/open/enceladus.webp",
-  "mode": "whole"
+  "alt": "The dark edge of a moon lit from behind, with plumes of ice standing up from it against black.",
+  "kind": "A photograph, joined from two.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/learn/enceladus-jets-cassini.jpg"
  },
  "/worlds/eros": {
   "src": "/img/share/worlds-eros.jpg",
   "alt": "Eros from above its north pole, a grey bent shape with a big crater at the lower left and a narrow waist.",
-  "from": "/img/open/eros.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from six.",
+  "credit": "NASA/JPL/JHUAPL",
+  "from": "/img/open/eros.webp"
  },
  "/worlds/europa": {
   "src": "/img/share/worlds-europa.jpg",
   "alt": "Europa’s sunlit half as a pale blue-white dome criss-crossed by long rust-brown lines, its lower edge fading into night.",
-  "from": "/img/open/europa.webp",
-  "mode": "fill"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL-Caltech/SETI Institute",
+  "from": "/img/open/europa.webp"
  },
  "/worlds/ganymede": {
   "src": "/img/share/worlds-ganymede.jpg",
   "alt": "Ganymede as a brown and grey globe, with a dark round region at the upper right, paler bands crossing it and bright white craters.",
-  "from": "/img/open/ganymede.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/ganymede.webp"
  },
  "/worlds/gaspra": {
   "src": "/img/share/worlds-gaspra.jpg",
   "alt": "A grey, angular, lumpy rock with a few craters and flat faces, lit from the left against black.",
-  "from": "/img/learn/gaspra-galileo-1991.jpg",
-  "mode": "whole"
+  "kind": "A photograph, joined from two.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/gaspra.webp"
  },
  "/worlds/hygiea": {
   "src": "/img/share/worlds-hygiea.jpg",
   "alt": "A fuzzy, nearly round grey ball with faint lighter and darker patches against black.",
-  "from": "/img/learn/hygiea-sphere-eso-2019.jpg",
-  "mode": "fill"
+  "kind": "A photograph in black and white.",
+  "credit": "ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), CC BY 4.0",
+  "from": "/img/open/hygiea.webp"
  },
  "/worlds/hyperion": {
   "src": "/img/share/worlds-hyperion.jpg",
   "alt": "A lumpy, tan-coloured moon packed with deep, dark-floored pits like a sponge, with one huge shallow bowl facing us.",
-  "from": "/img/open/hyperion.webp",
-  "mode": "whole"
+  "kind": "A photograph, with the colours changed.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/hyperion.webp"
  },
  "/worlds/iapetus": {
   "src": "/img/share/worlds-iapetus.jpg",
-  "alt": "Two round views of the same moon side by side: the left one almost entirely dark brown, the right one pale cream with scattered dark craters.",
-  "from": "/img/learn/iapetus-cassini-2009.jpg",
-  "mode": "fill"
+  "alt": "Iapetus as a whole ball, cream and white, with dark brown ground spreading in from the right in thousands of small patches and a huge old crater near the bottom.",
+  "kind": "A photograph, stitched together from many, with the colours exaggerated.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/iapetus.webp"
  },
  "/worlds/ida": {
   "src": "/img/share/worlds-ida.jpg",
   "alt": "A long grey asteroid pitted with craters, thick at the left and curving down to a ragged shadowed end at the right.",
-  "from": "/img/open/ida.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from five.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/ida.webp"
  },
  "/worlds/io": {
   "src": "/img/share/worlds-io.jpg",
-  "alt": "Io as a yellow, orange and pale green globe dotted with black spots and red rings.",
-  "from": "/img/open/io.webp",
-  "mode": "whole"
+  "alt": "The curved edge of Io, yellow, brown and grey and pitted with volcanoes, against black. A blue cloud stands up from the edge.",
+  "kind": "Photographs, joined together.",
+  "credit": "NASA/JPL/University of Arizona",
+  "from": "/img/open/io-plume.webp"
  },
  "/worlds/makemake": {
   "src": "/img/share/worlds-makemake.jpg",
   "alt": "A very bright white dot with faint rays across it, and a tiny, much fainter dot just above and to its left.",
-  "from": "/img/learn/makemake-hubble-2015.jpg",
-  "mode": "whole"
+  "kind": "A photograph in black and white.",
+  "credit": "NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), CC BY 4.0",
+  "from": "/img/open/makemake.webp"
  },
  "/worlds/mathilde": {
   "src": "/img/share/worlds-mathilde.jpg",
   "alt": "Two views of a dark, rounded and craggy rock, the left one partly in shadow and the right one lit from the left.",
-  "from": "/img/learn/mathilde-near-1997.jpg",
-  "mode": "whole"
+  "kind": "A composite of two photographs.",
+  "credit": "NASA/JPL/JHUAPL",
+  "from": "/img/open/mathilde.webp"
  },
  "/worlds/mimas": {
   "src": "/img/share/worlds-mimas.jpg",
-  "alt": "A grey, round, heavily cratered moon with one very large crater with a central peak on the right-hand side.",
-  "from": "/img/learn/mimas-cassini-2010.jpg",
-  "mode": "whole"
+  "alt": "A small grey moon covered in craters, with one enormous crater facing us that has steep walls and a peak in the middle.",
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/mimas.webp"
  },
  "/worlds/miranda": {
   "src": "/img/share/worlds-miranda.jpg",
   "alt": "Miranda’s grey face, half of it cratered plains and half a patchwork of dark and pale stripes, with a pale V-shaped mark right of the middle.",
-  "from": "/img/open/miranda.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from nine.",
+  "credit": "NASA/JPL/USGS",
+  "from": "/img/open/miranda.webp"
  },
  "/worlds/moon": {
   "src": "/img/share/worlds-moon.jpg",
   "alt": "The Moon almost full, pale grey with dark smooth seas over its left half and brighter cratered ground on the right.",
-  "from": "/img/open/moon.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/Apollo 11",
+  "from": "/img/open/moon.webp"
  },
  "/worlds/oberon": {
   "src": "/img/share/worlds-oberon.jpg",
   "alt": "A pale, pinkish-grey, round moon thickly covered in craters, some with bright rays spreading from them and some with dark floors.",
-  "from": "/img/learn/oberon-voyager2-1986.jpg",
-  "mode": "whole"
+  "kind": "A photograph, in colour.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/oberon.webp"
  },
  "/worlds/pallas": {
   "src": "/img/share/worlds-pallas.jpg",
   "alt": "Two views of a grey, roughly round, dimpled ball against black, with a bright spot near the upper left of the right-hand view.",
-  "from": "/img/learn/pallas-sphere-eso-2020.jpg",
-  "mode": "fill"
+  "kind": "A composite of two photographs.",
+  "credit": "ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), CC BY 4.0",
+  "from": "/img/open/pallas.webp"
  },
  "/worlds/phobos": {
   "src": "/img/share/worlds-phobos.jpg",
-  "alt": "A brown, lumpy, heavily cratered moon cut off by the edge of the frame, with a large crater at the lower right and long shallow grooves running across it.",
-  "from": "/img/learn/phobos-hirise-5800km.jpg",
-  "mode": "whole"
+  "alt": "A lumpy, reddish-brown moon with shallow grooves and small craters, and a wide crater at its right edge with paler, bluer ground beside it.",
+  "kind": "A photograph, with processed colour.",
+  "credit": "NASA/JPL-Caltech/University of Arizona",
+  "from": "/img/open/phobos.webp"
  },
  "/worlds/phoebe": {
   "src": "/img/share/worlds-phoebe.jpg",
   "alt": "Phoebe lit from the right, a battered grey moon with a huge bite of a crater at the top and bright streaks down the walls of others.",
-  "from": "/img/open/phoebe.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from two.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/phoebe.webp"
  },
  "/worlds/pluto": {
   "src": "/img/share/worlds-pluto.jpg",
-  "alt": "The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the rest.",
-  "from": "/img/open/pluto.webp",
-  "mode": "whole"
+  "alt": "A black ball against black, ringed by a thin band of soft blue light in fine layers.",
+  "kind": "A photograph, with colour from a second camera.",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "from": "/img/open/pluto-haze.webp"
  },
  "/worlds/rhea": {
   "src": "/img/share/worlds-rhea.jpg",
   "alt": "Rhea as a whole pale grey ball covered in craters of every size, evenly lit.",
-  "from": "/img/open/rhea.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from 21.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/rhea.webp"
  },
  "/worlds/tethys": {
   "src": "/img/share/worlds-tethys.jpg",
-  "alt": "A round, pale grey, heavily cratered moon lit from the left, with one huge crater with a mountainous middle on its left side.",
-  "from": "/img/learn/tethys-cassini-2017.jpg",
-  "mode": "whole"
+  "alt": "Tethys as a whole pale grey ball covered in craters, brightest at the lower left, with a long worn canyon down one side.",
+  "kind": "A photograph, stitched together from nine.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/tethys.webp"
  },
  "/worlds/titan": {
   "src": "/img/share/worlds-titan.jpg",
-  "alt": "Titan as a green and gold globe with dark blue-grey bands across its middle and pale ground between them.",
-  "from": "/img/open/titan.webp",
-  "mode": "whole"
+  "alt": "A smooth, hazy orange ball with nothing to be seen on it, and a faint blue rim.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech/Space Science Institute",
+  "from": "/img/open/titan-eyes.webp"
  },
  "/worlds/titania": {
   "src": "/img/share/worlds-titania.jpg",
   "alt": "A pale grey, round moon with bright streaks and many circular craters, and a long curved valley near its right edge.",
-  "from": "/img/learn/titania-voyager2-1986.jpg",
-  "mode": "whole"
+  "kind": "A photograph in black and white.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/titania.webp"
  },
  "/worlds/triton": {
   "src": "/img/share/worlds-triton.jpg",
   "alt": "A lit part of a globe, pinkish and pale grey, its lower half covered in bright patchy frost and its upper half in a wrinkled texture.",
-  "from": "/img/open/triton.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/USGS",
+  "from": "/img/open/triton.webp"
  },
  "/worlds/vesta": {
   "src": "/img/share/worlds-vesta.jpg",
-  "alt": "A grey, battered, not quite round world covered in craters, with long grooves running round its middle.",
-  "from": "/img/learn/vesta-dawn-2011.jpg",
-  "mode": "whole"
+  "alt": "Vesta lit from the left, a grey, not quite round world covered in craters and long wrinkles, fading into night on the right.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech/JAXA/ESA",
+  "from": "/img/open/vesta.webp"
  },
  "/stars/sirius": {
   "src": "/img/share/stars/sirius.jpg",
-  "alt": "Sirius, drawn as a glow in a colour worked out from measurements, 8.60 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A brilliant star with four long spikes of light in a deep blue haze, and a tiny dot beside it at lower left.",
+  "kind": "A photograph in infrared light, with chosen colours.",
+  "credit": "NASA, H.E. Bond and E. Nelan (Space Telescope Science Institute, Baltimore, Md.); M. Barstow and M. Burleigh (University of Leicester, U.K.); and J.B. Holberg (University of Arizona)",
+  "from": "/img/open/sirius.webp"
  },
  "/stars/canopus": {
   "src": "/img/share/stars/canopus.jpg",
-  "alt": "Canopus, drawn as a glow in a colour worked out from measurements, 310 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Canopus shining brightest, and the cloudy light of the Milky Way on the left.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/canopus.webp"
  },
  "/stars/arcturus": {
   "src": "/img/share/stars/arcturus.jpg",
-  "alt": "Arcturus, drawn as a glow in a colour worked out from measurements, 37 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Arcturus shining brightest, its glow faintly orange.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/arcturus.webp"
  },
  "/stars/rigil-kentaurus": {
   "src": "/img/share/stars/rigil-kentaurus.jpg",
-  "alt": "Rigil Kentaurus, drawn as a glow in a colour worked out from measurements, 4.37 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "Two brilliant stars side by side on black, each with four long spikes of light.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0",
+  "from": "/img/open/rigil-kentaurus.webp"
  },
  "/stars/vega": {
   "src": "/img/share/stars/vega.jpg",
-  "alt": "Vega, drawn as a glow in a colour worked out from measurements, 25 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Vega shining white, brighter than all the rest, and the cloudy band of the Milky Way running down the left.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/vega.webp"
  },
  "/stars/capella": {
   "src": "/img/share/stars/capella.jpg",
-  "alt": "Capella, drawn as a glow in a colour worked out from measurements, 43 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Capella shining brightest, at one corner of a ring of lines.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/capella.webp"
  },
  "/stars/rigel": {
   "src": "/img/share/stars/rigel.jpg",
-  "alt": "Rigel, drawn as a glow in a colour worked out from measurements, 860 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Rigel shining brightest, below and to the right of three stars in a short row.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/rigel.webp"
  },
  "/stars/procyon": {
   "src": "/img/share/stars/procyon.jpg",
-  "alt": "Procyon, drawn as a glow in a colour worked out from measurements, 11 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Procyon shining brightest, joined by one short line to a star beside it.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/procyon.webp"
  },
  "/stars/betelgeuse": {
   "src": "/img/share/stars/betelgeuse.jpg",
-  "alt": "Betelgeuse, drawn as a glow in a colour worked out from measurements, 550 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A glowing orange ball, not quite round, with a blazing white patch at its upper left and a dim red haze round its edge, on black.",
+  "kind": "A picture made with radio telescopes.",
+  "credit": "ALMA (ESO/NAOJ/NRAO)/E. O’Gorman/P. Kervella, CC BY 4.0",
+  "from": "/img/open/betelgeuse.webp"
  },
  "/stars/achernar": {
   "src": "/img/share/stars/achernar.jpg",
-  "alt": "Achernar, drawn as a glow in a colour worked out from measurements, 140 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Achernar shining brightest, in a part of the sky with few other bright stars.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/achernar.webp"
  },
  "/stars/hadar": {
   "src": "/img/share/stars/hadar.jpg",
-  "alt": "Hadar, drawn as a glow in a colour worked out from measurements, 390 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Hadar shining brightest, with the bright pair Alpha Centauri beside it and the Milky Way behind.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/hadar.webp"
  },
  "/stars/altair": {
   "src": "/img/share/stars/altair.jpg",
-  "alt": "Altair, drawn as a glow in a colour worked out from measurements, 17 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Altair shining brightest, with a star close by on either side and the Milky Way behind.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/altair.webp"
  },
  "/stars/acrux": {
   "src": "/img/share/stars/acrux.jpg",
-  "alt": "Acrux, drawn as a glow in a colour worked out from measurements, 320 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Acrux shining brightest, at the foot of a small cross.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/acrux.webp"
  },
  "/stars/aldebaran": {
   "src": "/img/share/stars/aldebaran.jpg",
-  "alt": "Aldebaran, drawn as a glow in a colour worked out from measurements, 67 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Aldebaran shining brightest, its glow orange, at one end of a small V of stars.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/aldebaran.webp"
  },
  "/stars/spica": {
   "src": "/img/share/stars/spica.jpg",
-  "alt": "Spica, drawn as a glow in a colour worked out from measurements, 250 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Spica shining brightest, at the lower end of a sprawling figure of lines.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/spica.webp"
  },
  "/stars/antares": {
   "src": "/img/share/stars/antares.jpg",
-  "alt": "Antares, drawn as a glow in a colour worked out from measurements, 550 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A blurred orange disc with lighter and darker patches, on black.",
+  "kind": "A picture made from several telescopes’ light.",
+  "credit": "ESO/K. Ohnaka, CC BY 4.0",
+  "from": "/img/open/antares.webp"
  },
  "/stars/pollux": {
   "src": "/img/share/stars/pollux.jpg",
-  "alt": "Pollux, drawn as a glow in a colour worked out from measurements, 34 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Pollux shining brightest, with Castor, nearly as bright, above and to its right.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/pollux.webp"
  },
  "/stars/fomalhaut": {
   "src": "/img/share/stars/fomalhaut.jpg",
-  "alt": "Fomalhaut, drawn as a glow in a colour worked out from measurements, 25 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A thin tilted orange ring on black, with a small bright oval inside it.",
+  "kind": "A picture made with radio telescopes.",
+  "credit": "ALMA (ESO/NAOJ/NRAO)/L. Matrà/M. A. MacGregor, CC BY 4.0",
+  "from": "/img/open/fomalhaut.webp"
  },
  "/stars/deneb": {
   "src": "/img/share/stars/deneb.jpg",
-  "alt": "Deneb, drawn as a glow in a colour worked out from measurements, 1,400 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Deneb shining brightest, at one end of a large cross, with the Milky Way running behind.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/deneb.webp"
  },
  "/stars/mimosa": {
   "src": "/img/share/stars/mimosa.jpg",
@@ -913,15 +967,17 @@
  },
  "/stars/toliman": {
   "src": "/img/share/stars/toliman.jpg",
-  "alt": "Toliman, drawn as a glow in a colour worked out from measurements, 4.37 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "Two brilliant stars side by side on black, each with four long spikes of light.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0",
+  "from": "/img/open/toliman.webp"
  },
  "/stars/regulus": {
   "src": "/img/share/stars/regulus.jpg",
-  "alt": "Regulus, drawn as a glow in a colour worked out from measurements, 79 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Regulus shining brightest, at the foot of a hook of stars.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/regulus.webp"
  },
  "/stars/adhara": {
   "src": "/img/share/stars/adhara.jpg",
@@ -931,9 +987,10 @@
  },
  "/stars/castor": {
   "src": "/img/share/stars/castor.jpg",
-  "alt": "Castor, drawn as a glow in a colour worked out from measurements, 51 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Castor shining brightest, with Pollux, a little brighter in truth, below and to its left.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/castor.webp"
  },
  "/stars/gacrux": {
   "src": "/img/share/stars/gacrux.jpg",
@@ -949,9 +1006,10 @@
  },
  "/stars/bellatrix": {
   "src": "/img/share/stars/bellatrix.jpg",
-  "alt": "Bellatrix, drawn as a glow in a colour worked out from measurements, 250 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Bellatrix shining brightest, at one shoulder of Orion, above three stars in a short row.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/bellatrix.webp"
  },
  "/stars/elnath": {
   "src": "/img/share/stars/elnath.jpg",
@@ -1063,9 +1121,10 @@
  },
  "/stars/polaris": {
   "src": "/img/share/stars/polaris.jpg",
-  "alt": "Polaris, drawn as a glow in a colour worked out from measurements, 430 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Polaris shining brightest, at the end of a line of fainter stars.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/polaris.webp"
  },
  "/stars/mirzam": {
   "src": "/img/share/stars/mirzam.jpg",
@@ -1147,9 +1206,10 @@
  },
  "/stars/algol": {
   "src": "/img/share/stars/algol.jpg",
-  "alt": "Algol, drawn as a glow in a colour worked out from measurements, 90 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Algol shining brightest, in the middle of a branching figure.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/algol.webp"
  },
  "/stars/almach": {
   "src": "/img/share/stars/almach.jpg",
@@ -1189,9 +1249,10 @@
  },
  "/stars/mizar": {
   "src": "/img/share/stars/mizar.jpg",
-  "alt": "Mizar, drawn as a glow in a colour worked out from measurements, 86 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Mizar shining brightest, in the handle of the Plough.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/mizar.webp"
  },
  "/stars/suhail": {
   "src": "/img/share/stars/suhail.jpg",
@@ -1735,9 +1796,10 @@
  },
  "/stars/albireo": {
   "src": "/img/share/stars/albireo.jpg",
-  "alt": "Albireo, drawn as a glow in a colour worked out from measurements, 430 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A dark sky full of stars with Albireo shining brightest, at the foot of a large cross, with the Milky Way running behind.",
+  "kind": "A drawing of the real sky.",
+  "credit": "Heliocodex, from the HYG star database, CC BY-SA 4.0, and a panorama by ESO/S. Brunier, CC BY 4.0. The drawing is CC BY-SA 4.0",
+  "from": "/img/open/albireo.webp"
  },
  "/stars/dabih": {
   "src": "/img/share/stars/dabih.jpg",
@@ -3403,9 +3465,10 @@
  },
  "/stars/mira": {
   "src": "/img/share/stars/mira.jpg",
-  "alt": "Mira, drawn as a glow in a colour worked out from measurements, 350 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A lumpy orange and yellow glow on black, with a bright spot below it and a curving arc of light round the upper right.",
+  "kind": "A picture made with radio telescopes.",
+  "credit": "ALMA (ESO/NAOJ/NRAO)/W. Vlemmings et al., CC BY 4.0",
+  "from": "/img/open/mira.webp"
  },
  "/stars/alkalurops-b": {
   "src": "/img/share/stars/alkalurops-b.jpg",
@@ -3943,9 +4006,10 @@
  },
  "/stars/proxima-centauri": {
   "src": "/img/share/stars/proxima-centauri.jpg",
-  "alt": "Proxima Centauri, drawn as a glow in a colour worked out from measurements, 4.25 light years away",
-  "from": "drawn",
-  "mode": "drawn"
+  "alt": "A bright white star with four long spikes of light, on a black sky with a scattering of faint stars.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0",
+  "from": "/img/open/proxima-centauri.webp"
  },
  "/stars/danfeng": {
   "src": "/img/share/stars/danfeng.jpg",
@@ -4034,283 +4098,1161 @@
  "/deep-sky/andromeda-galaxy": {
   "src": "/img/share/deep-sky-andromeda-galaxy.jpg",
   "alt": "The Andromeda Galaxy as a long tilted oval, golden in the middle and blue-violet at the ends, wound with lanes of dark dust, with a small bright galaxy above it and stars all round.",
-  "from": "/img/open/andromeda-galaxy.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "KPNO/NOIRLab/NSF/AURA/Adam Block, CC BY 4.0",
+  "from": "/img/open/andromeda-galaxy.webp"
  },
  "/deep-sky/cigar-galaxy": {
   "src": "/img/share/deep-sky-cigar-galaxy.jpg",
   "alt": "A bright, dusty galaxy seen from the side as a slanting streak of light, with ragged red plumes of gas above and below its middle.",
-  "from": "/img/open/cigar-galaxy.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: J. Gallagher (University of Wisconsin), M. Mountain (STScI) and P. Puxley (NSF), CC BY 4.0",
+  "from": "/img/open/cigar-galaxy.webp"
  },
  "/deep-sky/crab-nebula": {
   "src": "/img/share/deep-sky-crab-nebula.jpg",
   "alt": "A ragged oval cloud laced with orange and green threads, glowing blue inside.",
-  "from": "/img/open/crab-nebula.webp",
-  "mode": "whole"
+  "kind": "A photograph, with the colours chosen.",
+  "credit": "NASA, ESA and Allison Loll/Jeff Hester (Arizona State University). Acknowledgement: Davide De Martin (ESA/Hubble), CC BY 4.0",
+  "from": "/img/open/crab-nebula.webp"
  },
  "/deep-sky/eagle-nebula": {
   "src": "/img/share/deep-sky-eagle-nebula.jpg",
   "alt": "A red glowing cloud full of stars, with dark columns of dust in the middle and a cluster of bright blue stars to their upper right.",
-  "from": "/img/open/eagle-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/eagle-nebula.webp"
  },
  "/deep-sky/helix-nebula": {
   "src": "/img/share/deep-sky-helix-nebula.jpg",
   "alt": "A ring of orange threads round a dark blue centre, like an eye, among bright blue-white stars.",
-  "from": "/img/open/helix-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in infrared light, with the colours chosen.",
+  "credit": "ESO/VISTA/J. Emerson. Acknowledgment: Cambridge Astronomical Survey Unit, CC BY 4.0",
+  "from": "/img/open/helix-nebula.webp"
  },
  "/deep-sky/lagoon-nebula": {
   "src": "/img/share/deep-sky-lagoon-nebula.jpg",
   "alt": "A bright pink cloud with a white heart, crossed by dark threads of dust, in a dense brown field of stars.",
-  "from": "/img/open/lagoon-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/lagoon-nebula.webp"
  },
  "/deep-sky/messier-81": {
   "src": "/img/share/deep-sky-messier-81.jpg",
   "alt": "A tilted spiral galaxy with a large cream-coloured core and thin blue arms winding round it against a dark sky.",
-  "from": "/img/open/messier-81.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0",
+  "from": "/img/open/messier-81.webp"
  },
  "/deep-sky/omega-nebula": {
   "src": "/img/share/deep-sky-omega-nebula.jpg",
   "alt": "A pale swan-shaped glow in the middle of a wide field of green and rust-coloured gas, thick with stars.",
-  "from": "/img/open/omega-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute, CC BY 4.0",
+  "from": "/img/open/omega-nebula.webp"
  },
  "/deep-sky/orion-nebula": {
   "src": "/img/share/deep-sky-orion-nebula.jpg",
   "alt": "A great bowl of pink, orange and blue-grey gas with a brilliant white centre, a smaller round cloud above it, and dark sky on both sides.",
-  "from": "/img/open/orion-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESO/G. Beccari, CC BY 4.0",
+  "from": "/img/open/orion-nebula.webp"
  },
  "/deep-sky/ring-nebula": {
   "src": "/img/share/deep-sky-ring-nebula.jpg",
   "alt": "A glowing oval ring of blue, green and orange gas with a faint dot at its centre.",
-  "from": "/img/open/ring-nebula.webp",
-  "mode": "whole"
+  "kind": "A photograph, with the colours chosen.",
+  "credit": "NASA, ESA, C. Robert O’Dell (Vanderbilt University) and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0",
+  "from": "/img/open/ring-nebula.webp"
  },
  "/deep-sky/sombrero-galaxy": {
   "src": "/img/share/deep-sky-sombrero-galaxy.jpg",
   "alt": "A galaxy seen edge-on: a wide white glow, a dark band of dust across its middle and a thin disc stretching to either side.",
-  "from": "/img/open/sombrero-galaxy.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA/ESA and The Hubble Heritage Team (STScI/AURA), CC BY 4.0",
+  "from": "/img/open/sombrero-galaxy.webp"
  },
  "/deep-sky/southern-pinwheel": {
   "src": "/img/share/deep-sky-southern-pinwheel.jpg",
-  "alt": "A spiral galaxy filling the frame, with a yellow-white core and curving arms full of pink clouds, blue stars and dark dust.",
-  "from": "/img/open/southern-pinwheel.webp",
-  "mode": "fill"
+  "alt": "Pink clouds and clusters of blue stars crowded along ragged lanes of dark dust.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "NASA, ESA, and the Hubble Heritage Team (STScI/AURA). Acknowledgement: William Blair (Johns Hopkins University), CC BY 4.0",
+  "from": "/img/open/pinwheel-dust-lane.webp"
  },
  "/deep-sky/triangulum-galaxy": {
   "src": "/img/share/deep-sky-triangulum-galaxy.jpg",
   "alt": "A loose spiral galaxy with a pale centre and ragged arms dotted with red clouds, in a field of stars.",
-  "from": "/img/open/triangulum-galaxy.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/triangulum-galaxy.webp"
  },
  "/deep-sky/whirlpool-galaxy": {
   "src": "/img/share/deep-sky-whirlpool-galaxy.jpg",
   "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
-  "from": "/img/open/whirlpool-galaxy.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA, S. Beckwith (STScI), and The Hubble Heritage Team (STScI/AURA), CC BY 4.0",
+  "from": "/img/open/whirlpool-galaxy.webp"
  },
  "/deep-sky/dumbbell-nebula": {
   "src": "/img/share/deep-sky-dumbbell-nebula.jpg",
   "alt": "A bright white and pink oval of gas inside a much wider, ragged halo of blue and red, among thousands of stars.",
-  "from": "/img/open/dumbbell-nebula.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "T.A. Rector (University of Alaska Anchorage) and H. Schweiker (WIYN and NOIRLab/NSF/AURA), CC BY 4.0",
+  "from": "/img/open/dumbbell-nebula.webp"
  },
  "/deep-sky/messier-76": {
   "src": "/img/share/deep-sky-messier-76.jpg",
   "alt": "A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.",
-  "from": "/img/open/messier-76.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA, ESA, STScI, A. Pagan (STScI), CC BY 4.0",
+  "from": "/img/open/messier-76.webp"
  },
  "/deep-sky/messier-97": {
   "src": "/img/share/deep-sky-messier-97.jpg",
   "alt": "A round pink ball of glowing gas with an orange rim and two darker patches near the middle, and a small spiral galaxy far off at the lower left.",
-  "from": "/img/open/messier-97.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "International Gemini Observatory/NOIRLab/NSF/AURA/Émilie Storer (Collège Charlemagne, QUE)/André-Nicolas Chené (HIA/NRC of Canada)/T. Rector (U. Alaska, Anchorage), CC BY 4.0",
+  "from": "/img/open/messier-97.webp"
  },
  "/deep-sky/messier-65": {
   "src": "/img/share/deep-sky-messier-65.jpg",
   "alt": "A pale spiral galaxy seen steeply tilted, a long oval with a bright centre and a thin brown lane of dust along its near side, among stars.",
-  "from": "/img/open/messier-65.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESO/INAF-VST/OmegaCAM. Acknowledgement: OmegaCen/Astro-WISE/Kapteyn Institute, CC BY 4.0",
+  "from": "/img/open/messier-65.webp"
  },
  "/deep-sky/messier-60": {
   "src": "/img/share/deep-sky-messier-60.jpg",
   "alt": "A huge, smooth, pale glow with a brilliant centre, and a much smaller blue spiral galaxy at its upper right.",
-  "from": "/img/open/messier-60.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA, CC BY 4.0",
+  "from": "/img/open/messier-60.webp"
  },
  "/deep-sky/messier-95": {
   "src": "/img/share/deep-sky-messier-95.jpg",
   "alt": "A spiral galaxy seen nearly face-on, with a golden centre inside a bright ring and faint blue arms spreading out into the dark.",
-  "from": "/img/open/messier-95.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/messier-95.webp"
  },
  "/deep-sky/messier-99": {
   "src": "/img/share/deep-sky-messier-99.jpg",
   "alt": "A whole spiral galaxy seen face-on, with a gold core, arms dotted with pink and blue, and one arm swinging out wide on the right.",
-  "from": "/img/open/messier-99.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/messier-99.webp"
  },
  "/deep-sky/messier-100": {
   "src": "/img/share/deep-sky-messier-100.jpg",
   "alt": "The middle of a spiral galaxy filling the frame, with a small golden core and blue arms and brown dust lanes winding round it.",
-  "from": "/img/open/messier-100.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA, ESA, CC BY 4.0",
+  "from": "/img/open/messier-100.webp"
  },
  "/worlds/amalthea": {
   "src": "/img/share/worlds-amalthea.jpg",
   "alt": "Amalthea as a small, blurred, lumpy grey moon with a bright streak at its upper left and a big hollow at its right edge.",
-  "from": "/img/open/amalthea.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL/Cornell University",
+  "from": "/img/open/amalthea.webp"
  },
  "/worlds/churyumov-gerasimenko": {
   "src": "/img/share/worlds-churyumov-gerasimenko.jpg",
   "alt": "A grey, rocky comet in two lumps joined by a narrow neck, the bigger one at the upper left, with cliffs and boulders and deep black shadows.",
-  "from": "/img/open/churyumov-gerasimenko.webp",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from four.",
+  "credit": "ESA/Rosetta/NAVCAM, CC BY-SA 3.0 IGO",
+  "from": "/img/open/churyumov-gerasimenko.webp"
  },
  "/worlds/encke": {
   "src": "/img/share/worlds-encke.jpg",
   "alt": "A bright yellow-white point with a short glowing fan on either side, crossed by a long dark red band that runs from the upper left to the lower right.",
-  "from": "/img/open/encke.webp",
-  "mode": "fill"
+  "kind": "A photograph in infrared light.",
+  "credit": "NASA/JPL-Caltech/University of Minnesota",
+  "from": "/img/open/encke.webp"
  },
  "/worlds/epimetheus": {
   "src": "/img/share/worlds-epimetheus.jpg",
   "alt": "Epimetheus as a rough, cratered moon in grey and pale yellow, lit from the upper right, with sharp shadows at the left.",
-  "from": "/img/open/epimetheus.webp",
-  "mode": "whole"
+  "kind": "A photograph, with the colours made stronger.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/epimetheus.webp"
  },
  "/worlds/hale-bopp": {
   "src": "/img/share/worlds-hale-bopp.jpg",
   "alt": "A comet with a brilliant white head and two tails, a wide pale one and a long straight blue one, against a sky full of stars.",
-  "from": "/img/open/hale-bopp.webp",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "ESO/E. Slawik, CC BY 4.0",
+  "from": "/img/open/hale-bopp.webp"
  },
  "/worlds/halley": {
   "src": "/img/share/worlds-halley.jpg",
   "alt": "A comet lying on its side, with a small yellow and pink head at the left and a long blue tail streaming to the right past scattered stars.",
-  "from": "/img/open/halley.webp",
-  "mode": "fill"
+  "kind": "A photograph, coloured by computer.",
+  "credit": "Lowell Observatory/NOIRLab/NSF/AURA, CC BY 4.0",
+  "from": "/img/open/halley.webp"
  },
  "/worlds/janus": {
   "src": "/img/share/worlds-janus.jpg",
   "alt": "Janus as a small, rugged, cratered moon, half in shadow.",
-  "from": "/img/open/janus.webp",
-  "mode": "whole"
+  "kind": "A photograph, in infrared light.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/open/janus.webp"
  },
  "/worlds/juno": {
   "src": "/img/share/worlds-juno.jpg",
   "alt": "Juno as a small, pale grey, uneven rock with bright spots and a notch in its lower edge.",
-  "from": "/img/open/juno.webp",
-  "mode": "whole"
+  "kind": "A photograph, sharpened by computer.",
+  "credit": "ESO/M. Kornmesser/Vernazza et al./MISTRAL algorithm (ONERA/CNRS), CC BY 4.0",
+  "from": "/img/open/juno.webp"
  },
  "/worlds/larissa": {
   "src": "/img/share/worlds-larissa.jpg",
   "alt": "Larissa as a small, blurred, roundish dark moon with a ragged right edge.",
-  "from": "/img/open/larissa.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/larissa.webp"
  },
  "/worlds/nix": {
   "src": "/img/share/worlds-nix.jpg",
   "alt": "Nix as a smooth grey moon shaped like a bent wedge, with a wide crater low on its lit side and the rest in shadow.",
-  "from": "/img/open/nix.webp",
-  "mode": "whole"
+  "kind": "A photograph in black and white.",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "from": "/img/open/nix.webp"
  },
  "/worlds/pandora": {
   "src": "/img/share/worlds-pandora.jpg",
   "alt": "Pandora as a smooth, lumpy grey moon with one deep crater facing us, its far side lost in shadow.",
-  "from": "/img/open/pandora.webp",
-  "mode": "whole"
+  "kind": "A photograph in black and white.",
+  "credit": "NASA/JPL-Caltech/Space Science Institute",
+  "from": "/img/open/pandora.webp"
  },
  "/worlds/prometheus": {
   "src": "/img/share/worlds-prometheus.jpg",
   "alt": "Prometheus as a long, pale, potato-shaped moon lying at a slant, with soft dents along its length.",
-  "from": "/img/open/prometheus.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech/Space Science Institute",
+  "from": "/img/open/prometheus.webp"
  },
  "/worlds/proteus": {
   "src": "/img/share/worlds-proteus.jpg",
   "alt": "Proteus as a dark, grainy, box-shaped moon, lit from the left.",
-  "from": "/img/open/proteus.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/proteus.webp"
  },
  "/worlds/psyche": {
   "src": "/img/share/worlds-psyche.jpg",
   "alt": "Psyche as a small, soft-edged, pale grey rock, rounded, with one side in shade.",
-  "from": "/img/open/psyche.webp",
-  "mode": "whole"
+  "kind": "A photograph, sharpened by computer.",
+  "credit": "ESO/LAM, CC BY 4.0",
+  "from": "/img/open/psyche.webp"
  },
  "/worlds/puck": {
   "src": "/img/share/worlds-puck.jpg",
   "alt": "Puck as a small, blurred, pale grey moon with a notch in its right side.",
-  "from": "/img/open/puck.webp",
-  "mode": "whole"
+  "kind": "A photograph in black and white.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/puck.webp"
  },
  "/worlds/tempel-1": {
   "src": "/img/share/worlds-tempel-1.jpg",
   "alt": "The solid heart of a comet: a grey, lumpy body with smooth patches, ridges and two round craters, soft at its left edge.",
-  "from": "/img/open/tempel-1.webp",
-  "mode": "whole"
+  "kind": "A photograph, put together from many.",
+  "credit": "NASA/JPL/UMD",
+  "from": "/img/open/tempel-1.webp"
  },
  "/worlds/thebe": {
   "src": "/img/share/worlds-thebe.jpg",
   "alt": "Thebe as a small, blurred, egg-shaped grey moon with a paler rim.",
-  "from": "/img/open/thebe.webp",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/JPL/Cornell University",
+  "from": "/img/open/thebe.webp"
  },
  "/worlds/arrokoth": {
   "src": "/img/share/worlds-arrokoth.jpg",
   "alt": "Arrokoth as two grey, lumpy lobes joined at a narrow neck, the bigger one on the right, with a bright collar where they meet and a few pale patches.",
-  "from": "/img/open/arrokoth.webp",
-  "mode": "whole"
+  "kind": "A photograph, put together from nine.",
+  "credit": "NASA/Johns Hopkins Applied Physics Laboratory/Southwest Research Institute, National Optical Astronomy Observatory",
+  "from": "/img/open/arrokoth.webp"
  },
  "/deep-sky/messier-15": {
   "src": "/img/share/deep-sky-messier-15.jpg",
   "alt": "A ball of white and blue stars packed tightly into a bright centre, with orange stars scattered around it.",
-  "from": "/img/open/messier-15.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some ultraviolet and infrared.",
+  "credit": "NASA, ESA, CC BY 4.0",
+  "from": "/img/open/messier-15.webp"
  },
  "/deep-sky/messier-4": {
   "src": "/img/share/deep-sky-messier-4.jpg",
   "alt": "A loose crowd of white and blue stars, with bright orange ones standing out among them.",
-  "from": "/img/open/messier-4.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0",
+  "from": "/img/open/messier-4.webp"
  },
  "/deep-sky/messier-46": {
   "src": "/img/share/deep-sky-messier-46.jpg",
   "alt": "A rich field of white stars, with one small round nebula like a bubble among them.",
-  "from": "/img/open/messier-46.webp",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "N.A.Sharp/NOIRLab/NSF/AURA, CC BY 4.0",
+  "from": "/img/open/messier-46.webp"
  },
  "/deep-sky/messier-62": {
   "src": "/img/share/deep-sky-messier-62.jpg",
   "alt": "A dense pale pink ball of stars at the left, thinning to scattered orange and white stars on black at the right.",
-  "from": "/img/open/messier-62.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESA/Hubble & NASA, S. Anderson et al., CC BY 4.0",
+  "from": "/img/open/messier-62.webp"
  },
  "/deep-sky/messier-7": {
   "src": "/img/share/deep-sky-messier-7.jpg",
   "alt": "A knot of bright blue stars in front of thousands of faint golden ones, with dark clouds of dust below.",
-  "from": "/img/open/messier-7.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters.",
+  "credit": "N.A.Sharp, REU program/NOIRLab/NSF/AURA, CC BY 4.0",
+  "from": "/img/open/messier-7.webp"
  },
  "/deep-sky/messier-80": {
   "src": "/img/share/deep-sky-messier-80.jpg",
   "alt": "A dense ball of thousands of white stars, brilliant at the centre, sprinkled with bright orange ones.",
-  "from": "/img/open/messier-80.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "The Hubble Heritage Team (AURA/STScI/NASA/ESA), CC BY 4.0",
+  "from": "/img/open/messier-80.webp"
  },
  "/deep-sky/wild-duck-cluster": {
   "src": "/img/share/deep-sky-wild-duck-cluster.jpg",
   "alt": "Scattered white, blue and orange stars of many brightnesses across a black background.",
-  "from": "/img/open/wild-duck-cluster.webp",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble & NASA, P. Dobbie et al., CC BY 4.0",
+  "from": "/img/open/wild-duck-cluster.webp"
+ },
+ "/worlds/haumea": {
+  "src": "/img/share/worlds-haumea.jpg",
+  "alt": "A drawing of Haumea. A long, smooth egg shape inside a thin ring.",
+  "kind": "A drawing, not a photograph.",
+  "credit": "Drawn by Heliocodex from the measurements in Ortiz and others 2017"
+ },
+ "/spacecraft/voyager-1": {
+  "src": "/img/share/spacecraft-voyager-1.jpg",
+  "alt": "Dark blue-grey space crossed by faint slanting bands of light. In the brightest band a small ring marks one tiny pale speck.",
+  "kind": "A photograph, reprocessed in 2020. The ring is ours.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/open/voyager-1-pale-blue-dot.webp"
+ },
+ "/deep-sky/messier-18": {
+  "src": "/img/share/deep-sky-messier-18.jpg",
+  "alt": "A sparse scatter of white and blue-white stars of different brightness on a dark background, with no obvious centre.",
+  "kind": "A photograph.",
+  "credit": "Hillary Mathis, REU program/NOIRLab/NSF/AURA. CC BY 4.0",
+  "from": "/img/open/messier-18.webp"
+ },
+ "/telescopes/webb": {
+  "src": "/img/share/telescopes-webb.jpg",
+  "alt": "A glowing hourglass of cloud on a dark sky, orange above and blue below, pinched to a bright red point in the middle.",
+  "kind": "A photograph in infrared light, with the colours chosen.",
+  "credit": "NASA, ESA, CSA, and STScI, J. DePasquale (STScI), CC BY 4.0",
+  "from": "/img/open/webb-l1527.webp"
+ },
+ "/worlds/umbriel": {
+  "src": "/img/share/worlds-umbriel.jpg",
+  "alt": "A dark grey, round moon thickly covered in craters, with a small bright patch on the top edge.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/umbriel.webp"
+ },
+ "/worlds/wild-2": {
+  "src": "/img/share/worlds-wild-2.jpg",
+  "alt": "A pitted, rounded grey lump on a grey background, with steep-sided hollows and rough ground.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/open/wild-2.webp"
+ },
+ "/worlds/hartley-2": {
+  "src": "/img/share/worlds-hartley-2.jpg",
+  "alt": "A grey, peanut-shaped lump of rock and ice against black, with bright jets spraying from its right-hand end.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "from": "/img/open/hartley-2.webp"
+ },
+ "/worlds/nereid": {
+  "src": "/img/share/worlds-nereid.jpg",
+  "alt": "A diagram of the path of Nereid round Neptune, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/apophis": {
+  "src": "/img/share/worlds-apophis.jpg",
+  "alt": "A diagram of the path of Apophis round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/eris": {
+  "src": "/img/share/worlds-eris.jpg",
+  "alt": "A diagram of the path of Eris round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/ryugu": {
+  "src": "/img/share/worlds-ryugu.jpg",
+  "alt": "A diagram of the path of Ryugu round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/orcus": {
+  "src": "/img/share/worlds-orcus.jpg",
+  "alt": "A diagram of the path of Orcus round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/sedna": {
+  "src": "/img/share/worlds-sedna.jpg",
+  "alt": "A diagram of the path of Sedna round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/lutetia": {
+  "src": "/img/share/worlds-lutetia.jpg",
+  "alt": "A diagram of the path of Lutetia round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/itokawa": {
+  "src": "/img/share/worlds-itokawa.jpg",
+  "alt": "A diagram of the path of Itokawa round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/quaoar": {
+  "src": "/img/share/worlds-quaoar.jpg",
+  "alt": "A diagram of the path of Quaoar round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/gonggong": {
+  "src": "/img/share/worlds-gonggong.jpg",
+  "alt": "A diagram of the path of Gonggong round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/vanth": {
+  "src": "/img/share/worlds-vanth.jpg",
+  "alt": "A diagram of the path of Vanth round Orcus, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/chiron": {
+  "src": "/img/share/worlds-chiron.jpg",
+  "alt": "A diagram of the path of Chiron round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/hektor": {
+  "src": "/img/share/worlds-hektor.jpg",
+  "alt": "A diagram of the path of Hektor round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/dysnomia": {
+  "src": "/img/share/worlds-dysnomia.jpg",
+  "alt": "A diagram of the path of Dysnomia round Eris, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/himalia": {
+  "src": "/img/share/worlds-himalia.jpg",
+  "alt": "A diagram of the path of Himalia round Jupiter, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/hiiaka": {
+  "src": "/img/share/worlds-hiiaka.jpg",
+  "alt": "A diagram of the path of Hiʻiaka round Haumea, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/xiangliu": {
+  "src": "/img/share/worlds-xiangliu.jpg",
+  "alt": "A diagram of the path of Xiangliu round Gonggong, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from the orbit in Kiss and others (2019)"
+ },
+ "/worlds/hydra": {
+  "src": "/img/share/worlds-hydra.jpg",
+  "alt": "A diagram of the path of Hydra round Pluto, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/weywot": {
+  "src": "/img/share/worlds-weywot.jpg",
+  "alt": "A diagram of the path of Weywot round Quaoar, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from the orbit in Proudfoot and others (2025)"
+ },
+ "/worlds/namaka": {
+  "src": "/img/share/worlds-namaka.jpg",
+  "alt": "A diagram of the path of Namaka round Haumea, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/leleakuhonua": {
+  "src": "/img/share/worlds-leleakuhonua.jpg",
+  "alt": "A diagram of the path of Leleākūhonua round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/worlds/2012-vp113": {
+  "src": "/img/share/worlds-2012-vp113.jpg",
+  "alt": "A diagram of the path of 2012 VP113 round the Sun, drawn to scale",
+  "kind": "A diagram, not a photograph.",
+  "credit": "Drawn by Heliocodex from JPL’s orbit"
+ },
+ "/deep-sky/pillars-of-creation": {
+  "src": "/img/share/deep-sky-pillars-of-creation.jpg",
+  "alt": "Three tall columns of brown dust with glowing edges, rising against blue-green gas and a few pink stars.",
+  "kind": "A photograph, with the colours chosen.",
+  "credit": "NASA, ESA/Hubble and the Hubble Heritage Team, CC BY 4.0",
+  "from": "/img/open/pillars-of-creation.webp"
+ },
+ "/deep-sky/large-magellanic-cloud": {
+  "src": "/img/share/deep-sky-large-magellanic-cloud.jpg",
+  "alt": "A ragged blue-white galaxy with a pale bar of stars across its middle and pink clouds scattered round it, the largest at the upper left.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0",
+  "from": "/img/open/large-magellanic-cloud.webp"
+ },
+ "/deep-sky/black-eye-galaxy": {
+  "src": "/img/share/deep-sky-black-eye-galaxy.jpg",
+  "alt": "A tilted spiral galaxy with a bright golden heart, a thick dark brown band of dust curling round one side of it, and smooth blue-grey arms outside.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, J. Lee and the PHANGS-HST Team. Acknowledgement: Judy Schmidt, CC BY 4.0",
+  "from": "/img/open/black-eye-galaxy.webp"
+ },
+ "/deep-sky/small-magellanic-cloud": {
+  "src": "/img/share/deep-sky-small-magellanic-cloud.jpg",
+  "alt": "A loose blue-white cloud of countless stars with a few pink patches at its left, and a bright golden ball of stars above it at the right.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "CTIO/NOIRLab/NSF/AURA/SMASH/D. Nidever (Montana State University). Acknowledgment: Image processing: Travis Rector (University of Alaska Anchorage), Mahdi Zamani & Davide de Martin, CC BY 4.0",
+  "from": "/img/open/small-magellanic-cloud.webp"
+ },
+ "/deep-sky/hercules-cluster": {
+  "src": "/img/share/deep-sky-hercules-cluster.jpg",
+  "alt": "Thousands of white, blue and orange stars, packed more and more closely towards the middle.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0",
+  "from": "/img/open/hercules-cluster.webp"
+ },
+ "/deep-sky/messier-2": {
+  "src": "/img/share/deep-sky-messier-2.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense ball of white, blue and orange stars, thickest at the centre and thinning out towards the edges.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, G. Piotto et al., CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-2.webp"
+ },
+ "/deep-sky/trifid-nebula": {
+  "src": "/img/share/deep-sky-trifid-nebula.jpg",
+  "alt": "A round pink cloud split by dark lanes of dust that meet near its bright middle, with a soft blue cloud above it and stars all round.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/open/trifid-nebula.webp"
+ },
+ "/deep-sky/messier-3": {
+  "src": "/img/share/deep-sky-messier-3.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense ball of white, blue and orange stars, thickest and brightest at the centre and thinning out towards the edges.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, G. Piotto et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-3.webp"
+ },
+ "/deep-sky/messier-5": {
+  "src": "/img/share/deep-sky-messier-5.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense ball of white, blue and gold stars, thickest at the centre and thinning out towards the edges.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-5.webp"
+ },
+ "/deep-sky/messier-22": {
+  "src": "/img/share/deep-sky-messier-22.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a crowded field of white, blue and gold stars, spread fairly evenly across the picture.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-22.webp"
+ },
+ "/deep-sky/sunflower-galaxy": {
+  "src": "/img/share/deep-sky-sunflower-galaxy.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a spiral galaxy seen at a slant, with a golden core and ragged dusty arms flecked with blue stars.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/sunflower-galaxy.webp"
+ },
+ "/deep-sky/messier-10": {
+  "src": "/img/share/deep-sky-messier-10.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a rich ball of white, blue and orange stars, packed thickest at the centre and thinning out towards the edges.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-10.webp"
+ },
+ "/deep-sky/messier-94": {
+  "src": "/img/share/deep-sky-messier-94.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a spiral galaxy seen from above, with a bright cream core, a ring of golden dust lanes and blue-white spiral arms.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-94.webp"
+ },
+ "/deep-sky/messier-30": {
+  "src": "/img/share/deep-sky-messier-30.jpg",
+  "alt": "A crowd of gold and blue stars that thickens to a pale blue-white glow in the middle.",
+  "kind": "A photograph in colours built from filters, some ultraviolet and infrared.",
+  "credit": "ESA/Hubble & NASA, M. Libralato, G. Piotto, A. Sarajedini, CC BY 4.0",
+  "from": "/img/open/messier-30.webp"
+ },
+ "/deep-sky/messier-66": {
+  "src": "/img/share/deep-sky-messier-66.jpg",
+  "alt": "A close view of a tilted spiral galaxy with a long bright core, thick brown lanes of dust, blue star clusters and pink glowing clouds.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration. Acknowledgement: Davide De Martin and Robert Gendler, CC BY 4.0",
+  "from": "/img/open/messier-66.webp"
+ },
+ "/deep-sky/messier-74": {
+  "src": "/img/share/deep-sky-messier-74.jpg",
+  "alt": "A spiral galaxy seen face-on, with a pale gold core and long, even arms threaded with dark dust and dotted with pink clouds of gas.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESA/Hubble & NASA, R. Chandar, CC BY 4.0",
+  "from": "/img/open/messier-74.webp"
+ },
+ "/deep-sky/messier-12": {
+  "src": "/img/share/deep-sky-messier-12.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a loose ball of white, blue and orange stars scattered across a dark background, a little denser towards the middle.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-12.webp"
+ },
+ "/deep-sky/messier-49": {
+  "src": "/img/share/deep-sky-messier-49.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a smooth, round glow of pale yellow light, brightest at the centre and fading outwards, on a dark background with one bright star at upper right.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, J. Blakenslee, P Cote et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-49.webp"
+ },
+ "/deep-sky/messier-9": {
+  "src": "/img/share/deep-sky-messier-9.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and blue stars, crowded towards the centre, with scattered orange and red stars across a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NASA & ESA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-9.webp"
+ },
+ "/deep-sky/messier-92": {
+  "src": "/img/share/deep-sky-messier-92.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense ball of white and pale blue stars, packed most tightly at the centre, with a few orange stars scattered around it.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA; Acknowledgement: Gilles Chapdelaine, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-92.webp"
+ },
+ "/deep-sky/messier-43": {
+  "src": "/img/share/deep-sky-messier-43.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: curling brown and blue clouds of gas and dust with several bright white stars, one very bright with spikes.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-43.webp"
+ },
+ "/deep-sky/messier-77": {
+  "src": "/img/share/deep-sky-messier-77.jpg",
+  "alt": "A round spiral galaxy seen face-on, with a white core, tightly curled arms full of pink patches, and a bright spiked star at the lower left.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, L. C. Ho, D. Thilker, CC BY 4.0",
+  "from": "/img/open/messier-77.webp"
+ },
+ "/deep-sky/messier-56": {
+  "src": "/img/share/deep-sky-messier-56.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a loose ball of white and blue stars with a brighter centre, among scattered orange stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NASA & ESA. Acknowledgement: Gilles Chapdelaine, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-56.webp"
+ },
+ "/deep-sky/messier-54": {
+  "src": "/img/share/deep-sky-messier-54.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white stars, very dense and bright at the centre, among blue and orange stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-54.webp"
+ },
+ "/deep-sky/messier-28": {
+  "src": "/img/share/deep-sky-messier-28.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and blue stars, thickest towards the top of the frame, among orange and red stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, J. E. Grindlay et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-28.webp"
+ },
+ "/deep-sky/messier-70": {
+  "src": "/img/share/deep-sky-messier-70.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a compact ball of white stars, very dense at the centre, among golden stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-70.webp"
+ },
+ "/deep-sky/messier-53": {
+  "src": "/img/share/deep-sky-messier-53.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and blue stars, thickest at the centre and thinning outwards, with a few orange stars across a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-53.webp"
+ },
+ "/deep-sky/messier-69": {
+  "src": "/img/share/deep-sky-messier-69.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and pale violet stars, brightest at the centre, among golden and red stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-69.webp"
+ },
+ "/deep-sky/messier-59": {
+  "src": "/img/share/deep-sky-messier-59.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: an oval, pale yellow galaxy with a bright centre, tilted across a dark background with a few small stars and faint background galaxies.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, P. Cote, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-59.webp"
+ },
+ "/deep-sky/messier-75": {
+  "src": "/img/share/deep-sky-messier-75.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense, glowing ball of white stars, extremely bright and crowded at the centre, among blue and golden stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, F. Ferraro et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-75.webp"
+ },
+ "/deep-sky/messier-86": {
+  "src": "/img/share/deep-sky-messier-86.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round, smooth, pale glow with a bright white centre, fading outwards on a dark background, with a faint small galaxy at the left.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, P. Cote et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-86.webp"
+ },
+ "/deep-sky/messier-72": {
+  "src": "/img/share/deep-sky-messier-72.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of stars with a blue core and an orange-red outer shell, with a small spiral galaxy at the lower left.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, A. Sarajedini, G. Piotto, M. Libralato, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-72.webp"
+ },
+ "/deep-sky/messier-68": {
+  "src": "/img/share/deep-sky-messier-68.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and blue stars, thickest at the centre, among golden and red stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-68.webp"
+ },
+ "/deep-sky/messier-90": {
+  "src": "/img/share/deep-sky-messier-90.jpg",
+  "alt": "A tilted spiral galaxy with a bright centre, a disc crowded with red-brown dust and blue and pink patches, and a pale halo round it.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, D. Thilker, J. Lee and the PHANGS-HST Team, CC BY 4.0",
+  "from": "/img/open/messier-90.webp"
+ },
+ "/deep-sky/messier-85": {
+  "src": "/img/share/deep-sky-messier-85.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round, smooth, pale yellow glow with a bright centre, fading outwards on a dark background, with one blue star at upper left.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, R. O’Connell, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-85.webp"
+ },
+ "/deep-sky/messier-71": {
+  "src": "/img/share/deep-sky-messier-71.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a loose scatter of white and blue stars, only mildly thicker at the centre, among golden stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-71.webp"
+ },
+ "/deep-sky/messier-89": {
+  "src": "/img/share/deep-sky-messier-89.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round, smooth, pale glow with a bright white centre, fading outwards, with a small edge-on galaxy below it on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, S. Faber et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-89.webp"
+ },
+ "/deep-sky/messier-98": {
+  "src": "/img/share/deep-sky-messier-98.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a whole spiral galaxy seen nearly edge-on, a long slanting disc with a golden core, brown dust and blue patches of young stars.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESO. Acknowledgements: Flickr user jbarring, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-98.webp"
+ },
+ "/deep-sky/messier-84": {
+  "src": "/img/share/deep-sky-messier-84.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: the bright white-yellow core of a galaxy with brown dust lanes crossing it, fading to a pale glow with a few faint stars around.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-84.webp"
+ },
+ "/deep-sky/messier-96": {
+  "src": "/img/share/deep-sky-messier-96.jpg",
+  "alt": "A spiral galaxy with a bright cream core set off-centre, threads of dark red dust, and an oval ring of blue stars and pink bubbles of gas round it.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, F. Belfiore, D. Calzetti, CC BY 4.0",
+  "from": "/img/open/messier-96.webp"
+ },
+ "/deep-sky/messier-88": {
+  "src": "/img/share/deep-sky-messier-88.jpg",
+  "alt": "A wide, tilted spiral galaxy with a glowing cream centre and tightly wound arms of blue stars, rust-brown dust and pink dots.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, D. Thilker and the MAUVE-HST Team, CC BY 4.0",
+  "from": "/img/open/messier-88.webp"
+ },
+ "/deep-sky/messier-107": {
+  "src": "/img/share/deep-sky-messier-107.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a loose ball of white and golden stars, denser at the centre, among scattered stars on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-107.webp"
+ },
+ "/deep-sky/messier-105": {
+  "src": "/img/share/deep-sky-messier-105.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round, smooth, pale glow with a bright white centre, fading outwards, on a very dark background with a few faint specks.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "ESA/Hubble & NASA, C. Sarazin et al, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-105.webp"
+ },
+ "/deep-sky/messier-61": {
+  "src": "/img/share/deep-sky-messier-61.jpg",
+  "alt": "A spiral galaxy seen face-on, with a small bright yellow core and wide arms of blue stars, brown dust and pink glowing patches.",
+  "kind": "A photograph in colours built from filters, some ultraviolet.",
+  "credit": "ESA/Hubble & NASA, ESO, J. Lee and the PHANGS-HST Team, CC BY 4.0",
+  "from": "/img/open/messier-61.webp"
+ },
+ "/deep-sky/messier-79": {
+  "src": "/img/share/deep-sky-messier-79.jpg",
+  "alt": "A round ball of white stars, thickest at the centre, among orange, red and blue stars on a dark background.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA and ESA. Acknowledgement: S. Djorgovski (Caltech) and F. Ferraro (University of Bologna). CC BY 4.0",
+  "from": "/img/open/messier-79.webp"
+ },
+ "/deep-sky/messier-110": {
+  "src": "/img/share/deep-sky-messier-110.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a smooth, pale oval glow with a small bright centre, standing upright among scattered stars.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-110.webp"
+ },
+ "/deep-sky/messier-19": {
+  "src": "/img/share/deep-sky-messier-19.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a dense, slightly oval ball of white and golden stars, brightest at the centre, in a crowded field of fainter stars.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-19.webp"
+ },
+ "/deep-sky/messier-23": {
+  "src": "/img/share/deep-sky-messier-23.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a rich, uneven scatter of white and blue-white stars with dark patches where dust blocks the light, and one bright star at upper right.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "N.A.Sharp, REU program/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-23.webp"
+ },
+ "/deep-sky/messier-29": {
+  "src": "/img/share/deep-sky-messier-29.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a loose group of bright white and blue-white stars at the centre of a field of fainter stars.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "Hillary Mathis/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-29.webp"
+ },
+ "/deep-sky/messier-34": {
+  "src": "/img/share/deep-sky-messier-34.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a broad, loose scatter of bright white and blue-white stars of many brightnesses, spread across the whole frame.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "REU program/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-34.webp"
+ },
+ "/deep-sky/messier-36": {
+  "src": "/img/share/deep-sky-messier-36.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a compact group of bright blue-white stars, with fainter stars scattered around it on a dark background.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-36.webp"
+ },
+ "/deep-sky/messier-37": {
+  "src": "/img/share/deep-sky-messier-37.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a dense, rich cluster of many fine white and golden stars, concentrated at the centre of the frame.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-37.webp"
+ },
+ "/deep-sky/messier-26": {
+  "src": "/img/share/deep-sky-messier-26.jpg",
+  "alt": "A modest knot of white and blue-white stars against a dense, uneven carpet of fainter Milky Way stars.",
+  "kind": "A photograph.",
+  "credit": "Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0",
+  "from": "/img/open/messier-26.webp"
+ },
+ "/deep-sky/messier-39": {
+  "src": "/img/share/deep-sky-messier-39.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a sparse, wide scatter of bright white and blue-white stars of varied brightness across a dark field.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "WIYN/KPNO/NOIRLab/NSF/AURA/H. Schweiker, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-39.webp"
+ },
+ "/deep-sky/messier-35": {
+  "src": "/img/share/deep-sky-messier-35.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a large, rich scatter of bright blue-white stars, with a small, dense knot of fainter stars near the lower right.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "N.A.Sharp/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-35.webp"
+ },
+ "/deep-sky/messier-50": {
+  "src": "/img/share/deep-sky-messier-50.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a compact, rounded group of many white and blue-white stars against a field of fainter stars.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-50.webp"
+ },
+ "/deep-sky/messier-48": {
+  "src": "/img/share/deep-sky-messier-48.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a broad, loose scatter of white and blue-white stars of many brightnesses, with a slightly denser middle.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-48.webp"
+ },
+ "/deep-sky/messier-38": {
+  "src": "/img/share/deep-sky-messier-38.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a wide scatter of white and golden stars, with the brightest forming a loose slanting cross at the centre.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-38.webp"
+ },
+ "/deep-sky/messier-58": {
+  "src": "/img/share/deep-sky-messier-58.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a spiral galaxy seen at a slant, with a bright yellow-white centre, a faint bar and loose bluish arms on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-58.webp"
+ },
+ "/deep-sky/messier-55": {
+  "src": "/img/share/deep-sky-messier-55.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a loose, round swarm of white and golden stars, thinning gradually from the centre outwards.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "Hillary Mathis, REU Program/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-55.webp"
+ },
+ "/deep-sky/messier-47": {
+  "src": "/img/share/deep-sky-messier-47.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a coarse scatter of bright white and blue-white stars, with a few orange ones, in the middle of a dark field.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-47.webp"
+ },
+ "/deep-sky/messier-78": {
+  "src": "/img/share/deep-sky-messier-78.jpg",
+  "alt": "Two pale blue clouds glowing among dark brown ridges of dust, on a dim red sky full of stars.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "ESO/Igor Chekalin, CC BY 4.0",
+  "from": "/img/open/messier-78.webp"
+ },
+ "/deep-sky/messier-102": {
+  "src": "/img/share/deep-sky-messier-102.jpg",
+  "alt": "A galaxy seen edge-on: a thin, crisp line of dark dust across a long glowing disc, with a smooth pale halo above and below.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA, ESA, and The Hubble Heritage Team (STScI/AURA), CC BY 4.0",
+  "from": "/img/open/messier-102.webp"
+ },
+ "/deep-sky/messier-52": {
+  "src": "/img/share/deep-sky-messier-52.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a dense cluster of white and blue-white stars with one conspicuous orange-red star just right of centre.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-52.webp"
+ },
+ "/deep-sky/messier-93": {
+  "src": "/img/share/deep-sky-messier-93.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a compact group of bright white and blue-white stars in a field of fainter stars.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-93.webp"
+ },
+ "/deep-sky/messier-109": {
+  "src": "/img/share/deep-sky-messier-109.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a barred spiral galaxy seen at a slant, with a bright bar across a yellow centre and faint, loosely wound arms.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-109.webp"
+ },
+ "/deep-sky/messier-73": {
+  "src": "/img/share/deep-sky-messier-73.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: four bright white stars in a small cluster at the centre of a field of fainter stars.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "REU program/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-73.webp"
+ },
+ "/deep-sky/messier-108": {
+  "src": "/img/share/deep-sky-messier-108.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a long, narrow galaxy seen almost edge on, with a mottled, dusty disc and no bright central bulge.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-108.webp"
+ },
+ "/deep-sky/messier-67": {
+  "src": "/img/share/deep-sky-messier-67.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a rounded cluster of many white stars on a dark sky, closest together near the middle of the frame.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-67.webp"
+ },
+ "/deep-sky/messier-91": {
+  "src": "/img/share/deep-sky-messier-91.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a barred spiral galaxy with a bright yellow centre, a bar of stars across it and faint spiral arms, on a dark background.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-91.webp"
+ },
+ "/deep-sky/messier-32": {
+  "src": "/img/share/deep-sky-messier-32.jpg",
+  "alt": "The bright middle of the Andromeda Galaxy slanting across the frame, with a small bright oval galaxy below it and many stars.",
+  "kind": "A photograph.",
+  "credit": "Bill Schoening, Vanessa Harvey/REU program/NOIRLab/NSF/AURA. CC BY 4.0",
+  "from": "/img/open/messier-32.webp"
+ },
+ "/deep-sky/messier-103": {
+  "src": "/img/share/deep-sky-messier-103.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a small, tight group of bright blue-white stars in a rich field, with a bright pair of stars at upper right.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "Hillary Mathis, N.A.Sharp/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-103.webp"
+ },
+ "/deep-sky/messier-25": {
+  "src": "/img/share/deep-sky-messier-25.jpg",
+  "alt": "A loose cluster of bright white stars near the centre of a dense field of golden and white stars.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "Hillary Mathis, Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0",
+  "from": "/img/open/messier-25.webp"
+ },
+ "/deep-sky/messier-21": {
+  "src": "/img/share/deep-sky-messier-21.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a compact knot of white and blue-white stars in the middle of a rich field of fainter stars.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "REU program/NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-21.webp"
+ },
+ "/deep-sky/messier-45": {
+  "src": "/img/share/deep-sky-messier-45.jpg",
+  "alt": "A handful of brilliant blue-white stars wrapped in soft blue haze, with small orange stars scattered between them.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0",
+  "from": "/img/open/messier-45.webp"
+ },
+ "/deep-sky/messier-14": {
+  "src": "/img/share/deep-sky-messier-14.jpg",
+  "alt": "A photograph, with a small ring on a patch of drawn sky beside it. In the photograph: a round ball of white and golden stars, brightest and densest at the centre and thinning outwards, in a field of fainter stars.",
+  "kind": "A photograph beside a drawn sky.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-14.webp"
+ },
+ "/deep-sky/messier-44": {
+  "src": "/img/share/deep-sky-messier-44.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a scatter of white, golden and a few orange stars across a dark field, with no obvious centre.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-44.webp"
+ },
+ "/deep-sky/messier-106": {
+  "src": "/img/share/deep-sky-messier-106.jpg",
+  "alt": "A tilted spiral galaxy with a bright yellow heart, blue and pink outer arms, and two extra arms of red gas reaching out across it.",
+  "kind": "A photograph in colours built from filters.",
+  "credit": "NASA, ESA, the Hubble Heritage Team (STScI/AURA), and R. Gendler (for the Hubble Heritage Team). Acknowledgment: J. GaBany, CC BY 4.0",
+  "from": "/img/open/messier-106.webp"
+ },
+ "/deep-sky/sagittarius-a-star": {
+  "src": "/img/share/deep-sky-sagittarius-a-star.jpg",
+  "alt": "A blurred orange ring with three brighter patches, round a dark red middle.",
+  "kind": "A picture made from radio signals, not a photograph.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/open/sagittarius-a-star.webp"
+ },
+ "/spacecraft/voyager-2": {
+  "src": "/img/share/spacecraft-voyager-2.jpg",
+  "alt": "The thin bright edge of a large globe curving in from the top left, with the small thin crescent of a moon below it, on black.",
+  "kind": "A photograph.",
+  "credit": "NASA/JPL",
+  "from": "/img/open/voyager-2-crescents.webp"
+ },
+ "/deep-sky/messier-87": {
+  "src": "/img/share/deep-sky-messier-87.jpg",
+  "alt": "A blurred orange ring, brightest along its lower edge, round a dark middle.",
+  "kind": "A picture made from radio signals, not a photograph.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/open/messier-87.webp"
+ },
+ "/deep-sky/messier-41": {
+  "src": "/img/share/deep-sky-messier-41.jpg",
+  "alt": "A dark sky full of stars with a small ring round one spot, and two lines from it to a large circle that holds a photograph. In the photograph: a loose cluster of white and orange stars scattered across a dark field.",
+  "kind": "A drawn sky; photograph in the circle.",
+  "credit": "NOIRLab/NSF/AURA, CC BY 4.0. Sky: Heliocodex, HYG, CC BY-SA 4.0; ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/open/messier-41.webp"
+ },
+ "/spacecraft/juno": {
+  "src": "/img/share/spacecraft-juno.jpg",
+  "alt": "Blue-grey cloud filled with round swirling storms of many sizes, some with ragged white edges, fading into shadow at the lower right.",
+  "kind": "A photograph, with the colours and contrast strengthened.",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, processed by Brian Swift, CC BY",
+  "from": "/img/open/juno-north-pole.webp"
+ },
+ "/spacecraft/new-horizons": {
+  "src": "/img/share/spacecraft-new-horizons.jpg",
+  "alt": "The curved edge of Pluto in low sunlight: jagged mountains casting long shadows, a smooth plain beside them, and thin layers of haze above.",
+  "kind": "A photograph, in black and white.",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "from": "/img/open/new-horizons-sunset.webp"
+ },
+ "/telescopes/vera-rubin-observatory": {
+  "src": "/img/share/telescopes-vera-rubin-observatory.jpg",
+  "alt": "Pink and red clouds of glowing gas among orange and brown dust and countless stars, with a small pink cloud ringed in blue at the top.",
+  "kind": "Many photographs joined.",
+  "credit": "NSF–DOE Vera C. Rubin Observatory/NOIRLab/SLAC/AURA, CC BY 4.0",
+  "from": "/img/open/rubin-lagoon-trifid.webp"
+ },
+ "/deep-sky/messier-24": {
+  "src": "/img/share/deep-sky-messier-24.jpg",
+  "alt": "A dense field of countless faint white and golden stars, with dark patches of dust at the top and a small cluster at upper left.",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "Vanessa Harvey, REU program/NOIRLab/NSF/AURA. CC BY 4.0",
+  "from": "/img/open/messier-24.webp"
+ },
+ "/telescopes/hubble": {
+  "src": "/img/share/telescopes-hubble.jpg",
+  "alt": "Black sky crowded with small galaxies of many shapes and colours: a yellow spiral on the right, white ovals on the left, and hundreds of faint specks between them.",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0",
+  "from": "/img/open/hubble-deep-field.webp"
+ },
+ "/spacecraft/cassini-huygens": {
+  "src": "/img/share/spacecraft-cassini-huygens.jpg",
+  "alt": "Saturn from its night side: a thin bright arc of sunlight over a black globe, with dim golden rings stretched wide round it.",
+  "kind": "A photograph, joined from many.",
+  "credit": "NASA/JPL-Caltech/Space Science Institute",
+  "from": "/img/open/cassini-last-look.webp"
+ },
+ "/telescopes/gaia": {
+  "src": "/img/share/telescopes-gaia.jpg",
+  "alt": "The bright band of the Milky Way across the middle of the sky, covered from edge to edge by thousands of fine curving white lines.",
+  "kind": "Drawn from measurements, not photographed.",
+  "credit": "ESA/Gaia/DPAC, CC BY-SA 3.0 IGO. Acknowledgement: A. Brown, S. Jordan, T. Roegiers, X. Luri, E. Masana, T. Prusti and A. Moitinho",
+  "from": "/img/open/gaia-star-trails.webp"
+ },
+ "/spacecraft/galileo": {
+  "src": "/img/share/spacecraft-galileo.jpg",
+  "alt": "Pale blue ice covered in fine cracks and ridges. Two broad red-brown ridges cross in an X, and red-brown spots are scattered to the right.",
+  "kind": "Photographs combined, with the colours strengthened.",
+  "credit": "NASA/JPL/University of Arizona/University of Colorado",
+  "from": "/img/open/galileo-europa.webp"
+ },
+ "/stars/zeta-ophiuchi": {
+  "src": "/img/share/stars/zeta-ophiuchi.jpg",
+  "alt": "A bright blue star beside a great curved arc of red and white dust, among faint green clouds and small stars.",
+  "kind": "An infrared picture.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/open/zeta-ophiuchi.webp"
+ },
+ "/spacecraft/parker-solar-probe": {
+  "src": "/img/share/spacecraft-parker-solar-probe.jpg",
+  "alt": "Glowing orange space with a bright ray fanning out from the left edge and one bright white dot below it.",
+  "kind": "A photograph, with the colour added.",
+  "credit": "NASA/Naval Research Laboratory/Parker Solar Probe",
+  "from": "/img/open/parker-streamer.webp"
+ },
+ "/telescopes/chandra": {
+  "src": "/img/share/telescopes-chandra.jpg",
+  "alt": "A ragged round shell of glowing threads on black, purple, yellow and white inside, with a thin electric blue rim.",
+  "kind": "A photograph in X-rays, with the colours chosen.",
+  "credit": "NASA/CXC/SAO",
+  "from": "/img/open/chandra-cassiopeia-a.webp"
  }
 }

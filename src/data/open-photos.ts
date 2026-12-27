@@ -46,6 +46,8 @@ export interface OpenPhoto {
   name?: string;
   /** a sky drawn by scripts/build-star-skies.py: its lines and names, by id in src/data/star-skies.json, are laid over it */
   sky?: string;
+  /** the lines and names to lay over this picture, where it brings its own */
+  over?: { wide: unknown; tall: unknown };
   /** names laid over a photograph: the page's own star first, each as [name, x, y] with its middle there, in the pixels of the wide and the phone picture */
   /** the word at the first of the `labels`, where it is not the page's own name */
   first?: string;
@@ -72,8 +74,8 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
   europa: {
     width: 2300, height: 1700, tallWidth: 1170, tallHeight: 865, widest: 1.62, under: .3, at: '50% 20%', middle: [.5, .38],
     alt: 'Europa’s sunlit half as a pale blue-white dome criss-crossed by long rust-brown lines, its lower edge fading into night.',
-    kind: 'photograph', kindSays: 'A photograph.',
-    caption: 'Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. The brown lines are cracks in the ice. The poles are at the left and right.',
+    kind: 'photograph', kindSays: 'A photograph, stitched together from many.',
+    caption: 'Europa, pieced together from pictures taken by NASA’s Galileo spacecraft in 1995 and 1998, in colours close to what the eye would see. They were made from near-infrared, green and violet pictures, and small gaps were filled in with the colour of the ground beside them. The brown lines are cracks in the ice. The poles are at the left and right.',
     credit: 'NASA/JPL-Caltech/SETI Institute', source: 'https://science.nasa.gov/photojournal/europas-stunning-surface-2/', licenceRead: '2026-12-25',
   },
   'large-magellanic-cloud': {
@@ -797,6 +799,103 @@ export const OPEN_PHOTOS: Record<string, OpenPhoto> = {
     credit: 'NASA/JPL-Caltech/University of Minnesota', source: 'https://science.nasa.gov/photojournal/riding-a-trail-of-debris/', licenceRead: '2026-12-25',
     changed: 'cropped and very slightly softened',
   },
+  // worlds whose only photograph is small: it stands on black near its own size and is never stretched to fill the window (scripts/build-small-openings.py)
+  borrelly: {
+    width: 832, height: 640, tallWidth: 500, tallHeight: 450, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.5, 0.35], shift: 0.13, ball: true,
+    alt: 'A bright white, elongated, bowling-pin-shaped comet nucleus on black, with faint jets of dust streaming from it to the lower left.',
+    kind: 'photograph', kindSays: 'A photograph, brightened.',
+    caption: 'Comet Borrelly on 22 September 2001, from NASA’s Deep Space 1 spacecraft. The picture is enhanced to show dust streaming off, which is why the nucleus looks so white.',
+    credit: 'NASA/JPL', source: 'https://images.nasa.gov/details/PIA03501', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  'hartley-2': {
+    width: 728, height: 560, tallWidth: 460, tallHeight: 414, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.52, 0.5], shift: 0.13, ball: true,
+    alt: 'A grey, peanut-shaped lump of rock and ice against black, with bright jets spraying from its right-hand end.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The nucleus of comet Hartley 2 from NASA’s EPOXI mission on 4 November 2010, with jets of dust and ice spraying from its ends.',
+    credit: 'NASA/JPL-Caltech/UMD', source: 'https://images.nasa.gov/details/PIA13602', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  hygiea: {
+    width: 1170, height: 900, tallWidth: 760, tallHeight: 684, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.5, 0.48], shift: 0.13, ball: true,
+    alt: 'A fuzzy, nearly round grey ball with faint lighter and darker patches against black.',
+    kind: 'photograph', kindSays: 'A photograph in black and white.',
+    caption: 'Hygiea, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. It is blurred because Hygiea is far away and small.',
+    credit: 'ESO/P. Vernazza et al./MISTRAL algorithm (ONERA/CNRS), CC BY 4.0', source: 'https://www.eso.org/public/images/eso1918a/', licenceRead: '2026-12-26',
+    changed: 'cropped, cut down in size, and with black added round the edge',
+  },
+  gaspra: {
+    width: 1248, height: 960, tallWidth: 900, tallHeight: 810, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.52, 0.5], shift: 0.13, ball: true,
+    alt: 'A grey, angular, lumpy rock with a few craters and flat faces, lit from the left against black.',
+    kind: 'photograph', kindSays: 'A photograph, joined from two.',
+    caption: 'Gaspra from NASA’s Galileo spacecraft on 29 October 1991, a mosaic of two pictures taken from 5,300 km about ten minutes before the closest approach.',
+    credit: 'NASA/JPL', source: 'https://images.nasa.gov/details/PIA00118', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  makemake: {
+    width: 1430, height: 1100, tallWidth: 1000, tallHeight: 900, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.5, 0.5], shift: 0.13, ball: true,
+    alt: 'A very bright white dot with faint rays across it, and a tiny, much fainter dot just above and to its left.',
+    kind: 'photograph', kindSays: 'A photograph in black and white.',
+    caption: 'Makemake and its moon, from the Hubble Space Telescope, April 2015. The moon is the faint dot above the bright glare of Makemake.',
+    credit: 'NASA, ESA, and A. Parker and M. Buie (Southwest Research Institute), CC BY 4.0', source: 'https://esahubble.org/images/opo1618b/', licenceRead: '2026-11-15',
+    changed: 'cut down in size, with its edges faded into black',
+  },
+  mathilde: {
+    width: 832, height: 640, tallWidth: 640, tallHeight: 576, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.68, 0.5], shift: 0.13, ball: true,
+    alt: 'Two views of a dark, rounded and craggy rock, the left one partly in shadow and the right one lit from the left.',
+    kind: 'composite', kindSays: 'A composite of two photographs.',
+    caption: 'Mathilde from NASA’s NEAR Shoemaker spacecraft, on its flyby of 27 June 1997. Only part of the asteroid was lit and seen.',
+    credit: 'NASA/JPL/JHUAPL', source: 'https://images.nasa.gov/details/PIA02479', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  oberon: {
+    width: 650, height: 500, tallWidth: 400, tallHeight: 360, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.48, 0.5], shift: 0.13, ball: true,
+    alt: 'A pale, pinkish-grey, round moon thickly covered in craters, some with bright rays spreading from them and some with dark floors.',
+    kind: 'photograph', kindSays: 'A photograph, in colour.',
+    caption: 'Oberon on 24 January 1986, from NASA’s Voyager 2 spacecraft. Several large craters have bright rays, and some have dark floors.',
+    credit: 'NASA/JPL', source: 'https://images.nasa.gov/details/PIA00034', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  pallas: {
+    width: 1274, height: 980, tallWidth: 1280, tallHeight: 1152, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.3, 0.5], shift: 0.13, ball: true,
+    alt: 'Two views of a grey, roughly round, dimpled ball against black, with a bright spot near the upper left of the right-hand view.',
+    kind: 'composite', kindSays: 'A composite of two photographs.',
+    caption: 'Two views of Pallas, taken with the SPHERE instrument on ESO’s Very Large Telescope in Chile, and sharpened by a computer method. The pictures were released in February 2020. They are blurred because Pallas is far away. The bright spot in the right-hand view is in the southern half.',
+    credit: 'ESO/M. Marsset et al./MISTRAL algorithm (ONERA/CNRS), CC BY 4.0', source: 'https://www.eso.org/public/images/potw2008a/', licenceRead: '2026-12-26',
+    changed: 'cut down in size, and with black added round the edge',
+  },
+  titania: {
+    width: 806, height: 620, tallWidth: 560, tallHeight: 504, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.45, 0.5], shift: 0.13, ball: true,
+    alt: 'A pale grey, round moon with bright streaks and many circular craters, and a long curved valley near its right edge.',
+    kind: 'photograph', kindSays: 'A photograph in black and white.',
+    caption: 'Titania on 24 January 1986, from NASA’s Voyager 2 spacecraft at a distance of about 500,000 km. A long canyon curves near the right-hand edge.',
+    credit: 'NASA/JPL', source: 'https://images.nasa.gov/details/PIA01979', licenceRead: '2026-12-26',
+    changed: 'with the dark grey behind it taken down to black, and black added round the edge',
+  },
+  umbriel: {
+    width: 572, height: 440, tallWidth: 320, tallHeight: 288, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.45, 0.5], shift: 0.13, ball: true,
+    alt: 'A dark grey, round moon thickly covered in craters, with a small bright patch on the top edge.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'Umbriel on 24 January 1986, from NASA’s Voyager 2 spacecraft, the most detailed picture of it. The small bright patch at the top edge is the bright ring.',
+    credit: 'NASA/JPL', source: 'https://images.nasa.gov/details/PIA00040', licenceRead: '2026-12-26',
+    changed: 'with black added round the edge',
+  },
+  'wild-2': {
+    width: 650, height: 500, tallWidth: 370, tallHeight: 333, widest: 1.3, under: 0.02, at: '50% 50%', middle: [0.53, 0.5], shift: 0.13, ball: true,
+    alt: 'A pitted, rounded grey lump on a grey background, with steep-sided hollows and rough ground.',
+    kind: 'photograph', kindSays: 'A photograph.',
+    caption: 'The nucleus of comet Wild 2, from the navigation camera of NASA’s Stardust spacecraft on 2 January 2004.',
+    credit: 'NASA/JPL-Caltech', source: 'https://images.nasa.gov/details/PIA05571', licenceRead: '2026-12-26',
+    changed: 'with the grey behind it taken down to black, and black added round the edge',
+  },
+  didymos: {
+    width: 1100, height: 740, tallWidth: 1100, tallHeight: 1100, widest: 1.6, at: '50% 50%', middle: [0.5, 0.5],
+    alt: 'A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture.',
+    kind: 'photograph', kindSays: 'A photograph of the ground on its small moon, Dimorphos.', name: 'The ground of Dimorphos',
+    caption: 'Taken about two seconds before NASA’s DART spacecraft hit it on 26 September 2022. The whole picture is about 31 metres across. It is shown as the camera recorded it, which is the wrong way round, like a view in a mirror.',
+    credit: 'NASA/Johns Hopkins APL', source: 'https://www.nasa.gov/solar-system/darts-final-images-prior-to-impact/', licenceRead: '2026-12-26',
+    changed: 'cropped',
+  },
 };
 
 /** A world whose page opens on what is most surprising about it, not on its whole face (which stands lower down). By the world's id; `id` names the files. */
@@ -948,15 +1047,25 @@ export const CRAFT_OPENINGS: Record<string, { id: string; photo: OpenPhoto }> = 
     changed: 'cropped',
   } },
 };
+// A page that opens on a part of its galaxy, because the whole of it already opens another page: the file, and what it shows.
+export const CLOSER_OPENINGS: Record<string, [string, OpenPhoto]> = {
+  'southern-pinwheel': ['pinwheel-dust-lane', {
+    ...OPEN_PHOTOS['southern-pinwheel'],
+    width: 2048, height: 976, tallWidth: 930, tallHeight: 976, middle: [.3, .45],
+    alt: 'Pink clouds and clusters of blue stars crowded along ragged lanes of dark dust.',
+    caption: 'Part of one arm of the Southern Pinwheel, from the Hubble Space Telescope. The pink patches are clouds where stars are forming.',
+    changed: 'a small part of the picture',
+  }],
+};
 export const SECTION_PHOTOS: Record<string, OpenPhoto> = {
-  'andromeda-galaxy': { ...OPEN_PHOTOS['andromeda-galaxy'], tall: '/img/open/andromeda-galaxy-square.webp', tallWidth: 1170, tallHeight: 1170, under: .2 },
+  'southern-pinwheel': { ...OPEN_PHOTOS['southern-pinwheel'], words: 'top-left', shade: .8 },
   'milky-way': {
-    name: 'The Milky Way, the whole sky', width: 2560, height: 1109, tallWidth: 1170, tallHeight: 1040, widest: 3, shape: 2, under: .1, at: '50% 50%', shade: .4, middle: [.5, .5],
-    alt: 'The whole night sky in one picture: the Milky Way as a bright band crossed by dark dust, thickest in the middle, with two small hazy patches below it.',
+    name: 'The Milky Way, towards its middle', width: 2400, height: 1147, tallWidth: 1130, tallHeight: 1005, widest: 3, under: .1, at: '50% 100%', words: 'top-left', shade: .4, middle: [.5, .5],
+    alt: 'The Milky Way as a bright band across a starry sky, swelling in the middle, crossed by ragged dark clouds of dust.',
     kind: 'composite', kindSays: 'A photograph, joined from many.',
-    caption: 'The sky all the way round the Earth, laid out flat. The band is our own galaxy, seen from inside. On the whole picture, two hazy patches below it are its small neighbours, the Magellanic Clouds.',
-    credit: 'ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-25',
-    changed: 'cropped at the top and bottom and cut down in size',
+    caption: 'Our own galaxy, seen from inside. We live in its flat disc, so its stars crowd into a band. The swelling is the middle of the galaxy, about 27,000 light years away.',
+    credit: 'ESO/S. Brunier, CC BY 4.0', source: 'https://www.eso.org/public/images/eso0932a/', licenceRead: '2026-12-26',
+    changed: 'cropped and cut down in size',
   },
   'webb-mirror': {
     name: 'The mirror of the James Webb Space Telescope', width: 2560, height: 1192, tallWidth: 1170, tallHeight: 1076, widest: 2.7, under: .14, at: '50% 0%', middle: [.5, .45],

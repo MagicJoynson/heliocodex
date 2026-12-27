@@ -20,13 +20,15 @@
   main, main > article, .l-rest, .reading { padding-bottom: 0 !important; margin-bottom: 0 !important; }
   main *:last-child { margin-bottom: 0 !important; padding-bottom: 0 !important; }
   html, body { height: auto !important; min-height: 0 !important; }
+  .more { break-before: page; }
   h1, h2, h3, h4, .hang, .label, .more-h3, .kicker, p[class*='-h'], p[class*='h3'] { break-after: avoid; }
   a img, li img { max-height: 60mm !important; }
   p, li { orphans: 3; widows: 3; }
-  .aside.aside { color: #000 !important; }
+  .aside.aside.aside { color: #000 !important; }
   .scale, .scale-rule { break-inside: avoid; }
   /* photographs and their credits stay together; so do list items and cards with a picture */
-  .onward, .l-rest > section:last-child, .look, .row:has(> .prose > figure), figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
+  .rec-go { display: block !important; } .rec-go a { display: inline-block; margin-right: 1.4rem; }
+  .rec-go a, .l-rest > section:last-child, .look, .row:has(> .prose > figure), figure, .photo, .plate, svg.chart, li, .more li, a:has(img), dl > div, tr { break-inside: avoid; }
   /* the lesson's story photographs, drawn from the canvas by the page (LessonStory.astro) */
   .print-figs { display: block !important; margin: 0 0 5mm; }
   .print-figs:empty { display: none !important; }
@@ -57,7 +59,7 @@
   .story-steps, [data-step] { margin: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; list-style: none; }
   .story-steps li, [data-step] { padding: 1mm 0 !important; margin: 0 !important; opacity: 1 !important; }
   /* a world page's opening scrim sits over the head of the page and printed it blank */
-  main > .beat:first-of-type::before, main .beat::before, main .copy::before, .l-hero::before, .l-hero::after, [class*='hero']::before, [class*='hero']::after { display: none !important; }
+  main > .beat:first-of-type::before, main .beat::before, main .copy::before, .more::before, .l-hero::before, .l-hero::after, [class*='hero']::before, [class*='hero']::after { display: none !important; }
   .l-hero { background: none !important; }
   .small-note, .aside.small-note, .sources + p { break-before: avoid; }
   .sources li:last-child { break-after: avoid; }
@@ -69,6 +71,13 @@
   summary::after, summary::before { content: none !important; }
   summary { list-style: none; }
   img { max-width: 100% !important; max-height: 120mm !important; width: auto !important; height: auto !important; object-fit: contain; break-inside: avoid; filter: none !important; }
+  /* a planet beside the Earth keeps its true size against it, and the eight planets on their line are dots of ink */
+  .g-discs { zoom: .7; }
+  .g-discs > * { flex: none; max-width: none !important; }
+  .g-discs .g-me { width: calc(var(--px) * var(--ar, 1)) !important; height: var(--px) !important; mix-blend-mode: normal; }
+  .g-discs .g-earth img { width: 100% !important; height: 100% !important; }
+  :is(.g-track i, .g-sun, .g-earth) { background: #999 !important; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .g-track .me, .g-earth { background: #000 !important; box-shadow: none; }
   /* drawings are made for a dark page: turned over so their pale lines print dark, hues kept */
   svg { filter: invert(1) hue-rotate(180deg); }
   [data-body] { filter: invert(1); }

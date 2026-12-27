@@ -1471,3 +1471,4 @@ html[data-motion="reduce"] [data-try][data-try] .ti-blast, html[data-motion="red
   [data-try='halo'][data-try] .ti-view { width: 80%; margin-inline: auto; }
   [data-try='spectrum'][data-try] .ti-view { width: 86%; margin-inline: auto; }
 }
+@media (min-width: 112.5em) { [data-try][data-try] .ti-sea text { font-size: 17px; } [data-try][data-try] .ti-h { font-size: .9rem; } }

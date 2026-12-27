@@ -12,6 +12,7 @@ import SiteSearch from '../components/SiteSearch.astro';
 import PrintFrom from '../components/PrintFrom.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ThreeDReturn from '../components/ThreeDReturn.astro';
+import { LINK_TITLES } from '../data/link-cards';
 import { shareFor } from '../lib/share';
 // The three faces nearly every page uses, fetched with the page instead of after its styles, so text rarely changes face (and reflows) as it is read.
 import spectral300 from '@fontsource/spectral/files/spectral-latin-300-normal.woff2?url';
@@ -39,7 +40,7 @@ const full = title === 'Heliocodex' || `${title} · Heliocodex`.length > 60 ? ti
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={url} />
-    <meta property="og:title" content={full} />
+    <meta property="og:title" content={LINK_TITLES[path] ?? full} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={url} />

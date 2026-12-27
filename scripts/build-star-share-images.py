@@ -1,4 +1,4 @@
-"""Makes the link-preview card for every named star's page.
+"""Makes the link-preview card for every named star's page that does not open on a picture.
 
 There is no photograph of most stars, so the card is drawn: the star as a glow in its own colour (from its B-V colour index,
 the same colour the page draws), larger for a star that gives out more light, with its name, its constellation and its
@@ -54,10 +54,14 @@ def glow(rgb, lum):
     return im.filter(ImageFilter.GaussianBlur(1.2))
 
 os.makedirs(OUT, exist_ok=True)
-for f in glob.glob(OUT + '/*.jpg'):
-    os.remove(f)
 cache = {}
 manifest = json.load(open('src/data/share-images.json', encoding='utf-8'))
+# a star whose page opens on a picture has that picture on its link, from scripts/build-link-pictures.mjs
+pictured = {p.split('/')[-1] for p, v in manifest.items() if p.startswith('/stars/') and v.get('kind')}
+stars = [s for s in stars if s['slug'] not in pictured]
+for f in glob.glob(OUT + '/*.jpg'):
+    if os.path.basename(f)[:-4] not in pictured:
+        os.remove(f)
 for s in stars:
     key = (tuple(s['rgb']), round(max(-3, min(5, math.log10(max(s['lum'], 1e-6)))), 1))
     if key not in cache:

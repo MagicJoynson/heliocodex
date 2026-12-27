@@ -1,6 +1,7 @@
 ---
 // An outline page for one world: a moon, dwarf planet, asteroid or comet that has no full page yet.
 // Everything shown is measured data from src/data/bodies; the chapters to come are headings only.
+import { LINK_WORDS } from '../../data/link-cards';
 import Reading from '../../layouts/Reading.astro';
 import { outlineWorlds, kindName, CHAPTERS, nameOf, why, AU_KM, PLANET_PAGES } from '../../lib/worlds';
 import { dataNote, checkNote } from '../../lib/data-note';
@@ -13,7 +14,7 @@ import { goFor, lessonsAbout } from '../../lib/objects';
 import { barHtml, chartFor } from '../../lib/object-home';
 import sooner from '../../styles/story-sooner.css?inline';
 import { bylineHtml } from '../../lib/byline';
-import { shortSheet, sheet, head, ratio, massBeside, sig, type Cell } from '../../lib/record';
+import { shortSheet, sheet, ratio, massBeside, sig, type Cell } from '../../lib/record';
 import { SHOW_OUTLINES, recordLd } from '../../lib/site';
 import { shareFor } from '../../lib/share';
 import { sunAu } from '../../lib/worlds';
@@ -36,6 +37,8 @@ import EnceladusStory from '../../components/worlds/EnceladusStory.astro';
 import TitanStory from '../../components/worlds/TitanStory.astro';
 import PlutoStory from '../../components/worlds/PlutoStory.astro';
 import TritonStory from '../../components/worlds/TritonStory.astro';
+import NextWorld from '../../components/NextWorld.astro';
+import { NEXT_WORLD } from '../../data/next-world';
 import { discOf, EDGES } from '../../data/discs';
 import OpenPhotoViewer from '../../components/OpenPhotoViewer.astro';
 
@@ -60,7 +63,7 @@ const kindLine = b.id === 'arrokoth' ? 'Kuiper belt object' : b.kind === 'moon' 
 const parentHref = b.parent && PLANET_PAGES.includes(b.parent) ? `/${b.parent}` : b.parent && b.parent !== 'sun' ? `/worlds/${b.parent}` : null;
 const chart = chartFor(b.id);
 const note = why(b.id);
-// the search snippet uses only measured figures from the record, trimmed to fit
+// what a link and a search result say: why the place is worth opening; a world with no words of its own gets its measured figures, trimmed to fit
 const metaKind = kindLine;
 const lowerKind = metaKind.replace(/^[A-Z](?!uiper)/, (c) => c.toLowerCase());
 // a long list of discoverers (the Pluto moons have nine) would stretch one cell: give the first name and the count
@@ -68,7 +71,7 @@ const byShort = (by: string) => { const n = by.split(', '); return !by.includes(
 const metaParts = [`${b.name} is ${/^[AEIOU]/.test(metaKind) ? 'an' : 'a'} ${lowerKind}.`, `${outSays.charAt(0).toUpperCase()}${outSays.slice(1)}, once round in ${periodSays}.`, b.meanRadiusKm ? `${fmt(b.meanRadiusKm * 2)} km across.` : '', b.discovered ? `Found in ${b.discovered.year}.` : ''].filter(Boolean);
 let metaDesc = '';
 for (const part of metaParts) if ((metaDesc + ' ' + part).trim().length <= 158) metaDesc = (metaDesc + ' ' + part).trim();
-metaDesc = metaDesc.replace(/the Earth/g, 'Earth');
+metaDesc = LINK_WORDS[`/worlds/${b.id}`] ?? page?.lead ?? metaDesc.replace(/the Earth/g, 'Earth');
 const rows: [string, string][] = [
   ['Kind', kindLine],
   ['Distance', outSays],
@@ -98,7 +101,6 @@ const cells: Cell[] = [
   ...(b.discovered ? [{ key: 'found', label: 'Found', value: String(b.discovered.year), note: `By ${byShort(b.discovered.by)}.` } as Cell] : []),
 ];
 const crumbs: [string, string][] = [['Solar System', '/worlds'], ...(b.parent && b.parent !== 'sun' ? [[nameOf(b.parent).replace(/^the /, 'The '), parentHref ?? '/worlds'] as [string, string]] : [])];
-const headHtml = head({ crumbs, name: b.name, kind: kindLine, lead: page?.lead ?? note?.why });
 // the drawing: the path to scale and filling its frame, with what it goes round at one focus. Round the Sun,
 // the planets' paths that fit inside it are drawn as faint named rings; round a planet, its disc to scale.
 const W = 600, PAD = 34;
@@ -152,11 +154,10 @@ const OWN: Record<string, typeof IoStory> = { io: IoStory, ceres: CeresStory, tr
 const Own = page?.own ? OWN[b.id] : undefined;
 const ownTop = Own ? OWN_OPENINGS[b.id] : undefined;
 const opens = ownTop?.photo ?? OPEN_PHOTOS[b.id]; // the photograph this page opens on, across the whole width
-const lead = page && !opens ? (page.globe ?? page.picture ?? null) : null;
-const closeup = page?.globe ? (page.picture ?? null) : null;
+const closeup = page?.globe || !opens ? (page?.picture ?? null) : null; // Nereid's only photograph is a blur of a few dots: its page opens on its path, and the photograph stands in the story
 const SHORT = !!page && !Own; // on a phone the story comes sooner (src/styles/story-sooner.css); a world with no story yet has only its figures
 const storyFirst = !!page && !Own; // the first part of the story comes before the drawings
-const pathTop = !opens && !lead; // nobody has a photograph we can show: the page opens on the world's own path, or on its shape where that is known
+const pathTop = !opens; // there is no photograph that can stand at the top: the page opens on the world's own path, or on its shape where that is known
 const pathAgain = (!pathTop || !!TURNING[b.id]) && (!Own || round); // the path is drawn once: not again on a page that has just opened on it, or on a moon's own page, which draws it in the story
 // on a phone the two drawings leave the top and stand after the chapters they go with, so the words are never one long run
 const chapterAt = (...names: RegExp[]) => { for (const n of names) { const i = page?.chapters.findIndex((c) => n.test(c.title)) ?? -1; if (i >= 0) return i; } return 0; };
@@ -188,10 +189,10 @@ const withMoon = b.id !== 'moon' && (isMoon || bigOne);
 const discSays = `${myDisc || withMoon ? ` ${[myDisc && b.name, withMoon && 'our Moon'].filter(Boolean).join(' and ').replace(/^our/, 'Our')} ${myDisc && withMoon ? 'are photographs' : 'is a photograph'}, cut out along the edge${myDisc ? ', with any part in shadow filled in dark grey' : ''}.${myDisc?.colours ? ` ${myDisc.colours}` : ''} Credit: ${[...new Set([...(myDisc ? [named(myDisc.photo)] : []), ...(withMoon ? [named(moonDisc.photo)] : [])])].join('; ')}.` : ''}`;
 const edge = EDGES[b.parent ?? ''] ?? '#e9c48a'; // the planet's own colour, for its edge
 const sources: { label: string; url: string }[] = [];
-for (const s of [...(page?.sources ?? []), ...b.sources]) {
+for (const s of [...(page?.sources ?? []), ...(NEXT_WORLD[b.id] ? [NEXT_WORLD[b.id].from] : []), ...b.sources]) {
   const had = sources.find((t) => t.url === s.url);
   if (!had) sources.push({ ...s });
-  else if (/Horizons/.test(s.label)) had.label = 'NASA/JPL Horizons, the orbit and size of this moon';
+  else if (/(?<!New )Horizons/.test(s.label)) had.label = 'NASA/JPL Horizons, the orbit and size of this moon';
   else if (/[(:]/.test(s.label) || s.label.length > had.label.length) had.label = s.label.replace(' et al.', ' and others');
 }
 const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString('en-GB')} m` : `${km.toLocaleString('en-GB')} km`);
@@ -201,16 +202,9 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
   <article class="rec world-record" data-world={b.id} style={`--size-at:${sizeAfter * 10 + 15};--path-at:${pathAfter * 10 + 16}`}>
     {opens
       ? <OpenPhoto id={ownTop?.id ?? b.id} photo={opens} crumbs={crumbs} name={b.name} kind={kindLine} first={Own && page?.shows} lead={page?.lead} bar={bar} short={SHORT || !!Own} />
-      : pathTop ? <OpenPath b={b} crumbs={crumbs} kind={kindLine} lead={page?.lead ?? note?.why} bar={bar} note={NO_PHOTO[b.id]} />
-      : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
+      : <OpenPath b={b} crumbs={crumbs} kind={kindLine} lead={page?.lead ?? note?.why} bar={bar} note={NO_PHOTO[b.id]} />}
     {Own && page && <Own page={page} />}
-    <section class:list={['rec-top', { 'no-pic': !lead, short: SHORT }]} id="data">
-      {lead && (
-        <figure class:list={['rec-pic', { tall: lead.height > lead.width * 1.25 }]}>
-          <img src={lead.src} alt={lead.alt} width={lead.width} height={lead.height} style={`--w:${lead.width};--h:${lead.height}`} />
-          <figcaption set:html={lead.caption} />
-        </figure>
-      )}
+    <section class:list={['rec-top no-pic', { short: SHORT }]} id="data">
       <div>
         <Fragment set:html={SHORT ? shortSheet(cells) : sheet(cells)} />
         {dataLine && <p class="wo-data">{dataLine}</p>}
@@ -297,6 +291,7 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
         <div class="prose"><p>{CHAPTERS[b.kind].join(' · ')}</p></div>
       </section>
     )}
+    {NEXT_WORLD[b.id] && <NextWorld world={b.id} />}
     {(crafts.length > 0 || siblings.length > 0) && (
       <section class="row small last">
         <div class="hang"><h2>Keep exploring</h2></div>
@@ -403,16 +398,16 @@ const len = (km: number) => (km < 1.5 ? `${Math.round(km * 1000).toLocaleString(
   /* on paper a flex column split over two sheets lays a picture on the last line of the words before it */
   @media print { .world-record .with-side .prose, .world-record .prose:has(> .closeup) { display: block; } }
   .wo-data, .draw-pair figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin: .75rem 0 0; }
-  .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-faint); }
+  .wo-rate { display: flex; align-items: center; gap: 1rem; margin: .6rem 0 0; font: 400 1.0625rem/1.4 var(--r-serif); color: var(--ink-soft); }
   .wo-rate button { font: inherit; letter-spacing: inherit; text-transform: inherit; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 999px; padding: .5rem 1rem; min-height: 2.5rem; cursor: pointer; }
   .draw-pair svg { width: 100%; height: auto; display: block; }
   .wo-orbit .ring { fill: none; stroke: rgba(142,174,255,.18); }
   .wo-orbit .ring.crossed { stroke: rgba(142,174,255,.38); stroke-dasharray: 2 5; }
-  .wo-orbit { --u: .5; }
-  .wo-orbit .ring-t { font: 400 max(12px, calc(13px / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
+  .wo-orbit { --u: .5; --l: 13px; } @media (min-width: 112.5em) { .wo-orbit { --l: 17px; } }
+  .wo-orbit .ring-t { font: 400 max(12px, calc(var(--l) / var(--u))) var(--r-mono); fill: rgba(142,174,255,.8); text-anchor: middle; }
   /* a dark edge round every word, so a path crossing it never runs through the letters (HR-040) */
   .wo-orbit :is(.foc-t, .me-t, .ring-t) { paint-order: stroke; stroke: #0b0b0c; stroke-width: .35em; stroke-linejoin: round; }
-  .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(13px / var(--u))) var(--r-mono); fill: var(--ink-soft); }
+  .wo-orbit .foc-t, .wo-orbit .me-t { font: 400 max(20px, calc(var(--l) / var(--u))) var(--r-mono); fill: var(--ink-soft); }
   .wo-orbit .centre { fill: #c4bdaf; } .wo-orbit .centre.sun { fill: #f6d38e; filter: drop-shadow(0 0 6px rgba(246,211,142,.8)); }
   .wo-orbit .path { fill: none; stroke: var(--accent); stroke-width: 1.5; }
   .wo-orbit .me { fill: #ece7dc; }

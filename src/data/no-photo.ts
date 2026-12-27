@@ -5,5 +5,6 @@ export const NO_PHOTO: Record<string, string> = {
   '2012-vp113': FAR, chiron: FAR, dysnomia: FAR, eris: FAR, gonggong: FAR, haumea: FAR, hektor: FAR, hiiaka: FAR, leleakuhonua: FAR, namaka: FAR,
   orcus: FAR, quaoar: FAR, sedna: FAR, vanth: FAR, weywot: FAR, xiangliu: FAR,
   itokawa: HELD, ryugu: HELD, lutetia: HELD,
+  nereid: 'The best picture of it is only a few dots across, and stands lower down this page.',
   himalia: 'The best pictures of it, from the Cassini spacecraft in 2000, are only a few dots across.',
 };

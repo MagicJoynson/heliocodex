@@ -4,7 +4,6 @@ import Byline from '../components/Byline.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
-import WorldGlance from '../components/WorldGlance.astro';
 import { moonCount } from '../data/moon-counts';
 import '@fontsource/libre-caslon-display';
 import '@fontsource/ibm-plex-mono/400.css';
@@ -35,7 +34,6 @@ const rows: [string, string][] = [
       <ObjectBar world="earth" name="Earth" />
       <p class="lead">You already know this place. Here it is from the outside, with everything you can’t see from the ground.</p>
       <Byline />
-      <WorldGlance world="earth" />
     </div>
   </section>
 
@@ -50,11 +48,12 @@ const rows: [string, string][] = [
       <h2>One big moon</h2>
       <p>The Moon is a quarter of Earth’s width, which is huge for a moon. The best explanation is that a planet the size of Mars hit the young Earth and the debris pulled together into the Moon.</p>
       <p>It pulls the tides, and it holds Earth’s tilt steady, so the seasons have stayed regular for billions of years.</p>
-      <p class="aside">The Moon is brought about six times closer than real so you can see it. Its true distance is around 384,000 km, which is thirty Earths side by side.</p>
+      <p>It is about 384,000 km away. That is about thirty Earths side by side.</p>
+      <p class="aside in-3d">Here the Moon is brought eight times closer so you can see it. Its size beside the Earth is true.</p>
     </div>
   </section>
 
-  <section class="beat" data-p="0.4">
+  <section class="beat falls" data-p="0.4">
     <div class="copy">
       <h2>A thin skin</h2>
       <p>Half of the air is below 5.5 km, lower than the top of the Himalayas. The usual edge of space, 100 km up, is about an hour’s drive on a motorway if you could point the road upwards.</p>
@@ -90,7 +89,6 @@ const rows: [string, string][] = [
       <h2>More numbers</h2>
       <dl class="numbers">{rows.filter(([k]) => !/^(Distance from the Sun|A year|A day|Mass|Known moons|Moons|Average density|Temperature|Surface temperature|Average temperature|Day and night|Width|Diameter|Light to|Radius$|Sunrise to sunrise|Surface \(photosphere\)|Share of|One turn$)/.test(k)).map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       <p class="aside">NASA NSSDC Earth Fact Sheet and JPL orbital elements. Water-volume figure from the US Geological Survey.</p>
-      <nav class="onward"><a href="/venus">← Venus</a><a href="/mars">Mars →</a></nav>
     </div>
   </section>
 </World>

@@ -14,11 +14,11 @@ interface Props { short?: boolean; id: string; photo: OpenPhoto; crumbs?: [strin
 const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
-const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${short ? '<details class="op-say"><summary>About this picture</summary></details>' : ''}<span class="op-cap">${p.caption}</span> <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
-type Sky = { w: number; h: number; x: number; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; mid?: boolean };
+const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${short ? '<details class="op-say"><summary>About this picture</summary></details>' : ''}<span class="op-cap">${p.caption}</span> <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky || p.over ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
+type Sky = { w: number; h: number; x: number | null; y: number; side: number; own: string; others: string; names: [string, number, number, number][]; /** a small round map: its lines stand out more */ lift?: boolean; /** the constellation, or the shape in it that the words use */ shape?: [name: string, x: number, y: number]; mid?: boolean };
 // names over a photograph stand under their stars, with no lines
 const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
-const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
+const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.over ? (p.over as { wide: Sky; tall: Sky }) : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
 ---
 <header class:list={['op', { 'op-section': !bar, 'op-short': short, 'op-subject': p.more }]}>
   <figure class="op-fig">
@@ -28,10 +28,11 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
       {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (
-        <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? 'xMidYMid slice' : 'xMidYMin meet'} aria-hidden="true" focusable="false">
-          {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} /></>}
-          <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{p.first ?? name}</text>
+        <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? (p.over ? 'xMidYMin slice' : 'xMidYMid slice') : 'xMidYMin meet'} aria-hidden="true" focusable="false">
+          {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} style={s.lift ? 'opacity:.95;stroke-width:1.4' : undefined} /></>}
+          {s.x !== null && <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{p.first ?? name}</text>}
           {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
+          {s.shape && <text class="op-shape" x={s.shape[1]} y={s.shape[2]} text-anchor="middle">{s.shape[0]}</text>}
         </svg>
       ); })}
       <slot name="inset" />
@@ -48,6 +49,7 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
     {lead && (first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
+    <slot name="line" />
     {/* one button, which stands on the picture beside the name on a wide window and after the first words on a phone */}
     {Astro.slots.has('go') && <p class="op-go"><slot name="go" /></p>}
     <figcaption set:html={cap} />
