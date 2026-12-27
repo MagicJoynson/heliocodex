@@ -1785,6 +1785,19 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       });
     })();
     const faces = [...starFaces, ...worldFaces];
+    // the large moons of the planet you are by, named while its globe leaves them room (not on a phone, which is kept near empty)
+    if (!cruising && !view && !pb && !pass && !dive && PLANETS.includes(focusKey) && o.canvas.clientWidth > 700 && o.canvas.clientHeight > 500) {
+      const disc = discAt(focusKey).ang * pxPerRad0, home = norm(sub(posOf(focusKey), cam));
+      if (disc > 6 && disc < 300) for (const m of allBodies.filter((b) => b.kind === 'moon' && b.parent === focusKey && radOf(b.id) > 180_000).sort((a, b) => radOf(b.id) - radOf(a.id))) {
+        const dir = sub(posOf(m.id), cam), apart = Math.acos(Math.min(1, vdot(norm(dir), home))) * pxPerRad0;
+        if (apart > disc * 2.4 + 14) extra.push({ text: m.name, go: m.id, dir, hot: false, alpha: 0.9, ...{ moon: true } });
+      }
+    }
+    // no aiming ring over a small world that is already in the middle: it would hide what you are looking at
+    {
+      const ahead = fwdOf(), middle = (id: string) => { const d = sub(posOf(id), cam); return (radOf(id) / len(d)) * pxPerRad0 < 60 && vdot(norm(d), ahead) > Math.cos(30 / pxPerRad0); };
+      document.body.classList.toggle('aimed', flight.mode === 'free' && [...new Set([focusKey, 'sun', ...PLANETS])].some((id) => !isCraftId(id) && middle(id)));
+    }
     rings = pb ? ringsNow(cam) : [];
     { const now = performance.now(); hush += ((cruising ? 1 : 0) - hush) * (1 - Math.exp(-Math.min(0.1, (now - hushAt) / 1000) / 0.25)); hushAt = now; if (hush < 0.01) hush = 0; }
     deep.update({ pulling: !!pb, keep: rings.map((g) => { const half = g.name.length * 3.3 + 30, y = g.y - Math.max(1.5, g.r) - 13; return { left: g.x - half, right: g.x + half, top: y - 9, bottom: y + 9 }; }), cam, quaternion: camera.quaternion, fovDeg: camera.fov, heightPx: o.canvas.clientHeight, widthPx: o.canvas.clientWidth, starGain: sky.starGain.value, extra: view ? [] : extra.filter((x) => x.alpha > 0.01), trip: cruising ? focusKey : '', tripAt, plate: !!systems.near(cam)?.rings, behind: systems.behindRings(cam), planets: systems.near(cam) || hush > 0.5 ? undefined : exo.holds, hush, quiet: !!view || !!systems.near(cam), bare: fine, skip: systems.sights(cam).flatMap((x) => x.catalogueNames.map((n) => deep.starIndex(n))),

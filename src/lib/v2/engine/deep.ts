@@ -283,7 +283,7 @@ export interface DeepView {
   /** catalogue stars the page names itself */
   skip?: number[];
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
-  extra?: { text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
+  extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
   behind?: (dir: V3) => boolean;
   /** the names of a planet system's own things stand on dark plates, where what lies behind them is bright */
@@ -992,6 +992,11 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     for (let i = 1; i < 12; i++) { const t = i / 12, px = l[0] + (l[2] - l[0]) * t, py = l[1] + (l[3] - l[1]) * t; if (px > bx - 2 && px < bx + w + 2 && Math.abs(py - y) < 9) return true; }
     return false;
   };
+  /** do two of those lines cross each other? Crossed lines cannot be followed to their worlds */
+  const cut = (a: [number, number, number, number], b: [number, number, number, number]) => {
+    const side = (l: [number, number, number, number], x: number, y: number) => Math.sign((l[2] - l[0]) * (y - l[1]) - (l[3] - l[1]) * (x - l[0]));
+    return side(a, b[0], b[1]) * side(a, b[2], b[3]) < 0 && side(b, a[0], a[1]) * side(b, a[2], a[3]) < 0;
+  };
   /** ... or over one of the page's own panels? (The faint ring in the middle is not one: lines may cross it) */
   const overPanel = (l: [number, number, number, number]) => {
     for (let i = 0; i <= 12; i++) { const t = i / 12, px = l[0] + (l[2] - l[0]) * t, py = l[1] + (l[3] - l[1]) * t; if (avoid.some((r) => !r.ring && px > r.left && px < r.right && py > r.top && py < r.bottom)) return true; }
@@ -1028,7 +1033,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** `off` sets the name to one side of its place (pixels), joined to it by a thin line; a negative first value puts it on the left */
   function tag(text: string, dir: V3, alpha: number, view: DeepView, kind = '', go = '', hot = false, off?: [number, number], /** a place on the screen to use instead of where the thing is: for a pointer at the edge to something out of view */ fixed?: [number, number]): boolean {
-    if (alpha <= 0.02 || shown >= 28) return false;
+    // a name is readable or it is not there: half-faded lettering over lines and stars only looks like a fault
+    if (alpha < 0.35 || shown >= 28) return false;
     const l = Math.hypot(dir[0], dir[1], dir[2]);
     if (!go.startsWith('sys:') && view.behind?.(dir)) return false;
     // (names of worlds come with their place in metres, so one in front of a disc is kept; all else lies behind)
@@ -1070,7 +1076,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (!free(bx, y, w, kind === 'cluster' ? 28 : 17)) return false;
     // a line from a world to its name must not run through a name already placed
     const line: [number, number, number, number] | null = set && !fixed ? [at[0], at[1], flip ? x + 2 : x + 6, y] : null;
-    if (line && (placed.some((r) => crosses(line, r[0], r[1], r[2])) || overPanel(line))) return false;
+    if (line && (placed.some((r) => crosses(line, r[0], r[1], r[2])) || lines.some((l) => cut(line, l)) || overPanel(line))) return false;
     placed.push([bx, y, w]);
     if (line) { lines.push(line); leader(line[0], line[1], line[2], line[3], alpha * 0.9); }
     let el = pool[shown];
@@ -1078,7 +1084,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     if (el.textContent !== text) el.textContent = text;
     // a galaxy's name lies on or beside its own glow, so it is drawn brighter, in a firmer dark edge
     const galaxy = kind === 'galaxy';
-    el.style.opacity = String(Math.min(1, galaxy ? alpha * 1.6 : alpha));
+    el.style.opacity = String(Math.min(1, galaxy ? alpha * 1.6 : 0.6 + 0.4 * alpha));
     el.style.color = galaxy ? '#f6f1e6' : 'rgba(236,231,220,.72)';
     el.style.textShadow = galaxy ? '0 0 2px #000,0 0 4px #000,0 0 8px #000' : '0 0 3px #000,0 0 6px #000';
     el.style.transform = flip ? `translate(${(x + 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px) translateX(-100%)` : `translate(${(x - 4).toFixed(1)}px, ${(y - (go ? 12 : 5)).toFixed(1)}px)`;
@@ -1107,6 +1113,13 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       el.style.textTransform = fig ? 'uppercase' : 'none';
       el.dataset.sig = sig;
     }
+    // the Sun is marked apart from every other name: a filled disc in a ring, and the fullest ink
+    if (kind === 'sun') {
+      el.style.backgroundImage = `radial-gradient(circle at ${flip ? 'calc(100% - 6px)' : '6px'} 50%,#ffb347 3px,transparent 3.6px,transparent 4.6px,#ffb347 5.2px,transparent 6px)`;
+      el.style.color = '#fff';
+      if (!flip) el.style.paddingLeft = `${17 + air}px`;
+    }
+    el.style.fontWeight = kind === 'sun' ? '600' : '400';
     // the one being flown to is amber, the single accent
     if (hot) { el.style.color = '#f1c98e'; el.dataset.hot = '1'; }
     else if (el.dataset.hot) { el.style.color = ink; delete el.dataset.hot; }
@@ -1176,7 +1189,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     // on a narrow screen the outer planets can lie off to one side of the overview. When most of the family is in view, a world
     // that is out of it gets its name at that edge with an arrow, so all eight can be found (and chosen) without turning the view
     if (list.length >= 4) for (const e of view.extra ?? []) {
-      if (!e.go || e.alpha < 0.35 || list.some((x) => x.e === e)) continue;
+      if (!e.go || e.moon || e.alpha < 0.35 || list.some((x) => x.e === e)) continue;
       v.set(e.dir[0], e.dir[1], e.dir[2]).applyQuaternion(invQ);
       if (v.z >= -1e-6) continue;
       const t = Math.tan(THREE.MathUtils.degToRad(view.fovDeg / 2));
@@ -1282,7 +1295,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     need(dS);
     for (const s of starSprites) s.visible = dS < 2e5;
     // the figures from beyond the planets, fading from the Oort cloud outwards (0.5 parsec) and gone by 5 parsecs, before they turn into a tangle
-    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS));
+    figGain.value = smooth(150 * AUpc, 2000 * AUpc, dS) * (0.04 + 0.13 * (1 - smooth(1, 12, dS))) * (1 - smooth(0.5, 5, dS)) * 0.65; // (the stars and the Sun lead; the figures are followed)
     // lines across the Oort cloud's shell compete with it, so they stand down while it is on show
     figGain.value *= 1 - Math.min(1, oortGain.value);
     // the patterns hold only as seen from near the Sun, so none is drawn beside another star
@@ -1331,14 +1344,14 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     bodyNames(view);
     // the Kuiper belt by name, on the part of its ring that stands lowest on the screen, clear of the planets' names
-    if (kuiperGain.value > 0.25) {
+    if (kuiperGain.value > 0.2) {
       const spots = Array.from({ length: 16 }, (_, i): V3 => rel([(45 * Math.cos((i * Math.PI) / 8)) / 206_264.806, 0, (45 * Math.sin((i * Math.PI) / 8)) / 206_264.806]))
         .map((d) => ({ d, at: project(d, view) }))
         .filter((s) => s.at && s.at[0] > view.widthPx * 0.15 && s.at[0] < view.widthPx * 0.85 && s.at[1] > view.heightPx * 0.2 && s.at[1] < view.heightPx * 0.85)
         .sort((a, b) => b.at![1] - a.at![1]);
       // (only from outside it, where its ring can be seen as one)
       const out45 = smooth(40 / 206_264.806, 55 / 206_264.806, dS);
-      for (const s of spots) if (tag('The Kuiper belt', s.d, Math.min(1, kuiperGain.value * 2) * out45, view, 'belt')) break;
+      for (const s of spots) if (tag('The Kuiper belt', s.d, Math.min(1, kuiperGain.value * 4) * out45, view, 'belt')) break;
     }
     // the Oort cloud by name, at the top of its outer edge as you see it, once you are far enough out to see it whole
     if (oortGain.value > 0.3 && dS > 0.3) {
@@ -1464,7 +1477,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     return g ? { p: g.p, long: disc?.ex, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
-  const reserve = (x: number, y: number, w: number) => free(x, y, w, 14) && (placed.push([x, y, w]), true);
+  // (a ring with no name is small, and may stand closer to a name than another name may)
+  const reserve = (x: number, y: number, w: number) => free(x, y, w, w > 14 ? 17 : 10) && (placed.push([x, y, w]), true);
   return { labels, update, reserve, starInfo, hideStar: (n: number) => { hidden.value = n; }, ready: settled, galaxyAt, dispose, lgCentre: lgMid, starAt, starLater, moreStars, need, /** whether what a far place is made of has yet to land, or never did */ coming: (k: 'web' | 'cmb'): 'coming' | 'lost' | null => (landed[k] ? null : lost[k] ? 'lost' : 'coming'), starName: (i: number) => starNames.find((s) => s.i === i)?.name ?? otherNames?.get(i), allNames, namesHere: () => !!otherNames, starIndex: (name: string) => starNames.find((s) => s.name === name)?.i ?? -1, load: () => open() };
 }
 
