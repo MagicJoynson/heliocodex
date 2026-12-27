@@ -3,6 +3,8 @@
 (function () {
   var q = new URLSearchParams(location.search).get('q');
   if (!q) return;
+  // on a wide window a card drawn early would move when the whole answer takes the full width, and the wait there is short
+  if (matchMedia('(min-width: 62.5em)').matches) return;
   var key = q.trim().toLowerCase().replace(/\s+/g, ' ');
   var json = function (url) { return fetch(url).then(function (r) { return r.ok ? r.json() : {}; }).catch(function () { return {}; }); };
   window.searchEarly = json('/search-names.json').then(function (names) {
