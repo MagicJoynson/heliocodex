@@ -26,7 +26,7 @@ This level works through four sums. Two show that nothing but fusion could have 
 | | Value |
 | --- | --- |
 | Mass $M$ | ${1.989 \times 10^{30}}$ kg |
-| Radius $R$ | 695,700 km |
+| Radius $R$ | 695,700 km&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" aria-label="Source: NASA NSSDC Sun fact sheet"></a> |
 | Power $L$ | ${3.828 \times 10^{26}}$ W |
 | Temperature at the centre | 15.7 million K |
 

@@ -38,9 +38,9 @@ and takes a time $2\pi r / v$ for each lap. With Saturn's $GM$ of ${3.7931 \time
 
 | Where | From the centre | Speed, and one lap |
 | --- | --- | --- |
-| C ring, inner edge | 74,658&nbsp;km | 22.5&nbsp;km/s,<br>5.8&nbsp;hours |
-| B ring, outer edge | 117,507&nbsp;km | 18.0&nbsp;km/s,<br>11.4&nbsp;hours |
-| A ring, outer edge | 136,780&nbsp;km | 16.7&nbsp;km/s,<br>14.3&nbsp;hours |
+| C ring, inner edge | 74,658&nbsp;km | 22.5&nbsp;km/s,<br>5.8&nbsp;hours&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC, Saturnian rings fact sheet"></a> |
+| B ring, outer edge | 117,507&nbsp;km | 18.0&nbsp;km/s,<br>11.4&nbsp;hours&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC, Saturnian rings fact sheet"></a> |
+| A ring, outer edge | 136,780&nbsp;km | 16.7&nbsp;km/s,<br>14.3&nbsp;hours&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC, Saturnian rings fact sheet"></a> |
 
 The inner pieces overtake the outer ones all the time. A solid ring would have to turn as one, its outer edge faster than its inner, and the spectrum James Keeler took in 1895 showed the opposite.
 
@@ -59,7 +59,7 @@ d &= R \left(\frac{2 \rho_P}{\rho_m}\right)^{1/3} \\
 \end{aligned}
 $$
 
-The moon's size has dropped out: only the two densities matter. A moon that keeps one face to the planet, as most close moons do, is also spinning once each lap, and the spin adds a further $GMs/d^3$ drawing the near side away from the moon's centre. The number in front becomes $3^{1/3}$, which is 1.44. And a loose pile with no strength at all does not stay round: it stretches into an egg, which makes it weaker still. Édouard Roche worked out that case in 1849, as the level on tides says, and found 2.44.
+The moon's size has dropped out: only the two densities matter. A moon that keeps one face to the planet, as most close moons do, is also spinning once each lap, and the spin adds a further $GMs/d^3$ drawing the near side away from the moon's centre. The number in front becomes $3^{1/3}$, which is 1.44. And a loose pile with no strength at all does not stay round: it stretches into an egg, which makes it weaker still. Édouard Roche worked out that case in 1849, as the level on tides says, and found 2.44.&#8288;<a class="src" href="https://arxiv.org/abs/1307.4080" aria-label="Source: Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche"></a>
 
 **Real data: where the rings end.** Saturn's density is 0.687 of water's, and ice is 0.92. The cube root of their ratio is 0.907, so
 
@@ -68,13 +68,13 @@ The moon's size has dropped out: only the two densities matter. A moon that keep
 | Solid, keeping one face to Saturn | 1.31 Saturn radii, 79,000 km |
 | Loose pile | 2.21 Saturn radii, 133,400 km |
 
-The main rings end at 136,780 km. The small moons Pan and Daphnis orbit in gaps in the outer A ring, at 133,600 and 136,500 km, and the other moons begin just beyond: Atlas at 137,700 km, Prometheus at 139,400 km, Pandora at 141,700 km. Inside the loose-pile limit there are rings. Outside it there are moons. The boundary falls within a few per cent of where the sum puts it.
+The main rings end at 136,780 km.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC, Saturnian rings fact sheet"></a> The small moons Pan and Daphnis orbit in gaps in the outer A ring, at 133,600 and 136,500 km, and the other moons begin just beyond: Atlas at 137,700 km, Prometheus at 139,400 km, Pandora at 141,700 km.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/sats/elem/" aria-label="Source: NASA JPL, mean orbital elements of Saturn's moons"></a> Inside the loose-pile limit there are rings. Outside it there are moons. The boundary falls within a few per cent of where the sum puts it.
 
 The small moons right at the boundary are a test of a different kind. JPL gives Pan's density as 0.37 and Atlas's as 0.39, so light that they must be porous. For that density the loose-pile limit is about 3 Saturn radii, some 180,000 km, far outside their orbits, while the limit for a solid body is about 1.8 radii. They live between the two. They cannot be loose piles that flow freely, so they must have some strength, or denser cores. Cassini's close passes showed them with strange shapes, which Bonnie Buratti and colleagues explain by ring material that has piled onto them.
 
-**Real data: the Cassini Division.** Mimas goes round Saturn every 0.942422 days. A ring piece going round in half that time passes Mimas at the same places on every second lap, so Mimas's small pulls add up instead of cancelling, and the pieces are thrown onto oval paths and cleared away. Kepler's third law, ${r^3 = GM P^2 / 4\pi^2}$, puts that orbit at 116,780 km. The outer edge of the B ring, where the Cassini Division begins, is at 117,507 km. The sum is 730 km short, 0.6 per cent.
+**Real data: the Cassini Division.** Mimas goes round Saturn every 0.942422 days.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/sats/elem/" aria-label="Source: NASA JPL, mean orbital elements of Saturn's moons"></a> A ring piece going round in half that time passes Mimas at the same places on every second lap, so Mimas's small pulls add up instead of cancelling, and the pieces are thrown onto oval paths and cleared away. Kepler's third law, ${r^3 = GM P^2 / 4\pi^2}$, puts that orbit at 116,780 km. The outer edge of the B ring, where the Cassini Division begins, is at 117,507 km.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC, Saturnian rings fact sheet"></a> The sum is 730 km short, 0.6 per cent.
 
-The difference is Saturn's shape. It spins in under eleven hours and bulges at its equator, and the bulge pulls on close orbits a little more than a round planet would. The measure of this is called $J_2$, and for Saturn it is ${16{,}298 \times 10^{-6}}$. With it, the speed round the orbit, $n$, and the rate at which an oval orbit swings in and out, $\kappa$, are no longer equal:
+The difference is Saturn's shape. It spins in under eleven hours and bulges at its equator, and the bulge pulls on close orbits a little more than a round planet would. The measure of this is called $J_2$, and for Saturn it is ${16{,}298 \times 10^{-6}}$.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" aria-label="Source: NASA NSSDC, Saturn fact sheet"></a> With it, the speed round the orbit, $n$, and the rate at which an oval orbit swings in and out, $\kappa$, are no longer equal:
 
 $$
 n^2 = \frac{GM}{r^3}\left(1 + \tfrac{3}{2} J_2 \tfrac{R^2}{r^2}\right)
@@ -88,7 +88,7 @@ and the pull from Mimas builds up where ${n - \kappa/2}$ equals Mimas's own rate
 
 **Real data: weighing the rings.** In 2017 Cassini flew between Saturn and its rings, so that the rings pulled on it from outside while the planet pulled from inside, and the tracking separated the two. Luciano Iess and colleagues found the rings' mass to be ${(1.54 \pm 0.49) \times 10^{19}}$ kg. Mimas, from JPL's figures, has a mass of ${3.75 \times 10^{19}}$ kg, so the rings are 0.41 of Mimas.
 
-The A, B and C rings, from 74,658 to 136,780 km, cover an area of ${\pi (r_2^2 - r_1^2)}$, which is ${4.13 \times 10^{16}}$ m². Spread over that, the mass is 373 kg on each square metre: if it were packed into solid ice, a layer about 40 cm thick. NSSDC's table gives 14 to 50 kg/m² for the C ring and 200 to 1,000 kg/m² for the B ring, so the average lies between them, as it should, with most of the mass in the B ring.
+The A, B and C rings, from 74,658 to 136,780 km, cover an area of ${\pi (r_2^2 - r_1^2)}$, which is ${4.13 \times 10^{16}}$ m². Spread over that, the mass is 373 kg on each square metre: if it were packed into solid ice, a layer about 40 cm thick. NSSDC's table gives 14 to 50 kg/m² for the C ring and 200 to 1,000 kg/m² for the B ring, so the average lies between them, as it should, with most of the mass in the B ring.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/sats/elem/" aria-label="Source: NASA JPL, mean orbital elements of Saturn's moons"></a>
 
 <figure class="photo">
   <img src="/img/learn/charts/where-the-rings-end.svg" alt="A strip to scale outwards from Saturn's centre. Half of Saturn's disc is at the left. The C ring is a faint band, the B ring a bright band, then a dark gap, the Cassini Division, then the A ring. A dashed line just inside the outer edge of the A ring marks the Roche limit for a loose pile of ice. Small moons cluster just beyond it, and Mimas is further out. A mark at the outer edge of the B ring is labelled 2 laps for 1 of Mimas." width="800" height="660" loading="lazy" />

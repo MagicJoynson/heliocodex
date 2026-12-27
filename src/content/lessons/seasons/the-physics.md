@@ -24,8 +24,8 @@ This level builds the seasons out of two pieces of geometry, how steeply sunligh
 
 | | Value |
 | --- | --- |
-| Tilt of the Earth's axis $\varepsilon$ | 23.44° |
-| Sunlight above the air, at the average distance $S_0$ | 1,361 W/m² |
+| Tilt of the Earth's axis $\varepsilon$ | 23.44°&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> |
+| Sunlight above the air, at the average distance $S_0$ | 1,361 W/m²&#8288;<a class="src" href="https://arxiv.org/abs/1510.07674" aria-label="Source: Mamajek and others, IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and Planetary Properties"></a> |
 | London's latitude $\phi$ | 51.51° north |
 | Nearest the Sun, 2026 | 3 January, 147.10 million km |
 | Furthest from the Sun, 2026 | 6 July, 152.09 million km |
@@ -38,7 +38,7 @@ $$
 \sin\delta = \sin\varepsilon \,\sin\lambda
 $$
 
-where $\lambda$ is the Sun's position along its yearly path, measured from the March equinox. At the June solstice ${\lambda = 90^\circ}$ and ${\delta = +23.44^\circ}$. At the December solstice it is $-23.44^\circ$.
+where $\lambda$ is the Sun's position along its yearly path, measured from the March equinox. At the June solstice ${\lambda = 90^\circ}$ and ${\delta = +23.44^\circ}$.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> At the December solstice it is $-23.44^\circ$.
 
 **Step two: how high the Sun gets at noon.** At noon the Sun crosses the north–south line, and its height above the horizon is
 

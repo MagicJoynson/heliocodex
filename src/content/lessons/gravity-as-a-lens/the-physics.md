@@ -37,7 +37,7 @@ $$
 \alpha_{\text{Newton}} = \frac{2 G M}{b c^2}
 $$
 
-The mass of whatever is falling cancels, as it always does, so this gives a definite answer even for light. For a ray grazing the Sun, with $b$ equal to the Sun's radius, it is 0.88 seconds of arc. Einstein himself first got this half value in 1911, as 0.83 with the figures of the day.
+The mass of whatever is falling cancels, as it always does, so this gives a definite answer even for light. For a ray grazing the Sun, with $b$ equal to the Sun's radius, it is 0.88 seconds of arc. Einstein himself first got this half value in 1911, as 0.83 with the figures of the day.&#8288;<a class="src" href="https://arxiv.org/abs/2004.11681" aria-label="Source: The first attempts to measure light deflection by the Sun"></a>
 
 **Einstein's answer.** In general relativity, gravity also slows the passage of time and stretches space near the mass. The bending of space adds exactly as much again, and the angle is
 
@@ -45,7 +45,7 @@ $$
 \alpha = \frac{4 G M}{b c^2}
 $$
 
-At the Sun's edge that is 1.75 seconds of arc, about the width of a coin seen from nearly 3 km. The factor of 2 is the test: the two theories cannot both be right.
+At the Sun's edge that is 1.75 seconds of arc, about the width of a coin seen from nearly 3 km.&#8288;<a class="src" href="https://arxiv.org/abs/2010.13744" aria-label="Source: Gilmore and Tausch-Pebody, The 1919 eclipse results that verified general relativity"></a> The factor of 2 is the test: the two theories cannot both be right.
 
 <figure class="photo">
   <img src="/img/learn/charts/starlight-bent-by-the-sun.svg" alt="On the left the Sun. A ray of starlight from the right passes close to it and bends towards it on its way to the Earth at the left edge. A dashed straight line runs back from the Earth along the bent ray to a faint star drawn further from the Sun than the real one." width="800" height="560" loading="lazy" />
@@ -56,11 +56,11 @@ At the Sun's edge that is 1.75 seconds of arc, about the width of a coin seen fr
 
 | Telescope | 1920 report | Re-measured in 1979 |
 | --- | --- | --- |
-| Sobral, 4-inch lens | 1.98 ± 0.18 | 1.90 ± 0.11 |
-| Sobral, astrographic | 0.93 | 1.55 ± 0.34 |
-| Príncipe, astrographic | 1.61 ± 0.30 | not re-measured |
+| Sobral, 4-inch lens | 1.98 ± 0.18 | 1.90 ± 0.11&#8288;<a class="src" href="https://arxiv.org/abs/2010.13744" aria-label="Source: Gilmore and Tausch-Pebody, The 1919 eclipse results that verified general relativity"></a> |
+| Sobral, astrographic | 0.93 | 1.55 ± 0.34&#8288;<a class="src" href="https://arxiv.org/abs/0709.0685" aria-label="Source: Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007), quoting the 1920 report and Harvey's 1979 re-measurement"></a> |
+| Príncipe, astrographic | 1.61 ± 0.30 | not re-measured&#8288;<a class="src" href="https://arxiv.org/abs/2010.13744" aria-label="Source: Gilmore and Tausch-Pebody, The 1919 eclipse results that verified general relativity"></a> |
 
-The numbers are in seconds of arc. The 1920 report set aside the Sobral astrographic plates, which favoured Newton, on the grounds that the Sun's heat had distorted the telescope's focus. That choice has been argued over ever since: some historians have suggested the team kept the results that suited Einstein. In 1979 the Royal Greenwich Observatory measured the old plates again with a modern machine. The 4-inch result barely changed, and the disputed astrographic plates gave 1.55, far from Newton's 0.88. The two together give 1.87 ± 0.13. The modern view, set out by the historian Daniel Kennefick, is that the team's choice was defensible and their conclusion right, though the measurement was rough.
+The numbers are in seconds of arc. The 1920 report set aside the Sobral astrographic plates, which favoured Newton, on the grounds that the Sun's heat had distorted the telescope's focus. That choice has been argued over ever since: some historians have suggested the team kept the results that suited Einstein. In 1979 the Royal Greenwich Observatory measured the old plates again with a modern machine. The 4-inch result barely changed, and the disputed astrographic plates gave 1.55, far from Newton's 0.88. The two together give 1.87 ± 0.13.&#8288;<a class="src" href="https://arxiv.org/abs/2010.13744" aria-label="Source: Gilmore and Tausch-Pebody, The 1919 eclipse results that verified general relativity"></a> The modern view, set out by the historian Daniel Kennefick, is that the team's choice was defensible and their conclusion right, though the measurement was rough.
 
 **Real data: radio waves.** The test no longer needs an eclipse. Radio telescopes can track quasars as the Sun passes in front of them, and the Sun is quiet enough in radio for the bending to be measured at any time. In 2005 the Very Long Baseline Array, ten dishes spread from Hawaii to the Virgin Islands, measured it to be 0.9999 of Einstein's value, give or take 0.0002. Newton's half is ruled out completely.
 

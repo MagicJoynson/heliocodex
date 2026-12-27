@@ -29,9 +29,9 @@ This level works with the measurements of one star, Sirius B, the nearest white 
 | | Value |
 | --- | --- |
 | Period $P$ | 50.128 years |
-| Size of the orbit, as an angle $a''$ | 7.4957 seconds of arc |
-| Size of Sirius A's own orbit | 2.4761 seconds of arc |
-| Parallax $\varpi$ | 0.3789 seconds of arc |
+| Size of the orbit, as an angle $a''$ | 7.4957 seconds of arc&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a> |
+| Size of Sirius A's own orbit | 2.4761 seconds of arc&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a> |
+| Parallax $\varpi$ | 0.3789 seconds of arc&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a> |
 
 **Step one: the size of the orbit.** A parallax of one second of arc means a distance of one parsec, and at that distance one second of arc spans one astronomical unit, the Earth's distance from the Sun. So an angle in seconds of arc, divided by the parallax, gives a length in astronomical units:
 
@@ -47,15 +47,15 @@ $$
 M_A + M_B = \frac{a^3}{P^2} = 3.081 \ \text{Suns}
 $$
 
-**Step three: sharing it out.** Both stars go round their common centre of mass. The lighter one has the bigger orbit, in proportion: Sirius A's share of the total orbit, 2.4761 out of 7.4957, is Sirius B's share of the mass. That gives Sirius B 1.018 Suns and Sirius A 2.063, exactly as Bond and colleagues found.
+**Step three: sharing it out.** Both stars go round their common centre of mass. The lighter one has the bigger orbit, in proportion: Sirius A's share of the total orbit, 2.4761 out of 7.4957, is Sirius B's share of the mass. That gives Sirius B 1.018 Suns and Sirius A 2.063, exactly as Bond and colleagues found.&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a>
 
-**Step four: the size, from colour and brightness.** Hubble spectra give Sirius B a surface temperature of 25,369 K, and its brightness, all colours counted, is 0.02448 of the Sun's. The Stefan-Boltzmann law says a star's power is its surface area times $\sigma T^4$, so in Sun units
+**Step four: the size, from colour and brightness.** Hubble spectra give Sirius B a surface temperature of 25,369 K, and its brightness, all colours counted, is 0.02448 of the Sun's.&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a> The Stefan-Boltzmann law says a star's power is its surface area times $\sigma T^4$, so in Sun units
 
 $$
 \frac{R}{R_\odot} = \sqrt{\frac{L}{L_\odot}} \left(\frac{T_\odot}{T}\right)^2
 $$
 
-With the Sun at 5,772 K this gives 0.0081 of the Sun's radius, 5,630 km. Sirius B holds the mass of the Sun in a ball smaller than the Earth. Its mean density is ${2.7 \times 10^9}$ kg/m³, which is 2.7 tonnes in each cubic centimetre, and gravity at its surface is about 430,000 times the Earth's.
+With the Sun at 5,772 K this gives 0.0081 of the Sun's radius, 5,630 km.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/0506600" aria-label="Source: Barstow and others, Hubble Space Telescope spectroscopy of the Balmer lines in Sirius B (Monthly Notices of the Royal Astronomical Society, 2005): the measured gravitational redshift"></a> Sirius B holds the mass of the Sun in a ball smaller than the Earth. Its mean density is ${2.7 \times 10^9}$ kg/m³, which is 2.7 tonnes in each cubic centimetre, and gravity at its surface is about 430,000 times the Earth's.
 
 **Step five: a prediction.** Light climbing out of a deep gravity well loses energy and is stretched to longer wavelengths. General relativity says the stretch, written as the speed of a Doppler shift that would give the same effect, is
 
@@ -63,7 +63,7 @@ $$
 v = \frac{G M}{R c}
 $$
 
-for a star whose escape speed is much less than the speed of light. Sirius B's is about 2 per cent of it, so this is a good approximation. Put in 1.018 Suns and 0.008098 of the Sun's radius and $v$ comes out at 80.0 km a second. On the Sun's surface the same formula gives only 0.64 km a second.
+for a star whose escape speed is much less than the speed of light. Sirius B's is about 2 per cent of it, so this is a good approximation. Put in 1.018 Suns and 0.008098 of the Sun's radius and $v$ comes out at 80.0 km a second.&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): orbit, parallax, masses, and Sirius B's temperature, radius and brightness"></a> On the Sun's surface the same formula gives only 0.64 km a second.
 
 **Checking it.** In 2005 Barstow and colleagues used Hubble to measure the shift in Sirius B's hydrogen lines, after taking out the motion of the pair through space. They found 80.4 km a second, give or take 4.8. The mass came from an orbit traced since the 1800s, the size from a temperature and a brightness, and the prediction from Einstein's theory, and the three agree. It is one of the cleanest tests of general relativity outside the Solar System.
 

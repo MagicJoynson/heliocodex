@@ -39,7 +39,7 @@ $$
 r_{\text{far}} = a\,(1 + e)
 $$
 
-For Mars, ${a = 227.956}$ million km and ${e = 0.0935}$. That gives 206.6 and 249.3 million km. The fact sheet lists 206.650 and 249.261.
+For Mars, ${a = 227.956}$ million km and ${e = 0.0935}$.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a> That gives 206.6 and 249.3 million km. The fact sheet lists 206.650 and 249.261.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a>
 
 <figure class="photo">
   <img src="/img/learn/charts/an-ellipse-and-its-focus.svg" alt="An oval orbit with the Sun at a point right of centre and a cross marking an empty point the same distance left of centre. The orbit's nearest and farthest points lie at either end of the long axis. Bars below measure a times one plus e from the far end to the Sun, a times one minus e from the Sun to the near end, and 2a across the whole." width="800" height="700" loading="lazy" />
@@ -60,7 +60,7 @@ $$
 r_{\text{near}}\, v_{\text{near}} = r_{\text{far}}\, v_{\text{far}}
 $$
 
-For the Earth the distances are 147.095 and 152.100 million km, a ratio of 1.0340. The listed speeds are 30.29 and 29.29 km/s, a ratio of 1.0341.
+For the Earth the distances are 147.095 and 152.100 million km, a ratio of 1.0340.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> The listed speeds are 30.29 and 29.29 km/s, a ratio of 1.0341.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a>
 
 **The harmonic law.** Take a small body in a circular orbit of radius $a$ round a mass $M$. Gravity supplies exactly the inward force needed to keep it on the circle:
 
@@ -74,7 +74,7 @@ $$
 P^2 = \frac{4\pi^2}{G M}\, a^3
 $$
 
-The same result holds for an ellipse, with $a$ the semi-major axis. For the Sun, ${GM = 1.32712 \times 10^{20}}$ m³/s². One astronomical unit is ${1.495979 \times 10^{11}}$ m. The formula then gives ${P = 365.257}$ days. The measured sidereal year is 365.256 days.
+The same result holds for an ellipse, with $a$ the semi-major axis. For the Sun, ${GM = 1.32712 \times 10^{20}}$ m³/s². One astronomical unit is ${1.495979 \times 10^{11}}$ m. The formula then gives ${P = 365.257}$ days. The measured sidereal year is 365.256 days.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a>
 
 Measured in years and astronomical units, the constant $4\pi^2/GM$ is 1 for anything going round the Sun, which is why the law looked so simple to Kepler.
 
@@ -92,7 +92,7 @@ $$
 M = \frac{4\pi^2 a^3}{G\, P^2}
 $$
 
-Io goes round Jupiter at 421,800 km in 1.769138 days. With ${G = 6.67430 \times 10^{-11}}$ m³ kg<sup>−1</sup> s<sup>−2</sup>, this gives ${1.90 \times 10^{27}}$ kg. The listed mass of Jupiter is ${1.898 \times 10^{27}}$ kg.
+Io goes round Jupiter at 421,800 km in 1.769138 days.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" aria-label="Source: NASA NSSDC Jovian satellite fact sheet"></a> With ${G = 6.67430 \times 10^{-11}}$ m³ kg<sup>−1</sup> s<sup>−2</sup>, this gives ${1.90 \times 10^{27}}$ kg.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/astro_par.html" aria-label="Source: NASA/JPL astrodynamic parameters"></a> The listed mass of Jupiter is ${1.898 \times 10^{27}}$ kg.
 
 Timing an orbit gives the product $GM$ far more exactly than either $G$ or $M$ is known alone. That is why JPL lists $GM$ for the Sun to 18 figures, while $G$ itself is uncertain by about 2 parts in 100,000.
 
@@ -102,9 +102,9 @@ $$
 v^2 = G M \left( \frac{2}{r} - \frac{1}{a} \right)
 $$
 
-For a circle ${r = a}$ and this is ${v^2 = GM/a}$, which for the Earth's orbit is 29.78 km/s. At the Earth's nearest and furthest points it gives 30.29 and 29.29 km/s, the listed values.
+For a circle ${r = a}$ and this is ${v^2 = GM/a}$, which for the Earth's orbit is 29.78 km/s.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> At the Earth's nearest and furthest points it gives 30.29 and 29.29 km/s, the listed values.
 
-Halley's Comet has ${a = 17.94}$ au and comes within 0.587 au of the Sun, so its furthest point is ${2a - 0.587 = 35.3}$ au. The formula gives 54.5 km/s at the near end and 0.91 km/s at the far end, a ratio of 60.
+Halley's Comet has ${a = 17.94}$ au and comes within 0.587 au of the Sun, so its furthest point is ${2a - 0.587 = 35.3}$ au.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/cometfact.html" aria-label="Source: NASA NSSDC comet fact sheet"></a> The formula gives 54.5 km/s at the near end and 0.91 km/s at the far end, a ratio of 60.
 
 **Leaving altogether.** As $a$ grows without limit the orbit opens out and the body never returns. Setting ${1/a = 0}$ gives the speed needed to escape from distance $r$:
 

@@ -54,7 +54,7 @@ The second form follows because ${1 - v^2/c^2 = (1 + v/c)(1 - v/c)}$. For slow s
 
 At these speeds the two rules differ by 0.1 km a second for Kapteyn's Star, just under Gaia's uncertainty. Ordinary stars do not tell them apart.
 
-**Real data: a jet that does.** SS 433 is a star in our galaxy feeding a black hole that fires two jets in opposite directions. Hot gas in the jets glows with hydrogen's red line, so each jet shows a copy of the line, one shifted red and the other blue, swinging back and forth as the jets turn round once every 162 days. Cherepashchuk and colleagues, fitting 45 years of spectra, find the jets move at 0.2591 ± 0.0007 of the speed of light.
+**Real data: a jet that does.** SS 433 is a star in our galaxy feeding a black hole that fires two jets in opposite directions. Hot gas in the jets glows with hydrogen's red line, so each jet shows a copy of the line, one shifted red and the other blue, swinging back and forth as the jets turn round once every 162 days. Cherepashchuk and colleagues, fitting 45 years of spectra, find the jets move at 0.2591 ± 0.0007 of the speed of light.&#8288;<a class="src" href="https://arxiv.org/abs/2506.01106" aria-label="Source: Cherepashchuk, Dodin and Postnov, Unique microquasar SS433: new results, new issues (Physics-Uspekhi, 2025): the jet speed over 45 years and the shifted centre of the moving lines"></a>
 
 Here is the test. The two jets move at the same speed in opposite directions. By the everyday rule, one jet's redshift is the other's blueshift, and their average is zero. By Einstein's rule, both are also stretched by the slow clock, the factor $\gamma$, and the average is
 
@@ -79,14 +79,14 @@ $$
 1 + z = \frac{a_\text{now}}{a_\text{then}}
 $$
 
-A redshift of 1 means space has doubled in scale since the light left. Nothing about the galaxy's motion enters. That is why the redshift of 1,089 for the oldest light gives no speed at all; it gives the size of the universe then, compared with now.
+A redshift of 1 means space has doubled in scale since the light left. Nothing about the galaxy's motion enters. That is why the redshift of 1,089 for the oldest light gives no speed at all; it gives the size of the universe then, compared with now.&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration, Planck 2018 results VI: cosmological parameters (Astronomy and Astrophysics, 2020): the expansion rate and matter density used for the distances"></a>
 
 **What the quoted speed is.** For galaxies, catalogues often list a "recession velocity". This is one of two things, and neither is a speed through space.
 
 - *Often it is just $cz$*, the redshift times the speed of light. This is a convention, close to the truth for nearby galaxies, and meaningless far away: a galaxy at ${z = 14}$ is not moving at 14 times the speed of light.
 - *In cosmology it is the rate at which the distance is growing.* Measure the distance $D$ to a galaxy now, along a line in space at one moment. It grows at ${v = H_0 D}$, where $H_0$ is the present rate of expansion.
 
-Using Planck's values of the expansion rate and the amount of matter, this second speed reaches the speed of light for galaxies at a redshift of about 1.5, and beyond that it is faster. A galaxy at ${z = 14.18}$ is now 34 billion light years away and the distance is growing at 2.3 times the speed of light. That breaks no rule. Relativity forbids anything from overtaking light where it is, not distances from growing.
+Using Planck's values of the expansion rate and the amount of matter, this second speed reaches the speed of light for galaxies at a redshift of about 1.5, and beyond that it is faster. A galaxy at ${z = 14.18}$ is now 34 billion light years away and the distance is growing at 2.3 times the speed of light.&#8288;<a class="src" href="https://arxiv.org/abs/2409.20549" aria-label="Source: Schouws and others (2024): JADES-GS-z14-0 at z = 14.1793"></a> That breaks no rule. Relativity forbids anything from overtaking light where it is, not distances from growing.
 
 **Try it yourself.** A galaxy has ${z = 0.01}$. Treating the shift as a Doppler shift, how fast is it receding, and why is that close to the right answer here?
 

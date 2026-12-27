@@ -47,7 +47,7 @@ $$
 \theta_* = \frac{r_s}{D_M}
 $$
 
-where $D_M$ is the distance the light has crossed since. Planck measured this angle to 0.03 per cent: $100\,\theta_* = 1.0411 \pm 0.0003$, which is 0.60 degrees when worked out here. The standard model of cosmology gives $r_s$ from the physics of the plasma, so the angle gives $D_M$, and $D_M$ depends on how fast the universe has expanded since. Within the standard model the answer is
+where $D_M$ is the distance the light has crossed since. Planck measured this angle to 0.03 per cent: $100\,\theta_* = 1.0411 \pm 0.0003$, which is 0.60 degrees when worked out here.&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> The standard model of cosmology gives $r_s$ from the physics of the plasma, so the angle gives $D_M$, and $D_M$ depends on how fast the universe has expanded since. Within the standard model the answer is
 
 $$
 H_0 = 67.4 \pm 0.5\ \text{km/s/Mpc}
@@ -55,25 +55,25 @@ $$
 
 This is a prediction for today's rate from the state of the universe at 380,000 years. It is only as good as the model that carries it across 13.8 billion years.
 
-**The size of the gap.** The two differ by 5.6 km/s/Mpc, which is 8 per cent of the lower figure, and about five times the combined uncertainty. The SH0ES paper puts it at 5 sigma. Its authors tried about 70 variations of their analysis and found none that closes the gap.
+**The size of the gap.** The two differ by 5.6 km/s/Mpc, which is 8 per cent of the lower figure, and about five times the combined uncertainty. The SH0ES paper puts it at 5 sigma. Its authors tried about 70 variations of their analysis and found none that closes the gap.&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a>
 
 **Other measurements.** Several other methods have been brought in to break the tie.
 
 | Method | Year | $H_0$ (km/s/Mpc) |
 | --- | --- | --- |
-| Cepheids and supernovae (SH0ES) | 2022 | 73.04 ± 1.04 |
-| Time delays in six lensed quasars (H0LiCOW) | 2020 | 73.3, +1.7 −1.8 |
-| Brightest red giants and supernovae (Freedman and others) | 2019 | 69.8 ± 0.8 ± 1.7 |
-| Brightest red giants, Hubble and Webb together (Freedman and others) | 2024 | 70.39 ± 1.22 ± 1.33 ± 0.70 |
-| One neutron star merger, by gravitational waves | 2017 | 70.0, +12.0 −8.0 |
-| Galaxy clustering with the sound horizon (DESI) | 2024 | 68.52 ± 0.62 |
-| The oldest light with the standard model (Planck) | 2018 | 67.4 ± 0.5 |
+| Cepheids and supernovae (SH0ES) | 2022 | 73.04 ± 1.04&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a> |
+| Time delays in six lensed quasars (H0LiCOW) | 2020 | 73.3, +1.7 −1.8&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
+| Brightest red giants and supernovae (Freedman and others) | 2019 | 69.8 ± 0.8 ± 1.7&#8288;<a class="src" href="https://arxiv.org/abs/1907.05922" aria-label="Source: Freedman and others 2019, the Hubble constant from the tip of the red giant branch"></a> |
+| Brightest red giants, Hubble and Webb together (Freedman and others) | 2024 | 70.39 ± 1.22 ± 1.33 ± 0.70&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> |
+| One neutron star merger, by gravitational waves | 2017 | 70.0, +12.0 −8.0&#8288;<a class="src" href="https://arxiv.org/abs/1710.05835" aria-label="Source: LIGO and Virgo 2017, a gravitational-wave measurement of the Hubble constant"></a> |
+| Galaxy clustering with the sound horizon (DESI) | 2024 | 68.52 ± 0.62&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> |
+| The oldest light with the standard model (Planck) | 2018 | 67.4 ± 0.5&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others 2022, the Hubble constant from Cepheids and supernovae"></a> |
 
-Where more than one uncertainty is given, the first is statistical and the second systematic. The third in the 2024 figure is the scatter among the supernovae. The pattern is not tidy. Methods that lean on the sound horizon give 67 to 69. Cepheids and lensed quasars give 73. The red giant method, which replaces Cepheids with a different kind of star but keeps the supernovae, lands in between, and its authors say their results need no new physics. The gravitational-wave measurement uses no ladder at all, but one event is too few to decide anything.
+Where more than one uncertainty is given, the first is statistical and the second systematic. The third in the 2024 figure is the scatter among the supernovae. The pattern is not tidy. Methods that lean on the sound horizon give 67 to 69. Cepheids and lensed quasars give 73. The red giant method, which replaces Cepheids with a different kind of star but keeps the supernovae, lands in between, and its authors say their results need no new physics.&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others 2024, status report with Hubble and Webb"></a> The gravitational-wave measurement uses no ladder at all, but one event is too few to decide anything.
 
-**Is it a mistake in the Cepheids?** The most often suggested fault was crowding: in a distant galaxy a Cepheid's light is blended with its neighbours', which could make it seem brighter and nearer. The Webb telescope has much sharper sight than Hubble in the infrared. In 2024 the SH0ES team reported Webb measurements of more than 1,000 Cepheids, found no significant difference from Hubble's, and ruled out crowding as the cause at 8.2 sigma.
+**Is it a mistake in the Cepheids?** The most often suggested fault was crowding: in a distant galaxy a Cepheid's light is blended with its neighbours', which could make it seem brighter and nearer. The Webb telescope has much sharper sight than Hubble in the infrared. In 2024 the SH0ES team reported Webb measurements of more than 1,000 Cepheids, found no significant difference from Hubble's, and ruled out crowding as the cause at 8.2 sigma.&#8288;<a class="src" href="https://arxiv.org/abs/2401.04773" aria-label="Source: Riess and others 2024, Webb observations of Cepheids"></a>
 
-**Is it new physics?** If both measurements are right, the model that joins them is incomplete. One much-studied idea is early dark energy: an extra ingredient that mattered briefly before the universe turned clear and then faded. It would have made $r_s$ smaller. With a smaller $r_s$ and the same measured angle, $D_M$ is smaller too, and the $H_0$ inferred from the oldest light rises towards the direct value. A 2021 review surveyed this and many other proposals and concluded that none makes a strong case for being far better than the rest.
+**Is it new physics?** If both measurements are right, the model that joins them is incomplete. One much-studied idea is early dark energy: an extra ingredient that mattered briefly before the universe turned clear and then faded. It would have made $r_s$ smaller. With a smaller $r_s$ and the same measured angle, $D_M$ is smaller too, and the $H_0$ inferred from the oldest light rises towards the direct value.&#8288;<a class="src" href="https://arxiv.org/abs/1811.04083" aria-label="Source: Poulin and others 2019, early dark energy"></a> A 2021 review surveyed this and many other proposals and concluded that none makes a strong case for being far better than the rest.&#8288;<a class="src" href="https://arxiv.org/abs/2103.01183" aria-label="Source: Di Valentino and others 2021, a review of solutions to the Hubble tension"></a>
 
 **Where it stands.** Three possibilities remain open: an error in the ladder that nobody has found, an error in the model used to read the oldest light, or several small errors at once. More Webb data on all three kinds of star, and more neutron star mergers, are the measurements most likely to settle it.
 

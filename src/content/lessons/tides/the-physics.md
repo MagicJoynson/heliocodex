@@ -61,7 +61,7 @@ On the far side the same working gives the same size, pointing away from the Moo
 
 **Why the cube.** The pull itself falls with the square of the distance. The tide is the change in the pull across the Earth, and a change across a fixed width falls one power faster. This is the formula behind the sums in the level before.
 
-The Moon has a mass of ${7.35 \times 10^{22}}$ kg and is 384,400 km away. The Sun has ${1.99 \times 10^{30}}$ kg and is 149.6 million km away. The Earth's radius is 6,371 km.
+The Moon has a mass of ${7.35 \times 10^{22}}$ kg and is 384,400 km away.&#8288;<a class="src" href="https://science.nasa.gov/moon/facts/" aria-label="Source: NASA, Moon facts"></a> The Sun has ${1.99 \times 10^{30}}$ kg and is 149.6 million km away.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" aria-label="Source: NASA NSSDC Sun fact sheet"></a> The Earth's radius is 6,371 km.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" aria-label="Source: NASA NSSDC Moon fact sheet"></a>
 
 | | Ordinary pull on the Earth | Tidal pull at the surface |
 | --- | --- | --- |
@@ -126,9 +126,9 @@ d &= R \left(\frac{2 \rho_P}{\rho_m}\right)^{1/3} \\
 \end{aligned}
 $$
 
-This is for a rigid ball held only by its gravity. A moon that can flow, or a loose pile of rubble, is stretched out of shape by the tide, which makes it easier to pull apart. Édouard Roche worked out in 1849 that for a fluid the number in front is about 2.44 instead of 1.26.
+This is for a rigid ball held only by its gravity. A moon that can flow, or a loose pile of rubble, is stretched out of shape by the tide, which makes it easier to pull apart. Édouard Roche worked out in 1849 that for a fluid the number in front is about 2.44 instead of 1.26.&#8288;<a class="src" href="https://arxiv.org/abs/1307.4080" aria-label="Source: Rappaport and others, The Roche limit for close-orbiting planets (2013): the fluid-body coefficient 2.44, after Roche"></a>
 
-The numbers going in: Saturn's radius at its equator is 60,268 km and its mean density 687 kg/m³, and ice is 917 kg/m³. The Earth's is 5,513 kg/m³ and the Moon's 3,344. Jupiter's radius is 71,492 km and its density 1,326 kg/m³, and Shoemaker-Levy 9's density has been estimated at about 500 kg/m³.
+The numbers going in: Saturn's radius at its equator is 60,268 km and its mean density 687 kg/m³, and ice is 917 kg/m³.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" aria-label="Source: NASA NSSDC Saturn fact sheet"></a> The Earth's is 5,513 kg/m³ and the Moon's 3,344.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" aria-label="Source: NASA NSSDC Moon fact sheet"></a> Jupiter's radius is 71,492 km and its density 1,326 kg/m³, and Shoemaker-Levy 9's density has been estimated at about 500 kg/m³.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" aria-label="Source: NASA NSSDC Jupiter fact sheet"></a>
 
 | | Limit, rigid | Limit, fluid |
 | --- | --- | --- |
@@ -136,7 +136,7 @@ The numbers going in: Saturn's radius at its equator is 60,268 km and its mean d
 | The Moon round the Earth | 9,500 km | 18,400 km |
 | Shoemaker-Levy 9 round Jupiter | 125,000 km | 241,000 km |
 
-Saturn's main rings reach from 74,658 km to 136,780 km from its centre, and the fluid limit for ice falls close to their outer edge. Inside it, loose ice cannot gather into a moon. Shoemaker-Levy 9 passed about 24,000 km above Jupiter's cloud tops in July 1992, about 95,000 km from the centre. That was inside even the limit for a rigid ball, and the comet broke into more than 20 pieces. The Moon is 384,400 km away, twenty times further than its limit.
+Saturn's main rings reach from 74,658 km to 136,780 km from its centre, and the fluid limit for ice falls close to their outer edge.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" aria-label="Source: NASA NSSDC Saturnian rings fact sheet"></a> Inside it, loose ice cannot gather into a moon. Shoemaker-Levy 9 passed about 24,000 km above Jupiter's cloud tops in July 1992, about 95,000 km from the centre. That was inside even the limit for a rigid ball, and the comet broke into more than 20 pieces. The Moon is 384,400 km away, twenty times further than its limit.
 
 **Why the day grows longer.** The level before says that the Moon moves away by 3.8 cm a year, and that the day grows longer by about 2 thousandths of a second a century. The two are the same fact, because angular momentum, the quantity of spin, is never lost, only passed on. Energy is different: much of it is turned into heat as the tides rub.
 

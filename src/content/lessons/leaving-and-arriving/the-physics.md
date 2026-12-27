@@ -73,7 +73,7 @@ The craft slowed by about 10 km a second as it climbed out from the Sun. Work ou
 
 | | Planet | Craft |
 | --- | --- | --- |
-| Leaving the Earth | 29.78 km/s | 32.73 km/s |
+| Leaving the Earth | 29.78 km/s | 32.73 km/s&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a> |
 | Arriving at Mars | 24.13 km/s | 21.48 km/s |
 
 So the craft must leave the Earth's neighbourhood 2.94 km a second faster than the Earth moves, and arrives 2.65 km a second slower than Mars, which must be made up to stay. These leftover speeds, once the planet's own pull is far behind, are called the excess speeds.

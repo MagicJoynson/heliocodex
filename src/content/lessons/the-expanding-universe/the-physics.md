@@ -39,7 +39,7 @@ $$
 t_H = \frac{1}{H_0}
 $$
 
-For ${H_0 = 67.4}$ km/s per megaparsec this is 14.5 billion years. The real age is a little different, because the expansion has not run at a steady rate, but it shows why the Hubble constant and the age of the universe go together.
+For ${H_0 = 67.4}$ km/s per megaparsec this is 14.5 billion years.&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others"></a> The real age is a little different, because the expansion has not run at a steady rate, but it shows why the Hubble constant and the age of the universe go together.
 
 **A ball of galaxies.** Pick any galaxy and draw a sphere round us that just reaches it, of radius $R$. Newton showed that matter spread evenly outside a sphere pulls on nothing inside it, so only the mass inside counts:
 
@@ -78,9 +78,9 @@ With ${H_0 = 67.4}$ this is ${8.5 \times 10^{-27}}$ kg/m³, the mass of about fi
 
 | Quantity | Planck 2018 value |
 | --- | --- |
-| Hubble constant | 67.4 ± 0.5 km/s per megaparsec |
-| Matter, as a share of the critical density | 0.315 ± 0.007 |
-| Ordinary matter, $\Omega_b h^2$ | 0.0224 ± 0.0001 |
+| Hubble constant | 67.4 ± 0.5 km/s per megaparsec&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration, Planck 2018 results VI: cosmological parameters"></a> |
+| Matter, as a share of the critical density | 0.315 ± 0.007&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration, Planck 2018 results VI: cosmological parameters"></a> |
+| Ordinary matter, $\Omega_b h^2$ | 0.0224 ± 0.0001&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration, Planck 2018 results VI: cosmological parameters"></a> |
 
 Here $h$ is $H_0$ divided by 100, so ordinary matter, the stuff of stars and people, is 4.9 per cent of the critical density, a quarter of a proton in each cubic metre. All matter together is 31.5 per cent. In a flat universe the remaining 68.5 per cent must be something that is not matter at all, which is called dark energy.
 
@@ -88,15 +88,15 @@ Here $h$ is $H_0$ divided by 100, so ordinary matter, the stuff of stars and peo
 
 | Who | Method | $H_0$, km/s per megaparsec |
 | --- | --- | --- |
-| Planck, 2018 | Oldest light, standard model | 67.4 ± 0.5 |
-| SH0ES, 2022 | Cepheid stars, then supernovae | 73.04 ± 1.04 |
-| CCHP, 2025 | Red giant stars, then supernovae | 70.4 ± 1.9 |
-| Distance Network, 2026 | Many ladders combined | 73.50 ± 0.81 |
+| Planck, 2018 | Oldest light, standard model | 67.4 ± 0.5&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration, Planck 2018 results VI: cosmological parameters"></a> |
+| SH0ES, 2022 | Cepheid stars, then supernovae | 73.04 ± 1.04&#8288;<a class="src" href="https://arxiv.org/abs/2112.04510" aria-label="Source: Riess and others"></a> |
+| CCHP, 2025 | Red giant stars, then supernovae | 70.4 ± 1.9&#8288;<a class="src" href="https://arxiv.org/abs/2408.06153" aria-label="Source: Freedman and others"></a> |
+| Distance Network, 2026 | Many ladders combined | 73.50 ± 0.81&#8288;<a class="src" href="https://arxiv.org/abs/2510.23823" aria-label="Source: H0DN Collaboration, the Local Distance Network"></a> |
 
 The CCHP uncertainty here is its three stated parts added together in the usual way. The SH0ES team and the Distance Network, a combination agreed by many groups and published in 2026, find the ladder well above Planck, by five times the uncertainty or more, and argue that something is missing from the standard model. The CCHP team, using the Webb telescope, find a value between the two and consistent with the standard model, and argue that the gap comes from how the nearby stars are measured. As of November 2026 the question is open.
 
 **Try it yourself.** In a flat universe holding only matter, the age works out at exactly two thirds of the Hubble time. Taking ${H_0 = 67.4}$, how old would that universe be?
 
-The answer: two thirds of 14.5 billion years, about 9.7 billion years. That is far less than the 13.8 billion years Planck gives for the real universe, in which dark energy has made the expansion speed up for the last several billion years.
+The answer: two thirds of 14.5 billion years, about 9.7 billion years. That is far less than the 13.8 billion years Planck gives for the real universe, in which dark energy has made the expansion speed up for the last several billion years.&#8288;<a class="src" href="https://arxiv.org/abs/2510.23823" aria-label="Source: H0DN Collaboration, the Local Distance Network"></a>
 
 **What this level leaves out.** Light and other radiation add to the density too, and thin out faster than matter as space stretches, so they ruled the first 50,000 years or so. Dark energy, if it is a constant, does not thin out at all, and adds a term to the Friedmann equation that makes the expansion speed up. The full equation with all three is what Planck's values are fitted to.
