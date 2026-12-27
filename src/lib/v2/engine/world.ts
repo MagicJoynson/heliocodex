@@ -185,7 +185,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   // ---- scenes: the space layer first, then the local scene with depth
   const sky = createSky({ catalogue: false });
   // beyond the Solar System: stars at their real distances, our galaxy, its neighbours, the cosmic web
-  const deep = createDeep({ scene: sky.scene, far: SKY_FAR, particles: [40_000, 70_000, 110_000, 150_000][quality.tier], labelsAfter: o.canvas, pxRatio: Math.min(devicePixelRatio, 2), onPick: (id) => { if (canFlyTo(id)) engine.flyTo({ target: id }).catch(() => {}); } });
+  const deep = createDeep({ scene: sky.scene, far: SKY_FAR, particles: [40_000, 70_000, 110_000, 150_000][quality.tier], labelsAfter: o.canvas, pxRatio: Math.min(devicePixelRatio, 2), onPick: (id) => { if (flight.mode !== 'cruise' && canFlyTo(id)) engine.flyTo({ target: id }).catch(() => {}); } });
   const exo = createExo({ scene: sky.scene, far: SKY_FAR, canvas: o.canvas, labels: deep.labels, reserve: deep.reserve });
   for (const p of PLANETS) if (p !== bodySlug) sky.glint(p, GLINT[p]);
   sky.glint(bodySlug, GLINT[bodySlug]);
@@ -1649,7 +1649,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const wide = (id: string) => (id === 'sun' ? 695_700_000 : radOf(id)) / Math.max(1, len(sub(id === 'sun' ? sunPos : posOf(id), cam)));
       // how big the brightest thing about looks, radians: the world beside you, or the one you are coming to
       const big = Math.max(wide(nearId), flight.mode === 'cruise' ? wide(focusKey) : 0);
-      const want = flight.mode === 'cruise' && !reduced && !reducedMotion ? 1 - smooth(0.02, 0.3, big) : 0;
+      // at rest in empty space too, as eyes do in the dark: nothing wider than a small coin, so the stars come up
+      const want = flight.mode === 'cruise' ? (reduced || reducedMotion ? 0 : 1 - smooth(0.02, 0.3, big)) : view || pb || pass || dive ? 0 : 1 - smooth(0.004, 0.05, big);
       // gradual both ways, and never a flash: about a second to open up, a little less to close again
       darkNow += (want - darkNow) * (1 - Math.exp(-wall / (want > darkNow ? 0.9 : 0.6)));
       sky.starGain.value = 1 + 1.3 * darkNow;
