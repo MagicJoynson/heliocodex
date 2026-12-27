@@ -2470,7 +2470,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     /** the world under a point of the screen, with its name and distance (to its surface), for the target card; null for empty sky */
     aim(x: number, y: number): { id: string; name: string; metres: number } | null {
-      if (flight.mode === 'cruise') return null;
+      if (flight.mode === 'cruise' || pass) return null; // (on the ride with Juno a click pauses it)
       const id = pickAt(x, y);
       return id ? aimOf(id) : null;
     },
