@@ -34,6 +34,9 @@ const TILES: Record<string, { src: string; w: number; h: number; at?: string }> 
   'small-bodies': { src: '/img/open/comet-mcnaught-tall.webp', w: SUBJECT_OPENINGS['small-bodies'].photo.tallWidth, h: SUBJECT_OPENINGS['small-bodies'].photo.tallHeight, at: '50% 88%' },
 };
 const strandCards = SUBJECT_ORDER.map((id) => strands.find((g) => g.strand === id)).filter((g) => g !== undefined).map((g) => { const o = SUBJECT_OPENINGS[g.strand]; return { ...g, ...(TILES[g.strand] ?? { src: `/img/open/${o.id}-tall.webp`, w: o.photo.tallWidth, h: o.photo.tallHeight }), credit: o.photo.credit, six: SIX.includes(g.strand) }; });
+// how much of a twelve-part row each picture takes: round things are narrow, wide scenes are wide (the order is SUBJECT_ORDER)
+const PARTS: Record<string, number> = {};
+[5, 4, 3, 3, 4, 3, 2, 4, 5, 3, 3, 3, 4, 2, 5, 3, 4].forEach((n, i) => { if (strandCards[i]) PARTS[strandCards[i].strand] = n; });
 const jupiterKm = portraits.find((p) => p.slug === 'jupiter')!.km;
 // every picture is sized so that its disc is (diameter ÷ Jupiter's) × --j across
 const strip = portraits.map((p) => ({ ...p, h: (p.km / jupiterKm) / p.disc, w: (p.km / jupiterKm) / p.disc * (p.width / p.height) }));
@@ -181,10 +184,10 @@ const ways: { name: string; text: string; href: string }[] = [
         </div>
         <p class="b-k b-subj-k">Or choose a subject</p>
         <ul class="b-subj">
-          {strandCards.map((g) => <li class:list={{ more: !g.six }}><a href={`/learn/subject/${g.strand}`}><img src={g.src} style={g.at && `object-position:${g.at}`} alt="" width={g.w} height={g.h} data-steps="320 510 640" sizes="(max-width: 600px) 43vw, 300px" loading="lazy" decoding="async" /><span>{g.name}</span></a></li>)}
-          <li class="b-subj-all"><a href="/learn/all"><span>All seventeen subjects</span></a></li>
+          {strandCards.map((g, i) => <li class:list={{ more: !g.six }} style={`--n:${PARTS[g.strand]}`}><a href={`/learn/subject/${g.strand}`}><img src={g.src} style={g.at && `object-position:${g.at}`} alt="" width={g.w} height={g.h} data-steps="320 510 640 960" sizes={`(max-width: 600px) ${i % 5 === 0 || i === 1 ? 54 : 43}vw, (max-width: 1000px) ${i % 5 ? 48 : 96}vw, ${Math.round(PARTS[g.strand] * 6.7)}vw`} loading="lazy" decoding="async" /><span>{g.name}</span></a></li>)}
         </ul>
-        <p class="b-cr b-subj-cr">Pictures. {strandCards.map((g) => <span class:list={{ more: !g.six }}>{g.name}: {g.credit}. </span>)}</p>
+        <p class="b-subj-all"><a class="b-few" href="/learn/all">All seventeen subjects</a><a class="b-rest" href="/learn">The whole Learn page</a></p>
+        <details class="b-subj-cr"><summary>Picture credits</summary><p class="b-cr">{strandCards.map((g) => <span class:list={{ more: !g.six }}>{g.name}: {g.credit}. </span>)}</p></details>
       </div>
     </section>
 
@@ -370,17 +373,21 @@ const ways: { name: string; text: string; href: string }[] = [
   .b-cr-lead { padding: 0 1.5rem 1.2rem; margin-top: -.6rem; }
   .b-picks a > span > .b-cr { margin-top: .35rem; }
   .b-cr { overflow-wrap: anywhere; display: block; margin-top: .3rem; font: 400 .875rem/1.35 var(--r-mono); letter-spacing: .01em; color: var(--ink-soft); }
-  .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.2rem 1.1rem; }
-  .b-subj a { display: grid; gap: .45rem; color: var(--ink); text-decoration: none; font: 400 1.02rem/1.3 var(--r-serif); }
-  .b-subj img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 30%; border-radius: 2px; display: block; opacity: .92; background: #000; }
-  .b-subj-all a { align-content: center; justify-items: start; min-height: 100%; padding: 1rem 1.1rem; border: 1px solid var(--rule); color: var(--accent); }
-  .b-subj-all a span::after { content: ' →'; }
+  /* the subjects as a wall of pictures, with the names on them: wide scenes get wide places, and no two rows are cut alike */
+  .b-subj { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: .5rem; }
+  .b-subj li { grid-column: span var(--n); }
+  .b-subj a { position: relative; display: block; height: 100%; min-height: clamp(12rem, 14.5vw, 21rem); overflow: hidden; color: #fff; text-decoration: none; background: #000; }
+  .b-subj img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+  .b-subj span { position: absolute; inset: auto 0 0; padding: 3.2rem 1rem .8rem; font: 400 clamp(1.1rem, 1.35vw, 1.4rem)/1.2 var(--r-serif); background: linear-gradient(transparent, rgba(0,0,0,.62) 45%, rgba(0,0,0,.86)); }
+  .b-subj-all { margin: 1.1rem 0 0; font: 400 1.1rem/1.4 var(--r-serif); } .b-subj-all a { color: var(--accent); } .b-few { display: none; }
+  .b-subj-cr summary { min-height: 2.75rem; display: flex; align-items: center; cursor: pointer; font: 400 1rem/1.3 var(--r-serif); color: var(--ink-soft); }
+  .b-subj-cr summary::after { content: '+'; margin-left: .5rem; } .b-subj-cr[open] summary::after { content: '\2212'; }
   .b-subj a:hover, .b-subj a:focus-visible { color: var(--accent); }
-  .b-subj a:hover img, .b-subj a:focus-visible img { opacity: 1; }
   /* 18 cards: three or six across fill every row; four or five would leave a ragged last row */
-  @media (min-width: 106.25em) { .b-subj, .b-subj-k, .b-subj-cr { margin-left: -16rem; } .b-subj { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1.5rem 1.4rem; } }
-  .b-subj-cr { margin-top: 1.1rem; }
-  @media (max-width: 37.5em) { .b-subj .more, .b-subj-cr .more { display: none; } .b-subj-all { grid-column: 1 / -1; } .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .9rem .8rem; } .b-subj img { aspect-ratio: 4 / 3; } }
+  @media (min-width: 62.5em) { .b-subj, .b-subj-k, .b-subj-cr, .b-subj-all { margin-left: -16rem; } }
+  @media (max-width: 62.45em) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-subj li { grid-column: auto; } .b-subj li:nth-child(5n + 1):not(:nth-child(16)) { grid-column: 1 / -1; } }
+  @media print { .b-subj-cr::details-content { display: block; content-visibility: visible; } .b-subj-cr summary::after { content: none !important; } .b-subj { display: block; columns: 3; column-gap: .6cm; } .b-subj a { min-height: 0; height: auto; overflow: visible; margin-bottom: .4cm; } .b-subj :is(img, span) { position: static; display: block; padding: 0; } .b-subj img { height: 2.6cm !important; width: 100% !important; object-fit: cover !important; } }
+  @media (max-width: 37.5em) { .b-few { display: inline; } .b-rest, .b-subj .more, .b-subj-cr .more { display: none; } .b-subj li:nth-child(2) { grid-column: 1 / -1; } .b-subj a { min-height: 10.5rem; } .b-subj span { padding-inline: .8rem; } }
   @media (max-width: 53.75em) { .b-learn { grid-template-columns: minmax(0, 1fr); } .b-lead img { height: 11rem; } }
   .b-moons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .9rem .8rem; }
   @media (max-width: 68.75em) { .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -8,7 +8,7 @@
   /* left off: furniture, canvases, motion, controls */
   .skip-to, .site-header, header.top, .site-menu, .wmenu, .site-footer, .altitude, #journey, .nogl, #haze, #shade, #topfade, #arrive,
   .story-stage, .tonight:not([data-tonight]), .tonight-how, .go3d, .go-see, .more-btn, .sky-hint, .sky-bar, .print-hide, 
-  button, canvas, iframe, video, nav[aria-label='Main'], .play, figure.video .play { display: none !important; }
+  button, canvas, iframe, video, nav[aria-label='Main'] { display: none !important; }
   /* the story figures that need the canvas have a still caption; keep the words */
   *, *::before, *::after { animation: none !important; transition: none !important; text-shadow: none !important; box-shadow: none !important; }
   body *:not(img):not(svg):not(svg *):not(picture) { background: transparent !important; color: #000 !important; border-color: #999 !important; }
