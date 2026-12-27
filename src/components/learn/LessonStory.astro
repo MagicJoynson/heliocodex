@@ -103,7 +103,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <div class="l-hero-words">
         <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
         {ASKS[lesson.id] && <p class="asked" hidden>You asked: {ASKS[lesson.id]}</p>}
-        <h1>{lesson.data.title.split(/(\S+-\S+)/).map((w) => (/\S-\S/.test(w) && w.length < 14 ? <span style="white-space:nowrap">{w}</span> : w))}</h1>
+        <h1>{lesson.data.title.split(/(\S+-\S+)/).map((w) => (/\S-\S/.test(w) && w.length < 14 ? <span style="display:inline-block">{w}</span> : w))}</h1>
         <p class="lead">{lesson.data.summary}</p>
         <Byline date={dateOfLevel(lesson, 'first-look')} />
         {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}

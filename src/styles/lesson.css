@@ -217,7 +217,8 @@ body:has(.lesson) { background: #0b0b0c; }
   .level .level-text .prose > figure:not(.in-text) { float: right; clear: right; width: calc(100% - var(--measure) - 4rem); max-width: none; margin: 0 0 2.2rem; }
   .level .level-text .prose > figure.photo img { max-width: 100%; }
 }
-@media (min-width: 106.25em) and (max-width: 117.4375em) {
+/* with the list of parts at the far edge, what is left beside the text is too narrow for a drawing's words until about 2,300 px: until then it takes the width of the text */
+@media (min-width: 106.25em) and (max-width: 143.6875em) {
   .level .level-text.with-toc .prose > figure:not(.in-text) { float: none; width: auto; max-width: var(--measure); }
 }
 /* How it works: a photograph or drawing takes the width of the text, with its caption beside it in the margin. On a very wide screen the picture itself moves to the margin, beside its paragraph (lib/learn/margin-figures.ts); a film stays and keeps its caption beside it */
@@ -375,5 +376,5 @@ body:has(.lesson) { background: #0b0b0c; }
 }
 /* with doubled text the opening words stop short of the drawing of the Sun; at normal size this changes nothing */
 @media (min-width: 47.5625em) { .lesson[data-lesson='how-big-is-space'] .l-hero-words { max-width: min(60rem, max(48vw, 880px)); } }
-/* the two-clusters chart and its key are seen together in one window on a computer */
-@media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 1030'] { display: block; width: auto; max-width: 100%; height: calc(100svh - var(--header-h) - 2rem); margin-inline: auto; } }
+/* the two-clusters chart and its key are seen together in one window on a computer; the box keeps the chart's own shape */
+@media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 1030'] { display: block; width: min(100%, calc((100svh - var(--header-h) - 2rem) * 800 / 1030)); height: auto; margin-inline: auto; } }
