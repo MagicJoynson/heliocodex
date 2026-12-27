@@ -16,16 +16,32 @@ const CLOSE = new Set(['beta-pictoris-b', 'hr-8799-b']);
 const src = (id: string) => (CLOSE.has(id) ? `/img/exoplanets/close/${id}.jpg` : by(id).picture.src);
 const alt = (id: string) => by(id).picture.alt;
 const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '').replace(/\.$/, '') + (CLOSE.has(id) ? ', cropped' : '');
+// the photographed worlds open the page, as large as their files hold up
+const shots = EXO_GROUPS.find((g) => photo(g.worlds[0]))!;
+const groups = EXO_GROUPS.filter((g) => g !== shots);
 ---
 <Reading title="Planets round other stars" path="/exoplanets" description="Worlds that circle other stars: photographed giants, planets hot enough to melt rock, and mild ones where water could be. Each with its figures and sources.">
   <header class="reading-head">
     <h1>Other worlds</h1>
     <p class="lead"><span class="h-sub">Planets round other stars.</span></p>
   </header>
+  <section class="xw-open" id={shots.id} aria-label={shots.title}>
+    {shots.worlds.map((id) => (
+      <figure>
+        <a href={`/exoplanets/${id}`} tabindex="-1" aria-hidden="true"><img src={by(id).picture.src} alt={alt(id)} width={by(id).picture.width} height={by(id).picture.height} /></a>
+        <figcaption>
+          <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
+          <p class="xw-line">{by(id).lead}</p>
+          <p class="xw-credit"><b data-k={kind(id)}>{said(id)}</b> Credit: {by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '')}</p>
+        </figcaption>
+      </figure>
+    ))}
+    <p class="xw-note">{shots.text} {shots.note}</p>
+  </section>
   <nav class="xw-jump" aria-label="Groups of planets">
     <ul>{EXO_GROUPS.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}</ul>
   </nav>
-  {EXO_GROUPS.map((g, gi) => (
+  {groups.map((g, gi) => (
     <section class:list={['xw', { flip: gi % 2, shots: photo(g.worlds[0]) }]} id={g.id}>
       <header class="xw-head">
         <h2>{g.title}</h2>
@@ -62,6 +78,14 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
 </Reading>
 
 <style>
+  .xw-open { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(0, 1fr); gap: 1.4rem 2rem; align-items: start; margin-top: 1.2rem; max-width: max(58rem, calc(172svh - 22rem)); }
+  .xw-open figure { grid-column: 2; }
+  .xw-open figure:first-of-type { grid-column: 1; grid-row: 1 / span 2; }
+  .xw-open img { aspect-ratio: auto; background: #000; }
+  .xw-open figure:first-of-type .xw-name a { font-size: 1.9rem; }
+  .xw-credit { font: 300 .875rem/1.45 var(--serif); color: var(--ink-faint); margin: .2rem 0 0; }
+  .xw-open .xw-note { grid-column: 1 / -1; }
+  @media (max-width: 47.5em) { .xw-open { display: block; } .xw-open figure { margin-bottom: 1.4rem; } }
   .xw { margin: 3.5rem 0 0; scroll-margin-top: 5rem; }
   .xw-jump ul { display: flex; flex-wrap: wrap; gap: 0 1.6rem; list-style: none; margin: 1rem 0 0; padding: 0; }
   .xw-jump a { display: inline-flex; align-items: center; min-height: 44px; font: 400 1rem/1.3 var(--serif); color: var(--ink-soft); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: .3em; }
