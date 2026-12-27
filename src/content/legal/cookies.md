@@ -2,7 +2,7 @@
 title: "Cookies and storage"
 description: "Exactly what Heliocodex keeps in your browser, why, for how long and how to remove it. There are no cookies."
 lead: "Heliocodex sets no cookies, shows no adverts of its own and loads nothing from advertisers. The one outside service you can choose to load, a YouTube video, may show its own adverts. This page lists the only things it ever keeps on your device, how its visit counting works, how to switch that off, and what the site reads from your device."
-updated: 2026-12-25
+updated: 2026-12-27
 ---
 
 <div class="short-version">
