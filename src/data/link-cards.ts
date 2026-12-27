@@ -13,14 +13,7 @@ export interface LinkPicture {
 
 export const LINK_WORDS: Record<string, string> = {
   '/learn/red-dwarfs': 'Most stars are small, cool and red, and too faint to see without a telescope. They will outlast every brighter star.',
-  '/learn/keplers-laws': 'Planets move on ovals with the Sun off centre, go faster when nearer to it, and take far longer the further out they are.',
-  '/learn/three-kinds-of-planet': 'Small rocky planets near the Sun, two gas giants further out and two ice giants beyond them. Where each formed explains which it is.',
-  '/learn/what-an-orbit-is': 'Move sideways fast enough and the ground curves away as quickly as you fall. That is an orbit: a fall that never lands.',
-  '/learn/how-we-know-there-was-a-big-bang': 'Four clues agree: galaxies moving apart, a glow from all over the sky, the amount of helium, and a past that looks different.',
-  '/learn/phases-and-eclipses': 'We see more or less of the Moon’s sunlit half as it goes round. Its path is tilted, so most months it misses the Earth’s shadow.',
-  '/learn/are-we-alone': 'Life is known on the Earth only. Mars, some icy moons and planets of other stars are where to look, and nothing found so far is proof.',
   '/learn/things-that-hit-the-earth': 'Rocks from space have hit the Earth before and will again. Telescopes watch for them, and in 2022 a spacecraft moved one on purpose.',
-  '/learn/looking-up-for-yourself': 'Find somewhere dark, give your eyes half an hour, and start with the Moon, the bright planets and the pale band of the Milky Way.',
   '/stars/polaris': 'The star that the others wheel round through the night. It hardly moves itself, so it tells you where north is.',
   '/stars/betelgeuse': 'A red supergiant so large that the biggest telescopes can see its disc. In 2020 it faded to about 36 per cent of its usual brightness, then came back.',
   '/worlds/io': 'The most volcanic world known, heated from inside by Jupiter’s tides. One of its volcanoes has thrown up a blue cloud 140 km high.',

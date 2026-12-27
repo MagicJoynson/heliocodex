@@ -1,7 +1,7 @@
 title: What an orbit is
 strand: gravity-and-orbits
 order: 1
-summary: "An orbit is a fall that never reaches the ground. Newton's cannonball shows how."
+summary: "Move sideways fast enough and the ground curves away as quickly as you fall. That is an orbit: a fall that never lands."
 scene: "A cannon on a mountain firing faster each time, until the ball comes all the way round."
 view: { target: earth, distanceKm: 20000 }
 guess:

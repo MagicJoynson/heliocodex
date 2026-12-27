@@ -1,7 +1,7 @@
 title: "Rock, gas, ice: three kinds of planet"
 strand: planets
 order: 1
-summary: "The eight planets come in three sorts, and where each one formed explains which sort it is."
+summary: "Small rocky planets near the Sun, two gas giants further out and two ice giants beyond them. Where each formed explains which it is."
 scene: "All eight planets side by side at their true relative sizes, cut open to show what is inside."
 view: { target: solar-system, highlight: [mercury, venus, earth, mars, jupiter, saturn, uranus, neptune] }
 guess:
