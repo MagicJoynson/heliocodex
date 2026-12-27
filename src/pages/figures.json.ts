@@ -2,6 +2,7 @@
 import type { APIRoute } from 'astro';
 import { DEEP_SKY } from '../data/deep-sky';
 import { pageStars } from '../lib/sky/starlist';
+import { calledBy } from '../data/common-names';
 import { deepFigures, starFigures } from '../lib/telescope-pages';
 import type { Figure } from '../lib/telescope';
 
@@ -21,6 +22,6 @@ export const GET: APIRoute = () => {
     for (const k of [d.name, ...(d.m ? [`m${d.m}`, `m ${d.m}`, `messier ${d.m}`] : [])]) add(k, e);
   }
   // stars with names of their own: a catalogue number is found in search, and its figures are on its page
-  for (const s of pageStars()) if (s.proper) add(s.name, entry(s.name, `/stars/${s.slug}`, starFigures(s), true));
+  for (const s of pageStars()) if (s.proper) for (const k of [s.name, ...calledBy(s.slug)]) add(k, entry(s.name, `/stars/${s.slug}`, starFigures(s), true));
   return new Response(JSON.stringify(out), { headers: { 'content-type': 'application/json' } });
 };

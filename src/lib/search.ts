@@ -1,6 +1,6 @@
 /** The header and home-page search: loads /search.json once, ranks matches, and drives the result list from the keyboard. */
-/** [title, kind, page, other names, hidden text, the 3D id, ids of lessons about it] */
-export type Entry = [string, string, string, string?, string?, string?, string?];
+/** [title, kind, page, other names, hidden text, the 3D id, ids of lessons about it, what people call it (data/common-names.ts)] */
+export type Entry = [string, string, string, string?, string?, string?, string?, string[]?];
 let index: Promise<Entry[]> | null = null;
 export const loadIndex = () => (index ??= fetch('/search.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Entry[]>; }).catch((e) => { index = null; throw e; }));
 
@@ -56,7 +56,7 @@ function splitText(raw?: string): { asks?: string[]; askWords?: string[]; textWo
 }
 
 /** Names split into words once, so each keystroke only compares. */
-type Prepared = { name: string; also: string; nameWords: string[]; alsoWords: string[]; words: string[]; joined: string; asks?: string[]; askWords?: string[]; textWords?: string[] };
+type Prepared = { name: string; also: string; called: string[]; nameWords: string[]; alsoWords: string[]; words: string[]; joined: string; asks?: string[]; askWords?: string[]; textWords?: string[] };
 const prepared = new WeakMap<Entry[], Prepared[]>();
 function prepare(all: Entry[]): Prepared[] {
   let p = prepared.get(all);
@@ -65,7 +65,7 @@ function prepare(all: Entry[]): Prepared[] {
       // A fact's heading is only its opening words, so typing "Venus" must not bring up every fact that begins with it: a fact is found by its text alone.
       const name = e[1] === 'Fact' ? '' : norm(e[0]), also = e[3] ? norm(e[3]) : '';
       const nameWords = name.split(/[\s-]+/), alsoWords = also ? also.split(/\s+/) : [];
-      return { name, also, nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
+      return { name, also, called: e[7] ?? [], nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
     });
     prepared.set(all, p);
   }
@@ -98,7 +98,7 @@ const MEANT: Record<string, string> = { andromeda: 'Galaxy', triangulum: 'Galaxy
 /** "m13 size" or "albireo position" asks for a figure that stands on the thing's own page: the name is what is looked for. */
 function asName(all: Entry[], q: string): string {
   const name = /^(.+?) (size|magnitude|brightness|position|coordinates)$/.exec(q)?.[1];
-  return name && prepare(all).some((p) => p.name === name || p.alsoWords.includes(name)) ? name : q;
+  return name && prepare(all).some((p) => p.name === name || p.alsoWords.includes(name) || p.called.includes(name)) ? name : q;
 }
 
 /** The things one typed name can mean, the likeliest first: those named exactly so, and those named so with their kind
@@ -106,7 +106,7 @@ function asName(all: Entry[], q: string): string {
 export function byThisName(all: Entry[], query: string): Entry[] {
   const q = asName(all, norm(query.trim()).replace(/\s+/g, ' '));
   const things = all.filter((e) => !NOT_THINGS.includes(e[1]));
-  const exact = things.filter((e) => norm(e[0]) === q);
+  const exact = things.filter((e) => norm(e[0]) === q || e[7]?.includes(q.replace(/^the /, '')));
   if (!exact.length) return [];
   const kinds = [' galaxy', ' nebula', ' cluster', ' star cluster', ' star cloud', ' a*'].map((k) => q + k);
   const place = (e: Entry) => (e[1] === MEANT[q] ? 0 : e[1] === 'Constellation' ? 1 : exact.includes(e) ? 2 : e[1] === 'Black hole' ? 3 : 4);
@@ -126,9 +126,10 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
   const near: [number, Entry][] = [];
   let bestAsTyped = Infinity;
   for (let i = 0; i < all.length; i++) {
-    const e = all[i], { name, also, nameWords, alsoWords } = list[i];
+    const e = all[i], { name, also, called, nameWords, alsoWords } = list[i];
     let s = -1;
-    if (name === q) s = 0;
+    if (name === q || called.includes(q.replace(/^the /, ''))) s = 0;
+    else if (q.length > 3 && called.some((c) => c.startsWith(q))) s = 12; // "north st" while still typing
     else if (name.startsWith(q)) s = 10;
     else if (nameWords.some((w) => w.startsWith(q))) s = 20;
     else if (alsoWords[0] === q) s = 15; // a code or abbreviation comes first in the other names ("ISS International"), and an exact one beats a match inside another name

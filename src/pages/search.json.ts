@@ -6,6 +6,7 @@ import { allBodies } from '../data/bodies/index';
 import { outlineWorlds, PLANET_PAGES, KIND_NAMES, kindName, nameOf } from '../lib/worlds';
 import { allStars, pageStars } from '../lib/sky/starlist';
 import { slugOf } from '../lib/sky/star';
+import { COMMON_NAMES, calledBy } from '../data/common-names';
 import { allTerms, allLessons, allFacts } from '../lib/v2/margin/content';
 import { sections } from '../lib/nav';
 import { landmarks } from '../lib/v2/atlas/landmarks';
@@ -25,7 +26,7 @@ const NICKNAME: Record<string, string> = {
 };
 
 export const GET: APIRoute = async () => {
-  type E = [string, string, string, string?, string?, string?, string?];
+  type E = [string, string, string, string?, string?, string?, string?, string[]?];
   const out: E[] = [];
   const lessonList = await allLessons();
   const factList = await allFacts();
@@ -64,6 +65,7 @@ export const GET: APIRoute = async () => {
     const plain = s.catalogue?.replace(/^(\w+)-\d+ /, '$1 ');
     const also = [...new Set([s.catalogue, plain])].filter((x) => x && x !== s.name).concat([s.hip ? `HIP ${s.hip}` : '', s.hd ? `HD ${s.hd}` : '']).filter(Boolean).join(' ');
     out.push([s.name, s.proper ? 'Star' : 'Star (catalogue)', `/stars/${s.slug}`, also || undefined, undefined, goStar(s.index)]);
+    if (COMMON_NAMES[s.slug]) out.at(-1)![7] = calledBy(s.slug);
   }
   // The galaxies and nebulae with a page of their own. Each opens that page; the ones the 3D view can place also fly there.
   for (const d of DEEP_SKY) out.push([d.name.replace(/^The /, ''), /galaxy/i.test(d.kind) ? 'Galaxy' : /^(globular|open) cluster/i.test(d.kind) ? 'Star cluster' : /black hole/i.test(d.kind) ? 'Black hole' : /star cloud/i.test(d.kind) ? 'Star cloud' : 'Nebula', `/deep-sky/${d.id}`, `${d.also}${d.m ? ' M' + d.m + ' Messier ' + d.m : ''}`, undefined, d.go, d.lessons.join(' ')]);
@@ -94,6 +96,6 @@ export const GET: APIRoute = async () => {
   const LOCAL_GROUP: Record<string, string> = { 'andromeda galaxy': 'galaxy:Andromeda', 'triangulum galaxy': 'galaxy:Triangulum', 'large magellanic cloud': 'galaxy:LMC', 'small magellanic cloud': 'galaxy:SMC', 'magellanic clouds': 'local-group' };
   for (const e of out) if (!e[5]) e[5] = LOCAL_GROUP[e[0].toLowerCase()];
   // Trailing empty fields are left off, so most entries stay three or four items long.
-  const trim = (e: E) => { const a: (string | undefined)[] = [e[0], e[1], e[2], e[3] ?? '', e[4] ?? '', e[5] ?? '', e[6] ?? '']; while (a.length > 3 && !a[a.length - 1]) a.pop(); return a; };
+  const trim = (e: E) => { const a: (string | string[] | undefined)[] = [e[0], e[1], e[2], e[3] ?? '', e[4] ?? '', e[5] ?? '', e[6] ?? '', e[7] ?? '']; while (a.length > 3 && !a[a.length - 1]) a.pop(); return a; };
   return new Response(JSON.stringify(out.map(trim)), { headers: { 'content-type': 'application/json' } });
 };

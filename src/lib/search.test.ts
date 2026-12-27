@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { rank, slips, extras, byThisName, type Entry , asked } from './search';
 import { readFileSync } from 'node:fs';
 import { where } from './telescope';
+import { COMMON_NAMES, calledBy } from '../data/common-names';
 import { look } from './planet-telescope';
 
 const failed: string[] = [];
@@ -100,4 +101,9 @@ assert.equal(where(359.999, -0.5), '0h\u00a000.0m, −0°\u00a030′');
 for (const d of ['2027-01-01', '2027-07-01']) {
   assert.ok(Math.abs(look('uranus', new Date(d)).mag - 5.7) < 0.3);
   assert.ok(Math.abs(look('neptune', new Date(d)).mag - 7.8) < 0.3);
+}
+// what people call a star finds it first, and only by a sourced name
+for (const [q, slug] of [['north star', 'polaris'], ['the North Star', 'polaris'], ['pole star', 'polaris'], ['dog star', 'sirius'], ['demon star', 'algol'], ['nearest star', 'proxima-centauri']] as const) {
+  const list: Entry[] = [['Dog Star Cloud', 'Lesson', '/learn/x'], ['North Star map', 'Page', '/y'], ...Object.keys(COMMON_NAMES).map((id): Entry => [id, 'Star', `/stars/${id}`, undefined, undefined, undefined, undefined, calledBy(id)])];
+  assert.equal(rank(list, q)[0][2], `/stars/${slug}`, q);
 }
