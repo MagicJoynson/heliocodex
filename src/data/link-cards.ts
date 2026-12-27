@@ -14,7 +14,6 @@ export interface LinkPicture {
 export const LINK_WORDS: Record<string, string> = {
   '/learn/red-dwarfs': 'Most stars are small, cool and red, and too faint to see without a telescope. They will outlast every brighter star.',
   '/learn/keplers-laws': 'Planets move on ovals with the Sun off centre, go faster when nearer to it, and take far longer the further out they are.',
-  '/learn/how-big-is-space': 'With the Sun as a football, the Earth is a peppercorn 23.6 metres away, and the nearest star is about 6,350 kilometres off.',
   '/learn/three-kinds-of-planet': 'Small rocky planets near the Sun, two gas giants further out and two ice giants beyond them. Where each formed explains which it is.',
   '/learn/what-an-orbit-is': 'Move sideways fast enough and the ground curves away as quickly as you fall. That is an orbit: a fall that never lands.',
   '/learn/how-we-know-there-was-a-big-bang': 'Four clues agree: galaxies moving apart, a glow from all over the sky, the amount of helium, and a past that looks different.',

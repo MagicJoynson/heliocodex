@@ -1,18 +1,18 @@
 title: How big is space
 strand: finding-your-way
 order: 1
-summary: "The true spacing of the Solar System and the stars, on a scale you can walk."
+summary: "Almost all of it is empty. If the Sun were a football, the Earth would be a peppercorn 24 metres away."
 scene: "The flight in from deep space replayed with a ruler alongside, naming each step of ten."
 view: { target: solar-system }
 wrong:
   idea: "The planets are crowded close together, as they are in the pictures in books."
-  why: "Shrink the Sun to a football and Neptune is a pea 710 metres away. Everything in between is empty."
+  why: "Neptune is 30 times as far from the Sun as the Earth is, and the space between the planets is all but empty."
   source: { label: "Percy, Common misconceptions about the universe (University of Toronto), citing Comins, Heavenly Errors (Columbia University Press, 2001)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
 terms: [power-of-ten, astronomical-unit, light-year, oort-cloud, heliosphere]
 next: [measuring-distance]
 predict:
   lead: "Before you read on, make a guess. Nothing is saved or sent anywhere."
-  question: "Shrink the Sun to a football and put it on the centre spot of a pitch. Shrink the nearest star by the same amount and put it down too. How far away does it go?"
+  question: "Leave the football on the centre spot. Shrink the nearest star by the same amount and put it down too. How far away does it go?"
   options:
     - { label: "Down the road", detail: "about 1 km", km: 1 }
     - { label: "In the next town", detail: "about 20 km", km: 20 }

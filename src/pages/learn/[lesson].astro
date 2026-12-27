@@ -312,6 +312,13 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .opener { margin-bottom: 1.75rem; }
     .opener:not(.no-pic) { gap: 1.6rem; }
   }
+  /* on a laptop or wider the picture stands beside the title, so the page does not open on words alone */
+  @media (min-width: 75em) {
+    .opener:not(.no-pic):not(:has(.strip)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .opener:not(.no-pic):not(:has(.strip)) .op-words:has(.wrong) { display: block; }
+    .opener:not(.no-pic):not(:has(.strip)) .op-frame { height: clamp(300px, 30vw, 560px); }
+    .opener:not(.no-pic):not(:has(.strip)) h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); }
+  }
   .op-frame { display: block; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #000; }
   .op-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .op-pic figcaption { font: italic 300 .9375rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .7rem; }

@@ -22,7 +22,7 @@ questions:
     a: "No. The picture squeezes the gaps to fit the page."
     why: "No picture can show both sizes and distances truly, and on the football scale Neptune is a pea 710 metres from the Sun."
 ---
-Shrink the Sun to the size of a football, 22 centimetres across, and put it on the centre spot of a football pitch.
+Put that football, 22 centimetres across, on the centre spot of a pitch and look at it from above.
 
 On that scale the Earth is a peppercorn, 2 millimetres wide, about 23.6 metres away: a short walk from the centre spot. Jupiter is a large marble, 123 metres off, out beyond the stands. Neptune is a pea, 710 metres away, somewhere in the streets round the ground.
 
