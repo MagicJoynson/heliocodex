@@ -64,6 +64,21 @@ const BROWSE: [string, string, string, string][] = [
   .search-results .bm-word { margin: 0; }
   .search-results .bm-word figcaption { max-width: 11rem; margin-top: .4rem; font: italic 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
   .search-results .bm-word figcaption a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .found .search-browse { display: none; }
+  .search-results :is(.sr-lead, .sr-rest) > ol { list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 62.5em) {
+    .search-cols.led { grid-template-columns: minmax(0, 1fr); }
+    .led .search-results { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 0 4rem; align-items: start; }
+    .led .search-results .group:first-child h2 { margin-top: 0; }
+  }
+  .search-results .sr-lead .best { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .search-results .sr-lead .best .bm-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: min(26rem, 52svh); }
+  .search-results .sr-lead .best .bm-pic img { object-position: 50% 50%; }
+  .search-results .onward ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 45%), 1fr)); gap: 1.2rem 1rem; }
+  .search-results .onward a { display: block; text-decoration: none; }
+  .search-results .onward .bm-pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: .4rem; }
+  .search-results .onward .ow-name { display: block; font: 400 1.0625rem/1.3 var(--r-serif); }
+  .search-results .onward .ow-kind { display: block; font: 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
   .search-results .faint summary { min-height: 44px; padding: .8rem 0; box-sizing: border-box; border-bottom: 1px solid var(--rule); font: 400 1.0625rem/1.4 var(--r-serif); cursor: pointer; }
   </style>
 </Base>
@@ -123,10 +138,11 @@ const BROWSE: [string, string, string, string][] = [
     if (!page) return;
     const text = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
     const lead = text(page.querySelector('.rec-lead, .gt-short, .lead'));
-    card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
+    const said = card.querySelector('.bm-line'), figs = card.querySelector('.bm-figs');
+    if (said) said.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
     // a card shows the first two figures a reader can picture: the specialist's ones stay on the page
     const HARD = /parsec|arcsecond|seconds? of arc|10²¹|nested pairs/;
-    card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
+    if (figs) figs.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
     const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
     const pic = card.querySelector<HTMLElement>('.bm-pic');
@@ -185,12 +201,19 @@ const BROWSE: [string, string, string, string][] = [
       // where one name means two things ("andromeda"), each has a card of its own, one under the other
       const both = first ? byThisName(all, q).filter((h) => !h[2].includes('#')) : [];
       const cards = first ? (both.includes(first) ? both.slice(0, 3) : [first]) : [];
-      const rest = hits.filter((h) => !cards.includes(h));
+      let rest = hits.filter((h) => !cards.includes(h));
+      // with one answer, its lessons and the craft that went there stand under it, each with its picture
+      const lead = cards.length === 1 && cards[0][1] !== 'Glossary';
+      const onward = lead ? rest.filter((h) => h[1] === 'Lesson' || h[1] === 'Spacecraft').slice(0, 4) : [];
+      rest = rest.filter((h) => !onward.includes(h));
+      // lines that begin with the word asked for come first under each heading
+      const begins = (h: (typeof hits)[number]) => +h[0].toLowerCase().startsWith(q.trim().toLowerCase());
+      rest.sort((a, b) => begins(b) - begins(a));
       const card = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
         // a constellation has nowhere to fly to: it leads to the sky map and to when it can be seen
         const sky = h[1] === 'Constellation' ? `<a href="/sky">The sky map</a><a href="${esc(h[2])}#finding">When it can be seen</a>` : '';
-        const more = sky + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        const more = sky + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.filter((l) => !onward.some((o) => o[2] === l.href)).map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         const word = h[1] === 'Glossary', seen = SEEN[h[2]] ?? '';
         return `<li class="best hit${word && !seen ? ' words' : ''}">${word ? seen : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(h[1])}</p><h2><a class="main" href="${esc(h[2])}">${esc(h[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
       };
@@ -199,9 +222,14 @@ const BROWSE: [string, string, string, string][] = [
         const faint = g.filter((h) => h[1] === 'Star (catalogue)'), named = g.filter((h) => !faint.includes(h));
         return `<ol>${named.map(item).join('')}</ol>${faint.length ? `<details class="faint"><summary>${faint.length === 1 ? 'One star' : `${faint.length} stars`} known by a catalogue name</summary><ol>${faint.map(item).join('')}</ol></details>` : ''}`;
       };
-      ol.innerHTML = first_ + cards.map(card).join('')
-        + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
-      ol.querySelectorAll<HTMLElement>(':scope > .best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
+      const tiles = onward.length ? `<li class="onward"><ul>${onward.map((h) => `<li><a href="${esc(h[2])}"><span class="bm-pic"></span><span class="ow-name">${esc(h[0])}</span><span class="ow-kind">${esc(h[1])}</span></a></li>`).join('')}</ul></li>` : '';
+      const lists = GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
+      const top = first_ + cards.map(card).join('') + tiles;
+      ol.innerHTML = lead ? `<li class="sr-lead"><ol>${top}</ol></li><li class="sr-rest"><ol>${lists}</ol></li>` : top + lists;
+      cols.classList.add('found');
+      cols.classList.toggle('led', lead);
+      ol.querySelectorAll<HTMLElement>('.best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
+      ol.querySelectorAll<HTMLElement>('.onward li').forEach((el, i) => fill(onward[i][2], el));
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.
