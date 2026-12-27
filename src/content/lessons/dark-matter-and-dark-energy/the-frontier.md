@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "LUX-ZEPLIN (LZ) technical design report: 4,850 feet underground at Sanford", url: "https://arxiv.org/abs/1910.09124" }
   - { label: "Planck Collaboration 2020, cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
@@ -19,30 +19,13 @@ questions:
     a: "That such a particle, if it exists, interacts even more feebly, but not that dark matter has no particle."
     why: "A tighter limit rules out a stronger signal, and a particle that interacts more weakly could still be there."
   - kind: mistake
-    q: "If dark energy is a constant, did the speeding up begin when matter and dark energy were equal in density?"
-    a: "No. It began earlier, when matter had fallen to twice the density of dark energy."
-    why: "Dark energy’s push outweighs matter’s pull once matter’s density falls to twice dark energy’s, which was about 6.1 billion years ago."
+    q: "Have the searches shown that dark matter is not made of particles?"
+    a: "No. They have shown that some kinds of particle must interact very feebly, or do not have the masses searched."
+    why: "Each search covers its own kind of particle and its own range of masses, and much of the range is untouched."
 ---
 **Two unknowns, measured well.** The amounts of dark matter and dark energy are known to a per cent or two. What either of them is has not been settled by any experiment. This level sets out the numbers, the searches that have come back empty, and the one measurement that may be showing something new.
 
-**The amounts.** The Planck satellite's reading of the oldest light gives the density of each ingredient as a fraction $\Omega$ of the total, multiplied by $h^2$, where $h$ is the Hubble constant divided by 100 km/s per megaparsec.
-
-| Quantity | Planck 2018 value |
-| --- | --- |
-| Dark matter, $\Omega_c h^2$ | 0.120 ± 0.001&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
-| Ordinary matter, $\Omega_b h^2$ | 0.0224 ± 0.0001&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
-| Hubble constant, $H_0$ | 67.4 ± 0.5 km/s per megaparsec&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
-| All matter, $\Omega_m$ | 0.315 ± 0.007&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> |
-
-Three things follow, each worked out here from those figures. Dividing the first row by the second gives 5.4 parts of dark matter to one of ordinary matter. With $h = 0.674$, dark matter is 26.4 per cent of the total and ordinary matter 4.9 per cent. In a flat universe, which is the model Planck's data fit, whatever is not matter is dark energy: one minus the last row, or 68.5 per cent. The familiar 27 per cent for dark matter is a rounded figure from earlier data. The 2018 analysis gives about 26.
-
-**How thin it all is.** The total density of a flat universe is fixed by the expansion rate:
-
-$$
-\rho_c = \frac{3 H_0^2}{8 \pi G}
-$$
-
-With Planck's $H_0$ this comes, by our own sum, to $8.5 \times 10^{-27}$ kg/m³, the mass of five protons in each cubic metre. Ordinary matter is one proton in every four cubic metres. Dark energy is $5.8 \times 10^{-27}$ kg/m³, which as energy is $5.3 \times 10^{-10}$ joules in a cubic metre. It dominates only because space is so empty of everything else.
+**The amounts.** Planck's reading of the oldest light gives 0.120 ± 0.001 for the density of dark matter and 0.0224 ± 0.0001 for ordinary matter, both in units of $\Omega h^2$, with a Hubble constant of 67.4 and all matter at 0.315 ± 0.007 of the total.&#8288;<a class="src" href="https://arxiv.org/abs/1807.06209" aria-label="Source: Planck Collaboration 2020, cosmological parameters"></a> So there are 5.4 parts of dark matter to one of ordinary matter, and in a flat universe the remaining 68.5 per cent is dark energy. The level before this one works those figures through.
 
 **Dark matter: looking for a heavy particle.** If dark matter is a particle, the Earth is moving through a thin gas of it, and now and then one should strike the nucleus of an atom. The most sensitive search so far is LZ, which watches seven tonnes of liquid xenon 4,850 feet underground in South Dakota, where the rock keeps out cosmic rays.&#8288;<a class="src" href="https://arxiv.org/abs/1910.09124" aria-label="Source: LUX-ZEPLIN (LZ) technical design report: 4,850 feet underground at Sanford"></a>
 
@@ -65,6 +48,11 @@ In 2020 ADMX reported a search for axion masses from 2.81 to 3.31 millionths of 
 
 The two kinds of particle would be very different in number. The ADMX analysis takes the dark matter round us to have a density of 0.45 GeV in each cubic centimetre.&#8288;<a class="src" href="https://arxiv.org/abs/1910.08638" aria-label="Source: ADMX Collaboration 2020, extended search for the invisible axion"></a> Worked out here, that is about 11 particles a litre if each has a mass of 40 GeV/c², or about 150 million million in every cubic centimetre if each is an axion of 3 millionths of an electronvolt.
 
+<figure class="photo">
+  <img src="/img/learn/charts/dark-matter-two-searches.svg" alt="Two panels. Above, XENONnT rules out target sizes larger than 2.58 times ten to the minus 47 square centimetres at 28 GeV, and LZ larger than 2.2 times ten to the minus 48 at 40 GeV. Below, on a line of masses from 0 to 10 millionths of an electronvolt, ADMX searched only a narrow strip from 2.81 to 3.31." width="800" height="830" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>What the searches have ruled out.</b> Above, one published point from each experiment, at one particle mass each. Each result is really a curve across many masses, which is not drawn here, and the width of the shading means nothing. Below, the window ADMX reported in 2020. <span class="cap-credit">Drawn by Heliocodex from the published values.</span></figcaption>
+</figure>
+
 **Where that leaves dark matter.** Every piece of evidence for dark matter is still its gravity. No particle has been detected in a laboratory. The searches have not shown that there is no particle. They have shown that the simplest heavy candidates interact more feebly than was once hoped, and they have opened a first narrow window on the light ones.
 
 **Dark energy: the equation of state.** How anything affects the expansion depends on one number, the ratio of its pressure $p$ to its energy density:
@@ -86,8 +74,6 @@ $$
 $$
 
 Matter has $w = 0$, thins as $a^{-3}$, and slows the expansion. Anything with $w$ below $-\tfrac{1}{3}$ makes the bracket negative and speeds it up. A cosmological constant, energy belonging to space itself, has $w = -1$ exactly, so its density never changes.
-
-Two dates follow if dark energy is a constant, both worked out here with Planck's figures. Matter thins and dark energy does not, so the two were equal when the universe was smaller by a factor of 1.30, about 3.5 billion years ago. The expansion began to speed up earlier, when matter had fallen to twice the density of dark energy: a factor of 1.63, about 6.1 billion years ago.
 
 **Is it a constant?** The DESI survey measures how the distances to galaxies have grown, using a pattern in the way galaxies cluster as a standard ruler.
 
