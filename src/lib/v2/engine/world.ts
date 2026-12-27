@@ -2282,7 +2282,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     neighbourhood: { centre: () => sunPos, dist: ly(30), dir: galNorth },
     'night-sky': { centre: () => sunPos, dist: ly(1500), dir: galNorth },
     // (on a computer the first-visit tips lie low in the middle: the galaxy stands further off and a little high, clear of them)
-    'milky-way': { centre: () => (innerWidth < 900 ? scale(GAL_CENTRE, PC) : sub(scale(GAL_CENTRE, PC), scale(add(scale(GAL_Z, Math.cos(0.7)), scale(GAL_X, Math.sin(0.7))), ly(24_000)))), dist: ly(innerWidth < 900 ? 150_000 : 205_000), dir: () => norm(add(scale(GAL_Z, Math.sin(0.7)), scale(GAL_X, -Math.cos(0.7)))) },
+    'milky-way': { centre: () => (innerWidth < 900 ? scale(GAL_CENTRE, PC) : sub(scale(GAL_CENTRE, PC), scale(add(scale(GAL_Z, Math.cos(0.7)), scale(GAL_X, Math.sin(0.7))), ly(24_000)))), dist: ly(innerWidth < 900 ? 150_000 : 205_000), dir: () => norm(add(scale(GAL_Z, Math.sin(0.7)), scale(GAL_X, -Math.cos(0.7)))), back: true },
     'local-group': {
       centre: () => scale(deep.lgCentre() ?? GAL_CENTRE, PC),
       dist: ly(3.5e6),

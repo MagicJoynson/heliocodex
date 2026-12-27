@@ -1496,7 +1496,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     invQ.copy(view.quaternion).invert();
     const rel = (p: V3): V3 => [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
     // the Sun, once it is a star
-    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(6e4, 1.6e5, dS)), view, dS > 2000 ? 'sun-far' : 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
+    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(6e4, 1.6e5, dS)), view, dS > 2000 ? 'sun-far' : 'sun', 'sun', false, dS > 150 && dS <= 2000 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     glare = [];
     // (the file is in order of brightness from here, so its first few hundred hold all that could drown a name)
     if (starF && view.extra?.length) for (let i = 0; i < Math.min(600, starF.length / 5) * 5; i += 5) {
