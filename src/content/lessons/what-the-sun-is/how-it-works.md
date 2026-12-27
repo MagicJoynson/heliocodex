@@ -1,11 +1,10 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
-  - { label: "Lande, Raymond Davis Jr., Biographical Memoir (National Academy of Sciences): the Homestake chlorine detector", url: "https://www.nasonline.org/wp-content/uploads/2024/06/davis-raymond.pdf" }
   - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0204008" }
   - { label: "Christensen-Dalsgaard, Helioseismology (Reviews of Modern Physics, 2002)", url: "https://arxiv.org/abs/astro-ph/0207403" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }

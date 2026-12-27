@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, moons of the Solar System", url: "https://science.nasa.gov/solar-system/moons/" }
   - { label: "NASA/JPL, planetary satellite orbits", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
@@ -7,8 +7,7 @@ sources:
   - { label: "NASA, moons of Mars", url: "https://science.nasa.gov/mars/moons/" }
   - { label: "NASA, how the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
-  - { label: "Nature, Saturn has 128 new moons (11 March 2025 announcement)", url: "https://www.nature.com/articles/d41586-025-00783-z" }
-  - { label: "Agnor and Hamilton, Neptune's capture of its moon Triton in a binary-planet gravitational encounter (Nature, 2006)", url: "https://doi.org/10.1038/nature04792" }
+  - { label: "Agnor and Hamilton, Neptune's capture of its moon Triton in a binary-planet gravitational encounter (Nature, 2006), the authors' copy", url: "https://www.astro.umd.edu/~dphamil/research/reprints/AgHam06.pdf" }
   - { label: "NASA NSSDC Jovian and Saturnian satellite fact sheets (radii, masses, densities)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "Lineweaver and Norman, The Potato Radius: a lower minimum size for dwarf planets (about 200 km for icy moons; arXiv 1004.1091)", url: "https://arxiv.org/abs/1004.1091" }
   - { label: "USGS, Geologic map of the Hathor region of Ganymede: about half water ice and half rocky material", url: "https://astrogeology.usgs.gov/search/map/ganymede_geologic_map_of_the_hathor_region" }
@@ -79,7 +78,7 @@ The shares are sums from NASA's widths. A moon and its planet really circle a ba
 
 **Moons that keep rings tidy.** Small moons orbiting beside a ring herd its particles with their gravity and keep its edge sharp. Saturn's narrow outer ring is held between two of these, Prometheus and Pandora. Astronomers call them shepherd moons.
 
-**Catching a moon is hard.** A passing body arrives too fast to stay. A planet's gravity speeds it up as it comes in and it leaves with all the speed it came with. To be caught it has to lose some: by ploughing through gas that surrounded the young planet, by striking something, or by arriving as a pair and leaving its partner behind. The last is the favoured story for Triton.&#8288;<a class="src" href="https://arxiv.org/abs/1105.1179" aria-label="Source: Nogueira and others, Reassessing the origin of Triton (2011)"></a>
+**Catching a moon is hard.** A passing body arrives too fast to stay. A planet's gravity speeds it up as it comes in and it leaves with all the speed it came with. To be caught it has to lose some: by ploughing through gas that surrounded the young planet, by striking something, or by arriving as a pair and leaving its partner behind. The last is the favoured story for Triton.&#8288;<a class="src" href="https://arxiv.org/abs/1105.1179" aria-label="Source: Nogueira and others, Reassessing the origin of Triton (2011)"></a><a class="src" href="https://www.astro.umd.edu/~dphamil/research/reprints/AgHam06.pdf" aria-label="Source: Agnor and Hamilton 2006, the capture of Triton"></a>
 
 **What a big moon does.** The Moon raises the Earth's tides, and it is slowly lengthening the day. Computer models suggest it also steadies the Earth's tilt. Without it the lean of the axis could wander widely over millions of years, and the seasons with it. Mars, with two tiny moons, has had no such help.
 

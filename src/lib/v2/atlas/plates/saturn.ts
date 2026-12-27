@@ -12,7 +12,7 @@ const JPL = [
 export const saturn: PlateSpec = {
   parent: 'saturn',
   title: 'The moons of Saturn',
-  lead: `Saturn has ${moonCount('saturn')} known moons in JPL's list as of ${MOONS_AS_OF_TEXT}, more than every other planet put together. Twenty-four keep close, among and beyond the rings. The other ${moonCount('saturn') - 24} are small captured bodies far out, and most of them go round backwards.`,
+  lead: `Saturn has ${moonCount('saturn')} known moons in JPL's list as of ${MOONS_AS_OF_TEXT}, more than every other planet put together. Twenty-five keep close, among and beyond the rings. The other ${moonCount('saturn') - 25} are small captured bodies far out, and most of them go round backwards.`,
   equatorKm: 60268,
   rings: [
     { name: 'D ring', innerKm: 66900, outerKm: 74510, faint: true },
@@ -35,7 +35,7 @@ export const saturn: PlateSpec = {
   figures: [
     {
       id: 'large', numeral: 'I', title: 'Out to Iapetus',
-      caption: 'Saturn, its rings, and the orbits of the 24 close moons. The widest faint band is the E ring, made of ice sprayed out by Enceladus. The small square is the area of the second drawing.',
+      caption: 'Saturn, its rings, and the orbits of 24 of the close moons. One more has no published orbit to draw. The widest faint band is the E ring, made of ice sprayed out by Enceladus. The small square is the area of the second drawing.',
       families: ['ring-moons', 'mid', 'large'], spanKm: 3_750_000, marks: 'mid',
       names: { titan: 30, hyperion: 300, iapetus: 335 },
     },
