@@ -7,12 +7,15 @@ const JPL = [
   { label: 'NASA/JPL, planetary satellite discovery circumstances', url: 'https://ssd.jpl.nasa.gov/sats/discovery.html' },
 ];
 
+/** The regular moons, close in; every other moon in JPL's list is a captured one, far out. */
+const FAR = moonCount('saturn') - 25;
+
 // The outer moons fall into three loose groups, named after the mythologies their members are
 // named from. The limits below are ours, chosen to split JPL's list cleanly.
 export const saturn: PlateSpec = {
   parent: 'saturn',
   title: 'The moons of Saturn',
-  lead: `Saturn has ${moonCount('saturn')} known moons in JPL’s list as of ${MOONS_AS_OF_TEXT}, more than every other planet put together. Twenty-five keep close, among and beyond the rings. The other ${moonCount('saturn') - 25} are small captured bodies far out, and most of them go round backwards.`,
+  lead: `Saturn has ${moonCount('saturn')} known moons in JPL’s list as of ${MOONS_AS_OF_TEXT}, more than every other planet put together. Twenty-five keep close, among and beyond the rings. The other ${FAR} are small captured bodies far out, and most of them go round backwards.`,
   uncounted: 'One more, S/2009 S 1, is in the count of Saturn’s moons but not on a drawing. It was seen in a single Cassini picture, about 117,000 km out, and JPL has published no path for it. S/2009 S 2 goes round at almost the same distance, but it was found in four other pictures, and both JPL and the Minor Planet Center list the two as separate moons.',
   equatorKm: 60268,
   rings: [
@@ -59,7 +62,7 @@ export const saturn: PlateSpec = {
       id: 'outer', title: 'The outer moons',
       families: ['inuit', 'gallic', 's-2004-s-24', 'norse'], spanKm: 39_500_000, marks: 'large', view: 'ecliptic',
       names: { phoebe: 330, kiviuq: 30, siarnaq: 120, albiorix: 200, ymir: 250 },
-      say: 'Small captured bodies, 268 of them, seen from above the plane of the planets. A steeply tilted path looks narrower from above than it is. The first drawing fits in the small square.',
+      say: `Small captured bodies, ${FAR} of them, seen from above the plane of the planets. A steeply tilted path looks narrower from above than it is. The first drawing fits in the small square.`,
       lists: ['norse', 'inuit', 'gallic', 's-2004-s-24'], fold: true, phone: { names: { phoebe: 330, siarnaq: 120, ymir: 240 } },
     },
   ],

@@ -41,7 +41,7 @@ export const jupiter: PlateSpec = {
       view: 'ecliptic',
       families: ['themisto', 'himalia', 'carpo', 'valetudo', 'ananke', 'carme', 'pasiphae'], spanKm: 35_500_000, marks: 'great',
       names: { themisto: 195, himalia: 330, carpo: 95, valetudo: 290, ananke: 215, carme: 120, pasiphae: 160 },
-      say: 'Small captured bodies, 107 of them, seen from above the plane of the planets. A steeply tilted path looks narrower from above than it is. The first drawing fits in the small square.',
+      say: `Small captured bodies, ${moonCount('jupiter') - 8} of them, seen from above the plane of the planets. A steeply tilted path looks narrower from above than it is. The first drawing fits in the small square.`,
       lists: ['himalia', 'ananke', 'carme', 'pasiphae', 'carpo', 'themisto', 'valetudo'], fold: true, phone: { names: { himalia: 330, carme: 120, pasiphae: 200 } },
     },
   ],
