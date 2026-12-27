@@ -1432,6 +1432,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     voyager: { craft: 'craft:voyager-2', planet: 'neptune', date: voyager2.date, rate: voyager2.rate, seconds: voyager2.SECONDS, stills: voyager2.STILLS },
   };
   const onPass = () => RIDES[pass!.kind];
+  /** a ride can be started from anywhere: the craft becomes the place you are at, or it would be neither drawn nor named */
+  const board = (id: string) => {
+    if (focusKey === id) return;
+    focusId = focusKey = id; focusName = craft.name(id)!; focusHold = 0; forceCtx = true;
+    o.onFocus?.(focusKey, focusName);
+  };
   const passSecond = () => (reduced || reducedMotion ? onPass().stills[pass!.still] : Math.min(onPass().seconds, pass!.s));
   const usualLens = () => THREE.MathUtils.clamp(55 / Math.min(1, camera.aspect * 1.3), 55, 78);
   const holdPass = () => {
@@ -2558,7 +2564,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     get diving() { return !!dive || !!pass; },
     /** the ride past Jupiter, while it lasts */
     get pass() { return pass ? { short: pass.kind === 'voyager' ? voyager2.moment(passSecond()).short : 'cloud detail simulated', kind: pass.kind, of: onPass().stills.length, paused: pass.paused, over: !(reduced || reducedMotion) && pass.s >= onPass().seconds, still: reduced || reducedMotion ? pass.still : -1, rate: onPass().rate(passSecond()), opening: reduced || reducedMotion ? pass.still === 0 : pass.s < 4 } : null; },
-    ridePass(kind: 'juno' | 'voyager' = 'juno') { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; pass = { kind, s: 0, paused: false, still: 0, yaw: 0, pitch: 0, zoom: 1 }; o.onDive?.(true); },
+    ridePass(kind: 'juno' | 'voyager' = 'juno') { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; pass = { kind, s: 0, paused: false, still: 0, yaw: 0, pitch: 0, zoom: 1 }; board(RIDES[kind].craft); o.onDive?.(true); },
     pausePass() {
       if (!pass) return;
       if (reduced || reducedMotion) pass.still = (pass.still + 1) % onPass().stills.length;
@@ -2568,7 +2574,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     stopPass() { endPass(true); },
     get diveOver() { return !!dive && diveSecond() >= DIVE_SECONDS; },
     // (the reader's own date is kept, to be given back on the next trip, as it is without the dive)
-    watchDive() { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; dive = { t: 0, step: 0 }; o.onDive?.(true); },
+    watchDive() { endOpening(); leaveView(); clockWas ??= Math.abs(system.timeMs - Date.now()) < 60_000 ? 'live' : system.timeMs; glide = null; dive = { t: 0, step: 0 }; board('craft:cassini'); o.onDive?.(true); },
     stopDive() { endDive(true); },
 
     enter(secs = 7, to?: string): boolean {

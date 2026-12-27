@@ -858,8 +858,8 @@ import { groups } from '../lib/nav';
               group.hidden = !body.classList.contains('arrived') || (!free && r.mode !== 'orbit' && !r.head);
               if (pill.hidden === free) { pill.hidden = !free; if (!free) shutGear(); }
               const b = $('mode-btn'), name = free && world ? midLine(world.circleName) : '';
-              const label = r.head === 'back' ? 'Face Jupiter' : !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
-              if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', r.head === 'back' ? 'Face Jupiter again' : r.head ? 'Look around: turn all the way round' : !free ? 'Look around: fly free from here' : `Circle ${name}`); }
+              const label = r.head === 'back' ? `Face ${r.of}` : !free ? 'Look around' : narrow.matches || !name ? 'Circle' : `Circle ${name}`;
+              if (b.textContent !== label) { b.textContent = label; b.setAttribute('aria-label', r.head === 'back' ? `Face ${r.of} again` : r.head ? 'Look around: turn all the way round' : !free ? 'Look around: fly free from here' : `Circle ${name}`); }
             }
             $('gear-name').textContent = gearName(r.gear);
             $('gear-name-big').textContent = r.gear > 0 && r.gear < 8 ? gearName(r.gear) : '';
