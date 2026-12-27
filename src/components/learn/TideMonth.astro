@@ -1,0 +1,81 @@
+---
+// The first thing on "Tides": the sea against a harbour wall, to scale, with the Moon crossing the sky, and how long
+// after the Moon's highest point high water comes. Data: NOAA tide gauge 8410140 (public domain), built by
+// scripts/data/build-tides.py. The wall and people are drawn. The words and the first view stand without the script.
+import CSS from './first-thing.css?inline';
+import T from '../../data/tides-eastport.json';
+import { tideList, scene, down, moonAt, span } from '../../lib/learn/tide-view';
+const list = tideList(T);
+const at = Math.max(0, list.findIndex((u) => u.h > 8 * 24 + 6)); // a big tide, early in the month
+const tide = list[at];
+const view = scene(T, tide, tide.moon.h);
+const path = Array.from({ length: 30 }, (_, i) => moonAt(T, tide.moon.h - 1 + ((tide.h + 2 - tide.moon.h + 1) * i) / 29)).map((m, i, all) => (m.alt > 0 ? `${i && all[i - 1].alt > 0 ? 'L' : 'M'}${m.x} ${m.y}` : '')).join('');
+const HOURS = 720;
+const month = Array.from({ length: HOURS + 1 }, (_, h) => `${h ? 'L' : 'M'}${h} ${700 - T.cm[(h - T.first) * 10]}`).join('');
+const person = 'M10 2a5 5 0 1 1 0 10a5 5 0 1 1 0-10ZM4 15h12l3 22h-4l-1-12v45h-3.5v-23h-1v23H6V25L5 37H1Z';
+// the same stars every build, seen only when the Sun is well down
+let seed = 11;
+const rnd = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+const stars = Array.from({ length: 70 }, () => `M${(rnd() * 100).toFixed(1)} ${(1 + rnd() * 27).toFixed(1)}h0`).join('');
+---
+<section class="first-thing" data-tides aria-labelledby="ft-tides">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-tides">Wait for high water</h2>
+  <p>The sea at Eastport, Maine, one day in September 2025. Move the time on from the Moon’s highest, and see when high water comes.</p>
+  <figure class="ft-map ft-full">
+    <svg class="ft-harbour" role="img" aria-label="A drawing of a stone quay with a person standing on it and a small boat moored beside it. The sea and the boat rise many metres up the wall, under a sky that changes with the time of day.">
+      <defs>
+        <linearGradient id="ft-sky" x1="0" y1="0" x2="0" y2="1"><stop data-skytop offset="0" stop-color={view.sky.top} /><stop data-skylow offset=".4" stop-color={view.sky.low} /></linearGradient>
+        <linearGradient id="ft-deep" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3f7d9d" stop-opacity=".9" /><stop offset=".12" stop-color="#1f5273" stop-opacity=".92" /><stop offset="1" stop-color="#0b2233" stop-opacity=".96" /></linearGradient>
+        <linearGradient id="ft-weedfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f4a24" stop-opacity="0" /><stop offset=".25" stop-color="#2f4a24" stop-opacity=".65" /><stop offset=".7" stop-color="#2f4a24" stop-opacity=".55" /><stop offset="1" stop-color="#2f4a24" stop-opacity="0" /></linearGradient>
+        <pattern id="ft-stone" width="92" height="38" patternUnits="userSpaceOnUse">
+          <rect width="92" height="38" fill="#6d665a" /><path class="ft-block" d="M2 2h54v15H2zM60 21h30v15H60z" /><path class="ft-joint" d="M0 .5h92M0 19.5h92M58 0v19M24 19v19M70 19v19" />
+        </pattern>
+      </defs>
+      <rect width="100%" height="96.5%" fill="url(#ft-sky)" />
+      <svg width="100%" height="30%" viewBox="0 0 100 30" preserveAspectRatio="none"><path class="ft-starfield" data-stars d={stars} opacity={view.sky.stars} /><path class="ft-track" data-track d={path} /></svg>
+      <g data-moon display={view.moon.alt > 0 ? 'inline' : 'none'}><circle class="ft-moondisc" data-disc cx={`${view.moon.x}%`} cy={`${view.moon.y}%`} r="11" /></g>
+      <text class="ft-compass" x="12.5%" y="33%">East</text><text class="ft-compass" x="47%" y="33%">South</text><text class="ft-compass" x="87.5%" y="33%">West</text>
+      <rect x="60%" y={`${down(7.5)}%`} width="40%" height={`${96.5 - down(7.5)}%`} fill="url(#ft-stone)" />
+      <rect class="ft-wet" x="60%" y={`${down(5.87)}%`} width="40%" height={`${96.5 - down(5.87)}%`} />
+      <rect class="ft-weed" x="60%" y={`${down(4.6)}%`} width="40%" height={`${down(1) - down(4.6)}%`} />
+      <rect class="ft-cope" x="59%" y={`${down(7.5) - 1.4}%`} width="41%" height="1.6%" />
+      {[0, 2, 4, 6].map((m) => (<><line class="ft-course" x1="60%" x2="63%" y1={`${down(m)}%`} y2={`${down(m)}%`} /><text class="ft-metre" x="64%" y={`${down(m) + 0.9}%`}>{m} m</text></>))}
+      <svg class="ft-person" data-person style={`stroke-opacity:${view.sky.stars}`} x="70%" y={`${down(7.75 + 1.75)}%`} width="10%" height={`${1.75 * 7}%`} viewBox="0 0 20 70" preserveAspectRatio="xMidYMax meet"><path d={person} /></svg>
+      <line class="ft-rope" data-rope x1="54%" y1={`${view.water - 4.6}%`} x2="60.5%" y2={`${down(7.5) - 1}%`} />
+      <svg class="ft-boat" data-boat x="2%" y={`${view.water - 22.1}%`} width="52%" height="17.5%" viewBox="0 -28 116 50" preserveAspectRatio="xMaxYMax meet">
+        <path class="ft-hull" d="M4 27Q60 33 116 22Q108 45 88 48H30Q12 44 4 27Z" /><path class="ft-gunwale" d="M4 27Q60 33 116 22" /><path class="ft-cabin" d="M34 29V15h26l5 15Z" /><path class="ft-glass" d="M38 18h9v7h-9ZM50 18h8l2 7H50Z" /><path class="ft-mast" d="M72 29V2M72 6L106 22" />
+      </svg>
+      <rect class="ft-water" data-water x="0" y={`${view.water}%`} width="60%" height={`${96.5 - view.water}%`} fill="url(#ft-deep)" />
+      <line class="ft-surface" data-surface x1="0" x2="60%" y1={`${view.water}%`} y2={`${view.water}%`} />
+      <svg data-glint x="0" y={`${view.water}%`} width="60%" height="24"><path class="ft-glint" d="M14 6h34M70 13h18M118 5h26M160 11h40M236 7h22M290 14h30M350 6h26M400 12h18" /></svg>
+      <rect class="ft-bed" x="0" y="96.5%" width="100%" height="3.5%" />
+      <line class="ft-nought" x1="0" x2="60%" y1={`${down(0)}%`} y2={`${down(0)}%`} />
+      <line class="ft-peak" data-peak x1="0" x2="60%" y1={`${down(tide.cm / 100)}%`} y2={`${down(tide.cm / 100)}%`} />
+      <text class="ft-peakname" data-peakname opacity={view.label(tide.cm)} x="1.5%" y={`${down(tide.cm / 100) - 1}%`}>this high water</text>
+    </svg>
+    <div class="ft-controls ft-full" hidden>
+      <button type="button" data-play>Play the wait</button>
+      <label class="ft-vh" for="ft-time">Time</label>
+      <input id="ft-time" type="range" min={(tide.moon.h - 1).toFixed(2)} max={(tide.h + 2).toFixed(2)} step="any" value={tide.moon.h} />
+    </div>
+    <p class="ft-strip-name">0 m, the dotted line, is this gauge’s usual low tide. The sea sometimes falls a little below it.</p>
+    <p class="ft-say"><b data-time>{view.time}</b>. <span data-say>{view.say}</span></p>
+    <div class="ft-controls ft-full" hidden>
+      <button type="button" data-step="-1">Earlier tide</button>
+      <button type="button" data-step="1">Later tide</button>
+    </div>
+    <p class="ft-strip-name">All of September. The line is the tide above.</p>
+    <div class="ft-month">
+      <span class="ft-cursor" data-cursor style={`left:${(tide.h / HOURS) * 100}%`} aria-hidden="true"></span>
+      <svg viewBox={`0 0 ${HOURS} 760`} preserveAspectRatio="none" role="img" aria-label="Every hour of September. The daily rise and fall is biggest after the full Moon and the new Moon, and smallest after each half Moon.">
+        <path class="ft-sea" d={month} />
+      </svg>
+    </div>
+    <p class="ft-phases" aria-hidden="true">{T.phases.map((p) => <span style={`left:${(p.h / HOURS) * 100}%`}>{p.name.includes('quarter') ? 'Half' : p.name.replace(' Moon', '')}</span>)}</p>
+    <figcaption><b data-k="diagram">A drawing, with the water levels measured.</b> The wall and people are drawn to the same scale as the water; they are not the real quay. 0 m is the level this gauge measures from, the average of each day’s lower low water, so some tides fall a little below it. The wet, weedy wall reaches the average of each day’s higher high water, 5.9 m. Times are Maine clock time in summer, four hours behind GMT. <span class="cap-credit">Sea level every six minutes: NOAA tide gauge 8410140, public domain. The Moon’s place: worked out by Heliocodex.</span></figcaption>
+  </figure>
+  <p class="ft-big">High water does not come when the Moon is at its highest. At Eastport it comes about eleven hours later.</p>
+  <p class="ft-note">The same wait follows the Moon’s lowest point, under your feet. Its length depends on the shape of the sea floor and coast: at New York it is about eight hours. The two bulges in the lesson below show the Moon’s pull; real seas answer it late.</p>
+  <p class="ft-note">In the month’s line, the swing is bigger after the full Moon than after the new Moon. That September the Moon was at its nearest, about 365,000 km, on the 10th, and at its furthest, about 405,000 km, on the 26th.</p>
+</section>

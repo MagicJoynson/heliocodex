@@ -60,7 +60,7 @@
 .first-thing .ft-cursor { width: 1.5px; background: var(--accent); pointer-events: none; }
 .first-thing .ft-days { display: flex; justify-content: space-between; margin: .25rem 0 0 2.9rem; font-size: .875rem; color: var(--ink-soft); }
 .first-thing .ft-days span { white-space: nowrap; }
-@media (max-width: 19.9em) { .first-thing .ft-days span:nth-child(2) { display: none; } }
+@media (max-width: 19.9em) { .first-thing h2 { font-size: 1.25rem; } .first-thing .ft-days span:nth-child(2) { display: none; } }
 .first-thing .ft-look { overflow-x: auto; background: #000; cursor: grab; scrollbar-width: thin; }
 .first-thing .ft-look svg { display: block; height: clamp(300px, 52vh, 440px); width: auto; max-width: none; aspect-ratio: 7200 / 520; }
 .ft-sunname { font: 400 17px var(--r-serif); fill: #fff; }
@@ -87,4 +87,74 @@
   .first-thing .ft-scale { color: #fff !important; }
   .first-thing .ft-wide text { fill: #000; }
   .first-thing .ft-orbit, .first-thing .ft-ghost { stroke: #555; }
+  /* the wave is dark on white; the strips are backgrounds, which paper leaves blank, so the whole picture speaks for them */
+  .first-thing[data-gw-sound] svg { filter: none; background: #fff !important; }
+  .first-thing[data-gw-sound] svg > path { stroke: #9a5200; }
+  .first-thing[data-gw-sound] [data-hanford] { stroke: #1f5f99; }
+  .first-thing[data-lines] :is(.ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
 }
+
+/* the tides */
+.first-thing .ft-harbour { display: block; width: 100%; height: clamp(340px, 54vh, 480px); background: #05080f; }
+.first-thing .ft-harbour text { font: 400 14px var(--r-serif); fill: #fff; stroke: #000; stroke-width: 3px; paint-order: stroke; }
+.first-thing .ft-harbour .ft-compass { text-anchor: middle; }
+.first-thing .ft-track { fill: none; stroke: #c9c5b4; stroke-opacity: .5; stroke-dasharray: 2 4; vector-effect: non-scaling-stroke; }
+.first-thing .ft-starfield { stroke: #fff; stroke-width: 1.6; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.first-thing .ft-moondisc { fill: #f1eee2; }
+.first-thing .ft-block { fill: #777063; }
+.first-thing .ft-joint { stroke: #3b362e; stroke-width: 1.2; fill: none; }
+.first-thing .ft-cope { fill: #8a8374; }
+.first-thing .ft-wet { fill: #0d1210; opacity: .5; }
+.first-thing .ft-weed { fill: url(#ft-weedfade); }
+.first-thing .ft-course { stroke: #fff; }
+.first-thing .ft-person { fill: #15130f; stroke: #a9bbdb; stroke-width: .9; overflow: visible; }
+.first-thing .ft-boat { overflow: visible; }
+.first-thing .ft-hull { fill: #8c3b2b; }
+.first-thing .ft-gunwale { fill: none; stroke: #ebe6db; stroke-width: 2.5; }
+.first-thing .ft-cabin { fill: #d9d4c6; }
+.first-thing .ft-glass { fill: #1b2b38; }
+.first-thing .ft-mast, .first-thing .ft-rope { stroke: #cfc9b8; stroke-width: 1.5; fill: none; }
+.first-thing .ft-surface { stroke: #bcdcff; stroke-width: 1.5; }
+.first-thing .ft-glint { stroke: #cfe6ff; stroke-width: 1; stroke-opacity: .35; fill: none; }
+.first-thing .ft-bed { fill: #2e2a22; }
+.first-thing .ft-nought { stroke: #fff; stroke-opacity: .45; stroke-dasharray: 2 5; }
+.first-thing .ft-peak { stroke: var(--accent); stroke-dasharray: 6 5; }
+.first-thing .ft-month { position: relative; }
+.first-thing .ft-month svg { display: block; width: 100%; height: 64px; }
+.first-thing .ft-month path { fill: none; vector-effect: non-scaling-stroke; }
+.first-thing .ft-sea { stroke: #9cc4ff; stroke-width: 1; }
+.first-thing .ft-month .ft-cursor { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--accent); }
+.first-thing .ft-phases { position: relative; height: 1.9em; margin: .1rem 0 .4rem; font-size: .875rem; color: var(--ink-soft); }
+.first-thing .ft-phases span { position: absolute; white-space: nowrap; transform: translateX(-50%); }
+.first-thing .ft-phases span:last-child { transform: translateX(-90%); }
+
+/* the Sun's lines: a strip is one fiftieth of the picture, cut out by moving it */
+.first-thing .ft-strip-name { margin: .5rem 0 .2rem; font-size: .875rem; color: var(--ink-soft); }
+.first-thing .ft-strip { position: relative; height: 56px; overflow: hidden; background: #000; }
+/* one of the fifty strips, made taller to be seen: a strip's height means nothing, only the places of its lines */
+.first-thing .ft-sunrow { background: #000 url(/img/learn/solar-spectrum-kitt-peak.jpg) 50% calc(var(--row) * -56px) / 102.61% 2804px no-repeat; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+.first-thing .ft-lamp i { position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px; background: currentColor; box-shadow: 0 0 8px 2px currentColor; }
+.first-thing button[aria-pressed=true] { background: var(--accent); color: #07080d; }
+.first-thing.ft-found .ft-say { color: var(--accent); }
+.first-thing .ft-whole { position: relative; cursor: pointer; margin-top: .8rem; }
+.first-thing .ft-whole img { display: block; width: 100%; height: auto; margin: 0; }
+.first-thing .ft-whole span { position: absolute; left: 0; right: 0; top: calc(var(--row) * 1.997%); height: 1.997%; outline: 2px solid #fff; box-shadow: 0 0 0 3px #000; }
+@media (forced-colors: active) {
+  .first-thing :is(.ft-lamp, .ft-sunrow, .ft-whole span) { forced-color-adjust: none; }
+  .first-thing button[aria-pressed=true] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}
+.first-thing .ft-seconds span:last-child { text-align: right; }
+/* very large letters on a small phone: the names under a line keep apart */
+@media (max-width: 15em) { .first-thing .ft-phases span:nth-child(even), .first-thing .ft-seconds span:nth-child(2) { display: none; } }
+.first-thing .ft-strip + .ft-controls { margin-top: .6rem; }
+.first-thing .ft-harbour + .ft-controls input { flex-basis: 7rem; }
+.first-thing figcaption, .first-thing .cap-credit { overflow-wrap: anywhere; }
+/* on the smallest phones the map takes the card's side space, or its names are cut off */
+@media (max-width: 22em) { .first-thing figure.ft-near { margin-inline: -20px; } }
+.first-thing .ft-near svg.chart { display: block; width: 100%; height: auto; max-height: min(78vh, 640px); font-family: var(--r-serif); }
+.first-thing .ft-near .ft-one { opacity: 0; visibility: hidden; }
+.first-thing[data-eyes-only] .ft-near .ft-one { opacity: 1; visibility: visible; }
+.first-thing .ft-near svg * { transition: opacity .6s; }
+/* eyes only: the red dwarfs, the grey neighbours and their names go out */
+.first-thing[data-eyes-only] .ft-near svg :is(circle[fill="#e8825f"], circle[fill="#8b877c"], text[fill="#8b877c"], text:has([href$="rigil-kentaurus"]):not(.ft-one), text:has([href$="toliman"]), text:has([href$="barnard-s-star"], [href$="ross-154"], [href$="lalande-21185"], [href$="wolf-359"], [href$="proxima-centauri"])) { opacity: 0; visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .first-thing .ft-near svg * { transition: none; } }
