@@ -238,6 +238,8 @@ const kuiperMarks = [{ t: 'Plutinos', au: res(NEP, 2, 3), hi: 0 }, { t: 'Twotino
     .z-head { grid-template-columns: minmax(0, 1fr); }
   }
   @media (max-width: 47.5em) {
+    /* a planet's picture is not asked for until the reader is near it, so that the first picture has the line to itself */
+    .z-pic { display: block; content-visibility: auto; contain-intrinsic-size: auto 250px; }
     .z-row { grid-template-columns: minmax(0, 1fr) !important; gap: 2.4rem; }
     .z-row > * > .z-say.z-say { display: block; padding-inline: var(--gutter); width: auto; }
     .z-cap span { display: none; } /* what the picture shows is told on the planet's own page */
