@@ -1086,31 +1086,36 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     orion.position.set(r[0] * k, r[1] * k, r[2] * k); orion.scale.set(orionW * k, orionW * k, 1); orion.quaternion.copy(camera.quaternion);
   };
   // ---- the Ring and Crab nebulae: a Hubble photograph each, laid flat facing the Sun at the measured distance and at
-  // the size it covers there (2.10 and 6.77 arcminutes of sky across our square). `tip`: degrees the picture's up is
+  // the size it covers there (2.10 and 6.41 arcminutes of sky across our square). `tip`: degrees the picture's up is
   // turned from north towards west
-  const NEBULAE = ([['ring-nebula', 'nebula-ring', 283.396, 33.029, 2000, 2.1, 11.7], ['crab-nebula', 'nebula-crab', 83.6355, 22.0152, 6500, 6.77, 0]] as const).map(([id, file, ra, dec, lys, arcmin, tip]) => {
+  const NEBULAE = ([['ring-nebula', 'nebula-ring', 283.396, 33.029, 2000, 2.1, 11.7, 1.15, 0.78], ['crab-nebula', 'nebula-crab', 83.6355, 22.0152, 6500, 6.41, 0, 1.55, 0.95]] as const).map(([id, file, ra, dec, lys, arcmin, tip, high, across]) => {
     const dir = norm(radecToEngine(ra, dec)), north = norm(sub(radecToEngine(ra, dec + 0.01), radecToEngine(ra, dec - 0.01))), west = norm(sub(radecToEngine(ra - 0.01, dec), radecToEngine(ra + 0.01, dec)));
     const t = (tip * Math.PI) / 180, up = norm(add(scale(north, Math.cos(t)), scale(west, Math.sin(t))));
     const dist = lys * 9.4607e15, width = dist * 2 * Math.tan(THREE.MathUtils.degToRad(arcmin / 120));
     const turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
       new THREE.Vector3(...dir).cross(new THREE.Vector3(...up)), new THREE.Vector3(...up), new THREE.Vector3(...dir).negate()));
-    return { id, file, dir, up, turn, at: add(sunPos, scale(dir, dist)), width, mesh: null as THREE.Mesh | null, loading: false };
+    // where you rest: the whole of it clear of the words above and the tips below, or nearly the width of an upright screen
+    const shape = innerWidth / innerHeight, spread = 2 * Math.tan(THREE.MathUtils.degToRad(THREE.MathUtils.clamp(55 / Math.min(1, shape * 1.3), 55, 78) / 2)); // (as setLens opens up on an upright screen)
+    const stand = width * Math.max(high, across / (spread * 0.94 * shape));
+    return { id, file, dir, up, turn, dist, stand, spread, at: add(sunPos, scale(dir, dist)), width, mesh: null as THREE.Mesh | null, loading: false };
   });
+  const loadNebula = (n: (typeof NEBULAE)[number]) => {
+    if (n.loading) return;
+    n.loading = true;
+    new THREE.TextureLoader().load(`/textures/${n.file}.webp`, (t) => {
+      t.colorSpace = THREE.SRGBColorSpace;
+      const m = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+      m.colorNode = vec4(texture(t, uv()).rgb, 1);
+      n.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
+      n.mesh.frustumCulled = false; n.mesh.renderOrder = -2; local.add(n.mesh);
+    });
+  };
   const nebulaPhotos = (cam: V3) => {
     for (const n of NEBULAE) {
       const r = sub(n.at, cam), d = len(r);
-      const a = (1 - smooth(25 * n.width, 80 * n.width, d)) * smooth(0.12 * n.width, 0.4 * n.width, d) * smooth(0.5, 0.85, vdot(norm(r), n.dir));
+      const a = (1 - smooth(250 * n.width, 900 * n.width, d)) * smooth(0.12 * n.width, 0.4 * n.width, d) * smooth(0.5, 0.85, vdot(norm(r), n.dir));
       if (a <= 0.001) { if (n.mesh) n.mesh.visible = false; continue; }
-      if (!n.loading) {
-        n.loading = true;
-        new THREE.TextureLoader().load(`/textures/${n.file}.webp`, (t) => {
-          t.colorSpace = THREE.SRGBColorSpace;
-          const m = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
-          m.colorNode = vec4(texture(t, uv()).rgb, 1);
-          n.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
-          n.mesh.frustumCulled = false; n.mesh.renderOrder = -2; local.add(n.mesh);
-        });
-      }
+      loadNebula(n);
       if (!n.mesh) continue;
       n.mesh.visible = true; (n.mesh.material as THREE.MeshBasicNodeMaterial).opacity = a;
       const k = 1e7 / d; // drawn close and scaled to match, as the Orion Nebula is
@@ -1197,7 +1202,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const PLACE_NAMES: Record<string, string> = {
     'solar-system': 'the Solar System', 'oort-cloud': 'the Oort cloud', neighbourhood: 'the Sun’s neighbourhood',
     'night-sky': 'the stars of our night sky', 'milky-way': 'the Milky Way', 'local-group': 'the Local Group',
-    'cosmic-web': 'the cosmic web', cmb: 'the edge of what we can see', pleiades: 'the Pleiades', 'orion-nebula': 'the Orion Nebula',
+    'cosmic-web': 'the cosmic web', cmb: 'the edge of what we can see', pleiades: 'the Pleiades', 'orion-nebula': 'the Orion Nebula', 'ring-nebula': 'the Ring Nebula', 'crab-nebula': 'the Crab Nebula',
   };
   /** what is drawn from a model rather than measured, out where each place is */
   const PLACE_NOTES: Record<string, string> = {
@@ -1206,6 +1211,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     neighbourhood: 'Real stars at their measured distances. Stars whose distance is not known are left out',
     'night-sky': 'Real stars at their measured distances, seen from outside the sky. The Pleiades and the Orion Nebula are each placed by one measured distance, so depth within them is drawn. The blue dust is from a photograph, laid flat',
     'milky-way': 'The galaxy’s shape is reconstructed from measurements made from inside it, because no one has seen it from outside. It is a model, and its points of light, glowing clouds and dust lanes are drawn: none of them is a real one',
+    'ring-nebula': 'A photograph from our side, colours from filters, nothing drawn behind it: nobody has seen the other side. Picture: NASA, ESA, C. Robert O’Dell and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, CC BY 4.0, edges faded by us',
+    'crab-nebula': 'A photograph from our side, colours from filters, nothing drawn behind it: nobody has seen the other side. Picture: NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0, edges faded by us',
     'local-group': 'Andromeda, Triangulum and the Magellanic Clouds are photographs, tilted as measured. Their thickness and other sides are our drawing. Rings mark galaxies too faint to see',
     'cosmic-web': 'Real SDSS galaxies. Distances are approximate, worked out from redshift at 70 km/s per megaparsec. Blank sky was not surveyed. Galaxies in crowded places are drawn brighter, with a glow. Of the clusters named, only Coma stands out in this survey. The other names mark measured places, and the galaxies behind them are further off',
     cmb: 'The sphere is 46 billion light years in radius: the comoving distance to where the oldest light started, in today’s stretched-out space, though the universe is only 13.8 billion years old. That light was released about 380,000 years after the Big Bang. Nothing is really this far away, and its tiny differences are shown far stronger than they are',
@@ -2164,7 +2171,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // height above the ground itself where there is ground, as the readout shows
       const h = Math.max(0, id === nearId ? f.alt : d - r);
       const fromSun = len(cam);
-      const inside = fromSun > PC ? (['pleiades', 'orion-nebula'] as const).find((k) => len(sub(PLACES[k].centre(), cam)) < 1.6 * PLACES[k].dist) : undefined;
+      const inside = fromSun > PC ? (['pleiades', 'orion-nebula', 'ring-nebula', 'crab-nebula'] as const).find((k) => len(sub(PLACES[k].centre(), cam)) < 1.6 * PLACES[k].dist) : undefined;
       const far = inside ? { id: inside, band: 'interstellar' as const } : placeAt(fromSun, focusKey.startsWith('galaxy:') ? focusKey : id);
       // beside the star last flown to: within 0.05 pc (about 10,000 au) of it
       const sp = starAim >= 0 ? starOf(`star:${starAim}`) : null;
@@ -2185,7 +2192,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     if (now - readoutAt < 120 && f.mode !== 'cruise') return;
     // on a trip the place is the destination from start to finish: it does not change as you pass through others on the way. Its note waits until you are there
     const inSystem = systems.near(cam);
-    const farNow = inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, focusKey.startsWith('galaxy:') ? focusKey : 'sun') : placeAt(len(cam), focusKey.startsWith('galaxy:') ? focusKey : nearId);
+    // (a nebula is a place of its own, from the moment you set out for it until you have left it well behind)
+    const nebNow = NEBULAE.find((n) => (f.mode === 'cruise' ? focusKey === n.id : len(sub(n.at, cam)) < 4 * n.stand));
+    const farNow = nebNow ? { id: nebNow.id, band: 'interstellar' as const } : inSystem || isSystemId(focusKey) ? null : f.mode === 'cruise' && f.endFromSun !== undefined ? placeAt(f.endFromSun, focusKey.startsWith('galaxy:') ? focusKey : 'sun') : placeAt(len(cam), focusKey.startsWith('galaxy:') ? focusKey : nearId);
     const simulated = ((simNear.value > 0.1 && nearId === simOn) || (sunShown > 0.5 && nearId === 'sun')) && f.mode !== 'cruise';
     const illustrative = simulated || (onTerrain && !terrain.source.resolution && f.alt < terrain.radius * 0.5);
     const drawnNote = (simulated ? (nearId === 'sun' ? (reduced || reducedMotion ? SUN_NOTE_STILL : SUN_NOTE) : isGas(simOn) ? GAS_NOTE[simOn] : undefined) : undefined) ?? (illustrative ? 'Illustrative terrain. The hills, craters and small markings here are generated to make the view feel real; they are not the measured surface of Mars' : undefined);
@@ -2225,11 +2234,13 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         if (ga) return ownDistance(scale(ga.p, PC), sunPos, cam, 5 * ga.stand * PC);
         const st = focusKey.startsWith('star:') ? starOf(focusKey) : null;
         if (st) return ownDistance(st, sunPos, cam, 0.05 * PC);
-        const k = focusKey === 'pleiades' || focusKey === 'orion-nebula' ? focusKey : null;
+        const k = focusKey === 'pleiades' || focusKey === 'orion-nebula' || NEBULAE.some((n) => n.id === focusKey) ? focusKey : null;
         return k ? ownDistance(PLACES[k].centre(), sunPos, cam, 1.6 * PLACES[k].dist) : undefined;
       })(),
       // out at a scale place the reading is the distance from the Sun, not the height over the nearest world, which may be another star's planet
       ...(!inSystem && (f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow) ? { alt: len(cam) } : {}),
+      // (at a nebula the reading is the nebula's own distance, as its page gives it)
+      ...(nebNow && f.mode !== 'cruise' ? { alt: nebNow.dist } : {}),
       starDisc, starMottled, starBy,
       far: inSystem ? false : f.mode === 'cruise' ? !!placeAt(len(cam), nearId) : !!farNow,
       illustrative,
@@ -2328,7 +2339,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     // two famous places inside the Milky Way. Each is one measured distance (see the sources page); the stars are the catalogue's own
     pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(20), dir: () => scale(radecToEngine(56.75, 24.12), -1) },
-    ...Object.fromEntries(NEBULAE.map((n) => [n.id, { centre: () => n.at, dist: n.width * (n.id === 'ring-nebula' ? 0.8 : 1.15) * Math.max(1, 0.78 / (innerWidth / innerHeight)), dir: () => scale(n.dir, -1) }])),
+    ...Object.fromEntries(NEBULAE.map((n) => [n.id, { centre: () => n.at, dist: n.stand, dir: () => scale(n.dir, -1) }])),
     'orion-nebula': { centre: () => add(sunPos, scale(radecToEngine(83.82, -5.39), 388 * PC)), dist: ly(30), dir: () => norm(add(scale(radecToEngine(83.82, -5.39), -1), [0, 0.15, 0])) },
     // 500 million light years from the Sun, looking past it into the middle of the northern part of the survey. Looking straight at the Sun
     // from above the supergalactic plane, as this did, most of the picture was sky the survey never covered
@@ -2481,12 +2492,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const to: Focus = len(c) < 1 ? sunFocus : size ? { centre: () => c, radius: size.radius, hold: size.radius } : { centre: () => c, radius: 0, floor: near };
         const endDir = P.dir();
         // a galaxy is not circled: you stay where its photograph is good. Andromeda sways from our own angle to edge on and back
-        const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
+        const sway = NEBULAE.some((n) => n.id === id) ? 0.12 : !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
         let roll: number | undefined, aside: V3 | undefined;
         const neb = NEBULAE.find((n) => n.id === id);
         if (neb) { // north stands as in the photograph
           const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
           roll = Math.atan2(vdot(neb.up, up), vdot(neb.up, right)) - Math.PI / 2;
+          // it rests a little high, clear of the first-visit tips
+          aside = scale(neb.up, -(camera.aspect < 1 ? 0.02 : 0.06) * neb.spread * P!.dist);
+          // on a laptop it stands a little to the right as well, so that the note does not lie on it
+          if (camera.aspect >= 1 && o.canvas.clientWidth < 1600) aside = add(aside, scale(right, -0.06 * neb.spread * camera.aspect * P!.dist));
+          loadNebula(neb);
         }
         if (corner && ga?.long) {
           const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
@@ -2497,7 +2513,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
           // look a little to the right of its middle, so the bright centre and the faint far side balance across the screen
           aside = scale(add(scale(right, Math.cos(roll)), scale(up, Math.sin(roll))), 0.045 * P.dist);
         }
-        flight.startCruise({ to: aside ? { centre: () => add(c, aside), radius: 0, floor: near } : to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
+        flight.startCruise({ to: aside ? { centre: () => add(c, aside), radius: 0, floor: neb ? neb.stand * 0.65 : near, cone: neb && { axis: scale(neb.dir, -1), angle: 0.17 } } : to, endDist: view.distanceKm ? Math.max(view.distanceKm * 1000, 2 * to.radius) : P.dist, endDir, secs, back: P.back, sway, roll });
       } else {
         const target = (): V3 => posOf(id);
         const measured = id === 'sun' || id === bodySlug || radiusOf(id) > 0;

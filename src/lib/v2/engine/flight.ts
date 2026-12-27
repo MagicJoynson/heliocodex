@@ -38,6 +38,8 @@ export interface Focus {
   pole?: () => V3;
   /** how far to look up from the centre at this distance from it (radians), so the world sits low in the picture */
   tilt?: (distance: number) => number;
+  /** a flat picture: you may go round it only this far (radians) from the side it was taken from */
+  cone?: { axis: V3; angle: number };
 }
 
 export interface Cruise {
@@ -621,6 +623,10 @@ export function createFlight(canvas: HTMLElement) {
       if (az || el) {
         const was = dir;
         dir = turn(dir, az, el);
+        if (focus.cone) {
+          const { axis, angle } = focus.cone, off = Math.acos(clamp(dot(dir, axis), -1, 1));
+          if (off > angle) dir = norm(slerp(axis, dir, angle / off));
+        }
         // a gas giant is much flattened: low over one, going round it keeps your height above the cloud tops, not above its centre
         if (focus.floor && focus.ground) {
           const step = (focus.ground(dir) - focus.ground(was)) * lowness(focus, dist - focus.radius - focus.ground(was));

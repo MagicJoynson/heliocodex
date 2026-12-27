@@ -809,7 +809,7 @@ import { groups } from '../lib/nav';
               // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
               const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone the note is in the place panel, already opened by a tap, so all of it shows
-              const whole = narrow.matches, cut = whole ? -1 : (note.startsWith('Gold glints') || note.startsWith('Near Enceladus') && innerWidth < 1400) ? note.indexOf('. ') : note.startsWith('Plumes drawn') ? note.indexOf(' Heights:') - 1 : -1;
+              const whole = narrow.matches, cut = whole ? -1 : (note.startsWith('Gold glints') || note.startsWith('Near Enceladus') && innerWidth < 1400) ? note.indexOf('. ') : note.startsWith('Plumes drawn') ? note.indexOf(' Heights:') - 1  : note.startsWith('A photograph from our side') ? note.indexOf(' Picture:') - 1 : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
               const sig = (whole ? 'whole|' : '') + (d ? d.head + '|' + d.full : note);
               if (gen.dataset.sig !== sig) {
@@ -1915,12 +1915,12 @@ import { groups } from '../lib/nav';
           if (id.startsWith('star:') && besideDisc && !going) return [MW, [name, null]];
           if ((id.startsWith('star:') || (going && world.focus.id.startsWith('star:'))) && L < 20.5) return going ? (L < 18.7 ? [MW, [NB[0], null]] : [[MW[0], null]]) : (L < 18.7 ? [MW, NB, [name, null]] : [MW, [name, null]]);
           // the two famous clouds of stars are places of their own, and are named
-          if ((world.focus.id === 'pleiades' || world.focus.id === 'orion-nebula') && L >= 14.5 && L < 18.7) return [MW, [cap(world.focus.name), null]];
+          if (/^(pleiades|orion-nebula|ring-nebula|crab-nebula)$/.test(world.focus.id) && L >= 14.5 && L < 18.7) return [MW, [cap(world.focus.name), null]];
           if (L >= 23.7) return [[UN[0], null]];
           // out among the neighbouring galaxies we are no longer in our own
           if (id.startsWith('galaxy:') && !going) return [UN, ['Local Group', 'local-group'], [name.replace(/^The /, ''), null]];
           if (L >= 21.7) return [UN, ['Local Group', null]];
-          if ((id === 'pleiades' || id === 'orion-nebula') && !going) return [MW, [id === 'pleiades' ? 'The Pleiades' : 'The Orion Nebula', null]];
+          if (/^(pleiades|orion-nebula|ring-nebula|crab-nebula)$/.test(id) && !going) return [MW, [id === 'pleiades' ? 'The Pleiades' : id === 'orion-nebula' ? 'The Orion Nebula' : id === 'ring-nebula' ? 'The Ring Nebula' : 'The Crab Nebula', null]];
           if (L >= 18.7) return [UN, [MW[0], null]];
           if (L >= 14.5 || !inSystem) return id === 'local-group' ? [UN, [name, null]] : [MW, [NB[0], null]];
           if (id === 'solar-system') return [MW, [SS[0], null]];
