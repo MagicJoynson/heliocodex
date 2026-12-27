@@ -35,7 +35,8 @@ const BROWSE: [string, string, string, string][] = [
   <style is:inline>
   /* the first answer */
   .search-results .best { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: start; padding: 0 0 1.6rem; min-height: 13rem; }
-  .search-results .bm-pic { display: grid; place-items: center; width: 11rem; height: 11rem; overflow: hidden; border-radius: 2px; background: #000; }
+  .search-results .bm-pic { display: grid; place-items: center; width: 11rem; height: 11rem; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, currentColor 7%, transparent); }
+  .search-results .bm-pic:is(.light, :has(svg)) { background: #000; }
   .search-results .bm-pic img { width: 100%; height: 100%; object-fit: cover; }
   .search-results .bm-pic.light::before { content: ''; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--light, #fff4dd) 62%); box-shadow: 0 0 2.6rem .9rem color-mix(in srgb, var(--light, #fff4dd) 40%, transparent); }
   .search-results .bm-kind { margin: 0; font: 400 .9375rem/1.3 var(--r-serif); color: var(--ink-faint); }
@@ -71,12 +72,31 @@ const BROWSE: [string, string, string, string][] = [
     .led .search-results { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 0 4rem; align-items: start; }
     .led .search-results .group:first-child h2 { margin-top: 0; }
   }
-  .search-results .sr-lead .best { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
-  .search-results .sr-lead .best .bm-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: min(26rem, 52svh); }
-  .search-results .sr-lead .best .bm-pic img { object-position: 50% 50%; }
-  .search-results .onward ul { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(9rem, 45%), 1fr)); gap: 1.2rem 1rem; }
+  .search-results .sr-lead .best:not(.pairing) { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .search-results .sr-lead .best:not(.pairing) .bm-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: min(26rem, 52svh); }
+  @media (min-width: 35.01em) {
+    .search-results .sr-lead.two > ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; align-items: start; }
+    .search-results .sr-lead.two > ol > li:not(.best) { grid-column: 1 / -1; }
+    .search-results .sr-lead .best.pairing { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    .search-results .sr-lead .best.pairing .bm-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  }
+  .search-results .sr-lead .bm-word figcaption { max-width: none; }
+  .search-results .onward .bm-pic { display: grid; }
+  /* a star is a point of light, as on the Stars page */
+  .search-results .onward .bm-pic.light::before { width: 4.6rem; height: 4.6rem; box-shadow: none; background: radial-gradient(closest-side, #fff 0 11%, var(--light, #fff4dd) 17%, color-mix(in srgb, var(--light, #fff4dd) 42%, transparent) 30%, color-mix(in srgb, var(--light, #fff4dd) 12%, transparent) 58%, transparent); }
+  .search-results .sr-lead .best .bm-pic:not(.light, :has(svg)) { display: block; }
+  @media (min-width: 62.5em) {
+    .led .search-results.alone { grid-template-columns: minmax(0, 1fr); }
+    .led .search-results.alone .sr-rest { display: none; }
+    .search-results.alone .sr-lead .best:not(.pairing) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; }
+    .search-results.alone .sr-lead .best:not(.pairing) .bm-pic { max-height: 60svh; }
+  }
+  .search-results .onward h2 { font: 400 1.0625rem/1.3 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 0; }
+  .search-results .onward .ow-credit { display: block; font: 300 .8125rem/1.35 var(--r-serif); color: var(--ink-faint); }
+  .search-results .onward ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+  @media (min-width: 35.01em) { .search-results .onward ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   .search-results .onward a { display: block; text-decoration: none; }
-  .search-results .onward .bm-pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: .4rem; }
+  .search-results .onward .bm-pic { display: grid; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: .4rem; }
   .search-results .onward .ow-name { display: block; font: 400 1.0625rem/1.3 var(--r-serif); }
   .search-results .onward .ow-kind { display: block; font: 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
   .search-results .faint summary { min-height: 44px; padding: .8rem 0; box-sizing: border-box; border-bottom: 1px solid var(--rule); font: 400 1.0625rem/1.4 var(--r-serif); cursor: pointer; }
@@ -131,6 +151,7 @@ const BROWSE: [string, string, string, string][] = [
   // a keyboard is likely to be at hand: put the cursor in the box. On a phone this would open the keyboard unasked
   if (!q && matchMedia('(pointer: fine)').matches) box.focus({ preventScroll: true });
   if (!q) cols.classList.add('bare', 'ready');
+  const tile = (title: string, url: string, kind: string) => `<li><a href="${esc(url)}"><span class="bm-pic"></span><span class="ow-name">${esc(title)}</span><span class="ow-kind">${esc(kind)}</span></a></li>`;
   const fill = async (url: string, card: HTMLElement) => {
     const r = await fetch(url).catch(() => null);
     if (!r?.ok) return;
@@ -145,6 +166,15 @@ const BROWSE: [string, string, string, string][] = [
     if (figs) figs.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
     const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
+    const stars = card.classList.contains('best') && url.startsWith('/stars/in/') ? [...page.querySelectorAll<HTMLAnchorElement>('li > i + a[href^="/stars/"]')].slice(0, 4) : [];
+    const under = stars.length ? document.querySelector<HTMLElement>('.onward.belongs') : null;
+    if (under) {
+      under.querySelector('ul')!.innerHTML = stars.map((a) => tile(a.textContent!, a.getAttribute('href')!, 'Star')).join('');
+      under.hidden = false;
+      // shown once is enough
+      for (const a of stars) document.querySelector(`.search-results .hit a.main[href="${a.getAttribute('href')}"]`)?.closest('.hit')?.remove();
+      under.querySelectorAll<HTMLElement>('.bm-pic').forEach((p, i) => { p.classList.add('light'); const c = stars[i].previousElementSibling?.getAttribute('style')?.match(/rgb\([\d,]+\)/)?.[0]; if (c) p.style.setProperty('--light', c); });
+    }
     const pic = card.querySelector<HTMLElement>('.bm-pic');
     if (!pic || pic.firstElementChild) return;
     // a constellation is shown as its own figure, the one drawn on its page, framed on its lines
@@ -160,7 +190,11 @@ const BROWSE: [string, string, string, string][] = [
       }
       return;
     }
-    const src = cards[url] ?? ownImage(page);
+    // a craft is shown as itself, not as what it saw, with the credit for that picture
+    const itself = url.startsWith('/spacecraft/') && !card.classList.contains('best') ? page.querySelector('img[src^="/img/learn/"]') : null;
+    const credit = itself?.closest('figure')?.querySelector('figcaption')?.textContent?.split('Credit:')[1]?.trim();
+    if (credit) card.querySelector('a')!.insertAdjacentHTML('beforeend', `<span class="ow-credit">${esc(credit)}</span>`);
+    const src = itself?.getAttribute('src') ?? cards[url] ?? ownImage(page);
     if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
     else if (!url.startsWith('/stars/')) { pic.remove(); card.classList.add('words'); }
     else {
@@ -192,7 +226,7 @@ const BROWSE: [string, string, string, string][] = [
       const item = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
         const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
-        return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}<span>${esc(h[1])}</span></a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
+        return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}${['Fact', 'Glossary', 'Lesson', 'Constellation', 'Page'].includes(h[1]) ? '' : `<span>${esc(h[1])}</span>`}</a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
       };
       // A word has no picture on its card, except where a real photograph shows the very thing the word names.
       const SEEN: Record<string, string> = { '/glossary/black-hole': '<figure class="bm-word"><span class="bm-pic"><img src="/img/learn/m87-black-hole-eht.jpg" alt="A blurred orange ring round a dark centre: the black hole in the galaxy M87" decoding="async"></span><figcaption>M87’s black hole. <a href="https://www.eso.org/public/images/eso1907a/" rel="noopener">EHT Collaboration</a>, CC BY 4.0</figcaption></figure>' };
@@ -202,18 +236,30 @@ const BROWSE: [string, string, string, string][] = [
       const both = first ? byThisName(all, q).filter((h) => !h[2].includes('#')) : [];
       const cards = first ? (both.includes(first) ? both.slice(0, 3) : [first]) : [];
       let rest = hits.filter((h) => !cards.includes(h));
-      // with one answer, its lessons and the craft that went there stand under it, each with its picture
-      const lead = cards.length === 1 && cards[0][1] !== 'Glossary';
-      const onward = lead ? rest.filter((h) => h[1] === 'Lesson' || h[1] === 'Spacecraft').slice(0, 4) : [];
-      rest = rest.filter((h) => !onward.includes(h));
-      // lines that begin with the word asked for come first under each heading
-      const begins = (h: (typeof hits)[number]) => +h[0].toLowerCase().startsWith(q.trim().toLowerCase());
-      rest.sort((a, b) => begins(b) - begins(a));
+      // the answer has the page: what belongs to it stands under it with pictures, then its lessons and craft
+      const top1 = cards[0];
+      const lead = !!top1 && (top1[1] !== 'Glossary' || !!SEEN[top1[2]]);
+      const name = lead ? top1[0] : '';
+      const PREFER = ['Titan', 'Enceladus', 'Europa', 'Io', 'Ganymede', 'Callisto', 'Triton', 'Moon', 'Charon', 'Titania', 'Oberon', 'Jupiter', 'Saturn', 'Earth', 'Mars'];
+      const best = (g: typeof hits) => g.sort((a, b) => ((PREFER.indexOf(a[0]) + 1) || 99) - ((PREFER.indexOf(b[0]) + 1) || 99)).slice(0, 4);
+      const belongs: [string, typeof hits] = !lead ? ['', []]
+        : name === 'Sun' ? ['Its planets', best(all.filter((e) => e[1] === 'Planet'))]
+        : /planet$/i.test(top1[1]) && top1[1] !== 'Planet round another star' ? ['Its moons', best(all.filter((e) => e[1] === `Moon of ${name}`))]
+        : top1[1] === 'Star' ? ['Its planets', all.filter((e) => e[1] === 'Planet round another star' && e[3]?.startsWith(`exoplanet ${name} `)).slice(0, 4)]
+        : top1[2] === '/glossary/black-hole' ? ['Black holes to see', all.filter((e) => e[1] === 'Black hole').slice(0, 4)]
+        : top1[1] === 'Constellation' ? ['Its brightest stars', []] : ['', []];
+      const taken = lead ? extras(all, top1).lessons[0]?.href : undefined;
+      const onward = lead ? [...rest.filter((h) => h[1] === 'Lesson' && h[2] !== taken), ...rest.filter((h) => h[1] === 'Spacecraft')].slice(0, 4) : [];
+      // under each heading the lines that begin with the word come first, then those that name it; a fact or word that only mentions it is left out
+      const word = (name || q.trim()).toLowerCase();
+      const how = (h: (typeof hits)[number]) => (h[0].toLowerCase().startsWith(word) ? 2 : h[0].toLowerCase().includes(word) ? 1 : 0);
+      rest = rest.filter((h) => !onward.includes(h) && !belongs[1].includes(h) && h[2] !== taken && (!lead || !['Fact', 'Glossary'].includes(h[1]) || how(h) > 0));
+      rest.sort((a, b) => how(b) - how(a));
       const card = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
         // a constellation has nowhere to fly to: it leads to the sky map and to when it can be seen
         const sky = h[1] === 'Constellation' ? `<a href="/sky">The sky map</a><a href="${esc(h[2])}#finding">When it can be seen</a>` : '';
-        const more = sky + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.filter((l) => !onward.some((o) => o[2] === l.href)).map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        const more = sky + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...(lead ? x.lessons.slice(0, 1) : x.lessons).map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         const word = h[1] === 'Glossary', seen = SEEN[h[2]] ?? '';
         return `<li class="best hit${word && !seen ? ' words' : ''}">${word ? seen : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(h[1])}</p><h2><a class="main" href="${esc(h[2])}">${esc(h[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
       };
@@ -222,14 +268,16 @@ const BROWSE: [string, string, string, string][] = [
         const faint = g.filter((h) => h[1] === 'Star (catalogue)'), named = g.filter((h) => !faint.includes(h));
         return `<ol>${named.map(item).join('')}</ol>${faint.length ? `<details class="faint"><summary>${faint.length === 1 ? 'One star' : `${faint.length} stars`} known by a catalogue name</summary><ol>${faint.map(item).join('')}</ol></details>` : ''}`;
       };
-      const tiles = onward.length ? `<li class="onward"><ul>${onward.map((h) => `<li><a href="${esc(h[2])}"><span class="bm-pic"></span><span class="ow-name">${esc(h[0])}</span><span class="ow-kind">${esc(h[1])}</span></a></li>`).join('')}</ul></li>` : '';
+      const row = (cls: string, title: string, g: typeof hits) => `<li class="onward ${cls}"${g.length ? '' : ' hidden'}><h2>${title}</h2><ul>${g.map((h) => tile(h[0], h[2], h[1])).join('')}</ul></li>`;
+      const tiles = (belongs[0] ? row('belongs', belongs[0], belongs[1]) : '') + (onward.length ? row('next', 'Go on to', onward) : '');
       const lists = GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
       const top = first_ + cards.map(card).join('') + tiles;
-      ol.innerHTML = lead ? `<li class="sr-lead"><ol>${top}</ol></li><li class="sr-rest"><ol>${lists}</ol></li>` : top + lists;
+      ol.innerHTML = lead ? `<li class="sr-lead${cards.length > 1 ? ' two' : ''}"><ol>${top}</ol></li><li class="sr-rest"><ol>${lists}</ol></li>` : top + lists;
       cols.classList.add('found');
       cols.classList.toggle('led', lead);
+      ol.classList.toggle('alone', lead && !lists);
       ol.querySelectorAll<HTMLElement>('.best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
-      ol.querySelectorAll<HTMLElement>('.onward li').forEach((el, i) => fill(onward[i][2], el));
+      ol.querySelectorAll<HTMLElement>('.onward').forEach((r) => { const g = r.classList.contains('belongs') ? belongs[1] : onward; r.querySelectorAll<HTMLElement>('li').forEach((el, i) => fill(g[i][2], el)); });
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.
