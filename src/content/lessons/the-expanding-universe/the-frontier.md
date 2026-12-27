@@ -61,7 +61,7 @@ This is a prediction for today's rate from the state of the universe at 380,000 
 **Seven measurements.** Other methods have been brought in to break the tie. The drawing sets seven of them side by side, each with the year of its paper.
 
 <figure class="photo">
-  <img src="/img/learn/charts/seven-expansion-rates.svg" alt="Seven measurements of the Hubble constant with error bars. Measured from nearer by: several distance methods, 73.5; red giant stars, 70.4; gravitational lenses, 71.6; water masers, 73.9; gravitational waves, 71.7, with the longest bar. Using early-universe physics: the DESI galaxy map, 68.5; the oldest light, 67.4." width="800" height="840" loading="lazy" />
+  <img src="/img/learn/charts/seven-expansion-rates.svg" alt="Seven measurements of the Hubble constant with error bars. Measured from nearer by: several distance methods, 73.5; red giant stars, 70.4; gravitational lenses, 71.6; water masers, 73.9; gravitational waves, 71.7, with the longest bar. Using early-universe physics: the DESI galaxy map, 68.5; the oldest light, 67.4." width="800" height="752" loading="lazy" />
   <figcaption><b data-k="diagram">A chart.</b> <b>Seven answers.</b> Each bar is the range that holds 68 per cent of the probability in the authors' own analysis, about one standard deviation. The rows are not all independent. The first takes in red giant and maser data, which also have rows of their own. <span class="cap-credit">Drawn by Heliocodex from the published values.</span></figcaption>
 </figure>
 
