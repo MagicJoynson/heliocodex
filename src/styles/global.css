@@ -164,5 +164,5 @@ a[data-outline]::after { content: ''; display: inline-block; width: 6px; height:
   .calc-body > *, .calc-fields, .calc-fields > *, .ti-figures > * { min-width: 0; overflow-wrap: anywhere; }
   input, select { max-width: 100%; min-width: 0; }
   p > .katex { display: inline-block; max-width: 100%; overflow-x: auto; overflow-y: hidden; vertical-align: bottom; }
-  .ti-sunname { translate: -.5rem 0; }
+  .ti-sunname { translate: -.75rem 0; }
 }

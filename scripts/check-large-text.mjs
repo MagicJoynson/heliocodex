@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:4321';
-const PAGES = ['/', '/search?q=mars', '/mars', '/spacecraft/cassini-huygens', '/jupiter', '/saturn', '/neptune', '/worlds/halley', '/worlds/titan', '/deep-sky/andromeda-galaxy', '/telescopes/hubble', '/exoplanets/au-mic-b', '/learn/how-stars-live-and-die', '/sky', '/saved', '/atlas', '/stars/compare', '/stars/sirius', '/deep-sky/orion-nebula', '/deep-sky/messier', '/universe', '/exoplanets/pds-70-b', '/accessibility'];
+const PAGES = ['/', '/search?q=mars', '/mars', '/spacecraft/cassini-huygens', '/jupiter', '/saturn', '/neptune', '/worlds/halley', '/worlds/titan', '/deep-sky/andromeda-galaxy', '/telescopes/hubble', '/exoplanets/au-mic-b', '/learn/how-stars-live-and-die', '/learn/measuring-distance', '/sky', '/saved', '/atlas', '/stars/compare', '/stars/sirius', '/deep-sky/orion-nebula', '/deep-sky/messier', '/universe', '/exoplanets/pds-70-b', '/accessibility'];
 const SIZES = [[1366, 768], [1920, 1080], [800, 1000], [390, 844]];
 
 const look = () => {

@@ -1,7 +1,6 @@
 ---
 lastChecked: 2026-12-22
 sources:
-  - { label: "Percy, Common misconceptions about the universe (University of Toronto)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
   - { label: "NASA, Dawn FAQ: the average distance between asteroids", url: "https://science.nasa.gov/mission/dawn/faq/" }
   - { label: "NASA, Asteroids", url: "https://science.nasa.gov/solar-system/asteroids/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
@@ -52,7 +51,7 @@ Now and then one of the icy ones falls in towards the Sun, warms up and grows a 
 
 **How many, and how big?** About 1.6 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is about 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
 
-**Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that each one is, on average, about a million kilometres from its nearest neighbour. Standing on one, you would see no other asteroid close enough to be more than a star.
+**Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that those a mile or more across are, on average, about 3 million kilometres apart, by a NASA estimate. Standing on one, you would see no other asteroid close enough to be more than a star.
 
 **Why no planet formed there.** The belt lies next to Jupiter, the heaviest planet by far. Its pull kept stirring the pieces up, so that when they met they smashed instead of sticking. A planet never got started.
 
