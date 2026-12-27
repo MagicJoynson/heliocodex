@@ -29,8 +29,12 @@ if (route) parts.splice(c.wayAfter ?? 0, 0, 'way');
 const craftBy = c.picture?.caption.match(/Credit: (.*?)\.?$/)?.[1].replace(/<[^>]+>/g, '');
 const lead = opens ? undefined : c.picture;
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// the craft that stand in the 3D view, and what there is to do there; the others have no link, since it would open a planet instead
+const IN_3D: Record<string, [id: string, ride: boolean]> = { 'voyager-1': ['voyager-1', false], 'voyager-2': ['voyager-2', true], juno: ['juno', true], 'cassini-huygens': ['cassini', true], webb: ['webb', false] };
+const [go, ride] = IN_3D[c.id] ?? [];
+const goSays = ride ? `Ride with ${go === 'cassini' ? 'Cassini' : c.name}` : 'See it in 3D';
 const lessons = c.more.filter(([, href]) => href.startsWith('/learn/')).map(([, href]) => ({ id: href.slice(7) }));
-const bar = barHtml({ story: '#story', data: '#data', chart: chartFor(c.id), lessons, lessonsAt: '#lessons' }, c.name);
+const bar = barHtml({ story: '#story', data: '#data', chart: chartFor(c.id), go: go && `craft:${go}`, lessons, lessonsAt: '#lessons' }, c.name);
 const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
 ---
 <Reading title={c.name} path={`${home[1]}/${c.id}`} description={desc}>
@@ -38,6 +42,7 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
   <article class:list={['rec craft-record', { 'scope-record': home[1] === '/telescopes' }]}>
     {opens ? (
       <OpenPhoto id={opens.id} photo={opens.photo} crumbs={crumbs} name={c.name} kind={c.kind} first={c.shows} lead={c.lead} bar={bar} short>
+        {go && <p slot="next" class="craft-go"><a href={`/explore?go=craft:${go}`}>{goSays}</a></p>}
         {/* the craft itself stands on the picture it took, so that the page does not look like the planet's; on a phone it goes under the picture, which stays whole */}
         {c.tookIt && home[1] !== '/telescopes' && <a slot="inset" class="craft-inset" href={c.picture!.src} data-picture data-w={c.picture!.width} data-h={c.picture!.height} data-say={c.picture!.caption} aria-label={`${c.tookIt}. Credit: ${craftBy} See it full screen`}><img src={(c.close ?? c.picture)!.src} alt={c.picture!.alt} width={(c.close ?? c.picture)!.width} height={(c.close ?? c.picture)!.height} /><span>{c.tookIt}. <small>Credit: {craftBy!.split('/').map((t, i) => <>{i > 0 && <>/<wbr /></>}{t}</>)}</small></span></a>}
         {c.tookIt && <a class:list={['craft-under', { stands: (c.close ?? c.picture)!.height > (c.close ?? c.picture)!.width * 1.2 }]} href={c.picture!.src} data-picture data-w={c.picture!.width} data-h={c.picture!.height} data-say={c.picture!.caption} aria-label={`${c.tookIt}. Credit: ${craftBy} See it full screen`}><img src={(c.close ?? c.picture)!.src} alt={c.picture!.alt} width={(c.close ?? c.picture)!.width} height={(c.close ?? c.picture)!.height} /><span>{c.tookIt}. <small>Credit: {craftBy!.split('/').map((t, i) => <>{i > 0 && <>/<wbr /></>}{t}</>)}</small></span></a>}
@@ -105,6 +110,10 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
   .craft-open:hover { border-color: var(--accent); color: var(--accent); }
   @media print { .craft-open, .craft-inset { display: none; } }
   .craft-inset { position: absolute; z-index: 3; right: calc(50% - min(50%, var(--page) / 2) + var(--gutter)); bottom: clamp(1.2rem, 2.6vw, 2.2rem); width: clamp(min(9rem, 18vw), 13vw, 15rem); color: var(--ink); text-decoration: none; font: 400 1rem/1.35 var(--r-serif); }
+  .craft-go { margin-top: .9rem !important; font-size: 1.0625rem; }
+  .craft-go a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 1.2rem; border-radius: 999px; background: var(--accent); color: #1a1205; font: 500 1rem/1.2 var(--serif); text-decoration: none; }
+  .craft-go a:hover { background: #ffc673; }
+  @media print { .craft-go { display: none; } }
   .craft-inset img { display: block; width: 100%; height: auto; }
   /* on a small tablet a tall picture is cut from its foot, or it would run up under the header and lose the top of the craft */
   @media (max-width: 1100px), (max-width: 68.75em) { .craft-inset img { aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 0; } }

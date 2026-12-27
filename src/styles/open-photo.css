@@ -55,6 +55,13 @@ body:has(.op) { overflow-x: clip; }
 /* on a section's page the line names the picture and leads to it */
 .op-kind a { display: inline-flex; align-items: center; min-height: 44px; margin: -.5rem 0; color: inherit; text-underline-offset: .2em; }
 .op-lead p { margin: 0; }
+/* the one best thing to do next, straight under the first words */
+.op-lead > .rec-lead { font: inherit; color: inherit; max-width: none; }
+.op-lead > p > .rec-lead { font: inherit; }
+.op-lead > .rec-now:not(:first-child) { margin-top: .7rem; }
+.op-first > .rec-now { margin-bottom: .7rem; }
+.op-lead > .rec-now { font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
+@media (scripting: enabled) { .op-lead > .rec-now:empty { display: block; min-height: 3em; } }
 .op-go { grid-area: 1 / 2; align-self: end; z-index: 3; margin: 0 0 clamp(1.2rem, 2.6vw, 2.2rem); }
 .op-section { margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
 @media (min-width: 68.75em) { .op-section h1 { max-width: none; } }
@@ -78,6 +85,16 @@ body:has(.op) { overflow-x: clip; }
   .op-subject .op-fig { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr) auto; column-gap: clamp(2rem, 3.4vw, 5rem); }
   .op-subject .op-open { grid-column: 3; }
   .op-subject .op-lead { grid-area: 2 / 2; margin-top: .75rem; font-size: 1.15rem; }
+}
+/* on a wide window the first words, and the one thing to do next, stand under the picture with its caption beside them, all in the first screen */
+@media screen and (min-width: 62.5em) {
+  .op-fig:has(.op-next) { grid-template-columns: minmax(0, 46rem) minmax(0, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(2rem, 5vw, 6rem); }
+  .op-fig:has(.op-next:not(.op-first)) .op-band { --tall-as: max(22rem, min(100vw / var(--shape), max(24rem, 100svh - 12.6rem))); }
+  /* a picture that may be cut may be cut a little more, since the band is lower here */
+  .op-fig:has(.op-next) .op-img { width: min(100%, var(--tall-as) * (var(--widest) + min(.25, (var(--widest) - var(--shape)) * .6))); }
+  .op-fig .op-next { grid-area: 2 / 1 / 4 / 2; font-size: clamp(1.2rem, 1.05rem + .3vw, 1.35rem); margin-top: .9rem; }
+  .op-fig:has(.op-next) figcaption { grid-area: 2 / 2; }
+  .op-fig:has(.op-next) .op-open { grid-area: 3 / 2; justify-self: start; }
 }
 @media (max-width: 68.75em) { .op-words::before { opacity: calc(var(--shade) * .6 + .4); } }
 @media (max-width: 760px) {

@@ -63,7 +63,10 @@ const waits = (s: Sky, k: string, own: string) => {
     </div>
     <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')} data-tall={sky ? tall : undefined}>See it full screen</a>
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
-    {lead && (first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
+    {/* the one best thing to do next (when it is up tonight, or a ride in 3D) goes straight under those words, before the credit; where the first words tell the reader where to look, it goes before them */}
+    {(lead || Astro.slots.has('next')) && (Astro.slots.has('next')
+      ? <div class:list={['op-lead', 'op-next', { 'op-first': first }]}>{first ? <><slot name="next" /><p>{first} <span class="rec-lead">{lead}</span></p></> : <>{lead && <p class="rec-lead">{lead}</p>}<slot name="next" /></>}</div>
+      : first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
     <slot name="line" />
     {/* one button, which stands on the picture beside the name on a wide window and after the first words on a phone */}

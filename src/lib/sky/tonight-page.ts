@@ -15,6 +15,9 @@ export function writeTonight(box: HTMLElement): void {
   const words = document.createElement('p');
   const need = s.kind === 'never' || s.kind === 'horizon' || (a.said && !(LARGE_FAINT.has(a.id) && !a.thin)) ? '' : needWords(a.need, a.id);
   words.textContent = `${tonightWords(night, s, here.from, clock, here.zone)} ${need}`.trim();
+  // under the first words of the page: that it is up or not, and where or when to look
+  const top = document.querySelector<HTMLElement>('[data-tonight-top]');
+  if (top) top.textContent = tonightWords(night, s, here.from, clock, here.zone).split(/(?<=\.) /).slice(0, 2).join(' ');
   const how = document.createElement('p');
   how.className = 'tonight-how';
   function link(href: string, text: string) { const e = document.createElement('a'); e.href = href; e.textContent = text; return e; }

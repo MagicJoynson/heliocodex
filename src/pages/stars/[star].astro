@@ -37,7 +37,7 @@ const ld = recordLd({ path: `/stars/${star.slug}`, name: star.name, description:
 <Base title={page.title} path={`/stars/${star.slug}`} description={words} jsonld={ld}>
   <style is:inline set:html={finderCss + sooner}></style>
   <article class="reading star rec" data-dir={star.dir.join(',')} data-name={star.name} data-rgb={page.rgb} data-lum={star.lumSun}>
-    {opens && <OpenPhoto id={star.slug} photo={opens} crumbs={page.top.crumbs} name={star.name} kind={page.top.kind} lead={page.top.lead} bar={page.top.bar} short />}
+    {opens && <OpenPhoto id={star.slug} photo={opens} crumbs={page.top.crumbs} name={star.name} kind={page.top.kind} lead={page.top.lead} bar={page.top.bar} short>{page.top.byEye && <p slot="next" class="rec-now" data-now-top></p>}</OpenPhoto>}
     <Fragment set:html={page.html.split('<!--rail-->')[0]} />
     {page.widthKm > 0 && <ScaleRail name={star.name} size={`${kmAcross(page.widthKm)}${page.widthMeasured ? '' : ', estimated from its colours'}`} km={page.widthKm} />}
     {!(page.widthKm > 0) && <ScaleRail name={star.name} size={`${page.lyText} light years away`} km={page.ly * LY_KM} />}

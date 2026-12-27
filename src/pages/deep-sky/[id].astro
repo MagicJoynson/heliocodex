@@ -92,7 +92,7 @@ const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
   <style is:inline set:html={parts + sooner + (ways ? waysCss : '')}></style>
   <article class="rec deep-record">
     {opens
-      ? <OpenPhoto id={openId} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} first={first} lead={d.lead} bar={bar} short />
+      ? <OpenPhoto id={openId} photo={opens} crumbs={crumbs} name={d.name} kind={kindLine} first={first} lead={d.lead} bar={bar} short>{tonight && need !== 'radio' && <p slot="next" class="rec-now" data-tonight-top></p>}</OpenPhoto>
       : <><Fragment set:html={headHtml} /><Fragment set:html={bar} /></>}
     <section class:list={['rec-top short', { 'no-pic': wide || opens }]} id="data">
       {!wide && !opens && (

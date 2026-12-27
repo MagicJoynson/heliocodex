@@ -304,14 +304,14 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const opens = !!STAR_OPENINGS[star.slug], photoLead = photoFace && !opens;
   const common = COMMON_NAMES[star.slug];
   const top = {
-    crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${common ? `${common.line} ` : ''}${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
+    byEye, crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${common ? `${common.line} ` : ''}${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
     bar: barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}#at=${atOf(star.dir)}` : null, lessonsAt: '#lessons' }, star.name),
   };
   const html = [
     opens ? '' : head({ crumbs, name: star.name, kind: top.kind, lead: top.lead }),
     // the atlas draws every star the eye can see, and every one within 20 light years (6.13 parsecs)
     opens ? '' : top.bar,
-    byEye ? '<p class="rec-now" data-now-top></p>' : '',
+    byEye && !opens ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top short${opens ? ' on-photo' : ''}" id="data">
       ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${shortSheet(cells)}</div>
