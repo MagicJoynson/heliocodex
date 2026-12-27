@@ -60,15 +60,10 @@ A second study of the K2-18 b claim made a wider point. Whether a faint gas appe
 
 **A scale for claims.** In 2021 a group of NASA scientists proposed that evidence for life should be reported on a ladder of confidence, not as yes or no. Their example has seven steps. The wording below is ours, following their paper.&#8288;<a class="src" href="https://arxiv.org/abs/2107.10975" aria-label="Source: Green and others 2021, call for a framework for reporting evidence for life beyond Earth"></a>
 
-| Step | What has been shown |
-| --- | --- |
-| 1 | A signal of a kind that life is known to produce |
-| 2 | Contamination ruled out |
-| 3 | The setting is one where a biological explanation makes sense |
-| 4 | Every source that is not life ruled out |
-| 5 | A second, independent signal, or checking by independent investigators |
-| 6 | Several independent lines of evidence, with rival explanations dismissed |
-| 7 | Follow-up observations, made because of the earlier steps, that find what life would predict |
+<figure class="photo">
+  <img src="/img/learn/charts/ladder-of-evidence.svg" alt="A ladder of seven steps of evidence for life, from 1, a signal life can make, up to 7, predicted follow-ups found. Step 3 is marked as where the Mars meteorite reached and as the most a rover on Mars could reach. Step 6 is marked as needing samples on Earth." width="800" height="710" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>Seven steps.</b> The proposal’s own example of a scale, with the steps in our words. Step 2 is making sure the signal is not contamination, and step 4 is the hard one for any distant planet. <span class="cap-credit">Drawn by Heliocodex after Green and others, 2021.</span></figcaption>
+</figure>
 
 By the authors' own reckoning the meteorite reached step 3 and no higher. They judged in advance that a rover on Mars could reach step 3, and that only samples studied on Earth could reach step 6. They single out step 4 as especially hard for planets that can only be studied from afar. NASA has not placed the Martian rock of 2024 on the scale. But its team says explanations without life cannot be ruled out, and ruling them out is step 4, so by the scale's own terms it has not passed that step.
 
