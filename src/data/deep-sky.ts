@@ -4717,7 +4717,6 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M67 Messier 67 NGC 2682 open cluster Cancer',
     cells: [
       { key: 'distance', value: 'About 2,800', unit: 'light years', note: 'NASA’s figure.' },
-      { key: 'size', value: '12', unit: 'light years across', note: 'NOIRLab’s figure, which fits only its bright middle. OpenNGC gives the whole cluster about the width of the full Moon on the sky.' },
       { key: 'type', value: 'Open cluster', note: 'A group of stars in the same part of the sky, loosely bound together.' },
       { key: 'seen', label: 'Age', value: 'About 4 billion', unit: 'years', note: 'NASA’s figure. Very old for an open cluster: the Sun is about 4.6 billion.' },
     ],
