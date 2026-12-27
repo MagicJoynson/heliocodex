@@ -82,6 +82,7 @@
     const more = document.createElement('button');
     more.type = 'button'; more.className = 'print-button';
     more.style.marginBottom = '.6rem';
+    more.hidden = !phone.matches; // before it goes in: shown even for a moment on a computer, it made the page jump
     frame.before(more); // above the drawing, so that the way back stays where the way in was
     let close = false;
     const words = [...svg.querySelectorAll<SVGTextElement>('text')];
@@ -132,6 +133,7 @@
     more.addEventListener('click', () => { close = !close; draw(); });
     let seen = 0;
     new ResizeObserver(() => { if (frame.clientWidth !== seen) { seen = frame.clientWidth; requestAnimationFrame(draw); } }).observe(frame);
+    document.fonts.ready.then(() => requestAnimationFrame(draw)); // words are measured, so measure again once the faces are in
     document.fonts.ready.then(draw);
     addEventListener('beforeprint', () => { for (const t of svg.querySelectorAll<SVGElement>('text, .sunward path')) { t.style.display = ''; t.style.fontSize = ''; } });
     addEventListener('afterprint', draw);
