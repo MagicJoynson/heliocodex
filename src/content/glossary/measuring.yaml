@@ -169,9 +169,11 @@ terms:
     more: "The Earth's axis takes about 26,000 years to go round once, so the pole star changes over the centuries."
     see: [axial-tilt, celestial-pole]
     checked:
-      on: "24 December 2026"
+      on: "27 December 2026"
       against:
         - { label: "NASA, basics of space flight", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter2-1/" }
+        - { label: "NASA, when Vega is north", url: "https://science.nasa.gov/image-article/apod-2015-may-8-when-vega-is-north/" }
+        - { label: "University of Oregon, precession", url: "https://pages.uoregon.edu/jschombe/glossary/precession.html" }
   - id: sidereal-day
     term: Sidereal day
     short: "The time a planet takes to turn once measured against the stars."

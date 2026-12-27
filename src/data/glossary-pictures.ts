@@ -38,5 +38,6 @@ export const ELSEWHERE: Record<string, From> = {
   'regolith': { opening: 'the-moon/how-it-works' },
   'lagrange-point': lesson('charts/five-balance-points.svg'),
   'transit': lesson('charts/transit-dip-diagram.svg'),
+  'electromagnetic-spectrum': lesson('charts/the-whole-spectrum.svg'),
   'great-red-spot': { own: { src: '/img/jupiter-red-spot-voyager-1979.jpg', width: 895, height: 376, alt: 'The Great Red Spot, an oval of orange cloud, with waves of cream and brown cloud trailing to its left.', caption: '<b data-k="photograph">A photograph.</b> The Great Red Spot from Voyager 1, 25 February 1979. The storm was larger then than it is now. Image: NASA/JPL.' } },
 };
