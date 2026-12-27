@@ -156,7 +156,9 @@ const BROWSE: [string, string, string, string][] = [
   };
   // a question with a date or a time for an answer gets it first, worked out here (lib/sky/answers.ts)
   const question = asked(q);
-  const answered = question ? import('../lib/sky/answers').then((m) => m.answer(question, new Date(), herePlace())).catch(() => null) : Promise.resolve(null);
+  const answered = question ? import('../lib/sky/answers').then(async (m) => (question.what === 'figure'
+    ? m.figureAnswer(question, new Date(), await fetch('/figures.json').then((r) => r.json()))
+    : m.answer(question, new Date(), herePlace()))).catch(() => null) : Promise.resolve(null);
   Promise.all([loadIndex(), answered]).catch((e) => { cols.classList.add('ready'); throw e; }).then(([all, a]) => {
     const first_ = a ? `<li class="best words answer"><div><p class="bm-kind">${esc(a.kind)}</p><h2>${esc(a.title)}</h2><p class="bm-line">${esc(a.text)}</p><p class="also">${a.links.map(([href, t]) => `<a href="${esc(href)}">${esc(t)}</a>`).join('')}</p></div></li>` : '';
     queueMicrotask(() => cols.classList.add('ready'));

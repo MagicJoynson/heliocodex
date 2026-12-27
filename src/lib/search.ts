@@ -216,14 +216,15 @@ export type Asked =
   | { what: 'bright' }
   | { what: 'opposition'; id: 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'; year?: number }
   | { what: 'station' }
-  | { what: 'figure'; of: 'albireo' | 'hercules-cluster' | 'orion-nebula' | 'mars'; figure: 'size' | 'brightness' | 'position' };
+  // "sky" when the words ask for the size in the sky: otherwise a planet's or a star's "size" means how big it is
+  | { what: 'figure'; name: string; figure: 'size' | 'brightness' | 'position'; sky: boolean };
 const SHOWER = /\b(quadrantid|lyrid|eta aquar\w*id|perseid|orionid|leonid|geminid|ursid)s?\b/;
 export function asked(query: string): Asked | null {
   const q = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
   // Someone who has just seen something bright, and someone looking for the space station
-  // "m13 size", for the things that carry "At the telescope" (lib/telescope.ts). "mars size" means how big it is, so it is left to the planet's card.
-  const fig = /^(albireo|m ?13|messier 13|hercules cluster|m ?42|messier 42|orion nebula|mars) (size|magnitude|brightness|position|coordinates)$/.exec(q);
-  if (fig && !(fig[1] === 'mars' && fig[2] === 'size')) return { what: 'figure', of: fig[1] === 'albireo' || fig[1] === 'mars' ? fig[1] : /13|hercules/.test(fig[1]) ? 'hercules-cluster' : 'orion-nebula', figure: fig[2] === 'size' ? 'size' : /position|coordinates/.test(fig[2]) ? 'position' : 'brightness' };
+  // "m13 size", "vega position": a name and one of the figures under "At the telescope". A name we have no figures for gets no answer.
+  const fig = /^(.+?) (size in the sky|angular size|size|magnitude|brightness|position|coordinates)$/.exec(q);
+  if (fig) return { what: 'figure', name: fig[1].replace(/^the /, ''), figure: /size/.test(fig[2]) ? 'size' : /position|coordinates/.test(fig[2]) ? 'position' : 'brightness', sky: /sky|angular/.test(fig[2]) };
   if (/^((where|when) is |(when )?can i see |when to see |see |next )?(the )?((international )?space station|iss)( (tonight|now|today|overhead|pass|passes|times))?$/.test(q)) return { what: 'station' };
   const bright = [
     /\bbright(est)? (stars?|planets?|things?|objects?|lights?)( up| i can see)? (tonight|now|in the sky|in the sky tonight|in the sky now)$/,

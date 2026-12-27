@@ -6,13 +6,13 @@
 import type { Asked } from '../search';
 import type { Here } from './remember';
 import { clockIn } from './cities';
-import { moment, moonSky, toSky, sunFromEarth, planetFromEarth } from './place';
-import { events, nightEdges, planetLook } from './week';
+import { moment, moonSky, toSky, sunFromEarth } from './place';
+import { events, nightEdges } from './week';
 import { upcoming, showers, showerNight } from './upcoming';
 import { planetLine } from './planet-tonight';
 import { calendar, type Item } from './calendar';
-import { ASKED_FIGURES, equator, where } from '../telescope';
-import { centuriesSinceJ2000 } from '../orbit';
+import { planetFigures } from '../planet-telescope';
+import { moonBeside } from '../telescope';
 
 export interface Answer { kind: string; title: string; text: string; links: [string, string][] }
 const DAY = 86400000, HOUR = 3600000, RAD = Math.PI / 180;
@@ -49,22 +49,33 @@ export function eclipseFrom(e: Item, here: Pick<Here, 'lat' | 'lon' | 'zone' | '
   return { seen: 'no', words: `It cannot be seen from ${from}: the Moon is below the horizon.` };
 }
 
+/** Figures for the galaxies, nebulae, clusters and named stars, built with the pages (pages/figures.json.ts). */
+export type Figures = Record<string, { name: string; href: string; star?: boolean; position: string; brightness: string; size: string }>;
+const PLANETS = ['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'];
+const POSITION = 'Right ascension and declination for the year 2000.';
+
+/** The answer to a name and a figure, or nothing where we hold none. */
+export function figureAnswer(a: Extract<Asked, { what: 'figure' }>, now: Date, list: Figures): Answer | null {
+  const label = { size: 'Size in the sky', brightness: 'Brightness', position: 'Position' }[a.figure];
+  if (PLANETS.includes(a.name)) {
+    if (a.figure === 'size' && !a.sky) return null;
+    const name = a.name[0].toUpperCase() + a.name.slice(1), f = planetFigures(a.name, now).find((x) => x.label === `${label} today`)!;
+    const title = a.figure === 'brightness' ? `Magnitude ${f.value}` : `${f.value}${f.unit ? ` ${f.unit}` : ''}`;
+    return { kind: `${label} of ${name} today`, title, text: a.figure === 'position' ? POSITION : a.figure === 'brightness' ? `${f.note} A smaller number is brighter.` : '', links: [[`/${a.name}#telescope`, 'At the telescope'], ['/sky', 'Sky map']] };
+  }
+  const f = list[a.name];
+  if (!f || !f[a.figure] || (f.star && a.figure === 'size' && !a.sky)) return null;
+  return { kind: `${label} of ${f.name.replace(/^The /, 'the ')}`, title: f[a.figure], text: a.figure === 'position' ? POSITION : a.figure === 'size' ? moonBeside(f[a.figure].split(' ').pop()!) : 'A smaller number is brighter.', links: [[`${f.href}#telescope`, 'At the telescope']] };
+}
+
 export function answer(a: Asked, now: Date, here: Here): Answer | null {
   const day = (d: Date) => d.toLocaleDateString('en-GB', { timeZone: here.zone, weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).replace(',', '');
   const place = `${here.guessed ? ` ${here.name} is a guess from your device’s clock.` : ''}`;
   const change: [string, string] = ['/sky#where', 'Change place'];
+  // a name and a figure has its own answer, figureAnswer above
+  if (a.what === 'figure') return null;
   if (a.what === 'bright') return { kind: 'In the sky', title: 'The brightest things up now', text: `The sky map lists them in order, the Moon, planets and stars, each with its direction and height from ${here.from}.${place}`, links: [['/sky#brightest', 'See the list and the sky map'], change] };
   if (a.what === 'station') return { kind: 'The space station', title: 'We can’t show where the space station is', text: 'Its orbit changes often, and we hold no current one, so we cannot work out when it passes over you. To the eye it is like an aeroplane or a very bright star crossing the sky in a few minutes, with a steady light and no flashing.', links: [['https://www.nasa.gov/spot-the-station/', 'NASA’s Spot the Station'], ['/sky', 'What we can show in tonight’s sky']] };
-  if (a.what === 'figure') {
-    const label = { size: 'Size in the sky', brightness: 'Brightness', position: 'Position' }[a.figure];
-    if (a.of === 'mars') {
-      const look = planetLook('mars', now), [ra, dec] = equator(planetFromEarth('mars', centuriesSinceJ2000(now)).dir), at = where(ra, dec);
-      const title = a.figure === 'position' ? `${at.value}, ${at.unit}` : `Magnitude ${look.mag.toFixed(1).replace(/^-(?=0\.0$)/, '').replace('-', '−')}`;
-      return { kind: `${label} of Mars today`, title, text: a.figure === 'position' ? 'Right ascension and declination for the year 2000.' : 'A smaller number is brighter.', links: [['/mars#telescope', 'At the telescope'], ['/sky', 'Sky map']] };
-    }
-    const f = ASKED_FIGURES[a.of];
-    return { kind: `${label} of ${a.of === 'albireo' ? '' : 'the '}${f.name}`, title: f[a.figure].split('. ')[0], text: a.figure === 'position' ? 'Right ascension and declination for the year 2000.' : f[a.figure].split('. ').slice(1).map((w) => `${w}.`).join(' '), links: [[`${f.href}#telescope`, 'At the telescope']] };
-  }
   if (a.what === 'opposition') {
     const name = a.id[0].toUpperCase() + a.id.slice(1);
     const from = a.year ? new Date(Math.max(now.getTime() - DAY, Date.UTC(a.year, 0, 1))) : new Date(now.getTime() - DAY);

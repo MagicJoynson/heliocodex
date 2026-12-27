@@ -16,7 +16,7 @@ const km = (body(world)?.meanRadiusKm ?? (world === 'sun' ? 695700 : 0)) * 2;
     <h2 id="sheet-h">{name} in numbers</h2>
     <Fragment set:html={sheet(planetCells(world), true).replace('</dl>', world === 'sun' ? '</dl>' : '</dl><details class="sheet-fold"><summary>All eight figures</summary></details>')} />
     <p class="psheet-src">From the NASA planetary fact sheets and JPL, last checked {SHEET_CHECKED}. <a href="#more-h">Sources, lessons and more</a></p>
-    {world === 'mars' && <div id="telescope" style="scroll-margin-top:4.5rem" hidden><h2>At the telescope</h2><div data-telescope={world} /></div>}
+    {['mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune'].includes(world) && <div id="telescope" style="scroll-margin-top:4.5rem" hidden><h2>At the telescope</h2><div data-telescope={world} /></div>}
     {km > 0 && <ScaleRail name={world === 'sun' ? 'The Sun' : world === 'earth' ? 'The Earth' : name} size={km >= 1e6 ? kmAcross(km) : `${Math.round(km).toLocaleString('en-GB')} km across`} km={km} say={world === 'earth' ? 'This is the first of the eight landmarks.' : undefined} />}
   </div>
 </section>

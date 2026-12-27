@@ -10,6 +10,8 @@ constellation its own page names. The input lists our pages: [{"id", "m", "name"
 Also writes src/data/deep-sky-places.json: each page's position, [right ascension, declination, magnitude], degrees (ICRS), 98 or 99 where none, for the
 "tonight" times.
 
+Writes src/data/deep-sky-sizes.json: how wide each looks, [long, short] in arcminutes, where OpenNGC holds it.
+
 Writes src/data/constellation-contents.json: { "Orion": [{id, need}] }. First is the brightest object with a name of its
 own (not only a Messier number), star clouds aside; then the rest, brightest first. "need" is what it takes to see it,
 as our own page for it says (NEED, read from the pages' words), or failing that from its magnitude. A page whose own words name a
@@ -41,7 +43,7 @@ NEED = {
 SAID = {i: need for need, ids in NEED.items() for i in ids.split()}
 
 pages = json.load(open(sys.argv[1]))
-found, places = {}, {}
+found, places, sizes = {}, {}, {}
 for p in pages:
     if p['id'] in AT:
         (ra, dec), mag, con = AT[p['id']], 99.0, p['con']
@@ -51,6 +53,10 @@ for p in pages:
         b, v = (o.magnitudes[0], o.magnitudes[1])
         mag = v if v is not None else b if b is not None else 98.0
         con = NAMES[o.constellation]
+        # arcminutes, longest and shortest; the Pillars are a detail of Messier 16, whose size is not theirs
+        wide = [x for x in o.dimensions[:2] if x]
+        if wide and p['id'] != 'pillars-of-creation':
+            sizes[p['id']] = [round(float(x), 2) for x in wide]
     places[p['id']] = [round(float(ra), 3), round(float(dec), 3), mag]
     if con not in p['con']:
         print(f"{p['id']}: OpenNGC says {con}, the page says {p['con']}")
@@ -68,4 +74,5 @@ def order(v):
 out = {c: order(v) for c, v in sorted(found.items())}
 json.dump(out, open('src/data/constellation-contents.json', 'w'), indent=1, ensure_ascii=False)
 json.dump(places, open('src/data/deep-sky-places.json', 'w'), separators=(',', ':'))
+json.dump(sizes, open('src/data/deep-sky-sizes.json', 'w'), separators=(',', ':'))
 print(len(pages), 'pages in', len(out), 'constellations')
