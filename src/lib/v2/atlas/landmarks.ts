@@ -4,6 +4,7 @@
 // `metres` places the mark. `value` is what the reader sees, and chart.test.ts checks that the two
 // agree, so a slip in one of them fails the build.
 import type { Source } from './types';
+import { voyagerAu, voyagerSays } from './voyager';
 
 export interface Landmark {
   id: string;
@@ -19,6 +20,7 @@ export interface Landmark {
   source: Source;
 }
 
+const now = new Date();
 const LY = 9.4607304725808e15, AU = 1.495978707e11;
 
 export const landmarks: Landmark[] = [
@@ -76,9 +78,9 @@ export const landmarks: Landmark[] = [
   { id: 'heliopause', name: 'The edge of the Sun’s wind', value: '122 au from the Sun', metres: 122 * AU, side: 'distance',
     note: 'Where Voyager 1 left the bubble blown by the Sun and entered the thin gas between the stars, in August 2012. Voyager 2 crossed at 119 au in another direction: the edge moves in and out.',
     source: { label: 'Gurnett et al. 2013, Science 341, 1489', url: 'https://doi.org/10.1126/science.1241681' } },
-  { id: 'voyager-1', name: 'Voyager 1 in November 2026', value: '172 au from the Sun', metres: 172.3 * AU, side: 'distance',
-    note: 'The furthest thing people have made, launched in 1977 and still moving outward by about 3.6 au a year. It passed one light day from the Earth on 18 November 2026.',
-    source: { label: 'NASA/JPL Horizons, position for 10 November 2026', url: 'https://ssd.jpl.nasa.gov/horizons/' } },
+  { id: 'voyager-1', name: 'Voyager 1', value: voyagerSays(now), metres: voyagerAu(now) * AU, side: 'distance',
+    note: 'The furthest thing people have made, launched in 1977 and still moving outward by about 3.6 au a year. Its distance here is worked out for today from where it was measured to be on 10 November 2026. It passed one light day from the Earth on 18 November 2026.',
+    source: { label: 'NASA/JPL Horizons, position on 10 November 2026', url: 'https://ssd.jpl.nasa.gov/horizons/' } },
   { id: 'oort-inner', name: 'The Oort cloud begins', value: 'from about 2,000 au', metres: 2000 * AU, side: 'distance', known: 'theory',
     note: 'A vast shell of icy bodies thought to surround the Sun. Nobody has seen it. It is worked out from the long-period comets that fall in from it. Its inner edge is put at between 2,000 and 5,000 au.',
     source: { label: 'NASA, Oort cloud facts', url: 'https://science.nasa.gov/solar-system/oort-cloud/facts/' } },

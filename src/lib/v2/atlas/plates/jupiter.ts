@@ -7,7 +7,7 @@ import { moonCount, MOONS_AS_OF_TEXT } from '../../../../data/moon-counts';
 export const jupiter: PlateSpec = {
   parent: 'jupiter',
   title: 'The moons of Jupiter',
-  lead: `Jupiter has ${moonCount('jupiter')} known moons in JPL's list as of ${MOONS_AS_OF_TEXT}. Eight keep close, on neat circles above its equator. The other ${moonCount('jupiter') - 8} are small captured bodies on wide, tilted loops, most of them going round backwards.`,
+  lead: `Jupiter has ${moonCount('jupiter')} known moons in JPL’s list as of ${MOONS_AS_OF_TEXT}. Eight keep close, on neat circles above its equator. The other ${moonCount('jupiter') - 8} are small captured bodies on wide, tilted loops, most of them going round backwards.`,
   equatorKm: 71492,
   rings: [{ name: 'Main ring', innerKm: 122500, outerKm: 129000 }],
   families: [
@@ -23,23 +23,26 @@ export const jupiter: PlateSpec = {
   ],
   figures: [
     {
-      id: 'great', numeral: 'I', title: 'The four great moons',
-      caption: 'Jupiter and the orbits of Io, Europa, Ganymede and Callisto, to scale. The small square is the area of the second drawing.',
+      id: 'great', title: 'The four great moons',
       families: ['ring-moons', 'galilean'], spanKm: 2_050_000, marks: 'close',
       names: { io: 20, europa: 335, ganymede: 25, callisto: 340 },
+      say: 'Galileo found these four in 1610. Each is a world in its own right, and Ganymede is larger than Mercury. The small square is the next drawing.',
+      lists: ['galilean'], phone: { names: { europa: 335, ganymede: 25, callisto: 340 }, leaders: { io: { at: 225, to: [-120, 215] } } },
     },
     {
-      id: 'close', numeral: 'II', title: 'Close in: the ring moons',
-      caption: 'The same view nine times larger. Metis and Adrastea share almost the same path at the outer edge of the main ring.',
+      id: 'close', title: 'Close in: the ring moons',
       families: ['ring-moons'], spanKm: 232_000,
       names: { metis: 150, adrastea: 210, amalthea: 30, thebe: 335 },
+      say: 'Four small moons inside Io’s path. Dust knocked off them makes Jupiter’s faint rings. Metis and Adrastea share almost the same path, at the outer edge of the main ring.',
+      lists: ['ring-moons'], phone: { names: { metis: 150, adrastea: 210, amalthea: 30, thebe: 335 } },
     },
     {
-      id: 'outer', numeral: 'III', title: 'The outer moons',
-      caption: 'All 107 outer moons, seen from above the plane of the planets. Steeply tilted orbits look narrower from above than they are. The small square in the middle is the whole of the first drawing.',
+      id: 'outer', title: 'The outer moons',
       view: 'ecliptic',
       families: ['themisto', 'himalia', 'carpo', 'valetudo', 'ananke', 'carme', 'pasiphae'], spanKm: 35_500_000, marks: 'great',
       names: { themisto: 195, himalia: 330, carpo: 95, valetudo: 290, ananke: 215, carme: 120, pasiphae: 160 },
+      say: 'Small captured bodies, 107 of them, seen from above the plane of the planets. A steeply tilted path looks narrower from above than it is. The first drawing fits in the small square.',
+      lists: ['himalia', 'ananke', 'carme', 'pasiphae', 'carpo', 'themisto', 'valetudo'], fold: true, phone: { names: { himalia: 330, carme: 120, pasiphae: 200 } },
     },
   ],
   sources: [

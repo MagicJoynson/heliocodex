@@ -67,11 +67,11 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 <a href="/stars/barnard-s-star" tabindex="-1" aria-hidden="true">
 <circle cx="448.0" cy="640.4" r="8" fill="#e8825f"/>
 </a>
-<text x="468" y="652" fill="#ece7dc" text-anchor="start">
+<text x="463" y="652" fill="#ece7dc" text-anchor="start">
 <a href="/stars/barnard-s-star" aria-label="Barnard’s Star, 6.0 light years">
 <tspan text-decoration="underline">Barnard’s Star</tspan>
 </a>
-<tspan dx="14" fill="#a9a396">6.0</tspan>
+<tspan dx="8" fill="#a9a396">6.0</tspan>
 </text>
 <a href="/stars/ross-154" tabindex="-1" aria-hidden="true">
 <circle cx="516.8" cy="752.8" r="8" fill="#e8825f"/>
@@ -111,7 +111,7 @@ Two of the eight outshine the Sun. Five are red dwarfs, hundreds or thousands of
 <tspan dx="14" fill="#8b877c">6.5</tspan>
 </text>
 <circle cx="286.1" cy="279.1" r="7" fill="#8b877c"/>
-<text x="274" y="283" fill="#8b877c" text-anchor="end">
+<text x="294" y="262" fill="#8b877c" text-anchor="end">
 <tspan>WISE 0855</tspan>
 <tspan dx="14" fill="#8b877c">7.4</tspan>
 </text>

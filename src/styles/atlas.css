@@ -1,75 +1,210 @@
-/* The atlas plates: thin ink lines on the reading pages' dark ground, and plain black on white in print. */
+/* The Atlas: what its pages share, the charts, and then the ruler on its front page. */
 .reading { --paper: #0b0b0c; --back: #e9c48a; }
 
-.figure-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 46rem); }
-.plate-holder { margin: 0; }
-/* On a phone a 1000-unit drawing shrunk to the screen leaves its words under 6px. Keep it at a width where
-   they read (about 11px at the smallest) and let the frame scroll sideways. */
-@media screen and (max-width: 47.5em) {
-  .plate-holder { overflow-x: auto; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
-  .plate-holder:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .plate-holder svg.plate { width: 1000px; max-width: none; }
-  .plate-holder.whole svg.plate { width: 100%; }
-}
-svg.plate { display: block; width: 100%; height: auto; font-family: var(--r-serif); }
-.plate .frame { fill: none; stroke: var(--ink-faint); stroke-width: 2.4; }
-.plate .frame.thin { stroke-width: .8; }
-.plate .planet { fill: var(--ink); }
-.plate .ring { fill: none; stroke: var(--ink-soft); opacity: .32; }
-.plate .ring.faint { opacity: .1; }
-.plate .inset-mark rect { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 5 4; }
-.plate .inset-mark text, .plate .numeral, .plate .bar text, .plate .when, .plate .sunward text { font: 400 18px var(--r-mono); letter-spacing: .08em; fill: var(--ink-soft); }
-.plate .title { font: italic 300 25px var(--r-serif); fill: var(--ink); }
-.plate .bar path, .plate .sunward path { fill: none; stroke: var(--ink-faint); stroke-width: 1.4; }
-.plate .namepath { fill: none; stroke: none; }
-.plate .leader { fill: none; stroke: var(--ink-faint); stroke-width: 1; }
-.plate .name { font: 400 21px var(--r-serif); letter-spacing: .04em; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 7px; stroke-linejoin: round; }
+.ar details p, .ar-note, .ag-in > p, .ag > summary em, .mark-note, .landmarks dd, .marks-all summary, .strip-note, .s-blurb, .s-on { font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
 
-.plate defs path { vector-effect: non-scaling-stroke; }
-.orbit .line { fill: none; stroke: var(--ink-soft); stroke-width: 1.1; opacity: .8; pointer-events: none; }
-.orbit.back .line { stroke: var(--back); }
+/* The Atlas charts of paths: each drawing held in view on the right while the list of its worlds goes by on the left. */
+.reading:has(.at) { padding-top: 0; }
+.at { --d: max(575px, min(calc(100svh - var(--header-h) - 6.4rem), 56vw)); display: grid; grid-template-columns: minmax(0, 1fr) var(--d); gap: 0 clamp(2rem, 4vw, 5rem); padding: 1.6rem 0 3rem; border-top: 1px solid var(--rule); }
+.at:first-child { border: 0; }
+.at-fig { grid-column: 2; grid-row: 1 / span 9; position: sticky; top: calc(var(--header-h) + 1rem); align-self: start; margin: 0; }
+.at .at-fig figcaption { display: block; max-width: none !important; margin-top: .3rem; }
+.at .at-fig figcaption, .ar-heads, .strip-key { font: 300 .95rem/1.4 var(--r-serif); color: var(--ink-faint); }
+.at-fig .cap-credit { display: inline; }
+.at-words { grid-column: 1; min-width: 0; }
+.at-words h1 { font: 300 clamp(2.4rem, 3.6vw, 4rem)/1.05 var(--r-serif); margin: .6rem 0 .9rem; }
+.at-words .lead { font: 300 1.2rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0 0 1.8rem; }
+.at-words h2, .at-notes h2 { margin: 0 0 .7rem; font-size: clamp(1.6rem, 2vw, 2.2rem); }
+.at-words h3 { font: 400 1.08rem/1.3 var(--r-serif); color: var(--accent); margin: 1.1rem 0 .1rem; }
+.at-words .cap, .at-notes p, .at-from ul { font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); margin: 0 0 1.1rem; }
+
+svg.sheet { display: block; width: 100%; height: auto; font-family: var(--r-serif); }
+.sheet .planet { fill: var(--ink); }
+.sheet .planet.sun { fill: #ffcf73; }
+.sheet defs path { vector-effect: non-scaling-stroke; }
+.sheet .namepath, .sheet .hit, .sheet .line, .sheet .ring, .sheet .leader, .sheet .bar path, .sheet .sunward path, .sheet .inset-mark rect { fill: none; }
+.sheet .leader, .sheet .bar path, .sheet .sunward path, .sheet .inset-mark rect { stroke: var(--ink-faint); stroke-width: 1.2; }
+.sheet .inset-mark rect { stroke-dasharray: 5 4; }
+.orbit .hit { stroke: transparent; stroke-width: 12; pointer-events: stroke; }
+.sheet .line { stroke: var(--hue, #8f8b84); stroke-width: 1.4; opacity: .85; vector-effect: non-scaling-stroke; pointer-events: none; }
 .orbit.dashed .line { stroke-dasharray: 5 4; }
-.orbit .hit { fill: none; stroke: transparent; stroke-width: 12; pointer-events: stroke; }
-.plate[data-figure='outer'] .orbit .line { stroke-width: .8; opacity: .5; }
-.orbit.on .line, .orbit:hover .line { stroke: var(--ink); stroke-width: 2.2; opacity: 1; }
-.orbit.back.on .line, .orbit.back:hover .line { stroke: var(--back); }
+.sheet .back .line { stroke: #c99a5a; }
+.sheet.crowd .line { stroke-width: .7; opacity: .42; }
+.sheet.crowd .fwd .line { stroke: #9fb8d8; opacity: .8; }
+/* a lit path is thicker as well as brighter, so it can be told without its colour */
+.sheet.pick .orbit:not(.in, .on) .line, .sheet.pick .dot { opacity: .1; }
+.sheet.pick .orbit.in .line { opacity: .85; stroke-width: 1.3; }
+.sheet.pick .name:not(.in, .on, .lit-name) { opacity: .4; }
+.sheet.pick .dot.in { opacity: 1; }
+/* a great crowd of lit paths would merge into one band and hide its own moons */
+.sheet.pick.many .orbit.in .line { stroke-width: .6; opacity: .42; }
+.sheet.pick.many .dot.in:not(.pic) circle { fill: #fff; stroke: #0b0b0c; r: 4.2px; }
+.sheet .orbit.on .line, .sheet.pick .orbit.on .line { stroke: #fff; stroke-width: 3.2; opacity: 1; }
+.sheet .orbit:hover .line { stroke-width: 3.2; opacity: 1; }
+.sheet .orbit, .sheet .dot, .deep .spot { cursor: pointer; }
+.sheet .ring { stroke: var(--ink-soft); opacity: .1; }
+.sheet .ring.warm { stroke: #d9c08a; opacity: .5; }
+.sheet .ring.warm.faint { opacity: .13; }
+.sheet .name { font-size: 21px; letter-spacing: .04em; fill: var(--ink); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
+.sheet .name.on, .sheet .lit-name { fill: var(--accent); }
+.sheet .lit-name { pointer-events: none; }
+.sheet .bar text, .sheet .sunward text { font-size: 21px; fill: var(--ink-soft); }
+.sheet .bar { transform: translate(-458px, 446px); }
+.sheet .names.small, .sheet .dots { display: none; }
+.sheet.live .dots { display: inline; }
+.sheet .dot circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.3; }
+.sheet .dot.elsewhere circle { fill: var(--ink-soft); stroke: none; }
+.sheet .dot.pic circle { stroke: none; }
+.sheet .dot.pic image { mix-blend-mode: screen; clip-path: circle(50%); }
+.sheet .dot.on circle, .deep .spot.on { stroke: var(--accent); stroke-width: 3.2; }
+@media (prefers-reduced-motion: no-preference) { .sheet .line, .sheet .dot { transition: opacity .35s, stroke-width .2s; } }
 
-.plate .dots { display: none; }
-.plate.live .dots { display: inline; }
-.dot circle { stroke: var(--ink); stroke-width: 1.3; fill: var(--paper); }
-.dot.filled circle, .dot.half path { fill: var(--ink); }
-.dot.half path { stroke: none; }
-.plate .dot.on circle { stroke: var(--accent); stroke-width: 3; }
-.name.on { fill: var(--accent); }
+/* the counts of asteroids */
+.spread .bars path { stroke: var(--ink-soft); opacity: .85; fill: none; }
+.spread .axis path, .spread .mark path { fill: none; stroke: var(--ink-faint); stroke-width: 1.4; }
+.spread text { font-size: 22px; fill: var(--ink-soft); }
+.spread .mark.group path { stroke-dasharray: 3 5; }
+.spread .mark.planet text { fill: var(--ink); }
+.spread .mark.gap text { fill: var(--back); }
+.spread .mark.gap path { stroke: var(--back); stroke-dasharray: 3 5; }
 
-.key-list { margin: 1.2em 0 1.3em; }
-.reading .prose .key-list li { display: grid; grid-template-columns: 2.9rem 1fr; gap: .2rem .6rem; align-items: start; padding: .5rem 0; margin: 0; border-top: 1px solid var(--rule); font-size: 1.04rem; line-height: 1.5; }
-.reading .prose .key-list li::before { display: none; }
-.key-dot { width: 1rem; height: 1rem; margin-top: .3em; justify-self: center; }
-.key-line { width: 2.75rem; height: 1rem; margin-top: .3em; }
-.key-line .line { stroke-width: 1.6; opacity: 1; }
-.key-band { fill: none; stroke: var(--ink-soft); stroke-width: 9; opacity: .22; }
-.moons td a { color: var(--ink); }
+/* stars and galaxies */
+.deep .rings circle { fill: none; stroke: var(--ink-faint); stroke-width: .9; stroke-dasharray: 2 6; opacity: .8; }
+.deep .ring-name { font-size: 21px; fill: var(--ink-faint); paint-order: stroke; stroke: var(--paper); stroke-width: 6px; }
+.deep .dust { fill: none; stroke: var(--ink); stroke-linecap: round; }
+.deep :is(.star, .galaxy) { fill: var(--ink); }
+.deep .star.dim, .deep .bar-shape, .deep .disc, .deep .slab { fill: var(--ink-soft); }
+.deep .here circle { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
+.deep .here .eye { fill: none; stroke-width: 1.4; }
+.deep .here .pip { fill: var(--accent); stroke: none; }
+.deep .arm { fill: none; stroke: var(--ink-soft); stroke-linecap: round; opacity: .3; }
+.deep .arm.local { opacity: .2; }
+.deep .arm.bar-line { opacity: .5; }
+.deep .bar-shape { opacity: .45; }
+.deep .disc { opacity: .07; }
+.deep .disc.strong { opacity: .3; }
+.deep .slab { opacity: .1; }
+.deep .edge { fill: none; stroke: var(--ink-faint); }
+.deep .galaxy.unknown { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
+.deep .spot { fill: none; pointer-events: all; }
+/* a star or galaxy in the list has a plain dot: a ring would say that its picture is missing */
+.at:has(.deep) .ar i { width: 6px; height: 6px; border: 0; background: var(--ink-soft); }
+
+.ar-heads, .ar summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 6.7rem 6.4rem; gap: 0 .7rem; }
+.ar-heads { margin: 0; padding: 0 0 .35rem; }
+.ar-heads span:first-child { grid-column: 1 / 3; }
+.ar-heads span + span, .ar summary > span { text-align: right; }
+.ar details { border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--header-h) + 1rem); }
+.ar details:last-child { border-bottom: 1px solid var(--rule); }
+.ar summary { list-style: none; cursor: pointer; align-items: center; min-height: 2.35rem; font: 300 1.02rem/1.25 var(--r-serif); color: var(--ink-soft); }
+.ar summary::-webkit-details-marker, .ag > summary::-webkit-details-marker { display: none; }
+.ar summary b { font-weight: 400; color: var(--ink); }
+.ar summary > span, .ag-one .ar summary b { white-space: nowrap; }
+.ar img, .at-key img { border-radius: 50%; display: block; }
+.ar i, .at-key i { display: block; width: 9px; height: 9px; border: 1.3px solid var(--ink-soft); border-radius: 50%; justify-self: center; }
+.ar summary:hover b, .ar details[open] summary b, .ar details.on summary b { color: var(--accent); }
+/* a link to one world lands on this, so it stops with the line above it in view */
+.ar details p { display: flow-root; scroll-margin-top: calc(var(--header-h) + 4rem); color: var(--ink); margin: 0; padding: 0 0 .8rem calc(30px + .7rem); }
+.ar .k { color: var(--ink-faint); }
+.ar p a { margin-right: .8rem; white-space: nowrap; }
+.ar-note, .ag-in > p { color: var(--ink-faint); margin: .7rem 0 0; }
+.ag { border-top: 1px solid var(--rule); }
+.ag:last-of-type { border-bottom: 1px solid var(--rule); }
+.ag > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .15rem 1rem; padding: .8rem 0; }
+.ag > summary b { font: 400 1.3rem/1.25 var(--r-serif); color: var(--ink); }
+.ag > summary:hover b, .ag[open] > summary b { color: var(--accent); }
+.n { color: var(--accent); font: 400 1.05rem/1.6 var(--r-serif); }
+.n::after { content: ' +'; }
+[open] > summary .n::after { content: ' \2212'; }
+.ag > summary em { grid-column: 1 / -1; }
+.ag .ag > summary b { font-size: 1.1rem; }
+.ag-in { padding: 0 0 1.4rem; }
+.ag-in > p { margin: 0 0 .8rem; }
+.ag-one { margin-top: 1.2rem; }
+.ag .ar-heads, .ag .ar summary, .ag-one .ar summary { grid-template-columns: 30px minmax(0, 1fr) 7.4rem 3rem; }
+
 .print-button { font: 400 1.0625rem/1 var(--serif); color: var(--ink); background: none; border: 1px solid var(--ink-faint); padding: .8rem 1.1rem; cursor: pointer; }
 .print-button:hover, .print-button:focus-visible { border-color: var(--accent); color: var(--accent); }
 
-.family-row { grid-template-columns: minmax(0, var(--margin-col)) minmax(0, 50rem); column-gap: 2.5rem; }
-@media (max-width: 68.75em) { .family-row { grid-template-columns: minmax(0, 1fr); } }
-table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); align-self: start; }
-.moons thead th { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); text-align: right; padding: 0 0 .5rem .9rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
-.moons thead th:first-child { text-align: left; padding-left: 0; }
-.moons td, .moons tbody th { padding: .5rem 0 .5rem .9rem; border-bottom: 1px solid var(--rule); vertical-align: baseline; }
-.moons td { text-align: right; font: 400 .9375rem/1.4 var(--r-mono); white-space: nowrap; }
-.moons tbody th { text-align: left; font-weight: 400; color: var(--ink); padding-left: 0; }
-.moons tbody th .key-dot { width: .8rem; height: .8rem; margin: 0 .45rem 0 0; vertical-align: -.08em; }
-.moons .fit { display: block; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .04em; color: var(--ink-faint); margin: .1rem 0 0 1.25rem; }
-.moons .unknown { color: var(--ink-faint); }
-.moons .go a { font: 400 1.0625rem/1 var(--serif); white-space: nowrap; }
-.moons tbody tr.on, .moons tbody tr:target { background: rgba(233, 196, 138, .07); }
-.moons tbody tr:target th .nm { color: var(--accent); }
-.moons tbody tr { scroll-margin-top: calc(var(--header-h) + 1rem); }
-/* the star table fits the page from the width where it stops being a list */
-@media screen and (min-width: 47.5625em) and (max-width: 53.75em) { .moons thead th, .moons td, .moons tbody th { padding-left: .5rem; } .moons thead th { letter-spacing: 0; white-space: normal; } .moons td[data-label='Light it gives out'] { white-space: normal; } }
+.at-notes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 clamp(2rem, 5vw, 6rem); padding: 2.4rem 0 0; border-top: 1px solid var(--rule); }
+.at-key img, .at-key i { display: inline-block; vertical-align: middle; margin-right: .45rem; }
+.at-key i { margin: 0 .95rem 0 .55rem; }
+.at-key i.tiny { width: 5px; height: 5px; border: 0; background: var(--ink-soft); margin: 0 1.05rem 0 .7rem; }
+.at-key i.band { width: 26px; border: 0; border-radius: 0; background: var(--ink-soft); opacity: .3; margin: 0 .45rem 0 0; }
+.at-from ul { padding-left: 1.1rem; }
+.at-credits summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); }
+
+@media (max-width: 63.99em) {
+  .at { grid-template-columns: minmax(0, 1fr); padding: 1rem 0 2rem; }
+  .at-fig { grid-column: 1; grid-row: auto; position: static; margin: 0 calc(-1 * var(--gutter)) 1rem; }
+  .at-fig svg.sheet { max-width: max(575px, calc(100svh - var(--header-h))); margin: 0 auto; }
+  .at .at-fig figcaption { padding: 0 var(--gutter); }
+  .at-words .lead { font-size: 1.12rem; margin-bottom: 1rem; }
+  .at-words h1 { margin: .4rem 0 .6rem; }
+  .at-words h2 { margin-bottom: .4rem; }
+  .at-notes { grid-template-columns: minmax(0, 1fr); }
+  .ar summary { min-height: 46px; }
+  .ar-heads, .ar summary { grid-template-columns: 30px minmax(0, 1fr) 6.7rem 5.4rem; }
+  /* the open line's own small copy of the drawing */
+  .ar-map { float: right; width: 8.5rem; height: 8.5rem; margin: 0 0 .4rem .9rem; }
+  .ar-map svg { display: block; width: 100%; height: 100%; }
+  .ar-map use { fill: none; stroke: var(--ink-faint); stroke-width: 4; opacity: .55; }
+  .ar-map.crowd use { stroke-width: 2; opacity: .16; }
+  .ar-map use.on { stroke: #fff; stroke-width: 11; opacity: 1; }
+  .ar-map .far { fill: none; stroke: var(--ink-faint); stroke-width: 3; }
+  .ar-map .here { fill: #ffcf73; }
+  .ar-map circle.on { fill: var(--accent); }
+}
+@media (max-width: 40em) {
+  .sheet .names.wide { display: none; }
+  .sheet .names.small { display: inline; }
+  .sheet .name { font-size: 32px; letter-spacing: .02em; }
+  .sheet .bar text, .sheet .sunward text, .spread text, .deep .ring-name { font-size: 31px; }
+  .sheet .bar { transform: translate(-422px, 446px); }
+  .sheet .grow { transform: scale(1.55); }
+  .sheet.crowd .grow { transform: none; }
+}
+@media (max-width: 23em) {
+  .sheet .name, .sheet .bar text, .sheet .sunward text, .spread text, .deep .ring-name { font-size: 38px; }
+  .ar-heads, .ar summary { grid-template-columns: 24px minmax(0, 1fr) auto 4.7rem; gap: 0 .4rem; }
+}
+/* very narrow, or very large text: each line stacks, and its figures say what they are */
+@media (max-width: 21em) {
+  .ar-heads { display: none; }
+  .at .ar summary { display: block; padding: .4rem 0; }
+  .ar summary :is(img, i) { float: left; margin: .2rem .6rem 0 0; }
+  .ar summary > span { display: block; text-align: left; white-space: normal; clear: left; }
+  .ar summary .vh { position: static; clip-path: none; }
+  .ar details p { padding-left: 0; }
+  .ar p a, .ag > summary { white-space: normal; }
+  .ar-map { float: none; display: block; margin: 0 0 .5rem; }
+  .ag > summary { grid-template-columns: minmax(0, 1fr); }
+}
+@media screen and (min-width: 64em) and (max-height: 50em) {
+  .at { --d: max(575px, min(calc(100svh - var(--header-h) - 5rem), 56vw)); }
+  .at-words .lead { font-size: 1.08rem; margin-bottom: 1.1rem; }
+}
+
+@media print {
+  .at { display: block; padding: 0 0 6mm; border: 0; }
+  .at-fig { position: static; margin: 0 0 4mm; break-inside: avoid; }
+  .at-fig svg.sheet { width: 140mm; max-width: 100%; margin: 0 auto; }
+  .reading details::details-content { display: block; content-visibility: visible; }
+  .ar details { break-inside: avoid; }
+  .ar summary { min-height: 0; padding-top: 1.5mm; font-size: 10pt; }
+  .ar details p { font-size: 9pt; padding-bottom: 1mm; line-height: 1.35; }
+  .ar p a, .ar-map, .n::after { display: none; }
+  .at-notes { display: block; }
+  /* this drawing has colours of its own for paper */
+  .at svg.sheet, .at [data-body] { filter: none; }
+  .sheet .dot.pic circle { fill: #000; }
+  .sheet .names { --paper: #fff; }
+  .ag-in .ar { columns: 2; column-gap: 8mm; }
+  .ag .ar summary { grid-template-columns: 5mm minmax(0, 1fr) auto 11mm; gap: 0 2mm; }
+  .sheet .orbit .line { stroke: #444; }
+  .sheet .orbit.back .line { stroke: #9a5b00; }
+  .sheet .dot.pic image { mix-blend-mode: normal; }
+}
 
 /* The ruler. One decade is --dec tall; the layout in ruler.ts is worked out for these same sizes. */
 .ruler { position: relative; --dec: 16rem; --gap: 2.5rem; height: calc(var(--dec) * var(--top)); }
@@ -96,14 +231,20 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .ruler .mark .val { font: 400 .9375rem/1.45 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); }
 .ruler .mark a:hover .nm, .ruler .mark a:focus-visible .nm { color: var(--accent); }
 .ruler .more a { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); }
-.landmarks { margin: 0; }
-.landmarks > div { padding: .8rem 0 .9rem; border-top: 1px solid var(--rule); scroll-margin-top: calc(var(--header-h) + 1rem); }
-.landmarks > div:first-child { border-top: 0; padding-top: 0; }
-.landmarks > div:target { background: rgba(233, 196, 138, .07); }
-.landmarks dt .nm { font: italic 400 1.14rem/1.3 var(--r-serif); color: var(--ink); }
-.landmarks dt .val { font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .03em; color: var(--ink-faint); margin-left: .5rem; white-space: normal; overflow-wrap: anywhere; }
-.landmarks dd { margin: .3rem 0 0; font: 300 1rem/1.5 var(--r-serif); color: var(--ink-soft); }
-.landmarks dd .src { display: block; margin-top: .25rem; font: 400 .9375rem/1.5 var(--r-serif); }
+.ruler .told { z-index: 2; }
+.mark-note { position: absolute; top: 100%; width: min(26rem, 100%); box-sizing: border-box; margin-top: .3rem; padding: .8rem 1rem .9rem; background: #14151d; border: 1px solid var(--accent); text-align: left; }
+.c0 .mark-note { right: 0; }
+.ruler .mark-note a, .landmarks .src { display: block; margin-top: .25rem; font-size: .9375rem; text-decoration: underline; }
+.marks-all { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin: 3rem 0; }
+.marks-all summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.4rem; padding: 1.3rem 0; cursor: pointer; }
+.marks-all h2 { margin: 0; font-size: 1.6rem; }
+.marks-all summary:hover h2 { color: var(--accent); }
+.landmarks { margin: 0 0 2rem; columns: 2 24rem; column-gap: 4rem; }
+.landmarks > div { padding: .8rem 0 .9rem; break-inside: avoid; scroll-margin-top: calc(var(--header-h) + 1rem); }
+.landmarks > div:target .nm { color: var(--accent); }
+.landmarks .nm { font: italic 400 1.14rem/1.3 var(--r-serif); color: var(--ink); }
+.landmarks .val { font: 400 .9375rem/1.4 var(--r-mono); color: var(--ink-faint); margin-left: .5rem; overflow-wrap: anywhere; }
+.landmarks dd { margin: .3rem 0 0; }
 
 /* The ruler, read one stretch at a time */
 .ruler-sec { margin-top: clamp(40px, 6vw, 88px); }
@@ -112,7 +253,7 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .ruler-head h2 { margin: 0; font-size: clamp(2rem, 4.6vw, 3.6rem); line-height: 1.08; }
 .ruler-head .lead { margin: 0; }
 .strip { border: 1px solid var(--rule); padding: 1rem clamp(14px, 2vw, 28px) 1.1rem; background: #0b0c12; }
-.strip-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin: 0 0 1rem; font: 300 1rem/1.4 var(--r-serif); color: var(--ink-soft); }
+.strip-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem 1.5rem; margin: 0 0 1rem; }
 .strip-note .here { font: 400 1.0625rem/1.4 var(--serif); color: var(--accent); }
 .strip-note .here b { font-weight: 400; }
 .strip-row { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -123,33 +264,31 @@ table.moons { width: 100%; border-collapse: collapse; font: 300 1rem/1.4 var(--r
 .strip-row .bars i { flex: 1 1 0; min-width: 0; height: max(3px, calc(var(--h) * 64px)); background: #3c3e58; }
 .strip-row .bars i.none { background: transparent; border-bottom: 1px dashed #55587a; }
 .strip-row a:hover .bars i, .strip-row a:focus-visible .bars i { background: #8b8fb8; }
-.strip-row li.current a { border-bottom-color: var(--accent); color: var(--ink); }
-.strip-row li.current .bars i { background: var(--accent); }
+.strip-row .current a { border-color: var(--accent); color: var(--ink); }
+.strip-row .current .bars i { background: var(--accent); }
 .strip-row .nm { display: block; font: 400 1rem/1.3 var(--r-serif); }
 .strip-row .un { display: block; margin-top: .15rem; font: 400 .9375rem/1.35 var(--r-mono); letter-spacing: .04em; text-transform: uppercase; color: var(--ink-faint); }
-.strip-row li.current .un { color: var(--accent); }
+.strip-row .current .un { color: var(--accent); }
 .strip-hop { display: none; }
-.strip-key { margin: 1rem 0 0; font: 300 .95rem/1.5 var(--r-serif); color: var(--ink-faint); max-width: 56rem; }
+.strip-key { margin: 1rem 0 0; max-width: 56rem; }
 .stretches { margin-top: clamp(20px, 3vw, 40px); }
 details.stretch { border-top: 1px dashed var(--rule); scroll-margin-top: calc(var(--header-h) + 1rem); }
 details.stretch:last-child { border-bottom: 1px dashed var(--rule); }
 details.stretch > summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) auto; gap: .5rem clamp(20px, 4vw, 56px); align-items: baseline; padding: 1.5rem 0; }
 details.stretch > summary::-webkit-details-marker { display: none; }
 details.stretch[open] > summary { padding-bottom: 1rem; }
-.s-head { display: block; }
-.s-head h3 { margin: 0; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--r-display, var(--r-serif)); color: var(--ink); }
-.s-unit { display: block; margin-top: .25rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
-.s-blurb { font: 300 1.06rem/1.55 var(--r-serif); color: var(--ink-soft); max-width: 40rem; }
-.s-line { --mid: 2.8rem; grid-column: 2; position: relative; height: calc(var(--mid) * 2); margin: .4rem 4.5rem 0 0; border-bottom: 0; max-width: 40rem; }
+.s-head h3 { margin: 0; font: 400 clamp(1.6rem, 2.6vw, 2.2rem)/1.15 var(--r-serif); color: var(--ink); }
+.s-head, .s-unit { display: block; }
+.s-unit { margin-top: .25rem; font: 400 .9375rem/1.4 var(--r-mono); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-faint); }
+.s-blurb, .s-on { max-width: 40rem; }
+.s-line { --mid: 2.8rem; grid-column: 2; position: relative; height: calc(var(--mid) * 2); margin: .4rem 4.5rem 0 0; max-width: 40rem; }
 .s-line::before { content: ''; position: absolute; left: 0; right: 0; top: var(--mid); border-top: 1px solid var(--ink-soft); }
 .s-line .dot { position: absolute; left: calc(var(--x) * 1%); top: var(--mid); width: 0; }
 .s-line .dot::before { content: ''; position: absolute; left: -5px; top: -5px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
-.s-line b, .s-line em { position: absolute; white-space: nowrap; font-style: normal; transform: translateX(-50%); }
-.s-line b { font: 400 .98rem/1.3 var(--r-serif); color: var(--ink); }
-.s-line em { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
-.s-line .high b { bottom: .9rem; } .s-line .high em { bottom: -1.5rem; display: none; }
-.s-line .low b { top: .9rem; } .s-line .low em { top: 2.4rem; display: none; }
-.s-on { grid-column: 2; font: italic 300 .98rem/1.5 var(--r-serif); color: var(--ink-faint); max-width: 40rem; }
+.s-line b { position: absolute; white-space: nowrap; transform: translateX(-50%); font: 400 .98rem/1.3 var(--r-serif); color: var(--ink); }
+.s-line .high b { bottom: .9rem; }
+.s-line .low b { top: .9rem; }
+.s-on { grid-column: 2; font-style: italic; color: var(--ink-faint); }
 details.stretch[open] .s-on { display: none; }
 .s-open { grid-column: 3; grid-row: 1; font: 400 1rem/1.3 var(--r-serif); color: var(--accent); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: rgba(255,179,71,.5); white-space: nowrap; }
 details.stretch > summary:hover .s-open, details.stretch > summary:focus-visible .s-open { text-decoration-color: currentColor; }
@@ -171,10 +310,9 @@ details.stretch[open] .when-open { display: inline; }
 @media (max-width: 47.5em) {
   .strip { padding: .9rem 14px 1rem; }
   .strip-row .nm, .strip-row .un { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .strip-row a { position: relative; }
   .strip-row .bars { height: 52px; }
   .strip-row .bars i { height: max(3px, calc(var(--h) * 52px)); }
-  .strip-row a { padding-bottom: .4rem; min-height: 44px; }
+  .strip-row a { position: relative; padding-bottom: .4rem; min-height: 44px; }
   .strip-hop { display: flex; justify-content: space-between; gap: 1rem; margin: .7rem 0 0; }
   .strip-hop a { font: 400 1rem/1.3 var(--r-serif); padding: .6rem 0; min-height: 44px; box-sizing: border-box; }
   .strip-hop a[hidden] { display: none; }
@@ -184,97 +322,30 @@ details.stretch[open] .when-open { display: inline; }
   details.stretch[open] > summary { padding-top: 1.2rem; }
   .s-open { display: none; }
   .stretch-body { padding-bottom: 1.5rem; }
-  .ruler.narrow .mark .val { font-size: .9375rem; }
-  .ruler.narrow .more a { font-size: .9375rem; }
-  .ruler.narrow .rule .unit { font-size: .9375rem; }
-  .ruler.narrow .rule .nothing { text-align: left; }
-}
-@media print { details.stretch > summary .s-open { display: none; } details.stretch { display: block !important; } }
-
-@media (max-width: 47.5em) {
   .ruler.wide { display: none; }
   .ruler.narrow { display: block; --gap: 1rem; }
   .ruler.narrow .leaders { left: 0; width: 1.6rem; }
-  .ruler.narrow .rule { display: block; padding-left: 2rem; }
-  .ruler.narrow .rule .unit { display: block; text-align: left; }
-  .ruler.narrow .rule .plain { display: block; }
+  .ruler.narrow .rule { padding-left: 2rem; }
+  .ruler.narrow .rule, .ruler.narrow .rule span { display: block; text-align: left; }
   .ruler.narrow .mark, .ruler.narrow .more { left: 2rem; right: 0; width: auto; text-align: left; }
-  .figure-row, .family-row { grid-template-columns: minmax(0, 1fr); }
-  table.moons, .moons tbody, .moons tr, .moons td, .moons tbody th { display: block; }
-  .moons thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .moons tbody tr { padding: .8rem 0 .9rem; border-bottom: 1px solid var(--rule); }
-  .moons td, .moons tbody th { border: 0; padding: 0; text-align: left; white-space: normal; }
-  .moons tbody th { font-size: 1.12rem; margin-bottom: .35rem; }
-  .moons td[data-label] { display: flex; justify-content: space-between; gap: 1rem; padding: .12rem 0; }
-  .moons td[data-label]::before { content: attr(data-label); color: var(--ink-faint); letter-spacing: .06em; text-transform: uppercase; font-size: .9375rem; align-self: center; }
-  .moons td[data-label]:empty { display: none; }
-  .moons .go { margin-top: .5rem; }
-  .moons .go a { display: inline-block; padding: .85rem 0; min-height: 44px; box-sizing: border-box; }
 }
 
 @media print {
   @page { margin: 14mm; }
+  .s-open { display: none; }
+  details.stretch { display: block !important; }
+  .reach-fig svg { --ink: #ebe6db; } /* turned over for paper with its lines, by print.css */
+  .at-key img { width: 22px !important; }
+  .ruler .more a { font-size: 8pt; }
   html, body, body:has(.reading) { background: #fff !important; }
-  .site-header, .site-footer, .print-hide, .moons .go, .moons thead th:last-child { display: none !important; }
+  .site-header, .site-footer, .print-hide { display: none !important; }
   .reading { --ink: #000; --ink-soft: #222; --ink-faint: #555; --accent: #000; --back: #9a5b00; --rule: #bbb; --paper: #fff; padding: 0; max-width: none; color: #000; }
   .reading a { color: #000; text-decoration: none; }
   .reading-head { margin-bottom: 8mm; }
   .reading-head h1 { font-size: 30pt; }
   .row { display: block; padding: 5mm 0; }
-  .figure-row { break-inside: avoid; break-after: page; }
-  .figure-row .hang { margin-bottom: 4mm; }
-  svg.plate { width: 150mm; max-width: 100%; margin: 0 auto; }
-  .orbit .line { opacity: 1; }
-  .plate[data-figure='outer'] .orbit .line { opacity: .75; }
-  .family-row { break-inside: auto; }
-  .family-row .hang { break-after: avoid; margin-bottom: 3mm; }
-  table.moons { font-size: 9.5pt; }
-  .moons td { font-size: 8pt; }
-  .moons tr { break-inside: avoid; }
-  .moons tbody tr.on, .moons tbody tr:target { background: none; }
   .prose { font-size: 10.5pt; }
 }
 
-/* the count of asteroids by orbit size (components/atlas/Spread.astro) */
-.spread .bars path { stroke: var(--ink-soft); opacity: .85; fill: none; }
-.spread .axis path { fill: none; stroke: var(--ink-faint); stroke-width: 1.4; }
-.spread .axis text, .spread .mark text { font: 400 15px var(--r-mono); letter-spacing: .06em; fill: var(--ink-faint); }
-.spread .mark path { fill: none; stroke: var(--ink-faint); stroke-width: 1; stroke-dasharray: 3 5; }
-.spread .mark.planet text { fill: var(--ink); }
-.spread .mark.planet path { stroke: var(--ink-soft); stroke-dasharray: none; opacity: .5; }
-.spread .mark.gap text { fill: var(--back); }
-.spread .mark.gap path { stroke: var(--back); opacity: .7; }
-
-/* ---- charts beyond the Solar System (DeepPlate.astro) */
-.deep .rings circle { fill: none; stroke: var(--ink-faint); stroke-width: .9; stroke-dasharray: 2 6; opacity: .8; }
-.deep .rings text, .deep .stamp { font: 400 .9375rem var(--r-mono); letter-spacing: .08em; fill: var(--ink-faint); }
-.deep .rings text { paint-order: stroke; stroke: var(--paper); stroke-width: 6px; stroke-linejoin: round; }
-.deep .stamp { fill: var(--back); text-transform: uppercase; }
-.deep .dust { fill: none; stroke: var(--ink); stroke-linecap: round; }
-.deep .star { fill: var(--ink); }
-.deep .star.dim { fill: var(--ink-soft); }
-.deep .here circle { fill: var(--paper); stroke: var(--accent); stroke-width: 2; }
-.deep .here .pip { fill: var(--accent); stroke: none; }
-.deep .name.small { font-size: 18px; }
-.deep .name.it { font-style: italic; }
-.deep .arm { fill: none; stroke: var(--ink-soft); stroke-linecap: round; opacity: .3; }
-.deep .arm.local { opacity: .2; }
-.deep .bar-shape { fill: var(--ink-soft); opacity: .45; }
-.deep .disc { fill: var(--ink-soft); opacity: .07; }
-.deep .edge { fill: none; stroke: var(--ink-faint); stroke-width: 1; }
-.deep .galaxy { fill: var(--ink); }
-.deep .galaxy.unknown { fill: var(--paper); stroke: var(--ink); stroke-width: 1.2; }
-.deep .slab { fill: var(--ink-soft); opacity: .1; }
-.deep .arm.bar-line { opacity: .5; }
-.deep .disc.strong { opacity: .3; }
-.deep .here .eye { fill: none; stroke: var(--accent); stroke-width: 1.4; }
-
-/* The plates are drawn on a 1000-unit sheet and shown about 740 px wide, so words written at 15 units came out near 11 px; these are written larger so they land at 13 px or more. */
-@media screen and (min-width: 47.5625em) {
-  .plate .inset-mark text, .plate .numeral, .plate .sunward text, .deep .when, .deep .rings text, .deep .stamp { font-size: 18px; }
-}
-
-/* the date note sits inside the drawing, where a path can cross it (HR-040) */
-.plate .when { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
 /* large text in a narrow window: more room between the decades, so a wrapped end label clears the mark below it */
 @media (max-width: 19em) { .ruler.narrow { --dec: 40rem; } .ruler.narrow .mark .val { font-size: min(.9375rem, 4vw) !important; letter-spacing: 0; margin-left: .3rem; } .ruler.narrow .mark .nm { font-size: min(1.02rem, 4.6vw); } }

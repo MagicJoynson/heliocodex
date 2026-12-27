@@ -1845,13 +1845,14 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'Mike Brown and Chad Trujillo found it in pictures taken on 4 June 2002 at the Palomar Observatory in California. It is named for the creator force in the myths of the Tongva people, who lived in the area around Los Angeles.',
       ] },
       { title: 'Its moon and rings', paras: [
-        'One moon, Weywot, found in Hubble pictures taken in 2006 and announced in 2007, named for the son of Quaoar. It is about 80 km wide, although estimates vary. Quaoar also has two rings, announced in 2023 after it passed in front of stars. Both lie further out than the distance inside which a moon cannot hold together, where material would be expected to gather into a moon, and that is not yet explained.',
+        'One moon, Weywot, found in Hubble pictures taken in 2006 and announced in 2007, named for the son of Quaoar. It is somewhere between 116 and 172 km wide, going by the times it has passed in front of stars. Quaoar also has two rings, announced in 2023 after it passed in front of stars. Both lie further out than the distance inside which a moon cannot hold together, where material would be expected to gather into a moon, and that is not yet explained.',
       ] },
       { title: 'What is still unknown', paras: [
         'Why its rings have not formed a moon, and what its surface is like. Nothing is on its way there.',
       ] },
     ],
     sources: [
+      { label: 'Margoti and others 2026, Quaoar and Weywot', url: 'https://arxiv.org/abs/2610.30494' },
       { label: 'Morgado and others 2023, Nature 614, 239', url: 'https://doi.org/10.1038/s41586-022-05629-6' },
       { label: 'NASA, dwarf planets', url: 'https://science.nasa.gov/dwarf-planets/' },
     ],
@@ -2473,11 +2474,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'None. It has only been seen from the Earth, with large telescopes, and from space telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its exact size and shape, and how it formed. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,400 km.',
+        'How it formed. It is about 370 km wide, measured when it passed in front of a star in April 2021, and it is light for its size, so it may be full of gaps. It and Namaka are thought to be pieces of ice thrown off when something struck Haumea long ago. It goes round Haumea every 49 days at about 49,400 km.',
       ] },
     ],
     sources: [
       { label: 'NASA, Haumea', url: 'https://science.nasa.gov/dwarf-planets/haumea/' },
+      { label: 'Fernández-Valenzuela and others 2025, Nature Communications 16, 10926', url: 'https://doi.org/10.1038/s41467-025-65749-1' },
       { label: 'Brown et al., Keck laser guide star adaptive optics discovery of a satellite to 2003 EL61, Astrophysical Journal 632, L45 (2005)', url: 'https://iopscience.iop.org/article/10.1086/497641' },
       { label: 'Brown, The discovery of 2003 EL61 (Caltech)', url: 'https://web.gps.caltech.edu/~mbrown/2003EL61/' },
     ],
@@ -2509,11 +2511,12 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
         'None. It has been seen only by telescopes.',
       ] },
       { title: 'What is still unknown', paras: [
-        'Its size, which is not well measured: the Planetary Society gave about 100 km in 2009, and other estimates differ. Its orbit was poorly known until 2025, when Benjamin Proudfoot and others put together sightings from 2006 to 2025. It goes round Quaoar in about 12.4 days, at about 13,300 km, on a path close to a circle. Earlier studies had disagreed about both the time and the shape.',
+        'Its exact size. The times it has passed in front of stars put it somewhere between 116 and 172 km wide. Its orbit was poorly known until 2025, when Benjamin Proudfoot and others put together sightings from 2006 to 2025. It goes round Quaoar in about 12.4 days, at about 13,300 km, on a path close to a circle. Earlier studies had disagreed about both the time and the shape.',
       ] },
     ],
     sources: [
       { label: 'The Planetary Society, Herse and Weywot', url: 'https://www.planetary.org/articles/2206' },
+      { label: 'Margoti and others 2026, Quaoar and Weywot', url: 'https://arxiv.org/abs/2610.30494' },
       { label: 'Proudfoot and others 2025, Weywot’s orbit', url: 'https://arxiv.org/abs/2511.07351' },
     ],
   },

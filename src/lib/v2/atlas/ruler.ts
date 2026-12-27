@@ -95,7 +95,7 @@ export function bodyMarks(bodies: Body[], jd: number): Mark[] {
   return out;
 }
 
-/** The hand-written landmarks as marks. They link to their note under the ruler. */
+/** The hand-written landmarks as marks. They link to their note in the list under the ruler, and the page's script opens it at the name. */
 export function landmarkMarks(): Mark[] {
   return landmarks.map((l) => ({ id: l.id, name: l.name, value: l.value, metres: l.metres, side: l.side, rank: 0, href: `#mark-${l.id}`, group: 'landmarks', groupHref: '#marks', known: l.known, lines: 2, weight: 0 }));
 }
@@ -189,10 +189,10 @@ export function layout(marks: Mark[], rules: Rule[], opt: LayoutOptions): Layout
         for (const m of r.left) { const g = groups.get(m.group) ?? { n: 0, href: m.groupHref }; g.n++; groups.set(m.group, g); }
         const [name, big] = [...groups.entries()].sort((p, q) => q[1].n - p[1].n)[0];
         const n = r.left.length;
-        const one = groups.size === 1, most = big.n > n / 2;
+        const one = groups.size === 1, most = big.n > n / 2, single = r.left[0];
         more.push({
-          at: b - (opt.moreH ?? opt.slot) / 2, column, count: n, href: one || most ? big.href : '/atlas#charts',
-          text: one ? `and ${n} more ${n === 1 ? name.replace(/^moons/, 'moon').replace(/^worlds/, 'world') : name}` : most ? `and ${n} more, mostly ${name}` : `and ${n} more worlds, on the charts`,
+          at: b - (opt.moreH ?? opt.slot) / 2, column, count: n, href: n === 1 ? single.href : one || most ? big.href : '/atlas#charts',
+          text: n === 1 ? `and ${/^moons/.test(name) ? `${single.name.replace(/ from .*/, '')}, ${name.replace('moons', 'a moon')}` : single.name}` : one ? `and ${n} more ${name}` : most ? `and ${n} more, mostly ${name}` : `and ${n} more worlds, on the charts`,
         });
       }
     }

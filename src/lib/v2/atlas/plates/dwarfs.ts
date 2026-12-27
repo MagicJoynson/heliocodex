@@ -41,11 +41,8 @@ function chart(h: Hand): PlateSpec {
     tiltNote: 'Tilt is measured from the plane of the planets, and above 90° means the moon goes round backwards compared with the planets.',
     families: [{ id: 'moons', name: moons.length === 1 ? 'The moon' : 'The moons', note: h.note, has: () => true }],
     figures: [{
-      id: 'moons', numeral: 'I', title: `${world.name} and its ${moons.length === 1 ? 'moon' : 'moons'}`,
-      caption: lead
-        ? `${world.name} and the ${moons.length === 1 ? 'orbit of its moon' : 'orbits of its moons'}, to scale, seen from above the orbit.`
-        : `${world.name} and the orbit of its moon, to scale. The orbit’s direction in space is not known.`,
-      families: ['moons'], spanKm: h.spanKm, names: h.names, view: lead ? viewAbove(lead) : 'ecliptic',
+      id: 'moons', title: `${world.name} and its ${moons.length === 1 ? 'moon' : 'moons'}`,
+      families: ['moons'], spanKm: h.spanKm, names: h.names, say: h.note, lists: ['moons'], view: lead ? viewAbove(lead) : 'ecliptic',
     }],
     sources: [...(lead ? [HORIZONS] : []), ...papers, ...(h.sources ?? []), SBDB],
   };
@@ -90,7 +87,7 @@ export const gonggong = chart({
 export const quaoar = chart({
   parent: 'quaoar', above: 'weywot',
   title: 'The moon of Quaoar',
-  lead: 'Quaoar has one known moon, Weywot, found in 2006.',
+  lead: 'Quaoar has one known moon, Weywot, found in 2006. It goes round in about twelve and a half days.',
   spanKm: 21_000, names: { weywot: 40 },
   note: 'This orbit is from a 2025 study of sightings by the Hubble Space Telescope and others between 2006 and 2025. It is close to a circle. JPL’s older orbit, from sightings up to 2011, was more stretched and about 18 hours shorter.',
   caution: 'Quaoar also has rings, the first of them reported in 2023. They are not drawn here yet.',

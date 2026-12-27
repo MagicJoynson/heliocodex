@@ -49,8 +49,49 @@ DWARF_RADII = {
 }
 
 # Moon sizes that JPL's table leaves out, from the papers that measured them.
+THOMAS_2013 = ("Thomas and others 2013, Icarus 226, 999 (Cassini images)", "https://doi.org/10.1016/j.icarus.2013.07.022")
+NEOWISE = ("Grav and others 2015, Astrophysical Journal 809, 3 (heat measured by the WISE telescope)", "https://doi.org/10.1088/0004-637X/809/1/3")
+KARKOSCHKA_2001 = ("Karkoschka 2001, Icarus 151, 69 (Voyager 2 images)", "https://doi.org/10.1006/icar.2001.6597")
+FARKAS_2017 = ("Farkas-Takács and others 2017, Astronomical Journal 154, 119 (heat measured by the Herschel and Spitzer telescopes)", "https://doi.org/10.3847/1538-3881/aa8365")
 MOON_RADII = {
-    "daphnis": (3.8, "Thomas 2010, Icarus 208, 395 (Cassini images)", "https://doi.org/10.1016/j.icarus.2010.01.025"),
+    "daphnis": (3.8, "Thomas 2010, Icarus 208, 395 (Cassini images)", "https://doi.org/10.1016/j.icarus.2010.01.025", None),
+    # the last figure is how far out the radius may be
+    "aegaeon": (0.33, *THOMAS_2013, 0.06),
+    "methone": (1.45, *THOMAS_2013, 0.03),
+    "pallene": (2.23, *THOMAS_2013, 0.07),
+    "telesto": (12.4, *THOMAS_2013, 0.4),
+    "calypso": (9.6, *THOMAS_2013, 0.6),
+    "polydeuces": (1.3, *THOMAS_2013, 0.4),
+    "albiorix": (14.3, *NEOWISE, 2.7),
+    "siarnaq": (19.65, *NEOWISE, 2.95),
+    "elara": (39.95, *NEOWISE, 0.85),
+    "pasiphae": (28.9, *NEOWISE, 0.4),
+    "sinope": (17.5, *NEOWISE, 0.3),
+    "lysithea": (21.1, *NEOWISE, 0.35),
+    "carme": (23.35, *NEOWISE, 0.45),
+    "ananke": (14.55, *NEOWISE, 0.3),
+    "leda": (10.75, *NEOWISE, 0.85),
+    "callirrhoe": (4.8, *NEOWISE, 0.65),
+    "praxidike": (3.5, *NEOWISE, 0.7),
+    "kalyke": (3.45, *NEOWISE, 0.65),
+    # Karkoschka's radii and errors as listed in French and Showalter 2012 (arXiv 1408.2543), Table 1. Cupid, Perdita and
+    # Mab are left out: theirs are worked out from brightness, which is not a measurement.
+    "cordelia": (21.0, *KARKOSCHKA_2001, 3.0),
+    "ophelia": (23.0, *KARKOSCHKA_2001, 4.0),
+    "bianca": (27.0, *KARKOSCHKA_2001, 2.0),
+    "cressida": (41.0, *KARKOSCHKA_2001, 2.0),
+    "desdemona": (35.0, *KARKOSCHKA_2001, 4.0),
+    "juliet": (53.0, *KARKOSCHKA_2001, 4.0),
+    "portia": (70.0, *KARKOSCHKA_2001, 4.0),
+    "rosalind": (36.0, *KARKOSCHKA_2001, 6.0),
+    "belinda": (45.0, *KARKOSCHKA_2001, 8.0),
+    "puck": (81.0, *KARKOSCHKA_2001, 2.0),
+    "sycorax": (82.5, *FARKAS_2017, 6.5),
+    "caliban": (21.0, *FARKAS_2017, 10.0),
+    "dysnomia": (350.0, "Brown and Butler 2018, Astronomical Journal 156, 164 (heat measured by the ALMA telescope)", "https://doi.org/10.3847/1538-3881/aad9f2", 57.5),
+    "hiiaka": (185.0, "Fernández-Valenzuela and others 2025, Nature Communications 16, 10926 (Hiʻiaka passing in front of a star)", "https://doi.org/10.1038/s41467-025-65749-1", 10.0),
+    # 116 to 172 km wide: Fernández-Valenzuela and others 2026, as given in this paper
+    "weywot": (72.0, "Margoti and others 2026, arXiv 2610.30494 (Weywot passing in front of stars)", "https://arxiv.org/abs/2610.30494", 14.0),
 }
 
 # Moons of the far dwarf planets. JPL's satellite tables stop at Pluto, so these come from two places.
@@ -243,7 +284,9 @@ def moons():
             if den:
                 body["densityGcm3"] = den
         if body["id"] in MOON_RADII and "meanRadiusKm" not in body:
-            body["meanRadiusKm"], label, url = MOON_RADII[body["id"]]
+            body["meanRadiusKm"], label, url, error = MOON_RADII[body["id"]]
+            if error:
+                body["radiusErrorKm"] = error
             body["radiusSource"] = {"label": label, "url": url}
         if d:
             body["discovered"] = {"year": int(d[3][:4]), "by": d[4]}

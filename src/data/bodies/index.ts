@@ -19,9 +19,9 @@ const MAPPED = new Set([
 ]);
 // Seen by a spacecraft, but only one side or only from far off.
 const PARTLY = new Set([
-  'phobos', 'deimos', 'amalthea', 'thebe', 'hyperion', 'phoebe', 'janus', 'epimetheus', 'prometheus',
-  'pandora', 'atlas', 'pan', 'daphnis', 'helene', 'telesto', 'calypso', 'methone', 'pallene', 'polydeuces',
-  'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'puck', 'triton', 'proteus', 'larissa', 'nereid',
+  'phobos', 'deimos', 'amalthea', 'thebe', 'metis', 'adrastea', 'himalia', 'hyperion', 'phoebe', 'janus', 'epimetheus', 'prometheus',
+  'pandora', 'atlas', 'pan', 'daphnis', 'helene', 'telesto', 'calypso', 'methone', 'pallene', 'polydeuces', 'aegaeon',
+  'miranda', 'ariel', 'umbriel', 'titania', 'oberon', 'puck', 'cordelia', 'ophelia', 'bianca', 'cressida', 'desdemona', 'juliet', 'portia', 'rosalind', 'belinda', 'triton', 'proteus', 'larissa', 'naiad', 'thalassa', 'despina', 'galatea', 'nereid',
   'nix', 'hydra', 'kerberos', 'styx',
 ]);
 
@@ -60,7 +60,7 @@ const planets: Body[] = planetEntries.map(([slug, p]) => ({
 
 type Raw = {
   id: string; name: string; parent: string; orbit: KeplerOrbit; naifId?: number;
-  meanRadiusKm?: number; gmKm3S2?: number; densityGcm3?: number; rotationHours?: number;
+  meanRadiusKm?: number; radiusErrorKm?: number; gmKm3S2?: number; densityGcm3?: number; rotationHours?: number;
   discovered?: { year: number; by: string }; radiusSource?: Source;
   /** Where the orbit comes from when it is not JPL's satellite tables: the moons of the far dwarf planets. */
   orbitSource?: Source; orbitNote?: string; orientationUnknown?: boolean;
@@ -70,7 +70,7 @@ const moons: Body[] = (moonFile.moons as Raw[]).map((m) => {
   const seen = seenAs(m.id);
   return {
     id: m.id, name: m.name, kind: 'moon', parent: m.parent, orbit: m.orbit,
-    meanRadiusKm: m.meanRadiusKm, gmKm3S2: m.gmKm3S2, densityGcm3: m.densityGcm3,
+    meanRadiusKm: m.meanRadiusKm, radiusErrorKm: m.radiusErrorKm, gmKm3S2: m.gmKm3S2, densityGcm3: m.densityGcm3,
     look: lookFor(m.id, seen), seen, discovered: m.discovered, naifId: m.naifId,
     orbitNote: m.orbitNote, orientationUnknown: m.orientationUnknown,
     sources: [m.orbitSource ?? JPL_SATS, ...(m.radiusSource && m.radiusSource.label !== m.orbitSource?.label ? [m.radiusSource] : [])],

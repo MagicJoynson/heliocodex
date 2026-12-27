@@ -16,7 +16,6 @@ const BUDGET = {
   firstView: 500 * KB, // pictures a page loads straight away, that is every <img> not marked lazy
 };
 // pages that hold a long list on purpose, with their own ceiling
-const HTML_EXCEPTIONS = { 'atlas/saturn.html': 130 * KB }; // every one of Saturn's moons, drawn and listed
 const KEY_PAGES = ['index.html', 'stars/sirius.html', 'learn/the-milky-way/index.html', 'sky.html', 'explore.html'];
 
 const warnings = [];
@@ -40,10 +39,10 @@ try {
     // compression cannot be over it afterwards (with a kilobyte to spare for Brotli's own framing), so only the
     // bigger ones are compressed. CSS is always compressed: it is the sum that is limited.
     const raw = statSync(p).size;
-    const limit = p.endsWith('.html') ? (HTML_EXCEPTIONS[rel] ?? BUDGET.html) : p.endsWith('.js') ? BUDGET.script : 0;
+    const limit = p.endsWith('.html') ? BUDGET.html : p.endsWith('.js') ? BUDGET.script : 0;
     const size = text && raw > limit - KB ? brotliCompressSync(readFileSync(p)).length : raw;
     if (p.endsWith('.html')) for (const m of readFileSync(p, 'utf8').matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/g)) inline.add(m[1]);
-    if (p.endsWith('.html') && size > (HTML_EXCEPTIONS[rel] ?? BUDGET.html)) warn('HTML page', size, HTML_EXCEPTIONS[rel] ?? BUDGET.html, rel);
+    if (p.endsWith('.html') && size > BUDGET.html) warn('HTML page', size, BUDGET.html, rel);
     else if (p.endsWith('.js') && size > BUDGET.script) warn('Script', size, BUDGET.script, rel);
     else if (p.endsWith('.css')) css += size;
     else if (rel.startsWith('textures/') && size > BUDGET.texture) warn('3D texture', size, BUDGET.texture, rel);
