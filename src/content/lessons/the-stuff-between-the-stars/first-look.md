@@ -10,7 +10,7 @@ questions:
   - kind: recall
     q: "What is most of the stuff between the stars?"
     a: "Hydrogen gas."
-    why: "At least 99 parts in 100 are gas. Dust is between a half and 1 part in 100."
+    why: "At least 99 parts in 100 are gas, and only about a half to 1 part in 100 is dust."
   - kind: apply
     q: "A patch of the Milky Way looks like a hole with no stars. What is the likely cause?"
     a: "A dark cloud of dust and gas in front of the stars, like Barnard 68."
