@@ -72,12 +72,6 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
     <Crumbs trail={[['Stars', '/stars'], ['Constellations', '/stars/in'], [name, null]]} />
     <h1>{name}</h1>
   </ConstellationMap>
-  <header class="reading-head">
-    <p class="lead">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed below, brightest first.' : `The list below also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}{more > 0 && ` ${more === 1 ? 'One more that the eye can see has' : `${more} more that the eye can see have`} no distance we can use. ${more === 1 ? 'It is on the map but not in the list.' : 'They are on the map but not in the list.'}`}</p>
-  </header>
-  {named && (
-    <p class="con-name">{named.text} <span>(<a href={named.source.url} rel="noopener">{named.source.label}</a>)</span></p>
-  )}
   {here.length > 0 && (
     <section class="row con-worth">
       <div class="hang"><h2>Worth finding here</h2><p class="note">{COUNT[here.length] ?? `${here.length} things`} to look for inside the borders of {name}.{here.length > 1 && ' The best known first, then the brightest.'}</p></div>
@@ -106,6 +100,12 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
       </div>
     </section>
   )}
+  {named && (
+    <section class="row">
+      <div class="hang"><h2>The name</h2></div>
+      <div class="prose"><p>{named.text} <span class="con-src">(<a href={named.source.url} rel="noopener">{named.source.label}</a>)</span></p></div>
+    </section>
+  )}
   {photo && (
     <figure class="con-photo">
       <img src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} loading="lazy" decoding="async" sizes="(max-width: 760px) 100vw, 1100px" />
@@ -126,8 +126,9 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
     </div>
   </section>
   <section class="row">
-    <div class="hang sticks"><h2>Its stars</h2><p class="note">{stars.length} in all{stars.length > SHOWN ? `, the ${SHOWN} brightest shown first` : ''}. The dot shows each star's colour. Mag is how bright it looks: the lower the figure, the brighter, and the eye reaches about 6.5. Ly is light years.</p></div>
+    <div class="hang sticks"><h2>Its stars</h2><p class="note">The dot shows each star's colour. Mag is how bright it looks: the lower the figure, the brighter, and the eye reaches about 6.5. Ly is light years.</p></div>
     <div>
+      <p class="con-count">{byEye} {byEye === 1 ? 'star' : 'stars'} in {name} can be seen by eye from a dark place. {own === 0 ? 'None of them has a name of its own.' : own === 1 ? 'One has a name of its own.' : `${own} have names of their own.`} The rest go by a Greek letter, a number, or their place in a catalogue. {faint === 0 ? 'All of them are listed here, brightest first.' : `The list also has ${faint} fainter ${faint === 1 ? 'star that has a name' : 'stars that have names'}, so it holds ${stars.length}, brightest first.`}{more > 0 && ` ${more === 1 ? 'One more that the eye can see has' : `${more} more that the eye can see have`} no distance we can use. ${more === 1 ? 'It is on the map but not in the list.' : 'They are on the map but not in the list.'}`}</p>
       <ol class="plain-list con-list">
         {stars.slice(0, SHOWN).map((s) => (
           <li><i style={dot(s)}></i><a href={starHref(s)}>{s.name}</a><span>{figures(s)}</span></li>
@@ -178,8 +179,8 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
 </script>
 
 <style>
-  .con-name { max-width: 40rem; margin: 0 0 clamp(28px, 4vw, 48px); font: 300 1.15rem/1.55 var(--r-serif); }
-  .con-name span { font-size: .9375rem; color: var(--ink-faint); }
+  .con-src { font-size: .9375rem; color: var(--ink-faint); }
+  .con-count { margin: 0 0 1.2rem; max-width: 40rem; font: 300 1.0625rem/1.55 var(--r-serif); color: var(--ink-soft); }
   .cw { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr)); gap: 0 2.4rem; align-items: start; }
   .cw li { border-top: 1px solid var(--rule); padding: .9rem 0; max-width: none; }
   .cw a { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; align-items: center; text-decoration: none; }
