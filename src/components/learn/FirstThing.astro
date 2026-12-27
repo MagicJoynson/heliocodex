@@ -6,6 +6,10 @@ import CraterShadow from './CraterShadow.astro';
 import EuropaTide from './EuropaTide.astro';
 import StarDips from './StarDips.astro';
 import RockView from './RockView.astro';
+import TideMonth from './TideMonth.astro';
+import SunLines from './SunLines.astro';
+import WaveSound from './WaveSound.astro';
+import NearEyes from './NearEyes.astro';
 interface Props { id: string }
 const { id } = Astro.props;
 ---
@@ -14,6 +18,10 @@ const { id } = Astro.props;
 {id === 'ocean-moons' && <EuropaTide />}
 {id === 'planets-round-other-stars' && <StarDips />}
 {id === 'rubble-and-ice' && <RockView />}
+{id === 'tides' && <TideMonth />}
+{id === 'reading-starlight' && <SunLines />}
+{id === 'gravitational-waves' && <WaveSound />}
+{id === 'the-nearest-stars' && <NearEyes />}
 <script>
   import '../../lib/learn/first-things';
 </script>

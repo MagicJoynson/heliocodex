@@ -2,7 +2,7 @@
 // as a script of its own and adds no hash to the security policy, whose line has a fixed length.
 
 {
-  const root = document.querySelector<HTMLElement>('[data-light]');
+  const root = document.querySelector<HTMLElement>('.first-thing[data-light]');
   if (root) {
     const still = matchMedia('(prefers-reduced-motion: reduce)');
     const leg = (id: string) => root.querySelector<HTMLElement>(`[data-leg="${id}"]`)!;
@@ -59,7 +59,7 @@
 }
 
 {
-  const root = document.querySelector<HTMLElement>('[data-crater]');
+  const root = document.querySelector<HTMLElement>('.first-thing[data-crater]');
   if (root) {
     const canvas = root.querySelector('canvas')!, ground = canvas.getContext('2d')!;
     const turn = root.querySelector('input')!, round = root.querySelector<HTMLButtonElement>('[data-round]')!;
@@ -121,7 +121,7 @@
 }
 
 {
-  const root = document.querySelector<HTMLElement>('[data-tide]');
+  const root = document.querySelector<HTMLElement>('.first-thing[data-tide]');
   if (root) {
     const controls = root.querySelector<HTMLElement>('.ft-controls')!, lap = root.querySelector('input')!, round = root.querySelector<HTMLButtonElement>('[data-lap]')!;
     const moon = root.querySelector<SVGGElement>('[data-moon]')!, svg = root.querySelector('svg')!, say = root.querySelector<HTMLElement>('[data-say]')!;
@@ -163,7 +163,7 @@
 }
 
 {
-  const root = document.querySelector<HTMLElement>('[data-dips]');
+  const root = document.querySelector<HTMLElement>('.first-thing[data-dips]');
   if (root) {
     const dips: number[] = JSON.parse(root.dataset.dips!), days = Number(root.dataset.days);
     const day = root.querySelector('input')!, plot = root.querySelector<HTMLElement>('.ft-plot')!, say = root.querySelector<HTMLElement>('[data-say]')!;
@@ -205,7 +205,7 @@
 {
   // look round from the rock: the view already scrolls by touch and by the arrow keys; this adds a mouse drag
   // and joins the two copies of the turn, so that it has no end
-  const look = document.querySelector<HTMLElement>('[data-rock] .ft-look');
+  const look = document.querySelector<HTMLElement>('.first-thing[data-rock] .ft-look');
   if (look) {
     const turn = () => look.scrollWidth / 2;
     look.scrollLeft = turn() * (900 / 3600) - look.clientWidth * 0.75;
@@ -246,4 +246,207 @@
   }
 }
 
+{
+  // the harbour: slide the time from the Moon's passing to high water. The data comes only to readers of this lesson.
+  const root = document.querySelector<HTMLElement>('.first-thing[data-tides]');
+  if (root) Promise.all([import('../../data/tides-eastport.json'), import('./tide-view')]).then(([{ default: T }, { tideList, scene, down, moonAt }]) => {
+    const input = root.querySelector('input')!, el = (n: string) => root.querySelector<HTMLElement>(`[data-${n}]`)!;
+    const list = tideList(T), still = matchMedia('(prefers-reduced-motion: reduce)');
+    let at = list.findIndex((u) => u.h > 8 * 24 + 6), tide = list[at], frame = 0;
+    const set = (n: string, attrs: Record<string, string>) => Object.entries(attrs).forEach(([k, v]) => el(n).setAttribute(k, v));
+    const show = () => {
+      const v = scene(T, tide, +input.value);
+      set('water', { y: `${v.water}%`, height: `${96.5 - v.water}%` });
+      set('boat', { y: `${v.water - 22.1}%` });
+      set('glint', { y: `${v.water}%` });
+      set('rope', { y1: `${v.water - 4.6}%` });
+      set('peakname', { opacity: String(v.label(tide.cm)) });
+      el('person').style.strokeOpacity = String(v.sky.stars);
+      set('skytop', { 'stop-color': v.sky.top });
+      set('skylow', { 'stop-color': v.sky.low });
+      set('stars', { opacity: String(v.sky.stars) });
+      set('surface', { y1: `${v.water}%`, y2: `${v.water}%` });
+      set('disc', { cx: `${v.moon.x}%`, cy: `${v.moon.y}%` });
+      set('moon', { display: v.moon.alt > 0 ? 'inline' : 'none' });
+      el('time').textContent = v.time;
+      el('say').textContent = v.say;
+      input.setAttribute('aria-valuetext', `${v.time}. ${v.say}`);
+    };
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; el('play').textContent = 'Play the wait'; };
+    const choose = (i: number) => {
+      stop();
+      at = (i + list.length) % list.length;
+      tide = list[at];
+      input.min = (tide.moon.h - 1).toFixed(2);
+      input.max = (tide.h + 2).toFixed(2);
+      input.value = String(tide.moon.h);
+      const from = +input.min, to = +input.max;
+      set('track', { d: Array.from({ length: 30 }, (_, k) => moonAt(T, from + ((to - from) * k) / 29)).map((m, k, all) => (m.alt > 0 ? `${k && all[k - 1].alt > 0 ? 'L' : 'M'}${m.x} ${m.y}` : '')).join('') });
+      const y = down(tide.cm / 100);
+      set('peak', { y1: `${y}%`, y2: `${y}%` });
+      set('peakname', { y: `${y - 1}%` });
+      el('cursor').style.left = `${(tide.h / 720) * 100}%`;
+      show();
+    };
+    input.addEventListener('input', () => { stop(); show(); });
+    root.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => choose(at + +b.dataset.step!)));
+    el('play').addEventListener('click', () => {
+      if (frame) return stop();
+      let from = +input.value >= tide.h - 0.1 ? tide.moon.h : +input.value, then = performance.now();
+      el('play').textContent = 'Pause';
+      const tick = (now: number) => {
+        from = Math.min(tide.h, from + (now - then) / 800); // an hour of the sea in eight tenths of a second
+        then = now;
+        input.value = String(from);
+        show();
+        if (from < tide.h) frame = requestAnimationFrame(tick);
+        else stop();
+      };
+      frame = requestAnimationFrame(tick);
+    });
+    const motion = () => { el('play').hidden = still.matches; if (still.matches) stop(); };
+    still.addEventListener('change', motion);
+    motion();
+    root.querySelectorAll<HTMLElement>('.ft-controls').forEach((c) => { c.hidden = false; });
+    choose(at);
+  });
+}
+
+{
+  // the Sun's spectrum, a strip at a time, under a lamp's bright lines
+  const root = document.querySelector<HTMLElement>('.first-thing[data-lines]');
+  if (root) {
+    type Atom = { id: string; name: string; ink: string; strip: number; at: number[]; lead: string; find: string };
+    const atoms = JSON.parse(root.dataset.lines!) as Atom[];
+    const el = (n: string) => root.querySelector<HTMLElement>(`[data-${n}]`)!;
+    const input = root.querySelector('input')!, buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-atom]')];
+    let atom = atoms[0];
+    const show = (strip: number) => {
+      input.value = String(strip);
+      el('row').style.setProperty('--row', String(strip - 1));
+      el('mark').style.setProperty('--row', String(strip - 1));
+      el('row-name').textContent = `The Sun: strip ${strip} of 50`;
+      const found = strip === atom.strip;
+      root.classList.toggle('ft-found', found);
+      const name = atom.name.toLowerCase(), away = Math.abs(strip - atom.strip);
+      el('say').textContent = found
+        ? `They match: ${atom.at.length === 1 ? 'a dark gap' : `${atom.at.length === 2 ? 'two' : 'three'} dark gaps`}, just where ${atom.id === 'hydrogen' ? 'hydrogen’s red line' : name} shines. There is ${name} in the Sun.${atom.id === 'hydrogen' ? ' Its blue-green line is further down, in strip 36.' : ''}`
+        : away <= 4 ? 'Close. The gaps under the lines are not quite there yet.' : 'No match in this strip.';
+    };
+    const lamp = () => {
+      el('lamp').style.color = atom.ink;
+      el('lamp').replaceChildren(...atom.at.map((x) => Object.assign(document.createElement('i'), { style: `left:${x}%` })));
+      el('lamp-name').textContent = `The lamp: ${atom.id === 'hydrogen' ? 'hydrogen’s red line' : atom.name.toLowerCase()}`;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.atom === atom.id)));
+      el('title').textContent = `Find ${atom.name.toLowerCase()} in sunlight`;
+      el('lead').textContent = `${atom.lead} The Sun’s light, spread out, is below, cut into fifty strips. Find the strip with ${atom.find}.`;
+    };
+    input.addEventListener('input', () => show(+input.value));
+    buttons.forEach((b) => b.addEventListener('click', () => { atom = atoms.find((a) => a.id === b.dataset.atom)!; lamp(); show(+input.value); }));
+    el('mark').parentElement!.addEventListener('click', (e) => {
+      const box = (e.currentTarget as HTMLElement).getBoundingClientRect();
+      show(Math.max(1, Math.min(50, Math.floor(((e.clientY - box.top) / box.height) * 50.07) + 1)));
+    });
+    root.querySelectorAll<HTMLElement>('.ft-controls').forEach((c) => { c.hidden = false; });
+    show(9);
+  }
+}
+
 export {};
+
+{
+  // the first gravitational wave, played only when asked
+  const root = document.querySelector<HTMLElement>('.first-thing[data-gw-sound]');
+  if (root) import('../../data/gw150914.json').then(({ default: W }) => {
+    const say = root.querySelector<HTMLElement>('[data-say]')!, cursor = root.querySelector<HTMLElement>('[data-cursor]')!;
+    const hanford = root.querySelector<SVGElement>('[data-hanford]')!, both = root.querySelector<HTMLButtonElement>('[data-both]')!;
+    const rate = 1 / W.step, n = W.clear.livingston.length;
+    // The signal is split into its pitches and rebuilt: slowed without dropping in pitch, and raised if asked.
+    const voice = (x: number[], slow: number, hz: number) => {
+      const re = new Float64Array(n), im = new Float64Array(n);
+      for (let k = 0; k <= n / 2; k++) {
+        const w = k === 0 || k === n / 2 ? 1 : 2;
+        let a = 0, b = 0;
+        for (let t = 0; t < n; t++) { const p = (2 * Math.PI * k * t) / n; a += x[t] * Math.cos(p); b -= x[t] * Math.sin(p); }
+        for (let t = 0; t < n; t++) { const p = (2 * Math.PI * k * t) / n; re[t] += (w * (a * Math.cos(p) - b * Math.sin(p))) / n; im[t] += (w * (a * Math.sin(p) + b * Math.cos(p))) / n; }
+      }
+      const size = Array.from(re, (v, t) => Math.hypot(v, im[t]));
+      const turn: number[] = [];
+      re.forEach((v, t) => { const p = Math.atan2(im[t], v); turn.push(t ? p + 2 * Math.PI * Math.round((turn[t - 1] - p) / (2 * Math.PI)) : p); });
+      // 16,384 samples a second, which every browser can play
+      const up = 16384 * W.step, out = new Float32Array(Math.round(n * slow * up));
+      for (let i = 0; i < out.length; i++) {
+        const t = Math.min(i / up / slow, n - 1.001), a = Math.floor(t), f = t - a;
+        out[i] = (size[a] + (size[a + 1] - size[a]) * f) * Math.cos(slow * (turn[a] + (turn[a + 1] - turn[a]) * f) + (2 * Math.PI * hz * i) / 16384);
+      }
+      // a gentle level, with soft ends so there is no click
+      const top = out.reduce((m, v) => Math.max(m, Math.abs(v)), 0), ramp = 300;
+      for (let i = 0; i < out.length; i++) out[i] *= (0.3 / top) * Math.min(1, i / ramp, (out.length - i) / ramp);
+      return out;
+    };
+    let audio: AudioContext | undefined, source: AudioBufferSourceNode | undefined, playing: HTMLButtonElement | undefined, frame = 0;
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const stop = () => {
+      cancelAnimationFrame(frame);
+      cursor.hidden = true;
+      if (playing) playing.textContent = playing.dataset.label!;
+      playing = undefined;
+      if (source) { source.onended = null; source.stop(); source = undefined; }
+    };
+    const play = (b: HTMLButtonElement) => {
+      const again = playing === b;
+      stop();
+      if (again) return;
+      const slow = +b.dataset.slow!, hz = +b.dataset.hear!;
+      audio ??= new AudioContext();
+      audio.resume();
+      const samples = voice(W.clear.livingston, slow, hz), buffer = audio.createBuffer(1, samples.length, 16384);
+      buffer.copyToChannel(samples, 0);
+      source = audio.createBufferSource();
+      source.buffer = buffer;
+      source.connect(audio.destination);
+      source.onended = stop;
+      source.start();
+      playing = b;
+      b.dataset.label ??= b.textContent!;
+      b.textContent = 'Stop';
+      say.textContent = slow === 1 ? 'Playing at true speed: a fifth of a second.' : hz ? 'Playing eight times slower, every pitch raised.' : 'Playing eight times slower, at the same pitches.';
+      if (still.matches) return;
+      const from = audio.currentTime;
+      cursor.hidden = false;
+      const step = () => {
+        const f = (audio!.currentTime - from) / buffer.duration;
+        cursor.style.left = `${Math.min(1, Math.max(0, f)) * 100}%`;
+        if (f < 1) frame = requestAnimationFrame(step);
+      };
+      step();
+    };
+    root.querySelectorAll<HTMLButtonElement>('[data-hear]').forEach((b) => b.addEventListener('click', () => play(b)));
+    both.addEventListener('click', () => {
+      const on = both.getAttribute('aria-pressed') !== 'true';
+      both.setAttribute('aria-pressed', String(on));
+      both.textContent = on ? 'Hide the second detector' : 'Show the second detector';
+      hanford.style.display = on ? '' : 'none';
+      say.textContent = on
+        ? 'Two machines about 3,000 km apart drew the same shape. Blue is Hanford, Washington: the wave reached it about 7 thousandths of a second later, so its line is moved back, and turned over to match.'
+        : 'Orange: the detector at Livingston, Louisiana.';
+    });
+    root.querySelector<HTMLElement>('.ft-controls')!.hidden = false;
+  });
+}
+
+{
+  // the neighbours: take away all that eyes cannot find
+  const root = document.querySelector<HTMLElement>('.first-thing[data-near]');
+  if (root) {
+    const button = root.querySelector<HTMLButtonElement>('[data-eyes]')!, say = root.querySelector<HTMLElement>('[data-say]')!;
+    const all = say.textContent!;
+    button.addEventListener('click', () => {
+      const on = root.toggleAttribute('data-eyes-only');
+      button.setAttribute('aria-pressed', String(on));
+      button.textContent = on ? 'Show them all again' : 'Only what your eyes can see';
+      say.textContent = on ? 'Two points of light are left: Alpha Centauri and Sirius. From Britain only Sirius is left: Alpha Centauri never rises there.' : all;
+    });
+    button.parentElement!.hidden = false;
+  }
+}

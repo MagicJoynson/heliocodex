@@ -1,0 +1,49 @@
+---
+// The first thing on "Gravitational waves": the first one ever caught, as a line that can also be played. The readings
+// are the Gravitational Wave Open Science Center's (CC BY 4.0), filtered by scripts/build-gw150914.py (its second, clearer copy). Nothing sounds
+// until a button is pressed, and the line shows the rise without any sound.
+import CSS from './first-thing.css?inline';
+import W from '../../data/gw150914.json';
+const { livingston, hanford } = W.clear;
+const path = (v: number[]) => v.map((y, i) => `${i ? 'L' : 'M'}${i} ${(60 - y * 56).toFixed(1)}`).join('');
+const n = livingston.length;
+const length = +(n * W.step).toFixed(2);
+// the stretch in which the signal stands out of the noise, in seconds from the start of the line
+const from = 0.1, to = 0.17, at = (s: number) => Math.round(s / W.step);
+const lit = (v: number[]) => path(v).split('L').slice(at(from), at(to)).join('L').replace(/^/, 'M').replace(/^MM/, 'M');
+---
+<section class="first-thing" data-gw-sound aria-labelledby="ft-wave">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-wave">Listen to two black holes join</h2>
+  <p>On 14 September 2015 two detectors in the United States recorded this. Watch the line, or play it: the waves come faster, grow, and stop.</p>
+  <figure class="ft-map ft-full">
+    <div style="position:relative">
+      <svg viewBox={`0 0 ${n} 120`} preserveAspectRatio="none" style="display:block;width:100%;height:clamp(200px,32vh,280px);background:#05080f" role="img" aria-label="A wavy line, a fifth of a second long. The waves get closer together and taller, reach their biggest, then die away.">
+        <g data-hanford style="display:none" fill="none" stroke="#7fc4ff" stroke-width="1.5">
+          <path d={path(hanford)} stroke-opacity=".35" vector-effect="non-scaling-stroke" />
+          <path d={lit(hanford)} vector-effect="non-scaling-stroke" />
+        </g>
+        <path d={path(livingston)} fill="none" stroke="var(--accent)" stroke-opacity=".35" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <path d={lit(livingston)} fill="none" stroke="var(--accent)" stroke-width="2" vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="ft-cursor" data-cursor hidden aria-hidden="true"></span>
+    </div>
+    <p style="margin:0;font-size:.875rem;color:var(--ink-soft)">
+      <span style={`display:block;margin-left:${(from / length) * 100}%;width:${((to - from) / length) * 100}%;border-top:1.5px solid var(--accent)`}></span>
+      <span style={`display:block;text-align:right;padding-right:${100 - (to / length) * 100}%`}>the two black holes</span>
+    </p>
+    <p style="display:flex;justify-content:space-between;margin:.25rem 0 0;font-size:.875rem;color:var(--ink-soft)"><span>0 seconds</span><span>{length / 2}</span><span>{length} seconds</span></p>
+    <div class="ft-controls ft-full" hidden>
+      <button type="button" data-hear="0" data-slow="1">Play it</button>
+      <button type="button" data-hear="0" data-slow="8">Play it slowly</button>
+      <button type="button" data-hear="400" data-slow="8">Slowly and higher</button>
+      <button type="button" data-both aria-pressed="false">Show the second detector</button>
+    </div>
+    <p class="ft-say" role="status" data-say>Orange: the detector at Livingston, Louisiana.</p>
+    <figcaption><b data-k="diagram">Measured, then filtered.</b> Noise is turned down so the signal can be seen and heard.
+      <details><summary>How this was made</summary>Each pitch is weighed against the detector’s usual noise at that pitch, and only waves of 35 to 250 a second are kept. “Play it” is at true speed and true pitch, over in a fifth of a second. “Play it slowly” takes eight times as long and keeps the pitches, and the marker moves with it. “Slowly and higher” also raises every pitch by 400 waves a second, for small speakers. It was not a sound in space: your speaker moves in step with the stretching the detector measured.</details>
+      <span class="cap-credit">LIGO Hanford and Livingston readings of GW150914, <a href="https://gwosc.org/eventapi/html/GWTC-1-confident/GW150914/v3/">Gravitational Wave Open Science Center</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></figcaption>
+  </figure>
+  <p class="ft-big">This is the last fifth of a second of two black holes, about 36 and 29 times the mass of the Sun, becoming one.</p>
+  <p class="ft-note">At its biggest the stretch was about one part in a thousand billion billion. Over a detector’s 4 km arm that is far less than the width of a proton.</p>
+</section>

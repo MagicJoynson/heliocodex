@@ -1,6 +1,8 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NOAA Tides and Currents, station 8410140, Eastport, Maine: water levels and datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140" }
+  - { label: "NOAA Tides and Currents, station 8518750, The Battery, New York: datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8518750" }
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA, Io facts (tidal heating keeps much of the crust liquid)", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/facts/" }

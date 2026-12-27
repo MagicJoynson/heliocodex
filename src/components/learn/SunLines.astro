@@ -1,0 +1,40 @@
+---
+// The first thing on "Reading starlight": find, in the Sun's spectrum, the dark twins of the lines an element gives
+// off in a lamp. The picture is NOIRLab's (CC BY 4.0): fifty strips of 60 angstroms, 4,000 to 7,000, each read left to
+// right, red at the top. Line wavelengths from the NIST Handbook of basic atomic spectroscopic data.
+import CSS from './first-thing.css?inline';
+const ATOMS = [
+  { id: 'sodium', name: 'Sodium', ink: '#ffd23a', lines: [5889.95, 5895.924], lead: 'A hot sodium lamp gives off two yellow lines and little else.', find: 'two dark gaps exactly under the lamp’s two lines' },
+  { id: 'hydrogen', name: 'Hydrogen', ink: '#ff6a5a', lines: [6562.8], lead: 'Hot hydrogen gives off a few lines, the strongest of them red.', find: 'a dark gap exactly under that red line' },
+  { id: 'magnesium', name: 'Magnesium', ink: '#8dff9e', lines: [5167.322, 5172.684, 5183.604], lead: 'Hot magnesium gives off three green lines close together.', find: 'three dark gaps exactly under those three lines' },
+].map((a) => ({ ...a, strip: 50 - Math.floor((a.lines[0] - 4000) / 60), at: a.lines.map((w) => +(((w - 4000) % 60) / 0.6).toFixed(2)) }));
+const na = ATOMS[0];
+---
+<section class="first-thing" data-lines={JSON.stringify(ATOMS)} aria-labelledby="ft-lines">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-lines" data-title>Find sodium in sunlight</h2>
+  <p data-lead>{na.lead} The Sun’s light, spread out, is below, cut into fifty strips. Find the strip with {na.find}.</p>
+  <figure class="ft-map ft-full">
+    <div class="ft-controls ft-full" hidden role="group" aria-label="Which lamp">
+      {ATOMS.map((a, i) => <button type="button" data-atom={a.id} aria-pressed={i === 0 ? 'true' : 'false'}>{a.name}</button>)}
+    </div>
+    <p class="ft-strip-name" data-lamp-name>The lamp: sodium</p>
+    <div class="ft-strip ft-lamp" data-lamp style={`color:${na.ink}`} role="img" aria-label="The lamp’s bright lines">
+      {na.at.map((x) => <i style={`left:${x}%`}></i>)}
+    </div>
+    <p class="ft-strip-name" data-row-name>The Sun: strip {na.strip} of 50</p>
+    <div class="ft-strip ft-sunrow" data-row style={`--row:${na.strip - 1}`} role="img" aria-label="One strip of the Sun’s spectrum, crossed by dark lines."></div>
+    <div class="ft-controls ft-full" hidden>
+      <label for="ft-strip">Which strip</label>
+      <input id="ft-strip" type="range" min="1" max="50" step="1" value={na.strip} />
+    </div>
+    <p class="ft-say" data-say role="status">They match: two dark gaps, just where sodium shines. There is sodium in the Sun.</p>
+    <div class="ft-whole">
+      <img src="/img/learn/solar-spectrum-kitt-peak.jpg" alt="All fifty strips of the Sun’s spectrum, red at the top to violet at the bottom, crossed all over by short dark marks." width="1100" height="734" loading="lazy" />
+      <span data-mark style={`--row:${na.strip - 1}`} aria-hidden="true"></span>
+    </div>
+    <figcaption><b data-k="measured">A picture made from a spectrograph’s readings.</b> The Sun’s light from 400 to 700 nanometres, measured at Kitt Peak. Each strip covers 6 nanometres. The lamp strips are drawn from measured wavelengths. <span class="cap-credit">Spectrum: N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0. Wavelengths: NIST.</span></figcaption>
+  </figure>
+  <p class="ft-big">Most of the dark gaps are atoms in the Sun, taking their own colours out of the light.</p>
+  <p class="ft-note">A kind of atom swallows the very colours it would give off. So most of the dark lines are a list of what is in the Sun’s outer layer, read from 150 million kilometres away. Some, mostly in the red, are made by the Earth’s own air, because this was measured from the ground: the even comb near the top right is our oxygen. Helium was first noticed in the Sun’s light, before anyone had found it on Earth.</p>
+</section>

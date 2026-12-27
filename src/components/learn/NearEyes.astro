@@ -1,0 +1,28 @@
+---
+// The first thing on "The nearest stars": the map of our neighbours, and a button that leaves only what eyes can find.
+// The map is the one drawn in this lesson's "How it works" page, read from there, so there is only one map to mend.
+// Within 10 light years the star list (HYG 4.4) holds every star in the RECONS list of the nearest hundred systems.
+import CSS from './first-thing.css?inline';
+import words from '../../content/lessons/the-nearest-stars/how-it-works.md?raw';
+const map = words.match(/<svg class="chart"[^>]*aria-label="A map with the Sun[\s\S]*?<\/svg>/)?.[0];
+if (!map) throw new Error('the nearest stars map is no longer in how-it-works.md');
+// to the eye Alpha Centauri is one point, so it has one name, at the end of the line that was Proxima's
+const drawn = map.replace(/<\/svg>$/, '<text class="ft-one" x="418" y="618" text-anchor="end" fill="#ece7dc"><a href="/stars/rigil-kentaurus" aria-label="Alpha Centauri, 4.4 light years"><tspan text-decoration="underline">Alpha Centauri</tspan></a><tspan dx="14" fill="#a9a396">4.4</tspan></text></svg>');
+---
+<section class="first-thing" data-near aria-labelledby="ft-near">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-near">Which neighbours can you see?</h2>
+  <p>Here are the stars within 10 light years of the Sun, each at its true distance. Now look with your own eyes.</p>
+  <figure class="ft-map ft-near">
+    <div class="ft-controls ft-full" hidden>
+      <button type="button" data-eyes aria-pressed="false">Only what your eyes can see</button>
+    </div>
+    <p class="ft-say" role="status" data-say>Eight are named. In grey are Gliese 65, a pair of faint stars; Luhman 16, a pair of brown dwarfs; and WISE 0855, a single, colder one.</p>
+    <Fragment set:html={drawn} />
+    <figcaption><b data-k="diagram">A diagram.</b> Height above or below the sky’s equator is flattened away.
+      <details><summary>What the map leaves out</summary>The white dwarf beside Sirius is too close to it to draw. Brown dwarfs, or failed stars, are not in the star list this map is drawn from. Luhman 16 is a pair of them. WISE 0855 is a single one, lighter still, perhaps only 3 to 10 times the mass of Jupiter. Within 10 light years that list has every star in the RECONS list of the nearest hundred systems. Further out it lacks some of the faintest red dwarfs, such as SO 0253+1652, 12.6 light years away. See <a href="http://www.recons.org/TOP100.posted.htm">the RECONS list</a>.</details>
+      <span class="cap-credit">Drawn by Heliocodex from the HYG star database, CC BY-SA 4.0.</span></figcaption>
+  </figure>
+  <p class="ft-big">Eleven stars lie within 10 light years of the Sun. Your eyes can find three of them, in two points of light.</p>
+  <p class="ft-note">The two are Alpha Centauri, whose two stars look like one, and Sirius, the brightest star of the night. The nearest of all, Proxima, is far too faint. From Britain only Sirius is left, because Alpha Centauri never rises there.</p>
+</section>

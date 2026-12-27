@@ -2,6 +2,9 @@
 // with object-fit is allowed. Needs a running preview of the built site and Playwright (not a project dependency, so it is
 // looked up from PLAYWRIGHT_PATH or the usual global places). Run: npm run build, npx astro preview --port 4399,
 // then: node scripts/check-picture-shapes.mjs [http://localhost:4399]
+// Not seen here, on purpose: the one strip of the Sun's spectrum on Reading starlight (.ft-sunrow) is a background
+// picture, made many times taller so that it can be read. A strip's height carries nothing, only where its lines sit,
+// so there is no true shape to keep.
 import { createRequire } from 'node:module';
 import { readdirSync } from 'node:fs';
 

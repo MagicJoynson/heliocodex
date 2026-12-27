@@ -4,6 +4,7 @@ sources:
   - { label: "The Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
   - { label: "The Nobel Prize in Physics 2017, popular science background", url: "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2017.pdf" }
   - { label: "Nobel Prize in Physics 1993, press release: the binary pulsar", url: "https://www.nobelprize.org/prizes/physics/1993/press-release/" }
+  - { label: "Abbott and others 2016, Observation of gravitational waves from a binary black hole merger", url: "https://arxiv.org/abs/1602.03837" }
 questions:
   - kind: recall
     q: "What made the first gravitational wave ever caught, on 14 September 2015?"

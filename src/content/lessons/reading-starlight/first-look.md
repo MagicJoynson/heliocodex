@@ -1,6 +1,11 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "Bertaux and others, TAPAS: the air’s own absorption lines, for astronomers (arXiv 1311.4169)", url: "https://arxiv.org/abs/1311.4169" }
+  - { label: "NOIRLab, High resolution solar spectrum (N. A. Sharp)", url: "https://noirlab.edu/public/images/noao-sun/" }
+  - { label: "NIST, Handbook of Basic Atomic Spectroscopic Data: strong lines of sodium", url: "https://physics.nist.gov/PhysRefData/Handbook/Tables/sodiumtable2.htm" }
+  - { label: "NIST: strong lines of hydrogen", url: "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm" }
+  - { label: "NIST: strong lines of magnesium", url: "https://physics.nist.gov/PhysRefData/Handbook/Tables/magnesiumtable2.htm" }
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }
   - { label: "Royal Society, Ramsay, On a Gas showing the Spectrum of Helium (1895)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1895_0006" }

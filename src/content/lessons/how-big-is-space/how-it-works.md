@@ -17,7 +17,7 @@ sources:
   - { label: "NASA, Asteroid facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "NASA, Pioneer 10", url: "https://science.nasa.gov/mission/pioneer-10/" }
   - { label: "NASA, Pioneer 10 crosses the asteroid belt", url: "https://www.nasa.gov/image-article/pioneer-10-crosses-the-asteroid-belt/" }
-  - { label: "Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt? (average gap about 965,600 km, quoting a university planetarium)", url: "https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" }
+  - { label: "NASA, Dawn FAQ: the average distance between asteroids", url: "https://science.nasa.gov/mission/dawn/faq/" }
   - { label: "Mudgway, Uplink-Downlink: a history of the Deep Space Network (NASA SP-4227), radar returns from Venus in 1961", url: "https://www.nasa.gov/wp-content/uploads/2023/04/sp-4227.pdf" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
@@ -36,7 +36,7 @@ questions:
     why: "Galaxies are packed far closer for their size than stars are, so they run into each other often, while stars almost never collide."
   - kind: mistake
     q: "Is the asteroid belt a crowded field of rocks that spacecraft must dodge?"
-    a: "No. Neighbouring asteroids are about a million km apart."
+    a: "No. By a NASA estimate, those a mile or more across are about 3 million km apart."
     why: "A million km is more than twice the Earth–Moon gap, so the belt is mostly empty space and spacecraft pass through without trouble."
 ---
 No single ruler works for space. Each step outward is so much bigger than the last that the only sensible way to count is in powers of ten, with a new unit every few steps.
@@ -99,7 +99,7 @@ Voyager 1 is the fastest thing to have left the Solar System, and it has been fl
 
 **A common mistake: the pictures in books.** Nearly every picture of the Solar System shows the planets as fat balls in a row, close together. No picture on a page can show both their sizes and their distances truly. On a page 30 cm wide with Neptune at the edge, the Sun would be a dot a tenth of a millimetre across and the Earth too small to print.
 
-**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that the average gap between neighbours is close to a million kilometres, more than twice the distance from the Earth to the Moon.&#8288;<a class="src" href="https://www.astronomy.com/science/how-do-spacecraft-avoid-collisions-in-the-asteroid-belt/" aria-label="Source: Astronomy magazine, How do spacecraft avoid collisions in the asteroid belt?"></a> Spacecraft have crossed it many times without trouble.&#8288;<a class="src" href="https://science.nasa.gov/mission/pioneer-10/" aria-label="Source: NASA, Pioneer 10"></a> From one asteroid you would see the next as a point of light, if at all.
+**Another: the asteroid belt is crowded.** Films show spacecraft dodging rocks. The belt holds millions of asteroids, but it is so large that by a NASA estimate those a mile or more across are, on average, about 3 million kilometres apart, nearly eight times the distance from the Earth to the Moon.&#8288;<a class="src" href="https://science.nasa.gov/mission/dawn/faq/" aria-label="Source: NASA, Dawn FAQ"></a> Spacecraft have crossed it many times without trouble.&#8288;<a class="src" href="https://science.nasa.gov/mission/pioneer-10/" aria-label="Source: NASA, Pioneer 10"></a> From one asteroid you would see the next as a point of light, if at all.
 
 **How much is out there.** Our galaxy holds 100 to 400 billion stars, and the part of the universe that can be seen holds galaxies in numbers of the same order or more. The distances between stars are huge compared with the stars themselves, which is why they almost never collide. Galaxies are another matter. The Andromeda Galaxy is only about 25 widths of the Milky Way away, so galaxies are packed far closer for their size than stars are, and they run into each other often.
 
