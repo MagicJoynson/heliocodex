@@ -114,7 +114,11 @@ export function createGasClouds(lite: boolean) {
     // the picture read at `wide` by `tall` thousand kilometres a tile; a whole number of tiles goes round the world
     const n = (u: any, v: any, wide: number, tall: number, shift = 0) => texture(tex, vec2(u.div(circ / Math.max(1, Math.round(circ / wide))).add(shift), v.div(tall).add(shift * 0.7))) as any;
     const c = id === 'saturn' ? saturn(n, x, y, base, lite) : id === 'jupiter' ? jupiter(n, x, y, base, circ, lite, low && { cast: sunAlong(p, low.sun), amount: low.amount }) : id === 'uranus' ? uranus(n, x, y, base) : id === 'neptune' ? neptune(n, x, y, base) : venus(n, x, y, base);
-    return mix(base, c, near);
+    // (no detail toward Jupiter's poles: nothing we have maps them, and the made-up clouds wind into rings there. The
+    // detail goes out over a wide, ragged edge, read off the noise picture flat across the pole so that it has no seam)
+    if (id !== 'jupiter') return mix(base, c, near);
+    const ragged = (texture(tex, p.xz.mul(1.3)) as any).r.sub(0.5).mul(0.55).add((texture(tex, p.zx.mul(3.7).add(0.3)) as any).g.sub(0.5).mul(0.3));
+    return mix(base, c, near.mul(smoothstep(0.72, 1.3, p.y.asin().abs().add(ragged)).oneMinus()));
   }
   return Object.assign(colour, {
     /** a cloudy world is being headed for; `now` if its cloud detail should already be showing */

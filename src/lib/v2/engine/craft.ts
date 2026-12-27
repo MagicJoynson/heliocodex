@@ -6,6 +6,7 @@ import { createKit, type Kit } from './craft-kit';
 import { drawVoyager } from './craft-voyager';
 import { drawWebb } from './craft-webb';
 import { drawJuno } from './craft-juno';
+import { junoPassAt, junoPath } from './juno-pass';
 import juno from '../../../data/juno-orbit.json';
 import { drawCassini } from './craft-cassini';
 import cassini from '../../../data/cassini-orbit.json';
@@ -151,7 +152,7 @@ function rowAt(id: string, jd: number): V3 {
 export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter: () => V3; saturn: () => V3 }) {
   /** where it is from the Sun */
   function placeAt(id: string, jd: number): V3 {
-    if (CRAFT[id].atJupiter) return add(o.jupiter(), junoAt(jd));
+    if (CRAFT[id].atJupiter) return add(o.jupiter(), junoPassAt(jd) ?? junoAt(jd));
     if (CRAFT[id].atSaturn) return add(o.saturn(), cassiniAt(jd));
     if (!CRAFT[id].nearEarth) return rowAt(id, jd);
     const t = rows[id.slice(6)], earth = o.earth();
@@ -217,7 +218,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     return [z, up, cross(z, up)];
   }
   /** how far it has turned over, how far it has faded from sight, and how strongly its path is drawn */
-  const fx = { turn: 0, fade: 0, path: 0, mark: 0 };
+  const fx = { turn: 0, fade: 0, path: 0, mark: 0, way: 0, name: 0 };
   let line: THREE.Line | undefined;
   /** the last two orbits round Saturn, as a fine line; only from far enough off that it is not a wire through the craft */
   function drawPath(cam: V3, on: number) {
@@ -234,6 +235,22 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
     (line.material as THREE.LineBasicMaterial).opacity = on * 0.75;
     line.visible = on > 0.01;
   }
+  // Juno's way past Jupiter on its first close pass, drawn only during the ride
+  let way: THREE.Line | undefined;
+  function drawWay(cam: V3, on: number) {
+    if (!way) {
+      if (!on) return;
+      const curve = new THREE.CatmullRomCurve3(junoPath().map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+      way = new THREE.Line(new THREE.BufferGeometry().setFromPoints(curve.getPoints(1600)), new THREE.LineBasicMaterial({ color: 0xffb347, transparent: true, depthWrite: false }));
+      way.frustumCulled = false;
+      o.scene.add(way);
+    }
+    const p = o.jupiter();
+    way.position.set(p[0] - cam[0], p[1] - cam[1], p[2] - cam[2]);
+    (way.material as THREE.LineBasicMaterial).opacity = on * 0.75;
+    way.visible = on > 0.01;
+  }
+  let junoTag: THREE.Sprite | undefined;
   return {
     fx,
     ids: () => Object.keys(CRAFT),
@@ -317,6 +334,7 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
       // (the path shows on the way in, and whenever the view stands well back from the craft near Saturn)
       const off = focus === 'craft:cassini' && flying(focus, jd) ? len(sub(placeAt(focus, jd), cam)) : 0;
       drawPath(cam, off ? Math.max(fx.path, THREE.MathUtils.smoothstep(off, 2e7, 8e7)) * (off > 2e5 ? 1 : 0) : 0);
+      drawWay(cam, focus === 'craft:juno' ? fx.way : 0);
       for (const [id, g] of made) {
         const at = placeAt(id, jd), rel = sub(at, cam), far = len(rel);
         g.holder.position.set(rel[0], rel[1], rel[2]);
@@ -352,7 +370,11 @@ export function createCraft(o: { scene: THREE.Object3D; earth: () => V3; jupiter
           if (fx.mark && !g.tag) { g.tag = label('Cassini'); g.tag.center.set(0.5, -0.1); g.holder.add(g.tag); }
           if (g.tag) { g.tag.visible = fx.mark > 0.01; g.tag.material.opacity = fx.mark; g.tag.scale.set((110 / pxPerRad) * far, (27.5 / pxPerRad) * far, 1); }
         }
-        g.dot.scale.setScalar(((14 + (CRAFT[id].atSaturn ? fx.path * 16 : 0)) / pxPerRad) * far);
+        if (id === 'craft:juno') {
+          if (fx.name && !junoTag) { junoTag = label('Juno'); junoTag.center.set(0.5, -0.1); g.holder.add(junoTag); }
+          if (junoTag) { junoTag.visible = fx.name > 0.01; junoTag.material.opacity = fx.name; junoTag.scale.set((110 / pxPerRad) * far, (27.5 / pxPerRad) * far, 1); }
+        }
+        g.dot.scale.setScalar(((14 + (CRAFT[id].atSaturn ? fx.path * 16 : id === 'craft:juno' ? fx.way * 16 : 0)) / pxPerRad) * far);
       }
     },
   };
