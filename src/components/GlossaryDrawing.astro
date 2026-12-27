@@ -138,7 +138,7 @@ export const DRAWN: Record<string, { label: string; says: string }> = {
   },
   'radiative-zone': {
     label: 'The Sun cut open: the core in the middle, then the thick radiative zone out to about seven tenths of the way, then the convective zone out to the surface.',
-    says: 'Energy is made in the core, the inner quarter. Through the radiative zone it works outwards as light, absorbed and given out again countless times. In the outer third, the convective zone, rising and sinking gas carries it. The layers are drawn to scale.',
+    says: 'Energy is made in the core, the inner quarter. Through the radiative zone it works outwards as light, absorbed and given out again countless times. In the outer third, the convective zone, rising and sinking gas carries it round in loops. The black zigzag is the slow, knocked-about path of light from the core. The layers are drawn to scale.',
   },
   resonance: {
     label: 'Three moons circle Jupiter. The inner one goes round four times and the middle one twice while the outer one goes round once.',
@@ -205,6 +205,8 @@ const shot = (k: number, to: number) => {
 const on = (cx: number, cy: number, r: number, deg: number) => ({ cx: +(cx + r * Math.cos(deg * rad)).toFixed(1), cy: +(cy - r * Math.sin(deg * rad)).toFixed(1) });
 const wave = (x0: number, x1: number, y: number, len: number) => `M${Array.from({ length: (x1 - x0) / 2 + 1 }, (_, i) => `${x0 + 2 * i} ${(y - 22 * Math.cos((2 * Math.PI * 2 * i) / len)).toFixed(1)}`).join(' L')}`;
 const specks = (n: number, r0: number, r1: number) => Array.from({ length: n }, (_, i) => on(180, 140, r0 + Math.abs(Math.sin(i * 12.9898) * 43758.5453 % 1) * (r1 - r0), i * 137.508 + Math.sin(i * 78.233) * 9));
+// spread thickest at the middle: the mean of two plain hashes, from -1 to 1
+const scatter = (n: number) => ((Math.sin(n * 12.9898) * 43758.5453) % 1 + (Math.sin(n * 78.233) * 24634.6345) % 1) / 2;
 const orbits = key === 'keplers-laws' ? frames('gd-kep', onKepler)
   : key === 'ecliptic' ? frames('gd-home', home) + frames('gd-seenat', seen)
   : key === 'precession' ? lean() + frames('gd-tip', (t) => { const [x, y] = tip(t); return [x, y]; })
@@ -500,7 +502,7 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           <circle cx="50" cy="120" r="7" class="gd-earth-ball" />
           <path class="gd-ghost" d="M57 120 H226 M254 120 H303" />
           <text x="62" y="112">farthest</text>
-          <text x="290" y="112" text-anchor="middle">nearest</text>
+          <text x="298" y="102" text-anchor="end">nearest</text>
           <text x="12" y="240">aphelion</text><path class="gd-ghost" d="M38 224 L49 130" />
           <text x="348" y="240" text-anchor="end">perihelion</text><path class="gd-ghost" d="M322 224 L311 130" />
         </Fragment>
@@ -528,8 +530,8 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           <path class="gd-ghost" d={`M180 135 H${on(180, 135, 104, 0).cx}`} />
           <path class="gd-line" d={`M180 135 L${on(180, 135, 104, 48.6).cx} ${on(180, 135, 104, 48.6).cy}`} />
           {[0, 48.6].map((d) => <Fragment><circle {...on(180, 135, 62, d)} r="6" class="gd-earth-ball" /><circle {...on(180, 135, 104, d)} r="7" class="gd-red" /></Fragment>)}
-          <text x="292" y="140">first</text>
-          <text x="258" y="46">780 days</text><text x="258" y="27">about</text><text x="258" y="65">later</text>
+          <text x="300" y="140">first</text>
+          <text x="266" y="27">about</text><text x="266" y="46">780 days</text><text x="266" y="65">later</text>
           <circle cx="16" cy="274" r="6" class="gd-earth-ball" /><text x="28" y="279">Earth</text>
           <circle cx="98" cy="274" r="7" class="gd-red" /><text x="111" y="279">Mars</text>
           <text x="348" y="279" text-anchor="end" class="gd-dim">lined up twice</text>
@@ -549,15 +551,15 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
       )}
       {key === 'penumbra' && (
         <Fragment>
-          <path fill="#ffb34726" d="M182 94 L350 11 V209 L182 126 Z" />
+          <path fill="#ffb34726" d="M182 94 L287 41 V179 L182 126 Z" />
           <path fill="#07080d" stroke="#ebe6db66" d="M187 92 L287 110 L187 128 Z" />
-          <path class="gd-ghost" d="M42 67 L288 110 L42 153 M25 74 L350 209 M25 146 L350 11" />
+          <path class="gd-ghost" d="M42 67 L287 110 L42 153 M25 74 L287 179 M25 146 L287 41" />
           <circle cx="50" cy="110" r="44" class="gd-sun" />
           <circle cx="190" cy="110" r="18" class="gd-moon" />
           <text x="50" y="180" text-anchor="middle">Sun</text>
-          <text x="237" y="115" text-anchor="middle" style="font-size:14px">umbra</text>
-          <text x="300" y="66" text-anchor="middle">penumbra</text>
-          <text x="300" y="166" text-anchor="middle">penumbra</text>
+          <text x="312" y="115">umbra</text><path class="gd-ghost" d="M308 110 H250" />
+          <text x="322" y="46" text-anchor="middle">penumbra</text><path class="gd-ghost" d="M306 50 L270 66" />
+          <text x="322" y="182" text-anchor="middle">penumbra</text><path class="gd-ghost" d="M306 168 L270 154" />
           <text x="180" y="236" text-anchor="middle">Umbra: the Sun wholly hidden</text>
           <text x="180" y="256" text-anchor="middle" class="gd-dim">Penumbra: partly hidden</text>
         </Fragment>
@@ -571,7 +573,7 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           <text x="8" y="28">sunlight</text>
           <text x="150" y="125" text-anchor="middle">day</text>
           <text x="248" y="125" text-anchor="middle">night</text>
-          <path class="gd-ghost" d="M300 222 L214 180" />
+          <path class="gd-ghost" d="M300 222 L208 179" />
           <text x="352" y="240" text-anchor="end">terminator</text>
         </Fragment>
       )}
@@ -580,14 +582,14 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           {[60, 100, 140, 180].map((y) => <Fragment><path class="gd-wind" d={`M8 ${y} h52`} /><path class="gd-head" style="fill:#ffb347" d={`M70 ${y} l-10 -5 v10 z`} /></Fragment>)}
           <circle cx="190" cy="125" r="82" class="gd-earth-ball" />
           <path class="gd-night" d="M190 43 A82 82 0 0 1 190 207 Z" />
-          <path fill="none" stroke="#ebe6db" d="M108 125 A82 32 0 0 0 272 125" />
+          <path stroke="#ebe6db" d="M108 125 H272" />
           <path stroke="#ebe6db" stroke-width="2" d="M190 30 V220" />
           <text x="8" y="28">sunlight</text>
           <text x="190" y="21" text-anchor="middle">north pole</text>
           <text x="190" y="240" text-anchor="middle">south pole</text>
           <text x="148" y="110" text-anchor="middle">day</text>
           <text x="232" y="110" text-anchor="middle">night</text>
-          <text x="282" y="160">equator</text><path class="gd-ghost" d="M280 154 L262 144" />
+          <text x="282" y="160">equator</text><path class="gd-ghost" d="M280 152 L262 128" />
         </Fragment>
       )}
       {key === 'zenith' && (
@@ -606,7 +608,7 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
       )}
       {key === 'sidereal-day' && (
         <Fragment>
-          <path class="gd-path" d="M330 165 A170 170 0 0 0 40 120" />
+          <path class="gd-path" d={`M${on(180, 240, 170, 40).cx} ${on(180, 240, 170, 40).cy} A170 170 0 0 0 ${on(180, 240, 170, 150).cx} ${on(180, 240, 170, 150).cy}`} />
           <circle cx="180" cy="240" r="16" class="gd-sun" />
           <text x="204" y="246">Sun</text>
           {[90, 125].map((d) => <circle {...on(180, 240, 170, d)} r="17" class="gd-earth-ball" />)}
@@ -670,11 +672,11 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           <circle class="gd-path" cx="180" cy="140" r="108" />
           <path class="gd-ghost" d={`M180 140 L${on(180, 140, 108, 30).cx} ${on(180, 140, 108, 30).cy} L${on(180, 140, 108, 90).cx} ${on(180, 140, 108, 90).cy} Z M180 140 L${on(180, 140, 108, -30).cx} ${on(180, 140, 108, -30).cy} L${on(180, 140, 108, 30).cx} ${on(180, 140, 108, 30).cy}`} />
           <circle cx="180" cy="140" r="12" class="gd-sun" />
-          {[90, -30].map((c) => Array.from({ length: 22 }, (_, i) => <circle {...on(180, 140, 108 + ((i * 7) % 11) - 5, c + ((i * 13) % 29) - 14)} r="2" class="gd-moon" />))}
+          {[90, -30].map((c) => Array.from({ length: 70 }, (_, i) => <circle {...on(180, 140, 108 + scatter(i + c) * 9, c + scatter(3 * i + c + 1) * 21)} r={1.1 + Math.abs(scatter(7 * i + c))} class="gd-moon" />))}
           <circle {...on(180, 140, 108, 30)} r="10" class="gd-planet" />
           <text x="286" y="80">Jupiter</text>
           <text x="180" y="16" text-anchor="middle">Trojans ahead</text>
-          <text x="284" y="232" text-anchor="middle">Trojans</text><text x="284" y="250" text-anchor="middle">behind</text>
+          <text x="314" y="240" text-anchor="middle">Trojans</text><text x="314" y="258" text-anchor="middle">behind</text>
           <text x="146" y="142" text-anchor="end">Sun</text>
           <text x="192" y="112" class="gd-dim">60°</text><text x="212" y="158" class="gd-dim">60°</text>
           <path class="gd-head" style="fill:#ebe6db" d={`M${on(180, 140, 108, 140).cx} ${on(180, 140, 108, 140).cy} m-9 7 l3 -13 l9 8 z`} />
@@ -724,7 +726,15 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
           <circle cx="180" cy="130" r="118" fill="#b8521f" />
           <circle cx="180" cy="130" r="83" fill="#e8913a" />
           <circle cx="180" cy="130" r="29" fill="#ffe2ae" />
-          {[20, 70, 160, 200, 290, 340].map((d) => <path fill="none" stroke="#ffe2ae" stroke-width="1.5" d={`M${on(180, 130, 89, d).cx} ${on(180, 130, 89, d).cy} Q${on(180, 130, 122, d + 2).cx} ${on(180, 130, 122, d + 2).cy} ${on(180, 130, 108, d + 12).cx} ${on(180, 130, 108, d + 12).cy} T${on(180, 130, 90, d + 20).cx} ${on(180, 130, 90, d + 20).cy}`} />)}
+          {[20, 70, 160, 200, 290, 340].map((d) => {
+            const c = on(180, 130, 100.5, d);
+            return (
+              <g transform={`translate(${c.cx} ${c.cy}) rotate(${-d})`}>
+                <ellipse fill="none" stroke="#ffe2ae" stroke-width="1.5" rx="13" ry="10" />
+                <path fill="#ffe2ae" d="M3 -10 l-7 -4 v8 z M-3 10 l7 -4 v8 z" />
+              </g>
+            );
+          })}
           <path fill="none" stroke="#07080d" stroke-width="1.5" d="M180 101 l5 -9 l-10 -9 l10 -9 l-10 -9 l5 -9" />
           <circle cx="16" cy="262" r="6" fill="#ffe2ae" /><text x="28" y="267">core</text>
           <circle cx="90" cy="262" r="6" fill="#e8913a" /><text x="102" y="267">radiative</text>
