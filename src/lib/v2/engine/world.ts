@@ -568,9 +568,22 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       return { dir: towards(side, 80), far: tall ? 3 : 2.9 };
     }
     if (id === 'io') {
-      // one of its great volcanoes, Pele or Loki, whichever the Sun is on, seen well round the side
-      const f = [onGround(id, -19, 105), onGround(id, 13, 51)].reduce((a, b) => (vdot(b, toS) > vdot(a, toS) ? b : a));
-      return vdot(f, toS) > 0.2 ? { dir: towards(f, THREE.MathUtils.clamp(angle(f) + 45, 55, 90)), far: tall ? 3.2 : 3.1 } : null;
+      // Tvashtar on the very edge of the disc, its plume standing upright against the sky, and the face below it in
+      // daylight. North of Tvashtar is kept up, or nearly
+      const n = onGround(id, 62.76, 236.47), north = onGround(id, 90, 0);
+      // (from this near, the edge of the disc is well short of a quarter turn round: the vent is put just inside it)
+      const far = tall ? 2.4 : 2.2, e1 = norm(cross(n, toS)), e2 = cross(n, e1), lean = Math.acos(1 / far) - THREE.MathUtils.degToRad(2.5);
+      let dir: V3 = e1, best = Infinity;
+      for (let k = 0; k < 360; k += 2) {
+        const a = THREE.MathUtils.degToRad(k);
+        const d = add(scale(n, Math.cos(lean)), scale(add(scale(e1, Math.cos(a)), scale(e2, Math.sin(a))), Math.sin(lean)));
+        // how far Tvashtar would lean from upright on the screen
+        const right = norm(cross(scale(d, -1), north)), up = cross(right, scale(d, -1));
+        const tip = Math.abs(THREE.MathUtils.radToDeg(Math.atan2(vdot(n, right), vdot(n, up))));
+        const cost = tip + Math.abs(angle(d) - 25) * 0.9 + Math.max(0, angle(d) - 60) * 2;
+        if (cost < best) { best = cost; dir = d; }
+      }
+      return { dir, far };
     }
     if (id === 'pluto') {
       // the pale heart, with Charon beyond (the heart is on the side that never sees it)
@@ -581,6 +594,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const d = beyond('triton', 24, 0.1);
       return d && { dir: d, far: tall ? 5 : 4 };
     }
+    // nearly against the Sun, as Cassini saw its jets: a thin crescent, the ice standing bright over the south pole
+    if (id === 'enceladus') return { dir: towards(add(scale(cross(north, toS), 0.8), scale(north, -0.25)), tall ? 162 : 156), far: tall ? 3.9 : 6.5 };
     // from the night side, a thin crescent of orange and the haze lit all round the edge, as it is when the Sun is almost behind
     if (id === 'titan' && !titanBare) return { dir: towards(cross(north, toS), 136), far: tall ? 3.8 : 3.3 };
     return null;
@@ -957,9 +972,12 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   /** where the drawn surface lies, for a focus on a body that is not a plain ball */
   const drawnGround = (id: string): Pick<Focus, 'ground' | 'flat'> => (SHAPE_MODELS[id] ? { ground: (d) => shapeGround(id, d), flat: true }
     : ellipsoidOf(id) ? { ground: (d) => surfaceAlong(id, d, radOf(id)) - radOf(id), flat: true } : {});
+  // Io is looked at over its shoulder: the eye sits a little above the middle, where Tvashtar's plume stands, and the
+  // moon fills the foot of the picture. It comes level again as you pull away
+  const ioTilt = (d: number) => THREE.MathUtils.degToRad(camera.aspect < 1 ? 19 : 25) * (1 - THREE.MathUtils.smoothstep(d / radOf('io'), 2.7, 7));
   const focusOf = (id: string): Focus => id === bodySlug
     ? { centre: () => bodyPos, radius: terrain.radius, ground: (d) => terrain.groundAt(d) }
-    : { centre: () => posOf(id), radius: boundOf(id), ...drawnGround(id), hold: mapFloor(id), ...gasFocus(id) };
+    : { centre: () => posOf(id), radius: boundOf(id), ...drawnGround(id), hold: mapFloor(id), ...gasFocus(id), ...(id === 'io' ? { tilt: ioTilt } : {}) };
   const sunFocus: Focus = { centre: () => sunPos, radius: 695_700_000, floor: SUN_FLOOR };
   // the Sun as a ball, for close up; its granules churn on their own clock, which reduced motion stops
   const sunClose = createSunClose(quality.tier >= 2, fineGeo);
@@ -1485,6 +1503,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     // the space layer
     const sunRel = sub(sunPos, cam);
     sky.update(camera, sunRel, PLANETS.filter((p) => view?.stand.kind !== 'craft' || p === 'earth').map((p) => ({ slug: p, rel: sub(planetPos[p], cam), radius: RADII[p] })), o.canvas.clientHeight);
+    // beside Enceladus or Io the planets line up next to the Sun and read as specks on the glass: they fade as you arrive
+    if (focusKey === 'enceladus' || focusKey === 'io') { const t = THREE.MathUtils.smoothstep(len(sub(posOf(focusKey), cam)) / radOf(focusKey), 12, 60); for (const s of sky.glints.values()) { s.scale.multiplyScalar(t); s.visible &&= t > 0.02; } }
     const fromSunPc = len(cam) / PC;
     {
       const wide = (id: string) => (id === 'sun' ? 695_700_000 : radOf(id)) / Math.max(1, len(sub(id === 'sun' ? sunPos : posOf(id), cam)));
@@ -1905,7 +1925,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       // a saved view says what it shows, and still owns up to what in it is drawn
       why: view?.why,
       // (from the moment the clouds are close the note about them stays, wherever the craft has got to)
-      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
+      note: dive ? viewNote(craft.note('craft:cassini', system.jd())!, diveSecond() >= 6 ? GAS_NOTE.saturn : undefined) : view ? viewNote(view.why, drawnNote) : ((focusKey === 'pleiades' || haze?.visible) && f.mode !== 'cruise' && len(sub(HAZE_AT, cam)) < 60 * 3.0857e16 ? 'The Pleiades, about 444 light years away. Positions and brightness as seen from Earth; depth drawn. Haze drawn from a photograph, its stars and spikes removed: NOIRLab/NSF/AURA/T.A. Rector (University of Alaska Anchorage), R. Cool (University of Arizona) and WIYN, CC BY 4.0' : undefined) ?? (f.mode !== 'cruise' && orion?.visible ? ORION_NOTE : undefined) ?? (f.mode !== 'cruise' && nearId === 'halley' ? halleyNearSun() ? Math.abs(system.jd() - 2446503.5) < 1 ? 'On 14 March 1986 ESA’s Giotto passed 596 km from the nucleus (ESA). The cloud, both tails and the 15 by 8 km nucleus (NASA’s size) are our drawing' : 'Halley near the Sun. The cloud round it, the blue gas tail and the pale dust tail are our drawing, as is the 15 by 8 km nucleus (size from NASA)' : 'Our drawing of the nucleus, 15 by 8 km (NASA) and darker than coal; the lumps and hollows are invented. ' + (Math.abs(system.timeMs - Date.now()) < 3.2e10 ? 'Today it is beyond Neptune’s distance, with no tail' : 'This far from the Sun it has no tail') : undefined) ?? (f.mode !== 'cruise' ? shadowNote(nearId) : undefined) ?? (f.mode !== 'cruise' && nearId === 'enceladus' ? 'Ice stands about 500 km high or more, measured by Cassini. Each jet is drawn. Circle round and they fade: fine ice shines most with the Sun behind it. The ground is a map from Cassini pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' && nearId === 'io' ? 'New Horizons saw Tvashtar’s plume, about 330 km high, in 2007. It may not be erupting now. Its shape and glow are drawn. The ground is a map from Galileo and Voyager pictures (USGS)' : undefined) ?? (f.mode !== 'cruise' ? craft.note(nearId, system.jd()) : undefined) ?? (inSystem && f.mode !== 'cruise' ? ((t) => (t && systems.ids().some((q) => q.startsWith(inSystem.id) && systems.boost(q, cam, o.canvas.clientHeight / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))), system.jd()) > 1.05) ? `${t}. Planets are drawn larger than life` : t))(systems.note(nearId)) : undefined) ?? drawnNote ?? (f.mode !== 'cruise' && (!farNow || ['neighbourhood', 'night-sky', 'milky-way'].includes(farNow.id)) ? exo.note() : undefined) ?? (f.mode !== 'cruise' && farNow && /^galaxy:(Andromeda|Triangulum|LMC|SMC)$/.test(focusKey) ? 'A photograph, tilted as measured. Its thickness and other sides are our drawing' : undefined) ?? (farNow && f.mode !== 'cruise' ? lateNote(farNow.id) ?? PLACE_NOTES[farNow.id] : undefined) ?? (() => { const y = new Date(system.timeMs).getUTCFullYear(); return y < 1800 || y > 2050 ? `Planet and moon positions are approximate in ${y}` : y < 2000 || y > 2040 ? `Moon positions are approximate in ${y}` : undefined; })() ?? (onTerrain && terrain.source.resolution ? `Detail finer than ${fmtRes(terrain.source.resolution)} is generated, not measured` : onTerrain && !terrain.source.resolution && dBody - terrain.radius <= GENERATED_FROM ? 'This ground is generated, not measured' : undefined),
       tech: `${backend} · ${depthMode} · ${stats.tiles} tiles (${stats.live} kept, ${stats.queued} coming, ${stats.built} built, ${stats.inflight} out) · level ${stats.deepest} · ${fpsShown} fps · ${ratio.toFixed(2)}x`,
     });
   }
@@ -2186,7 +2206,8 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
             endDir = norm(add(scale(toS, Math.cos(goal)), scale(w, Math.sin(goal))));
           }
         }
-        if (id !== 'sun' && len(toS) > 0 && vdot(endDir, toS) < 0.3) {
+        // (Enceladus is the exception: its jets only show with the Sun behind it)
+        if (id !== 'sun' && id !== 'enceladus' && id !== 'io' && len(toS) > 0 && vdot(endDir, toS) < 0.3) {
           const lit = norm(add(add(scale(toS, 0.7), scale(norm(cross(toS, north)), 0.55)), scale(north, 0.45)));
           let lo = 0, hi = 1;
           for (let i = 0; i < 20; i++) { const m = (lo + hi) / 2; if (vdot(norm(slerp(now, lit, m)), toS) < 0.3) lo = m; else hi = m; }
@@ -2251,9 +2272,10 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         const left = system.body(nearNow)?.kind === 'moon' ? system.body(nearNow)?.parent ?? '' : ''; // and nor is the planet of the moon you leave
         // (on a wide screen Juno is turned a little, and stood a little further off, so that its upper wing clears the words at the top)
         const turned = id === 'craft:juno' && camera.aspect >= 1 ? { roll: JUNO_ROLL } : {};
-        // (on a narrow screen the tails would run off both sides: the view is turned so they lie nearly upright)
-        if (id === 'halley' && halleyNearSun() && camera.aspect < 1) Object.assign(turned, { roll: 1.25 });
-        flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id) }, endDist: id === 'craft:juno' && 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
+        // (on a narrow screen the tails would run off both sides: the view is turned so they lie nearly upright.
+        // On a wide one it is turned a little, so that their ends pass under the words at the top left)
+        if (id === 'halley' && halleyNearSun()) Object.assign(turned, { roll: camera.aspect < 1 ? 1.25 : -0.45 });
+        flight.startCruise({ ...turned, swingAt, ...(left && left !== id && left !== host ? { leaving: focusOf(left) } : {}), ...(host ? { host: focusOf(host) } : {}), ...(id === 'enceladus' || id === 'io' ? { swing: 18 } : face ? { swing: 11 } : {}), to: id === bodySlug ? focusOf(id) : { centre: target, radius: measured ? r : 0, ...(measured ? drawnGround(id) : {}), hold: mapFloor(id), ...gasFocus(id), ...(id === 'io' ? { tilt: ioTilt } : {}) }, endDist: id === 'craft:juno' && 'roll' in turned ? endDist * 1.12 : endDist, endDir, secs });
       }
       cruising = true;
       if (reduced) o.onJump?.();
@@ -2365,7 +2387,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       setTimeout(() => { doorway = null; }, 900); // the planets settle to their true size under the fade
       loadFar();
       if (to && to !== bodySlug && engine.canFlyTo(to)) {
-        engine.flyTo({ target: to }, { secs: reduced ? 0 : isCraftId(to) ? -1 : secs }).catch(() => {});
+        engine.flyTo({ target: to }, { secs: reduced ? 0 : isCraftId(to) ? -1 : to === 'enceladus' || to === 'io' ? 10 : secs }).catch(() => {});
         return true;
       }
       // the overview: the view is already here (held), so it is simply let go of: no trip, nothing to wait for

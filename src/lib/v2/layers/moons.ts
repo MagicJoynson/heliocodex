@@ -4,6 +4,7 @@ import type { Body, Layer } from '../engine/index';
 import type { KeplerOrbit } from '../atlas/types';
 import { keplerPath, keplerPosition, eclToEngine } from '../atlas/kepler';
 import { holdMoon } from '../engine/moon-glow';
+import { createIoPlumes, createPlumes } from '../engine/plumes';
 
 /**
  * Every moon in the solar system, where it really is on the engine's clock.
@@ -59,8 +60,8 @@ const ALBEDOS: Record<string, number> = {
  * seen beside no other, and Titan's ground, which is seen through haze, are left as they are.
  */
 const MAP_GAIN: Record<string, number> = {
-  io: 2.0, europa: 1.85, ganymede: 4.9, callisto: 3.3, enceladus: 4.1, mimas: 1.65, tethys: 1.9, dione: 2.1,
-  rhea: 2.4, iapetus: 1.2, triton: 1.9, charon: 1.5, phobos: 0.7,
+  io: 2.0, europa: 1.85, ganymede: 4.9, callisto: 3.3, enceladus: 5.5, mimas: 2.1, tethys: 2.4, dione: 2.2,
+  rhea: 2.3, iapetus: 1.2, triton: 1.9, charon: 1.5, phobos: 0.7,
 };
 
 type V3 = [number, number, number];
@@ -166,6 +167,22 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
 
   // ---- discs: plain lit balls for moons with a measured size, once they are more than a dot
   const sunDir = uniform(new THREE.Vector3(1, 0, 0));
+  // for Enceladus, seen against the Sun: the way to Saturn, how much of its light falls there, and how far round we are
+  const saturnDir = uniform(new THREE.Vector3(1, 0, 0)), saturnShine = uniform(0), against = uniform(0);
+  // Io's night side by the light of Jupiter: Jupiter fills about 19 degrees of its sky and sends back about half the
+  // light that falls on it, so when full it gives about a seventieth of what the Sun does
+  const jupiterDir = uniform(new THREE.Vector3(1, 0, 0)), jupiterShine = uniform(0);
+  const enceladusSkin = (ground: any) => {
+    const facingUs = (normalView as any).dot(positionViewDirection as any).abs();
+    // (drawn: a hairline of light along the edge nearest the Sun, as ice grains and a bright limb show when backlit)
+    const sunward = max(float(0), dot(normalWorld, sunDir).add(0.35));
+    const hair = smoothstep(float(0.72), float(1), float(1).sub(facingUs)).mul(sunward).mul(against).mul(0.9);
+    const shine = max(float(0), dot(normalWorld, saturnDir)).mul(saturnShine);
+    // as white as it is: the brightest ground rolls off softly rather than cutting to flat white
+    const day = ground.mul(MAP_GAIN.enceladus).mul(lit.pow(0.8)).mul(0.97), over = max(vec3(0), day.sub(0.7));
+    const soft = min(day, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
+    return soft.add(ground.mul(shine.add(0.004))).add(vec3(0.75, 0.8, 0.86).mul(hair).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>));
+  };
   const bmat = new THREE.MeshBasicNodeMaterial();
   // each ball carries how much sunlight reaches it (1, or less while it is inside its planet's shadow)
   const lit = max(float(0), dot(normalWorld, sunDir)).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>);
@@ -194,7 +211,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const e = mapped.get(id)!;
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
     e.tex?.dispose();
-    e.tex = t; e.mat.colorNode = id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(0.012)); e.mat.needsUpdate = true;
+    e.tex = t; e.mat.colorNode = id === 'enceladus' ? enceladusSkin(texture(t, uv()).rgb) : id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(id === 'io' ? max(float(0), dot(normalWorld, jupiterDir)).mul(jupiterShine).add(0.0015) : float(0.012))); e.mat.needsUpdate = true;
   };
   function wantSmall(id: string) {
     const e = mapped.get(id);
@@ -221,6 +238,16 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     mesh.userData.shade = 1;
     balls.set(m.body.id, mesh);
     group.add(mesh);
+    if (m.body.id === 'enceladus') {
+      const jets = createPlumes(sunDir, userData('shade', 'float'));
+      jets.traverse((o) => (o.userData = mesh.userData)); // (one shadow for the moon, its jets and their haze)
+      mesh.add(jets);
+    }
+    if (m.body.id === 'io') {
+      const plumes = createIoPlumes(sunDir, userData('shade', 'float'));
+      plumes.traverse((o) => (o.userData = mesh.userData));
+      mesh.add(plumes);
+    }
   }
 
   // ---- Titan's air. Its haze hides the ground from every eye, so what you arrive at is a soft orange globe with a thin blue
@@ -440,6 +467,23 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
             if (ball !== titan || ground) (discPx > FULL_AT ? wantMap : wantSmall)(m.body.id);
             // longitude 0 faces the planet, north is the orbit's pole
             moonFrame(m.body.id, m.orbit, m.parent, timeJd, ball.quaternion);
+          }
+          if (m.body.id === 'io' && sun) {
+            const p = [pr[0] - x, pr[1] - y, pr[2] - z], dp = Math.hypot(p[0], p[1], p[2]) || 1;
+            jupiterDir.value.set(p[0] / dp, p[1] / dp, p[2] / dp);
+            const s = [sun[0] - pr[0], sun[1] - pr[1], sun[2] - pr[2]];
+            jupiterShine.value = 0.5 * (71_492_000 / dp) ** 2 * (1 - (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]) / ((Math.hypot(s[0], s[1], s[2]) || 1) * dp)) / 2;
+          }
+          if (m.body.id === 'enceladus' && sun) {
+            const to = (v: number[]) => Math.hypot(v[0], v[1], v[2]) || 1;
+            const p = [pr[0] - x, pr[1] - y, pr[2] - z], dp = to(p);
+            saturnDir.value.set(p[0] / dp, p[1] / dp, p[2] / dp);
+            // Saturn fills about 30 degrees of the sky there and sends back about half the light that falls on it
+            const s = [sun[0] - pr[0], sun[1] - pr[1], sun[2] - pr[2]];
+            const full = (1 - (s[0] * p[0] + s[1] * p[1] + s[2] * p[2]) / (to(s) * dp)) / 2;
+            saturnShine.value = 0.5 * (60_268_000 / dp) ** 2 * full;
+            const cosA = ((sun[0] - x) * -x + (sun[1] - y) * -y + (sun[2] - z) * -z) / (to([sun[0] - x, sun[1] - y, sun[2] - z]) * to([x, y, z]));
+            against.value = Math.min(1, Math.max(0, (-cosA - 0.4) / 0.4));
           }
         }
       }

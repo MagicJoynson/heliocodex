@@ -36,6 +36,8 @@ export interface Focus {
   hold?: number;
   /** low over a world with rings, the view turns to face its equator: the world's north pole */
   pole?: () => V3;
+  /** how far to look up from the centre at this distance from it (radians), so the world sits low in the picture */
+  tilt?: (distance: number) => number;
 }
 
 export interface Cruise {
@@ -127,6 +129,7 @@ export function createFlight(canvas: HTMLElement) {
   let drift = 0, driftPhase = 0;
   let sway: { az: number; t: number; at: number; over: boolean } | null = null; // see Cruise.sway
   let roll = 0; // see Cruise.roll
+  let tilted = 0; // how far the view is looking up from the line to what it circles: see Focus.tilt
   const rollBy = (axis: V3, by: number) => { if (by) q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis), by)); };
   let speedMul = 1;
   let gear = 0; // 0 local, 1..GEARS.length the fixed speeds
@@ -686,6 +689,16 @@ export function createFlight(canvas: HTMLElement) {
       lookAlong(scale(dir, -1), UP);
     }
 
+    // (on a trip, the tilt of the world left fades with the distance from it and that of the world ahead grows as it nears)
+    // It never changes faster than about 14 degrees a second, however quickly the distance does.
+    if (mode === 'orbit' || mode === 'cruise') {
+      let want = 0;
+      for (const f of cr ? [cr.from, cr.to] : [focus]) want = Math.max(want, f.tilt?.(len(sub(pos, f.centre()))) ?? 0);
+      const most = reduced ? Infinity : 0.25 * wall;
+      tilted += clamp(want - tilted, -most, most);
+      if (tilted) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), tilted));
+    } else tilted = 0;
+
     const rel = sub(pos, near.centre);
     const dNear = len(rel);
     const upLocal = norm(rel);
@@ -919,6 +932,8 @@ export function createFlight(canvas: HTMLElement) {
     },
     /** go to a new focus: slide and zoom, keeping the view's direction unless told otherwise */
     startCruise(c: Cruise) {
+      // the trip is laid out from the level view; the tilt is put back on top of it each frame
+      if (tilted) q.multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), -tilted));
       // a jump (reduced motion) is hidden by the page's fade, so the view must not be left easing round: free flight, which
       // takes over on arrival, would keep it wherever it had got to, looking away from the place you went to
       if (c.secs === 0) blendFrom = null;
