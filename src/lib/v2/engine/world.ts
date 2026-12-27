@@ -1085,6 +1085,38 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const r = sub(ORION, cam), dd = len(r), k = 1e7 / dd;
     orion.position.set(r[0] * k, r[1] * k, r[2] * k); orion.scale.set(orionW * k, orionW * k, 1); orion.quaternion.copy(camera.quaternion);
   };
+  // ---- the Ring and Crab nebulae: a Hubble photograph each, laid flat facing the Sun at the measured distance and at
+  // the size it covers there (2.10 and 6.77 arcminutes of sky across our square). `tip`: degrees the picture's up is
+  // turned from north towards west
+  const NEBULAE = ([['ring-nebula', 'nebula-ring', 283.396, 33.029, 2000, 2.1, 11.7], ['crab-nebula', 'nebula-crab', 83.6355, 22.0152, 6500, 6.77, 0]] as const).map(([id, file, ra, dec, lys, arcmin, tip]) => {
+    const dir = norm(radecToEngine(ra, dec)), north = norm(sub(radecToEngine(ra, dec + 0.01), radecToEngine(ra, dec - 0.01))), west = norm(sub(radecToEngine(ra - 0.01, dec), radecToEngine(ra + 0.01, dec)));
+    const t = (tip * Math.PI) / 180, up = norm(add(scale(north, Math.cos(t)), scale(west, Math.sin(t))));
+    const dist = lys * 9.4607e15, width = dist * 2 * Math.tan(THREE.MathUtils.degToRad(arcmin / 120));
+    const turn = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(
+      new THREE.Vector3(...dir).cross(new THREE.Vector3(...up)), new THREE.Vector3(...up), new THREE.Vector3(...dir).negate()));
+    return { id, file, dir, up, turn, at: add(sunPos, scale(dir, dist)), width, mesh: null as THREE.Mesh | null, loading: false };
+  });
+  const nebulaPhotos = (cam: V3) => {
+    for (const n of NEBULAE) {
+      const r = sub(n.at, cam), d = len(r);
+      const a = (1 - smooth(25 * n.width, 80 * n.width, d)) * smooth(0.12 * n.width, 0.4 * n.width, d) * smooth(0.5, 0.85, vdot(norm(r), n.dir));
+      if (a <= 0.001) { if (n.mesh) n.mesh.visible = false; continue; }
+      if (!n.loading) {
+        n.loading = true;
+        new THREE.TextureLoader().load(`/textures/${n.file}.webp`, (t) => {
+          t.colorSpace = THREE.SRGBColorSpace;
+          const m = new THREE.MeshBasicNodeMaterial({ transparent: true, opacity: 0, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+          m.colorNode = vec4(texture(t, uv()).rgb, 1);
+          n.mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), m);
+          n.mesh.frustumCulled = false; n.mesh.renderOrder = -2; local.add(n.mesh);
+        });
+      }
+      if (!n.mesh) continue;
+      n.mesh.visible = true; (n.mesh.material as THREE.MeshBasicNodeMaterial).opacity = a;
+      const k = 1e7 / d; // drawn close and scaled to match, as the Orion Nebula is
+      n.mesh.position.set(r[0] * k, r[1] * k, r[2] * k); n.mesh.scale.set(n.width * k, n.width * k, 1); n.mesh.quaternion.copy(n.turn);
+    }
+  };
   // ---- the Pleiades' blue dust: the haze of a real photograph (NOIRLab, WIYN telescope), with the stars and the telescope's
   // cross-shaped spikes taken out, since our own stars stand in their places. Lined up on ten of the cluster's stars: the
   // picture's right is north and its top east, 1.145 by 0.836 degrees about RA 56.582, Dec 24.101. Laid flat at the cluster's
@@ -1777,6 +1809,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     orbitMat.opacity = (fine ? 0 : 0.22) * wide * (1 - smooth(50, 160, biggestPx)) * smooth(300, 3000, nearestR) * smooth(0.03, 0.16, tipped);
     orbits.visible = orbitMat.opacity > 0.001 && view?.stand.kind !== 'craft'; // (a picture of a point has no lines on it)
     orionPhoto(len(sub(ORION, cam)), cam);
+    nebulaPhotos(cam);
     hazePhoto(cam);
     if (orbits.visible) orbits.position.set(-cam[0], -cam[1], -cam[2]);
     // names: in the wide views, and for any planet that is no more than a dot from here, so there is always something to click
@@ -2295,6 +2328,7 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     },
     // two famous places inside the Milky Way. Each is one measured distance (see the sources page); the stars are the catalogue's own
     pleiades: { centre: () => add(sunPos, scale(radecToEngine(56.75, 24.12), 136.2 * PC)), dist: ly(20), dir: () => scale(radecToEngine(56.75, 24.12), -1) },
+    ...Object.fromEntries(NEBULAE.map((n) => [n.id, { centre: () => n.at, dist: n.width * (n.id === 'ring-nebula' ? 0.8 : 1.15) * Math.max(1, 0.78 / (innerWidth / innerHeight)), dir: () => scale(n.dir, -1) }])),
     'orion-nebula': { centre: () => add(sunPos, scale(radecToEngine(83.82, -5.39), 388 * PC)), dist: ly(30), dir: () => norm(add(scale(radecToEngine(83.82, -5.39), -1), [0, 0.15, 0])) },
     // 500 million light years from the Sun, looking past it into the middle of the northern part of the survey. Looking straight at the Sun
     // from above the supergalactic plane, as this did, most of the picture was sky the survey never covered
@@ -2449,6 +2483,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
         // a galaxy is not circled: you stay where its photograph is good. Andromeda sways from our own angle to edge on and back
         const sway = !ga ? undefined : id === 'galaxy:Andromeda' && ga.face && !corner ? edgeOn(endDir, ga.face) : 0;
         let roll: number | undefined, aside: V3 | undefined;
+        const neb = NEBULAE.find((n) => n.id === id);
+        if (neb) { // north stands as in the photograph
+          const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
+          roll = Math.atan2(vdot(neb.up, up), vdot(neb.up, right)) - Math.PI / 2;
+        }
         if (corner && ga?.long) {
           const right = norm(cross(scale(endDir, -1), [0, 1, 0])), up = cross(right, scale(endDir, -1));
           // how far the long axis rises from level, and the turn that lays it along the nearer diagonal
