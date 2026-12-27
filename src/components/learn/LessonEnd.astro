@@ -74,5 +74,7 @@ const route = packsOf(id)[0];
   }
   .lesson-end.bare { grid-template-columns: minmax(0, 1fr); }
   .lesson-end.bare .le-words > * { grid-column: 1 / -1; }
+  /* text made much larger on a small phone: the picture sits above, so the title has the whole width */
+  @media (max-width: 19.9em) { .lesson-end .le-words > .le-k, .lesson-end .le-words > h2 { grid-column: 1 / -1; } .lesson-end .le-pic { grid-row: auto; grid-column: 1; } }
   @media print { .lesson-end { display: none; } }
 </style>

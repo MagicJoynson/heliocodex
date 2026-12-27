@@ -1,6 +1,8 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Europa Clipper: why Europa, evidence for an ocean", url: "https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/" }
+  - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA, Europa", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Europa facts", url: "https://science.nasa.gov/jupiter/jupiter-moons/europa/europa-facts/" }

@@ -22,6 +22,7 @@ import Recall from './Recall.astro';
 import Questions from './Questions.astro';
 import LessonEnd from './LessonEnd.astro';
 import Guess from './Guess.astro';
+import FirstThing from './FirstThing.astro';
 import { questionsFor } from '../../lib/learn/questions';
 import RecordsNamed from './RecordsNamed.astro';
 import { recordsForLesson } from '../../lib/record-links';
@@ -107,6 +108,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
       <PicShort kind={openingKind} credit={openingCredit} full={opening} />
     </header>
 
+    <FirstThing id={lesson.id} />
     {predict && <Predict data={predict} />}
     <Recall id={lesson.id} wrap />
     {lesson.data.guess && <div class="reading"><Guess guess={lesson.data.guess} id={lesson.id} /></div>}

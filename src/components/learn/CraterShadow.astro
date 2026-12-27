@@ -1,0 +1,27 @@
+---
+// The first thing on "Back to the Moon": turn the Sun round the south pole and watch one crater floor stay black.
+// Heights: NASA's LOLA laser altimeter. The shadows are worked out from them by scripts/data/build-shackleton.py,
+// for the Sun at the highest it gets there; the shading of the lit ground is only drawn, to show its shape.
+import CSS from './first-thing.css?inline';
+---
+<section class="first-thing" data-crater aria-labelledby="ft-crater">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-crater">A floor the Sun never reaches</h2>
+  <p>Shackleton crater, at the Moon’s south pole, seen from straight above. Turn the Sun round it, as it goes round in one lunar month.</p>
+  <figure class="ft-map">
+    <div class="ft-ground">
+      <img src="/img/learn/shackleton-still.webp" width="300" height="300" alt="A round crater seen from above. Its whole floor is black, and so is much of the ground beside it." />
+      <canvas width="300" height="300" aria-hidden="true" hidden></canvas>
+      <span class="ft-sun" aria-hidden="true" hidden></span>
+      <span class="ft-scale" aria-hidden="true">10 km</span>
+    </div>
+    <div class="ft-controls" hidden>
+      <label for="ft-turn">Where the Sun is</label>
+      <input id="ft-turn" type="range" min="0" max="35" step="1" value="0" />
+      <button type="button" data-round>Go round once</button>
+    </div>
+    <figcaption><b data-k="diagram">A diagram made from measured heights.</b> The black is shadow, worked out from the heights with the Sun 1.5° above level, the highest it gets here. The shading of the sunlit ground is drawn, to show its shape. Each square of the map is 100 m. <span class="cap-credit">Heights: NASA/LRO/LOLA. Drawn by Heliocodex.</span></figcaption>
+  </figure>
+  <p class="ft-say" data-say>At every place the Sun can be, the floor gets no direct sunlight.</p>
+  <p class="ft-note">The crater is about 21 km across and 4 km deep. The floor is not pitch dark: a little light bounces down from the walls.</p>
+</section>

@@ -1,0 +1,50 @@
+---
+// The first thing on "Ocean moons": carry Europa round Jupiter and see it stretched and let go.
+// The stretch and the oval of the path are both drawn far larger than life, and the words say by how much.
+import CSS from './first-thing.css?inline';
+// Jupiter sits at one focus of the drawn path; the nearest point is to the right
+const A = 130, E = 0.22, JX = 228, JY = 150, R = 30;
+const at = (deg: number) => {
+  const t = (deg * Math.PI) / 180, r = (A * (1 - E * E)) / (1 + E * Math.cos(t));
+  const close = (((A * (1 + E)) / r) ** 3 - 1) / (((1 + E) / (1 - E)) ** 3 - 1); // 0 furthest, 1 nearest
+  const s = 0.06 + 0.24 * close;
+  return { x: +(JX + r * Math.cos(t)).toFixed(1), y: +(JY - r * Math.sin(t)).toFixed(1), rx: +(R * (1 + s)).toFixed(2), ry: +(R * (1 - s / 2)).toFixed(2), turn: +(-(Math.atan2(r * Math.sin(t), r * Math.cos(t)) * 180) / Math.PI).toFixed(1) };
+};
+const all = Array.from({ length: 72 }, (_, i) => at(i * 5));
+const orbit = `M${all.map((p) => `${p.x} ${p.y}`).join('L')}Z`;
+const near = all[0], far = all[36];
+// the two photographs are cut to their discs; Europa's is drawn stretched along the line to Jupiter
+const PIC = R / 689;
+const moonShape = (p: typeof near) => `translate(${p.x} ${p.y}) rotate(${p.turn}) scale(${(p.rx / R).toFixed(3)} ${(p.ry / R).toFixed(3)}) rotate(${-p.turn})`;
+const ghost = (p: typeof near) => ({ cx: p.x, cy: p.y, rx: p.rx, ry: p.ry, transform: `rotate(${p.turn} ${p.x} ${p.y})` });
+---
+<section class="first-thing" data-tide aria-labelledby="ft-tide">
+  <style is:inline set:html={CSS}></style>
+  <h2 id="ft-tide">Stretched, then let go</h2>
+  <p>Europa goes round Jupiter every three and a half days, on a path that is very slightly oval. Jupiter pulls harder when the moon is nearer, so the moon is stretched more, then less.</p>
+  <figure class="ft-map ft-wide">
+    <svg viewBox="0 0 400 300" role="img" aria-label="Europa at two places on an oval path round Jupiter. Where it is nearest it is stretched into a longer oval towards Jupiter than where it is furthest.">
+      <path class="ft-orbit" d={orbit} />
+      <clipPath id="ft-jc"><circle cx={JX} cy={JY} r="46" /></clipPath>
+      <image href="/img/bodies/jupiter.jpg" clip-path="url(#ft-jc)" x={JX - 445.5 * (46 / 320)} y={JY - 463 * (46 / 320)} width={900 * (46 / 320)} height={900 * (46 / 320)} />
+      <ellipse class="ft-ghost" {...ghost(near)} />
+      <ellipse class="ft-ghost" {...ghost(far)} />
+      <text x={near.x + 5} y={near.y + 56}>Nearest</text>
+      <text x={far.x - 5} y={far.y + 56} text-anchor="end">Furthest</text>
+      <g class="ft-europa" data-moon transform={moonShape(far)}>
+        <clipPath id="ft-ec"><circle r={R} /></clipPath>
+        <circle class="ft-night" r={R} />
+        <image href="/img/learn/europa-galileo.jpg" clip-path="url(#ft-ec)" x={-775 * PIC} y={-743 * PIC} width={1100 * PIC} height={1488 * PIC} />
+        <circle class="ft-rim" r={R} />
+      </g>
+    </svg>
+    <div class="ft-controls" data-orbit={JSON.stringify(all.map((p) => [p.x, p.y, +(p.rx / R).toFixed(3), +(p.ry / R).toFixed(3), p.turn]))} hidden>
+      <label for="ft-lap">Where Europa is</label>
+      <input id="ft-lap" type="range" min="0" max="71" step="1" value="36" />
+      <button type="button" data-lap>Go round once</button>
+    </div>
+    <figcaption><b data-k="diagram">A diagram made with photographs, not to scale.</b> The stretch is drawn more than 10,000 times too big, and the path far more oval than it is. <span class="cap-credit">Drawn by Heliocodex. Europa: NASA/JPL-Caltech/SETI Institute. Jupiter: NASA, ESA and A. Simon (Goddard), Hubble.</span></figcaption>
+  </figure>
+  <p class="ft-say" data-say>Nearest Jupiter it is stretched most. Half a lap later, least.</p>
+  <p class="ft-note">In life, if there is an ocean under the ice, the ground rises and falls by about 30 m on a moon 3,122 km wide. The path’s eccentricity is 0.009, where 0 is a circle. Bending back and forth like this, lap after lap, warms the inside.</p>
+</section>

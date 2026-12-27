@@ -1,6 +1,8 @@
 ---
 lastChecked: 2026-12-22
 sources:
+  - { label: "NASA, Shackleton crater’s illuminated rim and shadowed interior", url: "https://science.nasa.gov/resource/shackleton-craters-illuminated-rim-shadowed-interior/" }
+  - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "Colaprete and others, Detection of water in the LCROSS ejecta plume (2010), abstract", url: "https://pubmed.ncbi.nlm.nih.gov/20966242/" }
   - { label: "NASA, Who has walked on the Moon?", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA, Artemis", url: "https://www.nasa.gov/humans-in-space/artemis/" }

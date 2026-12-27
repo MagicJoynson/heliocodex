@@ -1,0 +1,90 @@
+.first-thing { max-width: 46rem; margin: 2rem auto 3rem; padding: 0 var(--gut, 1.25rem); box-sizing: content-box; font-size: 1rem; }
+.first-thing h2 { font: 400 1.6rem/1.25 var(--r-serif); margin: 0 0 .4rem; }
+.first-thing p { margin: 0 0 .75rem; }
+.first-thing h3 { font: 400 1.25rem/1.3 var(--r-serif); margin: 0; }
+.first-thing .ft-how { color: var(--ink-soft); }
+.first-thing button { font: 400 1rem/1.2 var(--r-serif); min-height: 44px; padding: .4rem 1.1rem; border: 1px solid var(--accent); border-radius: 999px; background: none; color: var(--ink); cursor: pointer; }
+.first-thing button[hidden] { display: none; }
+.first-thing .ft-buttons { display: flex; flex-wrap: wrap; gap: .6rem; }
+.first-thing .ft-leg { margin: 0 0 2.2rem; }
+.first-thing .ft-leg[hidden] { display: none; }
+.first-thing .ft-space { position: relative; padding-bottom: 1.5rem; margin: .8rem 0 .6rem; }
+.first-thing .ft-space svg { display: block; width: 100%; height: auto; overflow: visible; }
+.first-thing .ft-space span { position: absolute; bottom: 0; font-size: .875rem; color: var(--ink-soft); }
+.first-thing .ft-from { left: 0; }
+.first-thing .ft-to { right: 0; }
+.first-thing .ft-tall { display: none; }
+.first-thing .ft-speck { fill: #9cc4ff; }
+.first-thing .ft-sun-disc { fill: #ffd27a; filter: drop-shadow(0 0 4px #ffb347); }
+.first-thing .ft-beam { stroke: var(--accent); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+.first-thing .ft-flash { fill: #fff3d6; filter: drop-shadow(0 0 5px #ffd27a); visibility: hidden; }
+.first-thing .ft-big { font: 400 clamp(1.6rem, 1.2rem + 2vw, 2.4rem)/1.25 var(--r-serif); color: var(--ink); }
+@media (max-width: 600px) {
+  .first-thing .ft-across { display: none; }
+  .first-thing .ft-tall { display: block; height: 34rem; padding: 0; }
+  .first-thing .ft-tall svg { height: 100%; width: 3rem; }
+  .first-thing .ft-tall span { left: 3.5rem; right: 0; }
+  .first-thing .ft-tall .ft-from { top: 0; bottom: auto; }
+}
+.first-thing .ft-say { min-height: 3.2em; margin: .35rem 0 0; font-variant-numeric: tabular-nums; }
+.first-thing .ft-note { font-size: .9375rem; color: var(--ink-soft); }
+.first-thing .ft-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+@media print { .first-thing button, .first-thing .ft-seen.ft-seen:not([hidden]), .first-thing .ft-hint { display: none; } .first-thing [data-answer][hidden], .first-thing [data-more][hidden] { display: block; } .first-thing .ft-big.ft-over { position: static; } }
+.first-thing .ft-map { margin: 1rem 0 .5rem; max-width: 34rem; }
+.first-thing .ft-ground { position: relative; aspect-ratio: 1; overflow: hidden; }
+.first-thing .ft-ground img, .first-thing .ft-ground canvas { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; }
+.first-thing .ft-sun { position: absolute; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px #000, 0 0 12px 4px var(--accent); }
+.first-thing .ft-scale { position: absolute; left: 4%; bottom: 3%; width: 33.333%; border-bottom: 2px solid #fff; color: #fff; font-size: .875rem; text-shadow: 0 0 3px #000, 0 0 3px #000; text-align: center; }
+.first-thing figcaption { font-size: .9375rem; color: var(--ink-soft); margin-top: .5rem; }
+.first-thing .ft-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; max-width: 34rem; }
+.first-thing .ft-controls[hidden], .first-thing [hidden] { display: none; }
+.first-thing input[type=range] { flex: 1 1 12rem; min-height: 44px; accent-color: var(--accent); }
+@media print { .first-thing .ft-controls, .first-thing canvas, .first-thing .ft-sun { display: none; } }
+.first-thing .ft-wide svg { width: 100%; height: auto; display: block; }
+.first-thing .ft-wide text { font: 400 17px var(--r-serif); fill: var(--ink); }
+.first-thing .ft-orbit { fill: none; stroke: rgba(236, 231, 220, .34); stroke-width: 1.5; }
+.first-thing .ft-ghost { fill: none; stroke: var(--ink-soft); stroke-width: 1; stroke-dasharray: 3 3; }
+.first-thing .ft-europa { cursor: grab; }
+.first-thing .ft-night { fill: #000; }
+.first-thing .ft-rim { fill: none; stroke: #e8f0f6; stroke-width: .8; }
+.first-thing .ft-star-view { display: block; width: 100%; max-width: 26rem; height: auto; margin: 0 auto .4rem; }
+.first-thing .ft-full { max-width: none; }
+.first-thing .ft-chart { position: relative; padding-left: 2.9rem; }
+.first-thing .ft-y { position: absolute; left: 0; transform: translateY(-50%); font-size: .875rem; color: var(--ink-soft); }
+.first-thing .ft-plot { position: relative; height: clamp(180px, 40vw, 280px); touch-action: pan-y; }
+.first-thing .ft-plot svg { width: 100%; height: 100%; display: block; }
+.first-thing .ft-grid { stroke: var(--rule); vector-effect: non-scaling-stroke; fill: none; }
+.first-thing .ft-dots { stroke: var(--ink); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; fill: none; }
+.first-thing .ft-marks i, .first-thing .ft-cursor { position: absolute; top: 0; bottom: 0; }
+.first-thing .ft-marks i { width: 18px; margin-left: -9px; border: 1.5px solid var(--accent); border-radius: 9px; pointer-events: none; }
+.first-thing .ft-cursor { width: 1.5px; background: var(--accent); pointer-events: none; }
+.first-thing .ft-days { display: flex; justify-content: space-between; margin: .25rem 0 0 2.9rem; font-size: .875rem; color: var(--ink-soft); }
+.first-thing .ft-days span { white-space: nowrap; }
+@media (max-width: 19.9em) { .first-thing .ft-days span:nth-child(2) { display: none; } }
+.first-thing .ft-look { overflow-x: auto; background: #000; cursor: grab; scrollbar-width: thin; }
+.first-thing .ft-look svg { display: block; height: clamp(300px, 52vh, 440px); width: auto; max-width: none; aspect-ratio: 7200 / 520; }
+.ft-sunname { font: 400 17px var(--r-serif); fill: #fff; }
+.ft-s1, .ft-s2, .ft-s3 { stroke: #fff; stroke-linecap: round; fill: none; }
+.ft-s1 { stroke-width: 6; }
+.ft-s2 { stroke-width: 3.4; opacity: .9; }
+.ft-s3 { stroke-width: 2; opacity: .65; }
+.ft-shade { fill: #000; opacity: .6; }
+.ft-rock-dark { fill: #2b2824; }
+.ft-rock-lit { fill: #8d8373; }
+.ft-s4 { stroke: #fff; stroke-width: 1.5; stroke-linecap: round; fill: none; opacity: .5; }
+.first-thing .ft-seen:not([hidden]) { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.first-thing [data-answer]:focus { outline: none; }
+.first-thing .ft-view { position: relative; }
+.first-thing .ft-big.ft-over { position: absolute; inset: 0 0 auto; margin: 0; padding: 1rem 1rem 2.5rem; background: linear-gradient(#000 60%, transparent); pointer-events: none; }
+.first-thing .ft-hint { font-size: .875rem; color: var(--ink-soft); margin: .35rem 0 .9rem; }
+/* the drawings keep their dark ground in a contrast theme (global.css), so their lines keep their own light colours, and so do the marks laid over them */
+@media (forced-colors: active) { .first-thing .ft-ground, .first-thing .ft-marks, .first-thing .ft-cursor { forced-color-adjust: none; } }
+/* on paper: the star stays bright, the crater fills its square so that the 10 km line is true, and the labels are dark (print.css leaves a drawing with photographs in it as it is) */
+@media print {
+  .first-thing .ft-star-view { filter: none; }
+  .first-thing .ft-ground { max-width: 100mm; }
+  .first-thing .ft-ground img { width: 100% !important; height: 100% !important; max-height: none !important; }
+  .first-thing .ft-scale { color: #fff !important; }
+  .first-thing .ft-wide text { fill: #000; }
+  .first-thing .ft-orbit, .first-thing .ft-ghost { stroke: #555; }
+}
