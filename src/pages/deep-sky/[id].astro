@@ -18,6 +18,8 @@ import { deepOpening } from '../../data/deep-openings';
 import PLACES from '../../data/deep-sky-places.json';
 import { needOf } from '../../data/what-it-takes';
 import { needWords, type Pos } from '../../lib/sky/tonight';
+import { figures } from '../../lib/telescope';
+import { deepFigures, deepCredit } from '../../lib/telescope-pages';
 import parts from '../../styles/rec-contents.css?inline';
 import sooner from '../../styles/story-sooner.css?inline';
 import { bylineHtml } from '../../lib/byline';
@@ -44,6 +46,8 @@ const lessons = (await allLessons()).filter((l) => d.lessons.includes(l.id));
 const cells: Cell[] = d.cells.map((c) => ({ ...c, label: c.label ?? '' }));
 // tonight's sky: where the object is, and what it takes to see it (both as the constellation pages have them)
 const pos = (PLACES as unknown as Record<string, number[]>)[d.id].slice(0, 2) as Pos;
+const scope = deepFigures(d.id).length
+  ? `${figures(deepFigures(d.id))}<p class="src" style="margin-top:1.2rem">${deepCredit(d.id)}</p><p data-never="${(PLACES as unknown as Record<string, number[]>)[d.id][1]}" hidden></p>` : '';
 const need = needOf(d);
 const seeing = d.chapters.find((c) => c.title === 'How to see it' || c.title === 'Seeing it');
 // where the page's own words already say what it takes to see it, the line about tonight does not say it again
@@ -64,7 +68,7 @@ const line = ways?.sky.line ?? '', first = opens?.over ? `Where to look: ${/^(In
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // a record with several parts lists them beside its data sheet
 const contents = [...d.chapters.map((c) => ({ title: c.title, id: slug(c.title) })), ...(d.unknown?.length && !d.chapters.some((c) => c.title === 'What is still unknown') ? [{ title: 'What is still unknown', id: 'what-is-still-unknown' }] : [])];
-const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
+const bar = barHtml({ story: d.chapters.length ? `#${slug(d.chapters[0].title)}` : null, data: '#data', chart: d.atlas ?? chartFor(d.id), go: d.go, goLabel: d.goLabel, sky: need === 'radio' ? null : `/sky#at=${pos[0]},${pos[1]}&pick=dso:${d.id}`, lessons, lessonsAt: '#lessons' }, d.name);
 const showContents = d.chapters.length >= 3;
 // From a tablet's width up a picture stands beside the words: a cluster's on the right, with its map on the left of "How to see it"; a galaxy's or a nebula's the other way about.
 const cluster = /cluster/i.test(d.kind), galaxy = /galaxy/i.test(d.kind);
@@ -114,6 +118,12 @@ const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
         )}
       </div>
     </section>
+    {scope && (
+      <section class="row" id="telescope">
+        <div class="hang"><h2>At the telescope</h2></div>
+        <div set:html={scope} />
+      </section>
+    )}
     {wide && !d.chapters.some((c) => c.view) && (
       <section class="row wide">
         <figure class="rec-pic">
@@ -208,6 +218,8 @@ const words = LINK_WORDS[`/deep-sky/${d.id}`] ?? d.lead;
 
 <script>
   import { writeTonight } from '../../lib/sky/tonight-page';
+  import { writeNever } from '../../lib/never-up';
+  writeNever();
   for (const box of document.querySelectorAll<HTMLElement>('[data-tonight]')) writeTonight(box);
 </script>
 

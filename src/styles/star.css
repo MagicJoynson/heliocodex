@@ -33,3 +33,10 @@
 .prose .star-photo { margin: 1.4rem 0 1.6rem; }
 .star .rec-pic.star-photo img { width: 100%; max-width: calc(var(--w) * 1px); height: auto; max-height: none; }
 @media (max-width: 47.5em) { .star .rec-top > .rec-pic.star-photo { order: -1; } }
+
+@media print {
+  /* the two discs are not turned over with the other drawings: they print in their own pale colours, inside a line */
+  .size-face svg { filter: none; }
+  .size-face circle { stroke: #777; stroke-width: 1; }
+  .size-face .sf-halo { display: none; }
+}

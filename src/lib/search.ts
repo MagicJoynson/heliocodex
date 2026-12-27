@@ -1,6 +1,6 @@
 /** The header and home-page search: loads /search.json once, ranks matches, and drives the result list from the keyboard. */
-/** [title, kind, page, other names, hidden text, the 3D id, ids of lessons about it] */
-export type Entry = [string, string, string, string?, string?, string?, string?];
+/** [title, kind, page, other names, hidden text, the 3D id, ids of lessons about it, what people call it (data/common-names.ts)] */
+export type Entry = [string, string, string, string?, string?, string?, string?, string[]?];
 let index: Promise<Entry[]> | null = null;
 export const loadIndex = () => (index ??= fetch('/search.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Entry[]>; }).catch((e) => { index = null; throw e; }));
 
@@ -56,7 +56,7 @@ function splitText(raw?: string): { asks?: string[]; askWords?: string[]; textWo
 }
 
 /** Names split into words once, so each keystroke only compares. */
-type Prepared = { name: string; also: string; nameWords: string[]; alsoWords: string[]; words: string[]; joined: string; asks?: string[]; askWords?: string[]; textWords?: string[] };
+type Prepared = { name: string; also: string; called: string[]; nameWords: string[]; alsoWords: string[]; words: string[]; joined: string; asks?: string[]; askWords?: string[]; textWords?: string[] };
 const prepared = new WeakMap<Entry[], Prepared[]>();
 function prepare(all: Entry[]): Prepared[] {
   let p = prepared.get(all);
@@ -65,7 +65,7 @@ function prepare(all: Entry[]): Prepared[] {
       // A fact's heading is only its opening words, so typing "Venus" must not bring up every fact that begins with it: a fact is found by its text alone.
       const name = e[1] === 'Fact' ? '' : norm(e[0]), also = e[3] ? norm(e[3]) : '';
       const nameWords = name.split(/[\s-]+/), alsoWords = also ? also.split(/\s+/) : [];
-      return { name, also, nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
+      return { name, also, called: e[7] ?? [], nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
     });
     prepared.set(all, p);
   }
@@ -95,12 +95,18 @@ const NOT_THINGS = ['Lesson', 'Glossary', 'Fact', 'Page'];
 /** Which of two things by one name most people mean. Otherwise the constellation leads. */
 const MEANT: Record<string, string> = { andromeda: 'Galaxy', triangulum: 'Galaxy', juno: 'Spacecraft' };
 
+/** "m13 size" or "albireo position" asks for a figure that stands on the thing's own page: the name is what is looked for. */
+function asName(all: Entry[], q: string): string {
+  const name = /^(.+?) (size|magnitude|brightness|position|coordinates)$/.exec(q)?.[1];
+  return name && prepare(all).some((p) => p.name === name || p.alsoWords.includes(name) || p.called.includes(name)) ? name : q;
+}
+
 /** The things one typed name can mean, the likeliest first: those named exactly so, and those named so with their kind
  *  after it (the Orion Nebula for "orion"). Empty when nothing is named exactly as typed. */
 export function byThisName(all: Entry[], query: string): Entry[] {
-  const q = norm(query.trim()).replace(/\s+/g, ' ');
+  const q = asName(all, norm(query.trim()).replace(/\s+/g, ' '));
   const things = all.filter((e) => !NOT_THINGS.includes(e[1]));
-  const exact = things.filter((e) => norm(e[0]) === q);
+  const exact = things.filter((e) => norm(e[0]) === q || e[7]?.includes(q.replace(/^the /, '')));
   if (!exact.length) return [];
   const kinds = [' galaxy', ' nebula', ' cluster', ' star cluster', ' star cloud', ' a*'].map((k) => q + k);
   const place = (e: Entry) => (e[1] === MEANT[q] ? 0 : e[1] === 'Constellation' ? 1 : exact.includes(e) ? 2 : e[1] === 'Black hole' ? 3 : 4);
@@ -110,7 +116,7 @@ export function byThisName(all: Entry[], query: string): Entry[] {
 /** The best matches for a query: whole-name first, then start of name, start of a word, then anywhere; and, when nothing
  *  matches well as typed, names with a slip or two ("jupitor", "betelguese", "proxima centuri"). Catalogue numbers are only matched as typed. */
 export function rank(all: Entry[], query: string, max = 8): Entry[] {
-  const q = norm(query.trim()).replace(/\s+/g, ' ');
+  const q = asName(all, norm(query.trim()).replace(/\s+/g, ' '));
   if (!q) return [];
   const list = prepare(all);
   const tokens = q.split(' ');
@@ -120,9 +126,10 @@ export function rank(all: Entry[], query: string, max = 8): Entry[] {
   const near: [number, Entry][] = [];
   let bestAsTyped = Infinity;
   for (let i = 0; i < all.length; i++) {
-    const e = all[i], { name, also, nameWords, alsoWords } = list[i];
+    const e = all[i], { name, also, called, nameWords, alsoWords } = list[i];
     let s = -1;
-    if (name === q) s = 0;
+    if (name === q || called.includes(q.replace(/^the /, ''))) s = 0;
+    else if (q.length > 3 && called.some((c) => c.startsWith(q))) s = 12; // "north st" while still typing
     else if (name.startsWith(q)) s = 10;
     else if (nameWords.some((w) => w.startsWith(q))) s = 20;
     else if (alsoWords[0] === q) s = 15; // a code or abbreviation comes first in the other names ("ISS International"), and an exact one beats a match inside another name
@@ -198,6 +205,49 @@ export function extras(all: Entry[], e: Entry): { go: string | null; goName: str
 const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
 /** Wires a search box to a result list. `btn` is the header's small-screen toggle; the home page's box has none. */
+/**
+ * A question the site can answer itself: the next eclipse, a planet tonight, the next meteor shower, the full or new
+ * Moon. The search page puts the date or time first (lib/sky/answers.ts). "What", "why" and "how" ask for words, not dates.
+ */
+export type Asked =
+  | { what: 'eclipse'; of?: 'solar' | 'lunar' }
+  | { what: 'planet'; id: 'mercury' | 'venus' | 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune' }
+  | { what: 'shower'; name?: string }
+  | { what: 'moon'; phase: 'Full Moon' | 'New Moon' }
+  | { what: 'bright' }
+  | { what: 'opposition'; id: 'mars' | 'jupiter' | 'saturn' | 'uranus' | 'neptune'; year?: number }
+  | { what: 'station' }
+  // "sky" when the words ask for the size in the sky: otherwise a planet's or a star's "size" means how big it is
+  | { what: 'figure'; name: string; figure: 'size' | 'brightness' | 'position'; sky: boolean };
+const SHOWER = /\b(quadrantid|lyrid|eta aquar\w*id|perseid|orionid|leonid|geminid|ursid)s?\b/;
+export function asked(query: string): Asked | null {
+  const q = query.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  // Someone who has just seen something bright, and someone looking for the space station
+  // "m13 size", "vega position": a name and one of the figures under "At the telescope". A name we have no figures for gets no answer.
+  const fig = /^(.+?) (size in the sky|angular size|size|magnitude|brightness|position|coordinates)$/.exec(q);
+  if (fig) return { what: 'figure', name: fig[1].replace(/^the /, ''), figure: /size/.test(fig[2]) ? 'size' : /position|coordinates/.test(fig[2]) ? 'position' : 'brightness', sky: /sky|angular/.test(fig[2]) };
+  if (/^((where|when) is |(when )?can i see |when to see |see |next )?(the )?((international )?space station|iss)( (tonight|now|today|overhead|pass|passes|times))?$/.test(q)) return { what: 'station' };
+  const bright = [
+    /\bbright(est)? (stars?|planets?|things?|objects?|lights?)( up| i can see)? (tonight|now|in the sky|in the sky tonight|in the sky now)$/,
+    /^(what|which) (planet|star) (is (that|this)|am i (seeing|looking at))( one)?( tonight| now)?$/,
+    /^what( is| s) that bright (star|planet|light|thing|object)( in the sky)?( tonight| now)?$/,
+    /^what planets? (can|will) (i|we) see( tonight| now)?$/,
+  ];
+  if (bright.some((r) => r.test(q))) return { what: 'bright' };
+  // "mars opposition 2027": the date the site already works out
+  const opp = /^(?:next )?(mars|jupiter|saturn|uranus|neptune)(?: s)?(?: next)? opposition(?: (20\d\d))?$|^(?:when is )?(?:the )?(?:next )?opposition of (mars|jupiter|saturn|uranus|neptune)(?: (?:in )?(20\d\d))?$/.exec(q);
+  if (opp) return { what: 'opposition', id: (opp[1] ?? opp[3]) as 'mars', year: Number(opp[2] ?? opp[4]) || undefined };
+  if (/^(what|why|how)\b/.test(q) || /\b(19|20)\d\d\b/.test(q)) return null;
+  const when = /\b(next|when|tonight)\b/.test(q);
+  if (/\beclipses?\b/.test(q)) return when || /^((solar|lunar|sun|moon|total) )?eclipses?$/.test(q) ? { what: 'eclipse', of: /\b(solar|sun)\b/.test(q) ? 'solar' : /\b(lunar|moon)\b/.test(q) ? 'lunar' : undefined } : null;
+  const planet = /\b(mercury|venus|mars|jupiter|saturn|uranus|neptune)\b/.exec(q)?.[1] as Extract<Asked, { what: 'planet' }>['id'] | undefined;
+  if (planet) return /\btonight\b|\bvisible( now)?$|\b(can (i|you|we) see|to see) \w+( now)?$|^where is \w+( now)?$|^is \w+ (up|visible)\b|\bwhen is \w+ (up|visible)\b/.test(q) ? { what: 'planet', id: planet } : null;
+  const named = SHOWER.exec(q)?.[1];
+  if (named || /\b(meteors?|shooting stars?)\b/.test(q)) return when || /\b(peak|shower|showers)$|shooting stars?$/.test(q) || (named && q === `${named}s`) ? { what: 'shower', name: named } : null;
+  const moon = /\b(full|new) moon\b/.exec(q)?.[1];
+  return moon ? { what: 'moon', phase: moon === 'full' ? 'Full Moon' : 'New Moon' } : null;
+}
+
 export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   const input = form.querySelector<HTMLInputElement>('input')!, list = form.querySelector<HTMLUListElement>('ul')!;
   // Tells a screen reader how many suggestions there are, since the list itself is not announced as it changes.
@@ -205,7 +255,7 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   status.setAttribute('role', 'status');
   status.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
   form.append(status);
-  let hits: Entry[] = [], at = -1, asked = '';
+  let hits: Entry[] = [], at = -1, typedLast = '';
   const show = (open: boolean) => { list.hidden = !open; input.setAttribute('aria-expanded', String(open)); };
   const paint = () => {
     const typed = input.value.trim();
@@ -222,7 +272,7 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
     if (h?.[5] && location.pathname.startsWith('/explore')) {
       const flown = !window.dispatchEvent(new CustomEvent('hc-go', { detail: { go: h[5] }, cancelable: true }));
       if (flown) {
-        input.value = ''; hits = []; at = -1; asked = ''; show(false); input.blur();
+        input.value = ''; hits = []; at = -1; typedLast = ''; show(false); input.blur();
         if (btn) { document.body.classList.remove('finding'); btn.setAttribute('aria-expanded', 'false'); }
         return;
       }
@@ -232,14 +282,15 @@ export function wireSearch(form: HTMLFormElement, btn?: HTMLButtonElement) {
   list.addEventListener('click', (e) => { const li = (e.target as Element).closest<HTMLElement>('li[data-href]'); if (li) open(hits[Number(li.id.split('-').pop())], li.dataset.href!); });
   input.addEventListener('focus', () => { loadIndex(); });
   input.addEventListener('input', async () => {
-    asked = input.value;
+    typedLast = input.value;
     let all: Entry[] = [];
     try { all = await loadIndex(); } catch { /* offline: Enter still goes to the search page */ }
-    if (asked !== input.value) return; // a newer keystroke is already on its way
+    if (typedLast !== input.value) return; // a newer keystroke is already on its way
     hits = rank(all, input.value);
     // in the 3D view a place you can fly to comes before a page that would take you out of it (the order within each stays as ranked)
     if (location.pathname.startsWith('/explore')) hits = [...hits.filter((h) => h[5]), ...hits.filter((h) => !h[5])];
-    at = hits.length ? 0 : -1; paint();
+    // a question with a date for an answer goes to the search page on Enter, unless a suggestion is chosen
+    at = hits.length && !asked(input.value) ? 0 : -1; paint();
   });
   input.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); if (list.hidden) show(true); else at = (at + 1) % (hits.length + 1); paint(); }

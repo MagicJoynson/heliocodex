@@ -1,4 +1,5 @@
 ---
+import { dayText } from '../lib/day';
 // "Tonight" strip for the home page. Filled in by the visitor's own device from the sky sums
 // (src/lib/sky/tonight.ts), for the same place every other page uses (src/lib/sky/remember.ts herePlace),
 // with times as the clocks read there. Nothing is sent anywhere.
@@ -7,7 +8,7 @@ import Continue from './Continue.astro';
 import { VIEW_CSS } from '../lib/sky/view-css';
 // the next few events worth looking up for, worked out when the site is built; the page picks the first one still ahead
 const t0 = new Date();
-const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far'].includes(i.kind)).slice(0, 12)
+const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) => !['sun', 'near', 'far', 'meteors'].includes(i.kind)).slice(0, 12)
   .map((i) => ({ at: i.at.toISOString(), title: i.title }));
 ---
 <section class="tonight" aria-labelledby="tn-h" data-tonight data-ahead={JSON.stringify(ahead)}>
@@ -26,12 +27,12 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     <figure><div class="tn-pic" data-tn-pic></div><figcaption><b data-k="diagram">A diagram.</b> <span data-tn-cap></span> <span class="cap-credit">Drawn by Heliocodex.</span></figcaption></figure>
   </a>
   <div class="tn-links">
-    <a class="tn-go" href="/sky">Open tonight’s sky</a>
+    <a class="tn-go" data-tn-map href="/sky">Open tonight’s sky</a>
     <a class="tn-go" href="/sky/week">Sky this week</a>
     <a class="tn-go" href="/sky/events">Sky events</a>
   </div>
   <p class="tn-next" data-tn-next hidden></p>
-  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {new Date(ahead[0].at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
+  {ahead[0] && <noscript><p class="tn-next">Next up: <a href="/sky/events">{ahead[0].title}</a>, {dayText(new Date(ahead[0].at), { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'Europe/London' })}</p></noscript>}
 </section>
 <style is:inline set:html={VIEW_CSS}></style>
 <style is:inline>
@@ -51,6 +52,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
 <noscript><style is:inline>.tonight .tn-view { display: none; }</style></noscript>
 
 <script>
+  import { dayText } from '../lib/day';
   import { glance, moonLine, planetsHead, upFrom } from '../lib/sky/glance';
   import { herePlace } from '../lib/sky/remember';
   import { clockIn, clocksDiffer } from '../lib/sky/cities';
@@ -91,7 +93,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
         const a = document.createElement('a');
         a.href = '/sky/events';
         a.textContent = nx.title;
-        const when = new Date(nx.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+        const when = dayText(new Date(nx.at), { weekday: 'short', day: 'numeric', month: 'short' });
         box.replaceChildren('Next up: ', a, `, ${when}`);
         box.hidden = false;
       }
@@ -115,7 +117,7 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const box = root?.querySelector('[data-tn-pic]');
     // what is up as the dark begins (or now) is drawn first; the next thing worth going out for is said under it
     const clock = (d: Date) => clockIn(d, p.zone), g = glance(new Date(), p.lat, p.lon, clock);
-    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000);
+    const up = g.planets.find((x) => x.from!.getTime() - g.evening.getTime() < 20 * 60000 && (x.atStart || upFrom(g, new Date(), clock) !== 'now'));
     if ((!first?.look && !up) || !box) throw new Error('nothing to draw');
     let drawing: SVGSVGElement;
     if (up) {
@@ -124,13 +126,16 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       text('tn-sight', `${up.name} ${when === 'now' ? 'now' : 'tonight'}`);
       text('tn-when', when === 'now' ? 'Up now' : when.replace('from', 'From'));
       drawing = view({ at: up.from!, kind: 'planets', title: up.name, text: '' }, up.name, look, p.lat, p.lon);
-      root!.querySelector<HTMLAnchorElement>('[data-tn-view]')!.href = '/sky';
     } else {
       text('tn-sight', first!.title);
       text('tn-when', whenWords(first!, p.zone).join(' '));
       drawing = view(first!.e, first!.title, first!.look!, p.lat, p.lon);
     }
     text('tn-cap', `Facing ${drawing.dataset.facing}.`);
+    // the sky map opens facing what has just been drawn, at the same moment. The place is the one both pages already hold, so none is put in the address.
+    const moment_ = up ? (upFrom(g, new Date(), clock) === 'now' ? null : up.from!) : first!.look!.from;
+    const map = `/sky#az=${drawing.dataset.az}&alt=${Math.max(4, Math.min(70, Number(drawing.dataset.alt)))}${moment_ ? `&t=${moment_.toISOString().slice(0, 16)}Z` : ''}`;
+    for (const a of root!.querySelectorAll<HTMLAnchorElement>(up ? '[data-tn-map], [data-tn-view]' : '[data-tn-map]')) a.href = map;
     box.replaceChildren(drawing);
     const line = root!.querySelector<HTMLElement>('[data-tn-next]');
     if (up && line && first?.look) {

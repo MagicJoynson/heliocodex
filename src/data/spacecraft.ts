@@ -292,7 +292,7 @@ export const CRAFT: Craft[] = [
         'That way the craft could never reach Enceladus or Titan one day, and the moons stay unspoiled for future missions to explore. In its 13 years at Saturn the mission also discovered six named moons.',
       ] },
     ],
-    more: [['Saturn', '/saturn'], ['Enceladus', '/worlds/enceladus'], ['Titan', '/worlds/titan'], ['Fly to Saturn in 3D', '/explore?go=saturn']],
+    more: [['Saturn', '/saturn'], ['Enceladus', '/worlds/enceladus'], ['Titan', '/worlds/titan'], ['See it in 3D, as we draw it', '/explore?go=craft:cassini']],
     sources: [
       { label: 'NASA, A Farewell to Saturn', url: 'https://science.nasa.gov/photojournal/a-farewell-to-saturn/' },
       { label: 'NASA, Cassini–Huygens', url: 'https://science.nasa.gov/mission/cassini/' },
@@ -423,7 +423,7 @@ export const CRAFT: Craft[] = [
         'NASA’s own page still gives September 2025 as the planned end of that extension, and says the orbit would then decay on its own. Juno has carried on past that date. It passed the moon Thebe on 1 May 2026, and on 22 December 2026 NASA’s Deep Space Network was receiving data from it.',
       ] },
     ],
-    more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Ganymede', '/worlds/ganymede'], ['Fly to Jupiter in 3D', '/explore?go=jupiter']],
+    more: [['Jupiter', '/jupiter'], ['Europa', '/worlds/europa'], ['Io', '/worlds/io'], ['Ganymede', '/worlds/ganymede'], ['See it in 3D, as we draw it', '/explore?go=craft:juno']],
     sources: [
       { label: 'NASA, Juno', url: 'https://science.nasa.gov/mission/juno/' },
       { label: 'NASA, Juno orbits', url: 'https://science.nasa.gov/mission/juno/juno-orbits/' },

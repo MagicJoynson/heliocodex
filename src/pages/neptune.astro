@@ -1,6 +1,7 @@
 ---
 import ObjectBar from '../components/ObjectBar.astro';
 import Byline from '../components/Byline.astro';
+import PlanetTonight from '../components/PlanetTonight.astro';
 import Crumbs from '../components/Crumbs.astro';import PlanetSheet from '../components/PlanetSheet.astro';
 import PlanetMoons from '../components/PlanetMoons.astro';
 import PlanetPhoto from '../components/PlanetPhoto.astro';
@@ -36,6 +37,7 @@ const rows: [string, string][] = [
       <h1>Neptune</h1>
       <ObjectBar world="neptune" name="Neptune" />
       <p class="lead">The farthest planet, thirty times as far from the Sun as we are, and the windiest. Fall in and you will come out above the clouds at 29° north, the same latitude where Voyager 2 photographed long white streaks throwing shadows on the cloud below.</p>
+      <PlanetTonight world="neptune" name="Neptune" />
       <Byline />
     </div>
   </section>

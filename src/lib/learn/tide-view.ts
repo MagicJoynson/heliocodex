@@ -1,10 +1,11 @@
+import { dayText } from '../day';
 // What the harbour scene shows at one moment, worked out the same way at build time and in the reader's browser.
 // Hours are counted from midnight in Maine on 1 September 2025.
 export type Tides = { first: number; cm: number[]; turns: { h: number; cm: number; high: boolean }[]; transits: number[]; moon: number[][]; sun: number[] };
 
 const when = (h: number) => new Date(Date.UTC(2025, 8, 1) + Math.round(h * 60) * 60000);
 export const clock = (h: number) => when(h).toISOString().slice(11, 16);
-const date = (h: number) => when(h).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+const date = (h: number) => dayText(when(h), { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
 export const span = (hours: number) => { const m = Math.round(hours * 60); return `${Math.floor(m / 60)} h ${m % 60} min`; };
 
 /** Down the scene, in per cent: the sky is the top 30, and 7 per cent is one metre of harbour. */

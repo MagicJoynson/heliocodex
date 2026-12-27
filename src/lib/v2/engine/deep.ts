@@ -1,4 +1,5 @@
 import * as THREE from 'three/webgpu';
+import { galaxyLabel } from '../search-names';
 import { canHide, onDisc, type Disc } from './hidden';
 import { instancedBufferAttribute, instanceIndex, uv, vec4, vec3, float, exp, exp2, log2, dot, sub, uniform, max, min, clamp, sqrt, smoothstep, length, mix, varying, texture, positionGeometry, positionLocal, atan, acos, fract, vec2, int, attribute, normalize } from 'three/tsl';
 import { add, cross, len, norm, scale, type V3, dot as vdot } from './vec';
@@ -259,6 +260,8 @@ function discAxes(ra: number, dec: number, paDeg: number, inclDeg: number): [V3,
 }
 
 export interface DeepView {
+  /** the galaxy flown to, by name: it keeps its ring and name however close you are */
+  here?: string;
   /** no constellation figures or their names: a pull straight out is not a look at the night sky */
   pulling?: boolean;
   /** 0 to 1: on a trip the figures and the marks of planet hosts stand aside, so that only real things go by */
@@ -1229,10 +1232,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   const rings = new Map<string, HTMLElement>();
   const BIG = ['Andromeda', 'Triangulum', 'LMC', 'SMC'];
   function smallGalaxies(view: DeepView, rel: (p: V3) => V3, alpha: number, glow: [number, number] | null) {
-    if (alpha <= 0.02) return;
+    if (alpha <= 0.02 && !view.here) return;
     const most = view.widthPx < 700 ? 5 : 22; // (a phone's screen is kept near empty: rings for all, names for a few)
     let named = 0;
-    for (const g of lg.filter((x) => !BIG.includes(x.name) && x.mv !== undefined).sort((a, b) => a.mv! - b.mv!)) {
+    const rank = (g: (typeof lg)[number]) => (g.name === view.here ? -99 : g.mv!); // the one you came to is placed first
+    for (const g of lg.filter((x) => !BIG.includes(x.name) && x.mv !== undefined && (alpha > 0.02 || x.name === view.here)).sort((a, b) => rank(a) - rank(b))) {
+      const here = g.name === view.here, a = here ? 1 : alpha;
       const dir = rel(g.p), at = project(dir, view);
       if (!at || !free(at[0] - 4, at[1], 8, 4)) continue;
       let el = rings.get(g.name);
@@ -1241,9 +1246,9 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         el.style.cssText = 'position:absolute;left:0;top:0;width:7px;height:7px;border:1px solid #cfc9bc;border-radius:50%;box-shadow:0 0 3px #000;pointer-events:none;';
         labels.appendChild(el); rings.set(g.name, el);
       }
-      el.style.display = ''; el.style.opacity = String(Math.min(0.75, alpha));
+      el.style.display = ''; el.style.opacity = String(Math.min(0.75, a));
       el.style.transform = `translate(${(at[0] - 4.5).toFixed(1)}px, ${(at[1] - 4.5).toFixed(1)}px)`;
-      if (named < most && !inGlow(at, glow, view) && tag(g.name.replace(/ \(.*\)$/, '').replace(/ (dSph|dIrr)$/, ''), dir, alpha * 0.7, view, 'galaxy', `galaxy:${g.name}`)) named++;
+      if ((here || (named < most && !inGlow(at, glow, view))) && tag(g.name.replace(/ \(.*\)$/, '').replace(/ (dSph|dIrr)$/, ''), dir, a * 0.7, view, 'galaxy', `galaxy:${g.name}`)) named++;
     }
   }
 
@@ -1495,11 +1500,30 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   };
   /** a Local Group galaxy by name: where it is (parsecs from the Sun) and how far out to stand to see it */
   /** how far out to stand from each, in parsecs, for its disc to fill a good part of the picture */
-  const STANDS: Record<string, number> = { Andromeda: 60_000, Triangulum: 26_000, LMC: 15_000, SMC: 12_000 };
-  const galaxyAt = (name: string): { p: V3; stand: number; label: string; face?: V3; long?: V3 } | null => {
+  const STANDS: Record<string, number> = { Andromeda: 60_000, Triangulum: 26_000, LMC: 15_000, SMC: 12_000, M32: 60_000, 'NGC 205': 60_000 }; // (the two beside Andromeda are not drawn: stand where Andromeda is, not in its disc)
+  const galaxyAt = (name: string): { p: V3; stand: number; label: string; face?: V3; long?: V3; from?: V3; note?: string } | null => {
     const g = lg.find((x) => x.name === name);
     const disc = galDiscs.find((x) => x.g === g), n = disc?.normal; // its own face, the side towards us
-    return g ? { p: g.p, long: disc?.ex, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand: STANDS[name] ?? 25_000, label: name === 'LMC' ? 'the Large Magellanic Cloud' : name === 'SMC' ? 'the Small Magellanic Cloud' : name } : null;
+    if (!g) return null;
+    const stand = STANDS[name] ?? Math.min(25_000, len(g.p) / 2), label = galaxyLabel(name);
+    return { p: g.p, long: disc?.ex, face: n && (vdot(n, g.p) > 0 ? scale(n, -1) : n), stand, label, ...(BIG.includes(name) ? {} : smallView(g.p, stand, label)) };
+  };
+  /**
+   * A galaxy too faint to draw is seen with the nearer of the two big ones beyond it, a little above its ring, so the
+   * place is not an empty sky. Both stand where they truly are, at their true size.
+   */
+  const smallView = (p: V3, stand: number, label: string): { from?: V3; note: string } => {
+    const m31 = lg.find((x) => x.name === 'Andromeda')?.p;
+    const andromeda = !!m31 && len(add(m31, scale(p, -1))) < len(add(GAL_CENTRE, scale(p, -1)));
+    const to = add(andromeda ? m31! : GAL_CENTRE, scale(p, -1)), far = len(to), ly = len(p) * 3.2616;
+    const round = Number(ly.toPrecision(2)).toLocaleString('en-GB');
+    const note = `${label[0].toUpperCase()}${label.slice(1)}: too faint to draw here. The ring marks its true position, about ${ly >= 1e6 ? `${Number((ly / 1e6).toPrecision(2))} million` : round} light years from the Sun. The large galaxy nearest it is ${andromeda ? 'Andromeda: a photograph, its thickness and other sides our drawing' : 'our own, the Milky Way: a model'}`;
+    // the two beside Andromeda are inside its disc from here: they keep the view from our side
+    if (far < stand / 2) return { note };
+    const back = norm(scale(to, -1)), right = norm(cross(to, [0, 1, 0])), up = cross(right, norm(to));
+    const size = Math.atan((andromeda ? 30_000 : 16_000) / (far + stand));
+    const tilt = Math.min(THREE.MathUtils.degToRad(14), size * 0.8 + 0.07) * ((far + stand) / far);
+    return { from: norm(add(scale(back, Math.cos(tilt)), scale(up, Math.sin(tilt)))), note };
   };
   /** takes a strip of the screen for something drawn by another layer, if no name or panel is there. After `update` */
   // (a ring with no name is small, and may stand closer to a name than another name may)

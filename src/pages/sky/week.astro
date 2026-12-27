@@ -228,7 +228,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
         </tbody>
       </table>
     </div>
-    <p class="fine">Active dates, rates, speeds and the solar longitude of each peak are from the International Meteor Organization's <a href="https://www.imo.net/files/meteor-shower/cal2026.pdf" rel="noopener">2026 Meteor Shower Calendar</a>, Table 5, the Working List of Visual Meteor Showers. The solar longitudes are for the equinox of 2000.0. A peak is known only to about a degree of solar longitude, which is about a day, and the IMO gives its peak dates as accurate for 2026 only: in other years they can move by a day or so. The real rate changes from year to year. The page turns each solar longitude into a date and time by finding when the Sun reaches it.</p>
+    <p class="fine">Active dates, rates, speeds and the solar longitude of each peak are from the International Meteor Organization's <a href="https://www.imo.net/files/meteor-shower/cal2027.pdf" rel="noopener">2027 Meteor Shower Calendar</a>, Table 5, the Working List of Visual Meteor Showers. The solar longitudes are for the equinox of 2000.0. A peak is known only to about a degree of solar longitude, which is about a day, and the IMO gives its peak dates as accurate for 2027 only: in other years they can move by a day or so. The real rate changes from year to year. The page turns each solar longitude into a date and time by finding when the Sun reaches it.</p>
     </details>
   </section>
 
@@ -267,6 +267,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
 </Reading>
 
 <script>
+  import { showerNight } from '../../lib/sky/upcoming';
+  import { dayText } from '../../lib/day';
   import { herePlace, keepPlace } from '../../lib/sky/remember';
   import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
@@ -317,7 +319,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   });
 
   const now = () => new Date();
-  const longDay = (d: Date, zone: string) => d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
+  const longDay = (d: Date, zone: string) => dayText(d, { weekday: 'long', day: 'numeric', month: 'long', timeZone: zone });
   const mag = (m: number) => { const t = Math.abs(m).toFixed(1); return m < 0 && t !== '0.0' ? `−${t}` : t; };
 
   function moonIcon(lit: number, waxing: boolean, north: boolean): SVGSVGElement {
@@ -452,7 +454,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
       const lit = Math.abs(night.evening.getTime() - d.start.getTime() - 18 * 3600000) < 9 * 3600000 ? night.moon.lit : d.moon.lit;
       const moonText = `Moon ${Math.round(lit * 100)}%${d.moon.rises ? `, rises ${about(d.moon.rises)}` : d.moon.sets ? (d.moon.waxing ? `, sets ${about(d.moon.sets)}` : ', rises after midnight') : ''}`;
       const dark = d.darkFrom ? `dark from ${hm(d.darkFrom)}` : d.sunNote === 'The Sun stays up all day' ? 'never dark' : 'not fully dark';
-      row.append(el('b', undefined, d.start.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', timeZone: zone }).replace(',', '')), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
+      row.append(el('b', undefined, dayText(d.start, { weekday: 'short', day: 'numeric', timeZone: zone })), moonIcon(d.moon.lit, d.moon.waxing, p.lat >= 0), el('span', undefined, `${moonText}, ${dark}`));
       const on = sights.filter((x) => x.night === dayIn(d.start, zone)).map((x) => (x.look && +clockIn(x.look.from, zone).slice(0, 2) < 12 ? `${x.title}, after midnight` : x.title));
       if (on.length) row.append(el('em', undefined, on.join(' · ')));
       dbox.append(row);
@@ -476,7 +478,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     for (const s of SHOWERS) {
       const r = rows.get(s.name); if (!r) continue;
       const t = sunAt(s.peakLon, start), l = moonLit(t).lit;
-      r.querySelector('[data-peak]')!.textContent = `${t.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: zone })}, about ${clockIn(t, zone)}`;
+      r.querySelector('[data-peak]')!.textContent = `Night of ${showerNight(t, zone).short}`;
       r.querySelector('[data-moon]')!.textContent = `${Math.round(l * 100)}% lit, ${moonLit(t).waxing ? 'waxing' : 'waning'}`;
       r.classList.toggle('on', showerActive(s, start, zone));
       r.querySelector('th')!.dataset.on = showerActive(s, start, zone) ? 'Active now' : '';
@@ -485,7 +487,7 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     for (const x of SHOWERS.map((sh) => ({ sh, t: sunAt(sh.peakLon, start) })).map((x) => (x.t < start ? { ...x, t: sunAt(x.sh.peakLon, new Date(start.getTime() + 200 * 86400000)) } : x)).sort((a, b) => a.t.getTime() - b.t.getTime()).slice(0, 2)) {
       const li = el('li');
       const words = el('span');
-      words.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks ${longDay(x.t, zone)}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
+      words.append(el('b', undefined, x.sh.name), document.createTextNode(` peaks in the night of ${showerNight(x.t, zone).words}. Up to ${x.sh.zhr} an hour, with the Moon ${Math.round(moonLit(x.t).lit * 100)}% lit.`));
       li.append(showerMark(), words);
       nextMet.append(li);
     }

@@ -2,6 +2,7 @@
  * The sights worth going out for in the coming days from one place, and each one drawn as you would face it.
  * Shared by Sky this week, the home page's sky band and the sky map's glance, so they never disagree.
  */
+import { dayText } from '../day';
 import { STARS_BRIGHT } from '../star-files';
 import { moment, toSky, planetFromEarth, moonSky, sunFromEarth, equatorToSky, fromEngine } from './place';
 import { dayIn, clockIn, clocksDiffer } from './cities';
@@ -103,7 +104,9 @@ export function view(e: Ev, title: string, look: { from: Date; az: number }, lat
   const k = Math.min(W / 70, (G - 34) / (high + 4)), squeeze = Math.max(0.35, Math.cos((aim.reduce((t, b) => t + b.alt, 0) / aim.length) * RAD));
   const x = (az: number) => W / 2 + off(az, mid) * squeeze * k, y = (alt: number) => G - alt * k;
   const s = svg('svg', { class: 'skv', viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${title}: ${aim.map((b) => `${'name' in b ? b.name : 'the point they stream from'} ${Math.round(b.alt)} degrees up`).join(', ')}` }) as SVGSVGElement;
-  // the way the drawing faces, for the words under it
+  // the way the drawing faces, for the words under it, and where to look, for a link to the sky map
+  s.dataset.az = String(Math.round(((mid % 360) + 360) % 360));
+  s.dataset.alt = String(Math.round(high));
   s.dataset.facing = WAY_LONG[Math.round((((mid % 360) + 360) % 360) / 45) % 8];
   const defs = svg('defs', {});
   const fade = (id: string, tag: string, attrs: Record<string, string | number>, stops: [number, string, number][]) => {
@@ -195,7 +198,7 @@ const stardata = () => (starFile ??= fetch(STARS_BRIGHT).then((r) => { if (!r.ok
 /** When to go out, as two parts: the day (marked when it is after midnight) and the time. */
 export function whenWords(x: Sight, zone: string): [string, string] {
   const from = x.look!.from, early = +clockIn(from, zone).slice(0, 2) < 12;
-  const day = from.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
+  const day = dayText(from, { weekday: 'short', day: 'numeric', month: 'short', timeZone: zone });
   return [`${early ? 'Before dawn, ' : ''}${day}`, `${x.venus ? 'best around' : 'from about'} ${clockIn(from, zone)}${clocksDiffer(from, zone) ? ' local time' : ''}`];
 }
 

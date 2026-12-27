@@ -2,16 +2,16 @@
  * The bar under an object's name. No data is imported here, so the star page can draw it in the browser; what each
  * object has is worked out in object-home.ts and by the page itself.
  */
-export interface Home { story?: string | null; data?: string | null; chart?: string | null; go?: string | null; sky?: string | null; lessons?: { id: string }[]; lessonsAt?: string; here?: string }
+export interface Home { story?: string | null; data?: string | null; chart?: string | null; go?: string | null; goLabel?: string; sky?: string | null; lessons?: { id: string }[]; lessonsAt?: string; here?: string }
 
 export function barItems(h: Home): { label: string; href: string; here?: boolean }[] {
   const n = h.lessons?.length ?? 0;
   const items: [string, string | null | undefined][] = [
     ['Story', h.story],
     ['Data', h.data],
-    ['Chart', h.chart],
-    ['In 3D', h.go ? `/explore?go=${h.go}` : null],
-    ['In the sky', h.sky],
+    ['Atlas', h.chart],
+    [h.goLabel ?? 'In 3D', h.go ? `/explore?go=${h.go.replace(/ /g, '%20')}` : null],
+    ['Sky map', h.sky],
     // one lesson is opened straight away; several are listed further down the page
     [n === 1 ? 'Lesson' : 'Lessons', n === 1 ? `/learn/${h.lessons![0].id}` : n > 1 || (h.lessonsAt && !h.lessons) ? h.lessonsAt : null],
   ];

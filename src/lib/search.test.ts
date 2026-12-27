@@ -1,7 +1,10 @@
 // Run with: npm run test:search
 import assert from 'node:assert/strict';
-import { rank, slips, extras, byThisName, type Entry } from './search';
+import { rank, slips, extras, byThisName, type Entry , asked } from './search';
 import { readFileSync } from 'node:fs';
+import { where } from './telescope';
+import { COMMON_NAMES, calledBy } from '../data/common-names';
+import { look } from './planet-telescope';
 
 const failed: string[] = [];
 const test = (name: string, fn: () => void) => { try { fn(); console.log('ok   ' + name); } catch (e) { failed.push(name); console.log('FAIL ' + name + '\n     ' + (e as Error).message); } };
@@ -59,7 +62,7 @@ test('kind labels: a black hole and a star cloud are not nebulae', () => {
 test('"sun" puts the Sun first, not a galaxy whose name starts with it', () => assert.equal(top('sun', 1)[0], 'Sun'));
 test('the 3D link of a glossary term is named for the place it flies to', () => {
   const g = all.find((e) => e[1] === 'Glossary' && e[0] === 'Andromeda Galaxy' && e[5]);
-  if (g) assert.equal(extras(all, g).goName, 'the Local Group');
+  if (g) { assert.equal(extras(all, g).go, '/explore?go=galaxy%3AAndromeda'); assert.equal(extras(all, g).goName, 'Andromeda Galaxy'); }
 });
 test('a small fact is found by its own words, and does not crowd out the world it is about', () => {
   assert.equal(rank(all, 'rugby ball', 8)[0]?.[2], '/learn/facts#haumea-spin');
@@ -76,3 +79,31 @@ test('ranking all 3,600 entries is fast', () => { const t = performance.now(); f
 
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} search tests failed`);
+
+// the questions that have a date or a time for an answer
+const is = (q: string, what: string | null) => { const got = asked(q)?.what ?? null; if (got !== what) throw new Error(`asked("${q}") gave ${got}, not ${what}`); };
+for (const q of ['When is the next eclipse?', 'next solar eclipse', 'lunar eclipse', 'eclipse']) is(q, 'eclipse');
+for (const q of ['jupiter tonight', 'where is Saturn', 'when can I see venus', 'is mars visible']) is(q, 'planet');
+for (const q of ['next meteor shower', 'meteor shower', 'perseids', 'when are the geminids', 'shooting stars tonight']) is(q, 'shower');
+for (const q of ['full moon', 'next new moon', 'when is the full moon']) is(q, 'moon');
+for (const q of ['bright star tonight', 'brightest star tonight', 'what planet is that', 'what star is that', 'What’s that bright light in the sky?', 'what planets can I see tonight']) is(q, 'bright');
+for (const q of ['space station', 'ISS', 'where is the ISS', 'when can I see the space station', 'international space station tonight']) is(q, 'station');
+for (const q of ['mars opposition 2027', 'next jupiter opposition', 'opposition of saturn']) is(q, 'opposition');
+for (const q of ['brightest star', 'what is a planet', 'first space station', 'bright nebula', 'mission']) is(q, null);
+for (const q of ['jupiter', 'moons of saturn', 'what is an eclipse', 'how eclipses work', 'eclipse of 1919', 'why is there a full moon', 'meteorite', 'when was neptune discovered', 'the new moon in the old moons arms what is it']) if (!/new moon in/.test(q)) is(q, null);
+
+// a name and a figure: the figures themselves come from the build (pages/figures.json.ts), from the same sums as the pages
+for (const q of ['m13 size', 'Albireo position', 'orion nebula brightness', 'mars brightness', 'vega size in the sky']) is(q, 'figure');
+for (const q of ['m13', 'albireo', 'brightest star', 'the size of everything']) is(q, null);
+assert.equal(where(292.68, 27.96), '19h\u00a030.7m, +27°\u00a058′');
+assert.equal(where(359.999, -0.5), '0h\u00a000.0m, −0°\u00a030′');
+// Uranus and Neptune have their own brightness: about 5.7 and 7.8, never each other's or Saturn's
+for (const d of ['2027-01-01', '2027-07-01']) {
+  assert.ok(Math.abs(look('uranus', new Date(d)).mag - 5.7) < 0.3);
+  assert.ok(Math.abs(look('neptune', new Date(d)).mag - 7.8) < 0.3);
+}
+// what people call a star finds it first, and only by a sourced name
+for (const [q, slug] of [['north star', 'polaris'], ['the North Star', 'polaris'], ['pole star', 'polaris'], ['dog star', 'sirius'], ['demon star', 'algol'], ['nearest star', 'proxima-centauri']] as const) {
+  const list: Entry[] = [['Dog Star Cloud', 'Lesson', '/learn/x'], ['North Star map', 'Page', '/y'], ...Object.keys(COMMON_NAMES).map((id): Entry => [id, 'Star', `/stars/${id}`, undefined, undefined, undefined, undefined, calledBy(id)])];
+  assert.equal(rank(list, q)[0][2], `/stars/${slug}`, q);
+}

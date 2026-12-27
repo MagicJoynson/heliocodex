@@ -1,4 +1,5 @@
-// Fails if any two pieces of text on an atlas drawing overlap, or if text would be too small to read.
+// Fails if any two pieces of text on an atlas drawing overlap, or if text would be too small to read,
+// or if an atlas page jumps as it loads (layout shift over 0.05).
 // Needs a running preview of the built site and Playwright (not a project dependency, so it is looked
 // up from PLAYWRIGHT_PATH or the usual global places). Run: npm run build, npx astro preview --port 4399,
 // then: node scripts/check-atlas-labels.mjs [http://localhost:4399]
@@ -22,9 +23,18 @@ let bad = 0;
 for (const width of [1440, 390]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
   await page.route(/cloudflareinsights/, (r) => r.abort()); // test runs send nothing to the live visit counter
+  await page.addInitScript(() => {
+    window.__shift = 0;
+    new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) window.__shift += e.value; }).observe({ type: 'layout-shift', buffered: true });
+  });
   for (const name of pages) {
     await page.goto(`${base}/atlas/${name}`);
     await page.waitForTimeout(1200);
+    // the drawings' script must have run, or the rest of this check passes on a page it never changed
+    const idle = await page.locator('.plate-holder:not([data-framed])').count();
+    if (idle) { bad++; console.log(`${width}px  /atlas/${name}  ${idle} drawing(s) the page's script never reached`); }
+    const shift = await page.evaluate(() => window.__shift);
+    if (shift > 0.05) { bad++; console.log(`${width}px  /atlas/${name}  jumps as it loads  ${shift.toFixed(3)}`); }
     const result = await page.evaluate(() => {
       const problems = [];
       document.querySelectorAll('svg.plate').forEach((svg, fig) => {
@@ -64,5 +74,5 @@ for (const width of [1440, 390]) {
   await page.close();
 }
 await browser.close();
-console.log(bad ? `${bad} problem(s)` : 'atlas labels: no overlaps, none too small');
+console.log(bad ? `${bad} problem(s)` : 'atlas labels: no overlaps, none too small, no page jumps');
 process.exit(bad ? 1 : 0);

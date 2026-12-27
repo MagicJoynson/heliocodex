@@ -1,4 +1,5 @@
 ---
+import { missingPlaces } from '../lib/v2/missing-places';
 import Analytics from '../components/Analytics.astro';
 import '@fontsource/spectral/300.css';
 import '@fontsource/spectral/300-italic.css';
@@ -167,6 +168,7 @@ import { groups } from '../lib/nav';
       <div class="pop" id="goto">
         <button type="button" class="pill" id="goto-btn" aria-expanded="false" aria-controls="goto-list">Go to</button>
         <nav class="sheet goto-list" id="goto-list" aria-label="Go to" hidden></nav>
+        <script type="application/json" id="goto-missing" set:html={JSON.stringify(missingPlaces)} />
       </div>
       <button type="button" class="pill" id="view-run" hidden>Let it run on</button>
       <button type="button" class="pill" id="view-next" hidden>Next view</button>
@@ -413,7 +415,8 @@ import { groups } from '../lib/nav';
 
     <script>
       import { farLine } from '../lib/v2/phone-line';
-      import { answersTo, GALAXY_NAMES } from '../lib/v2/search-names';
+      import { answersTo, nearness, notDrawn, type NotDrawn } from '../lib/v2/search-names';
+      import { PLACES, ALIASES } from '../lib/v2/goto-places';
       import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
@@ -1074,18 +1077,6 @@ import { groups } from '../lib/nav';
       addEventListener('pointerdown', (e) => { if (!pops.some((p) => p.wrap.contains(e.target as Node))) shutPops(); });
 
       // Go to: the places, in groups
-      const PLACES: [string, [string, string][]][] = [
-        ['The Sun and planets', [['sun', 'The Sun'], ['mercury', 'Mercury'], ['venus', 'Venus'], ['earth', 'Earth'], ['mars', 'Mars'], ['jupiter', 'Jupiter'], ['saturn', 'Saturn'], ['uranus', 'Uranus'], ['neptune', 'Neptune']]],
-        ['Earth and Mars: moons', [['moon', 'The Moon'], ['phobos', 'Phobos'], ['deimos', 'Deimos']]],
-        ['Jupiter’s moons', [['io', 'Io'], ['europa', 'Europa'], ['ganymede', 'Ganymede'], ['callisto', 'Callisto']]],
-        ['Saturn’s moons', [['mimas', 'Mimas'], ['enceladus', 'Enceladus'], ['tethys', 'Tethys'], ['dione', 'Dione'], ['rhea', 'Rhea'], ['titan', 'Titan'], ['hyperion', 'Hyperion'], ['iapetus', 'Iapetus'], ['phoebe', 'Phoebe']]],
-        ['Uranus and Neptune: moons', [['miranda', 'Miranda'], ['ariel', 'Ariel'], ['umbriel', 'Umbriel'], ['titania', 'Titania'], ['oberon', 'Oberon'], ['puck', 'Puck'], ['triton', 'Triton'], ['proteus', 'Proteus'], ['nereid', 'Nereid']]],
-        ['Dwarf planets and their moons', [['ceres', 'Ceres'], ['pluto', 'Pluto'], ['charon', 'Charon'], ['haumea', 'Haumea'], ['makemake', 'Makemake'], ['eris', 'Eris'], ['dysnomia', 'Dysnomia'], ['gonggong', 'Gonggong'], ['quaoar', 'Quaoar'], ['orcus', 'Orcus'], ['vanth', 'Vanth'], ['sedna', 'Sedna']]],
-        ['Asteroids and comets', [['vesta', 'Vesta'], ['juno', 'Juno'], ['psyche', 'Psyche'], ['eros', 'Eros'], ['bennu', 'Bennu'], ['hektor', 'Hektor'], ['chiron', 'Chiron'], ['halley', 'Halley’s Comet'], ['encke', 'Encke']]],
-        ['Another planet system', [['sys:trappist-1', 'TRAPPIST-1'], ...'bcdefgh'.split('').map((l) => [`sys:trappist-1.${l}`, `TRAPPIST-1 ${l}`] as [string, string]), ['sys:proxima.b', 'Proxima Centauri b'], ['sys:proxima.d', 'Proxima Centauri d'], ['sys:proxima', 'Proxima Centauri'], ['sys:j1407b', 'J1407b and its rings'], ['sys:51-pegasi.b', '51 Pegasi b'], ['sys:51-pegasi', '51 Pegasi'], ['sys:gj-436.b', 'GJ 436 b and its tail'], ['sys:gj-436', 'GJ 436'], ['sys:hd-80606.b', 'HD 80606 b'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b'], ['sys:beta-pictoris', 'Beta Pictoris'], ['sys:pds-70.b', 'PDS 70 b'], ['sys:pds-70.c', 'PDS 70 c'], ['sys:pds-70', 'PDS 70'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:hr-8799', 'HR 8799'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:kepler-90', 'Kepler-90'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:55-cancri', '55 Cancri'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:kepler-11', 'Kepler-11'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:hd-209458', 'HD 209458'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-76.b', 'WASP-76 b'], ['sys:wasp-76', 'WASP-76'], ['sys:kepler-186.f', 'Kepler-186 f'], ['sys:kepler-186', 'Kepler-186']]],
-        ['Further out', [['solar-system', 'The whole Solar System'], ['oort-cloud', 'The Oort cloud'], ['neighbourhood', 'Our neighbour stars'], ['night-sky', 'The stars you can see'], ['pleiades', 'The Pleiades'], ['orion-nebula', 'The Orion Nebula'], ['milky-way', 'The Milky Way'], ['local-group', 'The Local Group'], ['cosmic-web', 'The cosmic web'], ['cmb', 'The oldest light']]],
-        ['Spacecraft, as we draw them', [['craft:voyager-1', 'Voyager 1'], ['craft:voyager-2', 'Voyager 2'], ['craft:juno', 'Juno'], ['craft:cassini', 'Cassini'], ['craft:webb', 'Webb']]],
-      ];
       const list = $('goto-list');
       for (const [head, places] of PLACES) {
         const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = head; list.appendChild(h);
@@ -1164,9 +1155,9 @@ import { groups } from '../lib/nav';
       let stars: [number, string][] = [];
       fetch('/data/deep/stars.json').then((r) => r.json()).then((j: [number, string][]) => { stars = j; }).catch(() => {});
       const FAMOUS = ['Sirius', 'Proxima Centauri', 'Rigil Kentaurus', 'Betelgeuse', 'Rigel', 'Vega', 'Polaris', 'Arcturus', 'Canopus', 'Antares', 'Aldebaran'];
-      const ALIASES: [string, string, string?][] = [['view:great-red-spot', 'Great Red Spot', 'great red spot storm jupiter'], ['pleiades', 'Seven Sisters'], ['pleiades', 'M45'], ['orion-nebula', 'M42'], ['orion-nebula', 'Orion'], ...GALAXY_NAMES, ['milky-way', 'Galactic Centre'], ['cosmic-web', 'Virgo Cluster'], ['cosmic-web', 'Great Attractor'], ['sys:trappist-1', 'TRAPPIST-1', 'trappist 1 trappist1'], ['sys:j1407b', 'J1407b and its rings', 'j1407 b v1400 centauri super saturn ringed planet'], ['sys:proxima.b', 'Proxima Centauri b', 'proxima b proxima centauri b'], ['sys:51-pegasi.b', '51 Pegasi b', '51 peg b dimidium'], ['sys:51-pegasi', '51 Pegasi', '51 peg helvetios'], ['sys:gj-436.b', 'GJ 436 b', 'gliese 436 b tail hydrogen'], ['sys:gj-436', 'GJ 436', 'gliese 436'], ['sys:hd-80606.b', 'HD 80606 b', 'eccentric comet orbit'], ['sys:hd-80606', 'HD 80606'], ['sys:wd-1856.b', 'WD 1856+534 b', 'white dwarf planet'], ['sys:wd-1856', 'WD 1856+534'], ['sys:kepler-16.b', 'Kepler-16 b', 'two suns tatooine'], ['sys:kepler-16', 'Kepler-16'], ['sys:beta-pictoris.b', 'Beta Pictoris b', 'dust disc'], ['sys:pds-70.b', 'PDS 70 b', 'forming planet'], ['sys:proxima', 'Proxima Centauri', 'proxima centauri alpha centauri c hip 70890'], ['sys:hr-8799', 'HR 8799'], ['sys:hr-8799.b', 'HR 8799 b'], ['sys:kepler-90', 'Kepler-90'], ['sys:kepler-90.h', 'Kepler-90 h'], ['sys:55-cancri', '55 Cancri'], ['sys:55-cancri.e', '55 Cancri e'], ['sys:kepler-11', 'Kepler-11'], ['sys:kepler-11.b', 'Kepler-11 b'], ['sys:hd-189733', 'HD 189733'], ['sys:hd-189733.b', 'HD 189733 b'], ['sys:hd-209458', 'HD 209458'], ['sys:hd-209458.b', 'HD 209458 b'], ['sys:wasp-12', 'WASP-12'], ['sys:wasp-12.b', 'WASP-12 b'], ['sys:kepler-186', 'Kepler-186'], ['sys:kepler-186.f', 'Kepler-186 f']];
       // every body we hold an orbit for (moons, dwarf planets, asteroids, comets), and every catalogue star by name, Bayer name, HD or HIP number
       let bodyList: [string, string][] = [];
+      const NOT_DRAWN = JSON.parse($('goto-missing').textContent!) as NotDrawn[];
       PLACES.forEach(([head, ps], gi) => { for (const [id] of ps) kinds[id] = gi === 0 ? (id === 'sun' ? 'Star' : 'Planet') : gi === 8 ? 'Place' : gi === 7 ? (id.includes('.') ? 'Planet of another star' : 'Planet system') : gi === 6 ? 'Small body' : gi === 5 ? 'Dwarf planet or moon' : /moons/.test(head) ? 'Moon' : 'Place'; });
       kinds['view:great-red-spot'] = 'Storm on Jupiter';
       kinds['craft:voyager-1'] = kinds['craft:voyager-2'] = kinds['craft:webb'] = kinds['craft:juno'] = kinds['craft:cassini'] = 'Spacecraft';
@@ -1262,8 +1253,7 @@ import { groups } from '../lib/nav';
       // Enter goes to the first result
       find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = results.querySelector('button'); if (first) { e.preventDefault(); first.click(); } } });
       find.addEventListener('input', () => {
-        const norm = (t: string) => t.toLowerCase().replace(/['‘’]/g, '’').replace(/-/g, ' ');
-        const q = norm(find.value.trim());
+        const q = find.value.trim();
         results.replaceChildren();
         // while you type, only the answers show: no groups, no saved places, no Save button in the way
         for (const g of groups) g.hidden = !!q;
@@ -1271,8 +1261,13 @@ import { groups } from '../lib/nav';
         list.classList.toggle('searching', !!q);
         results.hidden = !q;
         if (!q) { renderMarks(); return; }
-        // someone who typed the catalogue name sees it first, with the star's own name after it
-        const hits = all().filter(([, n, hay]) => answersTo(q, n, hay, norm)).map(([id, n, , cat]) => [id, cat && cat !== n && !norm(n).includes(q) && norm(cat).includes(q) ? `${cat} (${n})` : n] as [string, string]).sort((a, b) => Number(!norm(a[1]).startsWith(q)) - Number(!norm(b[1]).startsWith(q))).slice(0, 12);
+        // the nearest name first (lib/v2/search-names.ts); someone who typed the catalogue name sees it first, with the star's own name after it
+        const found = all().filter(([, n, hay]) => answersTo(q, n, hay))
+          .map((e) => ({ e, near: nearness(q, e[1], e[3] ?? (e[0].startsWith('star:') ? undefined : e[2])) }))
+          .sort((a, b) => a.near - b.near);
+        // a place that is not drawn is said to be so, not answered with something that only looks like it
+        const missing = notDrawn(q, NOT_DRAWN, found.some((f) => f.near < 3));
+        const hits = (missing ? found.filter((f) => f.near === 0) : found).slice(0, 12).map(({ e: [id, n, , cat] }) => [id, cat && cat !== n && nearness(q, n) > 2 && nearness(q, cat) < 3 ? `${cat} (${n})` : n] as [string, string]);
         for (const [id, n] of hits) {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'goto-hit'; b.setAttribute('role', 'listitem');
           const nm = document.createElement('span'); nm.className = 'rn'; nm.textContent = n;
@@ -1280,6 +1275,13 @@ import { groups } from '../lib/nav';
           b.append(nm, kd);
           b.addEventListener('click', () => { shutPops(); find.value = ''; find.dispatchEvent(new Event('input')); goTo(id); });
           results.appendChild(b);
+        }
+        if (missing && !hits.length) {
+          const [names, href] = missing, m = document.createElement('p'); m.className = 'goto-none';
+          m.textContent = `${names[0]}: not in the 3D view yet.`;
+          if (href) { const l = document.createElement('a'); l.href = href; l.textContent = 'Read about it'; m.append(' ', l); }
+          results.appendChild(m); $('said').textContent = m.textContent;
+          return;
         }
         $('said').textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'place' : 'places'} found.` : 'Nothing found.';
         if (!hits.length) { const m = document.createElement('p'); m.className = 'goto-none'; m.textContent = 'Nothing by that name. Try a planet, a moon or a star.'; results.appendChild(m); }
@@ -2118,6 +2120,7 @@ import { groups } from '../lib/nav';
       .goto-hit:first-child .rn, .goto-hit:hover .rn, .goto-hit:focus-visible .rn { color: var(--warm); }
       .goto-hit:focus-visible { outline: 2px solid var(--warm); outline-offset: -2px; }
       .goto-none { margin: 8px 0 14px; font: 300 1rem/1.4 var(--serif); color: var(--soft); }
+      .goto-none a { color: var(--accent); white-space: nowrap; }
       /* keys and help: a page of its own */
       .help { position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; padding: calc(var(--top) + 36px) var(--gut) 48px; background: #05060a; }
       .help[hidden] { display: none; }
