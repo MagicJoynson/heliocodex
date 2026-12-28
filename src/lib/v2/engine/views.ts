@@ -13,6 +13,8 @@ export interface View {
   line: string;
   /** what else to own up to in the longer note */
   aside?: string;
+  /** said instead when the view is of the south */
+  whySouth?: string;
   /** what you stand on or beside, and what you look at */
   from: string;
   at: string;
@@ -31,10 +33,13 @@ export interface View {
     | { kind: 'transit' /* from beside the Earth, straight at the Sun */ }
     | { kind: 'shade'; km: number /* out along the planet's shadow, looking back past it at the Sun and the Earth */ }
     | { kind: 'craft' /* where a spacecraft was, looking at the subject */ }
+    // over a lit town at midnight, looking to the magnetic pole; `south` is used when northern nights are too light
+    | { kind: 'lights'; height: number /* km */; north: [number, number]; south: [number, number] }
     | { kind: 'sunrise'; radii: number; behind: number /* degrees off the line from the Sun */; dip: number /* degrees the look lies below it */ };
 }
 
 export const VIEWS: View[] = [
+  { id: 'northern-lights', name: 'Northern lights', line: 'At midnight', from: 'earth', at: 'earth', lens: 58, why: 'Northern lights ring the magnetic pole. Drawn, not tonight’s', whySouth: 'Southern lights ring the magnetic pole. Drawn, not tonight’s', stand: { kind: 'lights', height: 1300, north: [37, 14], south: [-28, 141] } },
   { id: 'earthrise', line: 'Apollo 8, 24 December 1968', name: 'Earthrise', from: 'moon', at: 'earth', lens: 13, lift: 1.8, noLamps: true, time: '1968-12-24T16:38:00Z', why: 'The Earth on the day Apollo 8’s crew photographed it rising over the Moon', stand: { kind: 'horizon', height: 1700, above: 4, low: 1.2, aside: 1.6 } },
   { id: 'earth-sunrise', line: 'Sunrise, from space', name: 'Earth sunrise', from: 'earth', at: 'earth', lens: 55, why: 'The Sun coming up past the edge of the Earth, seen from about 10,000 km above it', stand: { kind: 'sunrise', radii: 2.6, behind: 23.6, dip: 9 } },
   { id: 'eclipse-2027', line: 'Eclipse, 2 August 2027', name: 'The Moon’s shadow', from: 'earth', at: 'earth', lens: 44, noLamps: true, time: '2027-08-02T10:07:00Z', why: 'On 2 August 2027 the Moon’s shadow crosses southern Egypt, where the Sun is wholly hidden for over six minutes', aside: 'The shadow is drawn a little darker than life, and the clouds are not that day’s', stand: { kind: 'shadow', radii: 3.1, run: 90, out: 110 } },
@@ -52,7 +57,7 @@ export const VIEWS: View[] = [
   { id: 'enceladus-ground', line: 'Standing on Enceladus', name: 'Standing on Enceladus', from: 'enceladus', at: 'saturn', lens: 48, time: '2027-02-12T08:00:00Z', why: 'Near Enceladus’s south pole. Its jets rise here; they are not drawn. The ground is drawn and the stars brightened', stand: { kind: 'ground' } },
 ];
 
-export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; spot: () => V3; north: V3; tall: () => boolean }
+export interface Where { pos: (id: string) => V3; radius: (id: string) => number; sun: () => V3; ringPole: () => V3; spot: () => V3; /** straight up from a place on the Earth, now */ ground: (lat: number, lon: number) => V3; north: V3; tall: () => boolean }
 export interface Stand { eye: V3; look: V3; up: V3 }
 
 const turned = (v: V3, axis: V3, deg: number): V3 => {
@@ -65,6 +70,10 @@ const square = (v: V3, l: V3, or: V3): V3 => {
   return len(s) > 0.15 * len(v) ? norm(s) : norm(sub(or, scale(l, dot(or, l))));
 };
 const D = Math.PI / 180;
+
+/** where the lights are watched from: the north, unless the Sun stands so far north that its nights there are too light */
+export const lightsSpot = (s: Extract<View['stand'], { kind: 'lights' }>, w: Where): [number, number] =>
+  dot(norm(sub(w.sun(), w.pos('earth'))), w.ground(90, 0)) > Math.sin(10 * D) ? s.south : s.north;
 
 /** where to stand and which way to look, this moment */
 export function standAt(v: View, w: Where): Stand {
@@ -95,6 +104,15 @@ export function standAt(v: View, w: Where): Stand {
     const up = square(turned(scale(down, -1), look, 12), look, w.north);
     look = norm(add(look, scale(up, 0.1))); // the planet sits low, the rings sweep over
     return { eye, look, up: square(up, look, w.north) };
+  }
+  if (s.kind === 'lights') {
+    const [lat, lon] = lightsSpot(s, w), out = w.ground(lat, lon), R = w.radius(v.from), h = s.height * 1000;
+    const eye = add(from, scale(out, R + h));
+    // the magnetic pole of that half of the world (IGRF-14, as aurora.ts)
+    const to = square(lat > 0 ? w.ground(80.8, -72.8) : w.ground(-80.8, 107.2), out, w.north);
+    const dip = Math.acos(R / (R + h));
+    const look = norm(sub(scale(to, Math.cos(dip)), scale(out, Math.sin(dip))));
+    return { eye, look, up: square(out, look, w.north) };
   }
   if (s.kind === 'spot') {
     const out = w.spot(), eye = add(from, scale(out, w.radius(v.from) + s.height * 1000));

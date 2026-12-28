@@ -131,6 +131,8 @@ export function createFlight(canvas: HTMLElement) {
   let roll = 0; // see Cruise.roll
   let tilted = 0; // how far the view is looking up from the line to what it circles: see Focus.tilt
   const rollBy = (axis: V3, by: number) => { if (by) q.premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(...axis), by)); };
+  /** on a trip: the arrival's turn about the line of sight, taken up over the last part of the way (`u`, 0 to 1) */
+  const rollIn = (axis: V3, u: number) => rollBy(axis, roll * smooth(0.55, 1, u));
   let speedMul = 1;
   let gear = 0; // 0 local, 1..GEARS.length the fixed speeds
   let onGear: ((g: number) => void) | null = null;
@@ -206,6 +208,7 @@ export function createFlight(canvas: HTMLElement) {
 
   let look = { dx: 0, dy: 0 };
   let zoomBy = 1; // multiplied into the goal distance on the next step
+  let give = 0, given = 0; // zooming on at the closest height: asked for, and shown
   const pointers = new Map<number, { x: number; y: number; x0: number; y0: number; t0: number; /** has been part of a pinch: lifting it is not a tap */ pinched?: boolean; /** began on a name, which has its own tap */ onName?: boolean; /** the right button: a look round, never a tap */ right?: boolean }>();
   let pinch0 = 0;
   /** the finger left down after a pinch turns nothing until it has clearly set off on a drag of its own */
@@ -510,12 +513,14 @@ export function createFlight(canvas: HTMLElement) {
         q.copy(levelAlong(at.look));
         // turn to the way as it looked at the start and carry that view along it (a turn towards a moving aim could flip over)
         if (cr.q0 && cr.q1) turnInto(q, cr.q0, cr.q1, s, cr.turnBy);
+        rollIn(norm(sub(pos, cr.to.centre())), s);
         if (cr.t >= cr.total) { focus = cr.to; dir = norm(sub(pos, cr.to.centre())); dist = distGoal = len(sub(pos, cr.to.centre())); cr = null; mode = 'orbit'; }
       } else if (cr.back) {
         const at = backAt(cr.t);
         if (wall > 1e-4) cruiseVel = [(at.p[0] - pos[0]) / wall, (at.p[1] - pos[1]) / wall, (at.p[2] - pos[2]) / wall];
         pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
         lookAlong(at.look, UP);
+        rollIn(scale(at.look, -1), cr.t / cr.total);
         if (cr.t >= cr.total) { focus = cr.to; dir = cr.dir1; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.run) {
         const at = runAt(cr.t);
@@ -523,6 +528,7 @@ export function createFlight(canvas: HTMLElement) {
         pos[0] = at.p[0]; pos[1] = at.p[1]; pos[2] = at.p[2];
         lookAlong(scale(at.dir, -1), UP);
         // the view comes round to face the way while the journey is already under way
+        rollIn(at.dir, cr.t / cr.total);
         if (cr.t < cr.turn && cr.q0) { const x = cr.t / cr.turn; q.slerpQuaternions(cr.q0, q.clone(), x * x * (3 - 2 * x)); }
         if (cr.t >= cr.total) { focus = cr.to; dir = at.dir; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.arc) {
@@ -536,6 +542,7 @@ export function createFlight(canvas: HTMLElement) {
         // aim could flip from one side to the other)
         q.copy(levelAlong(scale(dirNow, -1)));
         if (cr.q0 && cr.q1) q.multiply(cr.q1.clone().invert()).multiply(cr.q0.clone().slerp(cr.q1, smooth(0.1, 0.85, cr.t / cr.total)));
+        rollIn(dirNow, cr.t / cr.total);
         if (cr.t >= cr.total) { focus = cr.to; dir = dirNow; dist = distGoal = cr.d1; cr = null; mode = 'orbit'; }
       } else if (cr.t < cr.turn && cr.q0 && cr.q1) {
         // turning on the spot, slowly in and out, before going anywhere
@@ -549,7 +556,7 @@ export function createFlight(canvas: HTMLElement) {
         if (wall > 1e-4) cruiseVel = [(p[0] - pos[0]) / wall, (p[1] - pos[1]) / wall, (p[2] - pos[2]) / wall];
         pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
         lookAlong(scale(at.dir, -1), UP);
-        rollBy(at.dir, roll * smooth(0.55, 1, u));
+        rollIn(at.dir, u);
         if (cr.t >= cr.total || u >= 1) {
           focus = cr.to; dir = at.dir; dist = distGoal = at.d; cr = null; mode = 'orbit';
         }
@@ -634,12 +641,16 @@ export function createFlight(canvas: HTMLElement) {
         if (lo - loCap < Math.max(1, gap * 1e-3) && loVel < 1) { loCap = Infinity; loVel = 0; } else lo = Math.min(loCap, lo);
       }
       if (zoomBy !== 1) distGoal = base + Math.exp(high(distGoal)) * zoomBy;
+      // zooming on at the closest height gives a little and springs back, so that it reads as a limit and not as a fault
+      if (zoomBy < 1 && distGoal < lo && !reduced) give = Math.min(1, give - Math.log(zoomBy) * 2.5);
       distGoal = clamp(distGoal, lo, MAX_DIST);
       zoomBy = 1;
       // the height settles on its goal over about a fifth of a second, evenly in powers of ten; at once with reduced motion
       dist = base + Math.exp(high(dist) + (high(distGoal) - high(dist)) * (reduced ? 1 : 1 - Math.exp(-wall * 9)));
       dist = Math.max(dist, lo);
-      const p = add(focus.centre(), scale(dir, dist));
+      give *= Math.exp(-wall * 4);
+      given += (give - given) * (1 - Math.exp(-wall * 12));
+      const p = add(focus.centre(), scale(dir, focus.radius > 0 ? dist - (lo - base) * 0.08 * given : dist));
       pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
       lookAlong(scale(dir, -1), UP);
       if (roll) {
@@ -954,7 +965,7 @@ export function createFlight(canvas: HTMLElement) {
       else if (mode === 'free') startBlend(0.6);
       loCap = Infinity; calm = null;
       sway = c.sway === undefined ? null : { az: c.sway, t: -2, at: 0, over: false };
-      roll = c.roll ?? 0;
+      roll = Math.atan2(Math.sin(c.roll ?? 0), Math.cos(c.roll ?? 0)); // the short way round
       if (c.path && c.secs !== 0 && !reduced) {
         const out1 = c.endDir ?? [0, 0, 1];
         // as long as it takes for the sky never to rush by: fly it once in steps first, and find the fastest turn

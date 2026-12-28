@@ -108,6 +108,8 @@ interface SpiralOpts {
   bulge: number; // bulge radius (gaussian), pc
   bulgeShare: number;
   armWidth: number;
+  /** our own galaxy, seen closest: fine dust lanes, many glowing gas clouds, and a middle held back so it keeps its shape */
+  fine?: boolean;
 }
 
 /**
@@ -116,6 +118,7 @@ interface SpiralOpts {
  * the arms' inner edges. Built in its own frame (the disc in x-y), centred on the galaxy's middle.
  */
 function makeSpiral(o: SpiralOpts): { light: Cloud; dust: Cloud } {
+  if (o.fine) return makeOurs(o);
   const R = rng(o.seed);
   const k = Math.tan((o.pitchDeg * Math.PI) / 180);
   const sinP = Math.sin((o.pitchDeg * Math.PI) / 180);
@@ -199,6 +202,131 @@ function makeSpiral(o: SpiralOpts): { light: Cloud; dust: Cloud } {
     }
     const t = 0.92 + 0.08 * R.next();
     push(light, x, y, z, o.bulge * 0.45, 1.0 * t, 0.8 * t, 0.55 * t, 0.55);
+  }
+  return { light, dust };
+}
+
+/**
+ * Our own galaxy, which is seen closest: a smooth faint disc that thins away, arms that are wide and ragged with a sharp
+ * inner edge, spurs and gaps, dark lanes along those edges and along the middle, a rounded bulge, and glowing clouds in
+ * knots. Its overall shape follows the measured averages; every detail of it is a drawing, not a map.
+ */
+function makeOurs(o: SpiralOpts): { light: Cloud; dust: Cloud } {
+  const R = rng(o.seed);
+  const light: Cloud = { pos: [], col: [] }, dust: Cloud = { pos: [], col: [] };
+  const push = (c: Cloud, x: number, y: number, z: number, s: number, r: number, g: number, b: number, l: number) => { c.pos.push(x, y, z, s); c.col.push(r, g, b, l); };
+  const at = (c: Cloud, r: number, th: number, z: number, s: number, rgb: readonly [number, number, number], l: number) => push(c, r * Math.cos(th), r * Math.sin(th), z, s, rgb[0], rgb[1], rgb[2], l);
+  const k = Math.tan((o.pitchDeg * Math.PI) / 180);
+  type Arm = SpiralOpts['arms'][number];
+  const armAt = (a: Arm, r: number) => a.theta0 + Math.log(r / a.r0) / k;
+  const arms = o.arms, total = arms.reduce((s, a) => s + a.weight, 0);
+  const pickArm = () => { let p = R.next() * total; for (const a of arms) if ((p -= a.weight) <= 0) return a; return arms[0]; };
+  // a place along an arm, thicker where the disc is brighter; the short Local arm is spread evenly over its span
+  const along = (a: Arm) => {
+    if (a.span) { const th = a.span[0] + R.next() * (a.span[1] - a.span[0]); return a.r0 * Math.exp(k * (th - a.theta0)); }
+    return a.r0 + (-o.scaleLen * 1.5 * Math.log(R.next() || 1e-9)) % (a.rMax - a.r0);
+  };
+  const wide = (r: number) => o.armWidth * (0.85 + 1.5 * Math.min(1, r / o.rMax));
+  const fade = (r: number) => { const t = Math.min(1, Math.max(0, (r - 9500) / (o.rMax - 8000))); return 1 - t * t * (3 - 2 * t); };
+  // the arm's own wander and its gaps, the same for stars and dust so that they keep together
+  const wander = (i: number, r: number) => 210 * Math.sin(r / 830 + i * 2.1) + 120 * Math.sin(r / 330 + i * 5.3);
+  const gap = (i: number, r: number) => Math.min(1, Math.max(0.12, 0.75 + 0.55 * Math.sin(r / 610 + i * 3.7) + 0.35 * Math.sin(r / 250 + i)));
+  const warm = [1.0, 0.82, 0.62] as const, grey = [0.78, 0.82, 0.92] as const, blue = [0.62, 0.75, 1.0] as const;
+  const DARK = [0.0045, 0.0028, 0.002] as const; // the thin layer seen edge on
+  const BROWN = [0.03, 0.016, 0.008] as const; // the lanes seen face on: brown, not black
+
+  // the smooth old disc: many small faint points, thinning away to nothing with no edge to see
+  for (let made = 0; made < o.n * 0.4;) {
+    const r = -o.scaleLen * 1.1 * Math.log((R.next() || 1e-9) * (R.next() || 1e-9));
+    if (r > o.rMax * 1.05 || r < 600 || R.next() > fade(r)) continue;
+    const t = Math.min(1, r / 11000);
+    const z = (R.next() < 0.5 ? -1 : 1) * -130 * Math.log(R.next() || 1e-12);
+    at(light, r, R.next() * 2 * Math.PI, z, 330 - 170 * t, [warm[0] + (grey[0] - warm[0]) * t, warm[1] + (grey[1] - warm[1]) * t, warm[2] + (grey[2] - warm[2]) * t], 0.55 * (0.55 + 0.45 * fade(r)) * (r < 4600 ? 0.3 : 1));
+    made++;
+  }
+  // the arms: bright and sharp on the inner side, ragged outward
+  for (let made = 0; made < o.n * 0.3;) {
+    const a = pickArm(), i = arms.indexOf(a), r = along(a);
+    if (R.next() > gap(i, r) * fade(r)) continue;
+    const W = wide(r), g = R.gauss(), off = g < 0 ? g * W * 0.3 : g * W;
+    const rr = r + off + wander(i, r);
+    const inner = Math.exp(-((off / (W * 0.55)) ** 2));
+    at(light, rr, armAt(a, r), R.gauss() * o.height * 0.22, 90 + 90 * R.next(), R.next() < 0.3 + 0.5 * inner ? blue : grey, (0.45 + 1.0 * inner) * fade(r) ** 0.5);
+    made++;
+  }
+  // clumps of young stars, strewn across each arm and not along a line
+  for (let made = 0; made < o.n * 0.09;) {
+    const a = pickArm(), i = arms.indexOf(a), r = along(a);
+    if (R.next() > gap(i, r) * fade(r)) continue;
+    const rr = r + Math.abs(R.gauss()) * wide(r) * 0.8 - wide(r) * 0.2 + wander(i, r), th = armAt(a, r) + R.gauss() * 0.02;
+    const spread = 60 + 170 * R.next() ** 2, n = 4 + Math.floor(R.next() * 22);
+    for (let j = 0; j < n; j++, made++) push(light, rr * Math.cos(th) + R.gauss() * spread, rr * Math.sin(th) + R.gauss() * spread, R.gauss() * 60, 60 + 50 * R.next(), 0.66, 0.78, 1.0, 1.5);
+  }
+  // spurs: short branches that leave the outer side of an arm at a steeper angle
+  const ks = Math.tan((o.pitchDeg * 3 * Math.PI) / 180);
+  for (let made = 0; made < o.n * 0.07;) {
+    const a = pickArm(), i = arms.indexOf(a), r0 = along(a);
+    if (r0 > o.rMax * 0.85) continue;
+    const th0 = armAt(a, r0), long = 900 + 2000 * R.next();
+    for (let d = 0; d < long; d += 26, made++) {
+      const th = th0 + d / r0, t = d / long;
+      at(light, r0 * Math.exp(ks * (th - th0)) + wide(r0) * 0.3 + wander(i, r0) + R.gauss() * (90 + 190 * t), th, R.gauss() * 60, 100 + 80 * R.next(), grey, 0.9 * (1 - t) * fade(r0));
+    }
+  }
+  // the bulge, which is the thick middle of the bar and so a little longer along it than across, and the long thin bar
+  if (o.bar) {
+    const ang = (o.bar.angleDeg * Math.PI) / 180, c = Math.cos(ang), sn = Math.sin(ang);
+    for (let made = 0; made < o.n * 0.17; made++) {
+      const t = 0.92 + 0.08 * R.next(), col = [1.0 * t, 0.71 * t, 0.4 * t] as const;
+      const inBar = R.next() < 0.66;
+      // the bar runs out evenly to its ends, a little soft there
+      const u = inBar ? (R.next() * 2 - 1) * o.bar.half * 0.9 + R.gauss() * 300 : R.gauss() * 1100;
+      const v = inBar ? R.gauss() * o.bar.width * 0.6 : R.gauss() * 720;
+      const w = inBar ? R.gauss() * o.bar.thick * 0.7 : R.gauss() * 780;
+      push(light, u * c - v * sn, u * sn + v * c, w, inBar ? 300 : 340, col[0], col[1], col[2], inBar ? 0.27 : 0.1);
+    }
+  }
+  // dust: broken, wandering threads along the inner edge of every arm, with feathers running out across it
+  for (let made = 0; made < o.n * 0.11;) {
+    const a = pickArm(), i = arms.indexOf(a), r0 = along(a);
+    if (r0 > o.rMax * 0.82) continue;
+    const feather = R.next() < 0.22, th0 = armAt(a, r0), W = wide(r0);
+    const long = feather ? 500 + 800 * R.next() : 900 + 2200 * R.next();
+    const off = feather ? -W * 0.35 : -W * (0.2 + 0.5 * R.next() ** 2), wobble = R.next() * 6.3, thick = 0.7 + 0.8 * R.next();
+    for (let d = 0; d < long; d += 38, made++) {
+      const th = th0 + d / r0, r = r0 * Math.exp((feather ? ks : k) * (th - th0));
+      at(dust, r + off + wander(i, r) + 70 * Math.sin(d / 290 + wobble) + R.gauss() * 45, th, R.gauss() * 40, (75 + 80 * R.next()) * thick * (0.35 + 0.65 * Math.sin((Math.PI * (d + 20)) / (long + 40))) * (1 + 0.35 * Math.sin(d / 170 + wobble * 2)), BROWN, 0.7 * Math.sin((Math.PI * (d + 20)) / (long + 40)));
+    }
+  }
+  // and a thin uneven layer of it all along the middle of the disc: seen edge on, the dark lane
+  for (let made = 0; made < o.n * 0.045;) {
+    const r = 1800 + R.next() ** 0.8 * 10500, th = R.next() * 2 * Math.PI;
+    const clump = Math.sin(th * 9 + r / 700) + Math.sin(th * 23 - r / 430);
+    if (clump < 0) continue;
+    at(dust, r, th, R.gauss() * 45, 100 + 170 * R.next(), DARK, 0.14 + 0.16 * R.next());
+    made++;
+  }
+  // a lane along the leading side of each half of the bar: curved a little, uneven, and fading out at both ends
+  if (o.bar) {
+    const ang = (o.bar.angleDeg * Math.PI) / 180;
+    for (let i = 0; i < (o.n * 800) / 110_000; i++) {
+      const side = i % 2 ? 1 : -1, t = R.next(), env = Math.sin(Math.PI * (0.04 + 0.92 * t)), u = side * (350 + t * (o.bar.half - 500));
+      const v = -side * (o.bar.width * (0.2 + 0.55 * t * t) + 60 * Math.sin(u / 430)) + R.gauss() * (35 + 90 * Math.abs(Math.sin(u / 610 + side)));
+      push(dust, u * Math.cos(ang) - v * Math.sin(ang), u * Math.sin(ang) + v * Math.cos(ang), R.gauss() * 40, (60 + 110 * R.next()) * (0.45 + 0.55 * env), 0.16, 0.095, 0.05, 0.16 * env);
+    }
+  }
+  // glowing clouds: few enough to be places, each a knot of pink gas with the young stars that light it
+  for (let i = 0; i < (o.n * 190) / 110_000; i++) {
+    const a = pickArm(), j = arms.indexOf(a), r = along(a);
+    if (r > o.rMax * 0.85) continue;
+    const rr = r + R.gauss() * wide(r) * 0.3 + wander(j, r), th = armAt(a, r), x = rr * Math.cos(th), y = rr * Math.sin(th);
+    const size = 190 + 260 * R.next() ** 3;
+    for (let n = 1 + Math.floor(R.next() * 5); n > 0; n--) {
+      const cx = x + R.gauss() * 190, cy = y + R.gauss() * 190, z = R.gauss() * 40;
+      push(light, cx, cy, z, size * (0.7 + 0.5 * R.next()), 1.0, 0.18, 0.42, 5.5);
+      push(light, cx, cy, z, size * 0.35, 1.0, 0.55, 0.68, 15);
+      for (let m = 0; m < 3; m++) push(light, cx + R.gauss() * size, cy + R.gauss() * size, z, 60, 0.6, 0.75, 1.0, 3);
+    }
   }
   return { light, dust };
 }
@@ -548,7 +676,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // ---- soft clouds of light (galaxy models): surface brightness stays the same with distance once
   // a point is wider than a pixel or two, and falls with the square of the distance once it is not
   const CROWD_PX = 8;
-  function cloudMaterial(pos: Float32Array, col: Float32Array, gain: N1, exposure: number, dark = false) {
+  function cloudMaterial(pos: Float32Array, col: Float32Array, gain: N1, exposure: number, dark = false, clear: [number, number] = [1.5, 6]) {
     const mat = new THREE.PointsNodeMaterial({ transparent: true, depthTest: false, depthWrite: false, blending: dark ? THREE.NormalBlending : THREE.AdditiveBlending, sizeAttenuation: false });
     const P = attr4(pos);
     const C = attr4(col);
@@ -558,7 +686,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const px = P.w.div(d).mul(pxPerRad); // the point's radius on screen
     const s = max(px, float(1.2));
     // fade points the camera is inside or close to, so nothing swells to fill the screen
-    const near = smoothstep(P.w.mul(1.5), P.w.mul(6), d);
+    const near = smoothstep(P.w.mul(clear[0]), P.w.mul(clear[1]), d);
     // flux would fall as k squared once a point is smaller than a pixel; easing that to k^1.2 keeps a
     // distant galaxy visible as more than a grey speck (a choice for the eye, not physics)
     const k = px.div(s);
@@ -580,32 +708,34 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
 
   // ---- the Milky Way: a model, in galactocentric coordinates with the Sun at (-R0, 0, 0)
   const galGain = u1(0);
+  const dustGain = u1(0); // the lanes: thinner from close by, where each would be a black stroke
   const nMW = o.particles;
   const exposureFor = (n: number, base: number) => base * (150_000 / n);
   {
-    const ARM0 = 3400; // the arms start at the ends of the bar
+    const ARM0 = 3400, END = 4800; // the two great arms start at the ends of the bar
     const mw = makeSpiral({
       seed: 7, n: nMW, scaleLen: 2600, rMax: 16000, height: 300, pitchDeg: 12.5, armWidth: 420,
       // four arms, two from the ends of the bar, and the Sun's own short Local arm. In this frame the
       // Sun is at (R0, 0), the Galaxy turns clockwise seen from the north, and the arms trail.
       arms: [
-        { theta0: (330 * Math.PI) / 180, r0: ARM0, rMax: 16000, weight: 1 },
-        { theta0: (150 * Math.PI) / 180, r0: ARM0, rMax: 16000, weight: 1 },
-        { theta0: (60 * Math.PI) / 180, r0: ARM0, rMax: 15000, weight: 0.8 },
-        { theta0: (240 * Math.PI) / 180, r0: ARM0, rMax: 15000, weight: 0.8 },
+        { theta0: (330 * Math.PI) / 180, r0: ARM0, rMax: 16000, weight: 0.7 },
+        { theta0: (150 * Math.PI) / 180, r0: ARM0, rMax: 16000, weight: 0.7 },
+        // Scutum-Centaurus from the near end and Perseus from the far end
+        { theta0: (149 * Math.PI) / 180, r0: END, rMax: 15500, weight: 1 },
+        { theta0: (329 * Math.PI) / 180, r0: END, rMax: 15500, weight: 1 },
         { theta0: -Math.log(8400 / 6500) / Math.tan((12.5 * Math.PI) / 180), r0: 6500, rMax: 10500, weight: 0.4, span: [(-35 * Math.PI) / 180, (30 * Math.PI) / 180] },
       ],
       // the long bar, about 5 kpc from end to middle, its near end 30° from the line to the centre at positive longitude
       bar: { angleDeg: -30, half: 5000, width: 800, thick: 400 },
-      bulge: 900, bulgeShare: 0.16,
+      bulge: 900, bulgeShare: 0.16, fine: true,
     });
     // the model's x runs from the centre towards the Sun and its z to the north galactic pole
     // (a half turn of the galactic x and y about z, so it stays right-handed)
     const ex = scale(GAL_X, -1), ey = scale(GAL_Y, -1);
     const light = place(mw.light, ex, ey, GAL_CENTRE);
     const dust = place(mw.dust, ex, ey, GAL_CENTRE);
-    points(light.length / 4, cloudMaterial(light, new Float32Array(mw.light.col), galGain, exposureFor(nMW, 0.02)), -15, galGain);
-    points(dust.length / 4, cloudMaterial(dust, new Float32Array(mw.dust.col), galGain, 1, true), -14, galGain);
+    points(light.length / 4, cloudMaterial(light, new Float32Array(mw.light.col), galGain, exposureFor(nMW, 0.02), false, [3, 13]), -15, galGain);
+    points(dust.length / 4, cloudMaterial(dust, new Float32Array(mw.dust.col), dustGain, 1, true, [12, 60]), -12, galGain); // over the grain of stars too, or they wash the lanes out
     // ---- the model's stars: fine points scattered through the same disc, arms and bulge. No catalogue reaches this far
     // (the measured stars thin out a few thousand light years from the Sun), so without these a trip across the galaxy has
     // nothing near enough to move against the far glow. Each point is a stand-in for the stars of its neighbourhood, not a real
@@ -627,8 +757,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       mat.positionNode = rel.div(d).mul(FAR);
       // within about 1,500 parsecs a point is bright; further off it sinks to a faint grain; one about to brush the camera fades instead of swelling
       const nearness = clamp(float(1500).div(d), 0, 1).pow(1.3);
-      const a = vary(nearness.mul(0.42).add(0.02).mul(P.w).mul(smoothstep(3, 30, d)).mul(galGain));
-      mat.sizeNode = float(1.3).add(nearness.mul(1.5)).mul(P.w.mul(0.6).add(0.4)).mul(2.2).mul(pxr);
+      const a = vary(nearness.mul(0.26).add(0.026).mul(P.w).mul(smoothstep(3, 30, d)).mul(galGain));
+      mat.sizeNode = float(1.3).add(nearness.mul(1.0)).mul(P.w.mul(0.45).add(0.55)).mul(2.2).mul(pxr);
       mat.colorNode = vec4(C.mul(a).mul(fall), 1);
       points(n, mat, -13, galGain);
     }
@@ -1081,12 +1211,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     const line: [number, number, number, number] | null = set && !fixed ? [at[0], at[1], flip ? x + 2 : x + 6, y] : null;
     if (line && (placed.some((r) => crosses(line, r[0], r[1], r[2])) || lines.some((l) => cut(line, l)) || overPanel(line))) return false;
     placed.push([bx, y, w]);
-    if (line) { lines.push(line); leader(line[0], line[1], line[2], line[3], alpha * 0.9); }
+    if (line) { lines.push(line); if (go !== 'milky-way') leader(line[0], line[1], line[2], line[3], alpha * 0.9); }
     let el = pool[shown];
     if (!el) { el = document.createElement('span'); el.style.cssText = tagStyle; labels.appendChild(el); pool.push(el); }
     if (el.textContent !== text) el.textContent = text;
     // a galaxy's name lies on or beside its own glow, so it is drawn brighter, in a firmer dark edge
-    const galaxy = kind === 'galaxy';
+    const galaxy = kind === 'galaxy' || kind === 'sun-far';
     el.style.opacity = String(Math.min(1, galaxy ? alpha * 1.6 : 0.6 + 0.4 * alpha));
     el.style.color = galaxy ? '#f6f1e6' : 'rgba(236,231,220,.72)';
     el.style.textShadow = galaxy ? '0 0 2px #000,0 0 4px #000,0 0 8px #000' : '0 0 3px #000,0 0 6px #000';
@@ -1341,6 +1471,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       webGain.value *= 1 - 0.96 * small;
       homeGain.value *= 1 - 0.75 * small;
     }
+    dustGain.value = galGain.value * (0.3 + 0.7 * smooth(8000, 3e4, dS));
     for (const x of gated) x.s.visible = x.g.value > 0.002;
 
     // ---- names
@@ -1365,7 +1496,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     invQ.copy(view.quaternion).invert();
     const rel = (p: V3): V3 => [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
     // the Sun, once it is a star
-    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(2e4, 1e5, dS)), view, 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
+    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(6e4, 1.6e5, dS)), view, dS > 2000 ? 'sun-far' : 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     glare = [];
     // (the file is in order of brightness from here, so its first few hundred hold all that could drown a name)
     if (starF && view.extra?.length) for (let i = 0; i < Math.min(600, starF.length / 5) * 5; i += 5) {
@@ -1424,9 +1555,15 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     // our galaxy and its neighbours
     {
-      // on the pull back its name stands above the disc, not on its bright middle
-      const R = view.pulling ? (16_000 / Math.max(1, len(rel(mwCentreLabel)))) * pxPerRad.value : 0;
-      tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, view.pulling ? [-40, -Math.min(170, R * 0.7 + 24)] : undefined);
+      // its name stands above the disc, not on its bright middle: the topmost point of the rim, as it shows on screen
+      const mid = project(rel(mwCentreLabel), view);
+      let top = mid ? mid[1] : 0;
+      if (mid) for (let i = 0; i < 24; i++) {
+        const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
+        if (p) top = Math.min(top, p[1]);
+      }
+      const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
+      tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, lift > 20 ? [-40, -lift] : undefined);
     }
     if (lg.length) {
       const glow = dS > 3e5 ? project(rel(mwCentreLabel), view) : null;
