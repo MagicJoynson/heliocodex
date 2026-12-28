@@ -29,7 +29,7 @@ export function belowWords(look: V3, up: V3, there: V3, half: number): V3 {
   const level = norm(sub(up, scale(look, dot(up, look)))), right = norm(cross(look, level));
   const deep = dot(there, look), x = dot(there, right) / deep / half, y = dot(there, level) / deep / half;
   // (x and y are in halves of the picture's height from its middle; right of the middle the craft may stand higher)
-  const k = Math.min(1, Math.max(0, x / 0.5)), most = 0.18 + 0.48 * k * k * (3 - 2 * k), soft = 0.08;
+  const k = Math.min(1, Math.max(0, x / 0.5)), most = 0.66 * k * k * (3 - 2 * k), soft = 0.08; // (on the left the note stands lowest, under the "Back to" button)
   if (deep <= 0 || y <= most - soft) return look;
   const by = Math.atan(y * half) - Math.atan((most - soft * Math.exp(-(y - most + soft) / soft)) * half);
   return add(scale(look, Math.cos(by)), scale(level, Math.sin(by)));
