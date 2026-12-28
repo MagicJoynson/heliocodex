@@ -95,7 +95,7 @@ export const CONSTELLATION_NAMES: Record<string, { text: string; source: { label
     source: { label: 'NOIRLab', url: 'https://noirlab.edu/public/education/constellations/circinus/' },
   },
   Columba: {
-    text: 'Columba is the Latin for dove. The Dutch mapmaker Petrus Plancius added it in 1592, just south of the Great Dog.',
+    text: 'Columba is the Latin for dove. The Dutch mapmaker Petrus Plancius added it in 1592, just south of the Greater Dog.',
     source: { label: 'Linda Hall Library', url: 'https://www.lindahall.org/petrus-plancius/' },
   },
   'Coma Berenices': {

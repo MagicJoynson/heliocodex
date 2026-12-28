@@ -102,7 +102,7 @@ const lessons = (await allLessons()).map((l) => ({ id: l.id, title: l.data.title
   .sv-next-q { margin-top: .4rem; font: 300 1.0625rem/1.45 var(--r-serif); color: var(--ink-soft); }
   .sv-next:hover .sv-next-t { color: var(--accent); }
   @media (max-width: 35em) { .sv-next { grid-template-columns: 6rem minmax(0, 1fr); gap: 1rem; } .sv-next img { width: 6rem; height: 6rem; } .sv-next-t { font-size: 1.35rem; } }
-  .sv-help { color: var(--ink-soft); max-width: 40rem; }
+  .sv-help { color: var(--ink-soft); max-width: 40rem; break-inside: avoid; }
   .sv-wipe { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; margin-top: 1.2rem; }
   .sv-confirm { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
   .sv-confirm[hidden], .sv-btn[hidden] { display: none; }

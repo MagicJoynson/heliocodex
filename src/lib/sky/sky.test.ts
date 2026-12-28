@@ -4,8 +4,10 @@
 import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
 import { evening } from './evening';
+import { nextSeen, seenAt, tonightAt, tonightWords, whichEvening } from './tonight';
+import { planetLine } from './planet-tonight';
 import { chooseSights, nextSight, whenSaid } from './sights';
-import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
+import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, fromEquator2000, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { pageStars, properStars } from './starlist';
@@ -163,7 +165,7 @@ test('Week: local midnight survives the clocks changing (London, 26 Oct 2025, 25
 test('Week: Moon lit fraction near 0 at new Moon and near 1 at full', () => {
   near(moonLit(at('2025-11-20T06:47:00Z')).lit, 0, 0.01, 'new'); near(moonLit(at('2025-12-04T23:14:00Z')).lit, 1, 0.01, 'full');
 });
-import { glance, moonLine, planetsLine, planetsHead, topLine, planetRow, UP } from './glance';
+import { glance, moonLine, planetsLine, planetShort, topLine, planetRow, UP } from './glance';
 import { moment as momentAt, toSky as skyOf, planetFromEarth as planetAt } from './place';
 import { planetsWeek } from './week';
 const hm = (d: Date) => d.toISOString().slice(11, 16);
@@ -211,9 +213,10 @@ test('Glance: every page gives each planet the same times, across places and sea
   for (const [name, lat, lon, zone] of places) for (const d of dates) {
     const clock = (x: Date) => x.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: zone });
     const from = at(d), g = glance(from, lat, lon, clock), where = `${name} ${d}`;
-    const line = planetsLine(g), home = planetsHead(g, from, clock), top = topLine(g, clock, false);
-    if (home.sub !== line) throw new Error(`${where}: home ${home.sub} | map ${line}`);
-    if (g.night ? !top.includes(line) : !top.includes('does not get dark') || !home.head.includes('does not get dark')) throw new Error(`${where}: ${top} | ${home.head}`);
+    const line = planetsLine(g), top = topLine(g, clock, false);
+    // Home lists one short line a planet: it must keep every time the full words give, and nothing else
+    for (const p of g.planets) { const t = (x: string) => (x.match(/\d\d:\d\d/g) ?? []).join(); if (t(planetShort(p)) !== t(p.text)) throw new Error(`${where}: home "${p.name} ${planetShort(p)}" | map "${p.text}"`); }
+    if (g.night ? !top.includes(line) : !top.includes('does not get dark')) throw new Error(`${where}: ${top}`);
     for (const k of planetsWeek(from, lat, lon)) {
       const p = g.planets.find((x) => x.id === k.id), row = planetRow(g, k.id, k.mag, k.elongDeg, clock);
       const times = (t: string): string[] => t.match(/\d\d:\d\d/g) ?? [];
@@ -231,7 +234,7 @@ test('Glance: every page gives each planet the same times, across places and sea
 test('Glance: the three pages take their planet words from here', () => {
   const src = (f: string) => readFileSync(f, 'utf8');
   const week = src('src/pages/sky/week.astro');
-  if (!week.includes('topLine(night') || !week.includes('planetRow(night') || !src('src/components/Tonight.astro').includes('planetsHead(g') || !src('src/pages/sky.astro').includes('planetsLine(g)')) throw new Error('a page no longer takes its planet words from lib/sky/glance');
+  if (!week.includes('topLine(night') || !week.includes('planetRow(night') || !src('src/components/Tonight.astro').includes('planetShort(q)') || !src('src/pages/sky.astro').includes('planetsLine(g)')) throw new Error('a page no longer takes its planet words from lib/sky/glance');
 });
 // every named star's link-preview card says the same distance as its page: the card's alt text is written beside the
 // drawn card by scripts/build-star-share-images.py from the same formatter the page uses, so a stale alt means a stale card
@@ -363,6 +366,44 @@ test('Sky this week opens on a sight to come, and says when in words that fit', 
     // the best of tonight is never passed over for something later
     if (!said.soon && chooseSights(now, p).coming.some((x) => whenSaid(x, now, p).soon)) throw new Error(`${where}: tonight's sight was passed over`);
   }
+});
+// What a page says of a thing that has set, asked in the small hours: the coming night, looked at whole.
+test('Tonight: a star that has set for this night is still up again the next evening', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const hm = (d: Date) => d.toISOString().slice(11, 16);
+  const ask = (ra: number, dec: number, at: string, lat: number, lon: number) => {
+    const now = new Date(at), dir = fromEquator2000(ra, dec), n = tonightAt(now, lat, lon), s = seenAt(n, dir, dec);
+    return { s, words: tonightWords(n, s, 'there', hm), next: () => nextSeen(now, lat, lon, dir, dec) };
+  };
+  const sirius = [101.287, -16.716] as const;
+  const london = ask(...sirius, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(london.s.again !== undefined && /^Not for the rest of this night from there, but up again (later )?this evening\./.test(london.words), `Sirius at 04:20 in December: ${london.words}`);
+  must(london.next()!.getTime() < Date.parse('2026-12-29T00:00:00Z'), `Sirius is next seen that same evening, not ${london.next()!.toISOString()}`);
+  // out of season: daylight hides it all night, and the date is months on
+  const june = ask(...sirius, '2027-06-21T12:00:00Z', 51.5, -0.12);
+  must(june.s.kind === 'day' && !june.s.again && /^Not tonight/.test(june.words), `Sirius in June: ${june.words}`);
+  const back = june.next()!;
+  must(back >= new Date('2027-08-15') && back < new Date('2027-11-01'), `Sirius comes back in the autumn, not ${back.toISOString()}`);
+  // Polaris never sets from London, and Canopus never rises
+  const pole = ask(37.95, 89.26, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(pole.s.kind === 'up' && pole.s.always && !pole.s.again, `Polaris: ${pole.words}`);
+  const canopus = ask(95.988, -52.696, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(canopus.s.kind === 'never', `Canopus: ${canopus.words}`);
+  // Sydney, 04:20 by its own clocks in March
+  const sydney = ask(...sirius, '2027-03-15T17:20:00Z', -33.87, 151.21);
+  must(sydney.s.again !== undefined && /up again (later )?this evening/.test(sydney.words), `Sirius from Sydney: ${sydney.words}`);
+  must(whichEvening(new Date('2026-12-28T23:40:00Z'), -0.12) === 'tomorrow evening', 'before midnight the next evening is tomorrow');
+  // 00:30 in London in July: by the clock it is already the 2nd, so the evening of the 2nd is this evening
+  must(whichEvening(new Date('2027-07-01T23:30:00Z'), -0.12, 'Europe/London') === 'this evening', 'after midnight in summer time the coming evening is this one');
+  must(whichEvening(new Date('2027-07-01T22:30:00Z'), -0.12, 'Europe/London') === 'tomorrow evening', 'at 23:30 in summer time the next evening is tomorrow');
+});
+test('Tonight: a planet that has set is not put off to another day', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const hm = (d: Date) => d.toISOString().slice(11, 16), here = { lat: 51.5, lon: -0.12, zone: 'Europe/London', from: 'London', guessed: false };
+  const small = planetLine('saturn', new Date('2026-12-28T04:20:00Z'), here, hm);
+  must(/^Not for the rest of this night from London\. This evening: /.test(small.long), small.long);
+  const late = planetLine('saturn', new Date('2027-01-05T23:40:00Z'), here, hm);
+  must(/^Not for the rest of this night from London\. Tomorrow evening: /.test(late.long), late.long);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

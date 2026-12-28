@@ -10,7 +10,7 @@ const lessons = Object.fromEntries((await allLessons()).map((l) => [l.id, [l.dat
   ...(variant === 'band' ? [packsOf(l.id).map((r) => [r.pack.name, r.place, r.of])] : [])]]));
 ---
 <div class:list={['continue', `continue-${variant}`]} data-continue hidden>
-  <a href="/learn"><span class="continue-k">{variant === 'band' ? 'Next:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>&nbsp;<span aria-hidden="true">→</span></span>{variant === 'band' && <span class="continue-place" data-continue-place></span>}</a>
+  <a href="/learn"><span class="continue-k">{variant === 'band' ? 'Next:' : 'Continue'}</span> <span><span class="continue-t" data-continue-title></span>{variant === 'band' && <span class="continue-rest" data-continue-rest></span>}&nbsp;<span aria-hidden="true">→</span></span>{variant === 'band' && <span class="continue-place" data-continue-place></span>}</a>
   {variant === 'row' && <p>You last marked <span data-continue-after></span> as read.</p>}
 </div>
 <script is:inline type="application/json" id="continue-data" set:html={JSON.stringify(lessons)}></script>

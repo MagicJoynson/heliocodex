@@ -1,6 +1,6 @@
 /** The header and home-page search: loads /search.json once, ranks matches, and drives the result list from the keyboard. */
 /** [title, kind, page, other names, hidden text, the 3D id, ids of lessons about it, what people call it (data/common-names.ts)] */
-export type Entry = [string, string, string, string?, string?, string?, string?, string[]?];
+export type Entry = [string, string, string, string?, string?, string?, string?, string[]?, string?]; // the last, for a named star: constellation;magnitude;B−V;stars like it
 let index: Promise<Entry[]> | null = null;
 export const loadIndex = () => (index ??= fetch('/search.json').then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Entry[]>; }).catch((e) => { index = null; throw e; }));
 
@@ -65,7 +65,7 @@ function prepare(all: Entry[]): Prepared[] {
       // A fact's heading is only its opening words, so typing "Venus" must not bring up every fact that begins with it: a fact is found by its text alone.
       const name = e[1] === 'Fact' ? '' : norm(e[0]), also = e[3] ? norm(e[3]) : '';
       const nameWords = name.split(/[\s-]+/), alsoWords = also ? also.split(/\s+/) : [];
-      return { name, also, called: e[7] ?? [], nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
+      return { name, also, called: e[7] || [], nameWords, alsoWords, words: [...nameWords, ...alsoWords], joined: name.replace(/[\s-]+/g, ''), ...splitText(e[4]) };
     });
     prepared.set(all, p);
   }

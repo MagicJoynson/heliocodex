@@ -174,6 +174,12 @@ const orbitR = Object.entries(facts.planets as unknown as Record<string, { eleme
   .zoom-steps button[aria-selected=true] { color: #f4efe4; border-top-color: var(--accent); }
   .zoom-steps button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
   .zoom-pager { display: none; }
+  /* large text on a wide screen: let the words push the step names down instead of lying over them */
+  @media (min-width: 47.5625em) and (max-height: 34em) {
+    .zoom { height: auto; min-height: max(520px, calc(100svh - var(--header-h) - 132px)); display: flex; flex-direction: column; padding-top: 2rem; box-sizing: border-box; }
+    .zoom-text { position: relative; top: auto; translate: none; margin: auto 0; padding-bottom: 1.5rem; }
+    .zoom-foot { position: relative; }
+  }
   /* between a phone and a wide laptop the headline column and the picture share the width, so the picture is smaller and further right */
   @media (min-width: 47.5625em) and (max-width: 73.75em) { .zp { --cx: 79%; } .zp-orbits { --cx: 79%; } .zd { width: min(36vw, 56svh); } .zp-orbits svg { width: min(50vw, 60svh); height: min(50vw, 60svh); } .zoom-lede { max-width: 24rem; } }
   @media (prefers-reduced-motion: reduce) { .zp, .zp[data-state=now] { transition: none; } }

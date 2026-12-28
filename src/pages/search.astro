@@ -14,6 +14,9 @@ const BROWSE: [string, string, string, string][] = [
 <Base title="Search" path="/search" description="Search Heliocodex: planets, moons, stars, constellations, words and lessons." noindex>
   {/* asked for with the page itself, not after its scripts have run */}
   <link slot="head" rel="preload" as="fetch" href="/search.json" crossorigin="anonymous" />
+  <link slot="head" rel="preload" as="fetch" href="/search-names.json" crossorigin="anonymous" media="(max-width: 62.49em)" />
+  <link slot="head" rel="preload" as="fetch" href="/card-pictures.json" crossorigin="anonymous" />
+  <script slot="head" is:inline src="/search-early.js"></script>
   <div class="reading search-page">
     <h1>Search</h1>
     <form class="search-box" action="/search" role="search">
@@ -35,7 +38,8 @@ const BROWSE: [string, string, string, string][] = [
   <style is:inline>
   /* the first answer */
   .search-results .best { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 1.6rem; align-items: start; padding: 0 0 1.6rem; min-height: 13rem; }
-  .search-results .bm-pic { display: grid; place-items: center; width: 11rem; height: 11rem; overflow: hidden; border-radius: 2px; background: #000; }
+  .search-results .bm-pic { display: grid; place-items: center; width: 11rem; height: 11rem; overflow: hidden; border-radius: 2px; background: color-mix(in srgb, currentColor 7%, transparent); }
+  .search-results .bm-pic:is(.light, :has(svg)) { background: #000; }
   .search-results .bm-pic img { width: 100%; height: 100%; object-fit: cover; }
   .search-results .bm-pic.light::before { content: ''; width: 3.8rem; height: 3.8rem; border-radius: 50%; background: radial-gradient(circle, #fff, var(--light, #fff4dd) 62%); box-shadow: 0 0 2.6rem .9rem color-mix(in srgb, var(--light, #fff4dd) 40%, transparent); }
   .search-results .bm-kind { margin: 0; font: 400 .9375rem/1.3 var(--r-serif); color: var(--ink-faint); }
@@ -53,6 +57,7 @@ const BROWSE: [string, string, string, string][] = [
     .search-results .best.pairing { grid-template-columns: 6rem minmax(0, 1fr); column-gap: 1rem; row-gap: .4rem; padding-bottom: 1rem; }
     .search-results .pairing > div { display: contents; }
     .search-results .pairing .bm-pic { width: 6rem; height: 6rem; grid-area: 1 / 1 / span 2; }
+    .search-results .pairing .bm-credit { grid-column: 1 / -1; grid-row: 6; }
     .search-results .pairing .bm-pic.light::before { width: 2.4rem; height: 2.4rem; }
     .search-results .pairing .bm-kind { grid-area: 1 / 2; align-self: end; }
     .search-results .pairing h2 { grid-area: 2 / 2; font-size: 1.5rem; margin: 0; }
@@ -62,8 +67,51 @@ const BROWSE: [string, string, string, string][] = [
   }
   .search-results .bm-pic svg .cm-lines { fill: none; stroke: #cfc6b4; stroke-opacity: .55; stroke-width: 1px; vector-effect: non-scaling-stroke; }
   .search-results .bm-word { margin: 0; }
-  .search-results .bm-word figcaption { max-width: 11rem; margin-top: .4rem; font: italic 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .search-results .bm-word figcaption { max-width: 11rem; margin-top: .4rem; }
   .search-results .bm-word figcaption a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .found .search-browse { display: none; }
+  .search-results :is(.sr-lead, .sr-rest) > ol { list-style: none; margin: 0; padding: 0; }
+  @media (min-width: 62.5em) {
+    .search-cols.led { grid-template-columns: minmax(0, 1fr); }
+    .led .search-results { max-width: none; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 0 4rem; align-items: start; }
+    .led .search-results .group:first-child h2 { margin-top: 0; }
+  }
+  .search-results .sr-lead .best:not(.pairing) { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .search-results .sr-lead .best:not(.pairing) .bm-pic { width: 100%; height: auto; aspect-ratio: 16 / 10; max-height: min(26rem, 52svh); }
+  @media (min-width: 35.01em) {
+    .search-results .sr-lead.two > ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; align-items: start; }
+    .search-results .sr-lead.two > ol > li:not(.best) { grid-column: 1 / -1; }
+    .search-results .sr-lead .best.pairing { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+    .search-results .sr-lead .best.pairing .bm-pic { width: 100%; height: auto; aspect-ratio: 4 / 3; }
+  }
+  .search-results .sr-lead .bm-word figcaption { max-width: none; }
+  .search-results .onward .bm-pic { display: grid; }
+  /* a star is a point of light, as on the Stars page */
+  .search-results .onward .bm-pic.light::before { width: 4.6rem; height: 4.6rem; box-shadow: none; background: radial-gradient(closest-side, #fff 0 11%, var(--light, #fff4dd) 17%, color-mix(in srgb, var(--light, #fff4dd) 42%, transparent) 30%, color-mix(in srgb, var(--light, #fff4dd) 12%, transparent) 58%, transparent); }
+  .search-results .sr-lead .best .bm-pic:not(.light, :has(svg)) { display: block; }
+  @media (min-width: 62.5em) {
+    .led .search-results.alone { grid-template-columns: minmax(0, 1fr); }
+    .led .search-results.alone .sr-rest { display: none; }
+    .search-results.alone .sr-lead .best:not(.pairing) { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 3rem; }
+    .search-results.alone .sr-lead .best:not(.pairing) .bm-pic { max-height: 60svh; }
+  }
+  .search-results .onward h2 { font: 400 1.0625rem/1.3 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 0; }
+  .search-results .onward ul { list-style: none; margin: .6rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem 1rem; }
+  @media (min-width: 35.01em) { .search-results .onward ul { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .search-results .onward a { display: block; text-decoration: none; }
+  .search-results .onward .bm-pic { display: grid; width: 100%; height: auto; aspect-ratio: 4 / 3; margin-bottom: .4rem; }
+  .search-results .onward .ow-name { display: block; font: 400 1.0625rem/1.3 var(--r-serif); }
+  .search-results .onward .ow-kind { display: block; font: 400 .875rem/1.4 var(--r-serif); color: var(--ink-faint); }
+  .search-results .sr-showing { margin: 0 0 1rem; font: 300 1.25rem/1.4 var(--r-serif); }
+  .search-results .sr-lead.two > ol > .sr-showing { grid-column: 1 / -1; }
+  /* stars in a short row: a dot of each one's colour, its name and how bright it is */
+  .search-results .onward.stars a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: .6rem; min-height: 44px; }
+  .search-results .onward.stars i { grid-row: span 2; width: .8rem; height: .8rem; border-radius: 50%; }
+  .search-results .bm-credit, .search-results .bm-credits, .search-results .bm-word figcaption { font: 300 .8125rem/1.45 var(--r-serif); color: var(--ink-faint); }
+  .search-results .bm-credit { margin: .4rem 0 0; }
+  .search-results :is(.bm-credit, .bm-credits) a { display: inline; padding: 0; color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+  .search-results .bm-credits summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+  .search-results .bm-credits ul { display: block; margin: 0; padding: 0; }
   .search-results .faint summary { min-height: 44px; padding: .8rem 0; box-sizing: border-box; border-bottom: 1px solid var(--rule); font: 400 1.0625rem/1.4 var(--r-serif); cursor: pointer; }
   </style>
 </Base>
@@ -103,9 +151,9 @@ const BROWSE: [string, string, string, string][] = [
   .search-results :global(span) { font: 400 .9375rem/1.3 var(--r-mono); color: var(--ink-faint); }
 </style>
 <script>
-  import { loadIndex, rank, extras, byThisName, asked } from '../lib/search';
-  import { herePlace } from '../lib/sky/remember';
+  import { loadIndex, rank, extras, byThisName, asked, slips } from '../lib/search';
   import { ownImage } from '../lib/page-picture';
+  import { tint } from '../lib/sky/tint';
   const q = new URLSearchParams(location.search).get('q') ?? '';
   const ol = document.querySelector('.search-results')!;
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
@@ -116,19 +164,46 @@ const BROWSE: [string, string, string, string][] = [
   // a keyboard is likely to be at hand: put the cursor in the box. On a phone this would open the keyboard unasked
   if (!q && matchMedia('(pointer: fine)').matches) box.focus({ preventScroll: true });
   if (!q) cols.classList.add('bare', 'ready');
-  const fill = async (url: string, card: HTMLElement) => {
-    const r = await fetch(url).catch(() => null);
-    if (!r?.ok) return;
-    const page = new DOMParser().parseFromString(await r.text(), 'text/html').querySelector('main');
+  const tile = (title: string, url: string, kind: string) => `<li><a href="${esc(url)}"><span class="bm-pic"></span><span class="ow-name">${esc(title)}</span><span class="ow-kind">${esc(kind)}</span></a></li>`;
+  const dot = (name: string, url: string, mag: string, colour: string) => `<li><a href="${esc(url)}"><i style="background:${esc(colour)}"></i><span class="ow-name">${esc(name)}</span><span class="ow-kind">magnitude ${esc(mag)}</span></a></li>`;
+  // the credit written under a picture on its own page, to stand beside the same picture here
+  const creditOf = (page: Element, src: string | null | undefined) => {
+    const cap = src ? page.querySelector(`img[src="${src}"]`)?.closest('figure')?.querySelector('figcaption') : null;
+    if (!cap) return '';
+    const own = cap.querySelector('.op-credit, .cap-credit')?.cloneNode(true) as Element | undefined ?? cap.cloneNode(true) as Element;
+    own.querySelectorAll('.pic-open').forEach((e) => e.remove());
+    const said = own.innerHTML.split(/(?:Credit|Image):\s*/);
+    return said.length > 1 ? said.pop()!.replace(/<\/?span[^>]*>/g, '').trim() : '';
+  };
+  let squares: Promise<Record<string, string>> | null = null;
+  type Early = { url: string; title: string; kind: string; page: Promise<string | null>; cards: Promise<Record<string, string>> };
+  const fill = async (url: string, card: HTMLElement, got?: Early) => {
+    const sent = await (got ? got.page : fetch(url).then((r) => (r.ok ? r.text() : null)).catch(() => null));
+    if (sent === null) return;
+    const page = new DOMParser().parseFromString(sent, 'text/html').querySelector('main');
+    if (got) squares ??= got.cards;
     if (!page) return;
     const text = (e: Element | null | undefined) => e?.textContent?.replace(/\s+/g, ' ').trim() ?? '';
-    const lead = text(page.querySelector('.rec-lead, .gt-short, .lead'));
-    card.querySelector('.bm-line')!.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
+    const story = url.startsWith('/stars/in/') ? [...page.querySelectorAll('main section')].find((e) => text(e.querySelector('h2')) === 'The name')?.querySelector('p')?.cloneNode(true) as Element | undefined : undefined;
+    story?.querySelectorAll('.con-src').forEach((e) => e.remove());
+    const lead = text(story ?? page.querySelector('.rec-lead, .gt-short, .lead'));
+    // a star's distance and size are measured with some doubt, as its own page says
+    const about = url.startsWith('/stars/') && !url.startsWith('/stars/in/');
+    const said = card.querySelector('.bm-line'), figs = card.querySelector('.bm-figs');
+    if (said) said.textContent = lead.match(/^.*?[.?!](?=\s|$)/)?.[0] ?? lead;
     // a card shows the first two figures a reader can picture: the specialist's ones stay on the page
     const HARD = /parsec|arcsecond|seconds? of arc|10²¹|nested pairs/;
-    card.querySelector('.bm-figs')!.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
+    if (figs) figs.innerHTML = [...page.querySelectorAll('.rec-sheet .rc')].filter((c) => !HARD.test([text(c.querySelector('dt')), text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' '))).slice(0, 2).map((c) => `<div><dt>${esc(text(c.querySelector('dt')))}</dt><dd>${about && /distance|size/.test(c.getAttribute('data-k') ?? '') ? 'about ' : ''}${esc([text(c.querySelector('dd > b')), text(c.querySelector('dd > span'))].join(' ').trim())}</dd></div>`).join('');
     // a square cut to the card's size, made when the site is built (scripts/page-pictures.mjs), where the page's picture is large
-    const cards = await fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Record<string, string>;
+    const cards = await (got?.cards ?? (squares ??= fetch('/card-pictures.json').then((c) => (c.ok ? c.json() : {})).catch(() => ({})) as Promise<Record<string, string>>));
+    const stars = card.classList.contains('best') && url.startsWith('/stars/in/') ? [...page.querySelectorAll<HTMLAnchorElement>('li > i + a[href^="/stars/"]')].slice(0, 4) : [];
+    const under = stars.length ? document.querySelector<HTMLElement>('.onward.belongs') : null;
+    if (under) {
+      under.querySelector('ul')!.innerHTML = stars.map((a) => dot(a.textContent!, a.getAttribute('href')!, a.nextElementSibling?.textContent?.match(/mag (-?[\d.]+)/)?.[1] ?? '', a.previousElementSibling?.getAttribute('style')?.match(/rgb\([\d,]+\)/)?.[0] ?? '#fff')).join('');
+      under.hidden = false;
+      // shown once is enough
+      for (const a of stars) document.querySelector(`.search-results .hit a.main[href="${a.getAttribute('href')}"]`)?.closest('.hit')?.remove();
+    }
     const pic = card.querySelector<HTMLElement>('.bm-pic');
     if (!pic || pic.firstElementChild) return;
     // a constellation is shown as its own figure, the one drawn on its page, framed on its lines
@@ -144,8 +219,30 @@ const BROWSE: [string, string, string, string][] = [
       }
       return;
     }
-    const src = cards[url] ?? ownImage(page);
-    if (src) pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async">`;
+    // a craft is shown as itself, not as what it saw, with the credit for that picture
+    const itself = url.startsWith('/spacecraft/') && !card.classList.contains('best') ? page.querySelector('img[src^="/img/learn/"]') : null;
+    const whole = url.startsWith('/worlds/') ? page.querySelector('img[src$="-whole.webp"]')?.getAttribute('src') : null;
+    const own = itself?.getAttribute('src') ?? whole ?? ownImage(page);
+    const src = itself || whole ? own : cards[url] ?? own;
+    const by = creditOf(page, own);
+    // the large picture's credit stands under it
+    if (by && card.classList.contains('best')) {
+      const framed = document.createElement('div');
+      pic.replaceWith(framed);
+      framed.append(pic);
+      framed.insertAdjacentHTML('beforeend', `<p class="bm-credit">Credit: ${by}</p>`);
+    }
+    else if (by && src) {
+      // small pictures share one fold of credits under their row
+      const row = card.closest('.onward')!;
+      if (!row.querySelector('details')) row.insertAdjacentHTML('beforeend', '<details class="bm-credits"><summary>Credits</summary><ul></ul></details>');
+      row.querySelector('details ul')!.insertAdjacentHTML('beforeend', `<li>${esc(card.querySelector('.ow-name')!.textContent!)}: ${by}</li>`);
+    }
+    if (src) {
+      pic.innerHTML = `<img src="${esc(src)}" alt="" decoding="async"${card.classList.contains('best') ? ' fetchpriority="high"' : ''}>`;
+      // the answer's picture comes before anything under it is asked for
+      if (card.classList.contains('best')) await pic.querySelector('img')!.decode().catch(() => {});
+    }
     else if (!url.startsWith('/stars/')) { pic.remove(); card.classList.add('words'); }
     else {
       // a star has no photograph: it is shown as a light of its own colour
@@ -154,13 +251,23 @@ const BROWSE: [string, string, string, string][] = [
       if (colour) pic.style.setProperty('--light', colour);
     }
   };
+  // the card of a thing named exactly (public/search-early.js), shown while the index is still on its way. It stays in place when the rest arrives.
+  let early: { url: string; el: HTMLElement; done: Promise<void> } | null = null, drawn = false;
+  (window as unknown as { searchEarly?: Promise<Early | null> }).searchEarly?.then((got) => {
+    if (!got || drawn) return;
+    ol.innerHTML = `<li class="sr-lead"><ol><li class="best hit"><span class="bm-pic" aria-hidden="true"></span><div><p class="bm-kind">${esc(got.kind)}</p><h2><a class="main" href="${esc(got.url)}">${esc(got.title)}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl></div></li></ol></li>`;
+    cols.classList.add('ready', 'found', 'led');
+    const el = ol.querySelector<HTMLElement>('.best')!;
+    early = { url: got.url, el, done: fill(got.url, el, got) };
+  });
   // a question with a date or a time for an answer gets it first, worked out here (lib/sky/answers.ts)
   const question = asked(q);
   const answered = question ? import('../lib/sky/answers').then(async (m) => (question.what === 'figure'
     ? m.figureAnswer(question, new Date(), await fetch('/figures.json').then((r) => r.json()))
-    : m.answer(question, new Date(), herePlace()))).catch(() => null) : Promise.resolve(null);
+    : m.answer(question, new Date(), (await import('../lib/sky/remember')).herePlace()))).catch(() => null) : Promise.resolve(null);
   Promise.all([loadIndex(), answered]).catch((e) => { cols.classList.add('ready'); throw e; }).then(([all, a]) => {
     const first_ = a ? `<li class="best words answer"><div><p class="bm-kind">${esc(a.kind)}</p><h2>${esc(a.title)}</h2><p class="bm-line">${esc(a.text)}</p><p class="also">${a.links.map(([href, t]) => `<a href="${esc(href)}">${esc(t)}</a>`).join('')}</p></div></li>` : '';
+    drawn = true;
     queueMicrotask(() => cols.classList.add('ready'));
     const hits = rank(all, q, 60);
     if (first_ && !hits.length) { ol.innerHTML = first_; return; }
@@ -175,8 +282,9 @@ const BROWSE: [string, string, string, string][] = [
       ];
       const item = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
-        const more = [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
-        return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}<span>${esc(h[1])}</span></a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
+        // beside a card the lines are only names: the flight and the lesson are on each one's own page
+        const more = lead ? '' : [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        return `<li class="hit"><a class="main" href="${esc(h[2])}">${esc(h[0])}${['Fact', 'Glossary', 'Lesson', 'Constellation', 'Page'].includes(h[1]) ? '' : `<span>${esc(h[1])}</span>`}</a>${more ? `<p class="also">${more}</p>` : ''}</li>`;
       };
       // A word has no picture on its card, except where a real photograph shows the very thing the word names.
       const SEEN: Record<string, string> = { '/glossary/black-hole': '<figure class="bm-word"><span class="bm-pic"><img src="/img/learn/m87-black-hole-eht.jpg" alt="A blurred orange ring round a dark centre: the black hole in the galaxy M87" decoding="async"></span><figcaption>M87’s black hole. <a href="https://www.eso.org/public/images/eso1907a/" rel="noopener">EHT Collaboration</a>, CC BY 4.0</figcaption></figure>' };
@@ -185,12 +293,37 @@ const BROWSE: [string, string, string, string][] = [
       // where one name means two things ("andromeda"), each has a card of its own, one under the other
       const both = first ? byThisName(all, q).filter((h) => !h[2].includes('#')) : [];
       const cards = first ? (both.includes(first) ? both.slice(0, 3) : [first]) : [];
-      const rest = hits.filter((h) => !cards.includes(h));
+      let rest = hits.filter((h) => !cards.includes(h));
+      // the answer has the page: what belongs to it stands under it with pictures, then its lessons and craft
+      const top1 = cards[0];
+      const lead = !!top1 && (top1[1] !== 'Glossary' || !!SEEN[top1[2]]);
+      const name = lead ? top1[0] : '';
+      const PREFER = ['Titan', 'Enceladus', 'Europa', 'Io', 'Ganymede', 'Callisto', 'Triton', 'Moon', 'Charon', 'Titania', 'Oberon', 'Jupiter', 'Saturn', 'Earth', 'Mars'];
+      const best = (g: typeof hits) => g.sort((a, b) => ((PREFER.indexOf(a[0]) + 1) || 99) - ((PREFER.indexOf(b[0]) + 1) || 99)).slice(0, 4);
+      const belongs: [string, typeof hits] = !lead ? ['', []]
+        : name === 'Sun' ? ['Its planets', best(all.filter((e) => e[1] === 'Planet'))]
+        : /planet$/i.test(top1[1]) && top1[1] !== 'Planet round another star' ? ['Its moons', best(all.filter((e) => e[1] === `Moon of ${name}`))]
+        : top1[1] === 'Star' ? ['Its planets', all.filter((e) => e[1] === 'Planet round another star' && e[3]?.startsWith(`exoplanet ${name} `)).slice(0, 4)]
+        : top1[2] === '/glossary/black-hole' ? ['Black holes to see', all.filter((e) => e[1] === 'Black hole' || e[2] === '/deep-sky/messier-87').slice(0, 4)]
+        : top1[1] === 'Constellation' ? ['Its brightest stars', []] : ['', []];
+      const about = lead ? extras(all, top1).lessons.map((l) => l.href) : [];
+      const taken = about[0];
+      // under each heading the lines that begin with the word come first, then those that name it; a fact or word that only mentions it is left out
+      const word = (name || q.trim()).toLowerCase();
+      const how = (h: (typeof hits)[number]) => (h[0].toLowerCase().startsWith(word) ? 2 : h[0].toLowerCase().includes(word) ? 1 : 0);
+      // a lesson is offered only where the thing is a real part of it: one written about it, or named for it
+      if (lead) rest = rest.filter((h) => h[1] !== 'Lesson' || about.includes(h[2]) || how(h) > 0);
+      const onward = lead ? [...rest.filter((h) => h[1] === 'Lesson' && h[2] !== taken), ...rest.filter((h) => h[1] === 'Spacecraft')].slice(0, 4) : [];
+      rest = rest.filter((h) => !onward.includes(h) && !belongs[1].includes(h) && h[2] !== taken && (!lead || !['Fact', 'Glossary'].includes(h[1]) || how(h) > 0));
+      rest.sort((a, b) => how(b) - how(a));
       const card = (h: (typeof hits)[number]) => {
         const x = extras(all, h);
         // a constellation has nowhere to fly to: it leads to the sky map and to when it can be seen
         const sky = h[1] === 'Constellation' ? `<a href="/sky">The sky map</a><a href="${esc(h[2])}#finding">When it can be seen</a>` : '';
-        const more = sky + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...x.lessons.map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
+        const [con, , , , beside] = h[1] === 'Star' ? (h[8] ?? '').split(';') : [];
+        const home = con ? all.find((e) => e[1] === 'Constellation' && e[0] === con) : undefined;
+        const own = (home ? `<a href="${esc(home[2])}">In ${esc(con)}</a>` : '') + (beside ? `<a href="/stars/compare?a=sun&amp;b=${esc(h[2].split('/').pop()!)}">Beside the Sun</a>` : '');
+        const more = sky + own + [x.go ? `<a href="${esc(x.go)}">Fly to ${esc(x.goName ?? h[0])} in 3D</a>` : '', ...(lead ? x.lessons.slice(0, 1) : x.lessons).map((l) => `<a href="${esc(l.href)}">Lesson: ${esc(l.title)}</a>`)].join('');
         const word = h[1] === 'Glossary', seen = SEEN[h[2]] ?? '';
         return `<li class="best hit${word && !seen ? ' words' : ''}">${word ? seen : '<span class="bm-pic" aria-hidden="true"></span>'}<div><p class="bm-kind">${esc(h[1])}</p><h2><a class="main" href="${esc(h[2])}">${esc(h[0])}</a></h2><p class="bm-line"></p><dl class="bm-figs"></dl>${more ? `<p class="also">${more}</p>` : ''}</div></li>`;
       };
@@ -199,9 +332,36 @@ const BROWSE: [string, string, string, string][] = [
         const faint = g.filter((h) => h[1] === 'Star (catalogue)'), named = g.filter((h) => !faint.includes(h));
         return `<ol>${named.map(item).join('')}</ol>${faint.length ? `<details class="faint"><summary>${faint.length === 1 ? 'One star' : `${faint.length} stars`} known by a catalogue name</summary><ol>${faint.map(item).join('')}</ol></details>` : ''}`;
       };
-      ol.innerHTML = first_ + cards.map(card).join('')
-        + GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
-      ol.querySelectorAll<HTMLElement>(':scope > .best:not(.answer)').forEach((el, i) => { if (cards.length > 1) el.classList.add('pairing'); fill(cards[i][2], el); });
+      const row = (cls: string, title: string, g: typeof hits) => `<li class="onward ${cls}"${g.length ? '' : ' hidden'}><h2>${title}</h2><ul>${g.map((h) => tile(h[0], h[2], h[1])).join('')}</ul></li>`;
+      const like = lead && top1[1] === 'Star' ? (top1[8]?.split(';')[3] ?? '').split(',').map((slug) => all.find((e) => e[2] === `/stars/${slug}`)).filter((e) => !!e) : [];
+      const likeRow = like.length ? `<li class="onward stars"><h2>${top1[8]!.split(';')[5] ? `Other ${esc(top1[8]!.split(';')[5])}` : 'Stars like it'}</h2><ul>${like.map((h) => { const [, mag, bv] = h[8]!.split(';'); return dot(h[0], h[2], mag, `rgb(${tint(Number(bv)).join(',')})`); }).join('')}</ul></li>` : '';
+      const under = belongs[0] === 'Its brightest stars' ? '<li class="onward belongs stars" hidden><h2>Its brightest stars</h2><ul></ul></li>' : belongs[0] && belongs[1].length ? row('belongs', belongs[0], belongs[1]) : '';
+      const tiles = under + likeRow + (onward.length ? row('next', 'Go on to', onward) : '');
+      rest = rest.filter((h) => !like.includes(h));
+      const lists = GROUPS.map(([name, has]) => { const g = rest.filter((h) => has(h[1])); return g.length ? `<li class="group"><h2>${name}</h2>${list(g)}</li>` : ''; }).join('');
+      // a misspelling: say what is being shown, and do not repeat the slip in the heading
+      const plain = (t: string) => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f’']/g, '');
+      const typed = plain(q.trim());
+      const misspelt = lead && !plain([top1[0], top1[3] ?? '', ...(top1[7] || [])].join(' ')).includes(typed) && [plain(top1[0]), ...plain(top1[0]).split(/[\s-]+/)].some((w) => slips(typed, w, 2) <= 2);
+      if (misspelt) document.querySelector('.search-page h1')!.textContent = 'Search';
+      const showing = misspelt ? `<li class="sr-showing">Showing ${esc(top1[0])}</li>` : '';
+      const top = showing + first_ + cards.map(card).join('') + tiles;
+      ol.innerHTML = lead ? `<li class="sr-lead${cards.length > 1 ? ' two' : ''}"><ol>${top}</ol></li><li class="sr-rest"><ol>${lists}</ol></li>` : top + lists;
+      cols.classList.add('found');
+      cols.classList.toggle('led', lead);
+      ol.classList.toggle('alone', lead && !lists);
+      const answers = [...ol.querySelectorAll<HTMLElement>('.best:not(.answer)')].map((el, i) => {
+        if (cards.length > 1) el.classList.add('pairing');
+        else if (early && early.url === cards[i][2]) {
+          // the card already on show takes this one's place, with its links
+          const also = el.querySelector('.also');
+          if (also) early.el.querySelector('.bm-figs')!.after(also);
+          el.replaceWith(early.el);
+          return early.done;
+        }
+        return fill(cards[i][2], el);
+      });
+      Promise.all(answers).finally(() => ol.querySelectorAll<HTMLElement>('.onward:not(.stars)').forEach((r) => { const g = r.classList.contains('belongs') ? belongs[1] : onward; r.querySelectorAll<HTMLElement>('li').forEach((el, i) => fill(g[i][2], el)); }));
       return;
     }
     // Nothing matched: say so, then point at the places people most often want to start.

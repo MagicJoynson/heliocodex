@@ -105,23 +105,13 @@ export function planetsLine(g: Glance): string {
   return g.dark ? 'None bright enough to be easy to see by eye are well up tonight.' : 'Too much light to say.';
 }
 
+/** The same words cut to one short line, for a list with the planet's name first. */
+export const planetShort = (p: GlancePlanet) => p.text.replace('in the evening sky, well up until', 'until').replace(/^well up from (.*) until dawn$/, 'from $1').replace(/^well up /, '');
+
 /* Every page that says when a planet is up takes its words from here, so no two can give different times. */
 
-const names = (a: string[]) => (a.length < 2 ? a[0] ?? '' : `${a.slice(0, -1).join(', ')} and ${a[a.length - 1]}`);
+/** It is up as the night begins. */
 const soon = (g: Glance, p: GlancePlanet) => p.from!.getTime() - g.evening.getTime() < 20 * MIN;
-
-/** When the planets that open the night are up from: said the same way everywhere on the home page. */
-export const upFrom = (g: Glance, now: Date, clock: (d: Date) => string) => (g.evening.getTime() - now.getTime() < MIN ? 'now' : `from about ${clock(ten(g.evening))}`);
-
-/** The large line and the line under it on the home page. */
-export function planetsHead(g: Glance, now: Date, clock: (d: Date) => string): { head: string; sub: string } {
-  // those up as the dark begins are named large; the line under it is the sky map's own, word for word
-  const when = upFrom(g, now, clock);
-  const first = g.planets.filter((p) => soon(g, p) && (when !== 'now' || p.atStart)).map((p) => p.name);
-  // (one already above the horizon when dark comes is "in view" from then: "up from" is kept for one that rises later)
-  const head = first.length ? `${names(first)} ${first.length > 1 ? 'are' : 'is'} ${when === 'now' ? 'up now' : `in view ${when}`}` : g.planets.length ? 'The planets come up later tonight' : g.night ? 'No bright planet tonight' : 'It does not get dark tonight';
-  return { head, sub: planetsLine(g) };
-}
 
 /** The line at the top of Sky this week. */
 export function topLine(g: Glance, clock: (d: Date) => string, beforeDawn: boolean): string {

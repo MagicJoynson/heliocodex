@@ -170,7 +170,7 @@ export const BATCH_1: Exoplanet[] = [
   {
     id: 'beta-pictoris-b', go: 'sys:beta-pictoris.b', name: 'Beta Pictoris b', aliases: ['bet Pic b', 'β Pictoris b'], star: 'Beta Pictoris', constellation: 'Pictor',
     summary: 'Beta Pictoris b is a young giant planet photographed moving round its star inside a wide disc of dust, with a day only about eight hours long.',
-    lead: 'A young giant photographed on its way round its star, with a day of eight hours.',
+    lead: 'A young giant photographed on its way round its star, with a day of about eight hours.',
     checked: { what: 'Mass, size and day length', on: ON }, catalogue: 'Distance, temperature and orbit from the exoplanet.eu catalogue, downloaded 23 December 2026.',
     picture: {
       src: '/img/exoplanets/beta-pictoris-b.jpg', width: 1100, height: 707, kind: 'photograph',

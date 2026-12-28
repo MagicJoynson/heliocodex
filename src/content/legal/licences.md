@@ -2,7 +2,7 @@
 title: "Licences and credits"
 description: "Who owns what on Heliocodex, the licences behind every picture, map, catalogue, font and tool we use, and how to reuse our work or tell us about a problem."
 lead: "Heliocodex stands on other people's work, most of it given freely to the public by NASA and by astronomers who put their catalogues online. This page says whose each part is, on what terms it is shared and what you may do with it."
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 <div class="short-version">
@@ -48,7 +48,7 @@ Most of the photographs on the planet pages are from NASA missions and photograp
 
 **Pictures from the Rubin Observatory and Gaia, on the telescope pages.** The picture of the Trifid and Lagoon nebulae is from the [Vera C. Rubin Observatory](https://rubinobservatory.org/gallery/media-policy), which shares its pictures under CC BY 4.0. We made it smaller, and on the front page of the telescopes we added a small Moon to show the scale. The map of the whole sky is by ESA/Gaia/DPAC (acknowledgement: A. Moitinho), shared under the [Creative Commons Attribution-ShareAlike 3.0 IGO licence](https://creativecommons.org/licenses/by-sa/3.0/igo/). We made it smaller, and our smaller copy is shared under the same licence.
 
-**The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller.
+**The picture of HR 8799.** The picture of the planets of HR 8799, on the page about HR 8799 b, is from the [International Gemini Observatory](https://noirlab.edu/public/images/gemini0808a/) and is shared under CC BY 4.0. We cut off a line at the bottom and made it smaller. On the front page of Other worlds the picture of the same planets is from the [James Webb Space Telescope](https://esawebb.org/images/weic2504a/), credited to NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI) and shared under CC BY 4.0. It is cropped to fit.
 
 **Uranus and Neptune in their true colours.** On the Solar System page these two pictures are cut from figure 8 of Irwin and others, [Monthly Notices of the Royal Astronomical Society 527 (2024)](https://doi.org/10.1093/mnras/stad3761), which is shared under the [Creative Commons Attribution 4.0 International licence](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). We cut out each globe and blackened the sky round it.
 
@@ -236,6 +236,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
+- **28 December 2026.** Added a picture of the planets of HR 8799 from the James Webb Space Telescope.
 - **26 December 2026.** Said that Saturn’s own page also uses the maps of Saturn and its rings, and how we changed them there.
 - **26 December 2026.** The photographs of four nearby galaxies are now also used in the 3D view.
 - **25 December 2026, night.** Added the readings of the first gravitational wave and the star places of the 1919 eclipse, for two drawings on the page of discoveries.

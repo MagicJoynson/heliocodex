@@ -51,6 +51,7 @@
     "check:object-bar": "node scripts/check-object-bar.mjs",
     "check:large-text": "node scripts/check-large-text.mjs",
     "check:buttons": "node scripts/check-buttons.mjs",
+    "check:home-sky": "node scripts/check-home-sky.mjs",
     "check:moons": "node scripts/check-moons.mjs"
   },
   "dependencies": {

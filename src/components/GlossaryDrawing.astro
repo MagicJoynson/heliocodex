@@ -712,12 +712,13 @@ const LINES = [410, 434, 486, 656].map((nm) => ({ x: at(nm), d: at(nm * 1.1) - a
       {key === 'occultation' && (
         <Fragment>
           {BACK.map(([x, y]) => <circle class="gd-far" cx={x} cy={y + 8} r="1.6" />)}
-          <circle cx="132" cy="110" r="58" class="gd-moon" />
-          <circle cx="232" cy="110" r="5" class="gd-near" />
-          <path stroke="#ebe6db" stroke-width="2" d="M196 110 h22" /><path fill="#ebe6db" d="M224 110 l-10 -5 v10 z" />
-          <text x="132" y="194" text-anchor="middle">Moon</text>
-          <text x="244" y="115">a star</text>
-          <text x="348" y="208" text-anchor="end" class="gd-dim">about to vanish</text>
+          {/* as seen looking south from Britain, where the Moon moves towards the left among the stars */}
+          <circle cx="228" cy="110" r="58" class="gd-moon" />
+          <circle cx="128" cy="110" r="5" class="gd-near" />
+          <path stroke="#ebe6db" stroke-width="2" d="M164 110 h-22" /><path fill="#ebe6db" d="M136 110 l10 -5 v10 z" />
+          <text x="228" y="194" text-anchor="middle">Moon</text>
+          <text x="116" y="115" text-anchor="end">a star</text>
+          <text x="12" y="208" class="gd-dim">about to vanish</text>
         </Fragment>
       )}
       {key === 'radiative-zone' && (

@@ -23,9 +23,9 @@ export function enliven(page: HTMLElement): void {
     const dir = page.dataset.dir!.split(',').map(Number) as Vec, given = page.dataset.name!, name = /^An? (unnamed|companion)/.test(given) ? 'This star' : given;
     const at = new Date(), dec = Math.asin(dir[1] * SIN + dir[2] * COS) * 180 / Math.PI;
     const night = tonightAt(at, saved.lat, saved.lon), s = seenAt(night, dir, dec), from = saved.from;
-    const next = s.kind === 'day' || s.kind === 'light' ? nextSeen(at, saved.lat, saved.lon, dir, dec) : null;
+    const next = (s.kind === 'day' && !s.again) || s.kind === 'light' ? nextSeen(at, saved.lat, saved.lon, dir, dec) : null;
     const words = s.kind === 'never' ? `${name} never rises above the horizon from ${from}. You would have to travel ${saved.lat > 0 ? 'south' : 'north'} to see it.`
-      : `${tonightWords(night, s, from, (d) => clockIn(d, saved.zone))}${next ? ` It is next well up in a dark sky from ${partOfMonth(next)}.` : ''}`;
+      : `${tonightWords(night, s, from, (d) => clockIn(d, saved.zone), saved.zone)}${next ? ` It is next well up in a dark sky from ${partOfMonth(next)}.` : ''}`;
     now.textContent = words;
     const topLine = page.querySelector<HTMLElement>('[data-now-top]');
     // the top of the page has room for two sentences: that it is up or not, and where or when to look

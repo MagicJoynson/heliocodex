@@ -16,6 +16,9 @@ export const STAR_VARIABLES: Record<string, StarVariable> = {
   sheliak: { bright: 3.3, faint: 4.4 },
 };
 
+/** It fades below what the eye can see (magnitude 6.5), and we hold no forecast of when. */
+export const fades = (slug: string): boolean => (STAR_VARIABLES[slug]?.faint ?? 0) > 6.5;
+
 /** What a reader can do at each end of the range. */
 export function rangeSight({ bright, faint, more }: StarVariable): string {
   const eye = bright <= 3.5 ? 'it is easy to see by eye' : 'the eye can see it from a dark place';

@@ -172,7 +172,7 @@ const figures = (s: PageStar) => `mag ${s.appMag.toFixed(1).replace('-', '\u2212
     const night = tonightAt(new Date(), here.lat, here.lon), s = seen(night, [shape.ra * 15, shape.dec]);
     if (s.kind !== 'never' && s.kind !== 'horizon') {
       const line = document.querySelector<HTMLElement>('[data-con-tonight]')!;
-      line.textContent = tonightWords(night, s, here.from, (d) => clockIn(d, here.zone)).replace(/^Up /, `${shape.name} is up `).replace(' is up later', ' comes up later').replace(' is up now', ' is up now');
+      line.textContent = tonightWords(night, s, here.from, (d) => clockIn(d, here.zone), here.zone).replace(/^Up /, `${shape.name} is up `).replace(' is up later', ' comes up later').replace(' is up now', ' is up now');
       line.hidden = false;
     }
   }

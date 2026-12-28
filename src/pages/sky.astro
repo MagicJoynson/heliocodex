@@ -154,13 +154,14 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
 </Base>
 
 <script>
+  import { fades } from '../data/star-variables';
   import { draw, load, wayOf, heightOf, PLANET_NAMES, wholeSky, type Mark, type SkyData, type View, type Room } from '../lib/sky/chart';
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
   import { glance, moonLine, planetsLine } from '../lib/sky/glance';
   import { brightest } from '../lib/sky/bright';
-  import { seen, tonightAt, type Pos } from '../lib/sky/tonight';
+  import { seen, tonightAt, whichEvening, type Pos } from '../lib/sky/tonight';
   import { fromEquator2000 } from '../lib/sky/place';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -379,6 +380,8 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
       const far = Number(k.ly!.toPrecision(2));
       lines.push(k.ly! < 200 ? `It is ${nf(k.ly!, k.ly! < 100 ? 1 : 0)} light years away. The light reaching you now left it in about ${year}.` : `It is about ${nf(far)} light years away. The light reaching you now left it about ${nf(far)} years ago.`);
       lines.push(k.suns! >= 1.5 ? `It gives out about ${nf(Number(k.suns!.toPrecision(2)))} times as much visible light as the Sun.` : k.suns! > 0.67 ? 'It gives out about as much visible light as the Sun.' : `It gives out about ${nf(k.suns! * 100)} per cent of the Sun's visible light.`);
+      // a star that fades out of sight for part of its cycle: the reader may look for it and find nothing
+      if (called && fades(Array.isArray(known) && known[1] ? known[1] : slug(called))) lines.push('Its brightness changes, so it may be too faint to see by eye tonight.');
     } else if (k.kind === 'planet') {
       lines.push(`It is ${nf(k.au! * 149.5978707, k.au! < 1 ? 1 : 0)} million km from the Earth at this moment, and its light takes ${nf(k.au! * 8.3168, k.au! < 3 ? 1 : 0)} minutes to arrive.`);
       if (k.id === 'uranus' || k.id === 'neptune') lines.push('It is too faint to see without binoculars or a telescope.');
@@ -700,11 +703,11 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     const height = () => toSky(fromEquator2000(...pos), moment(when(), where.lat, where.lon));
     let there = height();
     if (there.altDeg < 10 && linkTime() === null) {
-      const s = seen(tonightAt(new Date(), where.lat, where.lon), pos);
+      const now = seen(tonightAt(new Date(), where.lat, where.lon), pos), s = now.again?.seen ?? now, when = now.again ? whichEvening(new Date(), where.lon, where.zone) : 'tonight';
       if (s.kind === 'up') {
         const mins = (s.best!.at.getTime() - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5, at = clockIn(s.best!.at, where.zone);
         shift.value = String(held); dayShift = mins - held;
-        sayNote(`${what} is not well up at the moment, so this is tonight at ${at}, when it is highest. "Now" shows the sky as it is.`, `${what}: tonight at ${at}`);
+        sayNote(`${what} is not well up at the moment, so this is ${when} at ${at}, when it is highest. "Now" shows the sky as it is.`, `${what}: ${when} at ${at}`);
         there = height();
       } else sayNote(`${what} does not get well up in the dark from ${from()} tonight.`, `${what} is not up tonight`);
     }
