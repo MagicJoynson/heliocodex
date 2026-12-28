@@ -35,14 +35,14 @@ if (viewNote('Under the rings', undefined) !== 'Under the rings') failed.push('a
     if (!got || (got[0] !== id && !same.has(got[0]))) failed.push(`Enter on "${name}" goes to ${got?.[1]} (${got?.[0]}), not ${id}`);
   }
   console.log('Shared names:', [...shared].filter(([, ids]) => ids.size > 1).map(([n, ids]) => `${n}: ${[...ids].join(' ')}`).join('; '));
-  for (const [typed, want] of [['Sun', 'sun'], ['Moon', 'moon'], ['TRAPPIST-1e', 'sys:trappist-1.e'], ['trappist 1 e', 'sys:trappist-1.e'], ['PSR B1257+12', 'sys:psr-b1257-12'], ['M32', 'galaxy:M32'], ['Messier 110', 'galaxy:NGC 205'], ['Carina dwarf', 'galaxy:Carina'], ['Sagittarius A*', 'milky-way']]) {
+  for (const [typed, want] of [['Sun', 'sun'], ['Moon', 'moon'], ['Crab', 'crab-nebula'], ['Crab Nebula', 'crab-nebula'], ['M1', 'crab-nebula'], ['M57', 'ring-nebula'], ['Cas A', 'cassiopeia-a'], ['TRAPPIST-1e', 'sys:trappist-1.e'], ['trappist 1 e', 'sys:trappist-1.e'], ['PSR B1257+12', 'sys:psr-b1257-12'], ['M32', 'galaxy:M32'], ['Messier 110', 'galaxy:NGC 205'], ['Carina dwarf', 'galaxy:Carina'], ['Sagittarius A*', 'milky-way']]) {
     if (enter(typed)?.[0] !== want) failed.push(`Enter on "${typed}" goes to ${enter(typed)?.[0]}, not ${want}`);
   }
   // every galaxy offered is one the view holds, under that name (a wrong one arrives nowhere: the reader is left at the Sun)
   const held = new Set((JSON.parse(readFileSync('public/data/deep/local-group.json', 'utf8')).galaxies as { name: string }[]).map((g) => `galaxy:${g.name}`));
   for (const [id] of GALAXY_NAMES) if (!held.has(id)) failed.push(`${id} is not in the galaxies' data`);
   for (const d of DEEP_SKY) if (d.go?.startsWith('galaxy:') && !held.has(d.go)) failed.push(`${d.id} links to ${d.go}, which is not there`);
-  for (const typed of ['M87', 'Crab', 'Crab Nebula', 'Hubble', 'Olympus Mons', 'Sombrero', 'M1', 'Kepler-452']) {
+  for (const typed of ['M87', 'Eagle Nebula', 'Hubble', 'Olympus Mons', 'Sombrero', 'M16', 'Kepler-452']) {
     const exact = all.some(([, n, hay]) => nearness(typed, n, hay) < 3 && answersTo(typed, n, hay) && nearness(typed, n, hay) < 2);
     if (exact || !notDrawn(typed, missingPlaces, false)) failed.push(`"${typed}" should be said to be not in the view`);
   }
