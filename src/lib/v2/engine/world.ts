@@ -5,7 +5,7 @@ import { createGroundView } from './ground-view';
 import { frameAt, sAt, FROM, TO, type Way, onward, RINGS } from './pull-back';
 import { SHAPE_MODELS, loadShape, loadShapeMap, loadRelief, shapeRadius } from './shape-models';
 import * as THREE from 'three/webgpu';
-import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, exp, max, smoothstep, select, modelWorldMatrix, normalize, fwidth } from 'three/tsl';
+import { uniform, positionLocal, positionWorld, normalWorld, normalView, positionViewDirection, pow, cameraPosition, texture, uv, min, mix, vec2, vec3, vec4, float, dot, length, exp, max, smoothstep, select, modelWorldMatrix, normalize, fwidth, cross as crossNode } from 'three/tsl';
 import { createComet, tailLength } from './comet';
 import { createSky, GLINT, TINT, FAR as SKY_FAR } from './sky';
 import { createStarClose } from './star-close';
@@ -295,6 +295,20 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
   const reliefs = new Map<string, { map: THREE.Texture; on: { value: number } }>();
   let earth: ReturnType<typeof createEarth> | null = null;
   const dayIn = new Map<string, () => void>(); // told when a sharper day picture lands from somewhere else (the Earth's)
+  // Mercury's and Mars's ground turns the light by its measured slopes (NASA MESSENGER and MOLA), as our Moon's does:
+  // red is the rise to the east, green to the north. Fetched when you first come near
+  // It fades in over a second and a half, and is not fetched at all when you have asked to save data. A download that
+  // fails leaves the smooth world as it was
+  const slopes = new Map(['mercury', 'mars'].map((id) => [id, { map: new THREE.Texture(), on: uniform(0) as any, asked: false, since: 0 }]));
+  const askSlopes = (id: string) => {
+    const k = slopes.get(id);
+    if (!k || k.asked || saveData) return;
+    k.asked = true;
+    new THREE.TextureLoader().loadAsync(`/textures/${id}-slopes.jpg`).then(async (t) => {
+      await (t.image as HTMLImageElement).decode();
+      k.map.image = t.image; k.map.wrapS = THREE.RepeatWrapping; k.map.needsUpdate = true; k.since = performance.now(); stillUntil = k.since + 1500;
+    }).catch(() => { /* the smooth world stays */ });
+  };
   function sunlit(id: string, map?: THREE.Texture, soft?: THREE.Texture, sharp?: { value: number }) {
     const sun = uniform(new THREE.Vector3(0, 1, 0)) as any, centre = uniform(new THREE.Vector3()) as any, sunTan = uniform(0.005) as any, dim = uniform(1) as any;
     const casters = [0, 1, 2, 3].map(() => uniform(new THREE.Vector4(0, 0, 0, 0)) as any);
@@ -304,7 +318,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
     const fine = reliefs.get(id);
     const paint = (extra?: unknown, glow?: (mu: unknown) => unknown) => {
       const facing: any = fine ? normalize(mix(normalWorld as any, normalize((modelWorldMatrix as any).mul(vec4((texture(fine.map) as any).rgb.mul(2).sub(1), 0)).xyz), fine.on as any)) : normalWorld;
-      const mu0 = dot(facing, sun);
+      const rough = slopes.get(id);
+      let ground: any = facing;
+      if (rough) {
+        const n = facing, pole = normalize((modelWorldMatrix as any).mul(vec4(0, 1, 0, 0)).xyz);
+        const east = normalize((crossNode as any)(pole, n).add(vec3(1e-5, 0, 0))), north = (crossNode as any)(n, east);
+        const t = (texture(rough.map) as any).rg.mul(255 / 180).sub(128 / 180).mul(rough.on)
+          // (the flat map is pinched to a point at each pole, where slopes would draw a starburst: they fade out there)
+          .mul(smoothstep(float(0.966), float(0.993), (dot(n, pole) as any).abs()).oneMinus());
+        ground = normalize((n as any).sub(east.mul(t.x)).sub(north.mul(t.y)));
+      }
+      const mu0 = dot(ground, sun);
       const mu = (normalView as any).dot(positionViewDirection as any).max(0);
       // (Earth's air carries the light a good way past the edge of day: about 7 degrees of dusk)
       const tw = id === 'mars' ? 0.02 : id === 'earth' || id === 'neptune' ? 0.12 : AIRY.has(id) ? 0.045 : 0.004;
@@ -314,11 +338,17 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const m0 = mu0.max(0);
       const seeliger = m0.mul(2).div(m0.add(mu).add(0.001)).min(1.15);
       let lit: any = AIRY.has(id) ? lambert : mix(lambert, seeliger.mul(smoothstep(0, 0.02, mu0)), id === 'mars' ? 0.25 : 0.5);
+      // (Mercury's dust sends light back as our Moon's does, so the ground stays bright much nearer the edge of day than a
+      // smooth ball would)
+      if (id === 'mercury') lit = pow(m0, 0.55).mul(0.97);
       // (on the Earth the dusk eases to nothing: a straight fall ends in a hard line on screen)
       if (id === 'earth') lit = lit.mul(smoothstep(-tw, 0.2, mu0));
       // on a world with no air the light dies away steadily towards the edge of day, as the Sun gets lower. Shown straight,
       // that fall ends in what looks like a ruled line on screen, so it is eased
-      else if (!AIRY.has(id)) lit = lit.mul(smoothstep(-tw, 0.3, mu0));
+      // (the ragged edge that measured ground gives needs less of that easing)
+      else if (!AIRY.has(id)) lit = lit.mul(smoothstep(float(-tw), rough ? mix(float(0.3), float(0.16), rough.on) : float(0.3), mu0));
+      // (a peak past the edge of day can catch the Sun, but not far past it)
+      if (rough) lit = lit.mul(mix(float(1), smoothstep(-0.03, 0.05, dot(facing, sun)), rough.on));
       // Eros's saddle lies along the edge of day as you arrive: a hard edge there breaks into black holes and pale drips
       // that look like a fault, so its light falls away gently and the hollow reads as a hollow
       const wrap = SHAPE_MODELS[id]?.wrap;
@@ -1996,6 +2026,9 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       g.visible = (radOf(p) * k / d) * pxPerRad > 1.5;
       // a planet's picture is fetched when it is big enough on screen to show one (about 12 pixels across), not before.
       // The walkable ground of Mars, and its larger map, show only from close by
+      if (d - radOf(p) < 3e7) askSlopes(p);
+      const fading = slopes.get(p);
+      if (fading?.since && fading.on.value < 1) fading.on.value = reducedMotion ? 1 : Math.min(1, (performance.now() - fading.since) / 1500);
       if (p === 'mars' && d - radOf(p) < 2e7 && marsMapLoader) { marsMapLoader(); marsMapLoader = null; }
       const half = (radOf(p) * k / d) * pxPerRad;
       const usual = usualMaps.get(p);
