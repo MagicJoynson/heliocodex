@@ -223,7 +223,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   const shadeMoon = (ground: any, l: any, rough: boolean) => {
     // (eased over the last of the lit side, as for the other moons: straight, this ends in a ruled line. With the
     // relief the night side keeps only a trace of earthshine, well below the day, as in photographs)
-    const c = ground.mul(l.pow(0.55).mul(smoothstep(float(0), float(rough ? 0.16 : 0.45), l)).mul(0.97).add(rough ? 0.004 : 0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
+    const c = ground.mul(l.pow(0.55).mul(smoothstep(float(0), float(rough ? 0.16 : 0.45), l)).mul(0.97).add(rough ? 0.006 : 0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
     const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
     return mix(ground.mul(l.mul(smoothstep(float(0), float(rough ? 0.3 : 0.55), l).mul(rough ? 0.6 : 0.85).add(rough ? 0.4 : 0.15)).mul(0.97).add(0.012)), whole, eye);
   };
