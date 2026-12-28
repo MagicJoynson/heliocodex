@@ -10,7 +10,7 @@ import { landmarks } from './landmarks';
 import { bodyMarks, landmarkMarks, layout, readLength, RULES, spread, TOP } from './ruler';
 import { positionAU } from '../../orbit';
 import { GROW, LETTER, sheetOf, type World } from './sheet';
-import { crowds, settle, twinsOf } from './settle';
+import { crowds, leader, letters, settle, twinsOf } from './settle';
 import { moonCount } from '../../../data/moon-counts';
 import moonFile from '../../../data/bodies/moons.json';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -177,7 +177,7 @@ test('a path drawn as an ellipse is the same path as the points of the orbit', (
 test('names on the charts with lists beside them stay clear of the worlds on every day of a year, and nearest their own where two share a path', () => {
   const bad: string[] = [];
   const charts = [{ spec: solarSystem, of: (f: string) => shown[f].map((id) => { const b = allBodies.find((x) => x.id === id)!; return { id, name: b.name, seen: b.seen, tilt: 0, placed: true, orbit: isPlanet(id) ? planetOrbit(id, JD_2026) : (b.orbit as KeplerOrbit), meanRadiusKm: b.meanRadiusKm }; }) }, ...Object.values(plates).filter((s) => s.figures.every((f) => f.say)).map((spec) => ({ spec, of: (f: string) => { const fig = spec.figures.find((x) => x.id === f)!, p = topView(spec.parent, fig.spanKm, 440, fig.view); const fams = sortIntoFamilies(allBodies.filter((b) => b.parent === spec.parent && b.orbit.type === 'kepler').map((b) => ({ id: b.id, name: b.name, seen: b.seen, tilt: 0, meanRadiusKm: b.meanRadiusKm, orbit: b.orbit as KeplerOrbit })), spec.families, spec.parent, JD_2026); return fig.families.flatMap((x) => fams.get(x)!).filter((b) => fitsOn(p, b.orbit, JD_2026)); } }))];
-  let looked = 0, left = 0, named = 0, near = 0;
+  let looked = 0, left = 0, named = 0, near = 0, lined = 0;
   const pairs = new Set<string>();
   for (const { spec, of } of charts) for (const f of spec.figures) {
     const worlds = of(f.id) as World[], listed = new Set(worlds.map((w) => w.id)), crowd = worlds.length > 40;
@@ -186,13 +186,15 @@ test('names on the charts with lists beside them stay clear of the worlds on eve
     for (let day = 0; day < 365; day += 3.137) for (const kind of ['wide', 'small'] as const) {
       const jd = JD_2026 + day, discs = s.dots.map(({ w, r }) => { const [x, y] = dotAt(s.plate, w.orbit, jd); return { x, y, r, id: w.id }; });
       looked++;
-      const { at, clear, off, under } = settle(s.plate, orbits, jd, s.data.names[kind], discs, LETTER[kind], GROW[kind]);
+      const { at, turn, clear, off, under } = settle(s.plate, orbits, jd, s.data.names[kind], discs, LETTER[kind], GROW[kind]);
       left += off.size;
       if (off.size > 1) bad.push(`${[...off]} left off ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
       if (!clear) bad.push(`${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
       // two paths that look like one: a name on it must lie nearer its own world than the other's
       for (const n of s.data.names[kind]) {
         const others = discs.filter((d) => twins[n.id].includes(d.id)), own = discs.find((d) => d.id === n.id);
+        // a name on a line: no world stands on its letters
+        if (n.to) { lined++; const l = letters(leader(s.plate, orbits[n.id], jd, n, turn[n.id]), n.name, LETTER[kind]); for (const d of discs) if (l.some(([x, y]) => Math.hypot(d.x - x, d.y - y) < d.r * GROW[kind])) bad.push(`${d.id} stands on the name ${n.name} on ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`); }
         if (!own || off.has(n.id) || n.to) continue;
         const run = labelArc(s.plate, orbits[n.id], jd, at[n.id], n.name.length * LETTER[kind]).slice(1).split('L').map((q) => q.split(' ').map(Number)), from = (d: { x: number; y: number }) => Math.min(...run.map(([x, y]) => Math.hypot(d.x - x, d.y - y)));
         named++;
@@ -205,6 +207,7 @@ test('names on the charts with lists beside them stay clear of the worlds on eve
       }
     }
   }
+  assert.ok(lined > 400, `only ${lined} names on lines looked at`);
   assert.ok(looked > 400, `only ${looked} looked at`);
   assert.ok(near < named * 0.03, `${near} of ${named} names stand beside another world and far from their own`);
   assert.ok(left < 20, `${left} names left off for want of room`);

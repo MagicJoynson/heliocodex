@@ -3,7 +3,7 @@
 import type { KeplerOrbit } from './types';
 import { dotAt, pointAt, topView, type Plate } from './chart';
 import { julianDate, keplerPosition } from './kepler';
-import { nameOff, namePath, settle, type Disc } from './settle';
+import { leader, nameOff, namePath, settle, type Disc } from './settle';
 import type { SheetData } from './sheet';
 import { centuriesSinceJ2000, elements, positionAU } from '../../orbit';
 
@@ -33,10 +33,15 @@ if (holder) {
         discs.push({ x, y, r: f.r[id] ?? f.dot, id });
       }
       for (const kind of ['wide', 'small'] as const) {
-        const spots = f.names[kind], { at, under, off } = settle(p, data.orbits, jd, spots, discs, data.letter[kind], f.crowd ? 1 : data.grow[kind]);
+        const spots = f.names[kind], { at, turn, under, off } = settle(p, data.orbits, jd, spots, discs, data.letter[kind], f.crowd ? 1 : data.grow[kind]);
         for (const spot of spots) {
-          if (spot.to) continue;
           const path = document.getElementById(`n-${kind}-${f.id}-${spot.id}`)!;
+          if (spot.to) {
+            const l = leader(p, data.orbits[spot.id], jd, spot, turn[spot.id]), t = path.nextElementSibling!;
+            path.setAttribute('d', `M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${l.tx.toFixed(1)} ${l.ty.toFixed(1)}`);
+            t.setAttribute('x', (l.tx + (l.right ? 6 : -6)).toFixed(1)); t.setAttribute('y', (l.ty + 8).toFixed(1)); t.setAttribute('text-anchor', l.right ? 'start' : 'end');
+            continue;
+          }
           if (at[spot.id] !== spot.at) path.setAttribute('d', namePath(p, data.orbits[spot.id], jd, spot, at[spot.id], kind === 'small'));
           const name = path.nextElementSibling!;
           name.setAttribute('dy', String(nameOff(under.has(spot.id), kind === 'small')));

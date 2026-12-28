@@ -3,8 +3,8 @@
 // puts each world where it is at the moment the page is opened; without it the worlds are left off, not shown out of date.
 import type { PlateSpec } from '../../lib/v2/atlas/plates';
 import type { Sheet } from '../../lib/v2/atlas/sheet';
-import { fmtKm, lineOf, orbitArcs, pointAt, scaleBar } from '../../lib/v2/atlas/chart';
-import { nameOff, namePath } from '../../lib/v2/atlas/settle';
+import { fmtKm, lineOf, orbitArcs, scaleBar } from '../../lib/v2/atlas/chart';
+import { leader, nameOff, namePath } from '../../lib/v2/atlas/settle';
 import { AU_KM } from '../../lib/v2/atlas/sun';
 import { HUE } from '../../lib/v2/atlas/hue';
 interface Props { spec: PlateSpec; sheet: Sheet; jd: number; summary: string; foot: string; when: string; groupOf?: (id: string) => string | undefined }
@@ -48,8 +48,8 @@ const f1 = (v: number) => +v.toFixed(1);
       <g class={`names ${kind}`}>
         {data.names[kind].map((s) => {
           if (!s.to) return <Fragment><path id={`n-${kind}-${figure.id}-${s.id}`} class="namepath" d={namePath(p, orbitOf(s.id), jd, s, at[kind].at[s.id], kind === 'small')} /><text class="name" dy={nameOff(at[kind].under.has(s.id), kind === 'small')} display={at[kind].off.has(s.id) ? 'none' : undefined} data-body={s.id}><textPath href={`#n-${kind}-${figure.id}-${s.id}`} startOffset="50%" text-anchor="middle">{s.name}</textPath></text></Fragment>;
-          const [x, y] = pointAt(p, orbitOf(s.id), jd, s.at), [tx, ty] = s.to, right = tx >= x;
-          return <Fragment><path class="leader" d={`M${f1(x)} ${f1(y)}L${tx} ${ty}`} /><text class="name" x={tx + (right ? 6 : -6)} y={ty + 8} text-anchor={right ? 'start' : 'end'} data-body={s.id}>{s.name}</text></Fragment>;
+          const { x, y, tx, ty, right } = leader(p, orbitOf(s.id), jd, s, at[kind].turn[s.id]);
+          return <Fragment><path id={`n-${kind}-${figure.id}-${s.id}`} class="leader" d={`M${f1(x)} ${f1(y)}L${f1(tx)} ${f1(ty)}`} /><text class="name" x={f1(tx + (right ? 6 : -6))} y={f1(ty + 8)} text-anchor={right ? 'start' : 'end'} data-body={s.id}>{s.name}</text></Fragment>;
         })}
       </g>
     ))}
