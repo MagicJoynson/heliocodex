@@ -2,7 +2,7 @@
 title: "Licences and credits"
 description: "Who owns what on Heliocodex, the licences behind every picture, map, catalogue, font and tool we use, and how to reuse our work or tell us about a problem."
 lead: "Heliocodex stands on other people's work, most of it given freely to the public by NASA and by astronomers who put their catalogues online. This page says whose each part is, on what terms it is shared and what you may do with it."
-updated: 2026-12-27
+updated: 2026-12-28
 ---
 
 <div class="short-version">
@@ -236,7 +236,7 @@ We look at every message promptly, normally within 5 working days. Where somethi
 
 We update this page when we add a new source, picture or tool, and change the date at the top.
 
-- **27 December 2026.** Added a picture of the planets of HR 8799 from the James Webb Space Telescope.
+- **28 December 2026.** Added a picture of the planets of HR 8799 from the James Webb Space Telescope.
 - **26 December 2026.** Said that Saturn’s own page also uses the maps of Saturn and its rings, and how we changed them there.
 - **26 December 2026.** The photographs of four nearby galaxies are now also used in the 3D view.
 - **25 December 2026, night.** Added the readings of the first gravitational wave and the star places of the 1919 eclipse, for two drawings on the page of discoveries.
