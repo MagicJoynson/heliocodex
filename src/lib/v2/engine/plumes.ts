@@ -7,7 +7,7 @@
 import * as THREE from 'three/webgpu';
 import {
   abs, attribute, cameraPosition, cross, dot, exp, float, length, max, modelWorldMatrix, modelWorldMatrixInverse,
-  normalize, positionGeometry, positionWorld, smoothstep, vec3, vec4,
+  normalize, positionGeometry, positionWorld, smoothstep, vec3, vec4, mix,
 } from 'three/tsl';
 
 const RADIUS_KM = 252.1;
@@ -109,16 +109,72 @@ function haze(shade: any, scatter: any, sunlit: any): THREE.Mesh {
   return mesh;
 }
 
-// The umbrella plumes of Io. Measured by New Horizons in early 2007: Tvashtar's plume about 330 km high (1 March) and
-// Prometheus's about 60 km (28 February); where the two vents are (USGS Gazetteer). Drawn: the umbrella shape, which is
-// the outline that grains thrown from one vent at one speed fill when nothing but gravity acts on them, and the
-// threads and glow.
+// The umbrella plumes of Io, and the places that glow at night. Measured: how high each plume stood when it was seen
+// (Tvashtar about 330 km and Prometheus about 60 km, New Horizons 2007; Pele about 300 km and Masubi 64 km, Voyager 1
+// 1979; Pillan 140 km, Galileo 1997), where the vents and hot places are (USGS Gazetteer), and which places Galileo's
+// night-time heat map picked out (JPL PIA02589; lava at Pele about 1,400 K, PIA02596). Drawn: the umbrella shape, which
+// is the outline that grains thrown from one vent at one speed fill when nothing but gravity acts on them, the threads
+// and glow, and the size and brightness of the red places.
 const IO_KM = 1821.6;
 /** name, latitude, east longitude, height in km, how bright it is drawn */
 const VENTS = [
   ['Tvashtar', 62.76, 236.47, 330, 1],
   ['Prometheus', -1.52, 206.07, 60, 1.3],
+  ['Pele', -18.71, 104.72, 300, 0.45], // (faint in ordinary light)
+  ['Pillan', -12.33, 116.75, 140, 0.7],
+  ['Masubi', -49.6, 303.82, 64, 1],
 ] as const;
+/** name, latitude, east longitude, how far the hot ground reaches in km, how many patches, how bright (Loki first: PIA02589) */
+const HOT = [
+  ['Loki', 12.97, 51.2, 100, 34, 1.5], ['Pele', -18.71, 104.72, 25, 7, 1], ['Pillan', -12.33, 116.75, 80, 16, 0.75], ['Amaterasu', 38.13, 53.47, 50, 8, 0.6],
+  ['Daedalus', 19.52, 85.65, 45, 8, 0.6], ['Marduk', -29.28, 150.27, 60, 10, 0.65], ['Babbar', -39.78, 88.02, 50, 8, 0.5], ['Prometheus', -1.52, 206.07, 45, 9, 0.7],
+] as const;
+
+/** the glow of hot ground: many small sharp points and short ragged streaks on the globe, which show only where it is night */
+function glows(sun: any): THREE.Mesh {
+  let seed = 5;
+  const rand = () => (seed = (seed * 48271) % 2147483647) / 2147483647;
+  const pos: number[] = [], at: number[] = [], index: number[] = [], RING = 10;
+  for (const [, latDeg, lonDeg, reach, many, strong] of HOT) {
+    const lat = THREE.MathUtils.degToRad(latDeg), lon = THREE.MathUtils.degToRad(lonDeg);
+    const n = new THREE.Vector3(Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon));
+    const e1 = new THREE.Vector3(0, 1, 0).cross(n).normalize(), e2 = n.clone().cross(e1);
+    for (let j = 0; j < many; j++) {
+      // most lie in a broken arc, as lava shows round the walls of a lake; the rest are scattered inside it
+      const round = rand() * 4.4, out = j % 3 ? reach * (0.75 + 0.25 * rand()) : reach * 0.6 * rand();
+      const x = (out * Math.cos(round)) / IO_KM, y = (out * Math.sin(round)) / IO_KM;
+      const long = (j % 3 ? 9 + 14 * rand() : 7 + 3 * rand()) / IO_KM, short = (5 + 3 * rand()) / IO_KM;
+      const turn = round + Math.PI / 2 + (rand() - 0.5), dull = 0.35 + 0.65 * rand() ** 2;
+      const first = pos.length / 3;
+      const put = (u: number, v: number, edge: number) => {
+        const p = n.clone().addScaledVector(e1, x + u * Math.cos(turn) - v * Math.sin(turn)).addScaledVector(e2, y + u * Math.sin(turn) + v * Math.cos(turn)).normalize().multiplyScalar(1.0015);
+        pos.push(p.x, p.y, p.z); at.push(edge, strong * dull);
+      };
+      put(0, 0, 0);
+      for (let i = 0; i <= RING; i++) {
+        const a = (i / RING) * Math.PI * 2;
+        put(long * 2.2 * Math.cos(a), short * 2.2 * Math.sin(a), 1);
+        if (i < RING) index.push(first, first + 1 + i, first + 2 + i);
+      }
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  geo.setAttribute('spot', new THREE.Float32BufferAttribute(at, 2));
+  geo.setIndex(index);
+  const a = attribute('spot', 'vec2') as any;
+  const mat = new THREE.MeshBasicNodeMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide });
+  const up = normalize(positionWorld.sub(modelWorldMatrix.mul(vec4(0, 0, 0, 1)).xyz));
+  const night = float(1).sub(smoothstep(float(-0.12), float(0.06), dot(up, sun)));
+  const core = float(1).sub(smoothstep(float(0.3), float(0.55), a.x)), halo = exp(a.x.mul(a.x).mul(-6)).mul(float(1).sub(a.x)).mul(0.1);
+  // dull red where faint, orange where brightest
+  mat.colorNode = mix(vec3(0.55, 0.07, 0.01), vec3(1, 0.42, 0.08), a.y.min(1)).mul(core.mul(0.9).add(halo).mul(a.y).mul(night));
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 4;
+  return mesh;
+}
+
 const PIECES = 40;
 
 export function createIoPlumes(sun: any, shade: any): THREE.Mesh {
@@ -149,18 +205,18 @@ export function createIoPlumes(sun: any, shade: any): THREE.Mesh {
       .addScaledVector(e1, Math.sin(out) * Math.cos(a)).addScaledVector(e2, Math.sin(out) * Math.sin(a)).multiplyScalar(1 + up);
     // the umbrella: threads that leave the top of the fountain, turn over and fall back
     for (let i = 0; i < 340; i++) {
-      const a = ((i + rand()) / 340) * Math.PI * 2, tall = h * (0.9 + 0.1 * rand()), bright = strong * (0.12 + 1.2 * rand() ** 4);
+      const a = ((i + rand()) / 340) * Math.PI * 2, tall = h * (0.55 + 0.45 * Math.sqrt(rand())), bright = strong * (0.12 + 1.2 * rand() ** 4) * (tall > 0.85 * h ? 0.6 : 1);
       const from = rand() * 0.15, to = 1;
       lay((q) => { const x = from + (to - from) * q; return place(a + 0.05 * Math.sin(9 * x + i), 2 * tall * x, tall * (1 - x * x)); },
         (q) => h * (0.012 + 0.02 * q),
         // faint over the top, strongest where it turns for home, gone before it reaches the ground
-        (q) => { const x = from + (to - from) * q; return bright * (0.14 + 0.5 * ease(0.15, 0.6, x)) * ease(0, 0.12, q) * (1 - ease(0.55, 1, x)); });
+        (q) => { const x = from + (to - from) * q; return bright * (0.22 + 0.22 * ease(0.15, 0.5, x)) * ease(0, 0.12, q) * (1 - ease(0.35, 0.9, x)); });
     }
     // the outline of the dome's crown, a little fuller than the rest
     for (let i = 0; i < 90; i++) {
       const a = rand() * Math.PI * 2, tall = h * (0.95 + 0.05 * rand());
       lay((q) => { const x = 0.15 + 0.5 * q; return place(a + (q - 0.5) * 0.5, 2 * tall * x, tall * (1 - x * x)); },
-        () => h * 0.035, (q) => strong * 0.2 * Math.sin(Math.PI * q) ** 2);
+        () => h * 0.035, (q) => strong * 0.05 * Math.sin(Math.PI * q) ** 2);
     }
     // the thin fountain up the middle, from the one vent
     for (let i = 0; i < 26; i++) {
@@ -189,6 +245,7 @@ export function createIoPlumes(sun: any, shade: any): THREE.Mesh {
   mat.colorNode = vec3(0.6, 0.72, 0.95).mul(across.mul(t.z).mul(scatter).mul(sunlit).mul(shade).mul(0.3));
   const mesh = new THREE.Mesh(geo, mat);
   mesh.name = 'plumes';
+  mesh.add(glows(sun));
   mesh.frustumCulled = false;
   mesh.renderOrder = 4;
   return mesh;

@@ -9,7 +9,7 @@ import SiteNav from '../components/SiteNav.astro';
 import SiteSearch from '../components/SiteSearch.astro';
 const site = Astro.site!;
 const title = 'Explore in 3D · Heliocodex';
-const description = 'Fly through the Solar System at its true size, from beyond Neptune to the ground of Mars, then out past the stars to the oldest light.';
+const description = 'Fly through the Solar System at its true size, from beyond Neptune to the craters of the Moon, then out past the stars to the oldest light.';
 import { groups } from '../lib/nav';
 ---
 <!doctype html>
@@ -789,18 +789,18 @@ import { groups } from '../lib/nav';
             } else {
               const name = midLine(r.of ?? world?.focus.name ?? r.target);
               // the same words circling and flying: how high above the surface (a place with no surface is a distance)
-              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.solid && !world?.ringSystem ? `Height above ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : `Distance to ${name}`.replace(/ ([a-z])$/, '\u00a0$1'));
+              cased($('r-k'), r.far ? 'Your distance from the Sun' : r.away && !world?.ringSystem ? `Distance from ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : r.solid && !world?.ringSystem ? `Height above ${name}`.replace(/ ([a-z])$/, '\u00a0$1') : `Distance to ${name}`.replace(/ ([a-z])$/, '\u00a0$1'));
               $('r-v').textContent = tie(fmt(r.far ? shown(r.alt) : r.dist));
               $('r-k2').textContent = r.mode === 'free' ? (r.coasting ? `${fmtSpeed(r.speed)}${accel(r.speed)} · coasting${coarse ? '' : ', X to stop'}` : `${fmtSpeed(r.speed)}${accel(r.speed)}`) : football && r.far ? `Sun as a football: ${fmt(shown(r.alt) * (0.22 / (SUN_WIDTH_KM * 1000)))}` : r.mode === 'orbit' && !reducedNow() ? 'Circling' : '';
               if (r.mode === 'free') $('r-k2').textContent = `${r.speed > 0.5 ? 'Flying' : 'Looking around'} · ${$('r-k2').textContent}`;
             }
             { // the phone's place line: whether the look is ours, then how far, or how fast while you fly
-              const looks = r.note?.startsWith('New Horizons saw Tvashtar') ? 'Plume drawn · 2007' : r.note?.startsWith('Ice stands about 500 km') ? 'Jets drawn' : world?.focus.id === 'sun' && (r.illustrative || drawnLine(r)?.kind === 'illustrative') ? 'Illustrative' : r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') || r.note?.startsWith('The Pleiades,') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : '';
+              const looks = r.note?.startsWith('Plumes drawn') ? 'Plumes and glow drawn' : r.note?.startsWith('Ice stands about 500 km') ? 'Jets drawn' : world?.focus.id === 'sun' && (r.illustrative || drawnLine(r)?.kind === 'illustrative') ? 'Illustrative' : r.illustrative || world?.ringSystem || (world?.planetSystem && world.besidePlanet) ? 'Artist’s impression' : world?.planetSystem ? 'Looks are guesses' : drawnLine(r)?.kind === 'illustrative' ? 'Illustrative' : drawnLine(r)?.tag ? drawnLine(r)!.tag! : r.note?.includes('tilted as measured') || r.note?.startsWith('The Pleiades,') ? 'Part drawn' : r.note?.startsWith('This ground is generated') ? 'Generated ground' : r.note?.includes('It is a model') ? 'A model' : r.note?.startsWith('The Kuiper belt is drawn from a model') ? 'Kuiper belt: a model' : r.note?.includes('lights ring the magnetic pole') ? 'Auroras drawn' : '';
               put('place-look', looks); $('place-look').hidden = !looks || !!world?.pass;
               const off = tie(fmt(r.far ? shown(r.alt) : r.dist));
               // (a moon gone dark says why where its distance usually stands: the distance is still in the panel)
               const shadowed = /^In .+’s shadow now$/.test(r.note ?? '') ? r.note!.slice(0, -4) : '';
-              put('place-d', world?.pass ? world.pass.paused ? 'Paused, tap to go on' : world.pass.opening ? (world.pass.kind === 'juno' ? '27 August 2016' : '25 August 1989') : `${world.pass.still >= 0 ? `${world.pass.still + 1} of ${world.pass.of}` : `${world.pass.rate.toLocaleString('en-GB')}×`} · ${world.pass.short}` : world?.diving ? `${looks ? '' : 'Artist’s impression · '}${/^It broke/.test(r.note ?? '') ? 'lost 10:32 UTC' : `${/^In (?:about )?(\d+ (?:hour|minute)s?)/.exec(r.note ?? '')?.[1].replace(/minutes?/, 'min') ?? ''} left`}` : shadowed ? shadowed : r.viewing ? r.viewLine ?? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
+              put('place-d', world?.pass ? world.pass.paused ? 'Paused, tap to go on' : world.pass.opening ? (world.pass.kind === 'juno' ? '27 August 2016' : '25 August 1989') : `${world.pass.still >= 0 ? `${world.pass.still + 1} of ${world.pass.of}` : `${world.pass.rate.toLocaleString('en-GB')}×`} · ${world.pass.short}` : world?.tails ? world.tails.line : world?.diving ? `${looks ? '' : 'Artist’s impression · '}${/^It broke/.test(r.note ?? '') ? 'lost 10:32 UTC' : `${/^In (?:about )?(\d+ (?:hour|minute)s?)/.exec(r.note ?? '')?.[1].replace(/minutes?/, 'min') ?? ''} left`}` : shadowed ? shadowed : r.viewing ? r.viewLine ?? `${off} to ${r.of}` : r.mode === 'free' && r.speed > 0.5 ? `${fmtSpeed(r.speed)}${r.speed >= 299_792_458 ? ', simulated' : ''}` : r.far || r.own !== undefined ? farLine(r.own === undefined ? undefined : tie(fmt(starLy[focusId] !== undefined ? starLy[focusId]! * LY : r.own)), off, innerWidth < 360) : `${off}${looks ? '' : r.solid && r.dist < 1e6 ? ' up' : ' away'}`);
             }
             $('tech').textContent = r.tech;
             {
@@ -809,7 +809,7 @@ import { groups } from '../lib/nav';
               // a note of one sentence reads as a caption, with no full stop; a longer one ends with one
               const note = raw.includes('. ') && !/[.!?]$/.test(raw) ? `${raw}.` : raw;
               // on a phone the note is in the place panel, already opened by a tap, so all of it shows
-              const whole = narrow.matches, cut = !whole && (note.startsWith('Gold glints') || note.startsWith('Near Enceladus') && innerWidth < 1400) ? note.indexOf('. ') : -1;
+              const whole = narrow.matches, cut = whole ? -1 : (note.startsWith('Gold glints') || note.startsWith('Near Enceladus') && innerWidth < 1400) ? note.indexOf('. ') : note.startsWith('Plumes drawn') ? note.indexOf(' Heights:') - 1 : -1;
               const d = dl && (r.far || r.note === undefined) ? dl : cut > 0 ? { head: note.slice(0, cut + 1), full: note.slice(cut + 2), more: true } : null;
               const sig = (whole ? 'whole|' : '') + (d ? d.head + '|' + d.full : note);
               if (gen.dataset.sig !== sig) {
@@ -851,7 +851,9 @@ import { groups } from '../lib/nav';
                   if (text) viewT = window.setTimeout(() => { line.classList.remove('show'); $('view-next').hidden = false; phone?.sync(); }, 9000); } }
               b.hidden = !here || (!beside && r.dist <= 2e8);
               const on = beside ? skyView === 'star' : !!world?.compareOrbit;
-              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; const titan = r.mode !== 'cruise' && world?.focus.id === 'titan'; const halley = r.mode !== 'cruise' && world?.focus.id === 'halley'; body.classList.toggle('halley', halley); if (!titan && world?.titanGround) world.titanGround = false; $('sys-uv').hidden = !tail && !ringed && !titan && !halley; body.classList.toggle('titan', titan); body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = halley ? (world?.halleyNearSun ? 'Back to today' : 'See it in 1986') : titan ? (world?.titanGround ? 'See the haze' : 'See the ground') : tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const pass = world?.pass; const rideHere = pass || (r.mode !== 'cruise' && !world?.diving && (world?.focus.id === 'craft:juno' || world?.focus.id === 'craft:voyager-2')) ? 'juno' : r.mode !== 'cruise' && (world?.diving || world?.focus.id === 'craft:cassini') ? 'cassini' : here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.style.top = (rideHere === 'cassini' || rideHere === 'juno') && !narrow.matches ? 'calc(var(--top) + 250px)' : ''; sun.textContent = rideHere === 'juno' ? (!pass ? (world?.focus.id === 'craft:voyager-2' ? 'Ride past Neptune' : 'Ride past Jupiter') : pass.still >= 0 ? 'Next still' : pass.over ? 'Watch again' : pass.paused ? 'Go on' : 'Pause') : rideHere === 'cassini' ? (world?.diveOver ? 'Back to Cassini' : world?.diving ? 'Stop' : 'Watch the last dive') : sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
+              const sun = $('sys-sun') as HTMLButtonElement; const ringed = here && !!world?.ringSystem; const tail = here && !!world?.tailHere; const titan = r.mode !== 'cruise' && world?.focus.id === 'titan'; const halley = r.mode !== 'cruise' && world?.focus.id === 'halley'; body.classList.toggle('halley', halley); if (!titan && world?.titanGround) world.titanGround = false; $('sys-uv').hidden = !tail && !ringed && !titan && !halley; body.classList.toggle('titan', titan); body.classList.toggle('tail', tail); if (tail) $('sys-uv').setAttribute('aria-pressed', String(!!world?.ultraviolet)); else $('sys-uv').removeAttribute('aria-pressed'); $('sys-uv').textContent = halley ? (world?.halleyNearSun ? 'Back to today' : 'See it in 1986') : titan ? (world?.titanGround ? 'See the haze' : 'See the ground') : tail ? 'Ultraviolet gas' : 'Star crossing'; sun.dataset.tail = beside && tail ? '1' : ''; const pass = world?.pass; const rideHere = pass || (r.mode !== 'cruise' && !world?.diving && (world?.focus.id === 'craft:juno' || world?.focus.id === 'craft:voyager-2')) ? 'juno' : r.mode !== 'cruise' && (world?.diving || world?.focus.id === 'craft:cassini') ? 'cassini' : halley && (world?.halleyNearSun || world?.tails) ? 'tails' : here ? world?.rideHere ?? '' : ''; sun.dataset.ride = rideHere; sun.hidden = !beside && !ringed && !rideHere; body.classList.toggle('playing', !!(world?.pass || world?.tails || world?.diving)); /* whoever started a ride is past the first-visit tips, and they lay over the comet */ sun.setAttribute('aria-pressed', String(skyView === 'sun')); sun.classList.toggle('under-map', (rideHere === 'cassini' || rideHere === 'juno' || rideHere === 'tails') && !narrow.matches);
+              // (and short of the Codex tab, which hangs from the right edge at this height)
+              sun.textContent = rideHere === 'tails' ? (!world?.tails ? 'Watch the tails grow' : world.tails.still >= 0 ? 'Next picture' : world.tails.paused ? 'Play' : 'Pause') : rideHere === 'juno' ? (!pass ? (world?.focus.id === 'craft:voyager-2' ? 'Ride past Neptune' : 'Ride past Jupiter') : pass.still >= 0 ? 'Next still' : pass.over ? 'Watch again' : pass.paused ? 'Go on' : 'Pause') : rideHere === 'cassini' ? (world?.diveOver ? 'Back to Cassini' : world?.diving ? 'Stop' : 'Watch the last dive') : sun.dataset.tail ? 'Whole orbit' : rideHere === 'hd-80606' ? 'Ride past its star' : rideHere === 'kepler-16' ? 'See two suns' : rideHere === 'beta-pictoris' ? 'Through its disc' : rideHere === 'pds-70' ? 'Into the gap' : rideHere === 'wasp-12' ? 'Go round it' : rideHere === 'wasp-76' ? 'Into the dark side' : rideHere ? 'Watch it cross' : ringed ? 'Fly the rings' : skyView === 'sun' ? 'Day side' : 'See our Sun'; if (ringed) b.hidden = false; body.classList.toggle('ringed', !!world?.ringSystem); $('ring-say').hidden = !(r.mode === 'cruise' && world?.amongRings); b.dataset.what = beside ? 'star' : 'orbit'; b.setAttribute('aria-pressed', String(on));
               b.textContent = beside ? (on ? 'Day side' : 'See its star') : ringed ? (on ? 'Hide size' : 'Show size') : 'Mercury’s orbit'; }
             body.classList.toggle('far', !!r.far);
             body.classList.toggle('free', r.mode === 'free');
@@ -1046,7 +1048,7 @@ import { groups } from '../lib/nav';
         if (!tourEl.hidden) covers.push(tourEl.getBoundingClientRect());
         const coachEl = document.getElementById('coach');
         // (during a trip the first-visit tips are not drawn, so they cover nothing: counted, they took the trip card with them)
-        if (coachEl && !coachEl.hidden && !body.classList.contains('tripping')) covers.push(coachEl.getBoundingClientRect());
+        if (coachEl && !coachEl.hidden && !body.matches('.tripping, .playing')) covers.push(coachEl.getBoundingClientRect());
         for (const e of coverable()) {
           const b = e.getBoundingClientRect();
           if (e.closest('#place-panel')) { e.classList.remove('under-sheet'); continue; } // the panel's own words
@@ -1099,7 +1101,7 @@ import { groups } from '../lib/nav';
       const openView = (v: (typeof VIEWS)[number]) => { shutPops(); world.showView(v.id); const u = new URL(location.href); u.searchParams.delete('go'); u.searchParams.delete('d'); u.searchParams.set('view', v.id); history.replaceState(history.state, '', u); ($('space') as HTMLElement).focus({ preventScroll: true }); $('said').textContent = `${v.name}. ${v.why}.`; };
       // on a phone, the next one along (the button shows once a view's words have gone)
       $('view-run').addEventListener('click', () => { world.runView(); ($('space') as HTMLElement).focus({ preventScroll: true }); });
-      $('view-next').addEventListener('click', () => { const i = VIEWS.findIndex((v) => ($('view-line').dataset.t ?? '').startsWith(v.why)); $('view-next').hidden = true; openView(VIEWS[(i + 1) % VIEWS.length]!); });
+      $('view-next').addEventListener('click', () => { const i = VIEWS.findIndex((v) => ($('view-line').dataset.t ?? '').startsWith(v.why) || (!!v.whySouth && ($('view-line').dataset.t ?? '').startsWith(v.whySouth))); $('view-next').hidden = true; openView(VIEWS[(i + 1) % VIEWS.length]!); });
       // views worth seeing, first in the list: one tap each, and the address can be passed on
       { const h = document.createElement('p'); h.className = 'goto-h'; h.textContent = 'Views worth seeing';
         const row = document.createElement('div'); row.className = 'goto-row';
@@ -1195,7 +1197,7 @@ import { groups } from '../lib/nav';
           const b = document.createElement('button'); b.type = 'button'; b.textContent = n === 'Rigil Kentaurus' ? 'Alpha Centauri' : n; b.addEventListener('click', () => { shutPops(); goTo(`star:${st[0]}`); }); row.appendChild(b); }
         if (row.children.length) { const after = list.querySelector('.goto-far-row')?.nextSibling ?? list.querySelector('.goto-foot'); list.insertBefore(h, after); list.insertBefore(row, after); }
       };
-      $('sys-sun').addEventListener('click', () => { if (!world) return; if ($('sys-sun').dataset.ride === 'juno') { const p = world.pass; if (!p) world.ridePass(world.focus.id === 'craft:voyager-2' ? 'voyager' : 'juno'); else world.pausePass(); return; } if ($('sys-sun').dataset.ride === 'cassini') { if (world.diving) world.stopDive(); else world.watchDive(); return; } if ($('sys-sun').dataset.ride) { world.startRide($('sys-sun').dataset.ride!).then(rideShow).catch((e) => console.warn('the ride could not start', e)); return; } if ($('sys-sun').dataset.tail) { world.flyTo({ target: world.focus.id.split('.')[0] }).catch(() => {}); return; } if (world.ringSystem) { world.flyRings(); return; } skyView = skyView === 'sun' ? 'day' : 'sun'; world.seeSky(skyView); });
+      $('sys-sun').addEventListener('click', () => { if (!world) return; if ($('sys-sun').dataset.ride === 'tails') { if (world.tails) world.pauseTails(); else world.growTails(); return; } if ($('sys-sun').dataset.ride === 'juno') { const p = world.pass; if (!p) world.ridePass(world.focus.id === 'craft:voyager-2' ? 'voyager' : 'juno'); else world.pausePass(); return; } if ($('sys-sun').dataset.ride === 'cassini') { if (world.diving) world.stopDive(); else world.watchDive(); return; } if ($('sys-sun').dataset.ride) { world.startRide($('sys-sun').dataset.ride!).then(rideShow).catch((e) => console.warn('the ride could not start', e)); return; } if ($('sys-sun').dataset.tail) { world.flyTo({ target: world.focus.id.split('.')[0] }).catch(() => {}); return; } if (world.ringSystem) { world.flyRings(); return; } skyView = skyView === 'sun' ? 'day' : 'sun'; world.seeSky(skyView); });
       // a ride or flight has the screen to itself: its own readouts and buttons, until you leave it
       const rideText = (el: HTMLElement, v: string) => { if (el.textContent !== v) el.textContent = v; };
       let rideFrom = 'sys-sun';
@@ -1335,6 +1337,7 @@ import { groups } from '../lib/nav';
       // the one Back: the last place if there is one, else out to the page you came from
       $('step-back').addEventListener('click', () => {
         if (world?.pass) { world.stopPass(); return; }
+        if (world?.tails) { world.stopTails(); return; }
         if (strayed || trail.length >= 2) { goBack(); return; }
         if (!origin) return;
         try { sessionStorage.setItem('hc-from', JSON.stringify({ ...origin.from, back: true })); } catch {}
@@ -1522,7 +1525,7 @@ import { groups } from '../lib/nav';
           const ms = world.timeMs, r = world.rate, live = r === 1 && Math.abs(ms - Date.now()) < 5000;
           const d = new Date(ms);
           clockDate.textContent = `${d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' })}, ${d.toISOString().slice(11, 16)} UTC`;
-          clockMode.textContent = world.diving ? 'Sped up' : live ? (world.planetSystem === 'sys:psr-b1257-12' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Live, spin held' : 'Live, spin slowed') : 'Live, real rate') : r === 0 ? 'Paused' : `${r < 0 ? 'Backwards, ' : ''}${Math.abs(r).toLocaleString('en-GB')}× real rate`;
+          clockMode.textContent = world.diving || world.tails ? 'Sped up' : live ? (world.planetSystem === 'sys:psr-b1257-12' ? (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'Live, spin held' : 'Live, spin slowed') : 'Live, real rate') : r === 0 ? 'Paused' : `${r < 0 ? 'Backwards, ' : ''}${Math.abs(r).toLocaleString('en-GB')}× real rate`;
           document.getElementById('clock')!.classList.toggle('live', live);
         };
         tick(); window.setInterval(tick, 500);
@@ -2165,6 +2168,8 @@ import { groups } from '../lib/nav';
       .ring-say[hidden] { display: none; }
       @media (max-width: 81.25em) { .ring-say { bottom: auto; top: calc(var(--top) + 170px); } } /* the trip card has the lower part */
       .sys-sun { top: calc(var(--top) + 164px); }
+      /* a ride's button stands under the small map and its label, short of the Codex tab */
+      .sys-sun.under-map { top: calc(var(--top) + 304px); right: 56px; }
       .sys-uv { top: calc(var(--top) + 216px); }
       body.titan #sys-uv, body.halley #sys-uv { top: auto; bottom: 128px; }
       .sys-sun[hidden] + .sys-uv { top: calc(var(--top) + 164px); }
@@ -2271,7 +2276,7 @@ import { groups } from '../lib/nav';
       .crumbs button:focus-visible { outline: 2px solid var(--warm); outline-offset: 3px; }
       .minimap { position: fixed; z-index: 18; right: var(--gut); top: calc(var(--top) + 112px); width: 140px; opacity: 0; pointer-events: none; transition: opacity .8s ease; text-shadow: 0 1px 8px #000; }
       body.arrived .minimap.on { opacity: 1; }
-      .minimap span { display: block; margin-top: 2px; text-align: center; font: 400 1.0625rem/1.1 var(--serif); color: var(--faint); }
+      .minimap span { display: block; white-space: nowrap; margin-top: 2px; text-align: center; font: 400 1.0625rem/1.1 var(--serif); color: var(--faint); }
       .minimap svg { display: block; }
       .minimap .mm-ring { fill: none; stroke: rgba(236,231,220,.16); stroke-width: 1; }
       .minimap .mm-sun { fill: #ffb347; }
@@ -2395,6 +2400,8 @@ import { groups } from '../lib/nav';
       .goto-results[hidden], .goto-list [hidden] { display: none; }
       #arrived-read { position: fixed; left: -9999px; z-index: 30; }
   @media (min-width: 601px) and (min-height: 501px) { #arrived-read:focus-visible { left: 50%; transform: translateX(-50%); bottom: 7rem; padding: 10px 18px; border: 1px solid var(--amber); border-radius: 24px; background: #07080d; color: var(--ink); } }
+  /* while the first-visit hints are up, the link stands above them */
+  @media (min-width: 601px) and (min-height: 501px) { body:has(#coach:not([hidden])) #arrived-read:focus-visible { bottom: calc(var(--bot) + 240px); } }
   .goto-row.goto-planets { grid-template-columns: repeat(3, 1fr); }
       .goto-row.goto-top { grid-template-columns: 1fr; }
       .goto-row.goto-top button { gap: 12px; min-height: 60px; }
@@ -2471,10 +2478,12 @@ import { groups } from '../lib/nav';
 
       /* ---- keeping things apart: the caption under the ribbon, the throttle clear of the pills, the pad clear of the Codex tab */
       body:has(.back-chip:not(:disabled)) .gen { left: calc(var(--gut) + var(--back, 92px) + 12px); right: calc(var(--gut) + 170px); }
+      /* during a ride the note goes under Back instead: the two can then never share a place, however long the name on the button */
+      @media (min-width: 37.5625em) and (min-height: 31.3125em) { body.playing:has(.back-chip:not(:disabled)) .gen { top: calc(var(--top) + 214px); left: var(--gut); right: var(--gut); } }
       @media (min-width: 37.5625em) { .coach { width: max-content; max-width: calc(100vw - 112px); } }
       body.tripping .coach, body.tripping .readout, body.tripping .hint { opacity: 0; pointer-events: none; }
       /* one thing at a time: the Fly here sheet, or the first-visit prompts, not both; and a sheet hides what it would cover */
-      body:is(.picking, .touring) .coach { visibility: hidden; }
+      body:is(.picking, .touring, .playing) .coach, body.playing .hint { visibility: hidden; }
       .under-sheet { visibility: hidden !important; }
       @media (min-width: 37.5625em) and (max-width: 73.75em) {
         .throttle .th { display: none; }
@@ -2638,6 +2647,7 @@ import { groups } from '../lib/nav';
         .sheet { position: fixed; left: var(--gl); right: var(--gr); bottom: var(--above); width: auto; max-width: 26rem; margin: 0 auto; max-height: min(60vh, calc(100dvh - var(--bar) - var(--above) - 8px)); border-radius: 14px; }
         .more-sheet { max-width: 20rem; display: grid; grid-template-columns: 1fr 1fr; gap: 0 8px; padding: 6px 12px; }
         .controls .more-sheet > * { justify-content: flex-start; padding: 0 8px; font-size: 1.0625rem; }
+        .controls .more-sheet > [data-ride="tails"] { grid-column: 1 / -1; }
         .controls .more-sheet .pill.icon { width: auto; } .more-sheet .pill.icon svg { display: none; } .more-sheet .pill.icon .lbl { display: inline; }
         body.sheet-open .pad { visibility: hidden; }
 

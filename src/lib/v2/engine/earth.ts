@@ -1,5 +1,6 @@
 import * as THREE from 'three/webgpu';
 import { uniform, uv, texture, positionWorld, normalWorld, normalView, positionViewDirection, vec2, vec3, vec4, float, dot, cross, max, mix, pow, normalize, smoothstep } from 'three/tsl';
+import { createAurora } from './aurora';
 
 /**
  * The living Earth: what is drawn on top of the daytime map. Cities that show only past the edge of day, the Sun's
@@ -27,6 +28,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   // nothing of a map is used until it has arrived; then it comes in over about half a second
   const gain = uniform(1); // raised while a composed view exposes for the Earth
   const lamp = uniform(1); // city lights: off for a view set before they looked as they do
+  const cities = uniform(1); // and turned down where something fainter is the thing to see
   const hasNight = uniform(0), hasWater = uniform(0), hasClouds = uniform(0);
   const pole = uniform(o.pole.clone());
   const L = o.sun;
@@ -62,7 +64,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
     // city lights: the map's own dark blue-grey is taken away, so only the lamps are left
     const lamps = max((texture(night) as any).rgb.dot(vec3(0.5, 0.4, 0.1)).sub(0.012), 0) as any;
     const dark = float(1).sub(smoothstep(-0.16, 0.0, mu0)) as any;
-    return col.add(vec3(1, 0.72, 0.4).mul(pow(lamps, 1.05).mul(2.0).mul(dark).mul(hasNight).mul(lamp)));
+    return col.add(vec3(1, 0.72, 0.4).mul(pow(lamps, 1.05).mul(2.0).mul(dark).mul(hasNight).mul(lamp).mul(cities)));
   }
 
   // ---- the cloud layer: white by day, warm where the Sun is setting on it, and at night a dark veil over the lamps
@@ -84,12 +86,16 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   shell.renderOrder = 1;
   shell.visible = false;
 
+  // the northern and southern lights, turning with the ground; they need no map, only to be near enough to see
+  const aurora = createAurora(L, lamp.mul(gain.min(1.3)));
+  aurora.mesh.visible = false;
   let wanted = false;
   const arrived: { value: number }[] = [];
   /** fetch the extra maps (and, on computers, the sharper day map), once */
   function load() {
     if (wanted) return;
     wanted = true;
+    aurora.mesh.visible = true;
     const size = o.big ? '4k' : '2k';
     const into = (tex: THREE.Texture, name: string, done: () => void) =>
       o.loader.loadAsync(`/textures/${size}_earth_${name}.webp`).then((t) => { tex.dispose(); tex.image = t.image; tex.needsUpdate = true; done(); })
@@ -101,7 +107,8 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   }
 
   /** once a frame: brings in the maps that have arrived */
-  function step() {
+  function step(still = false) {
+    aurora.step(still);
     for (const a of arrived) a.value = Math.min(1, a.value + 0.04);
   }
 
@@ -109,7 +116,7 @@ export function createEarth(o: { day: THREE.Texture; big: boolean; geometry: THR
   const ready = () => !wanted || arrived.includes(hasClouds);
 
   const lift = (v: number) => { gain.value = v; };
-  const lamps = (v: number) => { lamp.value = v; };
+  const lamps = (v: number, towns = 1) => { lamp.value = v; cities.value = towns; };
 
-  return { surface, shell, load, step, ready, lift, lamps };
+  return { surface, shell, aurora: aurora.mesh, load, step, ready, lift, lamps };
 }

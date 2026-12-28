@@ -183,6 +183,13 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const soft = min(day, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
     return soft.add(ground.mul(shine.add(0.004))).add(vec3(0.75, 0.8, 0.86).mul(hair).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>));
   };
+  // A world with no air darkens steadily towards the edge of day, as the Sun gets lower. Its brightest ground rolls off
+  // softly: cut flat at white it stayed bright almost to that edge, which then looked like a ruled line. `dim` is the light
+  // its night side still has
+  const airless = (ground: any, dim: any) => {
+    const day = ground.mul(lit.mul(smoothstep(float(0), float(0.55), lit).mul(0.85).add(0.15))).mul(0.97), over = max(vec3(0), day.sub(0.6));
+    return min(day, vec3(0.6)).add(vec3(1).sub(exp(over.div(-0.4))).mul(0.4)).add(ground.mul(dim));
+  };
   const bmat = new THREE.MeshBasicNodeMaterial();
   // each ball carries how much sunlight reaches it (1, or less while it is inside its planet's shadow)
   const lit = max(float(0), dot(normalWorld, sunDir)).mul(userData('shade', 'float') as unknown as ReturnType<typeof float>);
@@ -190,14 +197,16 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
   // Our own Moon as the eye has it: the dusty ground sends light back so that the face is nearly as bright at its
   // edge as in the middle, and the fresh craters come near white. A soft shoulder keeps the brightest from burning out.
-  // This is for the Moon seen whole. Close over the ground, and in a view from it, the plain shading keeps the
-  // craters' detail and leaves the thing in the sky the brightest, so the two are mixed by how far off you are.
-  const eye = uniform(0);
+  // The same at every height: handing over to a plainer shading on the way in turned the sunlit ground dark grey just
+  // as it filled the screen. Only a view from the Moon's own ground keeps the plain shading, which leaves the thing
+  // in its sky the brightest.
+  const eye = uniform(1);
   let fromOurMoon = false;
   const asTheEyeSeesIt = (ground: any) => {
-    const c = ground.mul(lit.pow(0.55).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
+    // (eased over the last of the lit side, as for the other moons: straight, this ends in a ruled line)
+    const c = ground.mul(lit.pow(0.55).mul(smoothstep(float(0), float(0.45), lit)).mul(0.97).add(0.012)).mul(2.3), over = max(vec3(0), c.sub(0.7));
     const whole = min(c, vec3(0.7)).add(vec3(1).sub(exp(over.div(-0.3))).mul(0.3));
-    return mix(ground.mul(lit.mul(0.97).add(0.012)), whole, eye);
+    return mix(ground.mul(lit.mul(smoothstep(float(0), float(0.55), lit).mul(0.85).add(0.15)).mul(0.97).add(0.012)), whole, eye);
   };
   // a ball drawn in latitude and longitude, turned so the map's left edge sits on +x, towards the planet
   const ballGeo = new THREE.SphereGeometry(1, 128, 64).rotateY(Math.PI);
@@ -211,7 +220,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     const e = mapped.get(id)!;
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; t.wrapS = THREE.RepeatWrapping;
     e.tex?.dispose();
-    e.tex = t; e.mat.colorNode = id === 'enceladus' ? enceladusSkin(texture(t, uv()).rgb) : id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1).mul(lit.mul(0.97).add(id === 'io' ? max(float(0), dot(normalWorld, jupiterDir)).mul(jupiterShine).add(0.0015) : float(0.012))); e.mat.needsUpdate = true;
+    e.tex = t; e.mat.colorNode = id === 'enceladus' ? enceladusSkin(texture(t, uv()).rgb) : id === 'moon' ? asTheEyeSeesIt(texture(t, uv()).rgb) : airless(texture(t, uv()).rgb.mul(MAP_GAIN[id] ?? 1), id === 'io' ? max(float(0), dot(normalWorld, jupiterDir)).mul(jupiterShine).add(0.0015) : float(0.012)); e.mat.needsUpdate = true;
   };
   function wantSmall(id: string) {
     const e = mapped.get(id);
@@ -364,7 +373,6 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     // (seen from Juno the big moons would outshine Jupiter, a small disc beside them, so their glow is turned down there)
     const hush = at === 'craft:juno';
     // how far off our Moon is: plain shading up to about a third of its radius above the ground, the whole-Moon shading from two radii
-    { const at = rel('moon'), t = at ? Math.min(1, Math.max(0, (Math.hypot(at[0], at[1], at[2]) / 1_737_400 - 1.35) / 1.6)) : 1; eye.value = fromOurMoon ? 0 : t * t * (3 - 2 * t); }
     const sun = rel('sun');
     if (sun) { const l = Math.hypot(sun[0], sun[1], sun[2]) || 1; sunDir.value.set(sun[0] / l, sun[1] / l, sun[2] / l); }
     const pxPerRad = viewH / (2 * Math.tan((fov * Math.PI) / 360));
@@ -500,6 +508,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     crisp(on) { crisp.value = on ? 1 : 0; },
     composed(from) {
       fromOurMoon = from === 'moon';
+      eye.value = fromOurMoon ? 0 : 1;
       points.visible = !from;
       plain = !!from;
       for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;

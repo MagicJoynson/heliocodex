@@ -6,8 +6,21 @@ import { uv, uniform, vec3, vec4, float, exp, sin, dot, max, smoothstep } from '
 import { add, sub, scale, norm, cross, len, dot as dot3, type V3 } from './vec';
 
 const SEGMENTS = 72;
-/** metres: how long each tail is drawn. In 1986 they stretched millions of kilometres */
-const GAS_LENGTH = 24e9, DUST_LENGTH = 13e9;
+/**
+ * How long the gas tail is drawn, in millions of kilometres, by the comet's distance from the Sun (au): on the way in and
+ * on the way out, since Halley's tails were far longer after it had passed the Sun than before. Fixed on lengths seen in
+ * 1985 and 1986: over 5 million km on 9 December 1985, at least 22 on 22 February and 50 on 27 February 1986 (ESO, press
+ * releases eso8501 and eso8607). Between and beyond those days the curve is our own estimate.
+ */
+const IN: [number, number][] = [[0.59, 22], [0.9, 12], [1.34, 5.5], [1.75, 2.5], [2.4, 0.5], [3, 0]];
+const OUT: [number, number][] = [[0.59, 22], [0.66, 24], [0.72, 50], [1.0, 50], [1.35, 36], [1.75, 20], [2.3, 7], [3, 0]];
+export function tailLength(au: number, leaving: boolean): number {
+  const t = leaving ? OUT : IN, i = t.findIndex(([r]) => au < r);
+  if (i < 0) return 0;
+  if (i === 0) return t[0][1];
+  const [r0, l0] = t[i - 1], [r1, l1] = t[i];
+  return l0 + ((au - r0) / (r1 - r0)) * (l1 - l0);
+}
 
 /** a strip that follows a curve and always turns its face to the camera (which stands at the origin) */
 /** `solid` ones are hidden by the nucleus where they pass behind it */
@@ -46,16 +59,22 @@ export function createComet() {
   group.visible = false;
   const far = uniform(0), near = uniform(0), thin = uniform(1), mark = uniform(0);
   const soft = (across: any, sharp: number) => exp(across.mul(across).mul(-sharp)).mul(max(float(0), float(1).sub(across.mul(across))));
-  // (the far end thins to nothing, sooner along some streams than others, so that no end is cut square)
+  // (the far end thins to nothing, so that no end is cut square)
   const fade = (along: any) => smoothstep(float(0), float(0.012), along).mul(float(1).sub(along).max(0).pow(2));
-  const ragged = (along: any, across: any) => float(1).sub(smoothstep(sin(across.mul(13)).mul(0.12).add(0.5), float(0.98), along));
-  // the gas: bluish, narrow and straight, drawn out into a few fine streams
+  // the gas: bluish, narrow and straight, drawn out into a few fine streams, each with a faint kink or two, fading to nothing
+  // (how far off its middle a stream lies, at each distance along: they open out from the head; a kink is a short sideways step)
+  const stream = (a: any, c: any, off: number, wave: number, kink: number, ends: number, bright: number) => {
+    const bend = sin(a.mul(wave).add(off * 9)).mul(0.035).add(smoothstep(float(kink), float(kink + 0.03), a).mul(0.09 * Math.sign(off || 1)));
+    const q = c.sub(a.mul(0.45).add(0.12).mul(off).add(bend.mul(a))).div(a.mul(0.05).add(0.075));
+    return exp(q.mul(q).negate()).mul(float(1).sub(smoothstep(float(ends * 0.55), float(ends), a))).mul(bright);
+  };
   const gas = ribbon((a, c) => {
-    const streams = sin(c.mul(19).add(sin(a.mul(23)).mul(1.4))).mul(sin(c.mul(7).sub(a.mul(31)))).mul(0.55).add(0.55).add(sin(c.mul(53).add(a.mul(11))).mul(0.2));
-    return vec3(0.34, 0.55, 1).mul(soft(c, 5).mul(streams.max(0)).add(soft(c, 60).mul(0.3))).mul(fade(a)).mul(ragged(a, c)).mul(0.85).mul(thin);
+    const streams = stream(a, c, 0, 11, 0.55, 1, 1).add(stream(a, c, 0.75, 17, 0.38, 0.8, 0.6)).add(stream(a, c, -0.62, 14, 0.66, 0.9, 0.7)).add(stream(a, c, -1.15, 9, 0.3, 0.55, 0.35));
+    return vec3(0.34, 0.55, 1).mul(streams.add(soft(c, 9).mul(0.14))).mul(fade(a)).mul(0.62).mul(thin);
   }, far);
-  // the dust: pale yellow, broad and curved, with faint bands across it
-  const dust = ribbon((a, c) => vec3(1, 0.86, 0.6).mul(soft(c.add(a.mul(0.25)), 2.6)).mul(sin(a.mul(46).add(c.mul(9))).mul(0.09).add(0.91)).mul(sin(c.mul(29).add(a.mul(5))).mul(0.07).add(0.93)).mul(fade(a)).mul(ragged(a, c)).mul(0.6).mul(thin), far);
+  // the dust: pale yellow, broad and curved, with faint bands across it, brightest by the head and ending softly
+  const dust = ribbon((a, c) => vec3(1, 0.86, 0.6).mul(soft(c.add(a.mul(0.25)), 2.6)).mul(sin(a.mul(46).add(c.mul(9))).mul(0.09).add(0.91)).mul(sin(c.mul(29).add(a.mul(5))).mul(0.07).add(0.93))
+    .mul(fade(a)).mul(float(1).sub(smoothstep(float(0.3), float(1), a))).mul(exp(a.mul(-9)).mul(0.45).add(0.8)).mul(thin), far);
   // close in: jets of gas and dust leaving the sunlit side
   const jets = [0, 1, 2].map(() => ribbon((a, c) => vec3(0.8, 0.82, 0.85).mul(soft(c, 3)).mul(fade(a)).mul(0.26), near, true));
   group.add(gas.mesh, dust.mesh, ...jets.map((j) => j.mesh));
@@ -82,8 +101,11 @@ export function createComet() {
       // the tails come up within a couple of times the Earth's distance from the Sun
       // and go as the view leaves the inner planets: from further off they are a few pixels at most, and at the distance
       // of the stars the strips are finer than the sums that place them, which left a pale shape over the Sun
-      const lit = (1 - THREE.MathUtils.smoothstep(len(sub(rel, sun)) / 149_597_870_700, 1.8, 3)) * (1 - THREE.MathUtils.smoothstep(Math.log10(d), 11.4, 11.9));
-      group.visible = lit > 0.001;
+      const au = len(sub(rel, sun)) / 149_597_870_700;
+      const lit = (1 - THREE.MathUtils.smoothstep(au, 2.2, 3)) * (1 - THREE.MathUtils.smoothstep(Math.log10(d), 11.4, 11.9));
+      // once the tails have gone, a faint point still marks where it is, seen from millions of kilometres off
+      const faint = (1 - lit) * THREE.MathUtils.smoothstep(Math.log10(d), 8.5, 9.5) * (1 - THREE.MathUtils.smoothstep(Math.log10(d), 11.4, 11.9));
+      group.visible = lit > 0.001 || faint > 0.001;
       if (!group.visible) return;
       // from close beside the nucleus the whole-comet shapes would be a wall of light, so they give way to jets and haze
       const out = THREE.MathUtils.smoothstep(Math.log10(d), 7.3, 9);
@@ -93,8 +115,12 @@ export function createComet() {
       if (far.value > 0.001) {
         // the dust lags: sideways from the line away from the Sun, towards where the comet has been
         const bend = norm(sub(back, scale(away, dot3(back, away))));
-        gas.lay((s) => add(rel, scale(away, s * GAS_LENGTH)), (s) => 4e7 + s * 1.2e9);
-        dust.lay((s) => add(rel, add(scale(away, s * DUST_LENGTH), scale(bend, s * s * DUST_LENGTH * 0.55))), (s) => 7e7 + s * 3e9);
+        // the dust tail is drawn a little over half as long as the gas tail, and both narrow as they shorten
+        const long = tailLength(au, dot3(going, sub(rel, sun)) > 0) * 1e9, short = long * 0.54;
+        const broad = 0.25 + 0.75 * Math.min(1.5, long / 24e9);
+        gas.mesh.visible = dust.mesh.visible = long > 2e8;
+        gas.lay((s) => add(rel, scale(away, s * long)), (s) => (7e7 + s * 2.4e9) * broad);
+        dust.lay((s) => add(rel, add(scale(away, s * short), scale(bend, s * s * short * 0.55))), (s) => (7e7 + s * 3e9) * broad);
       }
       const toSun = scale(away, -1), a = norm(cross(toSun, [0, 1, 0])), b = cross(toSun, a);
       jets.forEach((j, k) => {
@@ -104,7 +130,7 @@ export function createComet() {
         if (j.mesh.visible) j.lay((s) => add(rel, add(scale(dir, 3200 + s * 42_000), scale(away, s * s * 18_000))), (s) => 300 + s * 8000);
       });
       for (const s of [coma, heart]) { s.position.set(...rel); s.scale.setScalar(Math.max((s.userData.size as number) / d, (s === coma ? 40 : 9) / pxPerRad)); }
-      mark.value = lit * (1 - out) * THREE.MathUtils.smoothstep(Math.log10(d), 5.6, 6.5);
+      mark.value = lit * (1 - out) * THREE.MathUtils.smoothstep(Math.log10(d), 5.6, 6.5) + 0.6 * faint;
       core.position.set(...rel); core.scale.setScalar((core.userData.size as number) / pxPerRad);
       haze.position.set(...rel); haze.scale.setScalar(9);
     },
