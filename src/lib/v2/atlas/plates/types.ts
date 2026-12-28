@@ -9,15 +9,10 @@ export interface Figure {
   families: string[];
   /** Edge of the drawing, km from the planet's centre. */
   spanKm: number;
-  /** Names set along orbits: body id to a bearing on the page (0 top, 90 right). */
-  names: Record<string, number>;
+  /** The worlds whose names go on the drawing. A name with no clear space beside its world is left off. */
+  names: string[];
   /** Looking down on the planet's own pole (the default) or on the plane of the planets. */
   view?: ViewFrom;
-  /**
-   * Names for orbits too small to set a name along: body id to a bearing on the orbit where a
-   * short line starts, and the place on the page where the name is written.
-   */
-  leaders?: Record<string, { at: number; to: [number, number] }>;
   /** The middle of the drawing, km to the right of and below the parent. The parent, unless said. */
   centreKm?: [number, number];
   /** Give the scale bar in astronomical units instead of kilometres. */
@@ -28,8 +23,8 @@ export interface Figure {
   lists?: string[];
   /** Show each family in this list as a line that opens, for the crowds of small outer moons. */
   fold?: boolean;
-  /** The names that fit on a phone, set along paths, and those written beside them. Without these a phone gets `names`. */
-  phone?: { names?: Record<string, number>; leaders?: Record<string, { at: number; to: [number, number] }> };
+  /** The names to try on a phone, where the letters are larger. Without these a phone gets `names`. */
+  phone?: string[];
   /** Another figure whose whole extent is marked on this one as a small square. */
   marks?: string;
 }

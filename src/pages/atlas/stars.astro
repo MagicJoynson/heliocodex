@@ -63,7 +63,7 @@ const rows: Row[] = listed.map(({ s, slug, id, name, page }) => ({
   links: page ? [{ href: `/stars/${slug}`, text: `${name}’s page` }] : [],
 }));
 const spots: Point[] = listed.map(({ s, id, name }) => { const [x, y] = onPage(s.p, NEAR_HALF); return { id, x, y, r: starDot(s.absMag), text: name }; });
-const nearNames: Point[] = [{ x: 0, y: 0, r: 7, text: 'The Sun' }, ...systems.filter((s) => s.text).map((s) => ({ ...s, id: spots.find((p) => Math.hypot(p.x - s.x, p.y - s.y) < 8)?.id }))];
+const nearNames: Point[] = [{ x: 0, y: 0, r: 7, text: 'The Sun', marked: true }, ...systems.filter((s) => s.text).map((s) => ({ ...s, id: spots.find((p) => Math.hypot(p.x - s.x, p.y - s.y) < 8)?.id }))];
 const half = [...skyStars].map((p) => Math.hypot(p[0], p[1], p[2])).sort((a, b) => a - b)[Math.floor(skyStars.length / 2)];
 const data = { parent: 'sun', figures: [], orbits: {} };
 ---
@@ -75,7 +75,7 @@ const data = { parent: 'sun', figures: [], orbits: {} };
       <p class="lead">First the Sun’s nearest neighbours, then the stars bright enough to see without a telescope. Each one is at its measured distance. Nothing on this page is a model.</p>
       <h2>Within {limits.nearLy} light years</h2>
     </div>
-    <Deep id="near" rings={nearRings} up="To the middle of the Milky Way" points={nearNames} listed={spots} foot={`${NEAR_HALF * 2} light years across, seen from above the disc of the Milky Way. HYG star database v4.4.`}
+    <Deep id="near" rings={nearRings} up="To the middle of the Milky Way" points={nearNames} others={systems} listed={spots} foot={`${NEAR_HALF * 2} light years across, seen from above the disc of the Milky Way. HYG star database v4.4.`}
       summary={`A chart of the ${nearStars.length} catalogued stars within ${limits.nearLy} light years of the Sun, seen from above the Milky Way’s disc, with the Sun in the middle. The nearest, Alpha Centauri, is ${nearStars[0].ly.toFixed(2)} light years away. The named ones are in the list on this page.`}>
       <g class="stars">{systems.map((s) => <circle class:list={['star', s.r < 3 && 'dim']} cx={s.x.toFixed(1)} cy={s.y.toFixed(1)} r={s.r.toFixed(1)} />)}</g>
       <g class="here"><circle r="7" /><circle class="pip" r="2.2" /></g>

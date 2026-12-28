@@ -14,13 +14,13 @@ import { plates } from '../../lib/v2/atlas/plates';
 import { groups, shown, solarSystem as spec } from '../../lib/v2/atlas/plates/solar-system';
 import { fmtKm } from '../../lib/v2/atlas/chart';
 import { julianDate } from '../../lib/v2/atlas/kepler';
-import { GROW, LETTER, sheetOf, type World } from '../../lib/v2/atlas/sheet';
+import { sheetOf, type World } from '../../lib/v2/atlas/sheet';
 import { AU_KM, fmtAu, fmtYears, isPlanet, planetOrbit } from '../../lib/v2/atlas/sun';
 import '../../styles/atlas.css';
 
 const built = new Date();
 const jd = julianDate(built);
-const when = `Paths as they lie in ${built.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+const when = `${spec.dots} placed for ${built.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
 
 const worlds = new Map<string, World>(allBodies.filter((b) => b.parent === 'sun' && (b.kind === 'planet' || b.kind === 'dwarf')).map((b) => {
   const orbit = isPlanet(b.id) ? planetOrbit(b.id, jd) : (b.orbit as KeplerOrbit);
@@ -61,7 +61,7 @@ const summaries: Record<string, string> = {
   outer: 'The outer Solar System seen from above: the paths of Jupiter, Saturn, Uranus, Neptune and seven worlds beyond, drawn to scale. Every one is in the lists on this page.',
   sedna: 'The long, narrow path of Sedna round the Sun, drawn to scale, with Neptune’s path as a small ring near one end.',
 };
-const data = { parent: 'sun', dots: spec.dots, letter: LETTER, grow: GROW, figures: sheets.map((s) => s.data), orbits: Object.fromEntries([...worlds.values()].map((w) => [w.id, w.orbit])) };
+const data = { parent: 'sun', dots: spec.dots, figures: sheets.map((s) => s.data), orbits: Object.fromEntries([...worlds.values()].map((w) => [w.id, w.orbit])) };
 const across = (km: number) => `${((2 * km) / AU_KM).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} au across, which is ${fmtKm(2 * km)}`;
 const pictured = [...worlds.values()].filter((w) => smallPicture(w.id)).sort((a, b) => a.orbit.aKm - b.orbit.aKm);
 ---
@@ -81,7 +81,7 @@ const pictured = [...worlds.values()].filter((w) => smallPicture(w.id)).sort((a,
   ))}
 
   <ChartNotes widestKm={Math.max(...spec.figures.map((f) => f.spanKm)) * 2} many sources={spec.sources} pictured={pictured} kind="world" one="mars">
-    <noscript><p><strong>The worlds are missing from their paths</strong> because scripts are off. The paths and the lists are complete without them.</p></noscript>
+    <noscript><p><strong>The worlds are not where they are now,</strong> because scripts are off. They stand where they were on the day named under each drawing.</p></noscript>
     <p>You are looking straight down on the plane of the planets, from its north side. Everything goes round anticlockwise. Distances are to scale. The Sun and the worlds are not, because at these scales every one of them would be too small to see.</p>
     <p>A flat drawing cannot show tilt. The planets keep within a few degrees of one flat sheet, but several of the dwarf planets do not: Eris is tilted by 44°, so its path rises far above the sheet and dips far below it. Pluto’s path crosses inside Neptune’s here, yet the two never come close.</p>
     <Fragment slot="marks">

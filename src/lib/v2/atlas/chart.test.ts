@@ -1,7 +1,7 @@
 // Run with: npm run test:atlas
 import { allBodies } from '../../../data/bodies/index';
 import type { KeplerOrbit } from './types';
-import { dotAt, fitsOn, pointAt, fmtDays, fmtKm, labelArc, fmtWidth, orbitArcs, orbitD, orbitPoints, reachKm, scaleBar, sortIntoFamilies, tiltDeg, topView, viewAbove } from './chart';
+import { dotAt, fitsOn, pointAt, fmtDays, fmtKm, fmtWidth, orbitArcs, orbitD, orbitPoints, reachKm, scaleBar, sortIntoFamilies, tiltDeg, topView, viewAbove } from './chart';
 import { plates } from './plates';
 import { groups, shown, solarSystem } from './plates/solar-system';
 import { AU_KM, fmtAu, fmtYears, isPlanet, planetOrbit } from './sun';
@@ -9,15 +9,16 @@ import { keplerPosition } from './kepler';
 import { landmarks } from './landmarks';
 import { bodyMarks, landmarkMarks, layout, readLength, RULES, spread, TOP } from './ruler';
 import { positionAU } from '../../orbit';
-import { GROW, LETTER, sheetOf, type World } from './sheet';
-import { crowds, leader, letters, settle, twinsOf } from './settle';
+import { sheetOf, type World } from './sheet';
+import { crossed, GROW, linesOn, placesOn, reach, SAME, settle, SIZE, widthOf, writeNames, type Box } from './settle';
+import previews from '../../../data/atlas-preview-names.json';
 import { moonCount } from '../../../data/moon-counts';
 import moonFile from '../../../data/bodies/moons.json';
 import { readdirSync, readFileSync } from 'node:fs';
 import { NEXT, nextFor } from '../margin/next';
 import { chainFor, LADDER, pick, PLACE_NAMES, type MarginData } from '../margin/pick';
 import { places } from './places';
-import { LY_PER_PC, R, R0_PC, armAngle, clusters, dotPath, groupGalaxies, limits, milkyWay, modelOnPage, nearStars, onPage, placeLabels, skyStars, webGalaxies } from './deep';
+import { LY_PER_PC, R, R0_PC, armAngle, clusters, dotPath, groupGalaxies, limits, milkyWay, modelOnPage, nearStars, onPage, skyStars, webGalaxies } from './deep';
 import { inStep, lists as smallLists, offChart, shown as smallShown, smallBodiesPlate } from './plates/small-bodies';
 import { smallBodies, smallSpread } from '../../../data/bodies/index';
 
@@ -129,7 +130,7 @@ test('every moon of Jupiter is in exactly one family and on at least one figure'
   const drawn = new Set(spec.figures.flatMap((f) => f.families));
   for (const f of spec.families) assert.ok(drawn.has(f.id), `family ${f.id} is on no figure`);
   assert.deepEqual(Object.fromEntries([...fams].map(([k, v]) => [k, v.length])), { 'ring-moons': 4, galilean: 4, themisto: 1, himalia: 11, carpo: 2, valetudo: 1, ananke: 29, carme: 41, pasiphae: 22 });
-  for (const f of spec.figures) for (const id of Object.keys(f.names)) {
+  for (const f of spec.figures) for (const id of f.names) {
     assert.ok(f.families.some((fam) => fams.get(fam)!.some((b) => b.id === id)), `${id} is named on figure ${f.id} but not drawn there`);
   }
 });
@@ -150,7 +151,7 @@ test('every plate: each moon in one family, every family drawn, every orbit insi
       const here = f.families.flatMap((fam) => fams.get(fam)!).filter((b) => fitsOn(p, b.orbit, JD_2026));
       for (const b of here) shown.add(b.id);
       for (const b of here) for (const [x, y] of orbitPoints(p, b.orbit, JD_2026, 90)) assert.ok(Math.abs(x) <= p.half && Math.abs(y) <= p.half, `${b.id} leaves ${id} drawing ${f.id}`);
-      for (const name of Object.keys(f.names)) assert.ok(here.some((b) => b.id === name), `${name} is named on ${id} drawing ${f.id} but not drawn there`);
+      for (const name of f.names) assert.ok(here.some((b) => b.id === name), `${name} is named on ${id} drawing ${f.id} but not drawn there`);
       if (f.marks) assert.ok(spec.figures.some((g) => g.id === f.marks), `${id} drawing ${f.id} marks a drawing that does not exist`);
     }
     for (const m of moons) assert.ok(shown.has(m.id), `${m.id} is on no drawing of ${id}`);
@@ -174,45 +175,45 @@ test('a path drawn as an ellipse is the same path as the points of the orbit', (
   }
 });
 
-test('names on the charts with lists beside them stay clear of the worlds on every day of a year, and nearest their own where two share a path', () => {
-  const bad: string[] = [];
-  const charts = [{ spec: solarSystem, of: (f: string) => shown[f].map((id) => { const b = allBodies.find((x) => x.id === id)!; return { id, name: b.name, seen: b.seen, tilt: 0, placed: true, orbit: isPlanet(id) ? planetOrbit(id, JD_2026) : (b.orbit as KeplerOrbit), meanRadiusKm: b.meanRadiusKm }; }) }, ...Object.values(plates).filter((s) => s.figures.every((f) => f.say)).map((spec) => ({ spec, of: (f: string) => { const fig = spec.figures.find((x) => x.id === f)!, p = topView(spec.parent, fig.spanKm, 440, fig.view); const fams = sortIntoFamilies(allBodies.filter((b) => b.parent === spec.parent && b.orbit.type === 'kepler').map((b) => ({ id: b.id, name: b.name, seen: b.seen, tilt: 0, meanRadiusKm: b.meanRadiusKm, orbit: b.orbit as KeplerOrbit })), spec.families, spec.parent, JD_2026); return fig.families.flatMap((x) => fams.get(x)!).filter((b) => fitsOn(p, b.orbit, JD_2026)); } }))];
-  let looked = 0, left = 0, named = 0, near = 0, lined = 0;
-  const pairs = new Set<string>();
+test('every name on every chart stands right beside its own world, nearest to it, off every other world and name, on every day of a year', () => {
+  const around = (id: string) => { const b = allBodies.find((x) => x.id === id)!; return { id, name: b.name, seen: b.seen, tilt: 0, placed: true, orbit: isPlanet(id) ? planetOrbit(id, JD_2026) : (b.orbit as KeplerOrbit), meanRadiusKm: b.meanRadiusKm }; };
+  const charts = [{ spec: solarSystem, of: (f: string) => shown[f].map(around) }, { spec: smallBodiesPlate, of: (f: string) => smallShown[f].map(around) }, ...Object.values(plates).map((spec) => ({ spec, of: (f: string) => { const fig = spec.figures.find((x) => x.id === f)!, p = topView(spec.parent, fig.spanKm, 440, fig.view); const fams = sortIntoFamilies(allBodies.filter((b) => b.parent === spec.parent && b.orbit.type === 'kepler').map((b) => ({ id: b.id, name: b.name, seen: b.seen, tilt: 0, meanRadiusKm: b.meanRadiusKm, orbit: b.orbit as KeplerOrbit })), spec.families, spec.parent, JD_2026); return fig.families.flatMap((x) => fams.get(x)!).filter((b) => fitsOn(p, b.orbit, JD_2026)); } }))];
+  let looked = 0, written = 0, wanted = 0, clean = 0;
+  const bad: string[] = [], always = new Set(solarSystem.figures.find((f) => f.id === 'outer')!.names);
   for (const { spec, of } of charts) for (const f of spec.figures) {
-    const worlds = of(f.id) as World[], listed = new Set(worlds.map((w) => w.id)), crowd = worlds.length > 40;
-    if (crowd) continue; // names there lie over a tangle of paths, on purpose
-    const s = sheetOf(spec, f, worlds, listed, JD_2026), orbits = Object.fromEntries(worlds.map((w) => [w.id, w.orbit])), twins = twinsOf(s.plate, orbits, JD_2026);
-    for (let day = 0; day < 365; day += 3.137) for (const kind of ['wide', 'small'] as const) {
-      const jd = JD_2026 + day, discs = s.dots.map(({ w, r }) => { const [x, y] = dotAt(s.plate, w.orbit, jd); return { x, y, r, id: w.id }; });
-      looked++;
-      const { at, turn, clear, off, under } = settle(s.plate, orbits, jd, s.data.names[kind], discs, LETTER[kind], GROW[kind]);
-      left += off.size;
-      if (off.size > 1) bad.push(`${[...off]} left off ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
-      if (!clear) bad.push(`${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
-      // two paths that look like one: a name on it must lie nearer its own world than the other's
-      for (const n of s.data.names[kind]) {
-        const others = discs.filter((d) => twins[n.id].includes(d.id)), own = discs.find((d) => d.id === n.id);
-        // a name on a line: no world stands on its letters
-        if (n.to) { lined++; const l = letters(leader(s.plate, orbits[n.id], jd, n, turn[n.id]), n.name, LETTER[kind]); for (const d of discs) if (l.some(([x, y]) => Math.hypot(d.x - x, d.y - y) < d.r * GROW[kind])) bad.push(`${d.id} stands on the name ${n.name} on ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`); }
-        if (!own || off.has(n.id) || n.to) continue;
-        const run = labelArc(s.plate, orbits[n.id], jd, at[n.id], n.name.length * LETTER[kind]).slice(1).split('L').map((q) => q.split(' ').map(Number)), from = (d: { x: number; y: number }) => Math.min(...run.map(([x, y]) => Math.hypot(d.x - x, d.y - y)));
-        named++;
-        if (discs.some((d) => d !== own && from(d) < Math.min(from(own), LETTER[kind] * 4 + d.r))) near++;
-        if (!others.length) { if (!under.has(n.id) && crowds(run as [number, number][], LETTER[kind])) bad.push(`the letters of ${n.name} crowd on ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`); continue; }
-        pairs.add([n.id, ...twins[n.id]].sort().join(' '));
-        const pts = n.to ? [pointAt(s.plate, orbits[n.id], jd, n.at)] : labelArc(s.plate, orbits[n.id], jd, at[n.id], n.name.length * LETTER[kind]).slice(1).split('L').map((q) => q.split(' ').map(Number));
-        const far = (d: { x: number; y: number }) => Math.min(...pts.map(([x, y]) => Math.hypot(d.x - x, d.y - y)));
-        for (const d of others) if (Math.hypot(d.x - own.x, d.y - own.y) > 6 && far(d) <= far(own)) bad.push(`${n.name} lies nearer ${d.id} on ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
+    const worlds = of(f.id) as World[], s = sheetOf(spec, f, worlds, new Set(worlds.map((w) => w.id)), JD_2026), orbits = Object.fromEntries(worlds.map((w) => [w.id, w.orbit]));
+    for (let day = 0; day < 365; day += 7.137) {
+      const jd = JD_2026 + day, lines = linesOn(s.plate, s.data, worlds.map((w) => w.orbit), jd), at = placesOn(s.plate, s.data, orbits, s.dots.map(({ w }) => w.id), jd);
+      for (const [kind, size] of [['wide', SIZE.wide], ['small', SIZE.small], ['small', 38]] as const) {
+        const names = writeNames(s.plate, s.data, kind, size, at, lines), where = `${spec.parent} ${f.id} ${kind} ${size} day ${Math.round(day)}`;
+        looked++; wanted += s.data.names[kind].length; written += Object.keys(names).length;
+        if (spec === solarSystem && f.id === 'outer' && size < 38) for (const n of s.data.names[kind]) if (always.has(n.id) && !names[n.id]) bad.push(`${n.id} has no name on ${where}`);
+        for (const [id, n] of Object.entries(names)) {
+          const away = (w: string) => reach(n.box, ...at[w]) - (s.data.r[w] ?? s.data.dot) * (s.data.crowd ? 1 : GROW[kind]), own = away(id);
+          if (own > 21) bad.push(`${id} is ${own.toFixed(0)} from its name on ${where}`);
+          for (const w of Object.keys(at)) if (w !== id && Math.hypot(at[w][0] - at[id][0], at[w][1] - at[id][1]) >= SAME && away(w) <= own) bad.push(`the name ${id} is nearer ${w} on ${where}`);
+          for (const [other, m] of Object.entries(names)) if (other > id && n.box[0] < m.box[2] && n.box[2] > m.box[0] && n.box[1] < m.box[3] && n.box[3] > m.box[1]) bad.push(`${id} and ${other} overlap on ${where}`);
+          if (!crossed(n.box, lines)) clean++;
+        }
       }
     }
   }
-  assert.ok(lined > 400, `only ${lined} names on lines looked at`);
-  assert.ok(looked > 400, `only ${looked} looked at`);
-  assert.ok(near < named * 0.03, `${near} of ${named} names stand beside another world and far from their own`);
-  assert.ok(left < 20, `${left} names left off for want of room`);
-  assert.ok(pairs.has('adrastea metis'), 'the two moons that share a path are not looked at');
-  assert.equal(bad.length, 0, `${bad.length} of ${looked}: ${bad.slice(0, 12).join('; ')}`);
+  assert.ok(looked > 4000, `only ${looked} looked at`);
+  assert.ok(written > wanted * 0.9, `${wanted - written} of ${wanted} names left off`);
+  assert.ok(clean > written * 0.5, `only ${clean} of ${written} names on clear ground`);
+  assert.equal(bad.length, 0, `${bad.length}: ${bad.slice(0, 12).join('; ')}`);
+});
+
+test('the small charts on the Atlas front: every name stands beside the world it belongs to', () => {
+  for (const [id, sets] of Object.entries(previews)) for (const { size, names, discs } of sets) {
+    assert.ok(names.length >= 2, `${id} has only ${names.length} names`);
+    for (const [name, x, y] of names as [string, number, number][]) {
+      const w = widthOf(name, size) / 2, box: Box = [x - w, y - size * 0.67, x + w, y], away = (d: number[]) => reach(box, d[0], d[1]) - d[2];
+      const own = (discs as Record<string, number[]>)[name];
+      assert.ok(own && away(own) < 26, `${name} on ${id} is ${own ? away(own).toFixed(0) : 'nowhere near'} from its world`);
+      for (const [other, d] of Object.entries(discs as Record<string, number[]>)) assert.ok(other === name || away(d) > away(own), `${name} on ${id} is nearer ${other}`);
+    }
+  }
 });
 
 test('moons are counted from one place, and the count includes the ones with no path to draw', () => {
@@ -237,17 +238,6 @@ test('tilt: Uranus, on its side, still has flat close moons; its far moons are m
   assert.ok(tiltDeg(moon('sycorax'), 'uranus', JD_2026) > 90, 'Sycorax goes backwards');
   assert.ok(tiltDeg(moon('triton'), 'neptune', JD_2026) > 150, 'Triton goes backwards');
   assert.ok(Math.abs(tiltDeg(moon('moon'), 'earth', JD_2026) - 5.1) < 0.3, 'the Moon is tilted about 5 degrees to the plane of the planets');
-});
-
-test('names run left to right wherever they sit on the orbit', () => {
-  const o = moon('callisto'), p = topView('jupiter', 2_050_000);
-  for (const at of [0, 45, 90, 135, 180, 225, 270, 315]) {
-    const nums = labelArc(p, o, JD_2026, at, 120).slice(1).split('L').map((s) => s.split(' ').map(Number));
-    if (at !== 90 && at !== 270) assert.ok(nums[0][0] < nums[nums.length - 1][0], `at ${at}`);
-    const mid = nums[Math.floor(nums.length / 2)];
-    const bearing = ((Math.atan2(mid[0], -mid[1]) * 180) / Math.PI + 360) % 360;
-    assert.ok(Math.min(Math.abs(bearing - at), 360 - Math.abs(bearing - at)) < 3, `asked ${at}, got ${bearing.toFixed(1)}`);
-  }
 });
 
 test('scale bars and figures read plainly', () => {
@@ -293,8 +283,8 @@ test('Solar System plates: every world is in one list and on a drawing, and noth
   for (const f of solarSystem.figures) {
     const p = topView('sun', f.spanKm, 440, f.view, f.centreKm);
     for (const id of shown[f.id]) assert.ok(fitsOn(p, orbitOf(id), JD_2026), `${id} leaves drawing ${f.id}`);
-    for (const id of [...Object.keys(f.names), ...Object.keys(f.leaders ?? {})]) assert.ok(shown[f.id].includes(id), `${id} is named on drawing ${f.id} but not drawn there`);
-    for (const id of shown[f.id]) if (id !== 'neptune' || f.id !== 'sedna') assert.ok(f.names[id] !== undefined || f.leaders?.[id], `${id} has no name on drawing ${f.id}`);
+    for (const id of f.names) assert.ok(shown[f.id].includes(id), `${id} is named on drawing ${f.id} but not drawn there`);
+    for (const id of shown[f.id]) if (id !== 'neptune' || f.id !== 'sedna') assert.ok(f.names.includes(id), `${id} has no name on drawing ${f.id}`);
     if (f.marks) assert.ok(solarSystem.figures.some((g) => g.id === f.marks));
   }
 });
@@ -450,8 +440,8 @@ test('small bodies: every one is in a list, on a drawing or excused, inside its 
   for (const f of smallBodiesPlate.figures) {
     const p = topView('sun', f.spanKm, 440, f.view, f.centreKm);
     for (const id of smallShown[f.id]) assert.ok(fitsOn(p, orbitOf(id), JD_2026), `${id} leaves drawing ${f.id}`);
-    for (const id of smallShown[f.id]) assert.ok(f.names[id] !== undefined || f.leaders?.[id], `${id} has no name on drawing ${f.id}`);
-    for (const id of [...Object.keys(f.names), ...Object.keys(f.leaders ?? {})]) assert.ok(smallShown[f.id].includes(id), `${id} is named on ${f.id} but not drawn`);
+    for (const id of smallShown[f.id]) assert.ok(f.names.includes(id), `${id} has no name on drawing ${f.id}`);
+    for (const id of f.names) assert.ok(smallShown[f.id].includes(id), `${id} is named on ${f.id} but not drawn`);
   }
 });
 
@@ -565,11 +555,10 @@ test('the galaxies: Andromeda, the Magellanic Clouds and Virgo are where they sh
 
 test('the charts beyond: dots outside the frame are not drawn, and no two names overlap', () => {
   assert.equal(dotPath([[0, 0], [R + 5, 0]]), 'M0.0 0.0h0');
-  const pts = [{ x: 0, y: 0, r: 4, text: 'Alpha' }, { x: 6, y: 0, r: 4, text: 'Beta' }, { x: 3, y: 5, r: 4, text: 'Gamma' }];
-  const { placed, dropped } = placeLabels(pts, 18);
-  assert.equal(placed.length + dropped.length, pts.length);
-  const box = (l: (typeof placed)[number]) => { const w = l.text.length * 9 + 6, x0 = l.anchor === 'start' ? l.tx : l.anchor === 'end' ? l.tx - w : l.tx - w / 2; return [x0, l.ty - 14.4, x0 + w, l.ty + 4.5]; };
-  for (const a of placed) for (const b of placed) if (a !== b) { const p = box(a), q = box(b); assert.ok(!(p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]), `${a.text} and ${b.text} overlap`); }
+  const pts = [{ x: 0, y: 0, r: 4, text: 'Alpha' }, { x: 30, y: 0, r: 4, text: 'Beta' }, { x: 12, y: 25, r: 4, text: 'Gamma' }];
+  const at = settle(pts.map((p) => ({ id: p.text, name: p.text })), pts.map((p) => ({ ...p, id: p.text })), { size: 18, edge: 455, lines: [] }), boxes = Object.values(at).map((p) => p.box);
+  assert.ok(boxes.length > 0, 'no name found room');
+  for (const p of boxes) for (const q of boxes) if (p !== q) assert.ok(!(p[0] < q[2] && p[2] > q[0] && p[1] < q[3] && p[3] > q[1]), 'two names overlap');
 });
 
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');

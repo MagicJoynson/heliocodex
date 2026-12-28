@@ -1,13 +1,13 @@
-// What an Atlas drawing does once its page is open: puts each world where it is now, keeps the names clear of them, and
-// ties each line in the lists to its path. Without this the page still has every path, every name and the whole list.
+// What an Atlas drawing does once its page is open: puts each world where it is now, writes its name beside it, and
+// ties each line in the lists to its path. Without this the page still has every path, the whole list, and each world where it was when the site was built.
 import type { KeplerOrbit } from './types';
 import { dotAt, pointAt, topView, type Plate } from './chart';
 import { julianDate, keplerPosition } from './kepler';
-import { leader, nameOff, namePath, settle, type Disc } from './settle';
+import { linesOn, placesOn, SIZE, writeNames, type Kind } from './settle';
 import type { SheetData } from './sheet';
 import { centuriesSinceJ2000, elements, positionAU } from '../../orbit';
 
-interface Data { parent: string; dots: string; letter: Record<'wide' | 'small', number>; grow: Record<'wide' | 'small', number>; parentOrbit?: KeplerOrbit; figures: SheetData[]; orbits: Record<string, KeplerOrbit> }
+interface Data { parent: string; dots: string; parentOrbit?: KeplerOrbit; figures: SheetData[]; orbits: Record<string, KeplerOrbit> }
 
 const holder = document.getElementById('plate-data');
 if (holder) {
@@ -16,8 +16,11 @@ if (holder) {
   const day = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
   const time = new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'UTC' });
   const narrow = matchMedia('(max-width: 63.99em)');
+  const phone = matchMedia('(max-width: 40em)'), smallest = matchMedia('(max-width: 23em)');
   /** the drawings of stars and galaxies, which stay as they were drawn */
   const deep = document.querySelectorAll<SVGSVGElement>('svg.sheet.deep');
+  /** the paths hardly turn in the time a page is open */
+  const lines: Record<string, ReturnType<typeof linesOn>> = {};
   let jd = 0;
 
   const place = () => {
@@ -26,28 +29,17 @@ if (holder) {
     // the parent from the Sun, so the Sun lies the other way. Dwarf planets carry their own orbit.
     const s = elements[data.parent] ? positionAU(data.parent, centuriesSinceJ2000(now)) : data.parentOrbit ? keplerPosition(data.parentOrbit, 'sun', jd) : null;
     for (const { f, svg, p } of sheets) {
-      const discs: Disc[] = [];
-      for (const g of svg.querySelectorAll<SVGGElement>('[data-dot]')) {
-        const id = g.dataset.dot!, [x, y] = dotAt(p, data.orbits[id], jd);
-        g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
-        discs.push({ x, y, r: f.r[id] ?? f.dot, id });
-      }
-      for (const kind of ['wide', 'small'] as const) {
-        const spots = f.names[kind], { at, turn, under, off } = settle(p, data.orbits, jd, spots, discs, data.letter[kind], f.crowd ? 1 : data.grow[kind]);
-        for (const spot of spots) {
-          const path = document.getElementById(`n-${kind}-${f.id}-${spot.id}`)!;
-          if (spot.to) {
-            const l = leader(p, data.orbits[spot.id], jd, spot, turn[spot.id]), t = path.nextElementSibling!;
-            path.setAttribute('d', `M${l.x.toFixed(1)} ${l.y.toFixed(1)}L${l.tx.toFixed(1)} ${l.ty.toFixed(1)}`);
-            t.setAttribute('x', (l.tx + (l.right ? 6 : -6)).toFixed(1)); t.setAttribute('y', (l.ty + 8).toFixed(1)); t.setAttribute('text-anchor', l.right ? 'start' : 'end');
-            continue;
-          }
-          if (at[spot.id] !== spot.at) path.setAttribute('d', namePath(p, data.orbits[spot.id], jd, spot, at[spot.id], kind === 'small'));
-          const name = path.nextElementSibling!;
-          name.setAttribute('dy', String(nameOff(under.has(spot.id), kind === 'small')));
-          name.setAttribute('display', off.has(spot.id) ? 'none' : 'inline');
-          spot.at = at[spot.id]; // a name stays where it is until a world comes by
-        }
+      const dots = [...svg.querySelectorAll<SVGGElement>('[data-dot]')], at = placesOn(p, f, data.orbits, dots.map((g) => g.dataset.dot!), jd);
+      for (const g of dots) g.setAttribute('transform', `translate(${at[g.dataset.dot!].map((v) => v.toFixed(1)).join(' ')})`);
+      const kind: Kind = phone.matches ? 'small' : 'wide', texts = [...svg.querySelectorAll<SVGTextElement>(`.names.${kind} .name`)];
+      // the narrowest phones have larger letters still
+      const size = (texts[0] && parseFloat(getComputedStyle(texts[0]).fontSize)) || SIZE[kind];
+      lines[f.id] ??= linesOn(p, f, f.ids.map((id) => data.orbits[id]), jd);
+      const names = writeNames(p, f, kind, size, at, lines[f.id]);
+      for (const [k, spot] of f.names[kind].entries()) {
+        const n = names[spot.id], t = texts[k];
+        if (n) { t.setAttribute('x', n.x.toFixed(1)); t.setAttribute('y', n.y.toFixed(1)); t.removeAttribute('display'); } else t.setAttribute('display', 'none');
+        spot.at = n?.at; // a name keeps its side while that is as good as any
       }
       const arrow = svg.querySelector<SVGGElement>('[data-sunward]');
       if (arrow && s && !f.adrift) {
@@ -62,6 +54,7 @@ if (holder) {
   };
   place();
   setInterval(place, 60_000);
+  for (const q of [phone, smallest]) q.addEventListener('change', place);
   document.documentElement.classList.add('plates-live');
 
   /* Lighting. What the pointer or the keyboard is on comes first, then the line last opened. */

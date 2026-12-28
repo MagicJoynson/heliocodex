@@ -30,26 +30,25 @@ const figures: Figure[] = [
     id: 'near', title: 'Asteroids near the Earth',
     say: 'Six asteroids whose paths come close to the Earth’s, close enough for spacecraft to reach them and bring pieces home. Some cross the Earth’s path on the page, but their tilts take them above or below it almost every time.',
     families: [], spanKm: 2.45 * AU_KM, view: 'ecliptic', unit: 'au',
-    names: { earth: 200, mars: 20, apophis: 150, bennu: 250, ryugu: 300, itokawa: 60, eros: 110, didymos: 265 },
+    names: ['earth', 'mars', 'apophis', 'bennu', 'ryugu', 'itokawa', 'eros', 'didymos'],
   },
   {
     id: 'belt', title: 'The asteroid belt',
     say: 'Nine asteroids of the main belt, and Hektor, which shares Jupiter’s path. The faint band is where most of the belt lies. It is mostly empty space: spacecraft cross it without steering round anything. Ceres, the largest body in it, is a dwarf planet and is on the <a href="/atlas/solar-system#ceres">Solar System chart</a>.',
     families: [], spanKm: 5.75 * AU_KM, view: 'ecliptic', unit: 'au', marks: 'near',
-    names: { mars: 200, jupiter: 20, gaspra: 100, vesta: 310, lutetia: 240, mathilde: 255, juno: 215, pallas: 60, ida: 135, psyche: 292, hygiea: 85, hektor: 160 },
+    names: ['mars', 'jupiter', 'gaspra', 'vesta', 'lutetia', 'mathilde', 'juno', 'pallas', 'ida', 'psyche', 'hygiea', 'hektor'],
   },
   {
     id: 'comets', title: 'Comets that stay close',
     say: 'Six comets that go round in three to seven years. All but Encke swing out to about Jupiter’s distance, because it is Jupiter’s pull that holds them on such short paths.',
     families: [], spanKm: 6.3 * AU_KM, view: 'ecliptic', unit: 'au',
-    names: { earth: 200, jupiter: 20, encke: 95, 'tempel-1': 170, 'wild-2': 110, 'churyumov-gerasimenko': 235, 'hartley-2': 275, borrelly: 160 },
+    names: ['earth', 'jupiter', 'encke', 'tempel-1', 'wild-2', 'churyumov-gerasimenko', 'hartley-2', 'borrelly'],
   },
   {
     id: 'far', title: 'Among the giant planets and beyond',
     say: 'Chiron goes round among the giant planets, and Arrokoth in the Kuiper belt. Halley’s Comet goes round backwards, on a path steeply tilted against the planets’. The small square is the whole of the drawing before this one.',
     families: [], spanKm: 50 * AU_KM, view: 'ecliptic', unit: 'au', marks: 'comets',
-    names: { saturn: 150, neptune: 60, chiron: 100, halley: 350, arrokoth: 200 },
-    leaders: { jupiter: { at: 135, to: [-70, 100] } },
+    names: ['jupiter', 'saturn', 'neptune', 'chiron', 'halley', 'arrokoth'],
   },
 ];
 

@@ -37,15 +37,15 @@ function field(halfKpc: number, nameIf: (g: (typeof groupGalaxies)[number]) => b
   const home = onPage(centre, halfKpc);
   const homeR = Math.max(12, (16 / halfKpc) * R);
   // the largest are named first, and a small galaxy tight against a named one is left to the list
-  const chosen: Point[] = [{ x: home[0], y: home[1], r: homeR, text: 'The Milky Way' }];
+  const chosen: Point[] = [{ x: home[0], y: home[1], r: homeR, text: 'The Milky Way', marked: true }];
   for (const d of [...inside].sort((a, b) => b.r - a.r || (a.g.absMag ?? 0) - (b.g.absMag ?? 0))) {
     if (!nameIf(d.g) || d.g.name === 'Canis Major') continue;
     if (chosen.some((c) => Math.hypot(c.x - d.x, c.y - d.y) < c.r + 22)) continue;
     chosen.push({ id: slugOf(nice(d.g.name)), x: d.x, y: d.y, r: d.r, text: nice(d.g.name) });
   }
   // a name must also keep clear of the dots of galaxies that are not named, not only of the named ones
-  const bare = inside.filter((d) => !chosen.some((c) => Math.hypot(c.x - d.x, c.y - d.y) < 0.5)).map((d): [number, number, number, number] => [d.x - d.r - 2, d.y - d.r - 2, d.x + d.r + 2, d.y + d.r + 2]);
-  return { ringList, inside, names: chosen, bare, home };
+  const others = inside.map((d): Point => ({ x: d.x, y: d.y, r: d.r, text: '' }));
+  return { ringList, inside, names: chosen, others, home };
 }
 const sats = field(300, (g) => (g.absMag ?? 0) <= -8.5, [250e3, 500e3, 750e3]);
 const group = field(1500, (g) => g.name === 'Andromeda' || (g.absMag ?? 0) <= -13, [1e6, 2e6, 3e6, 4e6]);
@@ -113,7 +113,7 @@ const data = { parent: 'sun', figures: [], orbits: {} };
 
   <section class="at" id="figure-satellites">
     <div class="at-words"><h2>The Milky Way’s companions</h2></div>
-    <Deep id="satellites" rings={sats.ringList} points={sats.names} avoid={sats.bare} listed={spots(sats, close)} foot={`${fmtLy(lyOfKpc(600))} across, seen from the north side of the Milky Way’s disc. McConnachie 2012.`}
+    <Deep id="satellites" rings={sats.ringList} points={sats.names} others={sats.others} huddled listed={spots(sats, close)} foot={`${fmtLy(lyOfKpc(600))} across, seen from the north side of the Milky Way’s disc. McConnachie 2012.`}
       summary={`A chart of the ${sats.inside.length} small galaxies within about a million light years of the Milky Way, each at its measured place, seen from above the Milky Way’s disc. The nearest large ones are the two Magellanic Clouds.`}>
       <circle class="disc strong" cx={sats.home[0].toFixed(1)} cy={sats.home[1].toFixed(1)} r={discR(300).toFixed(1)} />
       <g>{sats.inside.map((d) => <circle class:list={['galaxy', d.g.absMag === null && d.g.name !== 'Andromeda' && 'unknown']} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r} />)}</g>
@@ -128,7 +128,7 @@ const data = { parent: 'sun', figures: [], orbits: {} };
 
   <section class="at" id="figure-local-group">
     <div class="at-words"><h2>The Local Group</h2></div>
-    <Deep id="local-group" rings={group.ringList} points={group.names} avoid={group.bare} listed={spots(group, beyond)} foot={`${fmtLy(lyOfKpc(3000))} across, seen from the north side of the Milky Way’s disc. McConnachie 2012.`}
+    <Deep id="local-group" rings={group.ringList} points={group.names} others={group.others} huddled listed={spots(group, beyond)} foot={`${fmtLy(lyOfKpc(3000))} across, seen from the north side of the Milky Way’s disc. McConnachie 2012.`}
       summary="A chart of the Local Group seen from above the Milky Way’s disc: the Milky Way in the middle with its small companions, Andromeda and its own companions about two and a half million light years away, and scattered dwarf galaxies between and beyond.">
       <circle class="galaxy" cx={group.home[0].toFixed(1)} cy={group.home[1].toFixed(1)} r="11" />
       <g>{group.inside.map((d) => <circle class:list={['galaxy', d.g.absMag === null && d.g.name !== 'Andromeda' && 'unknown']} cx={d.x.toFixed(1)} cy={d.y.toFixed(1)} r={d.r} />)}</g>

@@ -97,34 +97,6 @@ export function dotAt(p: Plate, o: KeplerOrbit, jd: number): [number, number] {
   return p.project(v[0], v[1], v[2]);
 }
 
-/**
- * A short piece of the orbit to set a name along, as an open SVG path that always runs left to
- * right so the name is never upside down. `atDeg` is where on the orbit the name sits, as a
- * bearing from the planet: 0 up the page, 90 to the right. `lengthUnits` is how long a piece to cut.
- * `ring` is the orbit's own 360 points, where the caller has them already.
- */
-export function labelArc(p: Plate, o: KeplerOrbit, jd: number, atDeg: number, lengthUnits: number, ring?: [number, number][]): string {
-  const n = 360;
-  const pts = ring ?? orbitPoints(p, o, jd, n);
-  const want = ((atDeg % 360) + 360) % 360;
-  let best = 0, gap = Infinity;
-  for (let k = 0; k < n; k++) {
-    const b = ((Math.atan2(pts[k][0] - p.origin[0], -(pts[k][1] - p.origin[1])) * 180) / Math.PI + 360) % 360;
-    const d = Math.min(Math.abs(b - want), 360 - Math.abs(b - want));
-    if (d < gap) { gap = d; best = k; }
-  }
-  const dist = (a: [number, number], b: [number, number]) => Math.hypot(a[0] - b[0], a[1] - b[1]);
-  let lo = best, hi = best, len = 0;
-  while (len < lengthUnits && hi - lo < n - 2) {
-    len += dist(pts[(lo - 1 + n * 2) % n], pts[(lo + n * 2) % n]) + dist(pts[hi % n], pts[(hi + 1) % n]);
-    lo--; hi++;
-  }
-  const piece: [number, number][] = [];
-  for (let k = lo; k <= hi; k++) piece.push(pts[(k + n * 2) % n]);
-  if (piece[0][0] > piece[piece.length - 1][0]) piece.reverse();
-  return 'M' + piece.map(([x, y]) => `${r1(x)} ${r1(y)}`).join('L');
-}
-
 /** The place on an orbit that lies at a bearing from the planet (0 up the page, 90 to the right). */
 export function pointAt(p: Plate, o: KeplerOrbit, jd: number, atDeg: number): [number, number] {
   const pts = orbitPoints(p, o, jd, 360), want = ((atDeg % 360) + 360) % 360;
