@@ -4,7 +4,7 @@
 import { R } from '../../lib/v2/atlas/deep';
 import { SAME, settle, type Disc } from '../../lib/v2/atlas/settle';
 /** `id` ties a point to its line in the list beside the drawing. */
-export interface Point { id?: string; x: number; y: number; r: number; text: string; /** the reader's own place, drawn as nothing else is */ marked?: boolean; /** a name with no room beside its point: a line runs from the point to here, and the name starts there */ to?: [number, number] }
+export interface Point { id?: string; x: number; y: number; r: number; text: string; /** the reader's own place, drawn as nothing else is */ marked?: 'home'; /** a name with no room beside its point: a line runs from the point to here, and the name starts there */ to?: [number, number] }
 interface Props {
   id: string; summary: string; foot: string;
   /** rings of equal distance: radius in page units and the words for it */

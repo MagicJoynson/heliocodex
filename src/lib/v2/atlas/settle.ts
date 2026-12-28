@@ -7,7 +7,7 @@ import type { SheetData } from './sheet';
 import type { KeplerOrbit } from './types';
 
 /** `at` is the side its name was last written on, in degrees, so that a name stays put while that side is clear. */
-export interface Spot { id: string; name: string; at?: number; /** drawn as nothing else on the chart is, so that its name can't be taken for a neighbour's */ marked?: boolean }
+export interface Spot { id: string; name: string; at?: number; /** It is named before the rest. `home` is the reader's own place, drawn as nothing else is, so that its name can't be taken for a speck's; `seen` is a world shown as a picture among many small rings. */ marked?: 'home' | 'seen' }
 export interface Disc { x: number; y: number; r: number; id: string }
 export type Pt = [number, number];
 /** Left, top, right and bottom. */
@@ -22,7 +22,7 @@ export interface Room {
   /** Lines no name may lie on. */
   lines: Pt[][];
   /** Small companions huddle round a large world here (galaxies), and its name may stand just outside them all. */
-  huddled?: boolean;
+  huddled?: boolean; crowd?: boolean;
   /** Other words on the drawing. */
   words?: Box[];
 }
@@ -74,11 +74,23 @@ function beside(d: Disc, wide: number, high: number, at: number, gap: number): B
   return [x - wide / 2, y - high / 2, x + wide / 2, y + high / 2];
 }
 
+/** How far the letters of a name hang below its line. */
+export const tailOf = (name: string, size: number) => (/[gjpqy]/.test(name) ? TAIL * size : 0);
+
+/** Next to a marked world, a dot smaller than this part of it is a speck: nobody takes the name for the speck's. */
+export const SPECKS = 0.45;
+
+/** Whether another disc stands as close to the start or the end of a name as the name's own: it would read as the one that is named. */
+export function misread(b: Box, own: Disc, d: Disc): boolean {
+  const high = (b[1] + b[3]) / 2, to = (x: number, c: Disc) => Math.hypot(c.x - x, c.y - high) - c.r;
+  return Math.min(to(b[0], d), to(b[2], d)) <= Math.min(to(b[0], own), to(b[2], own));
+}
+
 /** A place for each name that has one. Clear ground comes first; where there is none, a name may stand on up to `CUTS` lines, which break off either side of it. */
 export function settle(spots: Spot[], discs: Disc[], room: Room): Record<string, Place> {
-  const { size, edge, lines, huddled, words = [] } = room, out: Record<string, Place> = {}, taken: Box[] = [...words], tight = new Set<Box>();
+  const { size, edge, lines, huddled, crowd, words = [] } = room, out: Record<string, Place> = {}, taken: Box[] = [...words], tight = new Set<Box>();
   const choices = spots.map((s) => {
-    const own = discs.find((d) => d.id === s.id), fit: (Place & { cost: number })[] = [], wide = widthOf(s.name, size), tail = /[gjpqy]/.test(s.name) ? TAIL * size : 0;
+    const own = discs.find((d) => d.id === s.id), fit: (Place & { cost: number })[] = [], wide = widthOf(s.name, size), tail = tailOf(s.name, size);
     // two worlds in the same place look like one
     const others = own ? discs.filter((d) => d !== own && Math.hypot(d.x - own.x, d.y - own.y) >= SAME) : [];
     // only the pieces of line that pass this world can run through its name
@@ -88,7 +100,11 @@ export function settle(spots: Spot[], discs: Disc[], room: Room): Record<string,
       const b = beside(own, wide, CAPITAL * size + tail, at, gap);
       if (b[0] < -edge || b[1] < -edge || b[2] > edge || b[3] > edge) continue;
       const near = (loose: boolean) => others.some((d) => reach(b, d.x, d.y) - d.r < gap * (loose || (huddled && d.r < own.r * 0.7 && Math.hypot(d.x - own.x, d.y - own.y) < own.r + 45) ? 0.4 : d.r < 3 || d.r < own.r * 0.7 ? SPECK : CLEARLY));
-      if (near(!!s.marked) || words.some((w) => meet(b, w, 6))) continue;
+      const nearer = (d: Disc) => !huddled && reach(b, d.x, d.y) - d.r <= gap, speck = (d: Disc) => !!s.marked && d.r < own.r * SPECKS;
+      const rival = (d: Disc) => (speck(d) ? s.marked === 'seen' && nearer(d) : misread(b, own, d) || nearer(d));
+      // in a crowd, no name may stand by a picture that it could be taken to name
+      const beneath = crowd && others.some((d) => d.r > own.r * 2 && reach(b, d.x, d.y) - d.r < size * 1.4);
+      if (near(!!s.marked) || beneath || others.some(rival) || words.some((w) => meet(b, w, 6))) continue;
       // a marked place may stand closer to its neighbours, but only where there is nothing better
       const close = s.marked && near(false) ? 20 : 0;
       const cut = by.filter((l) => touched(b, l, 2.5)).length;
@@ -122,5 +138,5 @@ export function writeNames(p: Plate, f: SheetData, kind: Kind, size: number, wor
   const grow = f.crowd ? 1 : GROW[kind], discs = [...Object.entries(worlds).map(([id, [x, y]]): Disc => ({ x, y, r: (f.r[id] ?? f.dot) * grow, id })), { x: p.origin[0], y: p.origin[1], r: f.planet, id: '' }];
   // the scale bar at the foot, and the arrow to the Sun
   const words: Box[] = [[-460, 440 - size * 1.7, -200, 460], [388 - size * 5.4, -440, 460, -396]];
-  return settle(f.names[kind], discs, { size, edge: 452, lines, words });
+  return settle(f.names[kind], discs, { size, edge: 452, lines, words, crowd: f.crowd });
 }

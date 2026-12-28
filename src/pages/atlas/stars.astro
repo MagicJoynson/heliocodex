@@ -63,7 +63,7 @@ const rows: Row[] = listed.map(({ s, slug, id, name, page }) => ({
   links: page ? [{ href: `/stars/${slug}`, text: `${name}’s page` }] : [],
 }));
 const spots: Point[] = listed.map(({ s, id, name }) => { const [x, y] = onPage(s.p, NEAR_HALF); return { id, x, y, r: starDot(s.absMag), text: name }; });
-const nearNames: Point[] = [{ x: 0, y: 0, r: 7, text: 'The Sun', marked: true }, ...systems.filter((s) => s.text).map((s) => ({ ...s, id: spots.find((p) => Math.hypot(p.x - s.x, p.y - s.y) < 8)?.id }))];
+const nearNames: Point[] = [{ x: 0, y: 0, r: 7, text: 'The Sun', marked: 'home' }, ...systems.filter((s) => s.text).map((s) => ({ ...s, id: spots.find((p) => Math.hypot(p.x - s.x, p.y - s.y) < 8)?.id }))];
 const half = [...skyStars].map((p) => Math.hypot(p[0], p[1], p[2])).sort((a, b) => a - b)[Math.floor(skyStars.length / 2)];
 const data = { parent: 'sun', figures: [], orbits: {} };
 ---

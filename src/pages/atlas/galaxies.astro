@@ -37,7 +37,7 @@ function field(halfKpc: number, nameIf: (g: (typeof groupGalaxies)[number]) => b
   const home = onPage(centre, halfKpc);
   const homeR = Math.max(12, (16 / halfKpc) * R);
   // the largest are named first, and a small galaxy tight against a named one is left to the list
-  const chosen: Point[] = [{ x: home[0], y: home[1], r: homeR, text: 'The Milky Way', marked: true }];
+  const chosen: Point[] = [{ x: home[0], y: home[1], r: homeR, text: 'The Milky Way', marked: 'home' }];
   for (const d of [...inside].sort((a, b) => b.r - a.r || (a.g.absMag ?? 0) - (b.g.absMag ?? 0))) {
     if (!nameIf(d.g) || d.g.name === 'Canis Major') continue;
     if (chosen.some((c) => Math.hypot(c.x - d.x, c.y - d.y) < c.r + 22)) continue;

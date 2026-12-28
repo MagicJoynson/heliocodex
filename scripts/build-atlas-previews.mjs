@@ -9,16 +9,16 @@ const BASE = process.env.BASE ?? 'http://localhost:4399';
 // [chart page, which of its drawings]
 const CHARTS = [['earth', 0], ['jupiter', 0], ['solar-system', 1], ['small-bodies', 0], ['stars', 0], ['galaxies', 0]];
 
-// The few names written over each picture, for a wide screen and in larger letters for a phone. They go where the charts
+// The few names written over each picture: for a wide screen, for a narrower one, and for a phone. They go where the charts
 // themselves would put them (settle.ts): beside the world as this very picture shows it. `size` is in the drawing's own units,
 // so that names and picture grow and shrink together. A world at the middle of its own chart has no dot, so it is given as `mid`.
 const NAMES = {
-  earth: { names: ['The Moon', 'Earth'], mid: 'Earth', size: [52, 52] },
-  jupiter: { names: ['Io', 'Europa', 'Ganymede', 'Callisto'], size: [42, 50] },
-  'solar-system': { names: ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Eris'], size: [34, 42] },
-  'small-bodies': { names: ['Earth', 'Mars', 'Eros', 'Bennu'], size: [52, 44] },
-  stars: { names: ['The Sun', 'Sirius', 'Alpha Centauri', 'Altair', 'Procyon'], size: [36, 40] },
-  galaxies: { names: ['The Sun', 'The centre'], mid: 'The centre', size: [34, 40] },
+  earth: { names: ['The Moon', 'Earth'], mid: 'Earth', size: [40, 50, 52] },
+  jupiter: { names: ['Io', 'Europa', 'Ganymede', 'Callisto'], size: [28, 34, 50] },
+  'solar-system': { names: ['Jupiter', 'Saturn', 'Uranus', 'Neptune', 'Pluto', 'Eris'], size: [22, 26, 42] },
+  'small-bodies': { names: ['Earth', 'Mars', 'Eros', 'Bennu'], size: [36, 46, 44] },
+  stars: { names: ['The Sun', 'Sirius', 'Alpha Centauri', 'Altair', '61 Cygni'], size: [27, 34, 40] },
+  galaxies: { names: ['The Sun', 'The centre'], mid: 'The centre', size: [23, 30, 40] },
 };
 execFileSync('npx', ['rolldown', 'src/lib/v2/atlas/settle.ts', '--file', 'node_modules/.cache/settle.mjs', '--platform', 'node', '--log-level', 'warn']);
 const { settle } = await import(`${process.cwd()}/node_modules/.cache/settle.mjs`);
@@ -38,8 +38,7 @@ for (const [id, n] of CHARTS) {
     const discs = [...svg.querySelectorAll('[data-dot]:not(.spot)')].map((g) => ({ x: at(g)[0], y: at(g)[1], r: num(g.querySelector('circle'), 'r'), id: nameOf(g.dataset.dot) ?? g.dataset.dot }));
     const middle = svg.querySelector('.planet, .bar-shape');
     if (middle) discs.push({ x: num(middle, 'cx'), y: num(middle, 'cy'), r: num(middle, 'r'), id: mid ?? '' });
-    // other stars may come close to a name, but not stand on its letters
-    for (const c of svg.querySelectorAll('circle.star')) discs.push({ x: num(c, 'cx'), y: num(c, 'cy'), r: -5, id: '' });
+    for (const c of svg.querySelectorAll('circle.star')) discs.push({ x: num(c, 'cx'), y: num(c, 'cy'), r: num(c, 'r'), id: '' });
     const here = svg.querySelector('.here');
     if (here) discs.push({ x: at(here)[0], y: at(here)[1], r: num(here.querySelector('circle'), 'r'), id: 'The Sun' });
     // a star's name is tied to its own ring, which is drawn over its dot
@@ -54,10 +53,11 @@ for (const [id, n] of CHARTS) {
     const named = discs.filter((d) => names.includes(d.id));
     return { discs: discs.filter((d) => named.includes(d) || !named.some((n) => Math.hypot(n.x - d.x, n.y - d.y) < 8)), lines };
   }, { names, mid });
+  const named = discs.filter((d) => names.includes(d.id)), short = (v) => Math.round(v * 10) / 10;
   placed[id] = size.map((s) => {
-    const at = settle(names.map((name) => ({ id: name, name })), discs, { size: s, edge: 455, lines });
+    const at = settle(names.map((name) => ({ id: name, name, marked: id === 'stars' && name === 'The Sun' ? 'home' : undefined })), discs, { size: s, edge: 455, lines });
     for (const name of names) if (!at[name]) console.log(`  ${id}: no clear space for "${name}" at ${s}`);
-    return { size: s, names: names.filter((n) => at[n]).map((n) => [n, Math.round(at[n].x), Math.round(at[n].y)]), discs: Object.fromEntries(discs.filter((d) => d.id && d.r > 0).map((d) => [d.id, [d.x, d.y, d.r].map((v) => Math.round(v * 10) / 10)])) };
+    return { size: s, names: names.filter((n) => at[n]).map((n) => [n, short(at[n].x), short(at[n].y)]), discs: Object.fromEntries(named.map((d) => [d.id, [d.x, d.y, d.r].map(short)])), others: discs.filter((d) => !named.includes(d)).map((d) => [d.x, d.y, d.r].map(short))  };
   });
   // the small dots that only show where the planets are would be lost at this size
   await page.addStyleTag({ content: `main svg text { display: none !important } main .dot.elsewhere circle { r: ${id === 'small-bodies' ? 6 : 3.4}px; }` });

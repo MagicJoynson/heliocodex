@@ -31,6 +31,8 @@ export function sheetOf(spec: PlateSpec, figure: Figure, worlds: World[], listed
     // the other drawing marked on this one, which may itself be off-centre
     square: other && half > 3 ? [plate.origin[0] + (other.centreKm?.[0] ?? 0) / plate.kmPerUnit, plate.origin[1] + (other.centreKm?.[1] ?? 0) / plate.kmPerUnit, half].map((v) => +v.toFixed(1)) as [number, number, number] : undefined,
   };
+  // among many small rings, a world shown as a picture is named before the rest
+  if (crowd) for (const n of [...names.wide, ...names.small]) if (dots.some((d) => d.pic && d.w.id === n.id)) n.marked = 'seen';
   const places = placesOn(plate, data, Object.fromEntries(worlds.map((w) => [w.id, w.orbit])), dots.map(({ w }) => w.id), jd), lines = linesOn(plate, data, worlds.map((w) => w.orbit), jd);
   const at = Object.fromEntries((['wide', 'small'] as const).map((kind) => [kind, writeNames(plate, data, kind, SIZE[kind], places, lines)])) as Sheet['at'];
   return { figure, plate, crowd, worlds, dots, places, at, data };
