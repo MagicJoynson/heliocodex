@@ -130,8 +130,9 @@ const SHEETS = [
 
 export default defineConfig({
   // The picture viewer stays a file of its own: written into the page it would need one more hash in the security header, which is nearly full.
+  // So does the sheet for spacecraft and telescope pages: twelve pages share it, and it sits just under the size that would be written into each.
   // So does the smallest maths face: written into the stylesheet, every equation page would carry it, and few use it.
-  vite: { define: { __STAR_VERSIONS__: JSON.stringify(starVersions) }, plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { rolldownOptions: { output: { codeSplitting: { groups: SHEETS } } }, assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
+  vite: { define: { __STAR_VERSIONS__: JSON.stringify(starVersions) }, plugins: [shortScopes], css: { postcss: { plugins: [woff2Only] } }, build: { rolldownOptions: { output: { codeSplitting: { groups: SHEETS } } }, assetsInlineLimit: (file, content) => (/OpenPhoto|KaTeX_|CraftRecord/.test(file) ? false : file.endsWith('.css') ? writtenOut(content) < 4096 : undefined) } },
   site: 'https://heliocodex.com',
   output: 'static',
   trailingSlash: 'never',

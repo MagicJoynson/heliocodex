@@ -67,7 +67,7 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
       <Fragment>
         <section class="row" id={ch === c.chapters[0] ? 'story' : slug(ch.title)}>
           <div class="hang"><h2>{ch.title}</h2></div>
-          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}{ch === c.chapters[0] && c.also && <figure class="photo"><img src={c.also.src} alt={c.also.alt} width={c.also.width} height={c.also.height} loading="lazy" /><figcaption set:html={c.also.caption} /></figure>}</div>
+          <div class="prose">{ch.paras.map((t) => <p>{t}</p>)}</div>
         </section>
         {ch === c.chapters[0] && CRAFT_SCALE[c.id] && <ScaleRail {...CRAFT_SCALE[c.id]} />}
       </Fragment>
@@ -147,8 +147,5 @@ const desc = LINK_WORDS[`${home[1]}/${c.id}`] ?? c.lead;
     .op-short:has(.craft-under) .op-open { grid-row: 5; }
   }
   @media (min-width: 62.5em) { .craft-way { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2rem, 4vw, 5rem); align-items: center; } }
-  .craft-record .prose figure.photo { margin: 1.4rem 0 0; }
-  .craft-record .prose figure.photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
-  .craft-record .prose figure.photo figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-soft); margin-top: .6rem; }
   .rec-go a { display: inline-flex; align-items: center; min-height: 44px; padding-bottom: 0; }
 </style>
