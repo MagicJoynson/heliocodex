@@ -1558,10 +1558,12 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       // on the pull back its name stands above the disc, not on its bright middle
       const R = view.pulling ? (16_000 / Math.max(1, len(rel(mwCentreLabel)))) * pxPerRad.value : 0;
       const named = smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS));
-      if (view.pulling) tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, [-40, -Math.min(170, R * 0.7 + 24)]);
+      const mid = project(rel(mwCentreLabel), view);
+      // above the disc and over its middle
+      const above = (up: number) => tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, undefined, mid ? [mid[0] - ('The Milky Way'.length * CH) / 2 - 8, mid[1] - up] : undefined);
+      if (view.pulling) above(Math.min(170, R * 0.7 + 24, (mid?.[1] ?? 90) - 90));
       else {
         // its name stands beside the disc, clear of its light; where there is no room there (a phone), above it
-        const mid = project(rel(mwCentreLabel), view);
         let top = mid ? mid[1] : 0, right = mid ? mid[0] : 0;
         if (mid) for (let i = 0; i < 24; i++) {
           const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
@@ -1569,7 +1571,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
         }
         const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
         const beside = !!mid && right + 180 < view.widthPx - 60 && tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, undefined, [right + 24, mid[1]]);
-        if (!beside) tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, lift > 20 ? [-40, -lift] : undefined);
+        if (!beside) { if (lift > 20) above(lift); else tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way'); }
       }
     }
     if (lg.length) {

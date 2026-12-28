@@ -1306,7 +1306,7 @@ import { groups } from '../lib/nav';
       $('goto-btn').addEventListener('click', () => { list.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((i) => { i.src = i.dataset.src!; i.removeAttribute('data-src'); }); showStars(); loadCatalogue(); renderMarks(); renderNear(); list.scrollTop = 0; });
       find.addEventListener('focus', loadCatalogue);
       // Enter goes to the first result
-      find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = results.querySelector('button'); if (first) { e.preventDefault(); first.click(); } } });
+      find.addEventListener('keydown', (e) => { if (e.key === 'Enter') { const first = results.querySelector<HTMLElement>(':scope > button:first-child'); if (first) { e.preventDefault(); first.click(); } } });
       find.addEventListener('input', () => {
         const q = find.value.trim();
         results.replaceChildren();
@@ -1322,7 +1322,8 @@ import { groups } from '../lib/nav';
           .sort((a, b) => a.near - b.near);
         // a place that is not drawn is said to be so, not answered with something that only looks like it
         const missing = notDrawn(q, NOT_DRAWN, found.some((f) => f.near < 3));
-        const hits = (missing ? found.filter((f) => f.near === 0) : found).slice(0, 12).map(({ e: [id, n, , cat] }) => [id, cat && cat !== n && nearness(q, n) > 2 && nearness(q, cat) < 3 ? `${cat} (${n})` : n] as [string, string]);
+        const exact = found.filter((f) => f.near === 0);
+        const hits = (missing && exact.length ? exact : found).slice(0, 12).map(({ e: [id, n, , cat] }) => [id, cat && cat !== n && nearness(q, n) > 2 && nearness(q, cat) < 3 ? `${cat} (${n})` : n] as [string, string]);
         for (const [id, n] of hits) {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'goto-hit'; b.setAttribute('role', 'listitem');
           const nm = document.createElement('span'); nm.className = 'rn'; nm.textContent = n;
@@ -1331,11 +1332,12 @@ import { groups } from '../lib/nav';
           b.addEventListener('click', () => { shutPops(); find.value = ''; find.dispatchEvent(new Event('input')); goTo(id); });
           results.appendChild(b);
         }
-        if (missing && !hits.length) {
+        // (the line stands first, and what only has the letters inside its name stays below it: "crab" and Acrab)
+        if (missing && !exact.length) {
           const [names, href] = missing, m = document.createElement('p'); m.className = 'goto-none';
           m.textContent = `${names[0]}: not in the 3D view yet.`;
           if (href) { const l = document.createElement('a'); l.href = href; l.textContent = 'Read about it'; m.append(' ', l); }
-          results.appendChild(m); $('said').textContent = m.textContent;
+          results.prepend(m); $('said').textContent = m.textContent;
           return;
         }
         $('said').textContent = hits.length ? `${hits.length} ${hits.length === 1 ? 'place' : 'places'} found.` : 'Nothing found.';
