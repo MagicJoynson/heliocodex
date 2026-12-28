@@ -1271,7 +1271,7 @@
    },
    "ephemeris": "JUP347",
    "meanRadiusKm": 3.5,
-   "radiusErrorKm": 0.7,
+   "radiusErrorKm": 0.35,
    "radiusSource": {
     "label": "Grav and others 2015, Astrophysical Journal 809, 3 (heat measured by the WISE telescope)",
     "url": "https://doi.org/10.1088/0004-637X/809/1/3"
@@ -16617,7 +16617,7 @@
    },
    "ephemeris": "URA117",
    "meanRadiusKm": 21.0,
-   "radiusErrorKm": 10.0,
+   "radiusErrorKm": 8.0,
    "radiusSource": {
     "label": "Farkas-Takács and others 2017, Astronomical Journal 154, 119 (heat measured by the Herschel and Spitzer telescopes)",
     "url": "https://doi.org/10.3847/1538-3881/aa8365"
@@ -16660,8 +16660,8 @@
     }
    },
    "ephemeris": "URA117",
-   "meanRadiusKm": 82.5,
-   "radiusErrorKm": 6.5,
+   "meanRadiusKm": 78.5,
+   "radiusErrorKm": 9.5,
    "radiusSource": {
     "label": "Farkas-Takács and others 2017, Astronomical Journal 154, 119 (heat measured by the Herschel and Spitzer telescopes)",
     "url": "https://doi.org/10.3847/1538-3881/aa8365"
@@ -18032,8 +18032,8 @@
    "meanRadiusKm": 72.0,
    "radiusErrorKm": 14.0,
    "radiusSource": {
-    "label": "Margoti and others 2026, arXiv 2610.30494 (Weywot passing in front of stars)",
-    "url": "https://arxiv.org/abs/2610.30494"
+    "label": "Fernández-Valenzuela and others 2026, Astrophysical Journal Letters 1002, L37 (Weywot passing in front of stars)",
+    "url": "https://doi.org/10.3847/2041-8213/ae6076"
    }
   },
   {

@@ -1852,7 +1852,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
       ] },
     ],
     sources: [
-      { label: 'Margoti and others 2026, Quaoar and Weywot', url: 'https://arxiv.org/abs/2610.30494' },
+      { label: 'Fernández-Valenzuela and others 2026, the size of Weywot', url: 'https://doi.org/10.3847/2041-8213/ae6076' },
       { label: 'Morgado and others 2023, Nature 614, 239', url: 'https://doi.org/10.1038/s41586-022-05629-6' },
       { label: 'NASA, dwarf planets', url: 'https://science.nasa.gov/dwarf-planets/' },
     ],
@@ -2516,7 +2516,7 @@ export const WORLD_PAGES: Record<string, WorldPage> = {
     ],
     sources: [
       { label: 'The Planetary Society, Herse and Weywot', url: 'https://www.planetary.org/articles/2206' },
-      { label: 'Margoti and others 2026, Quaoar and Weywot', url: 'https://arxiv.org/abs/2610.30494' },
+      { label: 'Fernández-Valenzuela and others 2026, the size of Weywot', url: 'https://doi.org/10.3847/2041-8213/ae6076' },
       { label: 'Proudfoot and others 2025, Weywot’s orbit', url: 'https://arxiv.org/abs/2511.07351' },
     ],
   },

@@ -72,7 +72,7 @@ MOON_RADII = {
     "ananke": (14.55, *NEOWISE, 0.3),
     "leda": (10.75, *NEOWISE, 0.85),
     "callirrhoe": (4.8, *NEOWISE, 0.65),
-    "praxidike": (3.5, *NEOWISE, 0.7),
+    "praxidike": (3.5, *NEOWISE, 0.35),
     "kalyke": (3.45, *NEOWISE, 0.65),
     # Karkoschka's radii and errors as listed in French and Showalter 2012 (arXiv 1408.2543), Table 1. Cupid, Perdita and
     # Mab are left out: theirs are worked out from brightness, which is not a measurement.
@@ -86,12 +86,13 @@ MOON_RADII = {
     "rosalind": (36.0, *KARKOSCHKA_2001, 6.0),
     "belinda": (45.0, *KARKOSCHKA_2001, 8.0),
     "puck": (81.0, *KARKOSCHKA_2001, 2.0),
-    "sycorax": (82.5, *FARKAS_2017, 6.5),
-    "caliban": (21.0, *FARKAS_2017, 10.0),
+    # the paper's own best estimates, 157 (+23, -15) and 42 (+20, -12) km wide; its 165 km is the simpler of two models
+    "sycorax": (78.5, *FARKAS_2017, 9.5),
+    "caliban": (21.0, *FARKAS_2017, 8.0),
     "dysnomia": (350.0, "Brown and Butler 2018, Astronomical Journal 156, 164 (heat measured by the ALMA telescope)", "https://doi.org/10.3847/1538-3881/aad9f2", 57.5),
     "hiiaka": (185.0, "Fernández-Valenzuela and others 2025, Nature Communications 16, 10926 (Hiʻiaka passing in front of a star)", "https://doi.org/10.1038/s41467-025-65749-1", 10.0),
-    # 116 to 172 km wide: Fernández-Valenzuela and others 2026, as given in this paper
-    "weywot": (72.0, "Margoti and others 2026, arXiv 2610.30494 (Weywot passing in front of stars)", "https://arxiv.org/abs/2610.30494", 14.0),
+    # 116 to 172 km wide
+    "weywot": (72.0, "Fernández-Valenzuela and others 2026, Astrophysical Journal Letters 1002, L37 (Weywot passing in front of stars)", "https://doi.org/10.3847/2041-8213/ae6076", 14.0),
 }
 
 # Moons of the far dwarf planets. JPL's satellite tables stop at Pluto, so these come from two places.
