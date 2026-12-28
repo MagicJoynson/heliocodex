@@ -42,10 +42,11 @@ function draw(svg: SVGSVGElement, p: Pano): void {
   // every name keeps clear of the marks, the other names and the words on the scale
   const taken: Box[] = [];
   const clear = (b: Box) => b[0] >= 2 && b[2] <= W - 2 && b[1] >= 2 && b[3] <= hz && !taken.some((o) => meets(o, b));
-  for (const h of [30, 60]) if (h < top - 4) {
-    out.push(mk('line', { x1: 0, x2: W, y1: Y(h), y2: Y(h), class: 'p-grid' }), mk('text', { x: 6, y: Y(h) - 4, class: 'p-scale' }, `${h}°`));
-    taken.push([0, Y(h) - 18, 36, Y(h)]);
-  }
+  const heights = [30, 60].filter((h) => h < top - 4);
+  for (const h of heights) out.push(mk('line', { x1: 0, x2: W, y1: Y(h), y2: Y(h), class: 'p-grid' }));
+  // where stars and lines lie, so that the figure names and the scale can be set clear of them
+  const busy: [number, number][] = [];
+  const empty = (b: Box) => clear(b) && !busy.some(([x, y]) => x >= b[0] && x <= b[2] && y >= b[1] && y <= b[3]);
 
   // ---- the stars behind, and the lines that join the figures
   const names: { name: string; x: number; y: number }[] = [];
@@ -53,14 +54,17 @@ function draw(svg: SVGSVGElement, p: Pano): void {
     for (const fig of figures) {
       const where = new Map<number, { altDeg: number; azDeg: number }>();
       let d = '';
+      // a figure may name a star too faint to be in this list
+      for (const i of fig.lines.flat()) if (i * 5 < stars.length && !where.has(i)) where.set(i, at(i));
+      if (narrow && ![...where.values()].some((s) => p.listed.some((k) => k.kind === 'star' && Math.abs(k.alt - s.altDeg) < .3 && Math.abs(k.az - s.azDeg) < .5))) continue;
       for (const [a, b] of fig.lines) {
-        // a figure may name a star too faint to be in this list
-        if (Math.max(a, b) * 5 >= stars.length) continue;
-        for (const i of [a, b]) if (!where.has(i)) where.set(i, at(i));
+        if (!where.has(a) || !where.has(b)) continue;
         const s = where.get(a)!, e = where.get(b)!;
         // near the top the unrolling stretches a line out of its shape, so it is left off there
         if (s.altDeg <= 0 || e.altDeg <= 0 || s.altDeg > Math.min(top, 68) || e.altDeg > Math.min(top, 68) || Math.abs(s.azDeg - e.azDeg) > 60) continue;
-        d += `M${X(s.azDeg).toFixed(1)} ${Y(s.altDeg).toFixed(1)}L${X(e.azDeg).toFixed(1)} ${Y(e.altDeg).toFixed(1)}`;
+        const x1 = X(s.azDeg), y1 = Y(s.altDeg), x2 = X(e.azDeg), y2 = Y(e.altDeg), steps = Math.ceil(Math.hypot(x2 - x1, y2 - y1) / 4);
+        for (let k = 0; k <= steps; k++) busy.push([x1 + (x2 - x1) * k / (steps || 1), y1 + (y2 - y1) * k / (steps || 1)]);
+        d += `M${x1.toFixed(1)} ${y1.toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`;
       }
       if (!d) continue;
       out.push(mk('path', { d, class: 'p-line' }));
@@ -74,6 +78,7 @@ function draw(svg: SVGSVGElement, p: Pano): void {
       if (!(mag <= faintest)) continue;
       const s = at(i);
       if (s.altDeg <= 0 || s.altDeg > top) continue;
+      busy.push([X(s.azDeg), Y(s.altDeg)]);
       out.push(mk('circle', { cx: X(s.azDeg).toFixed(1), cy: Y(s.altDeg).toFixed(1), r: Math.min(2.6, Math.max(.8, (4.8 - mag) * (narrow ? .5 : .62))).toFixed(1), fill: tint(stars[o + 4]), opacity: Math.min(.9, .42 + (4.6 - mag) * .2).toFixed(2) }));
     }
   }
@@ -91,13 +96,21 @@ function draw(svg: SVGSVGElement, p: Pano): void {
     taken.push(box(spot));
     out.push(mk('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: k.r, class: `p-${k.kind}` }), mk('text', { x: spot[0].toFixed(1), y: spot[1].toFixed(1), 'text-anchor': spot[2], class: `p-name p-${k.kind}` }, k.name));
   }
+  for (const h of heights) {
+    const x = [6, W - 34, ...Array.from({ length: Math.floor((W - 80) / 30) }, (_, i) => 40 + i * 30)].find((x) => empty([x - 2, Y(h) - 18, x + 30, Y(h) - 2]));
+    if (x === undefined) continue;
+    taken.push([x - 2, Y(h) - 18, x + 30, Y(h) - 2]);
+    out.push(mk('text', { x, y: Y(h) - 5, class: 'p-scale' }, `${h}°`));
+  }
   for (const n of names) {
     const w = n.name.length * 7 + 4;
-    for (const dy of [0, -22, 22]) {
-      const b: Box = [n.x - w / 2, n.y + dy - 12, n.x + w / 2, n.y + dy + 4];
-      if (!clear(b)) continue;
+    // the nearest clear space to the middle of the figure, or no name
+    const near = [0, -18, 18, -36, 36, -54, 54].flatMap((dy) => [0, -30, 30, -60, 60].map((dx) => [dx, dy])).sort((a, b) => Math.hypot(...a as [number, number]) - Math.hypot(...b as [number, number]));
+    for (const [dx, dy] of near) {
+      const x = n.x + dx, y = n.y + dy, b: Box = [x - w / 2, y - 12, x + w / 2, y + 4];
+      if (!empty(b)) continue;
       taken.push(b);
-      out.push(mk('text', { x: n.x.toFixed(1), y: (n.y + dy).toFixed(1), 'text-anchor': 'middle', class: 'p-figure' }, n.name));
+      out.push(mk('text', { x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': 'middle', class: 'p-figure' }, n.name));
       break;
     }
   }
