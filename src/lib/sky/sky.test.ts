@@ -11,6 +11,8 @@ import { planetLine } from './planet-tonight';
 import { upcoming } from './upcoming';
 import { eclipseLine, eventSky, outing, seenFrom, LONDON } from './event-sky';
 import { wayOf } from './words';
+import { hidden, solarSeen, whole } from './answers';
+import shadows from '../../data/eclipse-shadows.json';
 import { SKY } from './event-sky-files';
 import { chooseSights, nextSight, whenSaid } from './sights';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, fromEquator2000, type Vec } from './place';
@@ -483,6 +485,22 @@ test('Sky events: a night is only offered where it can be seen, and is drawn fro
   must(next(LONDON) === egypt && outing(egypt, LONDON) === 'Partial eclipse of the Sun' && /^2 August\. .*deepest about 10:00\..*glasses/.test(eclipseLine(egypt, LONDON)), `London is offered ${next(LONDON).title}: ${eclipseLine(egypt, LONDON)}`);
   must(next(sydney) !== egypt, 'Sydney is offered an eclipse it cannot see');
   must(outing(egypt, { lat: 25.7, lon: 32.6, zone: 'Africa/Cairo', from: 'Luxor' }) === 'Total eclipse of the Sun', 'Luxor has it whole');
+  // how much of the Sun's face is covered, and when, against figures published for each place: the Royal Museums and Sky at Night
+  // tables for August 2026, and the page's own figures for Britain in August 2027
+  for (const [day, lat, lon, face, time] of [['2026-08-12T17:46:00Z', 51.51, -0.13, 91.4, '18:13'], ['2026-08-12T17:46:00Z', 55.95, -3.19, 90.6, '18:05'],
+    ['2027-08-02T10:07:00Z', 51.51, -0.13, 42, '09:00'], ['2027-08-02T10:07:00Z', 50.12, -5.54, 47, ''], ['2027-08-02T10:07:00Z', 55.95, -3.19, 27, ''], ['2027-08-02T10:07:00Z', 60.15, -1.14, 15, '']] as [string, number, number, number, string][]) {
+    const s = solarSeen(new Date(day), lat, lon), late = time ? Math.abs(s.at.getTime() - Date.parse(`${day.slice(0, 10)}T${time}:00Z`)) / 60000 : 0;
+    must(Math.abs(s.face * 100 - face) < 0.6 && late <= 2, `${day} at ${lat}: ${(s.face * 100).toFixed(1)}% at ${s.at.toISOString()}, not ${face}% at ${time}`);
+  }
+  // NASA's own place and time of greatest eclipse, and the size it gives, for a total and a ring eclipse
+  for (const [day, lat, lon, size, kind] of [['2027-08-02T10:07:00Z', 25.505, 33.183, 1.079, 'total'], ['2028-01-26T15:08:00Z', 2.958, -51.562, 0.9208, 'ring']] as [string, number, number, number, string][]) {
+    const s = solarSeen(new Date(day), lat, lon);
+    must(whole(s) === kind && Math.abs(s.ratio - size) < 0.001 && Math.abs(s.at.getTime() - Date.parse(day)) < 90000, `${day}: ${whole(s)}, ${s.ratio}, ${s.at.toISOString()}`);
+  }
+  must(Math.abs(hidden(1, 1, 1) - 0.391) < 0.001 && hidden(1, 1, 2) === 0 && hidden(1, 2, 0) === 1 && hidden(1, 0.5, 0) === 0.25, 'the part of one disc hidden by another');
+  must(/about 42% of the Sun’s face is covered/.test(eclipseLine(egypt, LONDON)) && /the whole of the Sun is covered/.test(eclipseLine(australia, sydney)), `${eclipseLine(egypt, LONDON)} ${eclipseLine(australia, sydney)}`);
+  // every eclipse of the Sun in our list has its shadow, so that no place is left with the rougher sums
+  for (const e of list.filter((x) => x.kind === 'eclipse' && x.title.includes('solar'))) must(e.at.toISOString().slice(0, 10) in shadows.eclipses, `no shadow for ${e.at.toISOString()}: run node scripts/build-eclipse-shadows.mjs`);
   // every eclipse on offer has a drawing of its own, so that another night's sky never stands behind its name
   for (const e of list.filter((x) => x.kind === 'eclipse')) for (const p of [LONDON, sydney, tromso]) if (outing(e, p) && seenFrom(e, p).seen) must(!!eventSky(SKY, e, p) && !/NaN|undefined/.test(eventSky(SKY, e, p)!.svg), `${e.title} has no drawing from ${p.from}`);
   // a way close to the line between two is named for the line

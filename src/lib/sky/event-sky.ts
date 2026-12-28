@@ -1,7 +1,7 @@
 // The sky as someone would see it on the night of an event: the real stars, the planets where they stand and the ground. It is
 // drawn for London when the site is built, and again in the browser for a reader who is somewhere else. Where the event is too
 // low to see from there, it is drawn from the other half of the Earth and says so.
-import { eclipseFrom, solarSeen } from './answers';
+import { eclipseFrom, solarSeen, whole } from './answers';
 import type { Item } from './calendar';
 import { fromEngine, fromEquator2000, moment, moonSky, planetFromEarth, sunFromEarth, toSky, type Moment, type Vec } from './place';
 import { NAKED, NAME, SHOWERS, moonLit, nightEdges, planetLook, planetLL, apart } from './week';
@@ -63,7 +63,7 @@ export function seenFrom(e: Item, p: Place): { seen: boolean; words: string } {
  *  first try, and a shower under a bright Moon or with few meteors disappoints. An eclipse of the Sun is named for how it looks there. */
 export function outing(e: Item, p: Place): string | undefined {
   if (e.kind === 'eclipse') {
-    if (e.title.includes('solar')) return `${solarSeen(e.at, p.lat, p.lon).cover > 1 && e.title.startsWith('Total') ? 'Total' : 'Partial'} eclipse of the Sun`;
+    if (e.title.includes('solar')) return `${{ total: 'Total', ring: 'Ring', part: 'Partial' }[whole(solarSeen(e.at, p.lat, p.lon))]} eclipse of the Sun`;
     return e.title.startsWith('Penumbral') ? undefined : e.title.replace(' lunar eclipse', ' eclipse of the Moon');
   }
   const first = e.title.split(' ')[0];
@@ -83,11 +83,10 @@ function eclipseDrawing(e: Item, p: Place, W: number, H: number, mid: number): S
   const x = W * mid, y = H * 0.42, R = H * 0.23, id = `${e.at.getTime().toString(36)}${W}`;
   const wrap = (alt: string, defs: string, s: string) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${alt}"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="#05060a"/>${s}</svg>`;
   if (e.title.includes('solar')) {
-    const best = solarSeen(e.at, p.lat, p.lon), m = moment(best.at, p.lat, p.lon), sun = toSky(sunFromEarth(m.T), m), moon = moonSky(m), u = R / 0.2666;
+    const best = solarSeen(e.at, p.lat, p.lon), m = moment(best.at, p.lat, p.lon), sun = toSky(sunFromEarth(m.T), m), mx = x + R * best.gap * Math.sin(best.turn * RAD), my = y - R * best.gap * Math.cos(best.turn * RAD);
     if (best.cover <= 0) return null;
-    const mx = x + (((moon.azDeg - sun.azDeg + 540) % 360) - 180) * Math.cos(sun.altDeg * RAD) * u, my = y - (moon.altDeg - sun.altDeg) * u, r = (Math.asin(1737.4 / moon.km) / RAD) * u;
-    const alt = `The Sun with ${best.cover > 1 ? 'all' : 'part'} of its disc hidden by the Moon.`, time = best.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: p.zone }), day = best.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: p.zone });
-    const svg = wrap(alt, `<radialGradient id="e${id}"><stop offset=".55" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>`, `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R * 1.7)}" fill="url(#e${id})"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="#ffb347"/><circle cx="${n1(mx)}" cy="${n1(my)}" r="${n1(r)}" fill="#05060a"/>`);
+    const alt = `The Sun with ${whole(best) === 'total' ? 'all' : 'part'} of its disc hidden by the Moon.`, time = best.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: p.zone }), day = best.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: p.zone });
+    const svg = wrap(alt, `<radialGradient id="e${id}"><stop offset=".55" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>`, `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R * 1.7)}" fill="url(#e${id})"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="#ffb347"/><circle cx="${n1(mx)}" cy="${n1(my)}" r="${n1(R * best.ratio)}" fill="#05060a"/>`);
     return { svg, alt, caption: `The Sun through eclipse glasses, from ${p.from} at ${time} on ${day}, when the most is covered.`, way: wayOf(sun.azDeg), high: sun.altDeg, away: false };
   }
   const k = parseFloat((e.figure ?? '').replace('Magnitude ', ''));

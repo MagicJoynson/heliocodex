@@ -11,24 +11,60 @@ import { events, nightEdges } from './week';
 import { upcoming, showers, showerNight } from './upcoming';
 import { planetLine } from './planet-tonight';
 import { calendar, type Item } from './calendar';
+import shadows from '../../data/eclipse-shadows.json';
 import { planetFigures } from '../planet-telescope';
 
 export interface Answer { kind: string; title: string; text: string; links: [string, string][] }
 const DAY = 86400000, HOUR = 3600000, RAD = Math.PI / 180;
 
-/** For an eclipse of the Sun: the most of the Sun's width the Moon covers while the Sun is up, and when. */
-export function solarSeen(at: Date, lat: number, lon: number): { cover: number; at: Date } {
-  let best = { cover: -1, at };
-  for (let t = at.getTime() - 4 * HOUR; t <= at.getTime() + 4 * HOUR; t += 120000) {
-    const m = moment(new Date(t), lat, lon), sun = toSky(sunFromEarth(m.T), m);
-    if (sun.altDeg < 0) continue;
-    const moon = moonSky(m);
-    const apart = Math.acos(Math.min(1, Math.sin(moon.altDeg * RAD) * Math.sin(sun.altDeg * RAD) + Math.cos(moon.altDeg * RAD) * Math.cos(sun.altDeg * RAD) * Math.cos((moon.azDeg - sun.azDeg) * RAD))) / RAD;
-    const sunR = 0.2666, cover = (sunR + Math.asin(1737.4 / moon.km) / RAD - apart) / (2 * sunR);
-    if (cover > best.cover) best = { cover, at: new Date(t) };
+/** The part of a disc of radius `a` hidden by one of radius `b` whose middle is `d` away. */
+export function hidden(a: number, b: number, d: number): number {
+  if (d >= a + b) return 0;
+  if (d <= Math.abs(a - b)) return Math.min(1, (b / a) ** 2);
+  const p = Math.acos((d * d + a * a - b * b) / (2 * d * a)), q = Math.acos((d * d + b * b - a * a) / (2 * d * b));
+  return (a * a * (p - Math.sin(2 * p) / 2) + b * b * (q - Math.sin(2 * q) / 2)) / (Math.PI * a * a);
+}
+/** How the Sun looks at its most covered from a place, while it is up. The lengths are in half-widths of the Sun. */
+export interface Bite {
+  /** The part of the Sun's width that is covered, below nothing where the Moon misses it; and the part of its face, which is less. */
+  cover: number; face: number; at: Date;
+  /** The Moon's width against the Sun's, how far its middle stands from the Sun's middle, and which way: degrees clockwise from straight up. */
+  ratio: number; gap: number; turn: number;
+}
+type Shadow = { t0: number; deltaT: number; f1: number; f2: number; x: number[]; y: number[]; d: number[]; l1: number[]; l2: number[]; mu: number[] };
+/** From NASA Goddard's Besselian elements for that eclipse (data/eclipse-shadows.json): the usual sums, as in the Explanatory Supplement. */
+function fromShadow(b: Shadow, at: Date, lat: number, lon: number): Omit<Bite, 'at'> | null {
+  const midnight = Math.floor(at.getTime() / DAY) * DAY, near = (h: number) => ((h + 36) % 24) - 12;
+  const t = near((at.getTime() - midnight) / HOUR + b.deltaT / 3600 - b.t0 + 24), of = (k: number[]) => k.reduceRight((s, v) => s * t + v, 0);
+  const d = of(b.d) * RAD, H = (of(b.mu) + lon - 0.00417807 * b.deltaT) * RAD, phi = lat * RAD;
+  // the Earth is a little flat, so the place is not quite as far from its axis and equator as on a ball
+  const flat = 0.99664719, u = Math.atan(flat * Math.tan(phi)), c = Math.cos(u), s = flat * Math.sin(u);
+  if (Math.sin(d) * Math.sin(phi) + Math.cos(d) * Math.cos(phi) * Math.cos(H) < 0) return null;
+  const dx = of(b.x) - c * Math.sin(H), dy = of(b.y) - (s * Math.cos(d) - c * Math.cos(H) * Math.sin(d)), up = s * Math.sin(d) + c * Math.cos(H) * Math.cos(d);
+  const l1 = of(b.l1) - up * b.f1, l2 = of(b.l2) - up * b.f2, m = Math.hypot(dx, dy), ratio = (l1 - l2) / (l1 + l2), gap = (2 * m) / (l1 + l2);
+  const north = Math.atan2(Math.sin(H), Math.tan(phi) * Math.cos(d) - Math.sin(d) * Math.cos(H));
+  return { cover: (l1 - m) / (l1 + l2), face: hidden(1, ratio, gap), ratio, gap, turn: (north - Math.atan2(dx, dy)) / RAD };
+}
+/** The same from this site's own shorter sums, good to about a twentieth of the Sun's face: only for an eclipse NASA's file does not hold. */
+function fromOurs(at: Date, lat: number, lon: number): Omit<Bite, 'at'> | null {
+  const m = moment(at, lat, lon), s = sunFromEarth(m.T), sun = toSky(s, m), moon = moonSky(m);
+  if (sun.altDeg < 0) return null;
+  const half = 0.26656 / Math.hypot(...s), ratio = Math.asin(1737.4 / moon.km) / RAD / half;
+  const dx = ((((moon.azDeg - sun.azDeg + 540) % 360) - 180) * Math.cos(sun.altDeg * RAD)) / half, dy = (moon.altDeg - sun.altDeg) / half, gap = Math.hypot(dx, dy);
+  return { cover: (1 + ratio - gap) / 2, face: hidden(1, ratio, gap), ratio, gap, turn: Math.atan2(dx, dy) / RAD };
+}
+/** For an eclipse of the Sun: the most the Moon covers from a place while the Sun is up, and when. */
+export function solarSeen(at: Date, lat: number, lon: number, ours = false): Bite {
+  const shadow = ours ? undefined : (shadows.eclipses as Record<string, Shadow>)[at.toISOString().slice(0, 10)];
+  let best: Bite = { cover: -1, face: 0, at, ratio: 1, gap: 3, turn: 0 };
+  for (let t = at.getTime() - (shadow ? 3 : 4) * HOUR; t <= at.getTime() + (shadow ? 3 : 4) * HOUR; t += 60000) {
+    const when = new Date(t), b = shadow ? fromShadow(shadow, when, lat, lon) : fromOurs(when, lat, lon);
+    if (b && b.cover > best.cover) best = { ...b, at: when };
   }
   return best;
 }
+/** Whether the Sun is wholly hidden, or left as a ring. */
+export const whole = (b: Bite) => (b.gap < Math.abs(b.ratio - 1) ? (b.ratio > 1 ? 'total' : 'ring') : 'part');
 
 /** Whether an eclipse can be seen from a place: 'no', 'unsure' or 'yes', with the sentence that says so. */
 export function eclipseFrom(e: Item, here: Pick<Here, 'lat' | 'lon' | 'zone' | 'from'>): { seen: 'yes' | 'unsure' | 'no'; words: string } {
@@ -37,7 +73,8 @@ export function eclipseFrom(e: Item, here: Pick<Here, 'lat' | 'lon' | 'zone' | '
     const s = solarSeen(e.at, lat, lon);
     if (s.cover < -0.03) return { seen: 'no', words: `It cannot be seen from ${from}.` };
     if (s.cover < 0.05) return { seen: 'unsure', words: `From ${from} it is at most a tiny bite out of the Sun, and may not show at all.` };
-    const much = s.cover > 0.95 ? 'all or nearly all of the Sun is covered; NASA’s map of the track says which' : s.cover > 0.7 ? 'most of the Sun is covered' : s.cover > 0.35 ? 'about half of the Sun is covered' : 'a small part of the Sun is covered';
+    // close to the edge of the track a few kilometres decide it, so the map has the last word there
+    const how = whole(s), much = s.ratio > 1 && s.cover > 0.99 && s.cover < 1.003 ? 'all or nearly all of the Sun is covered; NASA’s map of the track says which' : how === 'total' ? 'the whole of the Sun is covered' : `${how === 'ring' ? 'a ring of the Sun is left and ' : ''}about ${Math.min(99, Math.round(s.face * 100))}% of ${how === 'ring' ? 'its' : 'the Sun’s'} face is covered`;
     return { seen: 'yes', words: `It can be seen from ${from}: ${much}, deepest about ${clock(s.at)}. Never look at the Sun without proper eclipse glasses.` };
   }
   const up = (t: number) => moonSky(moment(new Date(t), lat, lon)).altDeg > 0;
@@ -97,7 +134,7 @@ export function answer(a: Asked, now: Date, here: Here): Answer | null {
     if (v.seen !== 'yes') {
       // a penumbral eclipse is easily missed, so the next one worth going out for is named too
       const seen = all.slice(1).filter((e) => eclipseFrom(e, here).seen === 'yes'), // an eclipse of the Sun that is total or ringed elsewhere may be only partial here, and the words must not promise more
-      one = (e: Item) => /^(Total|Annular|Hybrid).*solar/.test(e.title) && solarSeen(e.at, here.lat, here.lon).cover <= 0.95 ? `part of the ${e.title.toLowerCase()} on ${day(e.at)}` : `${/^[AEIOU]/.test(e.title) ? 'an' : 'a'} ${e.title.toLowerCase()} on ${day(e.at)}`;
+      one = (e: Item) => /^(Total|Annular|Hybrid).*solar/.test(e.title) && whole(solarSeen(e.at, here.lat, here.lon)) === 'part' ? `part of the ${e.title.toLowerCase()} on ${day(e.at)}` : `${/^[AEIOU]/.test(e.title) ? 'an' : 'a'} ${e.title.toLowerCase()} on ${day(e.at)}`;
       if (seen[0]) later = ` The next one you can see from ${here.from} is ${one(seen[0])}.`;
       const plain = seen.find((e) => !e.title.startsWith('Penumbral'));
       if (plain && seen[0] !== plain) later = ` The next one you can see from ${here.from} is ${one(seen[0])}, a faint shading that is easy to miss. The next you would notice is ${one(plain)}.`;

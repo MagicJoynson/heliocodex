@@ -31,6 +31,7 @@ const look = (e: Item) => (e.kind === 'meteors' ? `Night of ${showerNight(e.at).
 // which way, where the sky was drawn for the event itself
 const which = (e: Item, s: ReturnType<typeof eventSky>) => (s && !s.away && (e.kind === 'elongation' || e.kind === 'pair') ? ` Look ${s.high < 15 ? 'low in the ' : ''}${s.way}.` : '');
 const first = all.find((i) => i.at.getTime() >= Date.now() && plain(i) && seenFrom(i, LONDON).seen);
+const BY = (e: Item) => (e.kind === 'eclipse' ? ', from NASA Goddard’s eclipse predictions' : '; stars: HYG, CC BY-SA 4.0');
 const built = start.toISOString();
 
 // "Total solar eclipse" reads better as "Total eclipse of the Sun"
@@ -117,7 +118,7 @@ const line = (e: Item): [string, string] => {
 const why = (e: Item) => (e.kind === 'meteors' ? `${showerNight(e.at).best} ${e.text}` : where(e) ?? e.text);
 
 const t0 = Date.UTC(start.getUTCFullYear(), start.getUTCMonth() + (start.getUTCDate() > 20 ? 1 : 0), 1), t1 = new Date(t0).setUTCFullYear(new Date(t0).getUTCFullYear() + 2);
-const SHORT = (e: Item) => (e.kind === 'eclipse' ? (e.title.startsWith('Total solar') ? 'Total eclipse' : e.title.startsWith('Annular') ? 'Ring eclipse' : 'Eclipse of the Moon') : e.kind === 'meteors' ? e.title.replace(' meteor shower', '') : e.kind === 'pair' ? e.title.replace(' close', '').replace(' and ', ' + ') : e.title.split(' ')[0]);
+const SHORT = (e: Item) => (e.kind === 'eclipse' ? (`Eclipse of the ${e.title.includes('solar') ? 'Sun' : 'Moon'}`) : e.kind === 'meteors' ? e.title.replace(' meteor shower', '') : e.kind === 'pair' ? e.title.replace(' close', '').replace(' and ', ' + ') : e.title.split(' ')[0]);
 const nights: Night[] = all.filter((e) => e.kind !== 'near' && e.kind !== 'far').map((e) => ({ at: e.at.getTime(), name: SHORT(e), key: key(e), worth: worth(e), seen: worth(e) < 45 || seenFrom(e, LONDON).seen }));
 const mid = new Date(t0).setUTCFullYear(new Date(t0).getUTCFullYear() + 1);
 const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, foot: 0.7 });
@@ -136,7 +137,7 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
         <p class="ev-more"><a href={`#${key(first)}`}>More about it</a></p>
       </div>}
       <p class="ev-place">Worked out for <b id="ev-from">London</b>. <a href="/sky#where">Change place</a></p>
-      {front && <p class="ev-cap"><b data-k="diagram">A drawing.</b> <span id="ev-cap-t">{front.caption}</span> <span class="cap-credit">Heliocodex<span id="ev-stars" hidden={first!.kind === 'eclipse'}>; stars: HYG, CC BY-SA 4.0</span></span></p>}
+      {front && <p class="ev-cap"><b data-k="diagram">A drawing.</b> <span id="ev-cap-t">{front.caption}</span> <span class="cap-credit">Heliocodex<span id="ev-by">{BY(first!)}</span></span></p>}
     </div>
     <nav class="ev-band" data-nights={JSON.stringify(nights.map((n) => [n.at, n.name, n.key, n.worth]))} aria-label="The best nights of the next two years">
       {[[t0, t1, 1120, 186, 14, 50], [t0, mid, 360, 150, 14.5, 60], [mid, t1, 360, 150, 14.5, 60]].map(([a, b, w, h, size, least], i) => <svg class={i ? 'thin' : 'wide'} viewBox={`0 0 ${w} ${h}`} data-line={JSON.stringify([a, b, w, h, size, least])} set:html={band(nights, a, b, w, h, size, least)} />)}
@@ -182,7 +183,7 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
         <li>An opposition is the moment a planet is exactly opposite the Sun along the ecliptic. The planet is then at its nearest to us this time round, though the closest approach can fall some days away.</li>
         <li>A greatest elongation is when Mercury or Venus is farthest from the Sun in the sky. The time is the least certain thing here, because the angle hardly changes for a day or two on either side.</li>
         <li>Two planets are "close" when they come within 3 degrees. The angle is measured from the centre of the Earth, and pairs lost in the Sun's glare are left out.</li>
-        <li>Eclipses are Eclipse Predictions by Fred Espenak and Jean Meeus, <a href="https://eclipse.gsfc.nasa.gov/">NASA's GSFC</a>, at the moment of greatest eclipse. Penumbral lunar eclipses too faint to notice (below magnitude 0.1) are left out. The parts of the Earth named come from its tables of <a href="https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html">solar</a> and <a href="https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html">lunar</a> eclipses. More in <a href="/sources">Sources</a>.</li>
+        <li>Eclipses are Eclipse Predictions by Fred Espenak and Jean Meeus, <a href="https://eclipse.gsfc.nasa.gov/">NASA's GSFC</a>, at the moment of greatest eclipse. Penumbral lunar eclipses too faint to notice (below magnitude 0.1) are left out. The parts of the Earth named come from its tables of <a href="https://eclipse.gsfc.nasa.gov/SEdecade/SEdecade2021.html">solar</a> and <a href="https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html">lunar</a> eclipses. How much of the Sun is covered from your place is worked out from its Besselian elements, which describe the Moon's shadow, and is good to about one part in a hundred. More in <a href="/sources">Sources</a>.</li>
         <li>What can be seen from your place, and the drawings of the sky, are worked out on your own device from the place you chose on the <a href="/sky#where">sky map</a>. If you have chosen none, it is a guess from your device's clock. Nothing about it is sent to us.</li>
         <li>Meteor showers are the main ones of the International Meteor Organization's list, with its rate for a perfect sky; the peak is the moment the Earth reaches the same point of its orbit as in that list, and the night named is the one whose morning is nearest the best hours after it.</li>
         <li>The Moon's nearest and farthest points are its distance from the centre of the Earth, and are given to the nearest 100 km.</li>
@@ -243,7 +244,7 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
     const sky = skyStuff(d.stars, (n) => d.stars[n * 5 + 3], d.names, d.figures);
     const front = eventSky(sky, item(next), here, { W: 1900, H: 900, x: 0.66, foot: 0.7 });
     if (front) {
-      $('.ev-sky')!.innerHTML = front.svg; $('#ev-cap-t')!.textContent = front.caption; $('#ev-stars')!.hidden = item(next).kind === 'eclipse';
+      $('.ev-sky')!.innerHTML = front.svg; $('#ev-cap-t')!.textContent = front.caption; $('#ev-by')!.textContent = item(next).kind === 'eclipse' ? ', from NASA Goddard’s eclipse predictions' : '; stars: HYG, CC BY-SA 4.0';
       $('#ev-next-go')!.textContent = `${goes(next)}${turn(next, front)}`;
     }
     if (moved) for (const a of cards.filter((c) => c.isConnected)) {
