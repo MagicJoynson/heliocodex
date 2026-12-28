@@ -91,6 +91,8 @@ svg.sheet { display: block; width: 100%; height: auto; font-family: var(--r-seri
 .at:has(.deep) .ar i { width: 6px; height: 6px; border: 0; background: var(--ink-soft); }
 
 .ar-heads, .ar summary { display: grid; grid-template-columns: 30px minmax(0, 1fr) 6.7rem 5rem; gap: 0 .4rem; }
+/* stars and galaxies: short distances, and light given in words, which need the wider column */
+@media screen and (min-width: 23.01em) { .at:has(.deep) .ar-heads, .at:has(.deep) .ar summary { grid-template-columns: 30px minmax(0, 1fr) 4.9rem 6.8rem; } }
 .ar-heads { margin: 0; padding: 0 0 .35rem; }
 .ar-heads span:first-child { grid-column: 1 / 3; }
 .ar-heads span + span, .ar summary > span { text-align: right; }

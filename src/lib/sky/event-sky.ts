@@ -4,7 +4,7 @@
 import { eclipseFrom, solarSeen } from './answers';
 import type { Item } from './calendar';
 import { fromEngine, fromEquator2000, moment, moonSky, planetFromEarth, sunFromEarth, toSky, type Moment, type Vec } from './place';
-import { NAKED, NAME, SHOWERS, nightEdges, planetLook, planetLL, apart } from './week';
+import { NAKED, NAME, SHOWERS, moonLit, nightEdges, planetLook, planetLL, apart } from './week';
 import { wayOf } from './words';
 
 const RAD = Math.PI / 180, LOW = 7;
@@ -59,12 +59,51 @@ export function seenFrom(e: Item, p: Place): { seen: boolean; words: string } {
   return alt < LOW ? { seen: false, words: `${far()}From ${p.from} it is too low${e.kind === 'opposition' ? '' : ' in the twilight'} to see well.` } : { seen: true, words: '' };
 }
 
+/** What someone new would go outside for, in plain words, or nothing: Mercury and the outer two planets are too hard to find for a
+ *  first try, and a shower under a bright Moon or with few meteors disappoints. An eclipse of the Sun is named for how it looks there. */
+export function outing(e: Item, p: Place): string | undefined {
+  if (e.kind === 'eclipse') {
+    if (e.title.includes('solar')) return `${solarSeen(e.at, p.lat, p.lon).cover > 1 && e.title.startsWith('Total') ? 'Total' : 'Partial'} eclipse of the Sun`;
+    return e.title.startsWith('Penumbral') ? undefined : e.title.replace(' lunar eclipse', ' eclipse of the Moon');
+  }
+  const first = e.title.split(' ')[0];
+  if (e.kind === 'pair') return /Uranus|Neptune|Mercury/.test(e.title) ? undefined : e.title.replace(' close', ' side by side');
+  if (e.kind === 'elongation') return first === 'Venus' ? `Venus, bright in the ${e.title.endsWith('east') ? 'evening' : 'morning'} sky` : undefined;
+  if (e.kind === 'opposition') return /Uranus|Neptune/.test(first) ? undefined : `${first} at its best, all night`;
+  const s = showerOf(e);
+  return s && s.zhr >= 40 && moonLit(e.at).lit < 0.65 ? `Shooting stars: the ${s.name}` : undefined;
+}
+/** When to look for an eclipse from a place, and how much of it there is. */
+export function eclipseLine(e: Item, p: Place): string {
+  const at = e.title.includes('solar') ? solarSeen(e.at, p.lat, p.lon).at : e.at;
+  return `${at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: p.zone })}. ${eclipseFrom(e, p).words}`;
+}
+/** The Sun as the Moon covers it from that place, or the Moon as far into the Earth's shadow as it goes. */
+function eclipseDrawing(e: Item, p: Place, W: number, H: number, mid: number): Scene | null {
+  const x = W * mid, y = H * 0.42, R = H * 0.23, id = `${e.at.getTime().toString(36)}${W}`;
+  const wrap = (alt: string, defs: string, s: string) => `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${alt}"><defs>${defs}</defs><rect width="${W}" height="${H}" fill="#05060a"/>${s}</svg>`;
+  if (e.title.includes('solar')) {
+    const best = solarSeen(e.at, p.lat, p.lon), m = moment(best.at, p.lat, p.lon), sun = toSky(sunFromEarth(m.T), m), moon = moonSky(m), u = R / 0.2666;
+    if (best.cover <= 0) return null;
+    const mx = x + (((moon.azDeg - sun.azDeg + 540) % 360) - 180) * Math.cos(sun.altDeg * RAD) * u, my = y - (moon.altDeg - sun.altDeg) * u, r = (Math.asin(1737.4 / moon.km) / RAD) * u;
+    const alt = `The Sun with ${best.cover > 1 ? 'all' : 'part'} of its disc hidden by the Moon.`, time = best.at.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: p.zone }), day = best.at.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: p.zone });
+    const svg = wrap(alt, `<radialGradient id="e${id}"><stop offset=".55" stop-color="#ffb347" stop-opacity=".28"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>`, `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R * 1.7)}" fill="url(#e${id})"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="#ffb347"/><circle cx="${n1(mx)}" cy="${n1(my)}" r="${n1(r)}" fill="#05060a"/>`);
+    return { svg, alt, caption: `The Sun through eclipse glasses, from ${p.from} at ${time} on ${day}, when the most is covered.`, way: wayOf(sun.azDeg), high: sun.altDeg, away: false };
+  }
+  const k = parseFloat((e.figure ?? '').replace('Magnitude ', ''));
+  if (!(k > 0)) return null;
+  const U = R * 2.65, alt = k >= 1 ? 'The full Moon, dark red in the Earth’s shadow.' : 'The full Moon with part of it in dark red shadow.';
+  const svg = wrap(alt, `<clipPath id="e${id}"><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}"/></clipPath>`, `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(R)}" fill="#d8d4cb"/><circle cx="${n1(x)}" cy="${n1(y - R + 2 * R * k - U)}" r="${n1(U)}" fill="${k >= 1 ? '#6b2e1c' : '#3a1a12'}" fill-opacity=".94" clip-path="url(#e${id})"/>`);
+  return { svg, alt, caption: `The Moon at the deepest of the eclipse${k >= 1 ? '' : `, with ${Math.round(k * 100)}% of its width in the Earth’s shadow. Which side goes dark is not worked out here`}.`, way: '', high: 0, away: false };
+}
+
 /** How far the lit side is turned from the picture's right, clockwise, so that it faces the Sun. */
 const moonTurn = (a: { altDeg: number; azDeg: number }, b: { altDeg: number; azDeg: number }) => { const A = a.altDeg * RAD, B = b.altDeg * RAD, d = (b.azDeg - a.azDeg) * RAD; return -Math.atan2(Math.cos(A) * Math.sin(B) - Math.sin(A) * Math.cos(B) * Math.cos(d), Math.cos(B) * Math.sin(d)) / RAD; };
 const n1 = (n: number) => String(Math.round(n * 10) / 10);
 export interface Scene { svg: string; caption: string; alt: string; /** which way to look, and how high it stands */ way: string; high: number; /** drawn from another place, because it is too low from the one asked for */ away: boolean }
 /** `x` is where the subject stands across the picture and `foot` where the ground begins, both as parts of its size. */
 export function eventSky(d: SkyStuff, e: Item, place: Place, { W = 1200, H = 760, x: mid = 0.5, foot = 0.9 } = {}): Scene | null {
+  if (e.kind === 'eclipse') return eclipseDrawing(e, place, W, H, mid);
   const shower = showerOf(e), ids = planetsIn(e);
   if (!shower && !ids.length) return null;
   const id = `${e.at.getTime().toString(36)}${W}`, tries = [place, place.lat > 0 ? SYDNEY : LONDON].map((p) => ({ p, ...hour(e, p) })), pick = tries[0].alt >= LOW || tries[0].alt >= tries[1].alt ? tries[0] : tries[1];

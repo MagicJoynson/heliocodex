@@ -9,7 +9,7 @@ import { moonLit, SHOWERS, eastOfSun } from '../../lib/sky/week';
 import type { Item } from '../../lib/sky/calendar';
 import { see3d } from '../../lib/sky/see3d';
 import { eventMark } from '../../lib/sky/event-mark';
-import { eventSky, seenFrom, LONDON } from '../../lib/sky/event-sky';
+import { eclipseLine, eventSky, outing, seenFrom, LONDON } from '../../lib/sky/event-sky';
 import { band, type Night } from '../../lib/sky/event-band';
 import { SKY } from '../../lib/sky/event-sky-files';
 import '../../styles/events.css';
@@ -20,23 +20,12 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const day = (d: Date) => `${d.toLocaleDateString('en-GB', { weekday: 'short', timeZone: 'UTC' })} ${d.getUTCDate()} ${MONTHS[d.getUTCMonth()].slice(0, 3)}`;
 const clock = (d: Date) => `${String(d.getUTCHours()).padStart(2, '0')}:${String(d.getUTCMinutes()).padStart(2, '0')} UT`;
 
-// What someone new would go outside for, in plain words, or nothing: Mercury and the outer two planets are too hard
-// to find for a first try, and a shower under a bright Moon or with few meteors disappoints.
-const plain = (e: Item): string | undefined => {
-  // (an eclipse of the Sun is seen only along a part of the Earth we cannot know is the reader's: the next great one has its own place below)
-  if (e.kind === 'eclipse') return /^(Total|Partial) lunar/.test(e.title) ? short(e) : undefined;
-  if (e.kind === 'pair') return /Uranus|Neptune|Mercury/.test(e.title) ? undefined : e.title.replace(' close', ' side by side');
-  if (e.kind === 'elongation') return e.title.startsWith('Venus') ? `Venus, bright in the ${e.title.endsWith('east') ? 'evening' : 'morning'} sky` : undefined;
-  if (e.kind === 'opposition') return /^(Uranus|Neptune)/.test(e.title) ? undefined : `${e.title.split(' ')[0]} at its best, all night`;
-  if (e.kind !== 'meteors') return undefined;
-  const s = SHOWERS.find((x) => e.title === `${x.name} meteor shower`);
-  return s && s.zhr >= 40 && moonLit(e.at).lit < 0.65 ? `Shooting stars: the ${s.name}` : undefined;
-};
+const plain = (e: Item) => outing(e, LONDON);
 // A planet is bright for weeks, so the exact moment alone would mislead: say the span of nights, and keep the moment under it
 const on = (d: Date) => `${d.getUTCDate()} ${MONTHS[d.getUTCMonth()]}`;
 const part = (e: Item) => { const east = eastOfSun(e.title.split(' ')[0].toLowerCase(), e.at); return e.kind === 'opposition' || Math.abs(east) > 120 ? 'night' : east > 0 ? 'evening' : 'morning'; };
 const go = (e: Item): string | undefined => (e.kind === 'meteors' ? `Night of ${showerNight(e.at).words}. ${showerNight(e.at).best}`
-  : e.kind === 'eclipse' || e.kind === 'near' || e.kind === 'far' ? undefined
+  : e.kind === 'eclipse' ? eclipseLine(e, LONDON) : e.kind === 'near' || e.kind === 'far' ? undefined
   : `Any clear ${part(e)} around ${on(e.at)}${{ evening: ', after sunset', morning: ', before sunrise', night: '' }[part(e)]}.`);
 const look = (e: Item) => (e.kind === 'meteors' ? `Night of ${showerNight(e.at).words}` : e.kind === 'opposition' ? `All night, around ${on(e.at)}` : `${{ evening: 'Evenings', morning: 'Mornings', night: 'Nights' }[part(e)]} around ${on(e.at)}`);
 // which way, where the sky was drawn for the event itself
@@ -147,7 +136,7 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
         <p class="ev-more"><a href={`#${key(first)}`}>More about it</a></p>
       </div>}
       <p class="ev-place">Worked out for <b id="ev-from">London</b>. <a href="/sky#where">Change place</a></p>
-      {front && <p class="ev-cap"><b data-k="diagram">A drawing.</b> <span id="ev-cap-t">{front.caption}</span> <span class="cap-credit">Heliocodex; stars: HYG, CC BY-SA 4.0</span></p>}
+      {front && <p class="ev-cap"><b data-k="diagram">A drawing.</b> <span id="ev-cap-t">{front.caption}</span> <span class="cap-credit">Heliocodex<span id="ev-stars" hidden={first!.kind === 'eclipse'}>; stars: HYG, CC BY-SA 4.0</span></span></p>}
     </div>
     <nav class="ev-band" data-nights={JSON.stringify(nights.map((n) => [n.at, n.name, n.key, n.worth]))} aria-label="The best nights of the next two years">
       {[[t0, t1, 1120, 186, 14, 50], [t0, mid, 360, 150, 14.5, 60], [mid, t1, 360, 150, 14.5, 60]].map(([a, b, w, h, size, least], i) => <svg class={i ? 'thin' : 'wide'} viewBox={`0 0 ${w} ${h}`} data-line={JSON.stringify([a, b, w, h, size, least])} set:html={band(nights, a, b, w, h, size, least)} />)}
@@ -159,7 +148,7 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
     <section class="ev-q" aria-labelledby={q.id}>
       <h2 class="ev-qh" id={q.id}>{q.name} <span>{q.year}</span></h2>
       {[q.lead, ...q.good].map((e, i) => { const p = pic(e, !i), v = see3d(e.title, e.at), great = e.title.startsWith('Total solar') && e.at.toISOString().startsWith('2027-08-02'); return (
-        <article class={i ? 'ev-good' : 'ev-lead'} id={key(e)} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-e={JSON.stringify([e.kind, e.title, e.at.getTime()])} data-worth={q.score(e)} data-plain={plain(e)} data-go={go(e)}>
+        <article class={i ? 'ev-good' : 'ev-lead'} id={key(e)} data-at={e.kind === 'meteors' ? showerNight(e.at).ends.getTime() : e.at.getTime()} data-e={JSON.stringify([e.kind, e.title, e.at.getTime(), e.figure])} data-worth={q.score(e)} data-go={go(e)}>
           {p && <figure data-sky={p.sky}>
             {p.src ? <img src={p.src} alt={p.alt} width={p.w} height={p.h} loading="lazy" decoding="async" class={/jupiter|mars|saturn/.test(p.src) ? 'globe' : undefined} /> : <div set:html={p.svg} />}
             <figcaption><b data-k={p.kind}>{p.says}</b> <span class="ev-cap-t">{p.cap}</span> <span class="cap-credit">Credit: {p.credit}.</span></figcaption>
@@ -206,12 +195,12 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
 <script>
   import { herePlace } from '../../lib/sky/remember';
   import type { Item } from '../../lib/sky/calendar';
-  import { eventSky, seenFrom, skyStuff, LONDON } from '../../lib/sky/event-sky';
+  import { eclipseLine, eventSky, outing, seenFrom, skyStuff, LONDON } from '../../lib/sky/event-sky';
   import { band } from '../../lib/sky/event-band';
   import { brightSky } from '../../lib/sky/opening';
   const $ = <T extends Element = HTMLElement>(q: string, from: ParentNode = document) => from.querySelector<T>(q), all = <T extends Element = HTMLElement>(q: string, from: ParentNode = document) => [...from.querySelectorAll<T>(q)];
   const now = Date.now(), here = herePlace(), moved = Math.abs(here.lat - LONDON.lat) > 0.3 || Math.abs(here.lon - LONDON.lon) > 0.5;
-  const item = (a: HTMLElement): Item => { const [kind, title, at] = JSON.parse(a.dataset.e!); return { kind, title, at: new Date(at), text: '' }; };
+  const item = (a: HTMLElement): Item => { const [kind, title, at, figure] = JSON.parse(a.dataset.e!); return { kind, title, at: new Date(at), figure, text: '' }; };
   // the page was drawn when the site was built: what has gone by since then goes
   for (const e of all<HTMLElement | SVGElement>('.ev-q [data-at], .ev-band [data-at]')) if (+e.dataset.at! < now) e.remove();
   for (const q of all('.ev-q')) if (!$('article, li', q)) q.remove();
@@ -242,10 +231,11 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
     const after = mine.filter((a) => a !== best).sort((a, b) => +a.dataset.at! - +b.dataset.at!);
     $('.ev-qh', q)!.after(best, ...after);
   }
-  const next = cards.filter((a) => a.isConnected && a.dataset.plain && sees.get(a) !== false).sort((a, b) => +a.dataset.at! - +b.dataset.at!)[0], box = $('#ev-next'), later = !!box && !!next && box.dataset.key !== next.id;
+  const next = cards.filter((a) => a.isConnected && outing(item(a), here) && sees.get(a) !== false).sort((a, b) => +a.dataset.at! - +b.dataset.at!)[0], box = $('#ev-next'), later = !!box && !!next && box.dataset.key !== next.id;
   const turn = (a: HTMLElement, s: ReturnType<typeof eventSky>) => (s && !s.away && /elongation|pair/.test(a.dataset.e!) ? ` Look ${s.high < 15 ? 'low in the ' : ''}${s.way}.` : '');
-  if (later) {
-    $('#ev-next-t')!.textContent = next.dataset.plain!; $('#ev-next-go')!.textContent = next.dataset.go ?? $('.ev-when', next)!.textContent;
+  const goes = (a: HTMLElement) => (item(a).kind === 'eclipse' ? eclipseLine(item(a), here) : a.dataset.go!);
+  if (next && (later || moved)) {
+    $('#ev-next-t')!.textContent = outing(item(next), here)!; $('#ev-next-go')!.textContent = goes(next);
     $<HTMLAnchorElement>('.ev-more a', box!)!.href = `#${next.id}`;
   }
   // the sky is drawn again where the page's own drawing is of another place or another night
@@ -253,8 +243,8 @@ const front = first && eventSky(SKY, first, LONDON, { W: 1900, H: 900, x: 0.66, 
     const sky = skyStuff(d.stars, (n) => d.stars[n * 5 + 3], d.names, d.figures);
     const front = eventSky(sky, item(next), here, { W: 1900, H: 900, x: 0.66, foot: 0.7 });
     if (front) {
-      $('.ev-sky')!.innerHTML = front.svg; $('#ev-cap-t')!.textContent = front.caption;
-      $('#ev-next-go')!.textContent = `${next.dataset.go}${turn(next, front)}`;
+      $('.ev-sky')!.innerHTML = front.svg; $('#ev-cap-t')!.textContent = front.caption; $('#ev-stars')!.hidden = item(next).kind === 'eclipse';
+      $('#ev-next-go')!.textContent = `${goes(next)}${turn(next, front)}`;
     }
     if (moved) for (const a of cards.filter((c) => c.isConnected)) {
       const f = $('figure[data-sky]', a), s = f && eventSky(sky, item(a), here);

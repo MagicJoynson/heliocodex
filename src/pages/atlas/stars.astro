@@ -51,13 +51,13 @@ const light = (v: number) => (v >= 1 ? v.toLocaleString('en-GB', { maximumSignif
 const named = nearStars.filter((s) => s.name);
 // two stars of one system can share a name in the catalogue: the brighter is A and the fainter B, and the star's page is A's
 const listed = named.map((s) => {
-  const same = named.filter((o) => o.name === s.name).sort((a, b) => a.absMag - b.absMag), k = same.indexOf(s), slug = slugOf(s.name);
-  return { s, slug, id: k ? `${slug}-${'abc'[k]}` : slug, name: same.length > 1 ? `${s.name} ${'ABC'[k]}` : s.name, page: k === 0 };
+  const same = named.filter((o) => o.name === s.name).sort((a, b) => a.absMag - b.absMag), k = same.indexOf(s), slug = slugOf(s.name), called = s.name.endsWith(' A') ? s.name : CALL[s.name] ?? s.name;
+  return { s, slug, id: k ? `${slug}-${'abc'[k]}` : slug, name: same.length > 1 ? `${called} ${'ABC'[k]}` : called, page: k === 0 };
 });
 const rows: Row[] = listed.map(({ s, slug, id, name, page }) => ({
   id, name, cols: [s.ly.toFixed(2), light(sunLight(s.absMag))],
   more: [
-    ...(CALL[s.name] ? [['Shown', `as ${CALL[s.name]}`] as [string, string]] : []),
+    ...(CALL[s.name] && !s.name.endsWith(' A') ? [['Also called', s.name] as [string, string]] : []),
     ['Height', `${Math.abs(s.p[2]).toFixed(1)} light years ${s.p[2] >= 0 ? 'above' : 'below'} the Sun’s own level`],
   ],
   links: page ? [{ href: `/stars/${slug}`, text: `${name}’s page` }] : [],

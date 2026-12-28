@@ -9,7 +9,8 @@ import { evening } from './evening';
 import { nextSeen, seenAt, tonightAt, tonightWords, whichEvening } from './tonight';
 import { planetLine } from './planet-tonight';
 import { upcoming } from './upcoming';
-import { eventSky, seenFrom, LONDON } from './event-sky';
+import { eclipseLine, eventSky, outing, seenFrom, LONDON } from './event-sky';
+import { wayOf } from './words';
 import { SKY } from './event-sky-files';
 import { chooseSights, nextSight, whenSaid } from './sights';
 import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, fromEquator2000, type Vec } from './place';
@@ -477,6 +478,15 @@ test('Sky events: a night is only offered where it can be seen, and is drawn fro
   must(seenFrom(perseids, LONDON).seen && /does not rise there/.test(seenFrom(perseids, sydney).words), 'the Perseids are a northern shower');
   must(!seenFrom(pair, LONDON).seen && seenFrom(pair, sydney).seen, 'Venus and Saturn in May 2027 are too low from London');
   must(/dark enough/.test(seenFrom(on('2028-06-13', 'Venus and Mars'), tromso).words), 'no dark sky in Tromsø in June');
+  // the first of August 2027: the Sun is part covered from London the next morning, and comes before Saturn in October
+  const next = (p: typeof LONDON) => list.find((x) => x.at.getTime() > Date.parse('2027-08-01T12:00:00Z') && outing(x, p) && seenFrom(x, p).seen)!;
+  must(next(LONDON) === egypt && outing(egypt, LONDON) === 'Partial eclipse of the Sun' && /^2 August\. .*deepest about 10:00\..*glasses/.test(eclipseLine(egypt, LONDON)), `London is offered ${next(LONDON).title}: ${eclipseLine(egypt, LONDON)}`);
+  must(next(sydney) !== egypt, 'Sydney is offered an eclipse it cannot see');
+  must(outing(egypt, { lat: 25.7, lon: 32.6, zone: 'Africa/Cairo', from: 'Luxor' }) === 'Total eclipse of the Sun', 'Luxor has it whole');
+  // every eclipse on offer has a drawing of its own, so that another night's sky never stands behind its name
+  for (const e of list.filter((x) => x.kind === 'eclipse')) for (const p of [LONDON, sydney, tromso]) if (outing(e, p) && seenFrom(e, p).seen) must(!!eventSky(SKY, e, p) && !/NaN|undefined/.test(eventSky(SKY, e, p)!.svg), `${e.title} has no drawing from ${p.from}`);
+  // a way close to the line between two is named for the line
+  must(wayOf(155) === 'south-south-east' && wayOf(158) === 'south-south-east' && wayOf(135) === 'south-east' && wayOf(178) === 'south' && wayOf(-2) === 'north' && wayOf(338) === 'north-north-west', 'the ways');
   // from London the pair is drawn from the south and says so; a place that sees it is drawn itself
   const there = eventSky(SKY, pair, LONDON)!, here = eventSky(SKY, pair, sydney)!;
   must(there.away && there.caption.includes('from Sydney') && !here.away, 'the drawing names the place it is drawn for');

@@ -44,6 +44,13 @@
   .cp-try { order: 6; }
   .cp-facts th:last-child, .cp-facts td:last-child { display: none; }
 }
+/* a phone with its text made much larger: what is compared takes a line, and the two figures share the next */
+@media (max-width: 19em) {
+  .cp-facts table { font-size: min(1.1rem, 7.4vw); }
+  .cp-facts tr { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .cp-facts tr > :first-child { grid-column: 1 / -1; padding-bottom: 0; }
+  .cp-facts th, .cp-facts td { border: 0; overflow-wrap: anywhere; }
+}
 @media print {
   .cp { height: auto; min-height: 0; }
   .cp-pick, .cp-try, .cp .cp-view { display: none; }
