@@ -18,7 +18,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { NEXT, nextFor } from '../margin/next';
 import { chainFor, LADDER, pick, PLACE_NAMES, type MarginData } from '../margin/pick';
 import { places } from './places';
-import { LY_PER_PC, R, R0_PC, armAngle, clusters, dotPath, groupGalaxies, limits, milkyWay, modelOnPage, nearStars, onPage, skyStars, webGalaxies } from './deep';
+import { LY_PER_PC, R, R0_PC, armAngle, clusters, dotPath, groupGalaxies, limits, milkyWay, mistaken, modelOnPage, nearStars, onPage, skyStars, webGalaxies } from './deep';
 import { inStep, lists as smallLists, offChart, shown as smallShown, smallBodiesPlate } from './plates/small-bodies';
 import { smallBodies, smallSpread } from '../../../data/bodies/index';
 
@@ -595,4 +595,11 @@ test('where to next: the nearest subject with a list wins, and the visitor is ne
   assert.equal(nextFor(['jupiter'], 'jupiter', () => false).length, 0);
   assert.ok(nextFor(['jupiter'], 'europa', all).every((n) => n.target !== 'europa'));
   assert.equal(nextFor(['nowhere'], 'nowhere', all).length, 0);
+});
+
+test('a star name does not stand over a larger star that could be taken for its own', () => {
+  // Barnard's Star, and the larger star beside it on the chart of 20 light years
+  const own = { x: -60.8, y: -101.2, r: 2.7, id: '' }, larger = { x: -124.7, y: -97.5, r: 3.2, id: '' }, w = widthOf("Barnard's Star", 23);
+  assert.ok(mistaken([-114.6 - w / 2, -123.3, -114.6 + w / 2, -107.9], own, [larger], 23), 'centred over the larger star');
+  assert.ok(!mistaken([-67.5 - w, -108.8, -67.5, -93.4], own, [larger], 23), 'ending at its own star');
 });

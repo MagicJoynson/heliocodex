@@ -126,11 +126,11 @@ export function placeLabels(points: { x: number; y: number; r: number; text: str
   return { placed, dropped };
 }
 
-/** Whether a star's name is too far from it to be read as its own, or could be read as another star's: that one stands nearer to it, under its first or last letter, or in line with it at an end where its own star isn't. A faint star may lie hidden behind the middle of a name. */
+/** Whether a star's name is too far from it to be read as its own, or could be read as another star's: that one stands nearer to it, under its first or last letter, in line with it at an end where its own star isn't, or, being the larger, over or under it and nearly as close. A faint star may lie hidden behind the middle of a name. */
 export function mistaken(b: Box, own: Disc, others: Disc[], size: number): boolean {
   const away = (d: Disc) => reach(b, d.x, d.y) - d.r, hidden = (d: Disc) => d.r < 3.6 && d.x > b[0] + size / 2 && d.x < b[2] - size / 2 && d.y > b[1] + size * 0.12 && d.y < b[3];
   const middle = (b[1] + b[3]) / 2, inLine = (d: Disc) => Math.abs(d.y - middle) < size / 2, end = (d: Disc) => (d.x < b[0] ? -1 : d.x > b[2] ? 1 : 0);
-  return away(own) > size * 0.6 || others.some((d) => !hidden(d) && (away(d) <= Math.max(1, away(own)) || (inLine(d) && end(d) !== 0 && !(inLine(own) && end(own) === end(d)) && away(d) < size)));
+  return away(own) > size * 0.6 || others.some((d) => !hidden(d) && (away(d) <= Math.max(1, away(own)) || (d.r > own.r && !inLine(own) && end(d) === 0 && away(d) < away(own) + size / 4) || (inLine(d) && end(d) !== 0 && !(inLine(own) && end(own) === end(d)) && away(d) < size)));
 }
 
 /** Where a name is written, and which end of it is held there: the end beside its star, so that the gap stays the same whatever the letters' true width. */
