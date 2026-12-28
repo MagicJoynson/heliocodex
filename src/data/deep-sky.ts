@@ -5024,16 +5024,16 @@ export const DEEP_SKY: DeepSky[] = [
     also: 'M76 Messier 76 Little Dumbbell Cork Butterfly Barbell NGC 650 NGC 651 planetary nebula Perseus',
     cells: [
       { key: 'distance', value: 'About 2,500', unit: 'light years', note: 'Very uncertain.' },
-      { key: 'size', value: 'About 0.7', unit: 'light years across', note: 'Also uncertain.' },
+      { key: 'size', value: 'About 2', unit: 'light years across', note: 'Worked out here from its size in our sky, about 3 arcminutes, at 2,500 light years. If it is farther off, it is larger.' },
       { key: 'type', value: 'Planetary nebula', note: 'A shell of gas thrown off by a dying star.' },
-      { key: 'seen', label: 'Brightness', value: 'Needs a telescope', note: 'Fainter than magnitude 12, and its light is spread thinly.' },
+      { key: 'seen', label: 'Brightness', value: 'Needs a telescope', note: 'About magnitude 10 to the eye, and its light is spread thinly.' },
     ],
     chapters: [
       {
         title: 'What it is',
         paras: [
-          'Messier 76 is a planetary nebula in Perseus. It has been called the Cork, the Butterfly and the Barbell Nebula, but most often it is called the Little Dumbbell. NOIRLab puts it about 2,500 light years away and about 0.7 light years across, and calls both figures very uncertain. ESA/Hubble gives the distance as 3,400 light years.',
-          'Herschel thought it was two nebulae that he could not separate, so it has two NGC numbers, 650 and 651. It is among the faintest objects in Messier’s list: fainter than magnitude 12 in total light, with its glow spread thinly.',
+          'Messier 76 is a planetary nebula in Perseus. It has been called the Cork, the Butterfly and the Barbell Nebula, but most often it is called the Little Dumbbell. NOIRLab puts it about 2,500 light years away and calls that very uncertain. ESA/Hubble gives 3,400 light years. In our sky it is about 3 arcminutes long, a tenth of the width of the full Moon, which makes it about 2 light years across at the nearer distance and about 3 at the farther one.',
+          'Herschel thought it was two nebulae that he could not separate, so it has two NGC numbers, 650 and 651. It is among the faintest objects in Messier’s list: about magnitude 10 to the eye, with its glow spread thinly. Some lists, NASA’s among them, give magnitude 12, but observers find it brighter than that.',
         ],
       },
       {
@@ -5057,12 +5057,15 @@ export const DEEP_SKY: DeepSky[] = [
       alt: 'A glowing nebula with a bright pink and white bar in the middle and a round blue lobe edged with orange on each side, among stars.',
       caption: '<b data-k="photograph">A photograph in colours built from filters.</b> The Little Dumbbell, from the Hubble Space Telescope, reduced in size. Credit: NASA, ESA, STScI, A. Pagan (STScI). CC BY 4.0.',
     },
-    unknown: ['Both its distance and its size are very uncertain. The distance is given as about 2,500 light years by one source and 3,400 by another, and the size as about 0.7 light years.',
+    unknown: ['Both its distance and its size are very uncertain. The distance is given as about 2,500 light years by one source and 3,400 by another, so its true size could be about 2 light years or about 3. NOIRLab’s page gives about 0.7 light years and calls it very uncertain. That does not fit the whole nebula’s size in our sky at either distance.',
       'It is still unclear how the central star shaped the gas it shed. The candidates are a pair of rings sharing an axis, or a warped pair of rings on a cone. Neither matches the measured brightness and speeds exactly, and the cone matches slightly better.'],
     lessons: ['nebulae-and-star-birth', 'how-stars-live-and-die'],
     sources: [
       { label: 'NOIRLab, image noao-m76-kpno-0-9-meter: M76', url: 'https://noirlab.edu/public/images/noao-m76-kpno-0-9-meter/' },
       { label: 'ESA/Hubble, heic2408a: Little Dumbbell Nebula (M76)', url: 'https://esahubble.org/images/heic2408a/' },
+      { label: 'British Astronomical Association: M76, for its size in our sky', url: 'https://britastro.org/2017/m76-the-dumbbell-nebulas-neglected-little-brother' },
+      { label: 'Astronomy Now: Track down Messier 76, for its brightness to the eye', url: 'https://astronomynow.com/?p=36088' },
+      { label: 'Skyhound: The Little Dumbbell, for the lists that give 12', url: 'https://observing.skyhound.com/archives/nov/M_76.html' },
     ],
   },
   {

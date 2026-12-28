@@ -108,7 +108,6 @@ p { margin: 0 0 1em; max-width: 33em; } /* 33em, not 66ch: the same width in Spe
 .bars { display: grid; gap: 10px; }
 .bar-row { display: grid; grid-template-columns: 9rem 1fr auto; gap: 10px; align-items: center; font-size: 0.88rem; }
 .note { color: var(--ink-faint); font-size: .9375rem; margin-top: 10px; }
-.moons { padding: 0; margin: 0; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 

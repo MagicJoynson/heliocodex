@@ -111,6 +111,8 @@ export interface Body {
   orbit: Orbit;
   /** Radius of the sphere with the same volume. Missing for moons known only as a point of light. */
   meanRadiusKm?: number;
+  /** How far out that radius may be, where its source says. From a tenth of the radius up, a page says "about". */
+  radiusErrorKm?: number;
   /** Semi-axes, where the body is clearly not a sphere. */
   radiiKm?: [number, number, number];
   /** Gravitational parameter GM, km³/s². Mass in kg is this divided by 6.6743e-20. */

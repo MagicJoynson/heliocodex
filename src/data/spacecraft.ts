@@ -21,8 +21,6 @@ export interface Craft {
   picture?: { src: string; width: number; height: number; alt: string; caption: string };
   /** For the list of spacecraft, where the picture is shown small: a closer crop, if the whole one would lose its subject. */
   close?: Craft['picture'];
-  /** A second picture, shown with the first chapter: what the craft saw. */
-  also?: Craft['picture'];
   /** What the page's opening picture shows, said before the lead, where the picture needs it. */
   shows?: string;
   /** The words on the small picture of the craft that stands on the page's opening photograph, which the craft took (CRAFT_OPENINGS). */

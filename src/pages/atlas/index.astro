@@ -25,16 +25,15 @@ const stepsIn = (from: number, to: number) => RULES.map((r, k) => ({ r, k })).fi
 const landmarksIn = (from: number, to: number) => wide.placed.filter((p) => p.rank === 0 && p.y >= from && p.y < to).sort((a, b) => a.y - b.y);
 const FIRST = 'worlds';
 
-const count = (id: string) => allBodies.filter((b) => b.parent === id).length;
 const charts = [
   { href: '/atlas/solar-system', name: 'The Solar System from above', what: 'Eight planets and nine dwarf planets on their real orbits, in three drawings.' },
-  { href: '/atlas/small-bodies', name: 'Asteroids and comets', what: 'Twenty-six small bodies on their real orbits, and a count of where all the known asteroids are.' },
-  ...Object.entries(plates).map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title, what: id === 'earth' ? 'One moon, and the path it really follows.' : count(id) === 1 ? 'Its one known moon, on its orbit.' : count(id) === 2 ? 'Both of its moons, each on its own orbit.' : `All ${count(id)} known moons, each on its own orbit.` })),
+  { href: '/atlas/small-bodies', name: 'Asteroids and comets', what: 'Twenty-eight small bodies on their real orbits, and a count of where all the known asteroids are.' },
+  ...Object.entries(plates).map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title, what: id === 'earth' ? 'One moon, and the path it really follows.' : moonCount(id) === 1 ? 'Its one known moon, on its orbit.' : moonCount(id) === 2 ? 'Both of its moons, each on its own orbit.' : `Its ${moonCount(id)} known moons, on their own orbits.` })),
   { href: '/atlas/stars', name: 'The stars round the Sun', what: 'The stars within 20 light years, and the stars you can see by eye, each at its measured distance.' },
   { href: '/atlas/galaxies', name: 'Our galaxy and the others', what: 'The Milky Way as a model, the small galaxies round it, the Local Group and the cosmic web.' },
 ];
 // the moon charts are many and alike, so they sit together as one line of worlds and counts
-const moonCharts = Object.entries(plates).filter(([id]) => id !== 'earth').map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title.replace(/^The moons? of /, ''), n: Math.max(count(id), moonCount(id)) }));
+const moonCharts = Object.entries(plates).filter(([id]) => id !== 'earth').map(([id, spec]) => ({ href: `/atlas/${id}`, name: spec.title.replace(/^The moons? of /, ''), n: moonCount(id) }));
 const mainCharts = charts.filter((c) => !moonCharts.some((m) => m.href === c.href));
 // the rings: each chart or view at how far out it reaches, in metres, on a log scale
 const LY = 9.461e15, AU = 1.496e11;
@@ -62,7 +61,7 @@ const bySize = [...landmarks].sort((a, b) => a.metres - b.metres);
 const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked out here from a measured figure.' } as const;
 ---
 <Reading title="The atlas" path="/atlas" description="Charts of the Solar System, its moons, nearby stars and the galaxies, drawn to scale, with one ruler from a person to the edge of the visible universe.">
-  <header class="reading-head with-pic" style="--pic: url(/img/home/atlas.jpg)">
+  <header class="reading-head with-pic" style="--pic: url(/img/home/atlas-front.webp)">
     <p class="label">Atlas</p>
     <h1>The atlas</h1>
     <p class="lead">Flat charts of everything in the 3D model, drawn to scale and good enough to print. Below them, one ruler that runs from your own height to the edge of what can be seen.</p>
@@ -71,7 +70,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   <section class="row wide previews" aria-label="Six of the charts, nearest first">
     <ul>
       {previews.map((c) => (
-        <li><a href={`/atlas/${c.id}`}><span class="pv-pic"><img src={`/img/atlas/${c.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" />{(previewNames[c.id as keyof typeof previewNames] as [string, number, number][]).map(([name, x, y]) => <span class="pv-on" aria-hidden="true" style={`left:${Math.max(14, Math.min(86, x))}%;top:${y}%`}>{name}</span>)}</span><span class="pv-name">{c.name}</span><span class="pv-far">{c.far}</span></a></li>
+        <li><a href={`/atlas/${c.id}`}><span class="pv-pic"><img src={`/img/atlas/${c.id}.webp`} alt="" width="800" height="800" loading="lazy" decoding="async" />{(previewNames[c.id as keyof typeof previewNames] as [string, number, number, string?][]).map(([name, x, y, from]) => <span class="pv-on" data-from={from} aria-hidden="true" style={`left:${from ? x : Math.max(14, Math.min(86, x))}%;top:${y}%`}>{name}</span>)}</span><span class="pv-name">{c.name}</span><span class="pv-far">{c.far}</span></a></li>
       ))}
     </ul>
   </section>
@@ -85,7 +84,8 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     .previews a { display: block; text-decoration: none; }
     .previews img { display: block; width: 100%; height: auto; }
     .previews .pv-pic { display: block; position: relative; }
-    .previews .pv-on { display: none; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 .875rem/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
+    .previews .pv-on { display: none; position: absolute; transform: translate(-50%, -50%); white-space: nowrap; font: 400 min(.875rem, 4vw)/1.2 var(--r-serif); color: var(--ink); text-shadow: 0 0 4px #0b0b0c, 0 0 2px #0b0b0c, 0 0 2px #0b0b0c; }
+    .previews .pv-on[data-from] { transform: translateY(-50%); }
     /* narrower than this the drawings are too small on a wide layout for names not to crowd them */
     @media (min-width: 68.75em) { .previews .pv-on { display: block; } }
     .previews .pv-name { display: block; margin-top: .7rem; font: 300 1.4rem/1.25 var(--r-serif); color: var(--ink); }
@@ -170,7 +170,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
         })}
       </ol>
       <p class="strip-hop"><a href={`#stretch-human`} data-hop="-1">Human scale</a><a href={`#stretch-solar-system`} data-hop="1">The Solar System</a></p>
-      <p class="strip-key">Names in italics are landmarks, explained <a href="#marks">underneath</a>. The others are worlds, and lead to their chart. Where names crowd, a thin line joins each one to its true place.</p>
+      <p class="strip-key">Names in italics are landmarks, and each opens a note. The others are worlds, and lead to their chart. Where names crowd, a thin line joins each one to its true place.</p>
     </nav>
 
     <div class="stretches">
@@ -184,7 +184,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
               {here.length > 0 && st.id !== 'quiet' && <span class="s-on">On it: {here.slice(0, 5).map((l) => l.name).join(', ')}.</span>}
               {st.id === 'quiet' && (
                 <span class="s-line" role="img" aria-label={`Three marks along this stretch: ${landmarksIn(st.from, st.to).map((l) => `${l.name}, ${l.value}`).join('; ')}.`}>
-                  {landmarksIn(st.from, st.to).map((l, k) => <span class:list={['dot', k % 2 ? 'low' : 'high']} style={`--x:${((l.y - st.from) / (st.to - st.from) * 100).toFixed(1)}`}><b>{l.name}</b><em>{l.value}</em></span>)}
+                  {landmarksIn(st.from, st.to).map((l, k) => <span class:list={['dot', k % 2 ? 'low' : 'high']} style={`--x:${((l.y - st.from) / (st.to - st.from) * 100).toFixed(1)}`}><b>{l.name}</b></span>)}
                 </span>
               )}
               <span class="s-open"><span class="when-closed">Open this stretch</span><span class="when-open">Close this stretch</span></span>
@@ -199,9 +199,9 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
     </div>
   </section>
 
-  <section class="row" id="marks">
-    <div class="hang"><h2>The landmarks</h2><p class="note">From the smallest to the largest, with where each figure comes from.</p></div>
-    <dl class="landmarks" data-phone-fold="4" data-phone-fold-what="landmarks">
+  <details class="marks-all" id="marks">
+    <summary><h2>The landmarks in one list</h2><span class="n">{bySize.length}</span><span>From the smallest to the largest, with where each figure comes from</span></summary>
+    <dl class="landmarks">
       {bySize.map((l) => (
         <div id={`mark-${l.id}`}>
           <dt><span class="nm">{l.name}</span> <span class="val">{l.value}</span></dt>
@@ -209,7 +209,7 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
         </div>
       ))}
     </dl>
-  </section>
+  </details>
 
   <section class="row" id="how-far">
     <div class="hang"><h2>How far is far</h2></div>
@@ -219,10 +219,11 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
       <p>The widths and orbits of the worlds come from the same data as the 3D model and the charts, and each chart lists its sources.</p>
     </div>
   </section>
-  <script is:inline src="/folds.js"></script>
 </Reading>
 
 <script>
+  import { voyagerSays } from '../../lib/v2/atlas/voyager';
+
   // The strip opens the stretch it names, and says which one you are reading. Without script, every
   // stretch still opens by hand, and a printed page opens them all.
   document.documentElement.classList.add('strip-js');
@@ -257,13 +258,44 @@ const KNOWN = { theory: 'Never seen. This comes from theory.', derived: 'Worked 
   const fromHash = () => {
     const h = decodeURIComponent(location.hash.slice(1));
     const t = h ? document.getElementById(h) : null;
+    const l = t?.closest<HTMLDetailsElement>('.marks-all');
+    if (l && !l.open) { l.open = true; t!.scrollIntoView(); }
     const d = t?.closest<HTMLDetailsElement>('details.stretch');
     if (d && !d.open) { show(d, false); t!.scrollIntoView(); }
   };
   addEventListener('hashchange', fromHash); fromHash(); sync();
+
+  // Voyager 1 keeps moving after the page is made
+  for (const v of document.querySelectorAll('[href="#mark-voyager-1"] .val, #mark-voyager-1 .val')) v.textContent = voyagerSays(new Date());
+
+  // A landmark's note opens under its name on the ruler. Without this its name leads to the same note in the list below.
+  let note: HTMLElement | null = null, from: HTMLAnchorElement | null = null;
+  const close = () => { note?.remove(); from?.setAttribute('aria-expanded', 'false'); from?.closest('li')!.classList.remove('told'); note = from = null; };
+  const marks = [...document.querySelectorAll<HTMLAnchorElement>('.ruler .landmark a')];
+  for (const a of marks) {
+    a.setAttribute('aria-expanded', 'false');
+    a.addEventListener('click', (e) => {
+      e.preventDefault();
+      const again = from === a;
+      close();
+      if (again) return;
+      from = a;
+      note = document.createElement('div');
+      note.className = 'mark-note';
+      note.append(...[...document.querySelector(`${a.getAttribute('href')} dd`)!.cloneNode(true).childNodes]);
+      a.after(note);
+      a.setAttribute('aria-expanded', 'true');
+      a.closest('li')!.classList.add('told');
+      note.scrollIntoView({ block: 'nearest' });
+    });
+  }
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && from) { const a = from; close(); a.focus(); } });
+  addEventListener('click', (e) => { if (note && !(e.target as Element).closest('.told')) close(); });
+
+  const list = document.getElementById('marks') as HTMLDetailsElement, folds = [...all, list];
   let was: boolean[] = [];
-  addEventListener('beforeprint', () => { was = all.map((d) => d.open); all.forEach((d) => (d.open = true)); });
-  addEventListener('afterprint', () => all.forEach((d, i) => (d.open = was[i])));
+  addEventListener('beforeprint', () => { close(); was = folds.map((d) => d.open); folds.forEach((d) => (d.open = true)); });
+  addEventListener('afterprint', () => folds.forEach((d, i) => (d.open = was[i])));
 </script>
 
 <style>

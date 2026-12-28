@@ -1,0 +1,144 @@
+---
+// The Atlas page for one planet's moons: each drawing beside the list of the moons it is about. Crowds of small outer
+// moons are listed by group, and a group opens. Pointing at a line, or opening it, lights that moon's path.
+import Crumbs from '../Crumbs.astro';
+import ChartNotes from './ChartNotes.astro';
+import Rows, { type Row } from './Rows.astro';
+import Sheet from './Sheet.astro';
+import Reading from '../../layouts/Reading.astro';
+import { allBodies } from '../../data/bodies/index';
+import { moonCount } from '../../data/moon-counts';
+import { outlineWorlds } from '../../lib/worlds';
+import type { KeplerOrbit } from '../../lib/v2/atlas/types';
+import type { Figure, PlateSpec } from '../../lib/v2/atlas/plates';
+import { canPlace, fitsOn, fmtDays, fmtKm, fmtWidth, lineOf, LOOSE_FIT_DEG, sortIntoFamilies, tiltDeg, topView } from '../../lib/v2/atlas/chart';
+import { julianDate } from '../../lib/v2/atlas/kepler';
+import { GROW, LETTER, sheetOf } from '../../lib/v2/atlas/sheet';
+import { smallPicture } from '../../data/small-pictures';
+import '../../styles/atlas.css';
+interface Props { spec: PlateSpec; title: string; description: string; crumb: string }
+const { spec, title, description, crumb } = Astro.props;
+
+const built = new Date(), jd = julianDate(built);
+const when = `Paths as they lie in ${built.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+const parentName = spec.parent[0].toUpperCase() + spec.parent.slice(1), theParent = spec.parent === 'earth' ? 'the Earth' : parentName;
+const moons = allBodies.filter((b) => b.parent === spec.parent && b.orbit.type === 'kepler')
+  .map((b) => ({ id: b.id, name: b.name, orbit: b.orbit as KeplerOrbit, seen: b.seen, meanRadiusKm: b.meanRadiusKm, radiusErrorKm: b.radiusErrorKm, tilt: tiltDeg(b.orbit as KeplerOrbit, spec.parent, jd), found: b.discovered?.year, tiltUnknown: b.orientationUnknown, sources: b.sources }));
+type M = (typeof moons)[number];
+const families = sortIntoFamilies(moons, spec.families, spec.parent, jd);
+const familyOf = new Map([...families].flatMap(([k, l]) => l.map((m) => [m.id, k] as const)));
+const listed = spec.figures.flatMap((f) => f.lists ?? []);
+for (const f of spec.families) if (listed.filter((x) => x === f.id).length !== 1) throw new Error(`${f.id} should be listed beside exactly one drawing of ${spec.parent}`);
+const inFigure = (f: Figure) => { const p = topView(spec.parent, f.spanKm, 440, f.view); return f.families.flatMap((id) => families.get(id) ?? []).filter((m) => fitsOn(p, m.orbit, jd)); };
+const beside = (f: Figure) => f.lists!.flatMap((id) => families.get(id)!);
+const sheets = spec.figures.map((f) => sheetOf(spec, f, inFigure(f), new Set(beside(f).map((m) => m.id)), jd));
+
+const pages = new Set(outlineWorlds.map((w) => w.id));
+const year = built.getUTCFullYear();
+const degrees = (t: number) => `${t < 10 ? t.toFixed(1) : Math.round(t)}°`;
+const SEEN: Record<string, [string, string][]> = { mapped: [['Mapped', 'by spacecraft']], partly: [['Seen', 'in part by spacecraft']], unresolved: [] };
+const row = (m: M, far = false): Row => {
+  const fit = m.orbit.fit, more: Row['more'] = [];
+  if (m.meanRadiusKm) more.push(['Width', fmtWidth(m.meanRadiusKm, m.radiusErrorKm)]);
+  if (far) more.push(['One orbit', fmtDays(m.orbit.periodDays)]);
+  more.push(['Tilt', m.tiltUnknown ? 'not known' : degrees(m.tilt)]);
+  if (!far && m.found) more.push(['Found', String(m.found)]);
+  more.push(...SEEN[m.seen]);
+  more.push(fit ? ['Drawn', `to within ${fit.worstDeg < 1 ? Math.max(0.01, fit.worstDeg).toFixed(2) : Math.round(fit.worstDeg)}°${fit.to < year ? ` up to ${fit.to}, run forward since` : ''}`] : ['Drawn', 'without a place on its path, for want of positions to place it by']);
+  const links: Row['links'] = [];
+  if (pages.has(m.id)) links.push({ href: `/worlds/${m.id}`, text: `${m.name}’s page` });
+  if (canPlace(m.orbit)) links.push({ href: `/explore?go=${m.id}`, text: 'See it in 3D', label: `See it in 3D: ${m.name}` });
+  return { id: m.id, name: m.name, cols: [fmtKm(m.orbit.aKm), far ? String(m.found ?? '') : fmtDays(m.orbit.periodDays)], more, links };
+};
+/** What is not known about the moons in one list, said once and not on every line. */
+const unknowns = (l: M[]) => {
+  const names = (x: M[]) => x.map((m) => m.name).join(', ').replace(/, ([^,]*)$/, ' and $1');
+  const point = (m: M) => m.seen === 'unresolved', sized = (m: M) => !!m.meanRadiusKm;
+  const points = l.filter(point), neither = points.filter((m) => !sized(m)), timed = points.filter((m) => sized(m) && m.sources.some((s) => /in front of/.test(s.label))), warm = points.filter((m) => sized(m) && !timed.includes(m)), unsized = l.filter((m) => !sized(m) && !point(m));
+  const out: string[] = [], one = neither.length === 1, rest = l.filter((m) => !neither.includes(m));
+  const so = one ? 'so its width isn’t known.' : 'so their widths aren’t known.';
+  for (const m of warm) if (!m.sources.some((s) => /heat measured/.test(s.label)) && !['eris', 'orcus'].includes(spec.parent)) throw new Error(`how was the width of ${m.name} measured?`);
+  if (l.length === 1) { if (neither.length) out.push(`It has only been seen as a point of light, ${so}`); }
+  else if (neither.length === l.length) out.push(`None of these has been seen as more than a point of light, ${so}`);
+  else if (points.length === l.length && !timed.length && warm.length < 5) out.push(`None of these has been seen as more than a point of light. Only ${names(warm)} ${warm.length === 1 ? 'has a measured width, worked out from its warmth' : 'have measured widths, worked out from their warmth'}.`);
+  else {
+    if (neither.length) out.push(`${one || neither.length < 5 ? names(neither) : rest.length < 3 ? `All but ${names(rest)}` : `${['Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][neither.length - 5] ?? neither.length} of these`} ${one ? 'has only been seen as a point' : 'have only been seen as points'} of light, ${so}`);
+    if (warm.length) out.push(`${names(warm)} ${warm.length === 1 ? 'is only a point' : 'are only points'} of light too, but ${warm.length === 1 ? 'its warmth gives its width' : 'their warmth gives their widths'}.`);
+  }
+  if (timed.length && l.length > 1) out.push(`${names(timed)} is only a point of light too, but was timed as it passed in front of a star, which gives its width.`);
+  if (unsized.length) out.push(`Nobody has measured the ${unsized.length === 1 ? 'width' : 'widths'} of ${names(unsized)}.`);
+  return out.join(' ');
+};
+const numbered = (m: M) => /^S\/\d/.test(m.name);
+const HEADS: [string, string, string] = ['Moon', `From ${theParent}`, 'One orbit'], FAR: [string, string, string] = ['Named moons', `From ${theParent}`, 'Found'];
+const groupsOf = (f: Figure) => f.lists!.map((id) => { const fam = spec.families.find((x) => x.id === id)!, l = families.get(id)!; return { id, name: fam.name, note: fam.note, l, named: l.filter((m) => !numbered(m)), numbers: l.filter(numbered) }; });
+
+const backwards = moons.filter((m) => m.tilt > 90).length, unplaced = moons.filter((m) => !canPlace(m.orbit)).length;
+const loose = moons.filter((m) => lineOf(m.orbit) === 'dashed').length - unplaced;
+const fitted = moons.filter((m) => m.orbit.fit), stale = fitted.filter((m) => m.orbit.fit!.to < year);
+const views = new Set(spec.figures.map((f) => f.view ?? 'equator')), many = spec.figures.length > 1;
+const uncounted = moonCount(spec.parent) - moons.length;
+const count = (n: number, one: string, more: string) => (n === 1 ? `1 ${one}` : `${n} ${more}`);
+const parentBody = allBodies.find((b) => b.id === spec.parent);
+const data = {
+  parent: spec.parent, dots: spec.dots ?? (moons.length === 1 ? 'The moon' : 'Moons'), letter: LETTER, grow: GROW,
+  parentOrbit: parentBody?.orbit.type === 'kepler' ? parentBody.orbit : undefined,
+  figures: sheets.map((s) => ({ ...s.data, adrift: s.worlds.every((w) => (w as M).tiltUnknown) || undefined })),
+  orbits: Object.fromEntries(moons.map((m) => { const { fit: _fit, ...o } = m.orbit; return [m.id, o]; })),
+};
+// the chart's own sources, then the papers that single moons' figures come from
+const sources = [...new Map([...spec.sources, ...moons.flatMap((m) => m.sources).filter((s) => !s.url.startsWith('https://ssd.jpl.nasa.gov/'))].map((s) => [s.url, s])).values()];
+const pictured = moons.filter((m) => smallPicture(m.id)).sort((a, b) => a.orbit.aKm - b.orbit.aKm);
+---
+<Reading title={title} path={`/atlas/${spec.parent}`} description={description}>
+  {spec.figures.map((f, i) => (
+    <section class="at" id={`figure-${f.id}`}>
+      <div class="at-words">
+        {i === 0 && <Fragment><Crumbs trail={[['The Atlas', '/atlas'], [crumb, null]]} /><h1>{spec.title}</h1><p class="lead">{spec.lead}</p></Fragment>}
+        {many && <h2>{f.title}</h2>}
+      </div>
+      <Sheet spec={spec} sheet={sheets[i]} jd={jd} when={when} groupOf={f.fold ? (id) => familyOf.get(id) : undefined} foot={`${fmtKm(f.spanKm * 2)} across. ${moons.length === 1 ? 'The path is to scale, and the moon is drawn far too large.' : 'Paths to scale, moons far too large.'}`}
+        summary={`${f.title}. ${parentName} seen from above, with the ${count(sheets[i].worlds.length, 'path', 'paths')} of ${sheets[i].worlds.length === 1 ? 'its moon' : 'its moons'} drawn to scale. Every moon is in the lists on this page.`} />
+      <div class="at-words">
+        <p class="cap">{f.say}</p>
+        {!f.fold ? <Fragment><Rows heads={HEADS} open={moons.length === 1} rows={beside(f).sort((a, b) => a.orbit.aKm - b.orbit.aKm).map((m) => row(m))} />{unknowns(beside(f)) && <p class="ar-note">{unknowns(beside(f))}</p>}</Fragment>
+          : groupsOf(f).map((g) => g.l.length === 1 ? (
+            <div class="ag-one"><p class="cap">{g.note} {unknowns(g.l)}</p><Rows heads={FAR} quiet rows={g.l.map((m) => row(m, true))} /></div>
+          ) : (
+            <details class="ag" data-family={g.id}>
+              <summary><b>{g.name}</b><span class="n">{g.l.length} moons</span><em>{g.note}</em></summary>
+              <div class="ag-in">
+                <p>{unknowns(g.l)}</p>
+                {g.named.length > 0 && <Rows heads={FAR} rows={g.named.map((m) => row(m, true))} />}
+                {g.numbers.length > 12 && g.named.length > 0
+                  ? <details class="ag"><summary><b>Known only by a number</b><span class="n">{g.numbers.length} moons</span></summary><Rows heads={FAR} quiet rows={g.numbers.map((m) => row(m, true))} /></details>
+                  : g.numbers.length > 0 && <Rows heads={FAR} quiet={g.named.length > 0} rows={g.numbers.map((m) => row(m, true))} />}
+              </div>
+            </details>
+          ))}
+      </div>
+    </section>
+  ))}
+
+  <ChartNotes widestKm={Math.max(...spec.figures.map((f) => f.spanKm)) * 2} many={many} sources={sources} pictured={pictured} kind="moon">
+    <noscript><p><strong>The moons are missing from their paths</strong> because scripts are off. The paths and the lists are complete without them.</p></noscript>
+    <p>{spec.viewNote ? spec.viewNote : views.size > 1 ? `The close drawings look straight down on ${theParent}’s north pole. The drawing of the outer moons looks down on the plane of the planets instead, because that is the plane those moons keep to.` : views.has('ecliptic') ? 'You are looking straight down on the plane of the planets, from its north side.' : `You are looking straight down on ${parentName}’s north pole.`} {theParent.replace(/^t/, 'T')} is to scale with the {moons.length === 1 ? 'path' : 'paths'}.</p>
+    {spec.sunNote && <p>{spec.sunNote}</p>}
+    {spec.caution && <p>{spec.caution}</p>}
+    <Fragment slot="marks">
+      {pictured.length < moons.length && <p><i class="o"></i> A ring means we have no picture here.</p>}
+      {many && <p><i class="o tiny"></i> A small dot is a moon listed beside another drawing.</p>}
+      {backwards > 0 && <p>The usual way round is anticlockwise here, the way the planets go round the Sun. {backwards === moons.length ? (backwards === 1 ? 'This moon goes' : 'These moons go') : count(backwards, 'moon goes', 'moons go')} the other way. {backwards === 1 ? 'Its path is' : 'Their paths are'} amber.</p>}
+      {loose > 0 && <p>A broken line means the moon can be more than {LOOSE_FIT_DEG}° from where we draw it. {count(loose, 'path is', 'paths are')} like this, because the pull of the Sun and of other moons keeps changing {loose === 1 ? 'it' : 'them'}.</p>}
+      {unplaced > 0 && <p>For {count(unplaced, 'moon', 'moons')} we have no run of positions, so {unplaced === 1 ? 'it has' : 'they have'} a broken line and nothing on it.</p>}
+      {spec.uncounted && uncounted > 0 && <p>{spec.uncounted}</p>}
+    </Fragment>
+    <Fragment slot="from">
+      <p>The distance in the lists is the average from the centre of {theParent}. {spec.tiltNote ?? `Tilt is measured from ${theParent}’s equator for the close moons and from the plane of the planets for the far ones. Above 90° the moon goes round backwards.`} {spec.families.length > 3 && 'The groups of outer moons are moons on similar paths. Where one group ends and the next begins is not agreed, and the lines here are ours.'}</p>
+      {fitted.length > 0 && <p>{fitted.length === 1 ? 'The path' : 'Each path'} is a slowly turning ellipse fitted to positions from NASA’s Jet Propulsion Laboratory for the years 2000 to {Math.max(...fitted.map((m) => m.orbit.fit!.to))}. “Drawn to within” says how far out that can be, as an angle seen from {theParent}.{stale.length > 0 && ` JPL’s record of ${stale.map((m) => m.name).join(' and ')} ends in ${stale[0].orbit.fit!.to}, so its place today is that path run forward, and nothing can yet check it.`}</p>}
+    </Fragment>
+  </ChartNotes>
+
+  <script type="application/json" id="plate-data" set:html={JSON.stringify(data)} />
+  <script>import '../../lib/v2/atlas/live-sheet';</script>
+</Reading>

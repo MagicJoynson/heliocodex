@@ -124,6 +124,3 @@ export function placeLabels(points: { x: number; y: number; r: number; text: str
   }
   return { placed, dropped };
 }
-
-/** Where DeepPlate writes the words for a ring of radius r, as a box for placeLabels to keep clear of. */
-export const ringLabelBox = (r: number, text: string): [number, number, number, number] => [-(text.length * 4.6), r + 4, text.length * 4.6, r + 22];

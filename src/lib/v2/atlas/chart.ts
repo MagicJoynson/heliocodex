@@ -3,8 +3,8 @@
 // Everything here is a pure function of the body list and a date. No three.js and no DOM, so the
 // same code draws a plate at build time, moves the dots in the browser, and runs in a node test.
 //
-// A plate looks straight down on a planet's north pole. The page's x axis is the equator's x axis
-// (see equatorBasis) and the page's y axis is flipped, because SVG counts downwards. So a moon
+// A plate looks straight down on a planet's north pole. The page's x axis is turned towards the plane of
+// the planets' own (see basisAbout) and the page's y axis is flipped, because SVG counts downwards. So a moon
 // going the usual way round moves anticlockwise on the page, as it would on a printed chart.
 import type { KeplerOrbit } from './types';
 import { equatorBasis, keplerPath, keplerPosition } from './kepler';
@@ -35,10 +35,11 @@ export function viewAbove(o: KeplerOrbit): ViewFrom {
   const z: [number, number, number] = [Math.sin(i) * Math.sin(n), -Math.sin(i) * Math.cos(n), Math.cos(i)];
   return { pole: o.iDeg > 90 ? [-z[0], -z[1], -z[2]] : z };
 }
-function basisAbout(z: [number, number, number]) {
-  // x lies in the plane of the planets, at right angles to the pole; y completes the set
-  const h = Math.hypot(z[0], z[1]);
-  const x = h < 1e-9 ? [1, 0, 0] : [-z[1] / h, z[0] / h, 0];
+/** Looking down on a pole, with the page turned so that the plane of the planets' own right-hand direction points right. Every drawing
+ *  is turned the same way, so the Sun lies the same way in all the drawings of one planet, as nearly as their tilts allow. */
+function basisAbout(z: readonly number[]) {
+  const from = Math.abs(z[0]) > 0.98 ? [0, 1, 0] : [1, 0, 0], along = from[0] * z[0] + from[1] * z[1];
+  const flat = from.map((v, k) => v - along * z[k]), size = Math.hypot(...flat), x = flat.map((v) => v / size);
   const y = [z[1] * x[2] - z[2] * x[1], z[2] * x[0] - z[0] * x[2], z[0] * x[1] - z[1] * x[0]];
   return { x, y, z };
 }
@@ -49,7 +50,7 @@ const ECLIPTIC = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1] };
  * to the right and how far down the page the middle lies, in km.
  */
 export function topView(parent: string, spanKm: number, half = 440, from: ViewFrom = 'equator', centreKm: [number, number] = [0, 0]): Plate {
-  const B = from === 'ecliptic' ? ECLIPTIC : typeof from === 'object' ? basisAbout(from.pole) : equatorBasis(parent);
+  const B = from === 'ecliptic' ? ECLIPTIC : typeof from === 'object' ? basisAbout(from.pole) : basisAbout(equatorBasis(parent).z);
   const k = half / spanKm, ox = -centreKm[0] * k, oy = -centreKm[1] * k;
   return {
     parent, spanKm, half, kmPerUnit: spanKm / half, origin: [ox, oy],
@@ -73,6 +74,23 @@ export function orbitD(p: Plate, o: KeplerOrbit, jd: number, n = 180, whole = fa
   return 'M' + orbitPoints(p, o, jd, n).map(([x, y]) => `${f(x)} ${f(y)}`).join('L') + 'Z';
 }
 
+/**
+ * The orbit as two arcs of an ellipse: the exact curve in about fifty letters, where a chain of points takes hundreds.
+ * An ellipse seen from any side is an ellipse, so this holds for every orbit but the Moon's, whose track is not one.
+ */
+export function orbitArcs(p: Plate, o: KeplerOrbit, jd: number): string {
+  if (o.theory === 'moon') return orbitD(p, o, jd);
+  // the four ends of its two axes, as drawn: opposite pairs, so their middle is the centre
+  const [a, b, c] = orbitPoints(p, o, jd, 4);
+  const cx = (a[0] + c[0]) / 2, cy = (a[1] + c[1]) / 2, ux = a[0] - cx, uy = a[1] - cy, vx = b[0] - cx, vy = b[1] - cy;
+  // tilted away from us they are no longer at right angles; these are the drawn ellipse's own axes
+  const t = 0.5 * Math.atan2(2 * (ux * vx + uy * vy), ux * ux + uy * uy - vx * vx - vy * vy), cos = Math.cos(t), sin = Math.sin(t);
+  const ax = ux * cos + vx * sin, ay = uy * cos + vy * sin, bx = vx * cos - ux * sin, by = vy * cos - uy * sin;
+  // the radii are given a little short: SVG then grows both to reach the far end, which pins the centre exactly
+  const arc = `A${r1(Math.hypot(ax, ay) * 0.99)} ${r1(Math.hypot(bx, by) * 0.99)} ${r1((Math.atan2(ay, ax) * 180) / Math.PI)} 0 1 `;
+  return `M${r1(cx + ax)} ${r1(cy + ay)}${arc}${r1(cx - ax)} ${r1(cy - ay)}${arc}${r1(cx + ax)} ${r1(cy + ay)}Z`;
+}
+
 /** Where the body is on the page at a date. */
 export function dotAt(p: Plate, o: KeplerOrbit, jd: number): [number, number] {
   const v = keplerPosition(o, p.parent, jd);
@@ -83,10 +101,11 @@ export function dotAt(p: Plate, o: KeplerOrbit, jd: number): [number, number] {
  * A short piece of the orbit to set a name along, as an open SVG path that always runs left to
  * right so the name is never upside down. `atDeg` is where on the orbit the name sits, as a
  * bearing from the planet: 0 up the page, 90 to the right. `lengthUnits` is how long a piece to cut.
+ * `ring` is the orbit's own 360 points, where the caller has them already.
  */
-export function labelArc(p: Plate, o: KeplerOrbit, jd: number, atDeg: number, lengthUnits: number): string {
+export function labelArc(p: Plate, o: KeplerOrbit, jd: number, atDeg: number, lengthUnits: number, ring?: [number, number][]): string {
   const n = 360;
-  const pts = orbitPoints(p, o, jd, n);
+  const pts = ring ?? orbitPoints(p, o, jd, n);
   const want = ((atDeg % 360) + 360) % 360;
   let best = 0, gap = Infinity;
   for (let k = 0; k < n; k++) {
@@ -160,15 +179,17 @@ export function fmtKm(km: number): string {
   return `${round.toLocaleString('en-GB')} km`;
 }
 
+/** A world's width. One known no better than a tenth is rounded to two figures and says "about". */
+export function fmtWidth(radiusKm: number, errorKm = 0): string {
+  return errorKm < radiusKm * 0.1 ? fmtKm(radiusKm * 2) : `about ${(radiusKm * 2).toLocaleString('en-GB', { maximumSignificantDigits: 2 })} km`;
+}
+
 /** Days in plain words, with hours for the quick ones. */
 export function fmtDays(days: number): string {
   if (days < 2) return `${(days * 24).toLocaleString('en-GB', { maximumFractionDigits: 1 })} hours`;
   if (days < 100) return `${days.toLocaleString('en-GB', { maximumFractionDigits: 2 })} days`;
   return `${Math.round(days).toLocaleString('en-GB')} days`;
 }
-
-/** How a body's dot is drawn, from how well it has been seen. */
-export const markOf = (seen: 'mapped' | 'partly' | 'unresolved') => (seen === 'mapped' ? 'filled' : seen === 'partly' ? 'half' : 'open');
 
 /** Orbits whose fitted position can be more than this far out are drawn dashed. */
 export const LOOSE_FIT_DEG = 10;

@@ -4,11 +4,7 @@ import type { Source } from '../types';
 /** One drawing on a plate page. */
 export interface Figure {
   id: string;
-  /** Roman numeral shown in the corner, as on a printed atlas plate. */
-  numeral: string;
   title: string;
-  /** What the reader is looking at, in a sentence or two. */
-  caption: string;
   /** Family ids drawn on this figure. */
   families: string[];
   /** Edge of the drawing, km from the planet's centre. */
@@ -26,6 +22,14 @@ export interface Figure {
   centreKm?: [number, number];
   /** Give the scale bar in astronomical units instead of kilometres. */
   unit?: 'au';
+  /** The sentence or two beside the drawing. */
+  say: string;
+  /** Family ids listed beside this drawing. Each family is in one list only. */
+  lists?: string[];
+  /** Show each family in this list as a line that opens, for the crowds of small outer moons. */
+  fold?: boolean;
+  /** The names that fit on a phone, set along paths, and those written beside them. Without these a phone gets `names`. */
+  phone?: { names?: Record<string, number>; leaders?: Record<string, { at: number; to: [number, number] }> };
   /** Another figure whose whole extent is marked on this one as a small square. */
   marks?: string;
 }
@@ -48,6 +52,10 @@ export interface PlateSpec {
   sources: Source[];
   /** Says where the drawing is seen from, when it is neither the parent's pole nor the plane of the planets. */
   viewNote?: string;
+  /** Says why the Sun lies different ways in two drawings, when it does. */
+  sunNote?: string;
+  /** Says why a moon in the count is on no drawing. */
+  uncounted?: string;
   /** Says what tilt is measured from, when that is not the parent's equator. */
   tiltNote?: string;
   /** What the dots are, for the line under each drawing. Moons unless said. */

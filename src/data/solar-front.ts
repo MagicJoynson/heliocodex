@@ -6,8 +6,8 @@
 export interface FrontPicture { src: string; width: number; height: number; disc: number }
 const B = '/img/front/';
 export const FRONT: Record<string, FrontPicture> = {
-  jupiter: { src: `${B}jupiter.jpg`, width: 900, height: 900, disc: 0.938 },
-  saturn: { src: `${B}saturn.jpg`, width: 1200, height: 531, disc: 0.937 },
+  jupiter: { src: `${B}jupiter.webp`, width: 900, height: 900, disc: 0.938 },
+  saturn: { src: `${B}saturn.webp`, width: 1200, height: 531, disc: 0.937 },
   uranus: { src: `${B}uranus.jpg`, width: 290, height: 290, disc: 0.95 },
   neptune: { src: `${B}neptune.jpg`, width: 289, height: 289, disc: 0.95 },
 };

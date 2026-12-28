@@ -29,23 +29,25 @@ export const shown: Record<string, string[]> = {
 
 const figures: Figure[] = [
   {
-    id: 'inner', numeral: 'I', title: 'The inner Solar System',
-    caption: 'The four rocky planets and Ceres. The scale bar is one astronomical unit: the average distance from the Earth to the Sun. The faint band is the asteroid belt, where millions of small rocky bodies orbit; only Ceres, by far the largest, is drawn.',
+    id: 'inner', title: 'The inner Solar System',
     families: [], spanKm: 3.4 * AU_KM, view: 'ecliptic', unit: 'au',
     names: { mercury: 0, venus: 40, earth: 320, mars: 30, ceres: 330 },
+    say: 'The four rocky planets, and Ceres in the asteroid belt, the faint band. Millions of small rocky bodies go round there; only Ceres, by far the largest, is drawn.',
+    phone: { names: { venus: 90, earth: 320, mars: 30, ceres: 330 }, leaders: { mercury: { at: 235, to: [-105, 235] } } },
   },
   {
-    id: 'outer', numeral: 'II', title: 'The outer Solar System',
-    caption: 'The four giant planets and seven worlds beyond Neptune. The small square in the middle is the whole of drawing I. The faint band is the main part of the Kuiper belt, a ring of icy bodies of which these seven are among the largest.',
+    id: 'outer', title: 'The outer Solar System',
     families: [], spanKm: 76 * AU_KM, centreKm: [25.5 * AU_KM, -3.5 * AU_KM], view: 'ecliptic', unit: 'au', marks: 'inner',
-    names: { saturn: 0, uranus: 40, neptune: 320, pluto: 200, orcus: 240, haumea: 280, quaoar: 150, makemake: 20, gonggong: 80, eris: 100 },
-    leaders: { jupiter: { at: 135, to: [-60, 90] } },
+    names: { uranus: 40, neptune: 320, pluto: 200, orcus: 240, haumea: 280, quaoar: 150, makemake: 20, gonggong: 80, eris: 100 },
+    leaders: { jupiter: { at: 135, to: [-60, 90] }, saturn: { at: 330, to: [-200, -95] } },
+    say: 'The four giant planets and seven worlds beyond. All of the drawing above fits in the small square. The faint band is the main part of the Kuiper belt, a ring of icy bodies of which these seven are among the largest.',
+    phone: { names: { uranus: 100, neptune: 25, pluto: 200, eris: 100 }, leaders: { jupiter: { at: 0, to: [-190, -125] }, saturn: { at: 180, to: [-200, 170] } } },
   },
   {
-    id: 'sedna', numeral: 'III', title: 'Out to Sedna',
-    caption: 'Sedna takes about twelve thousand seven hundred years to go round once, and at its furthest is over a thousand times the Earth’s distance from the Sun. The square is the whole of drawing II, and the small ring inside it is Neptune’s orbit.',
+    id: 'sedna', title: 'Out to Sedna',
     families: [], spanKm: 560 * AU_KM, centreKm: [47 * AU_KM, 461 * AU_KM], view: 'ecliptic', unit: 'au', marks: 'outer',
     names: { sedna: 178 },
+    say: 'Sedna takes about 12,700 years to go round once, and at its furthest is over a thousand times the Earth’s distance from the Sun. The square is the whole of the drawing above, and the small ring inside it is Neptune’s path.',
   },
 ];
 

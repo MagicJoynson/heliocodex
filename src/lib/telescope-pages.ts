@@ -5,6 +5,7 @@ import PLACES from '../data/deep-sky-places.json';
 import WIDE from '../data/deep-sky-sizes.json';
 import { needOf } from '../data/what-it-takes';
 import { DEEP_SKY } from '../data/deep-sky';
+import { fades } from '../data/star-variables';
 import STAR_SIZES from '../data/star-sizes.json';
 
 
@@ -14,6 +15,7 @@ const size = (value: string, unit: string, note: string): Figure => ({ label: 'S
 const STATED: Record<string, Figure | null> = {
   'andromeda-galaxy': size('6', 'full Moons wide', 'NASA: about 3 degrees. Where a galaxy ends is a matter of definition.'),
   'orion-nebula': size('Over 30', 'arcminutes', 'The whole cloud is wider than Hubble’s picture of it, which is as wide as the full Moon (NASA).'),
+  'messier-76': size('About 3', 'arcminutes', 'The whole nebula (British Astronomical Association).'),
   'messier-22': size('Full Moon', 'sized', 'NASA, Hubble’s Messier catalogue.'),
   'messier-23': size('About 30', 'arcminutes', 'NOIRLab. The full Moon is about the same.'),
   'eagle-nebula': null, 'messier-2': null, 'messier-7': null, 'messier-37': null, 'messier-41': null, 'messier-50': null, 'messier-67': null, 'messier-78': null, 'messier-93': null,
@@ -43,13 +45,13 @@ export function deepFigures(id: string): Figure[] {
   ];
 }
 
-export function starFigures(star: { dir: [number, number, number]; appMag: number; proper?: unknown; hd?: number | null }): Figure[] {
+export function starFigures(star: { dir: [number, number, number]; appMag: number; proper?: unknown; hd?: number | null; slug?: string; beside?: string }): Figure[] {
   const [ra, dec] = equator(star.dir);
   const ang = star.proper && star.hd ? (STAR_SIZES as unknown as Record<string, [number, 'm' | 'e', string]>)[String(star.hd)] : undefined;
   const wide = ang ? ang[0] / 1000 : 0;
   return [
     whereFigure(ra, dec, ''),
-    { label: 'Brightness', value: magnitude(star.appMag), unit: 'magnitude', note: needWords(needByMagnitude(star.appMag), undefined, star.appMag) },
+    { label: 'Brightness', value: magnitude(star.appMag), unit: 'magnitude', note: star.beside ? `By eye it cannot be told apart from ${star.beside}.` : star.slug && fades(star.slug) ? 'Its brightness changes. At its faintest the eye cannot see it.' : needWords(needByMagnitude(star.appMag), undefined, star.appMag) },
     ...(ang ? [{ label: 'Size in the sky', value: wide >= 0.001 ? wide.toFixed(4) : wide.toPrecision(2), unit: 'arcseconds', note: `${ang[1] === 'm' ? 'Measured' : 'Estimated'}. Too small to show a disc.` }] : []),
     bestFigure(ra),
   ];

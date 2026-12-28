@@ -1,0 +1,19 @@
+---
+// The worlds of one drawing, a line each. A line opens to the rest of what is known about that world. It is a native
+// fold, so it opens without scripts, and a link to one world (#titan) opens every fold it sits in and lands on it.
+import { smallPicture } from '../../data/small-pictures';
+/** `more` is what the open line says: a word for the figure, and the figure. `say` is a sentence that goes before them. */
+export interface Row { id: string; name: string; cols: [string, string]; say?: string; more: [string, string][]; links: { href: string; text: string; label?: string }[] }
+/** `heads` names the columns; `quiet` says them only to a screen reader, where the list above already shows them. `open`: the lines start open. */
+interface Props { rows: Row[]; heads: [string, string, string]; quiet?: boolean; open?: boolean }
+const { rows, heads, quiet, open } = Astro.props;
+---
+{!quiet && <p class="ar-heads" aria-hidden="true"><span>{heads[0]}</span><span>{heads[1]}</span><span>{heads[2]}</span></p>}
+<div class="ar">
+  {rows.map((r) => { const pic = smallPicture(r.id); return (
+    <details data-body={r.id} open={open} data-still={open}>
+      <summary>{pic ? <img src={pic.src} alt="" width="30" height="30" loading="lazy" decoding="async" /> : <i></i>}<b>{r.name}</b><span><span class="vh">{heads[1]} </span>{r.cols[0]}</span><span><span class="vh">{heads[2]} </span>{r.cols[1]}</span></summary>
+      <p id={r.id}>{r.say && `${r.say} `}{r.more.map(([k, v]) => <Fragment><span class="k">{k}</span>{v && ` ${v}`}. </Fragment>)}{r.links.map((l) => <Fragment><a href={l.href} aria-label={l.label}>{l.text}</a> </Fragment>)}</p>
+    </details>
+  ); })}
+</div>

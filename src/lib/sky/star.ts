@@ -130,6 +130,13 @@ export function round2(n: number): string {
  *  The Pleiades' one measured distance is given in full, so that it reads the same here as in the lessons and the 3D view. */
 export const fmtLy = (n: number) => (Math.abs(n - PLEIADES_PC * LY_PER_PC) < 0.5 ? String(PLEIADES_LY) : n < 10 ? n.toFixed(2) : round2(n));
 
+/** The first words on stars whose type says nothing of their stage of life but which have something better to say. Every fact is further down the star's own page. */
+const FIRST_WORDS: Record<string, string> = {
+  'castor-b': 'By eye it cannot be told apart from Castor, a brighter star right beside it. A telescope with a lens or mirror 3 inches (about 75 mm) across should show the two.',
+  sirius: 'It is the brightest star in the night sky, partly because it is so close: 8.6 light years away.',
+  capella: 'It is the brightest star in Auriga. It looks like one star, but is really four, in two pairs.',
+};
+
 /** How far to trust a distance measured by Hipparcos, which grows worse with distance. */
 export function distanceNote(pc: number): string {
   if (pc < 60) return '';
@@ -171,6 +178,8 @@ export interface PageStar extends Star {
   rank?: number;
   /** For a star listed only as the second star of a named one: that star's name and page. */
   companionOf?: { name: string; href: string };
+  /** A brighter star so close beside it that the eye sees the two as one. */
+  beside?: string;
 }
 
 /** The best name a star has, and whether that name is only a catalogue number. */
@@ -208,7 +217,7 @@ export function surfaceTemperature(star: Star) {
  * A star's whole page, as the words and marks that go inside its <article>. The pages built ahead
  * of time and the shared page for catalogue stars both use this, so every star is described the same way.
  */
-export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string; top: { kind: string; lead?: string; crumbs: [string, string][]; bar: string } } {
+export function starPage(star: PageStar, finder = ''): { html: string; title: string; description: string; rgb: string; byEye: boolean; widthKm: number; widthMeasured: boolean; ly: number; lyText: string; top: { byEye: boolean; kind: string; lead?: string; crumbs: [string, string][]; bar: string } } {
   const ly = star.distPc * LY_PER_PC;
   // the nearest star is given to the hundredth, the figure the lesson and the 3D view use
   const lyText = fmtLy(ly);
@@ -223,7 +232,11 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const mate = star.companionOf ? `<a href="${star.companionOf.href}">${esc(star.companionOf.name)}</a>` : '';
   const lumText = lum >= 1.5 ? `${round2(lum)} times as much visible light as the Sun` : lum > 0.67 ? 'about as much visible light as the Sun' : lum >= 0.01 ? `${round2(lum * 100)} per cent of the Sun's visible light` : `one ${round2(1 / lum)}th of the Sun's visible light`;
   const lead = `${colour ? `${called} is ${colour}` : `${called} is a star`}${star.constellation ? `, in the constellation ${esc(star.constellation)}.` : '.'}`;
-  const sight = !byEye ? (star.appMag <= 9.5 ? 'It is too faint to see by eye. Binoculars will show it from a dark place.' : 'It is too faint to see without a telescope.') : star.appMag <= 1.5 ? 'It is one of the brightest stars in the whole sky, easy to see even from a town.' : star.appMag <= 3.5 ? 'It is easy to see by eye on a clear night.' : star.appMag <= 5 ? 'It can be seen by eye away from bright lights.' : 'It can just be seen by eye from a really dark place.';
+  const merged = byEye && star.beside ? `By eye it cannot be told apart from ${esc(star.beside)}, a brighter star right beside it.` : '';
+  const sight = merged ? merged : !byEye ? (star.appMag <= 9.5 ? 'It is too faint to see by eye. Binoculars will show it from a dark place.' : 'It is too faint to see without a telescope.') : star.appMag <= 1.5 ? 'It is one of the brightest stars in the whole sky, easy to see even from a town.' : star.appMag <= 3.5 ? 'It is easy to see by eye on a clear night.' : star.appMag <= 5 ? 'It can be seen by eye away from bright lights.' : 'It can just be seen by eye from a really dark place.';
+  // every page says something about its star first: where the type gives no stage of life, how far it is and whether you can see it
+  const changes = STAR_VARIABLES[star.slug], far = `It is about ${lyText} light years away${star.constellation ? `, in ${esc(star.constellation)}` : ''}`;
+  const plainly = changes ? `${far}. ${rangeSight(changes).split(' Range from')[0]}` : `${far}. ${sight}`, first = FIRST_WORDS[star.slug];
   const row = (title: string, body: string, small = false) => `<section class="row${small ? ' small' : ''}"><div class="hang"><h2>${title}</h2></div><div class="prose">${body}</div></section>`;
   const story = STAR_STORIES[star.slug];
   const names: [string, string][] = [];
@@ -304,14 +317,14 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
   const opens = !!STAR_OPENINGS[star.slug], photoLead = photoFace && !opens;
   const common = COMMON_NAMES[star.slug];
   const top = {
-    crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${common ? `${common.line} ` : ''}${stage}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
+    byEye, crumbs, kind: colour ? `${colour.charAt(0).toUpperCase()}${colour.slice(1)}` : 'A star', lead: `${first ? `${first} ` : ''}${common ? `${common.line} ` : ''}${stage ? `${stage}${merged && ` ${merged}`}` : mate || first || common ? '' : plainly}${mate ? ` It is listed as a companion of ${mate}, right beside it in the sky.` : ''}`.trim() || undefined,
     bar: barHtml({ story: story ? '#story' : null, data: '#data', chart: byEye || star.distPc <= 6.13 ? '/atlas/stars' : null, go: `star:${star.index}`, sky: onChart ? `/sky?star=${star.index}#at=${atOf(star.dir)}` : null, lessonsAt: '#lessons' }, star.name),
   };
   const html = [
     opens ? '' : head({ crumbs, name: star.name, kind: top.kind, lead: top.lead }),
     // the atlas draws every star the eye can see, and every one within 20 light years (6.13 parsecs)
     opens ? '' : top.bar,
-    byEye ? '<p class="rec-now" data-now-top></p>' : '',
+    byEye && !opens ? '<p class="rec-now" data-now-top></p>' : '',
     `<section class="rec-top short${opens ? ' on-photo' : ''}" id="data">
       ${(photoLead && photoFace) || sizeFace() || finder || `<figure class="rec-pic star-face"><canvas aria-hidden="true"></canvas><figcaption>${figcap({ kind: 'model', what: hasColour ? 'The star in its own colour, worked out from its measured colour index. It is not a photograph.' : 'This star\'s colour is not in the catalogue, so it is drawn plain white. It is not a photograph.', credit: 'Drawn by Heliocodex.' })}</figcaption></figure>`}
       <div>${shortSheet(cells)}</div>
@@ -322,7 +335,7 @@ export function starPage(star: PageStar, finder = ''): { html: string; title: st
     photoLead && sizeFace() ? row('Beside the Sun', sizeFace()) : '',
     story ? row('Its story', `<span class="at-story" id="story"></span>${story.paras.map((p) => `<p>${esc(p)}</p>`).join('')}${opens ? photoFace : ''}<p class="src">Read more: ${story.sources.map(([l, u]) => `<a href="${u}" rel="noopener">${esc(l)}</a>`).join('; ')}.</p>`) : '',
     row('About these numbers', `<p>${lyText} light years means the light you see from ${it} tonight set off about ${lyText} years ago. Everything we know about it is that much out of date.${doubt ? ` ${doubt}` : ''}</p>
-      <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.</p>
+      <p>It gives out ${lumText}. Its brightness in our sky is magnitude ${star.appMag.toFixed(2).replace('-', '−')}: smaller numbers are brighter, and the faintest stars the eye can see are about 6.${merged ? ` That is its own light, measured apart from ${esc(star.beside!)}’s. The eye cannot separate two stars closer than about a sixtieth of a degree, and these two are closer than that (<a href="https://arxiv.org/abs/2101.09170" rel="noopener">Norris and Norris, 2020</a>).${star.slug === 'castor-b' ? ' The size of telescope is from <a href="https://www.skyatnightmagazine.com/advice/castor-pollux-stars-gemini" rel="noopener">BBC Sky at Night Magazine</a>, which suggests a magnification of 100.' : ''}` : ''}</p>
       ${measuredT ? `<p>The temperature is a published measurement, not worked out from colour: see <a href="${measuredT.url}" rel="noopener">${esc(measuredT.by)}</a>.</p>` : byType ? `<p>The temperature is read from its spectral type, ${spect}, with a standard table of how hot stars of each type are. It is a guide and could be out by a tenth or so.${reddened ? ` Its colour alone would suggest only about ${nf(Number(kelvin.toPrecision(2)))} K, because dust between us and the star reddens its light.` : ''}</p>` : hasColour ? `<p>The temperature is worked out from its colour, so it is a guide and not a measurement. ${star.bv < -0.05 ? 'For stars this blue, colour is a poor thermometer, and the true figure can be far higher.' : 'It could be out by a few hundred degrees.'} Hotter stars are bluer and cooler stars are redder, the same way a poker in a fire goes from red to white.</p>` : ''}
       ${hasColour ? `<p class="swatches"><span><i style="background:rgb(${rgb})"></i>${unnamed ? 'This star' : n}${reddened ? ', through the dust' : ''}</span><span><i style="background:rgb(255,236,214)"></i>The Sun</span></p>` : ''}`),
     // Where the map is not at the top of the page it has its own row, with where to look beside it.

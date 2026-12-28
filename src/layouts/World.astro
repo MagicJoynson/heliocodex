@@ -326,7 +326,8 @@ const nameOf = (b: (typeof bodies)[number]) => (b.slug === 'sun' ? 'The Sun' : b
         body.no-gl main > .beat:first-of-type { padding-top: 10rem; }
         body.no-gl-on .nogl-note { opacity: 0; }
       }
-      /* on these two the words stand on the right, so the note goes to the empty left */
+      /* on these two the words stand on the right, so the picture and the note go to the empty left */
+      @media (min-width: 47.5625em) { :is([data-world='venus'], [data-world='uranus']) .nogl-pic img { right: auto; left: 4vw; } }
       @media (min-width: 68.8125em) { :is([data-world='venus'], [data-world='uranus']) .nogl-note { right: auto; left: 16px; text-align: left; } }
       #haze { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; }
       #shade { position: fixed; inset: 0; z-index: 2; pointer-events: none; background: var(--shade); }

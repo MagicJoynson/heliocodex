@@ -21,8 +21,8 @@ body:has(.op) { overflow-x: clip; }
 .op-names { z-index: 3; }
 .op-sky-tall { display: none; }
 @media (min-width: 100em) and (min-height: 60em) { .op-sky text { font-size: calc(22px * var(--bigger, 1)); } }
-@media (max-width: 78.125em), (max-height: 44.375em) { .op-sky text { font-size: calc(38px * var(--bigger, 1)); } }
-@media (max-width: 62.5em), (max-height: 36.25em) { .op-sky text { font-size: calc(48px * var(--bigger, 1)); } .op-sky .op-shape { display: none; } }
+@media (max-width: 78.125em), (max-height: 44.375em) { .op-sky text { font-size: calc(38px * var(--bigger, 1)); } .op-sky .op-s { display: none; } }
+@media (max-width: 62.5em), (max-height: 36.25em) { .op-sky text { font-size: calc(48px * var(--bigger, 1)); } .op-sky :is(.op-shape, .op-t) { display: none; } }
 /* the shade behind the name grows with the name, and is round, so that it reads as the dark side of the picture and not as a band across it */
 .op-words::before { content: ''; position: absolute; inset: -4rem calc(50% - 50vw) 0; opacity: var(--shade); z-index: -1; pointer-events: none; background: radial-gradient(ellipse var(--reach, max(54vw, 60rem)) 100% at calc(50vw - min(50vw, var(--page) / 2) + 18rem) 100%, rgba(0, 0, 0, .86), rgba(0, 0, 0, .8) 45%, rgba(0, 0, 0, .64) 68%, rgba(0, 0, 0, .22) 86%, rgba(0, 0, 0, 0)), linear-gradient(to top, rgba(0, 0, 0, .5), rgba(0, 0, 0, 0) 55%); }
 /* where the window is wider than the picture may be cut, its sides fade out instead of ending in a line */
@@ -55,6 +55,13 @@ body:has(.op) { overflow-x: clip; }
 /* on a section's page the line names the picture and leads to it */
 .op-kind a { display: inline-flex; align-items: center; min-height: 44px; margin: -.5rem 0; color: inherit; text-underline-offset: .2em; }
 .op-lead p { margin: 0; }
+/* the one best thing to do next, straight under the first words */
+.op-lead > .rec-lead { font: inherit; color: inherit; max-width: none; }
+.op-lead > p > .rec-lead { font: inherit; }
+.op-lead > .rec-now:not(:first-child) { margin-top: .7rem; }
+.op-now-first > .rec-now { margin-bottom: .7rem; }
+.op-lead > .rec-now { font-size: 1.0625rem; line-height: 1.5; color: var(--ink); }
+@media (scripting: enabled) { .op-lead > .rec-now:empty { display: block; min-height: 3em; } }
 .op-go { grid-area: 1 / 2; align-self: end; z-index: 3; margin: 0 0 clamp(1.2rem, 2.6vw, 2.2rem); }
 .op-section { margin-bottom: clamp(1.8rem, 3vw, 2.8rem); }
 @media (min-width: 68.75em) { .op-section h1 { max-width: none; } }
@@ -79,6 +86,16 @@ body:has(.op) { overflow-x: clip; }
   .op-subject .op-open { grid-column: 3; }
   .op-subject .op-lead { grid-area: 2 / 2; margin-top: .75rem; font-size: 1.15rem; }
 }
+/* on a wide window the first words, and the one thing to do next, stand under the picture with its caption beside them, all in the first screen */
+@media screen and (min-width: 62.5em) {
+  .op-fig:has(.op-next) { grid-template-columns: minmax(0, 46rem) minmax(17.4rem, 1fr); grid-template-rows: auto auto 1fr; column-gap: clamp(2rem, 5vw, 6rem); }
+  .op-fig:has(.op-next:not(.op-now-first)) .op-band { --tall-as: max(22rem, min(100vw / var(--shape), max(24rem, 100svh - 12.6rem))); }
+  /* a picture that may be cut may be cut a little more, since the band is lower here */
+  .op-fig:has(.op-next) .op-img { width: min(100%, var(--tall-as) * (var(--widest) + min(.25, (var(--widest) - var(--shape)) * .6))); }
+  .op-fig .op-next { grid-area: 2 / 1 / 4 / 2; font-size: clamp(1.2rem, 1.05rem + .3vw, 1.35rem); margin-top: .9rem; }
+  .op-fig:has(.op-next) figcaption { grid-area: 2 / 2; }
+  .op-fig:has(.op-next) .op-open { grid-area: 3 / 2; justify-self: start; }
+}
 @media (max-width: 68.75em) { .op-words::before { opacity: calc(var(--shade) * .6 + .4); } }
 @media (max-width: 760px) {
   .op-fig { display: block; }
@@ -88,6 +105,7 @@ body:has(.op) { overflow-x: clip; }
   .op-sky-wide { display: none; }
   .op-sky-tall { display: block; }
   .op-sky text { font-size: calc(48px * var(--bigger, 1)); }
+  .op-sky .op-t { display: none; }
   .op-band picture::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to bottom, transparent calc(var(--pic) - 26%), #000 var(--pic)); }
   .op-words::before { top: 0; background: linear-gradient(to top, rgba(0, 0, 0, .86), rgba(0, 0, 0, .74) calc(100% - 4.5rem), rgba(0, 0, 0, 0)); }
   .op-words { padding: 4.5rem var(--gutter) 1rem; }
@@ -173,3 +191,4 @@ body:has(.op) { overflow-x: clip; }
   .nw img { width: 118%; max-width: none; margin: 0 0 0 -9%; }
 }
 @media print { .nw { display: none; } }
+@media (max-width: 22em) { .op-sky .op-u { display: none; } }

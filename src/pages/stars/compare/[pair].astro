@@ -1,0 +1,8 @@
+---
+// A page for every two of the best-known stars, so that a link to one says what it shows. Any other two live in the address of /stars/compare.
+import Compare from '../../../components/stars/Compare.astro';
+import { comparePairs } from '../../../lib/sky/compare';
+export const getStaticPaths = () => comparePairs.map(([a, b]) => ({ params: { pair: `${a.id}-and-${b.id}` }, props: { a, b } }));
+const { a, b } = Astro.props;
+---
+<Compare a={a} b={b} path={`/stars/compare/${a.id}-and-${b.id}`} />

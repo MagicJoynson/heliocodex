@@ -26,10 +26,12 @@ export function enliven(page: HTMLElement): void {
     const next = (s.kind === 'day' && !s.again) || s.kind === 'light' ? nextSeen(at, saved.lat, saved.lon, dir, dec) : null;
     const words = s.kind === 'never' ? `${name} never rises above the horizon from ${from}. You would have to travel ${saved.lat > 0 ? 'south' : 'north'} to see it.`
       : `${tonightWords(night, s, from, (d) => clockIn(d, saved.zone), saved.zone)}${next ? ` It is next well up in a dark sky from ${partOfMonth(next)}.` : ''}`;
-    now.textContent = words;
+    // a star that fades from sight: we hold no forecast, so say only that it may be too faint
+    const may = (s.kind === 'up' || s.again) && 'fades' in page.dataset ? ' Its brightness changes, so it may be too faint to see by eye tonight.' : '';
+    now.textContent = words + may;
     const topLine = page.querySelector<HTMLElement>('[data-now-top]');
     // the top of the page has room for two sentences: that it is up or not, and where or when to look
-    if (topLine) topLine.textContent = words.split(/(?<=\.) /).slice(0, 2).join(' ');
+    if (topLine) topLine.textContent = words.split(/(?<=\.) /).slice(0, 2).join(' ') + may;
     const more = document.createElement('p');
     more.innerHTML = saved.guessed ? 'The place is a guess from your device\'s clock. <a href="/sky#where">Change place</a>.' : 'The place is the one you chose on the sky map. <a href="/sky#where">Change place</a>.';
     now.after(more);

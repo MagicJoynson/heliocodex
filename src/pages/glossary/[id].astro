@@ -14,6 +14,7 @@ import Reading from '../../layouts/Reading.astro';
 import { allTerms, allLessons } from '../../lib/v2/margin/content';
 import { supText as sup } from '../../lib/record';
 import { cover } from '../../lib/learn/map';
+import { EXPLAINS } from '../../data/glossary-lessons';
 
 export async function getStaticPaths() {
   const terms = await allTerms();
@@ -29,7 +30,10 @@ const escape = (w: string) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const spoken = new RegExp(`(?<![\\w-])(${[t.term, ...t.also].filter((w) => w.length > 2).map(escape).join('|')})s?(?![\\w-])`, 'gi');
 const uses = (l: (typeof lessons)[number]) => l.levels.reduce((n, lv) => n + ((lv.body ?? '').replace(/<[^>]+>/g, ' ').match(spoken)?.length ?? 0), 0);
 const best = own ? null : lessons.map((l) => ({ l, n: uses(l) })).filter((x) => x.n > 0).sort((a, b) => b.n - a.n)[0]?.l;
-const lesson = own ?? best;
+// a lesson chosen by hand because it explains the word comes before both, and is offered straight under the meaning
+const explains = EXPLAINS[t.id] ? lessons.find((l) => l.id === EXPLAINS[t.id]) : undefined;
+if (EXPLAINS[t.id] && !explains) throw new Error(`glossary-lessons.ts sends ${t.id} to a lesson that is not there: ${EXPLAINS[t.id]}`);
+const shown = own ?? best, lesson = explains ?? shown; // the picture was chosen for the first of these
 // the lesson's own opening photograph, with its caption and credit, keeps the definition company on a wide screen
 // the picture stands there only if it shows the word; a few words borrow another lesson's picture, which does
 const figure = (file: string) => {
@@ -52,7 +56,7 @@ const from = (f: From) => {
   const square = file.endsWith('-square');
   return { src: `/img/open/${file}.webp`, width: o.tallWidth, height: square ? o.tallWidth : o.tallHeight, alt: o.alt, caption: `<b data-k="${o.kind}">${o.kindSays}</b> ${o.caption} Credit: <a href="${o.source}">${o.credit}</a>${o.changed ? `, ${o.changed}` : ''}.` };
 };
-const pic = ELSEWHERE[t.id] ? from(ELSEWHERE[t.id]) : lesson && SHOWS_LESSON.has(t.id) ? cover(lesson) : null;
+const pic = ELSEWHERE[t.id] ? from(ELSEWHERE[t.id]) : shown && SHOWS_LESSON.has(t.id) ? cover(shown) : null;
 // a lesson's drawing stands with the definition, as our own drawings do; a photograph stands beside it
 const chart = pic?.src.includes('/charts/') ?? false;
 if (ELSEWHERE[t.id] && !pic) throw new Error(`the glossary picture for ${t.id} was not found`);
@@ -70,6 +74,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   <div class:list={['gt-cols', { alone: !lesson && !(pic && !chart) }]}>
     <div class="gt-body">
       <p class="gt-short" set:html={sup(t.short)} />
+      {explains && <p class="gt-first"><a href={`/learn/${explains.id}`}>Lesson: {explains.data.title}</a></p>}
       <GlossaryDrawing id={t.id} />
       {chart && pic && (
         <figure class="gt-chart">
@@ -97,7 +102,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
     </div>
     {(lesson || (pic && !chart)) && (
       <aside class="gt-side" aria-label={lesson ? undefined : 'A picture'} aria-labelledby={lesson ? 'gt-less-h' : undefined}>
-        {lesson && <h2 id="gt-less-h">{own ? 'The lesson that explains it' : 'A lesson that uses it'}</h2>}
+        {lesson && <h2 id="gt-less-h">{explains || own ? 'The lesson that explains it' : 'A lesson that uses it'}</h2>}
         {lesson && <p class="gt-less"><a href={`/learn/${lesson.id}`}>{lesson.data.title}</a></p>}
         {lesson && <p class="gt-sum">{lesson.data.summary}</p>}
         {pic && !chart && (
@@ -120,6 +125,8 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   .gt-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2.4rem 5rem; margin-top: 1.6rem; align-items: start; }
   .gt-body { max-width: 40rem; }
   .gt-short { font: 400 1.4rem/1.5 var(--r-serif); color: var(--ink); margin: 0 0 1rem; }
+  .gt-first { margin: 0 0 1.2rem; font: 400 1.0625rem/1.5 var(--r-serif); }
+  .gt-first a { display: inline-block; padding: .35rem 0; color: var(--accent); }
   .gt-more { font: 300 1.12rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 1rem; }
   .gt-checked { font: 300 .9375rem/1.55 var(--r-serif); color: var(--ink-faint); margin: 1.4rem 0 0; }
   .gt-checked a { color: var(--accent); overflow-wrap: anywhere; }
@@ -143,6 +150,7 @@ const ld = { '@context': 'https://schema.org', '@type': 'DefinedTerm', name: t.t
   @media (min-width: 62.5em) {
     .gt-cols { grid-template-columns: minmax(0, 40rem) minmax(0, 1fr); }
     .gt-side h2 { margin-top: 0; }
+    .gt-first { display: none; } /* the lesson stands beside the meaning here */
     /* a word no lesson uses: its related words take the whole width, two to a row */
     .gt-cols.alone { grid-template-columns: minmax(0, 1fr); }
     .alone .gt-body { max-width: none; }

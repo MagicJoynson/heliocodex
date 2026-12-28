@@ -10,8 +10,8 @@ import '../styles/picture-view.css';
 // An object's page has a trail, a kind and a bar of tabs. A section's page has none of them: `kind` can be a link to the object in the picture (`kindHref`), and its lead comes in the slot, since it may hold links.
 // `first`: one sentence on what the picture shows, before the lead; the lead alone is still what search and the page's description use.
 // `short`: on a phone the caption waits behind one press, and what kind of picture it is and who made it stay in sight.
-interface Props { short?: boolean; id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; first?: string; lead?: string; bar?: string }
-const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short } = Astro.props;
+interface Props { short?: boolean; /** the slot `next` comes before the first words, not after them */ nextFirst?: boolean; id: string; photo: OpenPhoto; crumbs?: [string, string][]; name: string; kind?: string; kindHref?: string; first?: string; lead?: string; bar?: string }
+const { id, photo: p, crumbs, name, kind, kindHref, first, lead, bar, short, nextFirst } = Astro.props;
 const src = `/img/open/${id}.webp`, tall = p.tall ?? `/img/open/${id}-tall.webp`;
 const shape = p.shape ?? p.width / p.height;
 const cap = `<b data-k="${p.kind}">${p.kindSays}</b> ${short ? '<details class="op-say"><summary>About this picture</summary></details>' : ''}<span class="op-cap">${p.caption}</span> <span class="op-credit">Credit: <a href="${p.source}" rel="noopener">${p.credit.replace(/&/g, '&amp;')}</a>${p.sky || p.over ? '' : p.changed ? `, ${p.changed}` : p.credit.endsWith('CC BY 4.0') ? ', cut down in size' : ''}.</span>${p.more ? `<details class="op-how"><summary>More about this picture</summary><p>${p.more}</p></details>` : ''}${p.how ? `<details class="op-how"><summary>How this was drawn</summary><p>${p.how}</p></details>` : ''}`;
@@ -19,6 +19,22 @@ type Sky = { w: number; h: number; x: number | null; y: number; side: number; ow
 // names over a photograph stand under their stars, with no lines
 const under = (w: number, h: number, l: [string, number, number][]): Sky => ({ w, h, x: l[0][1], y: l[0][2], side: 0, own: '', others: '', names: l.slice(1).map(([t, x, y]) => [t, x, y, 0]), mid: true });
 const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: under(p.tallWidth, p.tallHeight, p.labels.tall) } : p.over ? (p.over as { wide: Sky; tall: Sky }) : p.sky ? (SKIES as unknown as Record<string, { wide: Sky; tall: Sky }>)[p.sky] : null;
+// The lettering is drawn larger as the picture gets smaller (open-photo.css). A name that would then touch one before it waits for a larger picture:
+// 'op-s' names are left out from 1,250 px down, 'op-t' names from 1,000 px down, and on the narrowest phones 'op-u' names, which would stand on the words.
+type Box = [number, number, number, number];
+const waits = (s: Sky, k: string, own: string) => {
+  const box = (t: string, x: number, y: number, at: number, size: number): Box => { const w = t.length * size * .58, l = at === 0 ? x - w / 2 : at < 0 ? x - w : x; return [l, y - size * .5, l + w, y + size * .5]; };
+  const hits = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
+  const big = s.mid && k === 'wide' ? 1.4 : 1, out: Record<string, string> = {};
+  for (const [size, mark] of [[48, 'op-t'], [38, 'op-s']] as const) {
+    if (k === 'tall' && mark === 'op-s') continue;
+    const taken: Box[] = s.x === null ? [] : [box(own, s.x + s.side * (k === 'wide' ? 74 : 84), s.y, s.mid ? 0 : s.side, size * big)];
+    const all: [string, number, number, number][] = [...s.names.map(([t, x, y, side]) => [t, x, y, s.mid ? 0 : side < 0 ? -1 : 1] as [string, number, number, number]), ...(s.shape && size === 38 ? [[s.shape[0], s.shape[1], s.shape[2], 0] as [string, number, number, number]] : [])];
+    for (const [t, x, y, at] of all) { const b = box(t, x, y, at, size * big); if (taken.some((o) => hits(b, o))) out[t] = mark; else taken.push(b); }
+  }
+  if (k === 'tall' && !s.mid) for (const [t, , y] of s.names) if (!out[t] && y > s.h * .6) out[t] = 'op-u';
+  return out;
+};
 ---
 <header class:list={['op', { 'op-section': !bar, 'op-short': short, 'op-subject': p.more }]}>
   <figure class="op-fig">
@@ -27,12 +43,12 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
         <source media="(max-width: 760px)" data-steps="480 780" srcset={tall} width={p.tallWidth} height={p.tallHeight} />
         <img class="op-img" src={src} data-steps="1280 1920" sizes={`(max-width: 760px) 100vw, min(100vw, calc((100svh - 9.9rem) * ${Math.max(p.widest, shape)}))`} alt={p.alt} width={p.width} height={p.height} fetchpriority="high" />
       </picture>
-      {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k]; return (
+      {sky && (['wide', 'tall'] as const).map((k) => { const s = sky[k], wait = waits(s, k, p.first ?? name); return (
         <svg class={`op-img op-sky op-sky-${k}${s.mid ? ' op-names' : ''}`} style={s.mid && k === 'wide' ? '--bigger:1.4' : undefined} viewBox={`0 0 ${s.w} ${s.h}`} preserveAspectRatio={k === 'wide' ? (p.over ? 'xMidYMin slice' : 'xMidYMid slice') : 'xMidYMin meet'} aria-hidden="true" focusable="false">
           {s.own && <><path d={s.others} opacity=".45" /><path d={s.own} style={s.lift ? 'opacity:.95;stroke-width:1.4' : undefined} /></>}
           {s.x !== null && <text class="op-this" x={s.x + s.side * (k === 'wide' ? 74 : 84)} y={s.y} text-anchor={s.mid ? 'middle' : s.side < 0 ? 'end' : undefined}>{p.first ?? name}</text>}
-          {s.names.map(([t, x, y, side]) => <text x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
-          {s.shape && <text class="op-shape" x={s.shape[1]} y={s.shape[2]} text-anchor="middle">{s.shape[0]}</text>}
+          {s.names.map(([t, x, y, side]) => <text class={wait[t]} x={x} y={y} text-anchor={s.mid ? 'middle' : side < 0 ? 'end' : undefined}>{t}</text>)}
+          {s.shape && <text class:list={['op-shape', wait[s.shape[0]]]} x={s.shape[1]} y={s.shape[2]} text-anchor="middle">{s.shape[0]}</text>}
         </svg>
       ); })}
       <slot name="inset" />
@@ -47,7 +63,10 @@ const sky = p.labels ? { wide: under(p.width, p.height, p.labels.wide), tall: un
     </div>
     <a class="op-open" href={src} data-picture data-w={p.width} data-h={p.height} data-middle={p.middle.join(' ')} data-tall={sky ? tall : undefined}>See it full screen</a>
     {/* before the caption, so that on a phone the first words after the name say what the object is; a wide window puts it under the caption */}
-    {lead && (first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
+    {/* the one best thing to do next (when it is up tonight, or a ride in 3D) goes straight under those words, before the credit; where the first words tell the reader where to look, it goes before them */}
+    {(lead || Astro.slots.has('next')) && (Astro.slots.has('next')
+      ? <div class:list={['op-lead', 'op-next', { 'op-first': first, 'op-now-first': nextFirst }]}>{nextFirst && <slot name="next" />}{first ? <p>{first} <span class="rec-lead">{lead}</span></p> : lead && <p class="rec-lead">{lead}</p>}{!nextFirst && <slot name="next" />}</div>
+      : first ? <p class="op-lead op-first">{first} <span class="rec-lead">{lead}</span></p> : <p class="rec-lead op-lead">{lead}</p>)}
     {Astro.slots.has('default') && <div class="op-lead"><slot /></div>}
     <slot name="line" />
     {/* one button, which stands on the picture beside the name on a wide window and after the first words on a phone */}

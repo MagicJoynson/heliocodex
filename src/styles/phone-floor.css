@@ -2,7 +2,7 @@
    uses !important. Loaded by every layout except the 3D page. Add a selector here when a new small label turns up on a phone. */
 @media (max-width: 47.5em) {
   /* header, menu, footer */
-  .foot-h, .plain-list span, figcaption b, .moons th, .plate-holder::after { font-size: .9375rem !important; }
+  .foot-h, .plain-list span, figcaption b { font-size: .9375rem !important; }
   /* words inside drawings that are drawn at roughly one pixel to the unit */
   .narrow .t-sub { font-size: 14px !important; } /* inside a drawing that is scaled to the screen; the longest line must stay inside it */
   /* drawings shown at about 0.6 of their own size (600-unit viewBox in a 358 px column) */

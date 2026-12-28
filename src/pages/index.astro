@@ -340,6 +340,7 @@ const looks = lookIds.map((id) => DEEP_SKY.find((d) => d.id === id)).filter((d):
   @media (max-width: 62.45em) { .b-subj { grid-template-columns: repeat(2, minmax(0, 1fr)); } .b-subj li { grid-column: auto; } .b-subj li:nth-child(5n + 1):not(:nth-child(16)) { grid-column: 1 / -1; } }
   @media print { .b-subj-cr::details-content { display: block; content-visibility: visible; } .b-subj-cr summary::after { content: none !important; } .b-subj { display: block; columns: 3; column-gap: .6cm; } .b-subj a { min-height: 0; height: auto; overflow: visible; margin-bottom: .4cm; } .b-subj :is(img, span) { position: static; display: block; padding: 0; } .b-subj img { height: 2.6cm !important; width: 100% !important; object-fit: cover !important; } }
   @media (max-width: 37.5em) { .b-few { display: inline; } .b-rest, .b-subj .more, .b-subj-cr .more { display: none; } .b-subj li:nth-child(2) { grid-column: 1 / -1; } .b-subj a { min-height: 10.5rem; } .b-subj span { padding-inline: .8rem; } }
+  @media (max-width: 16em) { .b-subj { grid-template-columns: minmax(0, 1fr); } .b-subj li:nth-child(n) { grid-column: auto; } } /* doubled text on a phone: one to a row, so that no name breaks inside a word */
   @media (max-width: 53.75em) { .b-learn { grid-template-columns: minmax(0, 1fr); } .b-lead img { height: 11rem; } }
   .b-moons { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .9rem .8rem; }
   @media (max-width: 68.75em) { .b-moons { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

@@ -1,0 +1,27 @@
+---
+// The foot of an Atlas chart: how to read it, its size on the site's rule, its sources, and who took the small pictures.
+import ScaleRail from '../ScaleRail.astro';
+import { smallCredits, smallPicture } from '../../data/small-pictures';
+import { fmtKm } from '../../lib/v2/atlas/chart';
+import type { Source } from '../../lib/v2/atlas/types';
+/** `one` is the world whose picture stands in the key, and `kind` the word for the worlds on this chart. `widest` says the widest drawing's size where km would not do. */
+interface Props { widestKm: number; widest?: string; many: boolean; sources: Source[]; pictured: { id: string; name: string }[]; one?: string; kind: 'moon' | 'world' | 'body' }
+const { widestKm, widest = `${fmtKm(widestKm)} across`, many, sources, pictured, one = pictured[0]?.id, kind } = Astro.props;
+const credits = smallCredits(pictured);
+---
+<section class="at-notes">
+  <div class="at-key">
+    <h2>How to read {many ? 'the drawings' : 'the drawing'}</h2>
+    <slot />
+    {credits.length > 0 && <p><img src={smallPicture(one)!.src} alt="" width="26" height="26" loading="lazy" /> A picture is a {kind} seen up close.</p>}
+    <slot name="marks" />
+    <p class="print-hide"><button type="button" class="print-button" data-print>Print {many ? 'these drawings' : 'this drawing'}</button></p>
+  </div>
+  <div class="at-from">
+    <h2>Where this comes from</h2>
+    {sources.length > 0 && <ul>{sources.map((s) => <li><a href={s.url}>{s.label}</a></li>)}</ul>}
+    <slot name="from" />
+    {credits.length > 0 && <details class="at-credits"><summary>Who took the small pictures</summary><p>{credits.map((c, i) => <>{i > 0 && ' '}{c.of.map((w, k) => <>{k > 0 && (k === c.of.length - 1 ? ' and ' : ', ')}{w.source ? <a href={w.source}>{w.name}</a> : w.name}</>)}. Credit: {c.credit}, cut down in size.</>)}</p></details>}
+  </div>
+</section>
+<ScaleRail name={many ? 'Widest drawing' : 'This drawing'} size={widest} km={widestKm} />
