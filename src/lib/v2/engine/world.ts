@@ -1864,7 +1864,11 @@ export async function createWorld(o: { canvas: HTMLCanvasElement; onReadout?: (r
       const t = new THREE.Vector3(...norm(sub(posOf('halley'), sunPos))).applyQuaternion(camera.quaternion.clone().invert());
       // (and where the edge of the screen is in the way, on the other side of the head)
       const x = t.x > 0 ? -14 : 14, y = t.y > 0 ? 18 : -18, dir = sub(posOf('halley'), cam);
-      extra.push({ text: 'Halley’s Comet', go: 'halley', dir, hot: false, alpha: 0.95, ...{ off: [x, y] as [number, number], or: [{ dir, off: [-x, y] as [number, number] }, { dir, off: [x, -y] as [number, number] }] } });
+      const name = { alpha: 0.95, off: [x, y] as [number, number], or: [{ dir, off: [-x, y] as [number, number] }, { dir, off: [x, -y] as [number, number] }] };
+      // (from far enough off it is already named above, as the world you are at: that name is moved, not said twice)
+      const own = extra.find((e) => e.go === 'halley');
+      if (own) Object.assign(own, name);
+      else extra.push({ text: 'Halley’s Comet', go: 'halley', dir, hot: false, ...name });
     }
     // the finger of planet hosts that points away from us is real: it is the one patch of sky the Kepler telescope watched
     if (pb && pb.metres > 1.2e19 && pb.metres < 2.5e20) extra.push({ text: o.canvas.clientWidth < 600 ? 'Where Kepler looked' : 'Where the Kepler telescope looked', go: 'night-sky', dir: sub(add(sunPos, scale(radecToEngine(290.67, 44.5), 650 * PC)), cam), hot: false, alpha: 0.95 });

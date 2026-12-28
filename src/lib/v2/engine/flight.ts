@@ -146,6 +146,9 @@ export function createFlight(canvas: HTMLElement) {
   const pixelAngle = () => (2 * Math.tan(THREE.MathUtils.degToRad(fovDeg / 2))) / Math.max(1, canvas.clientHeight);
   const setGear = (g: number) => { const n = clamp(Math.round(g), 0, GEARS.length); if (n !== gear) { gear = n; onGear?.(gear); } };
   let lastFloor = 0, lastR = 0, floorOff = 0;
+  /** free flight that began below the floor, out of a composed view: you stay at that height and are not thrown up to it (metres from the middle).
+   *  Not from standing on the ground, where only a flat map would be left under you: there you do rise */
+  let begun = Infinity, begunR = 0, wasMode = '';
   let wheelRun = 0, wheelAt = 0, wheelSign = 0, wheelNotched = true;
   let reduced = false; // reduced motion: no drift after a drag, faster settling
   let lookSens = 1; // the look slider: 1 is about 0.08 degrees of turn for each pixel dragged
@@ -827,7 +830,9 @@ export function createFlight(canvas: HTMLElement) {
       floorOff *= Math.exp(-dt * 6);
       if (Math.abs(floorOff) < 0.01) floorOff = 0;
       lastFloor = target; lastR = near.radius;
-      const floor = target + floorOff;
+      if (wasMode !== 'free' || near.radius !== begunR) { begun = len(rel2) < target && len(rel2) > target - floorGap * 0.7 ? len(rel2) : Infinity; begunR = near.radius; }
+      else if (begun < Infinity) { begun = Math.max(begun, len(rel2)); if (begun >= target) begun = Infinity; } // risen: it holds from there
+      const floor = Math.min(target + floorOff, begun);
       if (len(rel2) < floor) {
         const p = add(near.centre, scale(up2, floor));
         pos[0] = p[0]; pos[1] = p[1]; pos[2] = p[2];
@@ -873,6 +878,7 @@ export function createFlight(canvas: HTMLElement) {
       else { const target = q.clone(); q.copy(blendFrom).slerp(target, smooth(0, 1, blendT)); }
     }
 
+    wasMode = mode;
     return { alt, mode, coasting, speed: mode === 'cruise' ? len(cruiseVel) : len(vel),
       /** metres a second along the way ahead: on a trip, towards where it is going (below zero while pulling back); swinging round counts for nothing */
       closing: mode === 'cruise' && cr ? dot(cruiseVel, norm(sub(cr.to.centre(), pos))) : mode === 'free' ? dot(vel, fwd()) : 0, arriving: cr ? cr.t / Math.max(cr.total, 1e-6) : 1, secsLeft: cr ? Math.max(0, cr.total - cr.t) : 0, /** on a trip, still turning on the spot to face the way: not yet moving */ turning: !!cr && cr.t < (cr.run ? cr.run.t0 : cr.turn),
