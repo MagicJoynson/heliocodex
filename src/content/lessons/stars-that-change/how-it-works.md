@@ -14,6 +14,7 @@ sources:
   - { label: "Bode, Classical and recurrent nova outbursts (arXiv, 2011)", url: "https://arxiv.org/abs/1111.4941" }
   - { label: "Kervella and others 2014, a geometric distance to RS Puppis from its light echoes (arXiv:1408.1697)", url: "https://arxiv.org/abs/1408.1697" }
   - { label: "Jim Kaler, Stars: Algol", url: "http://stars.astro.illinois.edu/sow/algol.html" }
+  - { label: "British Astronomical Association, Variable Star Section, Mira predictions: o Cet 3.4 to 9.3, 332 days", url: "https://britastro.org/vss/mira_predictions.htm" }
 questions:
   - kind: recall
     q: "What are the two reasons a star’s light can change?"
@@ -42,11 +43,11 @@ There are two quite different reasons why a star's light can change. Either the 
 | Star | Kind | How long one cycle takes | How much it changes |
 |---|---|---|---|
 | Delta Cephei | Pulsing supergiant (a Cepheid) | 5.366 days | About 2 times |
-| Mira | Pulsing red giant | About 332 days | About 200 times |
+| Mira | Pulsing red giant | About 332 days | About 230 times |
 | Algol | Two stars that eclipse | 2.867 days | About 3 times, for a few hours |
 | Betelgeuse | Red supergiant | Not regular | Usually a little; to about a third in early 2020 |
 
-The figures for how much each changes are in light the eye can see. Those for Mira and Algol were worked out here from the published magnitudes. Each step of one magnitude is a change of about 2.5 times. Mira changes by almost six magnitudes in a cycle, which is about 200 times. Single cycles can run brighter or fainter than others. Algol goes from 2.1 to 3.4, which comes to a little over 3 times.
+The figures for how much each changes are in light the eye can see. Those for Mira and Algol were worked out here from the published magnitudes. Each step of one magnitude is a change of about 2.5 times. Mira usually goes from about magnitude 3.4 to magnitude 9.3.&#8288;<a class="src" href="https://britastro.org/vss/mira_predictions.htm" aria-label="Source: British Astronomical Association, Variable Star Section, Mira predictions"></a> That is 5.9 steps, or about 230 times. Single cycles can run brighter or fainter than others. Algol goes from 2.1 to 3.4, which comes to a little over 3 times.
 
 **Why a star pulses.** The fusion in the star's core stays steady all the while. What changes is how easily the heat can get out through the outer layers. When those layers hold heat in, pressure builds beneath them and pushes them outwards. They swell past the point of balance, the heat escapes, the push dies away, and gravity pulls them back in. They fall past the point of balance too, and it all starts again. The star behaves like a weight bouncing on a spring.
 

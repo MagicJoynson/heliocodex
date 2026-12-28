@@ -11,7 +11,7 @@ import { micro } from './gravity-as-a-lens';
 const backdrop = stars(110, 173);
 const PIC = 'A real picture, in infrared: the brown dwarf 2M1207 and, in red, its planet, taken with the Very Large Telescope in Chile. Infrared has no colour, so the colours were chosen for the picture. The labels are ESO’s. Credit: ESO, CC BY 4.0.';
 
-export const lens = photoScene({ src: '/img/learn/2m1207-planet-vlt.jpg', caption: PIC, say: ['', ''], hero: true, zoom: [0.9, 1], focus: [0.5, 0.66], aside: 0.09, tag: 'Infrared picture' });
+export const lens = photoScene({ src: '/img/learn/2m1207-planet-vlt.jpg', caption: PIC, say: ['', ''], hero: true, zoom: [0.9, 1], focus: [0.5, 0.66], aside: 0.09, upright: 0.46, tag: 'Infrared picture' });
 
 // ---- 1. the count
 const COUNT: [string, number][] = [['Dimming', 4803], ['Wobble', 1207], ['Bent light', 296], ['A picture', 99], ['Other ways', 83]];

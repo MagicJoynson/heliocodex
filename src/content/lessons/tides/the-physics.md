@@ -97,7 +97,7 @@ $$
 h(\theta) = \frac{G M R^2}{2 g d^3}\left(3\cos^2\theta - 1\right)
 $$
 
-For the Moon the factor in front is 0.179 m. Under the Moon and opposite it, ${\cos\theta = \pm 1}$ and the water stands 0.357 m higher than average. A quarter of the way round it stands 0.179 m lower. From high to low is 0.54 m, the half a metre in the level before.
+For the Moon the factor in front is 0.179 m. Under the Moon and opposite it, ${\cos\theta = \pm 1}$ and the water stands 0.357 m higher than average. A quarter of the way round it stands 0.179 m lower. From high to low is 0.54 m, which is the small rise and fall in mid-ocean of the level before.
 
 This is the equilibrium tide, the height the sea would reach if it could keep up. As the level before explains, it cannot, so real tides are shaped by the oceans and coasts. But it sets the scale, and it is what drives everything else.
 

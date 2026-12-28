@@ -19,7 +19,7 @@ sources:
   - { label: "Noyelles and others, The rotation of Mimas (arXiv:1109.4867)", url: "https://arxiv.org/abs/1109.4867" }
   - { label: "NASA, The great divide", url: "https://science.nasa.gov/resource/the-great-divide/" }
   - { label: "Barnes and others, The HD 40307 planetary system (arXiv:0901.1698), for the heat from Io and the Earth", url: "https://arxiv.org/abs/0901.1698" }
-  - { label: "de Elía and others, the minimum distance of Pluto and Neptune (arXiv:astro-ph/0506330)", url: "https://arxiv.org/abs/astro-ph/0506330" }
+  - { label: "Bertolami and Vieira, on the Pioneer anomaly: the minimum distance of Pluto and Neptune (arXiv:astro-ph/0506330)", url: "https://arxiv.org/abs/astro-ph/0506330" }
   - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
 questions:
   - kind: recall

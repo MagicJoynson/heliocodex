@@ -1,8 +1,8 @@
 ---
 lastChecked: 2026-12-22
 sources:
-  - { label: "Kirsch and others, The Pulsar in the Crab Nebula (arXiv)", url: "https://arxiv.org/pdf/1511.05211" }
-  - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
+  - { label: "Lewandowska, The Pulsar in the Crab Nebula (arXiv)", url: "https://arxiv.org/pdf/1511.05211" }
+  - { label: "Freire and Wex, Gravity experiments with radio pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
   - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
   - { label: "National Women's History Museum, Annie Jump Cannon", url: "https://www.womenshistory.org/stories/biographies/annie-jump-cannon" }
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }

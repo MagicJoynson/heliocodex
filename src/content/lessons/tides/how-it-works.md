@@ -22,7 +22,7 @@ sources:
   - { label: "CORDIS, European Commission: days getting longer", url: "https://cordis.europa.eu/article/id/120604-trending-science-earths-days-are-getting-longer-by-two-milliseconds-a-century" }
   - { label: "NASA Space Place, high tide on Io", url: "https://spaceplace.nasa.gov/io-tides/en/" }
   - { label: "Singal, Life on a tidally locked planet: the 620 million year old layers", url: "https://arxiv.org/abs/1405.1025" }
-  - { label: "Lion and others 2015, on the height of the tide in the solid Earth", url: "https://arxiv.org/abs/1506.02457" }
+  - { label: "Bondarescu and others 2015, on atomic clocks and the rise and fall of the ground with the tide", url: "https://arxiv.org/abs/1506.02457" }
 questions:
   - kind: recall
     q: "What are spring tides?"

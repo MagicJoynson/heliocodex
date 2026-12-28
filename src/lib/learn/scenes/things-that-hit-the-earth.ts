@@ -116,7 +116,7 @@ const watchScene: Scene = {
       dot(ctx, px, py, 1.1, 'rgba(236,231,220,.7)');
     }
     label(ctx, 'The Earth’s orbit', cx, cy + au + 14, { align: 'center', colour: SOFT, plate: true });
-    say(`${Math.round(found * 43238).toLocaleString('en-GB')} found`, 'Each one has a known path that can be worked out years ahead');
+    say(`${Math.round(found * 43742).toLocaleString('en-GB')} found`, 'Each one has a known path that can be worked out years ahead');
   },
 };
 

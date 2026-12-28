@@ -17,7 +17,7 @@ questions:
   - kind: recall
     q: "Which body is the biggest thing in the asteroid belt?"
     a: "Ceres, about 940 km across."
-    why: "Only a few hundred asteroids are more than 100 km wide, and Ceres, at about 940 km, is by far the largest, big enough for its own gravity to pull it round."
+    why: "Only about 200 asteroids are known to be more than 100 km wide, and Ceres, at about 940 km, is by far the largest, big enough for its own gravity to pull it round."
   - kind: apply
     q: "Two leftovers formed in the young Solar System, one close to the Sun and one far out. What are they likely made of?"
     a: "The near one of rock and metal, the far one mostly of ice."

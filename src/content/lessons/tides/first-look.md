@@ -11,7 +11,7 @@ sources:
   - { label: "NASA, Moon: tidal locking (the Moon’s spin slowed until it keeps one side to us)", url: "https://science.nasa.gov/moon/tidal-locking/" }
   - { label: "NOAA National Ocean Service, the lunar day (24 hours 50 minutes)", url: "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html" }
   - { label: "Haritonova, Solid Earth Tides in the Territory of Latvia (Geomatics, 2012): up to 30 cm", url: "https://ortus.rtu.lv/science/lv/publications/13674/fulltext" }
-  - { label: "Lion and others 2015, on the height of the tide in the solid Earth", url: "https://arxiv.org/abs/1506.02457" }
+  - { label: "Bondarescu and others 2015, on atomic clocks and the rise and fall of the ground with the tide", url: "https://arxiv.org/abs/1506.02457" }
 questions:
   - kind: recall
     q: "Why are there two high tides a day and not one?"

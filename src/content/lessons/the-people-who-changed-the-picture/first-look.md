@@ -1,7 +1,7 @@
 ---
 lastChecked: 2026-12-27
 sources:
-  - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
+  - { label: "Freire and Wex, Gravity experiments with radio pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
   - { label: "Library of Congress, Henrietta Swan Leavitt", url: "https://blogs.loc.gov/inside_adams/2019/12/henriettaleavitt/" }
   - { label: "Harvard Center for Astrophysics, Remembering Astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }

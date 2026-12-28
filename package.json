@@ -15,6 +15,7 @@
     "facts": "python3 -I scripts/build-facts.py",
     "test:content": "python3 -I scripts/check-content.py",
     "check:corrections": "node scripts/check-corrections.mjs",
+    "check:old-values": "node scripts/check-old-values.mjs",
     "check:links": "node scripts/check-links.mjs",
     "suite": "node scripts/suite.mjs",
     "check:budget": "node scripts/check-budget.mjs",

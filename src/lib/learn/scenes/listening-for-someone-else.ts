@@ -49,7 +49,7 @@ const wow: Scene = {
       label(ctx, c, x, y0 + 22, { align: 'center', colour: '#fff', size: 15 });
       if (k >= 1) label(ctx, String(v), x, y0 - hh - 8, { align: 'center', colour: SOFT });
     });
-    say('15 August 1977: 72 seconds', 'Thirty times the background, and never heard again');
+    say('15 August 1977: 72 seconds', 'Thirty times the usual flicker of the background, and never heard again');
   },
 };
 

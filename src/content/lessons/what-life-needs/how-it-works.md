@@ -32,7 +32,7 @@ sources:
 questions:
   - kind: recall
     q: "Why is carbon the backbone of life rather than silicon?"
-    a: "Silicon chains fall apart in water, and silicon joined to oxygen makes solid rock."
+    a: "Chains of silicon atoms are much less stable than chains of carbon, and silicon joined to oxygen makes solid rock."
     why: "Carbon makes four strong bonds that stay firm in water, so it can build chains and rings of any shape."
   - kind: apply
     q: "A vent is 2,500 metres down. About how much more pressure does it feel than at the surface?"
