@@ -20,7 +20,7 @@ const credit = (id: string) => by(id).picture.caption.replace(/^[\s\S]*Credit:\s
 const shots = EXO_GROUPS.find((g) => photo(g.worlds[0]))!;
 const groups = EXO_GROUPS.filter((g) => g !== shots);
 // what the reader is looking at in each, and for HR 8799 the newer picture from the Webb telescope
-type Open = { see: string; src?: string; alt?: string; width?: number; height?: number; said?: string; credit?: string };
+type Open = { see: string; src?: string; alt?: string; width?: number; height?: number; said?: string; credit?: string; from?: string };
 const OPEN: Record<string, Open> = {
   'pds-70-b': { see: 'A giant still being made: the bright spot right of the centre. The black disc is where the star’s glare was blocked.' },
   'beta-pictoris-b': { see: 'The two dots are one planet, in 2003 and 2009, either side of its hidden star. The blue is dust.' },
@@ -29,6 +29,7 @@ const OPEN: Record<string, Open> = {
     src: '/img/exoplanets/hr-8799-webb.jpg', width: 718, height: 718, said: 'A photograph in infrared light, with colours added.',
     alt: 'Four dots of light on black, marked b, c, d and e, round a star shape that marks where their star is. The dot marked b is farthest out, on the left.',
     credit: 'NASA, ESA, CSA, STScI, W. Balmer (JHU), L. Pueyo (STScI), M. Perrin (STScI), CC BY 4.0.',
+    from: 'https://esawebb.org/images/weic2504a/',
   },
 };
 ---
@@ -46,7 +47,7 @@ const OPEN: Record<string, Open> = {
           <figcaption>
             <p class="xw-name"><a href={`/exoplanets/${id}`}>{by(id).name}</a></p>
             <p class="xw-line">{pic.see}</p>
-            <p class="xw-credit"><b data-k={kind(id)}>{pic.said ?? said(id)}</b> Credit: {pic.credit ?? by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '')}</p>
+            <p class="xw-credit"><b data-k={kind(id)}>{pic.said ?? said(id)}</b> Credit: {pic.from ? <a href={pic.from}>{pic.credit}</a> : pic.credit ?? by(id).picture.caption.replace(/^[\s\S]*Credit:\s*/, '')}</p>
           </figcaption>
         </figure>
       );

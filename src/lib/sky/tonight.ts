@@ -53,8 +53,12 @@ export interface Seen {
 const DAY = 864e5;
 /** The next local midday: the night that follows it is looked at whole, from dusk to dawn. */
 export const noonAfter = (d: Date, lon: number) => new Date((Math.floor((d.getTime() + (lon / 360) * DAY - DAY / 2) / DAY) + 1.5) * DAY - (lon / 360) * DAY);
-/** Whether the night that follows that midday is this evening's or tomorrow's, for someone at this longitude. */
-export const whichEvening = (now: Date, lon: number) => (Math.floor((noonAfter(now, lon).getTime() + (lon / 360) * DAY) / DAY) === Math.floor((now.getTime() + (lon / 360) * DAY) / DAY) ? 'this evening' : 'tomorrow evening');
+/** Whether the night that follows that midday is this evening's or tomorrow's, by the date on the place's own clocks
+ * (`zone`): after midnight in summer time the Sun's clock is still on the day before. */
+export function whichEvening(now: Date, lon: number, zone?: string): string {
+  const day = (d: Date) => (zone ? d.toLocaleDateString('en-GB', { timeZone: zone }) : Math.floor((d.getTime() + (lon / 360) * DAY) / DAY));
+  return day(noonAfter(now, lon)) === day(now) ? 'this evening' : 'tomorrow evening';
+}
 
 export const seen = (n: Night, pos: Pos): Seen => seenAt(n, fromEquator2000(...pos), pos[1]);
 
@@ -116,14 +120,14 @@ const where = (l: Look) => (l.alt >= 75 ? 'almost overhead' : `${fists(l.alt)} i
 export const toTen = (d: Date) => new Date(Math.round(d.getTime() / STEP) * STEP);
 
 /** The sentences about tonight. `from` is "London" or "where you are"; `clock` writes a time there. */
-export function tonightWords(n: Night, s: Seen, from: string, write: (d: Date) => string): string {
+export function tonightWords(n: Night, s: Seen, from: string, write: (d: Date) => string, zone?: string): string {
   const clock = (d: Date) => write(toTen(d));
   if (s.kind === 'never') return `It never rises above the horizon from ${from}, so it cannot be seen from there.`;
   if (s.kind === 'horizon') return `It never gets more than a fist above the horizon from ${from}, so it is not worth looking for there.`;
   if (s.kind === 'light') return `The sky does not get dark enough tonight from ${from} to look for it.`;
   if (s.again) {
-    const when = whichEvening(n.now, n.lon);
-    return tonightWords(s.again.night, s.again.seen, from, write).replace(/^Up (later )?tonight from [^.]*\./, (_, later) => `Not for the rest of this night from ${from}, but up again ${later ? 'later ' : ''}${when}.`);
+    const when = whichEvening(n.now, n.lon, zone);
+    return tonightWords(s.again.night, s.again.seen, from, write, zone).replace(/^Up (later )?tonight from [^.]*\./, (_, later) => `Not for the rest of this night from ${from}, but up again ${later ? 'later ' : ''}${when}.`);
   }
   if (s.kind === 'day') return `Not tonight from ${from}: it is only well up while the sky is light.`;
   const first = s.first!, best = s.best!, last = s.last!, out: string[] = [];

@@ -35,8 +35,8 @@ function parts(s: Sight, lat: number, lon: number) {
   return { m, at, shower };
 }
 
-/** Draws the sight, with its middle at `x` (a part of the width). Returns the view, for the link to the sky map. */
-export function drawOpening(canvas: HTMLCanvasElement, data: SkyData, s: Sight, lat: number, lon: number, room: Room, x: number): { view: View; first: string; note: string; stand: string } {
+/** Draws the sight, with its middle at `x` (a part of the width) and no part of it further left than `left` pixels, where words stand. Returns the view, for the link to the sky map. */
+export function drawOpening(canvas: HTMLCanvasElement, data: SkyData, s: Sight, lat: number, lon: number, room: Room, x: number, left = 0): { view: View; first: string; note: string; stand: string } {
   const w = canvas.clientWidth, h = canvas.clientHeight, ratio = Math.min(devicePixelRatio || 1, 2), ctx = canvas.getContext('2d')!;
   canvas.width = Math.round(w * ratio); canvas.height = Math.round(h * ratio); ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
   const { m, at, shower } = parts(s, lat, lon), high = Math.max(...at.map((a) => a.alt)), short = Math.min(w, h), top = room.top ?? 0;
@@ -49,6 +49,8 @@ export function drawOpening(canvas: HTMLCanvasElement, data: SkyData, s: Sight, 
   room = { ...room, eye: { ...eye, ...(!low && h < 420 && { at: h * 0.42 }) } };
   let moonMost: number | undefined;
   const shown = () => ({ figures: faintest > 2.5, names: true, groups: faintest > 2.5, path: false, moonMost, objects: shower ? [{ id: 'radiant', m: 0, name: '', ra: shower.ra, dec: shower.dec }] : [] });
+  // turned by about the right amount before the first drawing: a part that stood under the words there would not be found
+  view.azDeg = (view.azDeg + (w / 2 - Math.max(w * x, left)) / (px * Math.max(0.3, Math.cos(high * RAD))) + 360) % 360;
   let marks: Mark[] = [];
   for (let k = 0; k < 3; k++) {
     marks = draw(ctx, w, h, data, m, view, shown(), null, room);
@@ -56,7 +58,7 @@ export function drawOpening(canvas: HTMLCanvasElement, data: SkyData, s: Sight, 
     if (!here.length) break;
     const moon = here.find((q) => q.id === 'moon');
     if (moon) for (const o of marks) if (o.kind === 'planet') moonMost = Math.max(5, Math.min(moonMost ?? Infinity, Math.hypot(o.x - moon.x, o.y - moon.y) - 12));
-    const off = here.reduce((t, q) => t + q.x, 0) / here.length - w * x;
+    const off = Math.min(here.reduce((t, q) => t + q.x, 0) / here.length - w * x, left ? Math.min(...here.map((q) => q.x)) - left : Infinity);
     if (Math.abs(off) < 3 && k) break;
     view.azDeg = (view.azDeg + off / (px * Math.max(0.3, Math.cos(high * RAD))) + 360) % 360;
   }
@@ -96,6 +98,8 @@ export function drawOpening(canvas: HTMLCanvasElement, data: SkyData, s: Sight, 
       ctx.strokeStyle = g; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(p[2], p[3]); ctx.stroke();
     }
   }
+  // left on the drawing for the check that whatever the headline names can be seen there, with its name (check:home-sky)
+  canvas.dataset.sight = JSON.stringify(at.map((a) => { const q = marks.find((k) => k.id === a.id); return { id: a.id, x: q?.x, y: q?.y, hid: !q || !!q.hid, named: q?.named }; }));
   // what the caption may say stands in its true place is only what is drawn
   const seen = (kind: Mark['kind']) => marks.some((q) => q.kind === kind && !q.hid && q.x > 0 && q.x < w && q.y > 0 && q.y < h);
   const drawn = [seen('star') && 'the stars', seen('planet') && 'the planets', seen('moon') && 'the Moon'].filter(Boolean) as string[], list = drawn.length > 1 ? `${drawn.slice(0, -1).join(', ')} and ${drawn.at(-1)}` : drawn[0] ?? '';

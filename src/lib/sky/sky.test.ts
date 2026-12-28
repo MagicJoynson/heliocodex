@@ -393,6 +393,9 @@ test('Tonight: a star that has set for this night is still up again the next eve
   const sydney = ask(...sirius, '2027-03-15T17:20:00Z', -33.87, 151.21);
   must(sydney.s.again !== undefined && /up again (later )?this evening/.test(sydney.words), `Sirius from Sydney: ${sydney.words}`);
   must(whichEvening(new Date('2026-12-28T23:40:00Z'), -0.12) === 'tomorrow evening', 'before midnight the next evening is tomorrow');
+  // 00:30 in London in July: by the clock it is already the 2nd, so the evening of the 2nd is this evening
+  must(whichEvening(new Date('2027-07-01T23:30:00Z'), -0.12, 'Europe/London') === 'this evening', 'after midnight in summer time the coming evening is this one');
+  must(whichEvening(new Date('2027-07-01T22:30:00Z'), -0.12, 'Europe/London') === 'tomorrow evening', 'at 23:30 in summer time the next evening is tomorrow');
 });
 test('Tonight: a planet that has set is not put off to another day', () => {
   const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };

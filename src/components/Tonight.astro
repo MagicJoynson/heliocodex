@@ -55,8 +55,8 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
   .tn-links { margin: 1.2rem 0 0; display: flex; flex-wrap: wrap; gap: .4rem 2rem; }
   .tn-go { font: 400 1.0625rem/1 var(--serif); color: var(--accent); border-bottom: 1px solid rgba(255,179,71,.5); text-decoration: none; padding: 5px 0 3px; }
   .tn-change { display: inline-block; white-space: nowrap; }
-  /* on a phone the drawing stands between the button and the Moon, in the room kept for it */
-  @media (max-width: 47.5em) { .tn-words { padding-bottom: 2rem; } .tn-room { height: 21rem; max-width: none; } .tn-fig { position: absolute; left: 0; right: 0; height: 21rem; } .tn-ask { display: none; } .tn-fig figcaption { left: var(--gutter); text-align: left; } .tn-facts { margin-top: .6rem; } }
+  /* on a phone, and on a tablet held upright, the drawing stands between the button and the Moon, in the room kept for it */
+  @media (max-width: 60em) { .tn-words { padding-bottom: 2rem; } .tn-room { height: 21rem; max-width: none; } .tn-fig { position: absolute; left: 0; right: 0; height: 21rem; } .tn-ask { display: none; } .tn-fig figcaption { left: var(--gutter); text-align: left; } .tn-facts { margin-top: .6rem; } }
 </style>
 <noscript><style is:inline>section.tonight { min-height: 0; } .tonight .tn-room, .tonight .tn-fig, .tonight .tn-facts, .tonight .tn-change, .tonight .tn-when { display: none; } .tonight .tn-words { padding-bottom: 2rem; }</style></noscript>
 
@@ -146,13 +146,13 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
     const { brightSky, drawOpening } = await import('../lib/sky/opening');
     const data = await brightSky();
     const from = s.look.from;
-    const paint = () => {
+    const paint = (first = true) => {
       const canvas = root!.querySelector<HTMLCanvasElement>('[data-tn-sky]')!;
       const room = root!.querySelector<HTMLElement>('[data-tn-room]')!, figure = canvas.parentElement!;
       figure.style.top = room.offsetParent && room.offsetHeight ? `${room.offsetTop}px` : '';
       const box = canvas.getBoundingClientRect(), wide = !room.offsetHeight;
       // nothing to draw on while the section has no size (seen once during a full-page capture)
-      if (!box.width || !box.height) return;
+      if (box.width < 200 || box.height < 200) return;
       const words = root!.querySelector<HTMLElement>('.tn-words')!, over: [number, number, number, number][] = [], range = document.createRange();
       for (const e of words.children) {
         range.selectNodeContents(e);
@@ -163,11 +163,13 @@ const ahead = upcoming(t0, new Date(t0.getTime() + 400 * 86400000)).filter((i) =
       if (!wide) over.length = 0;
       if (wide) over.push([0, 0, Math.max(...over.map((o) => o[2])) + 48, box.height]);
       const c = root!.querySelector('figcaption')!.getBoundingClientRect(), at: [number, number, number, number] = [c.left - box.left - 8, c.top - box.top, c.right - box.left + 8, c.bottom - box.top], clear = [...over, at];
-      const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: 0, clear, words: clear, over: clear }, wide ? 0.68 : 0.5);
+      const out = drawOpening(canvas, data, s, p.lat, p.lon, { foot: wide ? box.height - 38 : at[1], top: 0, clear, words: clear, over: clear }, wide ? 0.68 : 0.5, wide ? over.at(-1)![2] + 36 : 0);
       text('tn-cap', out.stand);
       const note = root!.querySelector<HTMLElement>('[data-tn-note]')!; note.textContent = out.note; note.hidden = !out.note;
       map.href = `/sky#${new URLSearchParams({ t: from.toISOString().slice(0, 16) + 'Z', az: String(Math.round(out.view.azDeg)), alt: String(Math.round(out.view.altDeg)), fov: String(out.view.fovDeg) })}`;
       figure.classList.add('drawn');
+      // the caption's words come from the drawing, and may make it taller than the room it was drawn for
+      if (first && Math.abs(root!.querySelector('figcaption')!.getBoundingClientRect().top - c.top) > 2) paint(false);
     };
     paint();
     // drawn again when the section changes size: a turned phone, a wider window, larger text

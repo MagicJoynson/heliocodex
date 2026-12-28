@@ -14,7 +14,7 @@ export function writeTonight(box: HTMLElement): void {
   const night = tonightAt(new Date(), here.lat, here.lon), s = seen(night, a.pos);
   const words = document.createElement('p');
   const need = s.kind === 'never' || s.kind === 'horizon' || (a.said && !(LARGE_FAINT.has(a.id) && !a.thin)) ? '' : needWords(a.need, a.id);
-  words.textContent = `${tonightWords(night, s, here.from, clock)} ${need}`.trim();
+  words.textContent = `${tonightWords(night, s, here.from, clock, here.zone)} ${need}`.trim();
   const how = document.createElement('p');
   how.className = 'tonight-how';
   function link(href: string, text: string) { const e = document.createElement('a'); e.href = href; e.textContent = text; return e; }

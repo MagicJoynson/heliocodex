@@ -36,6 +36,8 @@ export interface Mark {
   lit?: number; km?: number;
   /** It lies behind the words over the picture, so it is not drawn and cannot be touched. */
   hid?: boolean;
+  /** Planets, the Moon and the Sun only: where the name was written, if there was room for it. */
+  named?: [number, number, number, number];
 }
 
 /** Brightness as seen from here, from brightness at a standard distance. */
@@ -474,6 +476,8 @@ export function draw(ctx: CanvasRenderingContext2D, w: number, h: number, data: 
       ctx.strokeStyle = l.colour; ctx.globalAlpha = 0.7; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(ax, ay); ctx.lineTo(bx, by); ctx.stroke(); ctx.globalAlpha = 1;
     }
     taken.push(spot.box);
+    const whose = marks.find((k) => k.kind !== 'star' && Math.hypot(k.x - (l.x - l.must!), k.y - l.y) < 1);
+    if (whose) whose.named = spot.box;
     ctx.font = l.font; ctx.fillStyle = l.colour;
     // a dark edge round the letters, so no line of a figure or of the Sun's path runs through them
     ctx.strokeStyle = 'rgba(7,8,13,.85)'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.strokeText(l.text, spot.x, spot.y);

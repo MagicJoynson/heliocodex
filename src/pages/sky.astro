@@ -703,7 +703,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     const height = () => toSky(fromEquator2000(...pos), moment(when(), where.lat, where.lon));
     let there = height();
     if (there.altDeg < 10 && linkTime() === null) {
-      const now = seen(tonightAt(new Date(), where.lat, where.lon), pos), s = now.again?.seen ?? now, when = now.again ? whichEvening(new Date(), where.lon) : 'tonight';
+      const now = seen(tonightAt(new Date(), where.lat, where.lon), pos), s = now.again?.seen ?? now, when = now.again ? whichEvening(new Date(), where.lon, where.zone) : 'tonight';
       if (s.kind === 'up') {
         const mins = (s.best!.at.getTime() - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5, at = clockIn(s.best!.at, where.zone);
         shift.value = String(held); dayShift = mins - held;

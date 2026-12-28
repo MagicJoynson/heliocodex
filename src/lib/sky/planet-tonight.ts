@@ -93,7 +93,7 @@ export function planetLine(id: Seven, now: Date, here: { lat: number; lon: numbe
   if (under && sight(id, now, here.lat, here.lon, clock).kind === 'low') {
     const noon = noonAfter(now, here.lon), next = sight(id, noon, here.lat, here.lon, clock);
     if (next.kind === 'up' || next.kind === 'twilight') {
-      const line = planetLine(id, noon, here, clock), when = whichEvening(now, here.lon);
+      const line = planetLine(id, noon, here, clock), when = whichEvening(now, here.lon, here.zone);
       return { ...line, long: line.long.replace(/^Tonight from [^:]*: /, `Not for the rest of this night from ${here.from}${here.guessed ? ' (a guess)' : ''}. ${when[0].toUpperCase()}${when.slice(1)}: `), short: line.short.replace(': ', `: ${when}, `) };
     }
   }
