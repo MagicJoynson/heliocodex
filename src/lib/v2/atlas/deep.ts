@@ -4,6 +4,7 @@
 // The data is cut from public/data/deep/ by scripts/data/build-deep-charts.py, so every dot here is
 // the same star or galaxy the 3D view draws. Everything in this file is pure and runs in the test.
 import file from '../../../data/deep/charts.json';
+import { beside, meet, reach, SAME, SIDES, widthOf, type Box, type Disc } from './settle';
 
 export type V3 = [number, number, number];
 export interface NearStar { p: V3; absMag: number; colour: number; name: string; ly: number }
@@ -96,4 +97,59 @@ export function localArmPath(halfPc: number): string {
     d += `${d ? 'L' : 'M'}${x.toFixed(1)} ${y.toFixed(1)}`;
   }
   return d;
+}
+
+// ---- names
+export interface Label { x: number; y: number; text: string; anchor: 'start' | 'end' | 'middle'; tx: number; ty: number }
+/**
+ * Put a name beside each point without two names touching: to the right if there is room, then
+ * the left, above and below. Earlier points get first choice. A name that fits nowhere is left
+ * out, and the caller must list it elsewhere.
+ */
+export function placeLabels(points: { x: number; y: number; r: number; text: string }[], size = 19, avoid: [number, number, number, number][] = [], edge = R + 30): { placed: Label[]; dropped: string[] } {
+  const boxes: [number, number, number, number][] = points.map((p) => [p.x - p.r - 2, p.y - p.r - 2, p.x + p.r + 2, p.y + p.r + 2]);
+  boxes.push(...avoid);
+  const placed: Label[] = [], dropped: string[] = [];
+  for (const p of points) {
+    const w = p.text.length * size * 0.5 + 6, h = size, g = p.r + 7;
+    const tries: [Label['anchor'], number, number][] = [['start', p.x + g, p.y + h * 0.32], ['end', p.x - g, p.y + h * 0.32], ['middle', p.x, p.y - g - 2], ['middle', p.x, p.y - g - 2 - h * 1.1], ['middle', p.x, p.y + g + h * 0.8], ['end', p.x - g, p.y - h * 0.9], ['end', p.x - g, p.y + h * 1.4], ['start', p.x + g, p.y - h * 0.9], ['start', p.x + g, p.y + h * 1.4]];
+    let done = false;
+    for (const [anchor, tx, ty] of tries) {
+      const x0 = anchor === 'start' ? tx : anchor === 'end' ? tx - w : tx - w / 2;
+      const box: [number, number, number, number] = [x0, ty - h * 0.8, x0 + w, ty + h * 0.25];
+      if (box[0] < -edge || box[2] > edge || box[1] < -edge || box[3] > edge) continue;
+      if (boxes.some((b) => b !== boxes[points.indexOf(p)] && box[0] < b[2] && box[2] > b[0] && box[1] < b[3] && box[3] > b[1])) continue;
+      boxes.push(box); placed.push({ x: p.x, y: p.y, text: p.text, anchor, tx, ty }); done = true; break;
+    }
+    if (!done) dropped.push(p.text);
+  }
+  return { placed, dropped };
+}
+
+/** Whether a star's name is too far from it to be read as its own, or could be read as another star's: that one stands nearer to it, under its first or last letter, or in line with it at an end where its own star isn't. A faint star may lie hidden behind the middle of a name. */
+export function mistaken(b: Box, own: Disc, others: Disc[], size: number): boolean {
+  const away = (d: Disc) => reach(b, d.x, d.y) - d.r, hidden = (d: Disc) => d.r < 3.6 && d.x > b[0] + size / 2 && d.x < b[2] - size / 2 && d.y > b[1] + size * 0.12 && d.y < b[3];
+  const middle = (b[1] + b[3]) / 2, inLine = (d: Disc) => Math.abs(d.y - middle) < size / 2, end = (d: Disc) => (d.x < b[0] ? -1 : d.x > b[2] ? 1 : 0);
+  return away(own) > size * 0.6 || others.some((d) => !hidden(d) && (away(d) <= Math.max(1, away(own)) || (inLine(d) && end(d) !== 0 && !(inLine(own) && end(own) === end(d)) && away(d) < size)));
+}
+
+/** Where a name is written, and which end of it is held there: the end beside its star, so that the gap stays the same whatever the letters' true width. */
+export interface Spelt { x: number; y: number; anchor: Label['anchor'] }
+
+/** The names on a chart of stars. Each goes where `placeLabels` puts it; one that could be read as another star's is moved to the nearest clear place beside its own, or left off. */
+export function placeStars(points: { x: number; y: number; r: number; text: string }[], others: { x: number; y: number; r: number }[], size: number, avoid: Box[], edge = R + 30): Record<string, Spelt> {
+  const disc = (p: { x: number; y: number; r: number }): Disc => ({ x: p.x, y: p.y, r: p.r, id: '' }), out: Record<string, Spelt> = {}, taken: Box[] = [...avoid];
+  const rivals = (p: { x: number; y: number }) => [...points, ...others].filter((d) => Math.hypot(d.x - p.x, d.y - p.y) >= SAME).map(disc);
+  const boxOf = (text: string, x: number, y: number): Box => { const w = widthOf(text, size) / 2; return [x - w, y - size * 0.67, x + w, y]; };
+  for (const l of placeLabels(points, size, avoid).placed) {
+    const own = points.find((p) => p.text === l.text)!, w = widthOf(l.text, size) / 2, x = l.anchor === 'start' ? l.tx + w : l.anchor === 'end' ? l.tx - w : l.tx, box = boxOf(l.text, x, l.ty);
+    if (!mistaken(box, disc(own), rivals(own), size)) { out[l.text] = { x: l.tx, y: l.ty, anchor: l.anchor }; taken.push(box); }
+  }
+  for (const p of points) if (!out[p.text]) {
+    const all = rivals(p), fit = [4, 6, 8].map((g) => (g * size) / 23).flatMap((gap, g) => SIDES.map((at, n) => ({ b: beside(disc(p), widthOf(p.text, size), size * 0.67, at, gap), cost: g * 3 + n * 0.2 })))
+      .filter(({ b }) => b[0] > -edge && b[1] > -edge && b[2] < edge && b[3] < edge && !taken.some((t) => meet(b, t, size * 0.3)) && !mistaken(b, disc(p), all, size))
+      .map((f) => ({ ...f, cost: f.cost + 8 * all.filter((d) => reach(f.b, d.x, d.y) < d.r).length })).sort((a, b) => a.cost - b.cost)[0];
+    if (fit) { const [x0, , x1, y] = fit.b; out[p.text] = x0 > p.x ? { x: x0, y, anchor: 'start' } : x1 < p.x ? { x: x1, y, anchor: 'end' } : { x: (x0 + x1) / 2, y, anchor: 'middle' }; taken.push(fit.b); }
+  }
+  return out;
 }

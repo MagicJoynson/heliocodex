@@ -32,7 +32,7 @@ const GAPS = [6, 10, 14, 20], CLEARLY = 2.4, SPECK = 1.3, CUTS = 6;
 /** Worlds this close together on the drawing look like one. */
 export const SAME = 4;
 /** Beside it first, then over and under it, then the corners. */
-const SIDES = [90, 270, 0, 180, 60, 300, 120, 240, 45, 315, 135, 225, 30, 330, 150, 210, 75, 285, 105, 255, 15, 345, 165, 195];
+export const SIDES = [90, 270, 0, 180, 60, 300, 120, 240, 45, 315, 135, 225, 30, 330, 150, 210, 75, 285, 105, 255, 15, 345, 165, 195];
 
 /** How wide each letter of Spectral is, and how far its capitals stand above the line and its tails hang below, in hundredths of its size. */
 const WIDE = Object.fromEntries(Object.entries({ 25: ' ’‘/()', 30: 'ijl', 35: 'ft', 40: 'rIJ', 45: 's', 50: 'acevxyz0123456789', 55: 'bdgkopquS', 60: 'hnF', 65: 'BELPRTZ', 70: 'KY', 75: 'wACDGVX', 80: 'HNOQU', 85: 'm', 95: 'M', 100: 'W' }).flatMap(([w, l]) => [...l].map((c) => [c, Number(w)])));
@@ -41,7 +41,7 @@ export const widthOf = (name: string, size: number) => ([...name].reduce((w, c) 
 
 /** From a point to the nearest edge of a box; nothing inside it. */
 export const reach = (b: Box, x: number, y: number) => Math.hypot(Math.max(b[0] - x, 0, x - b[2]), Math.max(b[1] - y, 0, y - b[3]));
-const meet = (a: Box, b: Box, by = 0) => a[0] - by < b[2] && a[2] + by > b[0] && a[1] - by < b[3] && a[3] + by > b[1];
+export const meet = (a: Box, b: Box, by = 0) => a[0] - by < b[2] && a[2] + by > b[0] && a[1] - by < b[3] && a[3] + by > b[1];
 /** Whether a straight piece of line passes through a box. */
 function cuts([x0, y0, x1, y1]: Box, [ax, ay]: Pt, [bx, by]: Pt): boolean {
   let from = 0, to = 1;
@@ -63,7 +63,7 @@ export const pathLines = (p: Plate, orbits: KeplerOrbit[], jd: number): Pt[][] =
 export const squareLine = (x: number, y: number, half: number): Pt[] => [[x - half, y - half], [x + half, y - half], [x + half, y + half], [x - half, y + half], [x - half, y - half]];
 
 /** A name on one side of a disc, touching the circle `gap` outside it. */
-function beside(d: Disc, wide: number, high: number, at: number, gap: number): Box {
+export function beside(d: Disc, wide: number, high: number, at: number, gap: number): Box {
   const a = (at * Math.PI) / 180, ux = Math.sin(a), uy = -Math.cos(a), far = d.r + gap;
   let lo = 0, hi = far + wide + high;
   for (let k = 0; k < 14; k++) {

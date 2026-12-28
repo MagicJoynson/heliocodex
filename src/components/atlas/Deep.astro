@@ -1,7 +1,7 @@
 ---
 // One Atlas drawing of what lies beyond the Solar System: rings of equal distance, whatever the page draws in the slot,
 // and the names, set once for a computer and once in larger letters for a phone, which has room for fewer of them.
-import { R } from '../../lib/v2/atlas/deep';
+import { placeStars, R, type Spelt } from '../../lib/v2/atlas/deep';
 import { SAME, settle, type Disc } from '../../lib/v2/atlas/settle';
 /** `id` ties a point to its line in the list beside the drawing. */
 export interface Point { id?: string; x: number; y: number; r: number; text: string; /** the reader's own place, drawn as nothing else is */ marked?: 'home'; /** a name with no room beside its point: a line runs from the point to here, and the name starts there */ to?: [number, number] }
@@ -16,10 +16,12 @@ interface Props {
   others?: Point[];
   /** small companions stand round the large ones, whose names go just outside them */
   huddled?: boolean;
+  /** the dots are stars, and the first ones have first choice of a place for their names */
+  stars?: boolean;
   /** words for the arrow at the top */
   up?: string;
 }
-const { id, summary, foot, rings = [], points = [], listed = [], others = [], huddled, up } = Astro.props;
+const { id, summary, foot, rings = [], points = [], listed = [], others = [], huddled, stars, up } = Astro.props;
 const shown = rings.filter((g) => g.r <= R + 1);
 // the outermost ring says the unit, and the others need only their number
 const words = shown.map((g, i) => (i < shown.length - 1 ? g.label.replace(' light years', '') : g.label));
@@ -27,7 +29,7 @@ const free = points.filter((p) => !p.to), named = free.map((p): Disc => ({ x: p.
 const discs = [...named, ...others.filter((l) => !named.some((n) => Math.hypot(n.x - l.x, n.y - l.y) < SAME)).map((l): Disc => ({ x: l.x, y: l.y, r: l.r, id: '' }))];
 const names = (['wide', 'small'] as const).map((kind) => {
   const size = kind === 'wide' ? 23 : 36, clear = shown.map((g, i): [number, number, number, number] => { const w = words[i].length * size * 0.24 + 4; return [-w, g.r + 2, w, g.r + size + 4]; });
-  const at = settle(free.map((p) => ({ id: p.text, name: p.text, marked: p.marked })), discs, { size, edge: 455, lines: [], huddled, words: clear });
+  const at: Record<string, { x: number; y: number; anchor?: Spelt['anchor'] }> = stars ? placeStars(free, others, size, clear) : settle(free.map((p) => ({ id: p.text, name: p.text, marked: p.marked })), discs, { size, edge: 455, lines: [], huddled, words: clear });
   return { kind, size, placed: free.flatMap((p) => (at[p.text] ? [{ ...p, at: at[p.text] }] : [])) };
 });
 const f1 = (v: number) => +v.toFixed(1);
@@ -41,7 +43,7 @@ const f1 = (v: number) => +v.toFixed(1);
     {names.map(({ kind, size, placed }) => (
       <g class={`names ${kind}`}>
         {shown.map((g, i) => <text class="ring-name" y={f1(g.r + size)} text-anchor="middle">{words[i]}</text>)}
-        {placed.map((l) => <text class="name" x={f1(l.at.x)} y={f1(l.at.y)} text-anchor="middle" data-body={l.id}>{l.text}</text>)}
+        {placed.map((l) => <text class="name" x={f1(l.at.x)} y={f1(l.at.y)} text-anchor={l.at.anchor ?? 'middle'} data-body={l.id} data-by={[l.x, l.y, l.r].map(f1).join(' ')}>{l.text}</text>)}
         {points.map((p) => p.to && <text class="name" x={p.to[0] + 6} y={f1(p.to[1] + size * 0.3)}>{p.text}</text>)}
       </g>
     ))}

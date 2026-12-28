@@ -71,6 +71,22 @@ for (const width of [1920, 1440, 390]) {
           if (away(q, own) > px * 1.4) problems.push({ fig, kind: 'far from its world', text: t.textContent });
           for (const w of worlds) if (w !== own && Math.hypot(w.x - own.x, w.y - own.y) > 4 && away(q, w) < away(q, own)) problems.push({ fig, kind: 'nearer another world', text: `${t.textContent} / ${w.id}` });
         }
+        // the stars and the galaxies have no worlds that move: each name says where its own dot is, and every other dot is measured against it
+        const others = [...svg.querySelectorAll('circle:is(.star, .galaxy)')].map((c) => ['cx', 'cy', 'r'].map((a) => Number(c.getAttribute(a) ?? 0)));
+        for (const t of svg.querySelectorAll('.names .name[data-by]')) {
+          if (!t.getClientRects().length) continue;
+          const size = parseFloat(getComputedStyle(t).fontSize), wide = t.getComputedTextLength() / 2, x = t.getBBox().x + t.getBBox().width / 2, y = Number(t.getAttribute('y')), own = t.dataset.by.split(' ').map(Number);
+          const off = ([cx, cy, r]) => Math.hypot(Math.max(x - wide - cx, 0, cx - x - wide), Math.max(y - size * 0.67 - cy, 0, cy - y)) - r;
+          if (off(own) > Math.max(21, size * 0.9)) problems.push({ fig, kind: 'far from its star', text: t.textContent });
+          for (const d of others) {
+            // a faint star may lie hidden behind the middle of a name
+            const hidden = d[2] < 3.6 && Math.abs(d[0] - x) < wide - size / 3 && d[1] > y - size * 0.67 && d[1] < y;
+            const apart = Math.hypot(d[0] - own[0], d[1] - own[1]);
+            // the small galaxies huddled round the Milky Way and round Andromeda are part of the group that the large one's name stands beside
+            const huddled = svg.querySelector('.galaxy') && own[2] >= 11 && d[2] < own[2] && apart < own[2] + 45;
+            if (!hidden && !huddled && apart > 4 && off(d) < off(own)) problems.push({ fig, kind: 'nearer another star', text: `${t.textContent} / ${d.join(' ')}, ${off(d).toFixed(1)} to ${off(own).toFixed(1)}` });
+          }
+        }
         const seen = new Set();
         for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) {
           const p = dots[i], q = dots[j];
