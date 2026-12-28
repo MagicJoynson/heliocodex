@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -12,11 +12,13 @@ sources:
   - { label: "Brands and others, The R136 star cluster dissected with HST/STIS III (2022): initial mass of R136a1 at least 250 Suns", url: "https://arxiv.org/abs/2202.11080" }
   - { label: "Raghavan and others, A Survey of Stellar Families: Multiplicity of Solar-Type Stars (2010): 46% have companions, allowing for those missed", url: "https://arxiv.org/abs/1007.0414" }
   - { label: "von Boetticher and others, A Saturn-size low-mass star at the hydrogen-burning limit (arXiv:1706.08781, 2017)", url: "https://arxiv.org/abs/1706.08781" }
-  - { label: "HYG star database v4.4, David Nash (8,920 stars to magnitude 6.5 in the file this site draws)", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "Heliocodex star catalogue credits (HYG database, 8,920 stars to magnitude 6.5 in the file this site draws)", url: "https://heliocodex.com/licences" }
   - { label: "Harvard Smithsonian, Yale Bright Star Catalog (9,110 stars)", url: "http://tdc-www.harvard.edu/catalogs/bsc5.html" }
   - { label: "NASA HEASARC, Bright Star Catalogue (stars brighter than magnitude 6.5)", url: "https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html" }
   - { label: "University of Texas at Austin, astronomy lecture 12: a main sequence lifetime of about 10 billion years divided by the mass to the power 2.5", url: "https://www.as.utexas.edu/astronomy/education/fall04/komatsu/lec_12.pdf" }
   - { label: "Reylé and others 2021, the 10 parsec sample (parallax of Proxima Centauri)", url: "https://arxiv.org/abs/2104.14972" }
+  - { label: "NASA, Colorful stars inside globular cluster Omega Centauri", url: "https://science.nasa.gov/asset/hubble/colorful-stars-galore-inside-globular-star-cluster-omega-centauri/" }
+  - { label: "NASA, Overview of the universe (the first elements)", url: "https://science.nasa.gov/universe/overview/" }
 questions:
   - kind: recall
     q: "What is the one difference between a star and a planet?"

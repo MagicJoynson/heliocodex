@@ -1,26 +1,27 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Gaia archive: Hipparcos new reduction", url: "https://gea.esac.esa.int/archive/" }
   - { label: "NASA image: the Southern Cross from Columbia", url: "https://images.nasa.gov/details/sts075-351-022" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
-  - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "HYG star database v4.4, David Nash", url: "https://heliocodex.com/licences" }
   - { label: "IAU, The Constellations", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
   - { label: "Ian Ridpath, Star Tales, chapter 1 (Lutterworth Press extract)", url: "https://www.lutterworth.com/wp-content/uploads/extracts/star-tales-ch1.pdf" }
   - { label: "Alexander Jones, The Legacy of Ancient Near Eastern Astronomy (Bulletin of the Canadian Society for Mesopotamian Studies 39, 2004)", url: "https://archive.nyu.edu/jspui/bitstream/2451/60892/2/Jones%202004%20Legacy%20ANE%20Astronomy%20BCSMS.pdf" }
   - { label: "Linda Hall Library, Frederick de Houtman", url: "https://www.lindahall.org/about/news/scientist-of-the-day/frederick-de-houtman/" }
   - { label: "Ian Ridpath, Star Tales: Hydra", url: "http://www.ianridpath.com/startales/hydra.html" }
   - { label: "Ian Ridpath, Star Tales: Crux", url: "http://www.ianridpath.com/startales/crux.html" }
-  - { label: "Richard Hinckley Allen, Star Names: Their Lore and Meaning, Ursa Major (LacusCurtius transcription)", url: "https://penelope.uchicago.edu/Thayer/E/Gazetteer/Topics/astronomy/_Texts/secondary/ALLSTA/Ursa_Major*.html" }
   - { label: "Space.com, Doorstep Astronomy: See the Big Dipper", url: "https://www.space.com/5323-doorstep-astronomy-big-dipper.html" }
   - { label: "EarthSky, Big and Little Dippers highlight northern sky", url: "https://earthsky.org/tonightpost/favorite-star-patterns/big-and-little-dippers-highlight-northern-sky" }
+  - { label: "Fuller and others 2014, The Emu Sky Knowledge of the Kamilaroi and Euahlayi Peoples (arXiv:1403.0304)", url: "https://arxiv.org/abs/1403.0304" }
+  - { label: "Ian Ridpath, Star Tales: Ursa Major", url: "http://www.ianridpath.com/startales/ursamajor.html" }
 questions:
   - kind: recall
     q: "What are the 88 official constellations, as a kind of map?"
     a: "Areas of sky, like countries on a map."
     why: "Every star belongs to exactly one of them, which makes it easy to say where something is."
   - kind: apply
-    q: "In 50,000 years, will the Plough look the same as it does now?"
+    q: "In 100,000 years, will the Plough look the same as it does now?"
     a: "No. It will have bent out of shape."
     why: "The stars are all moving, and those at its two ends are travelling a different way from the five in the middle."
   - kind: mistake
@@ -48,15 +49,15 @@ Which ones you can see depends on where you live and the time of year. As the Ea
 
 In the 3D view the figures are drawn as lines between the stars. Leave the Solar System and you can watch them pull out of shape.
 
-**Different peoples, different pictures.** The seven bright stars that people in Britain call the Plough are the Big Dipper in North America, King David’s Chariot in old Irish stories and the Great Chariot in France. The ancient Greeks made them the tail and back of a Great Bear. Some peoples made pictures without stars at all. Aboriginal Australians see an emu in the dark clouds of dust that cross the Milky Way, with its head beside the Southern Cross.
+**Different peoples, different pictures.** The seven bright stars that people in Britain call the Plough are the Big Dipper in North America. The ancient Greeks made them the tail and back of a Great Bear. Some peoples made pictures without stars at all. Aboriginal Australians see an emu in the dark clouds of dust that cross the Milky Way, with its head beside the Southern Cross.
 
-**Where the 88 came from.** About half are very old. The Greek astronomer Ptolemy listed 48 nearly two thousand years ago, and most of those came from Mesopotamia long before him. The rest were added from the 1500s onwards, mostly by Europeans who sailed south and saw stars that never rise over Europe. That is why the southern sky has a telescope, a microscope and an air pump in it. In the 1920s astronomers agreed on the list of 88 and drew fixed borders round each.
+**Where the 88 came from.** About half are very old. The Greek astronomer Ptolemy listed 48 nearly two thousand years ago, and many of those go back to Mesopotamia long before him. The rest were added from the 1500s onwards, mostly by Europeans who sailed south and saw stars that never rise over Europe. That is why the southern sky has a telescope, a microscope and an air pump in it. In the 1920s astronomers agreed on the list of 88 and drew fixed borders round each.
 
 **The biggest and the smallest.** The largest constellation is Hydra, the water snake, which winds more than a quarter of the way round the sky. The smallest is Crux, the Southern Cross. It is also one of the easiest to recognise, and it appears on the flags of Australia and New Zealand.
 
 **Finding north.** The two stars at the end of the Plough's blade point almost straight at Polaris, the North Star. Polaris sits nearly above the Earth's north pole, so it stays in the same place all night while the rest of the sky wheels round it. Find it and you are facing north.
 
-**The patterns will not last.** The stars are all moving, each on its own path round the Galaxy. They are so far away that nobody notices a change in a lifetime. In 50,000 years, though, the Plough will have bent out of shape, because the stars at its two ends are travelling a different way from the five in the middle.
+**The patterns will not last.** The stars are all moving, each on its own path round the Galaxy. They are so far away that nobody notices a change in a lifetime. In 100,000 years, though, the Plough will have bent out of shape, because the stars at its two ends are travelling a different way from the five in the middle.
 
 **Common mistakes.**
 

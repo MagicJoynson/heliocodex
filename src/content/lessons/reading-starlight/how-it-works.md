@@ -1,20 +1,21 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Visible light", url: "https://science.nasa.gov/ems/09_visiblelight/" }
   - { label: "Nobel Prize in Physics 2019 (a planet round a Sun-like star)", url: "https://www.nobelprize.org/prizes/physics/2019/summary/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "Royal Society, Huggins, On the Spectra of some of the Nebulae (Phil. Trans. 1864)", url: "https://archive.org/details/philtrans01845403" }
-  - { label: "Astronomical Society of the Pacific, Bowen, The Origin of the Chief Nebular Lines (1927)", url: "https://articles.adsabs.harvard.edu/pdf/1927PASP...39..295B" }
+  - { label: "The dark secrets of gaseous nebulae (arXiv, 2010): Bowen and the nebulium lines", url: "https://arxiv.org/abs/1001.3715" }
   - { label: "Annalen der Physik, Kirchhoff, Ueber die Fraunhofer'schen Linien (1860)", url: "https://zenodo.org/record/1423666" }
   - { label: "Bavarian Academy of Sciences, Fraunhofer, Bestimmung des Brechungs- und Farbenzerstreuungs-Vermögens (Ostwald's Klassiker ed.)", url: "https://archive.org/details/bub_gb_FNgEAAAAYAAJ" }
   - { label: "Butler and others, Catalog of nearby exoplanets (2006): 51 Pegasi (arXiv)", url: "https://arxiv.org/abs/astro-ph/0607493" }
   - { label: "NASA Exoplanet Archive, planets found by radial velocity (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "American Institute of Physics, Comte's bad prediction", url: "https://history.aip.org/exhibits/cosmology/tools/tools-comte.htm" }
-  - { label: "DeVorkin, C.H. Payne, H.N. Russell and standards of evidence in early stellar spectroscopy (J. Astronomical History and Heritage, 2010)", url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D" }
+  - { label: "On the benefits of promoting diversity of ideas (arXiv, 2014): Payne and Russell", url: "https://arxiv.org/abs/1405.2954" }
   - { label: "Asplund and others, The chemical composition of the Sun (2009)", url: "https://arxiv.org/abs/0909.0948" }
   - { label: "Nobel Prize, Niels Bohr: facts", url: "https://www.nobelprize.org/prizes/physics/1922/bohr/facts/" }
   - { label: "NASA, Webb detects carbon dioxide in an exoplanet atmosphere (2022)", url: "https://science.nasa.gov/missions/webb/nasas-webb-detects-carbon-dioxide-in-exoplanet-atmosphere/" }
+  - { label: "NASA Exoplanet Archive, planet counts by method", url: "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html" }
 questions:
   - kind: recall
     q: "What did Cecilia Payne work out in 1925?"

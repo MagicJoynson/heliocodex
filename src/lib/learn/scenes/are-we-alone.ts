@@ -31,9 +31,9 @@ export const lens: Scene = {
   },
 };
 
-// ---- 2. we have barely started: all the oceans against a bathtub
+// ---- 2. we have barely started: all the oceans against a hot tub
 const search: Scene = {
-  caption: 'How much we have searched, a drawing of the idea and not to scale. The space we could search has been compared to all the Earth’s oceans, and what we have searched so far to a bathtub of water. The Earth is a real photograph (NASA, Apollo 17); the bathtub is drawn.',
+  caption: 'How much we have searched, a drawing of the idea and not to scale. The space we could search has been compared to all the Earth’s oceans, and what we have searched so far to a large hot tub of water. The Earth is a real photograph (NASA, Apollo 17); the tub is drawn.',
   kind: 'composite',
   stillAt: 4,
   ready: photo(EARTH).ready,
@@ -43,15 +43,15 @@ const search: Scene = {
     const ex = w * (tight ? 0.27 : 0.5), ey = h * (tight ? 0.48 : 0.34), R = tight ? Math.min(w * 0.23, h * 0.36) : Math.min(w * 0.36, h * 0.29);
     blob(ctx, ex, ey, R * 1.4, '111,168,230', 0.25 * k);
     roundPhoto(ctx, EARTH, ex, ey, R, 1.12);
-    // the bathtub, drawn large enough to see: it is not to scale
+    // the tub, drawn large enough to see: it is not to scale
     const bx = w * (tight ? 0.73 : 0.5), by = h * (tight ? 0.4 : 0.77), bw = Math.min(w * (tight ? 0.3 : 0.26), 150), bh = bw * 0.36;
     ctx.fillStyle = 'rgba(111,168,230,.55)'; ctx.beginPath(); ctx.moveTo(bx - bw * 0.44, by); ctx.bezierCurveTo(bx - bw * 0.4, by + bh * 1.1, bx + bw * 0.4, by + bh * 1.1, bx + bw * 0.44, by); ctx.fill();
     line(ctx, [bx - bw * 0.54, by - 3, bx + bw * 0.54, by - 3], '#ece7dc', 3);
     ctx.strokeStyle = '#ece7dc'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx - bw * 0.46, by); ctx.bezierCurveTo(bx - bw * 0.42, by + bh * 1.2, bx + bw * 0.42, by + bh * 1.2, bx + bw * 0.46, by); ctx.stroke();
     for (const s of [-1, 1]) line(ctx, [bx + s * bw * 0.26, by + bh * 0.83, bx + s * bw * 0.31, by + bh * 1.12], '#ece7dc', 3);
     label(ctx, tight ? 'To search: the oceans' : 'All the Earth’s oceans: the space we could search', tight ? ex : w / 2, tight ? Math.min(h - 12, ey + R + 16) : ey + R + 18, { align: 'center', colour: SOFT, size: 13 });
-    label(ctx, tight ? 'Searched: a bathtub' : 'A bathtub: what we have searched so far', bx, tight ? by - 26 : by + bh * 1.2 + 22, { align: 'center', colour: ACCENT, size: 13 });
-    say('We have barely started', 'The space to search is like the oceans, and we have searched a bathtub');
+    label(ctx, tight ? 'Searched: a hot tub' : 'A large hot tub: what we have searched so far', bx, tight ? by - 26 : by + bh * 1.2 + 22, { align: 'center', colour: ACCENT, size: 13 });
+    say('We have barely started', 'The space to search is like the oceans, and we have searched a hot tub');
   },
 };
 

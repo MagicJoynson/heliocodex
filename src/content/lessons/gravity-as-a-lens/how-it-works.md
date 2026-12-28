@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "McGill and others, the mass of the white dwarf LAWD 37 by microlensing (2022)", url: "https://arxiv.org/abs/2206.01814" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
@@ -57,7 +57,7 @@ Each copy has come by its own road, and the roads are not equally long. The firs
 
 The same delay has been used to make a forecast. In November 2014 Hubble saw one supernova four times over, round a galaxy in a distant cluster. Astronomers mapped the cluster's mass and worked out that the same explosion should show again, in another part of the picture. On 11 December 2015 it did, where they had said.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/hubble-gravitational-lenses/" aria-label="Source: NASA, Hubble gravitational lenses"></a> That is as good a test of the method as anyone could ask for.
 
-A delay measures something else too. The difference between two roads depends on how big the whole arrangement is, and so on how fast the universe has been expanding. The 1997 study of the Twin Quasar put that rate at 63 kilometres a second for every 3.26 million light years, give or take 12.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9610162" aria-label="Source: Kundić and others 1997, A robust determination of the time delay in 0957+561A,B"></a> The wide margin came mostly from not knowing exactly how the mass in the way is spread. That is still the hard part of the method.
+A delay measures something else too. The difference between two roads depends on how big the whole arrangement is, and so on how fast the universe has been expanding. The 1997 study of the Twin Quasar put that rate at 64 kilometres a second for every 3.26 million light years, give or take 13.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9610162" aria-label="Source: Kundić and others 1997, A robust determination of the time delay in 0957+561A,B"></a> The wide margin came mostly from not knowing exactly how the mass in the way is spread. That is still the hard part of the method.
 
 ## Weighing what cannot be seen
 

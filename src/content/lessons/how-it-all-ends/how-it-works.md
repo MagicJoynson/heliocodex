@@ -1,16 +1,15 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Hubble traces the hidden history of the Andromeda galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "ESA, Gaia reveals the past and future of the Sun (11 August 2022)", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_reveals_the_past_and_future_of_the_Sun" }
-  - { label: "ESA/Hubble, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2 June 2025)", url: "https://esahubble.org/news/heic2508/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "Adams and Laughlin, A dying universe: the long-term fate and evolution of astrophysical objects (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Caldwell, Kamionkowski and Weinberg, Phantom energy and cosmic doomsday (2003)", url: "https://arxiv.org/abs/astro-ph/0302506" }
-  - { label: "University of California, Santa Cruz, on the DESI results of 19 March 2025", url: "https://news.ucsc.edu/2025/03/desi-dark-energy-evolve/" }
   - { label: "Sawala and others, on whether the Milky Way and Andromeda will collide (2024)", url: "https://arxiv.org/abs/2408.00064" }
   - { label: "NASA, Apocalypse when? Hubble casts doubt on certainty of galactic collision (2025)", url: "https://science.nasa.gov/missions/hubble/apocalypse-when-hubble-casts-doubt-on-certainty-of-galactic-collision/" }
   - { label: "DESI Collaboration, DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints (arXiv, 2025)", url: "https://arxiv.org/abs/2503.14738" }
+  - { label: "CERN, statistics tutorial: what five sigma means", url: "https://stattutorial.docs.cern.ch/Chapter1/" }
 questions:
   - kind: recall
     q: "About how long can the longest-lived stars keep shining?"

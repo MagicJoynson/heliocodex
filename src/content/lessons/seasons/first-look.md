@@ -1,9 +1,12 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Space Place, what causes the seasons", url: "https://spaceplace.nasa.gov/seasons/en/" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA EPIC, daily pictures of the whole Earth from DSCOVR", url: "https://epic.gsfc.nasa.gov/" }
+  - { label: "NOAA, daylight, darkness and the seasons at the North Pole", url: "https://www.pmel.noaa.gov/arctic-zone/gallery_np_seasons.html" }
+  - { label: "Met Office, when is rainy season?", url: "https://weather.metoffice.gov.uk/learn-about/weather/types-of-weather/rain/rainy-seasons" }
+  - { label: "US National Weather Service, the seasons, the equinox and the solstices", url: "https://www.weather.gov/car/SeasonalChanges" }
 questions:
   - kind: recall
     q: "In December, which way does the Earth’s axis point compared with June?"

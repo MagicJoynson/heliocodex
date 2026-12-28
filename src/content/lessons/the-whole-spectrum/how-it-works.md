@@ -1,12 +1,10 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA, Introduction to the electromagnetic spectrum", url: "https://science.nasa.gov/ems/01_intro/" }
   - { label: "NASA, Chandra X-ray Observatory", url: "https://science.nasa.gov/mission/chandra/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
-  - { label: "NRAO, Karl Jansky and the Discovery of Cosmic Radio Waves", url: "https://legacy.nrao.edu/epo/aoc/puente/jansky/hist_jansky.shtml" }
-  - { label: "NRAO, Jansky @90: The Origins of a New Window on the Universe", url: "https://public.nrao.edu/news/jansky-90-the-origins-of-a-new-window-on-the-universe" }
   - { label: "NASA HEASARC, Early Observation of Sco X-1", url: "https://heasarc.gsfc.nasa.gov/docs/objects/binaries/scox1_1962.html" }
   - { label: "Chandra X-ray Center, X-ray Astronomy: Sco X-1", url: "https://chandra.si.edu/xray_sources/sco/sco.html" }
   - { label: "Giacconi, The Dawn of X-ray Astronomy (Nobel Lecture, 2002)", url: "https://www.nobelprize.org/uploads/2018/06/giacconi-lecture.pdf" }
@@ -18,6 +16,10 @@ sources:
   - { label: "NASA, X-rays", url: "https://science.nasa.gov/ems/11_xrays/" }
   - { label: "NASA, Anatomy of an electromagnetic wave", url: "https://science.nasa.gov/ems/02_anatomy/" }
   - { label: "NOAA Science On a Sphere, Climatebits: solar radiation", url: "https://sos.noaa.gov/catalog/datasets/climatebits-solar-radiation/" }
+  - { label: "NASA, galaxies over time", url: "https://science.nasa.gov/mission/webb/galaxies-over-time/" }
+  - { label: "Planck Collaboration 2018, cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "NASA, the wavelengths Hubble sees (the jets of Hercules A)", url: "https://science.nasa.gov/mission/hubble/science/science-behind-the-discoveries/wavelengths/" }
+  - { label: "An overview of radio astronomy (arXiv, 2023)", url: "https://arxiv.org/abs/2308.09415" }
 questions:
   - kind: recall
     q: "What did Herschel find in 1800 by putting thermometers across a spread-out sunbeam?"

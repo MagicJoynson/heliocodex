@@ -7,34 +7,32 @@ sources:
   - { label: "National Women's History Museum, Annie Jump Cannon", url: "https://www.womenshistory.org/stories/biographies/annie-jump-cannon" }
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
   - { label: "Choudhuri, How the Saha Ionization Equation Was Discovered (arXiv)", url: "https://arxiv.org/pdf/1810.10898" }
-  - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }
-  - { label: "Leavitt and Pickering, Periods of 25 variable stars in the Small Magellanic Cloud (Harvard College Observatory Circular 173, 1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
   - { label: "Royal Astronomical Society, Professor Jocelyn Bell Burnell wins Special Breakthrough Prize", url: "https://ras.ac.uk/news-and-press/news/professor-jocelyn-bell-burnell-wins-special-breakthrough-prize" }
   - { label: "Royal Swedish Academy of Sciences, Antony Hewish (1974 Nobel Prize in Physics)", url: "https://www.kva.se/en/prize-laureate/antony-hewish-2/" }
   - { label: "Chandra X-ray Center, Crab Nebula in Context", url: "https://chandra.harvard.edu/photo/1999/0052/0052_context.html" }
   - { label: "NASA Science, Hubble Views the Star That Changed the Universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "The Harvard Crimson, Written in the Stars", url: "https://www.thecrimson.com/article/2016/9/13/retrospection-first-female-professor" }
-  - { label: "Payne, Stellar Atmospheres (Harvard Observatory Monographs 1, 1925)", url: "https://ui.adsabs.harvard.edu/abs/1925PhDT.........1P/abstract" }
-  - { label: "Lost Women of Science, The Highest of All Ceilings: Astronomer Cecilia Payne", url: "https://www.lostwomenofscience.org/podcast-episodes/the-highest-of-all-ceilings-astronomer-cecilia-payne" }
   - { label: "Smithsonian Magazine, A Century Ago, Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of", url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/" }
   - { label: "Asplund and others, The chemical composition of the Sun (Annual Review of Astronomy and Astrophysics, 2009)", url: "https://arxiv.org/abs/0909.0948" }
-  - { label: "Hewish, Bell and others, Observation of a rapidly pulsating radio source (Nature, 1968)", url: "https://www.nature.com/articles/217709a0" }
   - { label: "Burnell, Little Green Men, White Dwarfs or Pulsars? (Cosmic Search, 1977)", url: "http://www.bigear.org/vol1no1/burnell.htm" }
   - { label: "Breakthrough Prize Foundation, Jocelyn Bell Burnell, 2018 Special Breakthrough Prize", url: "https://breakthroughprize.org/News/47" }
   - { label: "ATNF Pulsar Catalogue, PSR B1919+21 (spin frequency 0.74777 Hz)", url: "https://www.atnf.csiro.au/research/pulsar/psrcat/" }
-  - { label: "Rubin and Ford, Rotation of the Andromeda Nebula from a spectroscopic survey of emission regions (Astrophysical Journal, 1970)", url: "https://ui.adsabs.harvard.edu/abs/1970ApJ...159..379R/abstract" }
   - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
-  - { label: "Bahcall, Vera Rubin tribute (PNAS, 2017, PubMed Central copy)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5338491" }
   - { label: "NASA NSSDC planetary fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Vera C. Rubin Observatory, First Look (23 June 2025)", url: "https://rubinobservatory.org/news/rubin-first-look" }
   - { label: "SLAC, first imagery from the Vera C. Rubin Observatory", url: "https://www6.slac.stanford.edu/news/2025-06-23-ever-changing-universe-revealed-first-imagery-nsf-doe-vera-c-rubin-observatory" }
-  - { label: "Rubin and Ford, Rotation of the Andromeda Nebula, 1970", url: "https://articles.adsabs.harvard.edu/pdf/1970ApJ...159..379R" }
+  - { label: "A re-analysis of the first Cepheid period-luminosity relation, with Leavitt’s 25 stars and periods (arXiv 2502.17438)", url: "https://arxiv.org/abs/2502.17438" }
+  - { label: "A discussion on two celebrated examples of application of linear regression (arXiv 2310.00915): the 1912 circular", url: "https://arxiv.org/abs/2310.00915" }
+  - { label: "National Women’s History Museum, Cecilia Payne-Gaposchkin", url: "https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" }
+  - { label: "Hewish, Pulsars and high density physics (Nobel lecture, 1974)", url: "https://www.nobelprize.org/uploads/2018/06/hewish-lecture.pdf" }
+  - { label: "Sofue and Rubin, Rotation curves of spiral galaxies (2001)", url: "https://arxiv.org/abs/astro-ph/0010594" }
+  - { label: "Chemin, Carignan and Foster, H I kinematics and dynamics of Messier 31 (2009)", url: "https://arxiv.org/abs/0909.3846" }
 questions:
   - kind: recall
     q: "What did the shape of the speeds in Rubin and Ford’s galaxy measurements show?"
     a: "The speeds stayed high far out instead of falling, so unseen mass must be there."
-    why: "If the visible stars held all the mass the speeds would fall far out, so speeds that stay at 200 to 250 km/s need extra mass."
+    why: "If the visible stars held all the mass the speeds would fall far out, so speeds that stay above 200 km/s need extra mass."
   - kind: apply
     q: "Pulses repeat every 1.34 seconds. Why can the source not be as big as an ordinary star?"
     a: "Light crosses only 400,000 km in 1.3 seconds, less than a third of the Sun’s width, so the source must be small."
@@ -74,7 +72,7 @@ In 2018 Bell, by then Jocelyn Bell Burnell, was given a Special Breakthrough Pri
 
 **Rubin's flat curves, 1970 onwards.** Things in orbit go more slowly the further out they are when nearly all the mass sits in the middle. The Earth goes round the Sun at 29.8 km a second. Neptune, 30 times further out, goes at 5.4 km a second.
 
-Most of a spiral galaxy's light comes from near its middle, so its outer stars and gas should behave like the outer planets. Rubin and Ford measured the speeds from the shift in the lines of glowing gas clouds, first across Andromeda in 1970 and then in many other spirals. Far out, beyond most of the light, the speeds stayed high, at about 200 to 250 km a second, instead of falling.
+Most of a spiral galaxy's light comes from near its middle, so its outer stars and gas should behave like the outer planets. Rubin and Ford measured the speeds from the shift in the lines of glowing gas clouds, first across Andromeda in 1970 and then in many other spirals. Far out, beyond most of the light, the speeds stayed high, well over 200 km a second in Andromeda, instead of falling.
 
 <figure class="photo">
   <img src="/img/learn/charts/galaxy-rotation-shape.svg" alt="A chart with two lines starting together at the bottom left and rising. The dashed line then falls away to the right; the solid line stays level." width="800" height="420" loading="lazy" />

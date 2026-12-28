@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Voyager 1 returns science data to Earth again (22 December 2026)", url: "https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/" }
   - { label: "NASA Science, Voyager 2", url: "https://science.nasa.gov/mission/voyager/voyager-2/" }
@@ -9,8 +9,8 @@ sources:
   - { label: "NASA Photojournal, Neptune full disk (PIA01492)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA01492" }
   - { label: "NASA, Mars 2020 Perseverance rover", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Perseverance rover components", url: "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/" }
-  - { label: "NASA JPL, Mars 2020 landing press kit: quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts/" }
-  - { label: "NASA JPL, Mars 2020 landing press kit: mission", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/" }
+  - { label: "NASA, Mars 2020 landing press kit", url: "https://mars.nasa.gov/system/downloadable_items/45585_mars_2020_landing_press_kit.pdf" }
+  - { label: "NASA, Perseverance deploys its parachute", url: "https://www.nasa.gov/image-article/perseverance-deploys-parachute/" }
   - { label: "NASA JPL Robotics, Terrain Relative Navigation", url: "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/terrain-relative-navigation/" }
   - { label: "NASA, Curiosity (Mars Science Laboratory)", url: "https://science.nasa.gov/mission/msl-curiosity/" }
   - { label: "NASA, Cassini-Huygens", url: "https://science.nasa.gov/mission/cassini/" }
@@ -23,6 +23,7 @@ sources:
   - { label: "NASA, Ingenuity Mars helicopter", url: "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" }
   - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
   - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
+  - { label: "NASA, Voyager 1 reaching one light-day from Earth", url: "https://www.nasa.gov/news-release/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/" }
 questions:
   - kind: recall
     q: "Which spacecraft has visited all four giant planets?"

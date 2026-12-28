@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
   - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
@@ -9,6 +9,8 @@ sources:
   - { label: "NASA Science, Neptune", url: "https://science.nasa.gov/neptune/" }
   - { label: "NASA NSSDC Neptune fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html" }
   - { label: "Wikimedia Commons, Urbain Le Verrier, lithograph (public domain)", url: "https://commons.wikimedia.org/wiki/File:Urbain_Le_Verrier.jpg" }
+  - { label: "Krajnović, The contrivance of Neptune (arXiv:1610.06424)", url: "https://arxiv.org/abs/1610.06424" }
+  - { label: "Star colours preprint reporting Irwin and others 2024: Neptune’s true colour is much less vivid (arXiv:2610.18966)", url: "https://arxiv.org/abs/2610.18966" }
 questions:
   - kind: recall
     q: "How was Neptune found?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA image library, the space station from Atlantis, 23 May 2010 (s132e012320)", url: "https://images.nasa.gov/details/s132e012320" }
   - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Our World in Data, world population", url: "https://ourworldindata.org/world-population-growth" }
   - { label: "NASA NSSDC, the Apollo 8 Christmas Eve broadcast", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo8_xmas.html" }

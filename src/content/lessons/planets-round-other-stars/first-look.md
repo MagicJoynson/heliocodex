@@ -1,8 +1,9 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "MAST, Kepler light curves of Kepler-6 (quarter 2)", url: "https://archive.stsci.edu/missions/kepler/lightcurves/0108/010874614/" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
+  - { label: "Star positions, brightnesses and distances", url: "https://heliocodex.com/licences" }
 questions:
   - kind: recall
     q: "Why did nobody know until the 1990s whether other stars have planets?"

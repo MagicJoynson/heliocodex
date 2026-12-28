@@ -1,11 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA, SOHO", url: "https://science.nasa.gov/mission/soho/" }
   - { label: "NASA, Lucy mission", url: "https://science.nasa.gov/mission/lucy/" }
-  - { label: "NASA/JPL, NASA's WISE finds Earth's first Trojan asteroid", url: "https://www.jpl.nasa.gov/news/nasas-wise-finds-earths-first-trojan-asteroid/" }
+  - { label: "NASA/JPL-Caltech, WISE discovers Earth’s first known Trojan asteroid", url: "https://science.nasa.gov/image-detail/wise-discovers-first-earth-trojan-asteroid-pia14404/" }
   - { label: "P. Wiegert (Western University), Earth's first Trojan asteroid: 2010 TK7", url: "https://physics.uwo.ca/~pwiegert/2010TK7/" }
   - { label: "Hui and others, confirmation of 2020 XL5 as an Earth Trojan (arXiv:2111.05058)", url: "https://arxiv.org/abs/2111.05058" }
   - { label: "arXiv:2302.11086, MEGASIM: Distribution and Detection of Earth Trojan Asteroids (abstract)", url: "https://arxiv.org/abs/2302.11086" }
@@ -14,6 +14,12 @@ sources:
   - { label: "arXiv:1111.1127, An optimal Earth Trojan asteroid search strategy (abstract)", url: "https://arxiv.org/abs/1111.1127" }
   - { label: "Observation of two new L4 Neptune Trojans in the Dark Energy Survey supernova fields (arXiv:1507.05177)", url: "https://arxiv.org/abs/1507.05177" }
   - { label: "NASA NSSDC Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
+  - { label: "NASA, Webb questions and answers", url: "https://science.nasa.gov/mission/webb/faqs-full/" }
+  - { label: "Malhotra, The case for a deep search for Earth’s Trojan asteroids (arXiv:1903.01922)", url: "https://arxiv.org/abs/1903.01922" }
+  - { label: "NASA, Telesto", url: "https://science.nasa.gov/saturn/moons/telesto/" }
+  - { label: "Belbruno and Gott, Where did the Moon come from? (arXiv:astro-ph/0405372)", url: "https://arxiv.org/abs/astro-ph/0405372" }
+  - { label: "NASA, Two spacecraft begin new exploration assignments (ARTEMIS)", url: "https://www.nasa.gov/news-release/two-nasa-spacecraft-begin-new-exploration-assignments/" }
+  - { label: "NASA, Lucy’s flyby dates", url: "https://science.nasa.gov/blogs/lucy/2021/10/16/exploring-the-trojan-asteroids/" }
 questions:
   - kind: recall
     q: "Which two of the five Sun and Earth points are steady?"
@@ -49,7 +55,7 @@ The answer is that the Earth's own pull joins in. At the right spot, it adds to 
 
 **Why L2 suits telescopes.** From L2 the Sun, Earth and Moon are all in the same part of the sky. A telescope there can hide from the heat and glare of all three behind one sunshade and look out at the rest of the universe in the cold and dark. Webb's mirror has to stay below about −223 °C to see faint infrared light, and that would be impossible near the Earth.
 
-**Not steady, but cheap.** The first three points are like the top of a hill: a ball placed exactly on top stays, but the slightest nudge sends it rolling away. Spacecraft do not sit on them. They trace wide, slow loops around them, and fire small thrusters every few weeks to stay close. Webb uses only a little fuel a year this way and should last well over twenty years.
+**Not steady, but cheap.** The first three points are like the top of a hill: a ball placed exactly on top stays, but the slightest nudge sends it rolling away. Spacecraft do not sit on them. They trace wide, slow loops around them, and fire small thrusters now and then to stay close. Webb uses only a little fuel a year this way and should last well over twenty years.
 
 **Steady: the Trojans.** L4 and L5 are different. An object nudged away from either of them is steered back, and ends up circling the point slowly. Many of the Jupiter Trojans have stayed for billions of years, though a newcomer is not always so lucky. Jupiter has gathered many thousands of asteroids at its two, called Trojans. NASA's Lucy spacecraft is on its way to see them at close range and reaches the first group in 2027. Mars and Neptune have Trojans of their own, and so does the Earth, though only two small ones are known.
 
@@ -71,7 +77,7 @@ The Earth's two known Trojans are both at L4. The first, called 2010 TK7 and abo
 
 **Where the Moon's maker may have come from.** The body that struck the young Earth and made the Moon had to arrive slowly, or the collision would have been too violent. One suggestion is that it grew at the Earth's own L4 or L5, sharing our orbit for millions of years until it was nudged out and drifted into us. It is an idea, not an established fact, but it would explain why the Moon's rock is so like the Earth's.
 
-**Getting there is cheap as well.** The balance points are linked by paths along which a spacecraft can drift using almost no fuel, carried by the shifting pulls of the Sun, Earth and Moon. The journeys are slow, months where a direct flight would take days, but several spacecraft have used them to reach the Moon or to move from one balance point to another on a few kilograms of fuel.
+**Getting there is cheap as well.** The balance points are linked by paths along which a spacecraft can drift using almost no fuel, carried by the shifting pulls of the Sun, Earth and Moon. The journeys are slow, months where a direct flight would take days, but NASA’s two ARTEMIS probes used spare fuel from an earlier mission to travel to balance points and then on into orbit round the Moon.
 
 **Lucy's route.** Lucy will make its first pass of a Trojan asteroid in August 2027, in the swarm ahead of Jupiter. It then swings back past the Earth and out again to the swarm behind, which it reaches in 2033. It is the first spacecraft to visit either.
 

@@ -31,7 +31,7 @@ const magnets: Scene = {
 const ring = photoScene({
   src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg',
   caption: RING,
-  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, at least 20,000 light years away'], tag: 'Infrared picture', most: 520, focus: [0.5, 0.5],
+  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, something like 20,000 to 40,000 light years away'], tag: 'Infrared picture', most: 520, focus: [0.5, 0.5],
 });
 
 // ---- 3. a starquake

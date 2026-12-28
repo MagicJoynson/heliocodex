@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Nobel Prize, Albert Einstein biography (Patent Office, 1905)", url: "https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/" }
@@ -13,6 +13,7 @@ sources:
   - { label: "CERN, facts and figures about the LHC", url: "https://home.cern/resources/faqs/facts-and-figures-about-lhc" }
   - { label: "University of Maryland, the Rossi and Hall muon experiment (lecture notes)", url: "https://pages.astro.umd.edu/~rmushotz/ASTRO340/class08_RM.pdf" }
   - { label: "IAU 2015 Resolution B3, the Sun's nominal luminosity", url: "https://arxiv.org/abs/1510.07674" }
+  - { label: "Einstein, On the Electrodynamics of Moving Bodies (1905), English text at Fourmilab", url: "https://www.fourmilab.ch/etexts/einstein/specrel/www/" }
 questions:
   - kind: recall
     q: "What is odd about the speed of light, compared with a ball thrown from a moving train?"

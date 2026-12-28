@@ -128,7 +128,7 @@ export const LESSON_CROPS: Record<string, { whole?: boolean; at?: string; close?
   'ocean-moons': { whole: true },
   'rubble-and-ice': { whole: true },
   'supernovae': { at: '50% 80%' },
-  'the-cosmic-web': { close: 0.5, middle: [0.29, 0.47] },
+  'the-cosmic-web': { close: 0.5, middle: [0.36, 0.42] },
   'the-first-journeys': { at: '50% 70%' },
   'the-first-minutes': { whole: true },
   'the-habitable-zone': { whole: true },

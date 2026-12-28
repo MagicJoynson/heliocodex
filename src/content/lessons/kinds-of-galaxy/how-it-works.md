@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Types of galaxy", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "NASA, Large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }

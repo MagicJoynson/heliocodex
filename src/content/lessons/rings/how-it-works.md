@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Daphnis", url: "https://science.nasa.gov/saturn/moons/daphnis/" }
   - { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
@@ -8,9 +8,7 @@ sources:
   - { label: "NASA, Jupiter facts", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
   - { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/neptune-facts/" }
   - { label: "Keeler, A Spectroscopic Proof of the Meteoric Constitution of Saturn's Rings, Astrophysical Journal 1 (1895), p. 416", url: "https://archive.org/details/astrophysicaljo02unkngoog" }
-  - { label: "Iess et al., Measurement and implications of Saturn's gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "Elliot, Dunham and Mink, The rings of Uranus, Nature 267 (1977)", url: "https://www.osti.gov/etdeweb/biblio/5351488" }
-  - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA NSSDC Saturn fact sheet (density, radius)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html" }
   - { label: "Ohtsuki, Rings around giant planets and smaller bodies (arXiv 2508.11963)", url: "https://arxiv.org/abs/2508.11963" }
   - { label: "NASA, Phobos (crash into Mars or break up into a ring in 50 million years)", url: "https://science.nasa.gov/mars/moons/phobos/" }
@@ -19,6 +17,8 @@ sources:
   - { label: "Maxwell, On the Stability of the Motion of Saturn's Rings (Cambridge, 1859)", url: "https://archive.org/details/onstabilityofmot00maxw" }
   - { label: "NASA, Saturn's rings appear to disappear (APOD, 2025)", url: "https://science.nasa.gov/image-article/apod-2025-april-29-saturns-rings-appear-to-disappear/" }
   - { label: "NASA NSSDC, Saturnian rings fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
+  - { label: "Pereira and others, The two rings of (50000) Quaoar (arXiv:2304.09237)", url: "https://arxiv.org/abs/2304.09237" }
+  - { label: "NASA images, Daphnis in the Keeler Gap (PIA21056)", url: "https://images-api.nasa.gov/search?nasa_id=PIA21056" }
 questions:
   - kind: recall
     q: "Why can Saturn’s rings not be a solid sheet?"

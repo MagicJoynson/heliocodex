@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC, Sun Fact Sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NIST, Periodic Table of the Elements", url: "https://physics.nist.gov/PhysRefData/Elements/per_noframes.html" }
@@ -13,11 +13,12 @@ sources:
   - { label: "NASA, What were the first stars like?", url: "https://science.nasa.gov/mission/webb/science-overview/science-explainers/what-were-the-first-stars-like/" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "John Dalton, A New System of Chemical Philosophy (1808), Internet Archive", url: "https://archive.org/details/newsystemofchemi01daltuoft" }
-  - { label: "J. J. Thomson, Cathode Rays, Philosophical Magazine 44 (1897), transcription on Wikisource", url: "https://en.wikisource.org/wiki/Cathode_Rays" }
+  - { label: "American Institute of Physics, The electron: J. J. Thomson in 1897", url: "https://history.aip.org/exhibits/electron/jj1897.htm" }
   - { label: "NIST, CODATA proton-electron mass ratio", url: "https://physics.nist.gov/cgi-bin/cuu/Value?mpsme" }
   - { label: "CERN, The Standard Model", url: "https://home.cern/science/physics/standard-model" }
   - { label: "NASA, Sun Facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Wikimedia Commons, Atomic resolution Au(100), by Erwin Rossen", url: "https://commons.wikimedia.org/wiki/File:Atomic_resolution_Au100.JPG" }
+  - { label: "J. J. Thomson, Nobel lecture (1906)", url: "https://www.nobelprize.org/uploads/2018/06/thomson-lecture.pdf" }
 questions:
   - kind: recall
     q: "What decides which kind of atom it is?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESA: Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "NASA/IPAC Extragalactic Database", url: "https://ned.ipac.caltech.edu/" }
@@ -7,8 +7,8 @@ sources:
   - { label: "Planck Collaboration (2018): cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "NASA, Large scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "Sloan Digital Sky Survey, Data Release 18", url: "https://www.sdss.org/" }
-  - { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }
-  - { label: "Mei et al. 2007, Astrophysical Journal 655, 144", url: "https://doi.org/10.1086/509598" }
+  - { label: "Tully and others, The Laniakea supercluster of galaxies (arXiv:1409.0880)", url: "https://arxiv.org/abs/1409.0880" }
+  - { label: "Mei and others, the distance of the Virgo cluster (arXiv:astro-ph/0702510)", url: "https://arxiv.org/abs/astro-ph/0702510" }
 questions:
   - kind: recall
     q: "What does the 3D map use as its ruler for distance?"
@@ -69,4 +69,4 @@ The speed can be read from the galaxy's light, which is shifted towards red by a
 - A galaxy's speed is not all expansion. Galaxies also fall towards each other, and for nearby ones that matters. Virgo comes out at about 50 million light years from its speed, but a direct measurement gives 16.5 megaparsecs, about 54 million.
 - The survey only records galaxies above a set brightness. Far away it catches only the brightest, so the web looks thinner with distance. That thinning is the survey running out, not the universe.
 
-**Where we are in it.** The Milky Way belongs to the Local Group, which lies on the outer edge of Laniakea, a gathering of about 100,000 galaxies some 520 million light years across. Laniakea was mapped in 2014 by working out which way galaxies are being pulled.
+**Where we are in it.** The Milky Way belongs to the Local Group, which lies on the outer edge of Laniakea, a gathering some 520 million light years across, holding about as much matter as 100,000 galaxies like ours. Laniakea was mapped in 2014 by working out which way galaxies are being pulled.

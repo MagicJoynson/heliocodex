@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Wright and others, the frequency of hot Jupiters (arXiv 1205.2273)", url: "https://arxiv.org/abs/1205.2273" }
   - { label: "NASA, Exoplanets", url: "https://science.nasa.gov/exoplanets/" }
@@ -11,6 +11,8 @@ sources:
   - { label: "NASA Science, Kepler's legacy", url: "https://science.nasa.gov/exoplanets/keplerscience/" }
   - { label: "Wright, Radial velocities as an exoplanet discovery method (2017)", url: "https://arxiv.org/abs/1707.07983" }
   - { label: "NASA Science, super-Earths", url: "https://science.nasa.gov/exoplanets/super-earth/" }
+  - { label: "Anglada-Escudé and others, a planet round Proxima Centauri (arXiv:1609.03449)", url: "https://arxiv.org/abs/1609.03449" }
+  - { label: "JWST Early Release Science Team, carbon dioxide in an exoplanet’s air (arXiv:2208.11692)", url: "https://arxiv.org/abs/2208.11692" }
 questions:
   - kind: recall
     q: "What does a transit tell you about a planet?"

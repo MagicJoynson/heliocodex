@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NOAA Tides and Currents, station 8410140, Eastport, Maine: water levels and datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140" }
   - { label: "NASA, Earth facts (average ocean depth 3.6 km)", url: "https://science.nasa.gov/earth/facts/" }
@@ -22,6 +22,7 @@ sources:
   - { label: "CORDIS, European Commission: days getting longer", url: "https://cordis.europa.eu/article/id/120604-trending-science-earths-days-are-getting-longer-by-two-milliseconds-a-century" }
   - { label: "NASA Space Place, high tide on Io", url: "https://spaceplace.nasa.gov/io-tides/en/" }
   - { label: "Singal, Life on a tidally locked planet: the 620 million year old layers", url: "https://arxiv.org/abs/1405.1025" }
+  - { label: "Lion and others 2015, on the height of the tide in the solid Earth", url: "https://arxiv.org/abs/1506.02457" }
 questions:
   - kind: recall
     q: "What are spring tides?"
@@ -52,7 +53,7 @@ questions:
   <figcaption><b data-k="diagram">A diagram.</b> One day of tide at Eastport in Maine, near the mouth of the Bay of Fundy, as forecast by NOAA, the United States' ocean service. Two highs and two lows. The highs are 12 hours and 24 minutes apart, not 12 hours, because the Moon has moved on a little by the time the Earth has turned. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**Size.** In mid-ocean the bulge is only about half a metre high. Coasts change everything. Where the sea is funnelled into a narrowing bay the water heaps up: the range reaches about 16 metres in the Bay of Fundy in Canada&#8288;<a class="src" href="https://tides.gc.ca/en/about-tides-and-currents" aria-label="Source: Canadian Hydrographic Service, tides"></a> and about 14 metres in the Severn Estuary.&#8288;<a class="src" href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/50064/1._Feasibility_Study_Conclusions_and_Summary_Report_-_15_Oct.pdf" aria-label="Source: UK Government, Severn Tidal Power study"></a>
+**Size.** In mid-ocean the rise and fall is small. Coasts change everything. Where the sea is funnelled into a narrowing bay the water heaps up: the range reaches about 16 metres in the Bay of Fundy in Canada&#8288;<a class="src" href="https://tides.gc.ca/en/about-tides-and-currents" aria-label="Source: Canadian Hydrographic Service, tides"></a> and about 14 metres in the Severn Estuary.&#8288;<a class="src" href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/50064/1._Feasibility_Study_Conclusions_and_Summary_Report_-_15_Oct.pdf" aria-label="Source: UK Government, Severn Tidal Power study"></a>
 
 **The price.** The bulges rub against the sea floor as the Earth turns, and that friction slows the spin. The day gets longer by about 2 thousandths of a second each century.&#8288;<a class="src" href="https://cordis.europa.eu/article/id/120604-trending-science-earths-days-are-getting-longer-by-two-milliseconds-a-century" aria-label="Source: CORDIS, European Commission: days getting longer"></a> In exchange the Moon is pushed outward. Lasers bounced off mirrors left on its surface by the Apollo crews show it moving away by 3.8 cm a year.&#8288;<a class="src" href="https://science.nasa.gov/missions/lro/laser-instrument-on-nasas-lro-successfully-pings-indian-moon-lander/" aria-label="Source: NASA, lunar laser ranging: the Moon moves away by 3.8 cm a year"></a>
 

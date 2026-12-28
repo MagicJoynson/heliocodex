@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, galaxy evolution", url: "https://science.nasa.gov/universe/galaxies/evolution/" }
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }

@@ -1,10 +1,10 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Stargaze: precession", url: "https://pwg.gsfc.nasa.gov/stargaze/Sprecess.htm" }
   - { label: "ESA: Gaia, proper motion", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Proper_motion" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
-  - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "HYG star database v4.4, David Nash", url: "https://heliocodex.com/licences" }
   - { label: "IAU, The Constellations (1922, Delporte, 1930)", url: "https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" }
   - { label: "Western Washington University, Spanel Planetarium, Precession", url: "https://astro101.wwu.edu/a101_precession.html" }
   - { label: "Ian Ridpath, Star Tales: Lacaille's southern survey", url: "http://www.ianridpath.com/startales/startales1d.html" }
@@ -30,7 +30,7 @@ questions:
 ---
 The word constellation is used in two ways. To most people it is a figure made by joining bright stars. To astronomers it is one of 88 areas that together cover the whole sky, so that every star, galaxy and passing comet is in exactly one of them.&#8288;<a class="src" href="https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx" aria-label="Source: IAU, The Constellations"></a> The figures are old and came first. The areas are the modern, official version.
 
-**A pattern has depth.** These are the seven bright stars of Orion, with distances from the star catalogue this site draws, except that Betelgeuse’s is from a 2020 study.&#8288;<a class="src" href="https://codeberg.org/astronexus/hyg" aria-label="Source: HYG star database v4.4, David Nash"></a> The catalogue has about 500.&#8288;<a class="src" href="https://arxiv.org/abs/2006.09837" aria-label="Source: Joyce and others 2020, Betelgeuse’s mass and distance"></a>
+**A pattern has depth.** These are the seven bright stars of Orion, with distances from the star catalogue this site draws, except that Betelgeuse’s is from a 2020 study.&#8288;<a class="src" href="https://heliocodex.com/licences" aria-label="Source: HYG star database v4.4, David Nash"></a> The catalogue has about 500.&#8288;<a class="src" href="https://arxiv.org/abs/2006.09837" aria-label="Source: Joyce and others 2020, Betelgeuse’s mass and distance"></a>
 
 | Star | Part of the figure | Distance in light years |
 |---|---|---|

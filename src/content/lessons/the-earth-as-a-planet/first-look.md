@@ -1,12 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
-  - { label: "Dodd et al. 2017, Evidence for early life in Earth's oldest hydrothermal vent precipitates (Nature 543, 60)", url: "https://www.nature.com/articles/nature21377" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, View of the Earth seen by the Apollo 17 crew (AS17-148-22727)", url: "https://images.nasa.gov/details/as17-148-22727" }
-  - { label: "Dodd et al. 2017, putative microfossils at least 3,770 and possibly 4,280 million years old (Europe PMC record)", url: "https://doi.org/10.1038/nature21377" }
   - { label: "NOAA, Why does the atmosphere not drift off into space? (99% of the air in the lowest 30 km)", url: "https://www.nesdis.noaa.gov/about/k-12-education/atmosphere/why-does-the-atmosphere-not-drift-space" }
+  - { label: "Dodd and others 2017, evidence for early life in Earth’s oldest hydrothermal vent precipitates (accepted manuscript, UCL Discovery)", url: "https://discovery.ucl.ac.uk/id/eprint/1536298/1/Dodd_et_al_2017_Nature_accepted.pdf" }
 questions:
   - kind: recall
     q: "What share of the Earth’s surface is covered by sea?"

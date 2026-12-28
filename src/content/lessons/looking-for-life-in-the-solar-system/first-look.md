@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESA, Cassini-Huygens factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini-Huygens_factsheet2" }
   - { label: "NASA image PIA26368, Cheyava Falls", url: "https://images.nasa.gov/details/PIA26368" }
@@ -10,6 +10,7 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
+  - { label: "ESA, First colour view of Titan’s surface (Huygens)", url: "https://www.esa.int/ESA_Multimedia/Images/2005/01/First_colour_view_of_Titan_s_surface" }
 questions:
   - kind: recall
     q: "Which of the four places lies in the band where sunshine could keep water liquid?"
@@ -32,6 +33,6 @@ Further out, the best hopes are oceans. This is Europa, a moon of Jupiter, and w
 
 At Saturn, the little moon Enceladus sprays its ocean into space. A handful of worlds are thought to hide oceans under their ice, but Enceladus is one that throws its ocean out where a spacecraft can sample it. Jets of ice and vapour leave cracks near its south pole at 400 metres a second, and the Cassini spacecraft flew through them. It found salts, and compounds of carbon, and tiny grains of a mineral that forms only where hot water meets rock. That is all three things life needs, on a moon 500 kilometres across.
 
-Titan, Saturn's biggest moon, is the strangest of the four. Its air is so hazy that only infrared light shows the ground, as in this picture from the Cassini spacecraft. In January 2005 the European probe Huygens landed there and photographed a plain of rounded pebbles, which you can see on [ESA's Cassini-Huygens factsheet](https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini-Huygens_factsheet). It is 179 degrees below freezing. The pebbles are thought to be water ice, frozen as hard as rock. Titan has thick air, and rain, rivers and seas, but they are of liquid methane. Life there, if there is any, would have to be nothing like ours. A flying machine called Dragonfly is due to set off for Titan in 2028 and arrive in 2034.
+Titan, Saturn's biggest moon, is the strangest of the four. Its air is so hazy that only infrared light shows the ground, as in this picture from the Cassini spacecraft. In January 2005 the European probe Huygens landed there and photographed a plain of rounded pebbles, which you can see on [ESA's page on the picture](https://www.esa.int/ESA_Multimedia/Images/2005/01/First_colour_view_of_Titan_s_surface). It is 179 degrees below freezing. The pebbles are thought to be water ice, frozen as hard as rock. Titan has thick air, and rain, rivers and seas, but they are of liquid methane. Life there, if there is any, would have to be nothing like ours. A flying machine called Dragonfly is due to set off for Titan in 2028 and arrive in 2034.
 
 Only one of these four places, Mars, lies in the band round the Sun where sunshine could keep water liquid. The others are far out in the cold, and their water is kept liquid by heat from inside. That discovery changed the search. A world does not need to be like the Earth, or even near its star, to be worth a look.

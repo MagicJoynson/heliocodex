@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA image PIA19048, Europa’s surface", url: "https://images.nasa.gov/details/PIA19048" }
   - { label: "ESA, Cassini-Huygens factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Cassini-Huygens/Cassini-Huygens_factsheet2" }
@@ -10,7 +10,6 @@ sources:
   - { label: "NASA, Titan facts", url: "https://science.nasa.gov/saturn/moons/titan/facts/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
   - { label: "Hsu and others, Ongoing hydrothermal activities within Enceladus (Nature, 2015): abstract at ESA", url: "https://sci.esa.int/web/cassini-huygens/-/55568-hsu-et-al-2015" }
-  - { label: "Iess and others, The tides of Titan (Science, 2012)", url: "https://doi.org/10.1126/science.1219631" }
   - { label: "Petricca and others, Titan’s strong tidal dissipation precludes a subsurface ocean (Nature, 2025): abstract", url: "https://authors.library.caltech.edu/records/mh23c-hwp90" }
 questions:
   - kind: recall
@@ -41,7 +40,7 @@ questions:
 
 **The hot vents of Enceladus.** Cassini caught tiny grains of silica streaming away from Saturn. They were traced back to the planet's E ring, which Enceladus feeds. Their size points to liquid water touching rock at more than about 90 °C.&#8288;<a class="src" href="https://sci.esa.int/web/cassini-huygens/-/55568-hsu-et-al-2015" aria-label="Source: Hsu and others 2015, abstract at ESA"></a> So the floor of Enceladus's ocean probably has hot vents, like those on the Earth's sea floor where life thrives without sunlight. The carbon compounds in the jets were about twenty times as plentiful as had been expected.
 
-**Titan's two chances.** Titan might harbour life in two quite different places: in its seas of methane on the surface, or in water deep under the ice. How much water is an open question. In 2012 measurements of how the moon flexes, made by the Cassini spacecraft, were read as the sign of an ocean right round it. In 2025 another team worked through the radio signals again and concluded that there is no ocean, only deep, slushy ice with pockets of melted water.&#8288;<a class="src" href="https://authors.library.caltech.edu/records/mh23c-hwp90" aria-label="Source: Petricca and others 2025, abstract"></a> Dragonfly will fly from place to place on the surface, sampling the ground. Its leader describes its job as studying the chemistry that came before life.
+**Titan's two chances.** Titan might harbour life in two quite different places: in its seas of methane on the surface, or in water deep under the ice. How much water is an open question. Measurements of how the moon flexes, made by the Cassini spacecraft, were first read as the sign of an ocean right round it. In 2025 another team worked through the radio signals again and concluded that there is no ocean, only deep, slushy ice with pockets of melted water.&#8288;<a class="src" href="https://authors.library.caltech.edu/records/mh23c-hwp90" aria-label="Source: Petricca and others 2025, abstract"></a> Dragonfly will fly from place to place on the surface, sampling the ground. Its leader describes its job as studying the chemistry that came before life.
 
 **What would count.** No single measurement will settle it. A convincing discovery would need several independent signs that agree, and every lifeless explanation ruled out.
 

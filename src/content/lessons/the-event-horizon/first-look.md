@@ -1,10 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "NASA, Anatomy of a black hole", url: "https://science.nasa.gov/universe/black-holes/anatomy/" }
   - { label: "NASA, Types of black holes", url: "https://science.nasa.gov/universe/black-holes/types/" }
   - { label: "ESO, First image of a black hole (2019). Photograph: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
+  - { label: "ESO, first image of the black hole at the heart of our galaxy (2022)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
 questions:
   - kind: recall
     q: "What is the event horizon?"

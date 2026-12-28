@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, types of galaxies: active galaxies, Seyferts, quasars and blazars", url: "https://science.nasa.gov/universe/galaxies/types/" }
   - { label: "NASA Imagine the Universe, active galaxies", url: "https://imagine.gsfc.nasa.gov/science/objects/active_galaxies1.html" }

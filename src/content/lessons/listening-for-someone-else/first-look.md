@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Imagine the Universe, The Milky Way galaxy", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "NASA, Beyond Earth: a chronicle of deep space exploration", url: "https://www.nasa.gov/wp-content/uploads/2018/09/beyond-earth-tagged.pdf" }
@@ -15,7 +15,6 @@ sources:
   - { label: "NASA, Voyager: what is on the Golden Record", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" }
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
-  - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
 questions:
   - kind: recall
     q: "Why did Cocconi and Morrison suggest listening at 1420 megahertz?"
@@ -32,11 +31,11 @@ questions:
 ---
 Where to listen was worked out first. In 1959 two physicists at Cornell, Philip Morrison and Giuseppe Cocconi, suggested that anyone trying to be heard might use the pitch that hydrogen gives off naturally, 1420 megahertz, since hydrogen is the commonest element in the universe and any clever species would know it. Then in the spring of 1960 a young astronomer called Frank Drake pointed a radio dish 26 metres wide at two nearby stars, Tau Ceti and Epsilon Eridani, each about 11 light years away, and listened. The search was named Project Ozma, after the land of Oz, a place very far away and populated by strange beings. He was not listening for words. He was looking for one thing nature does not make: a radio signal squeezed into a single sharp note. Stars and gas clouds hiss across a wide band. A transmitter sings on one pitch. For six hours a day, for three months, Drake heard only hiss.
 
-The nearest thing to a hit came on 15 August 1977. A telescope in Ohio recorded a signal that rose and fell over exactly 72 seconds, just as a steady source in the sky would as the turning Earth swept the telescope past it. It was on one pitch, and at its peak it was about 30 times stronger than the background. The astronomer who found it on the printout wrote "Wow!" in the margin. It has been looked for many times since, and never heard again. Its pitch was close to that hydrogen pitch, only about 50 kilohertz above it, which is part of why it was so exciting. Nobody knows what it was.
+The nearest thing to a hit came on 15 August 1977. A telescope in Ohio recorded a signal that rose and fell over exactly 72 seconds, just as a steady source in the sky would as the turning Earth swept the telescope past it. It was on one pitch, and at its peak it stood about 30 times higher than the ordinary flicker of the background noise. The astronomer who found it on the printout wrote "Wow!" in the margin. It has been looked for many times since, and never heard again. Its pitch was close to that hydrogen pitch, only about 50 kilohertz above it, which is part of why it was so exciting. Nobody knows what it was.
 
 People have also spoken. On 16 November 1974 the great dish at Arecibo in Puerto Rico sent a message of 1,679 ons and offs, which make a simple picture when set out in rows. It lasted less than three minutes. The number 1,679 was chosen because it is the product of two prime numbers, 23 and 73, so it can be set out only as a rectangle of 73 rows and 23 columns, or the other way round, and only one of those gives a picture. It was aimed at this cluster of stars, called M13, which is 25,000 light years away. The message is still on its way. It will arrive in about 25,000 years, and any answer would take as long again to come back.
 
-Two messages are travelling more slowly. Each of the two Voyager spacecraft, launched in 1977, carries a gold-plated record. This real photograph shows one of them, with its cover, a few days before launch. On it are 115 pictures, greetings in 55 languages, 90 minutes of music, and the sounds of surf, thunder, birds and whales. It was made for whoever might one day find it.
+Two messages are travelling more slowly. Each of the two Voyager spacecraft, launched in 1977, carries a gold-plated record. This real photograph shows one of them, with its cover, about two weeks before launch. On it are 115 pictures, greetings in 55 languages, 90 minutes of music, and the sounds of surf, thunder, birds and whales. It was made for whoever might one day find it.
 
 The silence so far means less than it seems. Strong radio signals have been leaving the Earth for only about a hundred years, so they have reached only the stars within about a hundred light years. The galaxy is a thousand times wider than that. On a map of the Milky Way, everywhere our voice has reached is a dot too small to see. And the listening has barely begun.
 

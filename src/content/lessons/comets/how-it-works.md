@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Comets", url: "https://science.nasa.gov/solar-system/comets/" }
   - { label: "ESA, Rosetta factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" }
@@ -19,6 +19,7 @@ sources:
   - { label: "Battams and Knight, SOHO comets: 20 years and 3,000 objects later", url: "https://arxiv.org/abs/1611.02279" }
   - { label: "NASA, ‘Oumuamua", url: "https://science.nasa.gov/solar-system/comets/oumuamua/" }
   - { label: "NASA, Comet 2I/Borisov", url: "https://science.nasa.gov/solar-system/comets/2i-borisov/" }
+  - { label: "ESA Rosetta blog, measuring comet 67P", url: "https://blogs.esa.int/rosetta/2014/10/03/measuring-comet-67pc-g/" }
 questions:
   - kind: recall
     q: "Where do short-period comets come from?"
@@ -42,7 +43,7 @@ questions:
 | Dust tail | Dust pushed back by sunlight; broad, curved and often yellowish | Millions of kilometres&#8288;<a class="src" href="https://sci.esa.int/web/giotto/-/2396-about-comets" aria-label="Source: ESA Giotto, About comets"></a> |
 | Gas tail | Electrically charged gas carried off by the solar wind; narrow, straight and blue | Millions of kilometres&#8288;<a class="src" href="https://apod.nasa.gov/apod/ap200722.html" aria-label="Source: NASA, The structured tails of Comet NEOWISE"></a> |
 
-**The nucleus** is the only solid part, and it is small and very dark. The European spacecraft Rosetta spent two years, from 2014 to 2016, alongside comet 67P/Churyumov-Gerasimenko. It found a body about 4 km long shaped like two lumps stuck together, blacker than coal, and so loosely built that it would float on water.&#8288;<a class="src" href="https://sci.esa.int/web/rosetta/-/14615-comet-67p" aria-label="Source: ESA, Comet 67P/Churyumov-Gerasimenko"></a> Rosetta's small lander, Philae, made the first landing on a comet in November 2014.&#8288;<a class="src" href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" aria-label="Source: ESA, Rosetta factsheet"></a>
+**The nucleus** is the only solid part, and it is small and very dark. The European spacecraft Rosetta spent two years, from 2014 to 2016, alongside comet 67P/Churyumov-Gerasimenko. It found two lumps stuck together, the larger about 4 km long, blacker than coal, and so loosely built that it would float on water.&#8288;<a class="src" href="https://sci.esa.int/web/rosetta/-/14615-comet-67p" aria-label="Source: ESA, Comet 67P/Churyumov-Gerasimenko"></a> Rosetta's small lander, Philae, made the first landing on a comet in November 2014.&#8288;<a class="src" href="https://www.esa.int/Science_Exploration/Space_Science/Rosetta/Rosetta_factsheet" aria-label="Source: ESA, Rosetta factsheet"></a>
 
 **Switching on.** Far from the Sun a comet is just a nucleus. Somewhere inside the orbit of Jupiter its ices begin to turn to gas. They do not melt first, because there is no air pressure to hold a liquid. The gas escapes in jets, drags dust out with it, and forms the coma.&#8288;<a class="src" href="https://science.nasa.gov/solar-system/comets/facts/" aria-label="Source: NASA, Comet facts"></a>
 

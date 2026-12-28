@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, the Moon and eclipses", url: "https://science.nasa.gov/moon/eclipses/" }
   - { label: "NASA, Moon phases", url: "https://science.nasa.gov/moon/moon-phases/" }

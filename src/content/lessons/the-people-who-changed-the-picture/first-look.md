@@ -1,15 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Kramer and others, Strong-field gravity tests with pulsars (arXiv)", url: "https://arxiv.org/pdf/2407.16540" }
   - { label: "Bergemann and others, The Chemical Composition of the Sun (arXiv)", url: "https://arxiv.org/pdf/2503.05402" }
-  - { label: "MacTutor, Cecilia Payne-Gaposchkin", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Payne-Gaposchkin/" }
-  - { label: "Leavitt, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
-  - { label: "MacTutor, Henrietta Leavitt", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Leavitt/" }
   - { label: "Library of Congress, Henrietta Swan Leavitt", url: "https://blogs.loc.gov/inside_adams/2019/12/henriettaleavitt/" }
   - { label: "Harvard Center for Astrophysics, Remembering Astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }
   - { label: "Carnegie Institution, 1912: Henrietta Leavitt Discovers the Distance Key", url: "https://cosmology.carnegiescience.edu/timeline/1912.html" }
-  - { label: "Lost Women of Science, The Highest of All Ceilings: Astronomer Cecilia Payne", url: "https://www.lostwomenofscience.org/podcast-episodes/the-highest-of-all-ceilings-astronomer-cecilia-payne" }
   - { label: "Smithsonian Magazine, A Century Ago, Cecilia Payne-Gaposchkin Showed Us What Stars Are Made Of", url: "https://www.smithsonianmag.com/science-nature/a-century-ago-pioneering-astrophysicist-cecilia-payne-gaposchkin-showed-us-what-stars-are-made-of-180986193/" }
   - { label: "Burnell, Little Green Men, White Dwarfs or Pulsars? (Cosmic Search, 1977)", url: "http://www.bigear.org/vol1no1/burnell.htm" }
   - { label: "Royal Swedish Academy of Sciences, Antony Hewish (1974 Nobel Prize in Physics)", url: "https://www.kva.se/en/prize-laureate/antony-hewish-2/" }
@@ -18,6 +14,11 @@ sources:
   - { label: "Rubin, Seeing dark matter in the Andromeda galaxy (Physics Today, 2006)", url: "https://physicstoday.aip.org/article/59/12/8/387114" }
   - { label: "Wikimedia Commons, Henrietta Swan Leavitt (about 1898, public domain)", url: "https://commons.wikimedia.org/wiki/File:Henrietta_Swan_Leavitt.jpg" }
   - { label: "NOIRLab, Vera Rubin measuring spectra (CC BY 4.0)", url: "https://noirlab.edu/public/images/VeraRubin-6-enlarged-CC/" }
+  - { label: "Linda Hall Library, Henrietta Swan Leavitt", url: "https://www.lindahall.org/about/news/scientist-of-the-day/henrietta-swan-leavitt/" }
+  - { label: "A re-analysis of the first Cepheid period-luminosity relation, with Leavitt’s 25 stars and periods (arXiv 2502.17438)", url: "https://arxiv.org/abs/2502.17438" }
+  - { label: "A discussion on two celebrated examples of application of linear regression (arXiv 2310.00915): the 1912 circular", url: "https://arxiv.org/abs/2310.00915" }
+  - { label: "National Women’s History Museum, Cecilia Payne-Gaposchkin", url: "https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" }
+  - { label: "The Harvard Crimson, Written in the Stars", url: "https://www.thecrimson.com/article/2016/9/13/retrospection-first-female-professor" }
 questions:
   - kind: recall
     q: "What did Henrietta Leavitt find about the stars in the Small Cloud?"
@@ -35,7 +36,7 @@ questions:
 Most of what is known about the sky was not found in one flash by one genius. It was found by people sitting with photographs, charts and numbers for months, noticing something small that did not fit. Here are four of them. All four worked in the 20th century, and each one changed how the whole universe is pictured.
 
 <figure class="photo">
-  <img src="/img/learn/charts/changing-the-picture-working-lives.svg" alt="A timeline of four bars: Leavitt from the 1890s to 1921, Payne from the 1920s to the 1960s, Bell from the 1960s to now, Rubin from the 1950s to the 2010s." width="800" height="496" loading="lazy" />
+  <img src="/img/learn/charts/changing-the-picture-working-lives.svg" alt="A timeline of four bars: Leavitt from the 1890s to 1921, Payne from the 1920s to the 1970s, Bell from the 1960s to now, Rubin from the 1950s to the 2010s." width="800" height="496" loading="lazy" />
   <figcaption><b data-k="diagram">A diagram.</b> When the four worked, by decade, drawn from the working lives given below. Together they cover more than a hundred years. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
@@ -50,7 +51,7 @@ Leavitt worked at Harvard College Observatory as one of its "computers": women p
 
 Then she noticed something. In the Small Cloud, the stars that took longer to brighten and fade were the brighter ones. All those stars are at about the same distance from us, so the difference had to be real. A star's beat gives away how bright it truly is. Compare that with how bright it looks, and you know how far away it is. Her rule, published in 1912, became the first way to measure the distance to other galaxies. Leavitt died in 1921, before anyone used it to show that there are other galaxies at all.
 
-**Cecilia Payne: what the stars are made of.** Working life: the 1920s to the 1960s.
+**Cecilia Payne: what the stars are made of.** Working life: the 1920s to the 1970s.
 
 <figure class="photo">
   <img src="/img/learn/solar-spectrum-kitt-peak.jpg" alt="Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks." width="1100" height="734" loading="lazy" />
@@ -63,7 +64,7 @@ It was so unexpected that a senior astronomer persuaded her to write that the re
 
 **Jocelyn Bell: stars that tick.** Working life: the 1960s to now.
 
-In 1967 Jocelyn Bell was a student at Cambridge. She had helped to build a radio telescope, a field of wires and poles, and her job was to read the long rolls of paper chart it drew, sometimes as much as 29 metres of it in a night. In among the noise she spotted a small mark she called "a bit of scruff". It came back. Looked at closely, it was a run of pulses, one every 1.34 seconds, as steady as a clock.
+In 1967 Jocelyn Bell was a student at Cambridge. She had helped to build a radio telescope, a field of wires and poles, and her job was to read the long rolls of paper chart it drew, about 29 metres of it every day. In among the noise she spotted a small mark she called "a bit of scruff". It came back. Looked at closely, it was a run of pulses, one every 1.34 seconds, as steady as a clock.
 
 For a while the team half joked that it might be a signal from someone else, and named it LGM-1, for "little green men". Then she found a second one in a different part of the sky. They were pulsars: dead stars no bigger than a city, spinning and sweeping a beam past the Earth with every turn. In 1974 the Nobel prize for physics went to her supervisor, Antony Hewish, for the discovery, shared with Martin Ryle for other work. Her name was not on it.
 

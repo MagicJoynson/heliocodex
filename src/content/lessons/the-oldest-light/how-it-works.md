@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "LibreTexts, the spectrum of the CMB", url: "https://phys.libretexts.org/Courses/University_of_California_Davis/Physics_156%3A_A_Cosmology_Workbook/01%3A_Workbook/1.26%3A_The_Spectrum_of_the_CMB" }
   - { label: "BICEP2 Collaboration (arXiv 1403.3985)", url: "https://arxiv.org/abs/1403.3985" }
@@ -7,14 +7,16 @@ sources:
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "Nobel Prize in Physics 1978: discovery of the cosmic microwave background", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
-  - { label: "Penzias and Wilson, A Measurement of Excess Antenna Temperature at 4080 Mc/s, Astrophysical Journal 142, 419 (1965)", url: "https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..419P" }
-  - { label: "Dicke, Peebles, Roll and Wilkinson, Cosmic Black-Body Radiation, Astrophysical Journal 142, 414 (1965)", url: "https://articles.adsabs.harvard.edu/pdf/1965ApJ...142..414D" }
   - { label: "Smithsonian Magazine, How two pigeons helped scientists confirm the Big Bang theory", url: "https://www.smithsonianmag.com/smithsonian-institution/how-scientists-confirmed-big-bang-theory-owe-it-all-to-a-pigeon-trap-180949741/" }
   - { label: "Fixsen, The temperature of the cosmic microwave background, Astrophysical Journal 707, 916 (2009, arXiv)", url: "https://arxiv.org/abs/0911.1955" }
   - { label: "Planck Collaboration, Planck 2018 results. I. Overview and the cosmological legacy of Planck (arXiv:1807.06205)", url: "https://arxiv.org/abs/1807.06205" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Nobel Prize in Physics 2006 (COBE)", url: "https://www.nobelprize.org/prizes/physics/2006/summary/" }
   - { label: "Peebles, Discovery of the hot Big Bang: what happened in 1948 (2013)", url: "https://arxiv.org/abs/1310.2146" }
+  - { label: "Wilson, The cosmic microwave background radiation: Nobel lecture (1978)", url: "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-1.pdf" }
+  - { label: "Particle Data Group, astrophysical constants (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-astrophysical-constants.pdf" }
+  - { label: "de Bernardis and others, A flat universe from maps of the cosmic microwave background (2000)", url: "https://arxiv.org/abs/astro-ph/0004404" }
+  - { label: "BICEP2/Keck and Planck, a joint analysis (2015)", url: "https://arxiv.org/abs/1502.00612" }
 questions:
   - kind: recall
     q: "What happened in 1964 at Bell Laboratories?"
@@ -62,7 +64,7 @@ The later Planck spacecraft, with a sharper map, gave 13.8 billion years, which 
 
 It is still everywhere. Every cubic centimetre of space, including the room you are in, holds about 411 particles of this light.
 
-**The most exact curve in nature.** A body that is the same temperature all through gives out light with one particular spread of wavelengths. In 1990 the COBE spacecraft measured the glow's spread, and it matched that curve so closely that on the published graph the margins of error are thinner than the line. Nothing made in a laboratory has matched it better. That is very hard to explain unless the whole universe was once a single hot, even gas. John Mather and George Smoot shared the Nobel Prize in 2006 for COBE's results.
+**The most exact curve in nature.** A body that is the same temperature all through gives out light with one particular spread of wavelengths. In 1990 the COBE spacecraft measured the glow's spread, and it matched that curve so closely that on the published graph the margins of error are thinner than the line. That is very hard to explain unless the whole universe was once a single hot, even gas. John Mather and George Smoot shared the Nobel Prize in 2006 for COBE's results.
 
 **Our own motion shows up.** One half of the sky is very slightly warmer than the other, by about 0.003 of a degree. This is not a feature of the early universe. It is a Doppler shift: the Sun is moving at about 370 km a second relative to the glow, and the light ahead is squeezed a little while the light behind is stretched (370 divided by the speed of light, times 2.725 degrees, gives the size). The glow works as a fixed background against which the motion of our whole Galaxy can be measured.
 

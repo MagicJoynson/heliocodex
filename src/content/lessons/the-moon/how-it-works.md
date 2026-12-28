@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA, How the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
@@ -7,9 +7,11 @@ sources:
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
   - { label: "NASA Photojournal, Earth’s Moon (PIA00405)", url: "https://science.nasa.gov/photojournal/earths-moon/" }
   - { label: "NASA Photojournal, Farside! And all the way around (PIA14021)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14021" }
-  - { label: "NASA, Moon composition (near-side crust about two thirds as thick as the far side)", url: "https://science.nasa.gov/moon/composition/" }
+  - { label: "NASA, Moon composition", url: "https://science.nasa.gov/moon/composition/" }
   - { label: "NASA, Apollo 11", url: "https://www.nasa.gov/mission/apollo-11/" }
   - { label: "NASA, Apollo 17", url: "https://www.nasa.gov/mission/apollo-17/" }
+  - { label: "NASA images, the Moon crossing the Earth, seen by DSCOVR", url: "https://images-api.nasa.gov/search?q=DSCOVR%20EPIC%20moon%20crossing%20earth%20far%20side&media_type=image" }
+  - { label: "NASA, Apollo 16", url: "https://www.nasa.gov/mission/apollo-16/" }
 questions:
   - kind: recall
     q: "How far is the Moon from the Earth on average?"
@@ -62,7 +64,7 @@ The width is twice the mean radius in NASA’s fact sheet, and the fraction for 
   <figcaption><b data-k="photograph">A photograph.</b> Mostly the far side of the Moon, by the mapping camera of Apollo 16 in April 1972. The ground towards the left can be seen from the Earth; the crowded craters to the right never can. Credit: NASA.</figcaption>
 </figure>
 
-**Two different faces.** The crust on the side facing the Earth is only about two thirds as thick as the crust on the far side&#8288;<a class="src" href="https://science.nasa.gov/moon/composition/" aria-label="Source: NASA, Moon composition (near-side crust about two thirds as thick as the far side)"></a>, and lava has flooded far more of the near side. That is why the seas are mostly on the side that faces us. Why the two halves came to differ is still being worked out.
+**Two different faces.** The crust on the side facing the Earth is thinner than the crust on the far side&#8288;<a class="src" href="https://science.nasa.gov/moon/composition/" aria-label="Source: NASA, Moon composition"></a>, and lava has flooded far more of the near side. That is why the seas are mostly on the side that faces us. Why the two halves came to differ is still being worked out.
 
 **Slowly leaving.** The Moon raises the tides in our seas, and the tides push back. The effect is to move the Moon away from us by 3.8 centimetres a year.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" aria-label="Source: NASA, Moon fact sheet"></a>
 

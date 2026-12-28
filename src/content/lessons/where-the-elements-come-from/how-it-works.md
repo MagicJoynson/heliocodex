@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA's Goddard Space Flight Center, Origins of the elements (chart, with data from Jennifer Johnson, Ohio State University)", url: "https://svs.gsfc.nasa.gov/13873" }
   - { label: "NASA Imagine the Universe, The life cycles of large stars", url: "https://imagine.gsfc.nasa.gov/educators/elements/imagine/05.html" }
@@ -9,6 +9,7 @@ sources:
   - { label: "LIGO, Virgo and partners, Multi-messenger observations of a binary neutron star merger (2017)", url: "https://arxiv.org/abs/1710.05833" }
   - { label: "Steigman, Big Bang nucleosynthesis: probing the first 20 minutes", url: "https://arxiv.org/abs/astro-ph/0307244" }
   - { label: "Käppeler and others, The s process (2010)", url: "https://arxiv.org/abs/1012.5218" }
+  - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
 questions:
   - kind: recall
     q: "What single number fixes an element?"

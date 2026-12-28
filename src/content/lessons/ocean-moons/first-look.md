@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Europa Clipper: why Europa, evidence for an ocean", url: "https://science.nasa.gov/mission/europa-clipper/why-europa-evidence-for-an-ocean/" }
   - { label: "NASA NSSDC Jovian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }

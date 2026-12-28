@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Butler and others, Catalog of Nearby Exoplanets (2006), arXiv", url: "https://arxiv.org/abs/astro-ph/0607493" }
   - { label: "ESO, is this speck of light an exoplanet? (eso0428)", url: "https://www.eso.org/public/news/eso0428/" }

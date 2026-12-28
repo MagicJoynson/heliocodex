@@ -107,7 +107,7 @@ For the Earth seen from far away it is 0.47 per cent, about 1 in 215. For 51 Peg
 | Radius of the planet | 1.39 Jupiters |
 | Depth of the dip | 1.50 per cent |
 
-Because it crosses its star, its orbit must be nearly edge on, so $\sin i$ is close to 1 and $m \sin i$ is very nearly the true mass. The formula gives 0.73 Jupiters. The two radii predict a dip of 1.38 per cent, close to the 1.50 measured. The difference comes partly from the star's disc being darker at the edges than in the middle, which this simple formula leaves out.
+Because it crosses its star, its orbit must be nearly edge on, so $\sin i$ is close to 1 and $m \sin i$ is very nearly the true mass. The formula gives 0.73 Jupiters. The two radii predict a dip of 1.44 per cent, close to the 1.50 measured. The difference comes partly from the star's disc being darker at the edges than in the middle, which this simple formula leaves out.
 
 **Weighing and measuring together.** With a mass and a radius, the density follows:
 
@@ -115,7 +115,7 @@ $$
 \rho = \frac{m}{\tfrac{4}{3}\pi R_p^3}
 $$
 
-For HD 209458 b it is about 360 kg/m³, about a third of the density of water and about a quarter of Jupiter's. It is a gas giant swollen by its star's heat, and nothing rocky. This sum, mass from the wobble and size from the dip, is how most planets beyond the Solar System with a known density have been sorted into rocky, watery and gassy.
+For HD 209458 b it is about 340 kg/m³, about a third of the density of water and about a quarter of Jupiter's. It is a gas giant swollen by its star's heat, and nothing rocky. This sum, mass from the wobble and size from the dip, is how most planets beyond the Solar System with a known density have been sorted into rocky, watery and gassy.
 
 **Try it yourself.** The archive gives Proxima Centauri b, round the nearest star to the Sun, a period of 11.185 days and ${K = 1.226}$ m/s, and the star a mass of 0.122 Suns. What is the least its mass can be, in Earth masses? (The Earth is 0.00315 Jupiters.)
 

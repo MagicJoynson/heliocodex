@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "RocketSTEM, 100 years ago Edwin Hubble settled astronomy's Great Debate", url: "https://www.rocketstem.org/2025/01/25/100-years-ago-edwin-hubble-settled-astronomys-great-debate/" }
   - { label: "ESA Science, Stellar distances", url: "https://sci.esa.int/web/education/-/35616-stellar-distances" }
@@ -19,17 +19,17 @@ sources:
   - { label: "IMCCE (Paris Observatory), Venus transit of 1761, commented texts", url: "https://vt2004.imcce.fr/CDs/CD-VT-histoire/html_english/textescommentes1761.html" }
   - { label: "Smithsonian Libraries, Chasing Venus: Observing the Transits of Venus 1631-2004", url: "https://www.sil.si.edu/exhibitions/chasing-venus/measuring.htm" }
   - { label: "NASA image library, SDO view of the 2012 transit of Venus", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001729" }
-  - { label: "Bessel, On the parallax of 61 Cygni, Monthly Notices of the Royal Astronomical Society 4 (1838)", url: "https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B" }
   - { label: "ESA Gaia, Image of the Week: 61 Cygni and the first stellar parallaxes", url: "https://www.cosmos.esa.int/web/gaia/iow_20250115" }
-  - { label: "Leavitt, 1777 Variables in the Magellanic Clouds, Annals of Harvard College Observatory 60 (1908)", url: "https://articles.adsabs.harvard.edu/pdf/1908AnHar..60...87L" }
-  - { label: "Leavitt and Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
-  - { label: "MacTutor (University of St Andrews), Henrietta Swan Leavitt", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Leavitt/" }
   - { label: "Harvard CfA, Following Her Stars: Henrietta S. Leavitt", url: "https://following-her-stars.sites.cfa.harvard.edu/the-computers/henrietta-s-leavitt" }
   - { label: "Shapley and Curtis, The Scale of the Universe, Bulletin of the National Research Council (1921)", url: "https://archive.org/details/scaleofuniverse00shap" }
-  - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "Elizalde, on how Hubble’s result was announced, arXiv", url: "https://arxiv.org/abs/1801.09550" }
+  - { label: "ESA Science, A history of astrometry, part II: the race to measure the distances of stars", url: "https://sci.esa.int/web/gaia/-/53197-seeing-and-measuring-farther" }
+  - { label: "Harvard and Smithsonian Center for Astrophysics, Remembering astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }
+  - { label: "Harvard Gazette, Henrietta Swan Leavitt’s research transformed astronomy (2018)", url: "https://news.harvard.edu/gazette/story/2018/07/henrietta-swan-leavitts-research-transformed-astronomy/" }
+  - { label: "A discussion on two celebrated examples of application of linear regression (arXiv 2310.00915): the 1912 circular", url: "https://arxiv.org/abs/2310.00915" }
+  - { label: "Smithsonian Libraries, Chasing Venus: the expeditions of 1761 to 1769", url: "https://www.sil.si.edu/exhibitions/chasing-venus/cf/venus_by_section.cfm?voyage_area=1761-1769" }
 questions:
   - kind: recall
     q: "What did Bessel measure for 61 Cygni?"
@@ -44,7 +44,7 @@ questions:
     a: "No. It is the width of a penny seen from 13 km away."
     why: "Even the nearest stars are so far away that their shift is a sliver of an angle, and only a very precise instrument can measure it."
 ---
-**The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to within a few tenths of a metre, and the Moon is found to be moving away by 3.8 cm a year.
+**The Moon.** The average distance of the Moon is 384,400 km, which is 60.3 times the radius of the Earth. Hipparchus's range of 62 to 73 was a remarkable result for a man with no telescope and no clock. Today the distance is measured by timing flashes of laser light bounced off mirrors that the Apollo crews and Soviet rovers left on the surface. It is known to better than a metre, and the Moon is found to be moving away by 3.8 cm a year.
 
 **Why Venus?** Edmond Halley proposed the method in 1691 and worked it out fully in 1716. Seen from two places far apart on the Earth, Venus crosses the Sun along slightly different lines and takes a slightly different time over it. From that difference and the distance between the two places, the distance of the Sun follows. Halley knew he would not live to see it tried. Venus crosses the Sun twice, eight years apart, and then not again for more than a century.
 
@@ -52,7 +52,7 @@ questions:
 
 **The shift of a star.** Bessel chose a star called 61 Cygni. It was known to drift across the sky faster than almost any other, which suggested it was close. The shift he measured was 0.31 of a second of arc. That is the width of a penny seen from 13 km away. Worked out here. Modern measurements from space put the star 11.4 light years away, so Bessel was within a tenth. Two other astronomers measured the shifts of the stars Vega and Alpha Centauri in the same year.
 
-**Leavitt's law.** Henrietta Leavitt was born in 1868 and joined the Harvard College Observatory as a volunteer. From 1902 she was paid to measure the brightness of stars on glass photographs. She was not allowed to use the telescopes, and she was losing her hearing. In 1908 she listed 1,777 stars that vary in the two Magellanic Clouds, and noted that the brighter ones took longer over each beat. In 1912 she proved it with 25 of them in the Small Cloud. Because all the stars in the Cloud are at nearly the same distance from the Earth, the ones that looked brighter really were brighter. The paper was signed by the director of the observatory, with a line saying that Miss Leavitt had prepared it. She died in 1921. Three years later a Swedish mathematician tried to put her name forward for a Nobel Prize, not knowing she was dead.
+**Leavitt's law.** Henrietta Leavitt was born in 1868 and joined the Harvard College Observatory as a volunteer. From 1902 she was paid to measure the brightness of stars on glass photographs. She worked from the photographs and not at a telescope, and she was losing her hearing. In 1908 she listed 1,777 stars that vary in the two Magellanic Clouds, and noted that the brighter ones took longer over each beat. In 1912 she proved it with 25 of them in the Small Cloud. Because all the stars in the Cloud are at nearly the same distance from the Earth, the ones that looked brighter really were brighter. The paper was signed by the director of the observatory, with a line saying that Miss Leavitt had prepared it. She died in 1921. Some years later a Swedish mathematician tried to put her name forward for a Nobel Prize, not knowing she was dead.
 
 **The argument of 1920.** On 26 April 1920 two astronomers put the two sides in Washington. Harlow Shapley held that the Milky Way was vast, about 300,000 light years across, and was everything there is. Heber Curtis held that it was ten times smaller and that the spirals were other "island universes". Each was partly right. Curtis was right about the spirals. Shapley was right that the Sun is far from the middle of the Milky Way, whose true size lies between their two figures.
 

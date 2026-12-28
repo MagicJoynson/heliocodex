@@ -1,10 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
   - { label: "NASA, Types of black holes", url: "https://science.nasa.gov/universe/black-holes/types/" }
   - { label: "Mehrgan and others, A 40-billion solar mass black hole in the extreme core of Holm 15A (ApJ 887, 195, 2019)", url: "https://arxiv.org/abs/1907.10608" }
   - { label: "ESO, First image of a black hole (2019). Photograph: EHT Collaboration, CC BY 4.0", url: "https://www.eso.org/public/news/eso1907/" }
+  - { label: "NASA, Planetary fact sheet: escape velocity", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
 questions:
   - kind: recall
     q: "About how many times the Sun’s mass is the black hole at the centre of our galaxy?"

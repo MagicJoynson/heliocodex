@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESO, First image of the black hole at the heart of our galaxy (eso2208)", url: "https://www.eso.org/public/news/eso2208-eht-mw/" }
   - { label: "NASA, Webb digs into the structural origins of disk galaxies (thickness of the Milky Way)", url: "https://science.nasa.gov/missions/webb/nasas-webb-digs-into-structural-origins-of-disk-galaxies/" }
@@ -8,12 +8,13 @@ sources:
   - { label: "ESA, Gaia factsheet", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Gaia_factsheet" }
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda/" }
-  - { label: "Event Horizon Telescope, Sagittarius A*", url: "https://eventhorizontelescope.org/" }
   - { label: "Reid and others 2019, Astrophysical Journal 885, 131", url: "https://arxiv.org/abs/1910.03357" }
   - { label: "GRAVITY Collaboration, a geometric distance measurement to the Galactic Centre black hole (Astronomy and Astrophysics, 2019)", url: "https://arxiv.org/abs/1904.05721" }
   - { label: "ESA, Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
+  - { label: "NASA, the Small Magellanic Cloud from the south", url: "https://science.nasa.gov/asset/hubble/taken-under-the-wing-of-the-small-magellanic-cloud/" }
+  - { label: "NOIRLab, the Large Magellanic Cloud", url: "https://noirlab.edu/public/images/noao0140a/" }
 questions:
   - kind: recall
     q: "Why do we see the Milky Way as a band across the sky?"

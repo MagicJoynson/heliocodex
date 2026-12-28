@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Habitable Worlds Observatory", url: "https://science.nasa.gov/astrophysics/programs/habitable-worlds-observatory/" }
   - { label: "NASA photojournal PIA11688, the geyser basin of Enceladus", url: "https://photojournal.jpl.nasa.gov/catalog/PIA11688" }
@@ -9,6 +9,7 @@ sources:
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
+  - { label: "Wright, Kanodia and Lubar 2018, How much SETI has been done? (arXiv:1809.07252)", url: "https://arxiv.org/abs/1809.07252" }
 questions:
   - kind: recall
     q: "What are the white bands on the Mars rock Cheyava Falls?"
@@ -20,7 +21,7 @@ questions:
     why: "Gas and grains thrown out by the ocean can be gathered and tested in flight, with no need to land or drill through ice."
   - kind: mistake
     q: "Has the search shown that we are alone?"
-    a: "No. We have barely started: what we have searched is like a bathtub of water against all the Earth’s oceans."
+    a: "No. We have barely started: what we have searched is like a large hot tub of water against all the Earth’s oceans."
     why: "Finding nothing yet is not the same as showing that nothing is there."
 ---
 Is there life anywhere else? It is one of the oldest questions people have asked, and the honest answer today is that nobody knows.
@@ -32,7 +33,7 @@ So far, life is known on exactly one world: this one. No sign of living things h
   <figcaption><b data-k="photograph">A photograph, made from three taken through colour filters.</b> The one world known to have life, from 6 billion km away. Voyager 1 took this on 14 February 1990. The Earth is the pale speck in the right-hand band of light, which is sunlight scattered inside the camera. Credit: NASA/JPL-Caltech.</figcaption>
 </figure>
 
-That is not because we have looked everywhere. We have barely started. The space we could search has been compared to all the Earth's oceans, and what we have searched so far to a bathtub of water.
+That is not because we have looked everywhere. We have barely started. The space we could search has been compared to all the Earth's oceans, and what we have searched so far to a large hot tub of water.
 
 All life on Earth needs liquid water, so that is the first thing to look for. Mars had rivers and lakes long ago. Several moons of Jupiter and Saturn have whole oceans hidden under their ice. And among the thousands of planets found round other stars, some are at the right distance from their star for water to stay liquid.
 

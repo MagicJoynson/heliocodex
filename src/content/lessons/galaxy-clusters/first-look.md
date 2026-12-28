@@ -1,12 +1,12 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
-  - { label: "ESA/Hubble, The Coma Galaxy Cluster as seen by Hubble (2008)", url: "https://esahubble.org/images/heic0813a/" }
   - { label: "Chandra X-ray Observatory, Groups and clusters of galaxies", url: "https://chandra.harvard.edu/xray_sources/galaxy_clusters.html" }
   - { label: "Chandra X-ray Observatory, 1E 0657-56: the Bullet Cluster (2006)", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
-  - { label: "ESA/Hubble, The last of the Frontier Fields: Abell 370 (2017)", url: "https://esahubble.org/images/heic1711a/" }
   - { label: "NASA, Large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "Allen and others 2008, the gas share of cluster mass", url: "https://arxiv.org/abs/0706.0033" }
+  - { label: "NASA Science, Hubble’s sweeping view of the Coma Cluster", url: "https://science.nasa.gov/asset/hubble/hubbles-sweeping-view-of-the-coma-cluster-of-galaxies/" }
+  - { label: "NASA Science, Hubble image of Abell 370", url: "https://science.nasa.gov/image-detail/amf-03d2e531-999d-47bc-bd28-7e1682c6e690/" }
 questions:
   - kind: recall
     q: "Why is the gas between a cluster’s galaxies seen in X-rays and not in ordinary light?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST (Nature, 2023)", url: "https://arxiv.org/abs/2303.14849" }
   - { label: "TRAPPIST-1 e, first JWST observations (arXiv 2509.05414)", url: "https://arxiv.org/abs/2509.05414" }
@@ -9,6 +9,7 @@ sources:
   - { label: "NASA, the James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "Gillon, TRAPPIST-1 and its compact system (2024); temperatures turned into Celsius by us", url: "https://arxiv.org/abs/2401.11815" }
   - { label: "Zieba and others, No thick atmosphere on TRAPPIST-1 c (2023)", url: "https://arxiv.org/abs/2306.10150" }
+  - { label: "Burgasser and Mamajek 2017, on the age of the TRAPPIST-1 system (arXiv:1706.02018)", url: "https://arxiv.org/abs/1706.02018" }
 questions:
   - kind: recall
     q: "What do the in-step years of the planets show?"
@@ -51,7 +52,7 @@ The masses run from about a third of the Earth's to nearly one and a half times.
 
 - They are so close to the star that tides have very probably locked them, with one face always in daylight and the other always dark, as the Moon keeps one face to the Earth.
 - Red dwarfs throw out strong flares and far more ultraviolet and X-rays, for their size, than the Sun. Over billions of years that could strip a planet's air away.
-- The star is old, about 7.6 billion years, give or take 2 billion.&#8288;<a class="src" href="https://arxiv.org/abs/2010.01074" aria-label="Source: Agol and others, the seven TRAPPIST-1 planets"></a> There has been plenty of time for air to be lost, or for life to begin.
+- The star is old, about 7.6 billion years, give or take 2 billion.&#8288;<a class="src" href="https://arxiv.org/abs/1706.02018" aria-label="Source: Burgasser and Mamajek, on the age of TRAPPIST-1"></a> There has been plenty of time for air to be lost, or for life to begin.
 
 **What has been measured so far.** The Webb telescope has taken the temperature of the day sides of the two inner planets. Planet b is at about 230 °C&#8288;<a class="src" href="https://arxiv.org/abs/2303.14849" aria-label="Source: Greene and others, heat from TRAPPIST-1 b"></a> and planet c at about 110 °C.&#8288;<a class="src" href="https://arxiv.org/abs/2306.10150" aria-label="Source: Zieba and others, No thick atmosphere on TRAPPIST-1 c (2023)"></a> Those are the temperatures expected of bare rock with little or no air to carry heat round to the night side. For planet e, in the habitable zone, the first observations, published in 2025, could not tell a planet with air from one without.&#8288;<a class="src" href="https://arxiv.org/abs/2509.05414" aria-label="Source: TRAPPIST-1 e, first Webb spectra"></a> More are being made.
 

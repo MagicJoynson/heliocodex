@@ -1,9 +1,9 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, From Stargazers to Starships: the celestial sphere", url: "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" }
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }
-  - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }
+  - { label: "NASA, Milankovitch cycles and their role in Earth’s climate", url: "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/" }
   - { label: "Polaris: the mathematics of navigation and the shape of the Earth (arXiv 2206.07491)", url: "https://arxiv.org/abs/2206.07491" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
 questions:
@@ -37,7 +37,7 @@ Astronomers still talk about the sky as the ancients saw it: a great hollow ball
 
 **How fast you are going.** The Earth is 40,075 kilometres round at the equator, and it turns once in just under 24 hours. Someone standing on the equator is carried east at about 1,670 kilometres an hour. Further from the equator the circle you travel is smaller. At the latitude of Edinburgh, 56 degrees north, it comes to about 940 kilometres an hour. Both figures were worked out here. You feel nothing because the speed is steady and everything round you shares it.
 
-**The pole star.** Polaris is not exactly at the pole. It is about two thirds of a degree away, a little more than the width of the full Moon, so it does go round in a very small circle of its own. That it is there at all is luck. The Earth's axis slowly wobbles like a spinning top, taking about 26,000 years to go round once, and as it does the pole of the sky drifts among the stars. A few thousand years ago there was no bright star near it, and a few thousand years from now there will not be one again.
+**The pole star.** Polaris is not exactly at the pole. It is about two thirds of a degree away (worked out from its catalogue position), a little more than the width of the full Moon, so it does go round in a very small circle of its own. That it is there at all is luck. The Earth's axis slowly wobbles like a spinning top, taking about 26,000 years to go round once, and as it does the pole of the sky drifts among the stars. A few thousand years ago there was no bright star near it, and a few thousand years from now there will not be one again.
 
 The southern pole has no bright star near it now, as the photograph shows.
 

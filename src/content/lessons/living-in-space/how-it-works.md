@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Portree, Mir Hardware Heritage (NASA RP 1357)", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mhh/mirheritage.pdf" }
   - { label: "NASA History, Space Station 20th: Spacewalking History", url: "https://www.nasa.gov/history/space-station-20th-spacewalking-history/" }
@@ -11,6 +11,8 @@ sources:
   - { label: "NASA History, Mir Space Station (SP-4225)", url: "https://www.nasa.gov/history/SP-4225/mir/mir.htm" }
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
+  - { label: "NASA, Counteracting bone and muscle loss in microgravity", url: "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/" }
+  - { label: "Axiom Space, Peggy Whitson", url: "https://www.axiomspace.com/team/peggy-whitson" }
 questions:
   - kind: recall
     q: "How much water per person does the station’s recovery system save?"
@@ -51,7 +53,7 @@ Five space agencies from 15 countries built it and run it together.
 
 **Sixteen sunrises.** One trip round the Earth takes about 90 minutes, and there are 1,440 minutes in a day, so the station goes round 16 times. Worked out here, and it matches NASA's count.
 
-**Going outside.** The first person to leave a spacecraft and float in space was the Soviet cosmonaut Alexei Leonov, in March 1965. For nearly twenty years after that everyone who went outside was tied on. Bruce McCandless flew free of the Space Shuttle Challenger using a backpack with small gas jets, and a crewmate photographed him through the window when he was at his furthest from the ship.
+**Going outside.** The first person to leave a spacecraft and float in space was the Soviet cosmonaut Alexei Leonov, in March 1965. For nearly twenty years after that everyone who floated outside a spacecraft was tied to it. Bruce McCandless flew free of the Space Shuttle Challenger using a backpack with small gas jets, and a crewmate photographed him through the window when he was at his furthest from the ship.
 
 **The longest stays.** Valeri Polyakov, a Russian doctor, lived on the space station Mir from 8 January 1994 to 22 March 1995: 437 days in one stretch, which is still the record.
 

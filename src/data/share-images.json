@@ -244,7 +244,7 @@
  },
  "/learn/magnetars-and-gamma-ray-bursts": {
   "src": "/img/share/learn-magnetars-and-gamma-ray-bursts.jpg",
-  "alt": "A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away",
+  "alt": "A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, something like 20,000 to 40,000 light years away",
   "kind": "A ring of dust round a magnetar, in infrared. The bright spot is a cluster of young stars.",
   "credit": "NASA/JPL-Caltech",
   "from": "/img/learn/magnetar-sgr-1900-ring-spitzer.jpg"
@@ -617,7 +617,7 @@
   "src": "/img/share/learn-white-dwarfs.jpg",
   "alt": "A huge ring of glowing gas, blue-green inside and orange-red at the rim, like an eye, with a tiny white dot at its centre.",
   "kind": "The Helix Nebula. A photograph, joined from two telescopes, with chosen colours.",
-  "credit": "NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI)",
+  "credit": "NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI). Used under the STScI content use policy",
   "from": "/img/learn/helix-nebula-hubble.jpg"
  },
  "/learn/why-the-sky-turns": {

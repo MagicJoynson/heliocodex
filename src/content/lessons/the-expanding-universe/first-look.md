@@ -1,18 +1,20 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Kragh, the history and meanings of the term Big Bang (arXiv 1301.0219)", url: "https://arxiv.org/abs/1301.0219" }
   - { label: "Leavitt law re-analysis (arXiv 2502.17438)", url: "https://arxiv.org/abs/2502.17438" }
   - { label: "NASA, JADES-GS-z14-0", url: "https://science.nasa.gov/asset/webb/jades-gs-z14-0-pullout-nircam/" }
   - { label: "NASA, The Big Bang", url: "https://science.nasa.gov/universe/the-big-bang/" }
   - { label: "NASA, Overview of the universe", url: "https://science.nasa.gov/universe/overview/" }
-  - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS, 1929)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC522427/" }
-  - { label: "Lemaître, A homogeneous universe of constant mass and increasing radius (1927; English republication, General Relativity and Gravitation, 2013)", url: "https://doi.org/10.1007/s10714-013-1548-3" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Nobel Prize in Physics 1978: Penzias and Wilson", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (67.4 km a second per megaparsec)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Riess and others, the local value of the Hubble constant (73.04 km a second per megaparsec)", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Nobel Prize in Physics 1978, press release: Penzias and Wilson of Bell Telephone Laboratories, Holmdel, New Jersey", url: "https://www.nobelprize.org/prizes/physics/1978/press-release/" }
+  - { label: "Luminet, Editorial note to Lemaître’s 1927 paper (arXiv:1305.6470)", url: "https://arxiv.org/abs/1305.6470" }
+  - { label: "NASA, Webb telescope and the Big Bang", url: "https://science.nasa.gov/mission/webb/big-bang-q-and-a/" }
+  - { label: "NASA Imagine the Universe, what Hubble’s law means", url: "https://imagine.gsfc.nasa.gov/features/yba/M31_velocity/hubble_law/hubble_meaning.html" }
+  - { label: "Wilson, Nobel lecture 1978 (the horn antenna)", url: "https://www.nobelprize.org/uploads/2018/06/wilson-lecture-1.pdf" }
 questions:
   - kind: recall
     q: "What do astronomers find about the speed of distant galaxies?"

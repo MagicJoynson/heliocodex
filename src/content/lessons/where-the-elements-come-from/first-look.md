@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA's Goddard Space Flight Center, Origins of the elements (chart, with data from Jennifer Johnson, Ohio State University)", url: "https://svs.gsfc.nasa.gov/13873" }
   - { label: "Käppeler, Gallino, Bisterzo and Aoki 2011, The s process: nuclear physics, stellar models, observations (Reviews of Modern Physics 83, 157)", url: "https://doi.org/10.1103/RevModPhys.83.157" }

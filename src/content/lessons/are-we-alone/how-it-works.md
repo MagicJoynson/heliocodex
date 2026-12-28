@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA, Unidentified Anomalous Phenomena Independent Study Team report (2023)", url: "https://science.nasa.gov/wp-content/uploads/2023/09/uap-independent-study-team-final-report.pdf" }
@@ -8,15 +8,19 @@ sources:
   - { label: "NASA, Juice", url: "https://science.nasa.gov/mission/juice/" }
   - { label: "NASA news release, potential biosignature found by Perseverance", url: "https://www.nasa.gov/news-release/nasa-says-mars-rover-discovered-potential-biosignature-last-year/" }
   - { label: "NASA, Mars facts", url: "https://science.nasa.gov/mars/facts/" }
-  - { label: "Early animal evolution (PMC4650120)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650120/" }
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
-  - { label: "Schopf and others 2007, evidence of Archean life (PMC)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC1578735" }
   - { label: "NASA, Astrobiology", url: "https://science.nasa.gov/astrobiology/" }
   - { label: "NASA, Mars 2020: Perseverance rover", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Europa Clipper", url: "https://science.nasa.gov/mission/europa-clipper/" }
   - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "NASA, Dragonfly", url: "https://science.nasa.gov/mission/dragonfly/" }
   - { label: "SETI Institute, SETI 101", url: "https://www.seti.org/research/seti-101/" }
+  - { label: "University of California Museum of Paleontology, the fossil record of cyanobacteria", url: "https://ucmp.berkeley.edu/bacteria/cyanofr.html" }
+  - { label: "University of California Museum of Paleontology, the fossil record of animals", url: "https://ucmp.berkeley.edu/phyla/metazoafr.html" }
+  - { label: "Greaves and others 2020, phosphine gas in the clouds of Venus (arXiv:2009.06593)", url: "https://arxiv.org/abs/2009.06593" }
+  - { label: "Villanueva and others 2020, no evidence of phosphine on Venus (arXiv:2010.14305)", url: "https://arxiv.org/abs/2010.14305" }
+  - { label: "Madhusudhan and others 2025, DMS and DMDS at K2-18 b (arXiv:2504.12267)", url: "https://arxiv.org/abs/2504.12267" }
+  - { label: "Taylor 2025, a second look at the K2-18 b spectrum (arXiv:2504.15916)", url: "https://arxiv.org/abs/2504.15916" }
 questions:
   - kind: recall
     q: "What three things guide the search for life?"
@@ -33,7 +37,7 @@ questions:
 ---
 This lesson has more open questions than any other on the site. It sets out what is known, what is being done, and how to judge the claims that appear in the news.
 
-**One example.** Everything we know about life comes from a single case. All living things on Earth are related, built from the same few chemical elements, and dependent on liquid water. The oldest widely accepted fossils, layered mats made by microbes, are about 3.5 billion years old, and there are chemical hints older still. So life appeared within the first billion years of a 4.5 billion year old planet. For most of the time since, it has been microbes only. Animals are a late arrival, in the last 600 million years or so.
+**One example.** Everything we know about life comes from a single case. All living things on Earth are related, built from the same few chemical elements, and dependent on liquid water. The oldest widely accepted fossils, layered mats made by microbes, are about 3.5 billion years old, and there are chemical hints older still. So life appeared within the first billion years of a 4.5 billion year old planet. For most of the time since, it has been microbes only. Animals are a late arrival: most of their main groups first show up in fossils a little over 500 million years ago.
 
 <figure class="photo">
   <img src="/img/learn/charts/life-on-earth.svg" alt="A bar for the age of the Earth. Fossils of microbes appear about 3.5 billion years ago, and animals only in the last small piece at the end." width="800" height="420" loading="lazy" />

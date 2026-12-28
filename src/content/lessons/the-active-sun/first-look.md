@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "National Solar Observatory, Sunspots", url: "https://www.nso.edu/solar-physics/sunspots/" }
   - { label: "NASA, Sunspots", url: "https://science.nasa.gov/sun/sunspots/" }
@@ -12,6 +12,7 @@ sources:
   - { label: "NOAA Climate.gov, Climate change: incoming sunlight (0.1 percent over a strong cycle)", url: "https://www.climate.gov/news-features/understanding-climate/climate-change-incoming-sunlight" }
   - { label: "Hong Kong Observatory, The Stunning Auroras in May 2024", url: "https://www.hko.gov.hk/en/education/space-weather/space-weather-events/00739-The-G5-scale-Severe-Geomagnetic-Storm-in-May-2024.html" }
   - { label: "Hydro-Québec, The March 1989 geomagnetic storm (blackout for more than nine hours)", url: "https://www.hydroquebec.com/learning/notions-de-base/tempete-mars-1989.html" }
+  - { label: "NASA, Largest sunspot of the solar cycle (2014)", url: "https://www.nasa.gov/image-article/largest-sunspot-of-solar-cycle/" }
 questions:
   - kind: recall
     q: "About how long is the sunspot cycle?"

@@ -1,9 +1,10 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Meteors and meteorites", url: "https://science.nasa.gov/solar-system/meteors-meteorites/" }
   - { label: "NASA, Perseids", url: "https://science.nasa.gov/solar-system/meteors-meteorites/perseids/" }
   - { label: "NASA, Meteors and meteorites: facts", url: "https://science.nasa.gov/solar-system/meteors-meteorites/facts/" }
+  - { label: "NASA/JPL, carbon compounds from Mars found inside meteorite ALH84001", url: "https://science.nasa.gov/photojournal/carbon-compounds-from-mars-found-inside-meteorite-alh84001/" }
 questions:
   - kind: recall
     q: "What is the difference between a meteoroid, a meteor and a meteorite?"

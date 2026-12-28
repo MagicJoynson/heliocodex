@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESO, is this speck of light an exoplanet? (eso0428)", url: "https://www.eso.org/public/news/eso0428/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
@@ -11,8 +11,10 @@ sources:
   - { label: "Wright, Radial Velocities as an Exoplanet Discovery Method (Handbook of Exoplanets, 2017)", url: "https://arxiv.org/abs/1707.07983" }
   - { label: "Winn, Transits and Occultations (in Exoplanets, ed. Seager, 2010)", url: "https://arxiv.org/abs/1001.2010" }
   - { label: "ESO, 2019 Nobel Prize in Physics awarded for discovery of exoplanet orbiting a solar-type star", url: "https://www.eso.org/public/announcements/ann19049/" }
-  - { label: "Wolszczan and Frail, A planetary system around the millisecond pulsar PSR1257 + 12 (Nature, 1992)", url: "https://www.nature.com/articles/355145a0" }
+  - { label: "Konacki and Wolszczan, Masses and orbital inclinations of planets in the PSR B1257+12 system (2003)", url: "https://arxiv.org/abs/astro-ph/0305536" }
   - { label: "NASA, Deformable mirrors in space, on imaging Earth twins", url: "https://science.nasa.gov/science-research/science-enabling-technology/deformable-mirrors-in-space-key-technology-todirectly-image-earth-twins/" }
+  - { label: "NASA Exoplanet Archive, planet counts by discovery method", url: "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html" }
+  - { label: "HYG star catalogue, as used on this site: brightnesses and distances", url: "https://heliocodex.com/licences" }
 questions:
   - kind: recall
     q: "Which method has found the most planets round other stars?"

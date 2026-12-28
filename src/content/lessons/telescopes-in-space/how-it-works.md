@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Ultraviolet waves", url: "https://science.nasa.gov/ems/10_ultravioletwaves" }
   - { label: "NASA Imagine the Universe, Observatories across the spectrum", url: "https://imagine.gsfc.nasa.gov/science/toolbox/emspectrum_observatories1.html" }

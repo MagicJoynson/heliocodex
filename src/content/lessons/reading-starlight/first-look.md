@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Bertaux and others, TAPAS: the air’s own absorption lines, for astronomers (arXiv 1311.4169)", url: "https://arxiv.org/abs/1311.4169" }
   - { label: "NOIRLab, High resolution solar spectrum (N. A. Sharp)", url: "https://noirlab.edu/public/images/noao-sun/" }
@@ -10,6 +10,7 @@ sources:
   - { label: "Royal Society, Lockyer, Notice of an Observation of the Spectrum of a Solar Prominence (1868)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1868_0011" }
   - { label: "Royal Society, Ramsay, On a Gas showing the Spectrum of Helium (1895)", url: "https://archive.org/details/paper-doi-10_1098_rspl_1895_0006" }
   - { label: "Science History Institute, The High-Flying, Death-Defying Discovery of Helium", url: "https://sciencehistory.org/stories/magazine/the-high-flying-death-defying-discovery-of-helium/" }
+  - { label: "Solar physics at the Kodaikanal Observatory, a historical view (arXiv, 2009): the eclipse of 1868", url: "https://arxiv.org/abs/0906.0144" }
 questions:
   - kind: recall
     q: "What did people find in sunlight in 1868 that was not yet known on the Earth?"

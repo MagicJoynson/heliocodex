@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NOAA Tides and Currents, station 8410140, Eastport, Maine: water levels and datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140" }
   - { label: "NOAA Tides and Currents, station 8518750, The Battery, New York: datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8518750" }
@@ -11,6 +11,7 @@ sources:
   - { label: "NASA, Moon: tidal locking (the Moon’s spin slowed until it keeps one side to us)", url: "https://science.nasa.gov/moon/tidal-locking/" }
   - { label: "NOAA National Ocean Service, the lunar day (24 hours 50 minutes)", url: "https://oceanservice.noaa.gov/education/tutorial_tides/tides05_lunarday.html" }
   - { label: "Haritonova, Solid Earth Tides in the Territory of Latvia (Geomatics, 2012): up to 30 cm", url: "https://ortus.rtu.lv/science/lv/publications/13674/fulltext" }
+  - { label: "Lion and others 2015, on the height of the tide in the solid Earth", url: "https://arxiv.org/abs/1506.02457" }
 questions:
   - kind: recall
     q: "Why are there two high tides a day and not one?"
@@ -31,7 +32,7 @@ That uneven pull stretches the Earth slightly along the line towards the Moon. T
 
 <figure class="photo">
   <img src="/img/learn/charts/the-two-tidal-bulges.svg" alt="A drawing of the Earth with a layer of sea stretched into an oval, longest along the line towards the Moon on the right. Arrows show the Moon's pull: longest on the near side, shorter at the centre, shortest on the far side." width="1100" height="560" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram.</b> Why there are two high tides and not one. The Moon pulls the near side of the Earth hardest, the centre less and the far side least. So the near water is drawn ahead of the Earth, and the Earth is drawn ahead of the far water, which is left behind. Seen from the ground, being left behind looks just like bulging outwards. The bulges are drawn millions of times too tall: in open ocean they are well under a metre high. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> Why there are two high tides and not one. The Moon pulls the near side of the Earth hardest, the centre less and the far side least. So the near water is drawn ahead of the Earth, and the Earth is drawn ahead of the far water, which is left behind. Seen from the ground, being left behind looks just like bulging outwards. The bulges are drawn millions of times too tall: in open ocean the real ones are small. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 <figure class="photo">

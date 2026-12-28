@@ -1,11 +1,6 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
-  - { label: "ESA/Hubble, The last of the Frontier Fields: Abell 370 (2017)", url: "https://esahubble.org/images/heic1711a/" }
-  - { label: "ESA/Hubble, Hubble captures a “lucky” galaxy alignment (2011)", url: "https://esahubble.org/images/potw1151a/" }
-  - { label: "ESA/Hubble, Seeing quadruple (2012)", url: "https://esahubble.org/images/potw1204a/" }
-  - { label: "Huchra and others, 2237+0305: a new and unusual gravitational lens (1985). Redshifts 0.039 and 1.695", url: "https://ui.adsabs.harvard.edu/abs/1985AJ.....90..691H" }
-  - { label: "ESA/Hubble, Hubble finds the most distant star ever seen (2022)", url: "https://esahubble.org/news/heic2203/" }
   - { label: "NASA, Roman Space Telescope: microlensing", url: "https://science.nasa.gov/mission/roman-space-telescope/microlensing/" }
   - { label: "NASA Exoplanet Archive, planets by discovery method (counted 22 December 2026)", url: "https://exoplanetarchive.ipac.caltech.edu/" }
   - { label: "Valls-Gabaud, The conceptual origins of gravitational lensing (2012)", url: "https://arxiv.org/abs/1206.1165" }
@@ -14,6 +9,11 @@ sources:
   - { label: "Kundić and others 1997, A robust determination of the time delay in 0957+561A,B", url: "https://arxiv.org/abs/astro-ph/9610162" }
   - { label: "Kennefick, Not only because of theory: Dyson, Eddington and the competing myths of the 1919 eclipse expedition (2007)", url: "https://arxiv.org/abs/0709.0685" }
   - { label: "Pascale and others, Is Earendel a star cluster? (Astrophysical Journal, 2025)", url: "https://arxiv.org/abs/2507.05483" }
+  - { label: "NASA, Gravitational lensing in galaxy cluster Abell 370", url: "https://science.nasa.gov/asset/hubble/gravitational-lensing-in-galaxy-cluster-abell-370/" }
+  - { label: "Belokurov and others, The Cosmic Horseshoe: discovery of an Einstein ring (2007)", url: "https://arxiv.org/abs/0706.2326" }
+  - { label: "Wyithe and others, Constraints on the mass profile of the lens galaxy G2237+0305. Redshifts 0.039 and 1.695 (arXiv:astro-ph/0112282)", url: "https://arxiv.org/abs/astro-ph/0112282" }
+  - { label: "Welch and others 2022, A highly magnified star at redshift 6.2 (arXiv:2209.14866)", url: "https://arxiv.org/abs/2209.14866" }
+  - { label: "NASA Exoplanet Archive, counts by discovery method", url: "https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html" }
 questions:
   - kind: recall
     q: "What can the bending of light by a cluster of galaxies be used to measure?"
@@ -32,7 +32,7 @@ This is a real photograph of a crowd of galaxies called Abell 370, billions of l
 
 Here is how that happens. Mass bends the space round it, and light crossing that space follows the bend. Einstein worked out the effect of one star on the light of another in 1912, in notes he did not publish, and printed it in 1936. Light from a far galaxy that would have gone past us on either side is turned inwards and arrives after all. Newton's physics also predicts that gravity bends light, but only half as much as Einstein's does. In 1919, during an eclipse of the Sun, expeditions organised by Frank Dyson and Arthur Eddington measured stars close to its edge and found that their light had been bent by the amount Einstein gave. We look back along the way the light came in, so we see the galaxy in places where it is not, sometimes more than once.
 
-When the far galaxy, the near one and the Earth sit almost exactly in a line, the light comes round every side at once and the far galaxy is drawn out into a ring. This one is called the Cosmic Horseshoe. The orange galaxy in the middle has about ten times the mass of the Milky Way. The blue ring is a galaxy far behind it, seen as it was about 3 billion years after the Big Bang.
+When the far galaxy, the near one and the Earth sit almost exactly in a line, the light comes round every side at once and the far galaxy is drawn out into a ring. This one is called the Cosmic Horseshoe. The orange galaxy in the middle is one of the most massive ever caught bending light in this way. The blue ring is a galaxy far behind it, seen as it was about 3 billion years after the Big Bang.
 
 When the line-up is a little off, the ring breaks into separate copies. The four bright dots here, known as the Einstein Cross and found in 1985, are one single quasar, the blazing centre of a far galaxy, seen four times over. Its light set out about 10 billion years ago. The faint glow in the middle is the galaxy doing the bending, whose light has taken only about half a billion years to get here.
 

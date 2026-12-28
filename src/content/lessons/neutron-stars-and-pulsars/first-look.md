@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Imagine the Universe, Neutron stars", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars1.html" }
   - { label: "NASA Imagine the Universe, Pulsars and the first discovery", url: "https://imagine.gsfc.nasa.gov/science/objects/neutron_stars2.html" }

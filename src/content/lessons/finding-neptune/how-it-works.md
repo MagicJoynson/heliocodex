@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Krajnović, That Star Is Not on the Map: The German Side of the Discovery (in Neptune: From Grand Discovery to a World Revealed, arXiv)", url: "https://arxiv.org/abs/2108.06305" }
   - { label: "Smithsonian Institution, Gould, Report on the History of the Discovery of Neptune (1850)", url: "https://archive.org/details/reportonhistoryo00goul" }
@@ -14,6 +14,8 @@ sources:
   - { label: "IAU Commission 4, Historical Reflections on the Work of IAU Commission 4 (Ephemerides) (arXiv)", url: "https://arxiv.org/abs/1511.01546" }
   - { label: "Batygin and Brown, Evidence for a distant giant planet in the Solar System (Astronomical Journal, 2016)", url: "https://arxiv.org/abs/1601.05438" }
   - { label: "Live Science, Planet Nine: is the search for this elusive world nearly over?", url: "https://www.livescience.com/space/planets/planet-nine-is-the-search-for-this-elusive-world-nearly-over" }
+  - { label: "Krajnović, The contrivance of Neptune (arXiv:1610.06424)", url: "https://arxiv.org/abs/1610.06424" }
+  - { label: "NASA, Planet X", url: "https://science.nasa.gov/solar-system/planet-x/" }
 recheck: { what: "Whether Planet Nine, or any other large planet beyond Neptune, has been found", by: 2027-05-13 }
 questions:
   - kind: recall
@@ -64,6 +66,6 @@ Their orbits were wrong, but their positions for 1846 were close. That was partl
 
 **Planet X and Pluto.** In the early 1900s Percival Lowell thought the paths of Uranus and Neptune still did not quite fit, and searched for a "Planet X". In 1930 Clyde Tombaugh, at Lowell's observatory, found Pluto. But Pluto is far too small to pull on Uranus or Neptune noticeably. The leftover errors were later traced to a small mistake in the mass used for Neptune, put right after Voyager 2 flew past in 1989. Pluto was found in a good search for a wrong reason.
 
-**Planet Nine.** In 2016 Konstantin Batygin and Mike Brown pointed out that several small, distant bodies beyond Neptune have orbits that line up in an odd way. They suggested that a planet several times heavier than the Earth, far beyond Neptune, could be herding them. As of November 2026 no such planet had been found. The Vera C. Rubin Observatory, which will photograph the southern sky again and again for ten years, should either find it or make it much harder to believe in.
+**Planet Nine.** In 2016 Konstantin Batygin and Mike Brown pointed out that several small, distant bodies beyond Neptune have orbits that line up in an odd way. They suggested that a planet several times heavier than the Earth, far beyond Neptune, could be herding them. No such planet has been seen, and NASA still calls it hypothetical. The Vera C. Rubin Observatory, which will photograph the southern sky again and again for ten years, should either find it or make it much harder to believe in.
 
 **Two common mistakes.** Adams and Le Verrier did not have a telescope or a camera to find Neptune with. They had pen, paper and Newton's law, and the observers in Berlin did the looking. And the story is not that the sums were exactly right. They were wrong in the distance and the orbit, and right where it mattered: where to look that autumn.

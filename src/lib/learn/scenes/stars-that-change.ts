@@ -23,7 +23,7 @@ function graph(ctx: CanvasRenderingContext2D, w: number, h: number, f: (p: numbe
 
 export const lens = photoScene({
   src: '/img/learn/rs-puppis-hubble.jpg',
-  caption: 'A real photograph: RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.',
+  caption: 'A real photograph: RS Puppis, a pulsing star about 6,200 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.',
   say: ['', ''], hero: true, zoom: [1, 1.1], focus: [0.5, 0.5],
 });
 

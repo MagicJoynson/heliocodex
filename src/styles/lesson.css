@@ -378,3 +378,5 @@ body:has(.lesson) { background: #0b0b0c; }
 @media (min-width: 47.5625em) { .lesson[data-lesson='how-big-is-space'] .l-hero-words { max-width: min(60rem, max(48vw, 880px)); } }
 /* the two-clusters chart and its key are seen together in one window on a computer; the box keeps the chart's own shape */
 @media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 1030'] { display: block; width: min(100%, calc((100svh - var(--header-h) - 2rem) * 800 / 1030)); height: auto; margin-inline: auto; } }
+@media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 1058'] { display: block; width: min(100%, calc((100svh - var(--header-h) - 2rem) * 800 / 1058)); height: auto; margin-inline: auto; } }
+@media (min-width: 47.5625em) { .prose figure.photo svg.chart[viewBox='0 0 800 925'] { display: block; width: min(100%, calc((100svh - var(--header-h) - 2rem) * 800 / 925)); height: auto; margin-inline: auto; } }

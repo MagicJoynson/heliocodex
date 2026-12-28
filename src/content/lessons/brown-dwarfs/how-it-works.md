@@ -1,8 +1,7 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Updated orbit of Luhman 16 (quoted in Weather on Other Worlds VI)", url: "https://arxiv.org/abs/2107.10995" }
-  - { label: "Allers and others (2020): wind speed on a brown dwarf", url: "https://pubmed.ncbi.nlm.nih.gov/32273464/" }
   - { label: "Golimowski and others: temperatures of L and T dwarfs", url: "https://arxiv.org/abs/astro-ph/0402475" }
   - { label: "Rebolo and others: the lithium test in the Pleiades", url: "https://arxiv.org/abs/astro-ph/9607002" }
   - { label: "Spiegel, Burrows and Milsom, The Deuterium-Burning Mass Limit for Brown Dwarfs and Giant Planets", url: "https://arxiv.org/abs/1008.5150" }
@@ -11,14 +10,12 @@ sources:
   - { label: "Liebert, Brown Dwarfs: From Mythical to Ubiquitous", url: "https://arxiv.org/abs/astro-ph/9812061" }
   - { label: "Muzic et al., The low-mass content of the massive young star cluster RCW 38", url: "https://arxiv.org/abs/1707.00277" }
   - { label: "Cushing et al., The Discovery of Y Dwarfs using Data from the Wide-field Infrared Survey Explorer (WISE)", url: "https://arxiv.org/abs/1108.4678" }
-  - { label: "NASA JPL, In a First, NASA Measures Wind Speed on a Brown Dwarf", url: "https://www.jpl.nasa.gov/news/in-a-first-nasa-measures-wind-speed-on-a-brown-dwarf/" }
   - { label: "NASA Science, Brown Dwarf Discovered Around Star Gliese 229", url: "https://science.nasa.gov/asset/hubble/brown-dwarf-discovered-around-star-gliese-229" }
   - { label: "The Near-infrared Spectrum of the Brown Dwarf Gliese 229B", url: "https://arxiv.org/abs/astro-ph/9606056" }
   - { label: "Garcia et al., Individual, Model-independent Masses of the Closest Known Brown Dwarf Binary to the Sun", url: "https://arxiv.org/abs/1708.02714" }
   - { label: "Luhman and Esplin, The Spectral Energy Distribution of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/1605.06655" }
   - { label: "Xuan et al., The cool brown dwarf Gliese 229 B is a close binary", url: "https://arxiv.org/abs/2410.11953" }
   - { label: "Thompson et al., Gliese 229 B dynamical masses", url: "https://arxiv.org/abs/2502.05359" }
-  - { label: "ESA/Hubble, Brown dwarf Gliese 229B", url: "https://esahubble.org/images/opo9548a/" }
   - { label: "Luhman, Discovery of a Binary Brown Dwarf at 2 Parsecs from the Sun", url: "https://arxiv.org/abs/1303.2401" }
   - { label: "Crossfield et al., A Global Cloud Map of the Nearest Known Brown Dwarf", url: "https://arxiv.org/abs/1401.8145" }
   - { label: "Bedin et al., Luhman 16 AB astrometric masses", url: "https://arxiv.org/abs/2403.08865" }
@@ -29,6 +26,11 @@ sources:
   - { label: "Luhman et al., JWST/NIRSpec Observations of the Coldest Known Brown Dwarf", url: "https://arxiv.org/abs/2311.17316" }
   - { label: "Kirkpatrick and others, The field substellar mass function: 525 L, T and Y dwarfs within 20 parsecs (arXiv 2011.11616)", url: "https://arxiv.org/abs/2011.11616" }
   - { label: "Marley and others, Atmospheric, evolutionary and spectral models of the brown dwarf Gliese 229 B (Science, 1996)", url: "https://arxiv.org/abs/astro-ph/9606036" }
+  - { label: "Bucknell University, a new way to measure wind speed outside the Solar System (2020)", url: "https://www.bucknell.edu/news/allers-develops-new-technique-measure-wind-speed-outside-solar-system" }
+  - { label: "Eos, Record-setting winds on a nearby brown dwarf (2020)", url: "https://eos.org/articles/record-setting-winds-on-a-nearby-brown-dwarf" }
+  - { label: "Max Planck Institute for Astronomy, 50 years of brown dwarfs", url: "https://www.mpia.de/news/science/2012-10-brown_dwarf" }
+  - { label: "Burrows and others, Alkali metals and the colour of brown dwarfs (arXiv:astro-ph/0011132)", url: "https://arxiv.org/abs/astro-ph/0011132" }
+  - { label: "Kumar, The bottom of the main sequence and beyond (IAU Symposium 211)", url: "https://www.cambridge.org/core/services/aop-cambridge-core/content/view/01E697652BC3A1F68E814D1EBF8A6D85/S0074180900210176a.pdf/bottom_of_the_main_sequence_and_beyond_speculations_calculations_observations_and_discoveries_19582002.pdf" }
 questions:
   - kind: recall
     q: "How did the 1995 discovery of Teide 1 prove it was a brown dwarf?"
@@ -47,7 +49,7 @@ questions:
 
 **How dense?** Jupiter is 1.33 times as dense as water. Put 80 times the mass into the same space and you have about 106 times the density of water, where lead is 11.3. Worked out here, taking the brown dwarf to be exactly as wide as Jupiter.
 
-**The idea and the name.** The Indian-born astronomer Shiv Kumar worked out in the 1960s that such objects should exist. He called them black dwarfs. Jill Tarter gave them the name brown dwarf in 1975, meaning a colour somewhere between red and black. They are not brown. To the eye most would probably look magenta or a deep dull red, because sodium and potassium in their air soak up green light.
+**The idea and the name.** The astronomer Shiv Kumar worked out in the 1960s that such objects should exist. He called them black dwarfs. Jill Tarter gave them the name brown dwarf in 1975. They are not brown. To the eye most would probably look magenta or a deep dull red, because sodium and potassium in their air soak up green light.
 
 **1995.** The first to be confirmed was Teide 1, in the cluster of stars called the Pleiades, found by Rafael Rebolo, María Rosa Zapatero-Osorio and Eduardo Martín. The test was lithium. A star destroys its lithium early on. Teide 1 still had its lithium, so its centre had never been hot enough. Gliese 229B was first seen from Palomar Observatory in California in October 1994 and photographed by the Hubble Space Telescope in November 1995. Its surface is at about 950 kelvin. In 2024 it turned out to be two brown dwarfs, of about 38 and 33 Jupiter masses, circling each other every 12 days only 16 times as far apart as the Earth and the Moon.
 
@@ -65,7 +67,7 @@ A brown dwarf does not stay in one class. As it cools it slides down the table, 
 
 **The coldest.** WISE 0855−0714 is about 7.4 light years away, the fourth nearest system to the Sun, and was also found by Luhman, in 2014. Its temperature is put at between about 250 and 285 kelvin, which is −23 to 12 °C, depending on how it is worked out. It has perhaps 3 to 10 times the mass of Jupiter, so by the rule of thumb it is no heavier than a large planet, drifting between the stars alone. Whether to call it a brown dwarf or a planet without a sun is a matter of taste.
 
-**The wind.** The speed quoted is for a brown dwarf with the catalogue name 2MASS J1047+21, measured in 2020 at about 650 metres a second, give or take 310. That is about 2,300 km an hour. Worked out here.
+**The wind.** The speed quoted is for a brown dwarf with the catalogue name 2MASS J1047+21, measured in 2020 at about 650 metres a second. That is about 2,300 km an hour. Worked out here.
 
 <figure class="photo">
   <img src="/img/learn/luhman-16b-weather-map.jpg" alt="Six orange and yellow globes in a ring, each with a faint grid and blotchy lighter and darker patches, labelled with times from 0 to 4.1 hours." width="1100" height="778" loading="lazy" />

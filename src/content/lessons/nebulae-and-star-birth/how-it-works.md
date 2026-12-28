@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Hubble's nebulae", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-nebulae/" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -7,6 +7,7 @@ sources:
   - { label: "Menten et al. 2007, The distance to the Orion Nebula", url: "https://arxiv.org/abs/0709.0485" }
   - { label: "NASA Space Place, What is a nebula?", url: "https://spaceplace.nasa.gov/nebula/en/" }
   - { label: "NIST, CODATA 2022: the Loschmidt constant", url: "https://physics.nist.gov/cgi-bin/cuu/Value?n0std" }
+  - { label: "Kounkel and others, The Gould’s Belt distances survey II: Orion (2017)", url: "https://arxiv.org/abs/1609.04041" }
 questions:
   - kind: recall
     q: "What are the five kinds of nebula?"
@@ -41,7 +42,7 @@ In the first three, the cloud is lit by stars or hides them. The last two are cl
 
 **From clump to star.** The falling gas heats up and becomes a protostar. At first its glow comes only from the heat of the collapse. Over millions of years the middle is squeezed and heated until hydrogen begins to fuse into helium. The energy from fusion holds the star up against its own weight, the shrinking stops, and a star has begun its long, steady life.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/" aria-label="Source: NASA, Stars"></a> Gas and dust left over settle into a flat disc round the young star, and planets may form in it.
 
-**The Orion Nebula.** This is the nearest large place where stars are forming, about 1,300 light years away.&#8288;<a class="src" href="https://arxiv.org/abs/0709.0485" aria-label="Source: Menten et al. 2007, The distance to the Orion Nebula"></a> It is just bright enough to see by eye, close to Orion's belt. At its heart are four heavy stars called the Trapezium, all born together and many times the mass of the Sun.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" aria-label="Source: NASA, Messier 42 (the Orion Nebula)"></a> Their ultraviolet light makes the whole nebula glow and is hollowing out a space in the cloud. Thousands of other young stars lie in the nebula with them. The Hubble telescope has photographed dark discs of dust round some of them. The Solar System probably formed from a disc like these 4.6 billion years ago.
+**The Orion Nebula.** This is the nearest large place where stars are forming, about 1,300 light years away.&#8288;<a class="src" href="https://arxiv.org/abs/1609.04041" aria-label="Source: Kounkel and others 2017: distances in Orion"></a>&#8288;<a class="src" href="https://arxiv.org/abs/0709.0485" aria-label="Source: Menten et al. 2007, The distance to the Orion Nebula"></a> It is just bright enough to see by eye, close to Orion's belt. At its heart are four heavy stars called the Trapezium, all born together and many times the mass of the Sun.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" aria-label="Source: NASA, Messier 42 (the Orion Nebula)"></a> Their ultraviolet light makes the whole nebula glow and is hollowing out a space in the cloud. Thousands of other young stars lie in the nebula with them. The Hubble telescope has photographed dark discs of dust round some of them. The Solar System probably formed from a disc like these 4.6 billion years ago.
 
 **Stars shape their own birthplace.** Light and winds from the heaviest new stars push the gas about, carving hollows and pillars. That squeezing can set off more star birth in one place, and in another strip the gas a smaller star was still gathering. The Pillars of Creation, in the Eagle Nebula, are towers of gas and dust in a cloud where stars are forming now.&#8288;<a class="src" href="https://spaceplace.nasa.gov/nebula/en/" aria-label="Source: NASA Space Place, What is a nebula?"></a>
 

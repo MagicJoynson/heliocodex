@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Saturn facts", url: "https://science.nasa.gov/saturn/facts/" }
   - { label: "Rice University, The Galileo Project, Saturn (1610 observation, 1612 disappearance)", url: "https://galileo.library.rice.edu/sci/observations/saturn.html" }
@@ -7,9 +7,7 @@ sources:
   - { label: "ESO, eso1410: Chariklo has two rings (2013 occultation, about 250 km across)", url: "https://www.eso.org/public/news/eso1410/" }
   - { label: "Braga-Ribas et al., A ring system detected around the Centaur (10199) Chariklo, Nature 508 (2014)", url: "https://arxiv.org/abs/1409.7259" }
   - { label: "Ortiz et al., The size, shape, density and ring of the dwarf planet Haumea from a stellar occultation, Nature 550 (2017)", url: "https://arxiv.org/abs/2006.03113" }
-  - { label: "Morgado et al., A dense ring of the trans-Neptunian object Quaoar outside its Roche limit, Nature 614 (2023)", url: "https://www.research.ed.ac.uk/en/publications/a-dense-ring-of-the-trans-neptunian-object-quaoar-outside-its-roc/" }
   - { label: "NASA, Mimas (mean diameter about 394 km)", url: "https://science.nasa.gov/saturn/moons/mimas/" }
-  - { label: "Iess et al., Measurement and implications of Saturn’s gravity field and ring mass, Science 364 (2019)", url: "https://doi.org/10.1126/science.aat2965" }
   - { label: "NASA, Enceladus (about 500 km across)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
   - { label: "Ohtsuki, Rings around giant planets and smaller bodies (arXiv 2508.11963)", url: "https://arxiv.org/abs/2508.11963" }
   - { label: "Space.com, How to see Saturn and Jupiter with a telescope (50 mm refractor the minimum for the rings)", url: "https://www.space.com/stargazing/skywatching-kit/how-to-see-saturn-and-jupiter-with-a-telescope" }
@@ -17,6 +15,10 @@ sources:
   - { label: "NASA NSSDC, Saturnian rings fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/satringfact.html" }
   - { label: "NASA, Cassini Grand Finale overview (22 orbits between Saturn and its rings)", url: "https://science.nasa.gov/mission/cassini/grand-finale/overview/" }
   - { label: "Heißelmann, Blum and Wolling 2009, ice-particle collisions in Saturn's dense rings (arXiv 0904.4833)", url: "https://arxiv.org/abs/0904.4833" }
+  - { label: "Pereira and others, The two rings of (50000) Quaoar (arXiv:2304.09237)", url: "https://arxiv.org/abs/2304.09237" }
+  - { label: "NASA images, Saturn in natural colour (PIA06193)", url: "https://images-api.nasa.gov/search?nasa_id=PIA06193" }
+  - { label: "NASA images, a wave in the rings (PIA21627)", url: "https://images-api.nasa.gov/search?nasa_id=PIA21627" }
+  - { label: "STScI, Webb rings in the holidays with the ringed planet Uranus (18 December 2023)", url: "https://www.stsci.edu/contents/news-releases/2023/news-2023-150" }
 questions:
   - kind: recall
     q: "What are Saturn’s rings made of?"

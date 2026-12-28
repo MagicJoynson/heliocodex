@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
   - { label: "Physics Today, Half of Nobel Prize in Physics honors exoplanet trailblazers", url: "https://physicstoday.aip.org/news/half-of-nobel-prize-in-physics-honors-exoplanet-trailblazers" }
@@ -13,9 +13,9 @@ sources:
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }
   - { label: "Carniani et al., Spectroscopic confirmation of two luminous galaxies at z~14 (arXiv:2405.18485)", url: "https://arxiv.org/abs/2405.18485" }
   - { label: "Schouws et al., Detection of [OIII]88um in JADES-GS-z14-0 at z=14.1793 (arXiv:2409.20549)", url: "https://arxiv.org/abs/2409.20549" }
-  - { label: "Pound and Rebka, Apparent weight of photons, Physical Review Letters 4, 337 (1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
+  - { label: "van der Marel and others, the M31 velocity vector (arXiv, 2012)", url: "https://arxiv.org/abs/1205.6864" }
 questions:
   - kind: recall
     q: "Of the 25 galaxies Slipher had measured by 1917, how many were moving away?"
@@ -34,7 +34,7 @@ Stand by a road as an ambulance goes past and listen to the siren. The note is h
 
 Light is a wave too, and does the same. Light from something coming towards you is squeezed, which shifts it towards the blue end of the rainbow. Light from something going away is stretched towards the red. These are called blueshift and redshift. You could never see the change by eye, because it is far too small. But the light of a star is crossed by dark lines at exactly known places, and a shift moves every line the same way. Measure how far the lines have moved and you have the speed.
 
-In 1912 an American astronomer called Vesto Slipher did this for the Andromeda galaxy, and found it rushing towards us at about 300 km every second. (That is measured from the Sun. Taking out the Sun's own motion round the Galaxy leaves about 110 km a second, the figure used elsewhere on this site.) It was the fastest thing anyone had measured. He went on to other galaxies, and by 1917 he had 25. The surprise was that 21 of the 25 were moving away.
+In 1912 an American astronomer called Vesto Slipher did this for the Andromeda galaxy, and found it rushing towards us at about 300 km every second. (That is measured from the Sun. Taking out the Sun's own motion round the Galaxy leaves about 110 km a second, the figure used elsewhere on this site.) That was far faster than any star had been seen to move. He went on to other galaxies, and by 1917 he had 25. The surprise was that 21 of the 25 were moving away.
 
 In 1929 Edwin Hubble added distances and found the rule: the further away a galaxy is, the redder its light. The reason is stranger than a siren. The galaxies are not flying through space like ambulances. Space itself is growing, and it stretches the light that is crossing it. The longer the light has been travelling, the more it has been stretched.
 
