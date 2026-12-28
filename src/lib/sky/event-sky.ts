@@ -28,9 +28,10 @@ export function skyStuff(all: ArrayLike<number>, bright: (n: number) => number, 
 
 const planetsIn = (e: Item) => NAKED.filter((id) => e.title.includes(NAME[id]));
 const showerOf = (e: Item) => (e.kind === 'meteors' ? SHOWERS.find((s) => e.title.startsWith(s.name)) : undefined);
-/** The best hour for it on that date, and how high its lowest part then stands; -90 where the night never gets dark enough. */
+/** The best hour for it on that date, and how high its lowest part then stands; -90 where the night never gets dark enough.
+ *  A planet's evening or morning is one of the date the page gives, so that the drawing and the words say the same day. */
 function hour(e: Item, p: Place): { at: Date; alt: number } {
-  const noon = new Date(Math.floor(e.at.getTime() / 86400000) * 86400000 + (12 - p.lon / 15) * 3600000), from = new Date(noon.getTime() - (e.kind === 'meteors' || e.at < noon ? 86400000 : 0));
+  const noon = new Date(Math.floor(e.at.getTime() / 86400000) * 86400000 + (12 - p.lon / 15) * 3600000), eve = new Date(noon.getTime() - 86400000), from = e.kind === 'meteors' ? eve : noon;
   const shower = showerOf(e);
   const low = (at: Date) => {
     const m = moment(at, p.lat, p.lon);
@@ -38,11 +39,10 @@ function hour(e: Item, p: Place): { at: Date; alt: number } {
     return shower ? toSky(fromEquator2000(shower.ra, shower.dec), m).altDeg : Math.min(...planetsIn(e).map((id) => toSky(planetFromEarth(id, m.T).dir, m).altDeg));
   };
   // as dark as the night gets there
-  const night = (...depths: number[]) => { for (const d of depths) { const n = nightEdges(from, p.lat, p.lon, d, 0); if (n.dark) return n; } return { evening: from, morning: from }; };
-  const best = shower ? new Date(night(-14, -9, -6).morning.getTime() - 3600000) : new Date(night(-12, -9, -6).evening.getTime() + 3 * 3600000);
+  const night = (since: Date, ...depths: number[]) => { for (const d of depths) { const n = nightEdges(since, p.lat, p.lon, d, 0); if (n.dark) return n; } return { evening: since, morning: since }; };
+  const best = shower ? new Date(night(from, -14, -9, -6).morning.getTime() - 3600000) : new Date(night(from, -12, -9, -6).evening.getTime() + 3 * 3600000);
   if (shower || e.kind === 'opposition') return { at: best, alt: low(best) };
-  const n = night(-7);
-  return [n.evening, n.morning].map((at) => ({ at, alt: low(at) })).sort((a, b) => b.alt - a.alt)[0];
+  return [night(noon, -7).evening, night(eve, -7).morning].map((at) => ({ at, alt: low(at) })).sort((a, b) => b.alt - a.alt)[0];
 }
 /** Whether it can be seen from a place, with a sentence where there is something to say about it. */
 export function seenFrom(e: Item, p: Place): { seen: boolean; words: string } {
@@ -87,7 +87,7 @@ export function eventSky(d: SkyStuff, e: Item, place: Place, { W = 1200, H = 760
   const label = (x: number, y: number, t: string, cls: string, size: number) => {
     if (mid > 0.5 && x < W * 0.47) return; // the words stand there
     if (y > ground - 14) return;
-    const w = t.length * size * 0.5, free = (left: boolean) => { const from = left ? x - 18 - w : x + 18; if (e.kind === 'pair' && y < 400 && from + w > glass.x - glass.R - 70) return false; return from > 8 && from + w < W * (mid > 0.5 ? 0.92 : 0.993) && !taken.some(([a, b, r]) => Math.abs(b - y) < size * 1.1 && from + w > a - 6 && from < a + r + 6); };
+    const w = t.length * size * 0.5, free = (left: boolean) => { const from = left ? x - 18 - w : x + 18; if (e.kind === 'pair' && y < 400 && from + w > glass.x - glass.R - 70) return false; return from > 8 && from + w < W * (mid > 0.5 ? 0.83 : 0.993) && !taken.some(([a, b, r]) => Math.abs(b - y) < size * 1.1 && from + w > a - 6 && from < a + r + 6); };
     const left = !free(false);
     if (left && !free(true)) return;
     taken.push([left ? x - 18 - w : x + 18, y, w]);

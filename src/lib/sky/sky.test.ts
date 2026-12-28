@@ -480,7 +480,10 @@ test('Sky events: a night is only offered where it can be seen, and is drawn fro
   // from London the pair is drawn from the south and says so; a place that sees it is drawn itself
   const there = eventSky(SKY, pair, LONDON)!, here = eventSky(SKY, pair, sydney)!;
   must(there.away && there.caption.includes('from Sydney') && !here.away, 'the drawing names the place it is drawn for');
-  for (const e of list.filter((x) => ['elongation', 'opposition', 'pair', 'meteors'].includes(x.kind))) for (const p of [LONDON, sydney, tromso]) { const s = eventSky(SKY, e, p); must(!s || !/NaN|undefined/.test(s.svg + s.caption + s.alt), `${e.title} from ${p.from}`); }
+  for (const e of list.filter((x) => ['elongation', 'opposition', 'pair', 'meteors'].includes(x.kind))) for (const p of [LONDON, sydney, tromso]) { const s = eventSky(SKY, e, p); must(!s || !/NaN|undefined/.test(s.svg + s.caption + s.alt), `${e.title} from ${p.from}`);
+    // the page says "around 3 January" of a planet: the drawing beside it is of that same day
+    const said = `${e.at.getUTCDate()} ${e.at.toLocaleDateString('en-GB', { month: 'long', timeZone: 'UTC' })}`;
+    must(!s || e.kind === 'meteors' || p === tromso || s.caption.includes(` on ${said},`), `${e.title} from ${p.from}, around ${said}: ${s?.caption}`); }
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

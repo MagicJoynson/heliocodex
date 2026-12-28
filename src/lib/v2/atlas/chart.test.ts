@@ -10,7 +10,7 @@ import { landmarks } from './landmarks';
 import { bodyMarks, landmarkMarks, layout, readLength, RULES, spread, TOP } from './ruler';
 import { positionAU } from '../../orbit';
 import { GROW, LETTER, sheetOf, type World } from './sheet';
-import { settle, twinsOf } from './settle';
+import { crowds, settle, twinsOf } from './settle';
 import { moonCount } from '../../../data/moon-counts';
 import moonFile from '../../../data/bodies/moons.json';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -186,7 +186,7 @@ test('names on the charts with lists beside them stay clear of the worlds on eve
     for (let day = 0; day < 365; day += 3.137) for (const kind of ['wide', 'small'] as const) {
       const jd = JD_2026 + day, discs = s.dots.map(({ w, r }) => { const [x, y] = dotAt(s.plate, w.orbit, jd); return { x, y, r, id: w.id }; });
       looked++;
-      const { at, clear, off } = settle(s.plate, orbits, jd, s.data.names[kind], discs, LETTER[kind], GROW[kind]);
+      const { at, clear, off, under } = settle(s.plate, orbits, jd, s.data.names[kind], discs, LETTER[kind], GROW[kind]);
       left += off.size;
       if (off.size > 1) bad.push(`${[...off]} left off ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
       if (!clear) bad.push(`${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`);
@@ -197,7 +197,7 @@ test('names on the charts with lists beside them stay clear of the worlds on eve
         const run = labelArc(s.plate, orbits[n.id], jd, at[n.id], n.name.length * LETTER[kind]).slice(1).split('L').map((q) => q.split(' ').map(Number)), from = (d: { x: number; y: number }) => Math.min(...run.map(([x, y]) => Math.hypot(d.x - x, d.y - y)));
         named++;
         if (discs.some((d) => d !== own && from(d) < Math.min(from(own), LETTER[kind] * 4 + d.r))) near++;
-        if (!others.length) continue;
+        if (!others.length) { if (!under.has(n.id) && crowds(run as [number, number][], LETTER[kind])) bad.push(`the letters of ${n.name} crowd on ${spec.parent} ${f.id} ${kind} day ${Math.round(day)}`); continue; }
         pairs.add([n.id, ...twins[n.id]].sort().join(' '));
         const pts = n.to ? [pointAt(s.plate, orbits[n.id], jd, n.at)] : labelArc(s.plate, orbits[n.id], jd, at[n.id], n.name.length * LETTER[kind]).slice(1).split('L').map((q) => q.split(' ').map(Number));
         const far = (d: { x: number; y: number }) => Math.min(...pts.map(([x, y]) => Math.hypot(d.x - x, d.y - y)));

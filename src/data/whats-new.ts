@@ -1,6 +1,9 @@
 /** The short dated list on the About page, which shows the newest six. Newest first. Add a line when something a visitor can use goes live; keep the wording plain and true. */
 export interface News { date: string; text: string; href: string }
 export const WHATS_NEW: News[] = [
+  { date: '2026-12-28', text: 'The Atlas is drawn again: real orbits, with every named world where it stands today.', href: '/atlas' },
+  { date: '2026-12-28', text: 'Compare any two well-known stars, side by side and to one scale.', href: '/stars/compare' },
+  { date: '2026-12-28', text: 'Sky events opens on the next night worth going out for, drawn for where you are.', href: '/sky/events' },
   { date: '2026-12-27', text: 'Type the year you were born and find a star whose light set off that year.', href: '/stars' },
   { date: '2026-12-27', text: 'Halley’s Comet in the 3D view, as it was in 1986: a dark, lumpy heart and a long tail.', href: '/explore?go=halley' },
   { date: '2026-12-26', text: 'Five places worth seeing in the 3D view, and a button that picks somewhere for you.', href: '/explore' },

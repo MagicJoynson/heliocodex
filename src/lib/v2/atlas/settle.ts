@@ -30,6 +30,16 @@ const points = (d: string) => d.slice(1).split('L').map((q) => q.split(' ').map(
 
 /** The same run of points, moved to the underside of the words written along it. */
 const below = (pts: Pt[], by: number) => pts.map(([x, y], k): Pt => { const a = pts[Math.max(0, k - 1)], b = pts[Math.min(pts.length - 1, k + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [x - ((b[1] - a[1]) / l) * by, y + ((b[0] - a[0]) / l) * by]; });
+/** Words on the inner side of a small round path crowd together until their letters touch: true where the path bends that tightly round them. */
+export function crowds(pts: Pt[], ch: number): boolean {
+  let turn = 0, long = 0;
+  for (let k = 1; k < pts.length; k++) {
+    const [ax, ay] = pts[k - 1], [bx, by] = pts[k];
+    long += Math.hypot(bx - ax, by - ay);
+    if (k + 1 < pts.length) { const [cx, cy] = pts[k + 1]; turn += Math.atan2((bx - ax) * (cy - by) - (by - ay) * (cx - bx), (bx - ax) * (cx - bx) + (by - ay) * (cy - by)); }
+  }
+  return turn < 0 && long / -turn < ch * 7;
+}
 
 /**
  * The bearing for each name. `ch` is the width of one letter in drawing units, and `grow` how much larger than its
@@ -70,16 +80,16 @@ export function settle(p: Plate, orbits: Record<string, KeplerOrbit>, jd: number
     // a name on a path of its own stands beside its own world if it can, and further along if not, and never where another world is close enough to be taken for it
     // clearly nearer first, and only just nearer where that cannot be had
     if (self && !own) for (const [much, deg] of [1.4, 1].flatMap((m) => [...BESIDE.map((d) => home + d), ...STEPS.map((d) => s.at + d)].map((d) => [m, d]))) {
-      const pts = run(deg), mine = reach(pts, self);
-      if (room(pts, pts) <= 0 || discs.some((d) => d !== self && reach(pts, d) < Math.min(mine * much, ch * APART + d.r * grow))) continue;
-      best = deg; chosen = pts; most = 1; break;
+      const path = run(deg), tight = crowds(path, ch), pts = tight ? below(path, ch * 2.3) : path, mine = reach(pts, self);
+      if (room(path, pts) <= 0 || discs.some((d) => d !== self && reach(pts, d) < Math.min(mine * much, ch * APART + d.r * grow))) continue;
+      best = deg; chosen = pts; low = tight; most = 1; break;
     }
-    // over the path if there is room anywhere, and under it only for a name that has to stay beside its world
+    // over the path if there is room anywhere, and under it only for a name that has to stay beside its world or would crowd on the inside of a small path
     for (const side of own ? [0, 1] : [0]) for (const step of own ? BESIDE : STEPS) {
       if (most > 0) break;
-      const path = run(from + step), pts = side ? below(path, ch * 2.3) : path;
+      const path = run(from + step), down = side === 1 || (!own && crowds(path, ch)), pts = down ? below(path, ch * 2.3) : path;
       const gap = Math.min(room(path, pts), ...others.map((d, k) => reach(path, d) - reach(path, own!) - lead[k]));
-      if (gap > most) { most = gap; best = from + step; chosen = pts; low = side === 1; }
+      if (gap > most) { most = gap; best = from + step; chosen = pts; low = down; }
     }
     at[s.id] = best;
     if (most <= 0 && own) { off.add(s.id); continue; }

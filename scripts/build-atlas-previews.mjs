@@ -48,5 +48,14 @@ for (const [id, n] of CHARTS) {
   const info = await sharp(shot).resize(800, 800).linear(1.2, -2.2).webp({ quality: 80 }).toFile(`public/img/atlas/${id}.webp`);
   console.log(id, Math.round(info.size / 1024), 'KB');
 }
+// the wide picture behind the page's name: the inner Solar System as its own chart draws it, names and all, cut to the shape of the space
+await page.goto(`${BASE}/atlas/solar-system`, { waitUntil: 'load' });
+const inner = page.locator('main svg.plate').first();
+await inner.evaluate((svg) => { svg.style.width = svg.style.height = '1000px'; svg.style.maxWidth = 'none'; });
+await page.addStyleTag({ content: 'main svg :is(.bar, .sunward) { display: none }' });
+await page.waitForTimeout(500);
+const { width, height } = await sharp(await inner.screenshot()).metadata();
+const front = await sharp(await inner.screenshot()).extract({ left: Math.round(width * .04), top: Math.round(height * .21), width: Math.round(width * .92), height: Math.round(height * .575) }).resize(1600).webp({ quality: 82 }).toFile('public/img/home/atlas-front.webp');
+console.log('front', Math.round(front.size / 1024), 'KB');
 writeFileSync('src/data/atlas-preview-names.json', `${JSON.stringify(placed)}\n`);
 await browser.close();
