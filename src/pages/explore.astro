@@ -415,8 +415,8 @@ import { groups } from '../lib/nav';
 
     <script>
       import { farLine } from '../lib/v2/phone-line';
-      import { answersTo, nearness, notDrawn, type NotDrawn } from '../lib/v2/search-names';
-      import { PLACES, ALIASES } from '../lib/v2/goto-places';
+      import { answersTo, nearness, notDrawn, oneLineEach, type NotDrawn } from '../lib/v2/search-names';
+      import { PLACES, ALIASES, nebulaName } from '../lib/v2/goto-places';
       import { wayWords } from '../lib/v2/way';
       import { createWorld } from '../lib/v2/engine/world';
       import { GEARS } from '../lib/v2/engine/flight';
@@ -1325,7 +1325,7 @@ import { groups } from '../lib/nav';
         // a place that is not drawn is said to be so, not answered with something that only looks like it
         const missing = notDrawn(q, NOT_DRAWN, found.some((f) => f.near < 3));
         const exact = found.filter((f) => f.near === 0);
-        const hits = (missing && exact.length ? exact : found).slice(0, 12).map(({ e: [id, n, , cat] }) => [id, cat && cat !== n && nearness(q, n) > 2 && nearness(q, cat) < 3 ? `${cat} (${n})` : n] as [string, string]);
+        const hits = oneLineEach((missing && exact.length ? exact : found).map((f) => f.e), nebulaName).slice(0, 12).map(([id, n, , cat]) => [id, cat && cat !== n && nearness(q, n) > 2 && nearness(q, cat) < 3 ? `${cat} (${n})` : n] as [string, string]);
         for (const [id, n] of hits) {
           const b = document.createElement('button'); b.type = 'button'; b.className = 'goto-hit'; b.setAttribute('role', 'listitem');
           const nm = document.createElement('span'); nm.className = 'rn'; nm.textContent = n;
