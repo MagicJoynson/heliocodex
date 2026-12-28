@@ -66,7 +66,7 @@ const taken: Box[] = [
 ];
 const placed = new Map<string, { x: number; y: number; anchor: string; name: string }>();
 for (const d of hr.filter((d) => d.big).sort((a, b) => a.s.appMag - b.s.appMag)) {
-  const w = d.s.name.length * 6.9 + 4, h = 15;
+  const w = known(d.s).length * 6.9 + 4, h = 15;
   const tries = [
     { x: d.x + 8, y: d.y + 4, anchor: 'start', box: [d.x + 7, d.y - 8, d.x + 8 + w, d.y + 6] as Box },
     { x: d.x - 8, y: d.y + 4, anchor: 'end', box: [d.x - 8 - w, d.y - 8, d.x - 7, d.y + 6] as Box },
@@ -76,11 +76,11 @@ for (const d of hr.filter((d) => d.big).sort((a, b) => a.s.appMag - b.s.appMag))
   // a name keeps off every other star's dot as well as every other name
   const onDot = (b: Box) => hr.some((o) => o !== d && o.x > b[0] - 4 && o.x < b[2] + 4 && o.y > b[1] - 4 && o.y < b[3] + 4);
   const ok = tries.find((t) => !taken.some((b) => hit(b, t.box)) && !onDot(t.box)) ?? tries.find((t) => !taken.some((b) => hit(b, t.box)));
-  if (ok) { taken.push(ok.box); placed.set(d.s.slug, { ...ok, name: d.s.name }); }
+  if (ok) { taken.push(ok.box); placed.set(d.s.slug, { ...ok, name: known(d.s) }); }
 }
 const dot = (bv: number) => `background:rgb(${tint(bv).join(',')})`;
 // the chart's dots are drawn on one canvas from this list, not as an element each
-const dots = JSON.stringify(hr.map((d) => [d.s.slug, d.s.name, Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, d.big ? 5 : 3.2, tint(d.s.bv).join(',')]));
+const dots = JSON.stringify(hr.map((d) => [d.s.slug, known(d.s), Math.round(d.x * 10) / 10, Math.round(d.y * 10) / 10, d.big ? 5 : 3.2, tint(d.s.bv).join(',')]));
 ---
 <Reading title="Meet a star" path="/stars" description={`Find the star whose light is as old as you are, and meet any of ${withPage.length.toLocaleString('en-GB')} stars: how far, how bright, how hot, and where in your sky.`}>
   {/* above what it styles, so nothing moves as the page loads */}

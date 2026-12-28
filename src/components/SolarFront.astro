@@ -142,6 +142,12 @@ const specks = [
     li.saturn .wp { left: 46vw; top: calc(50% + 1.7rem); }
     li.saturn a::after { top: .9rem; }
   }
+  /* a phone with much larger text: the arrows give up their room to the names, and the words on the line stay apart */
+  @media (max-width: 16em) {
+    .wf-band a::after { content: none; }
+    .wn { font-size: min(1.25rem, 8.6vw); }
+    .wf-line span { font-size: min(.875rem, 4.4vw); }
+  }
   /* on white (a light contrast theme, or paper) the planets' blending would wash them out */
   @media (forced-colors: active) { .wf { forced-color-adjust: none; } }
   @media print {

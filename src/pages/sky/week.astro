@@ -4,6 +4,7 @@ import Crumbs from '../../components/Crumbs.astro';
 // page from the same sums as the sky map (src/lib/sky/week.ts), so nothing is fetched and nothing is stored beyond
 // the place the visitor already chose on the sky map. The tables of meteor showers and eclipses are written here, with their sources.
 import Reading from '../../layouts/Reading.astro';
+import SkyPanorama from '../../components/SkyPanorama.astro';
 import { CITIES } from '../../lib/sky/cities';
 import { SHOWERS } from '../../lib/sky/week';
 import { VIEW_CSS } from '../../lib/sky/view-css';
@@ -91,6 +92,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     svg.moon .dark { fill: #14161f; stroke: #2c3145; }
     svg.moon .lit { fill: #ece7dc; }
     .next { list-style: none; margin: 0; padding: 0; max-width: 52rem; }
+    /* wide: showers and eclipses side by side; one with its full table open takes the whole width */
+    @media (min-width: 68em) { .wk-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 4rem; align-items: start; } .wk-pair > section:has(details[open]) { grid-column: 1 / -1; } }
     .next li { padding: .65rem 0; border-top: 1px solid var(--rule); font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
     .next b { font-weight: 400; color: var(--ink); }
     /* on a phone the reason comes out of the way: the drawing and where to look are what is needed */
@@ -99,22 +102,14 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     .fold > summary::before { content: '+'; } .fold[open] > summary::before { content: '−'; }
     .fold > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
     .fold[open] > summary { margin-bottom: .8rem; }
-    .dusk { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: start; }
-    .rings { display: grid; gap: 1.4rem; }
-    .ring { margin: 0; }
-    .ring[hidden] { display: none; }
-    .ring svg { display: block; width: 100%; height: auto; background: #0e0e10; border: 1px solid var(--rule); border-radius: 4px; }
-    .ring figcaption { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; }
-    .ring .sky { fill: #0b0d14; }
-    @media print { .ring svg { filter: none; print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
-    .ring .grid { stroke: rgba(236, 231, 220, .1); stroke-width: 1; }
-    .ring .horizon { stroke: rgba(236, 231, 220, .45); stroke-width: 2; }
-    .ring text { font: 400 40px 'Spectral', 'Spectral Fallback', Georgia, serif; fill: #ece7dc; }
-    .ring text.ax { font: 400 38px 'IBM Plex Mono', 'Plex Fallback', monospace; fill: #a8a296; }
-    .ring .planet circle { fill: #fff2d2; }
-    .ring .moon circle { fill: #ece7dc; }
-    .pl { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); }
-    .pl:first-child { border-top: 0; padding-top: 0; }
+    .dusk { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; }
+    .wk-when { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .wk-when[hidden], .dusk .pano[hidden] { display: none; }
+    .wk-when button { min-height: 44px; padding: .4rem 1.1rem; border: 1px solid var(--rule); border-radius: 999px; background: none; color: var(--ink-soft); font: 400 1.0625rem/1.4 var(--r-serif); cursor: pointer; }
+    .wk-when button[aria-pressed='true'] { border-color: var(--accent); color: var(--accent); }
+    .planets { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr)); gap: 0 1.6rem; margin-top: .9rem; }
+    @media print { .wk-when { display: none; } }
+    .pl { padding: .9rem 0 1rem; border-top: 1px solid var(--rule); min-width: 0; }
     .pl h3 { font: 400 1.3rem/1.25 var(--r-serif); margin: 0 0 .25rem; color: var(--ink); }
     .pl .mag { font: 400 .9375rem/1 var(--r-mono); color: var(--accent); letter-spacing: .04em; }
     .pl p { margin: 0; font: 300 1.05rem/1.5 var(--r-serif); color: var(--ink-soft); }
@@ -147,7 +142,6 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     }
     @media (max-width: 47.5em) {
       .ev { grid-template-columns: minmax(0, 1fr); gap: .35rem; }
-      .dusk { grid-template-columns: minmax(0, 1fr); }
       .dy { grid-template-columns: minmax(0, 1fr); gap: .5rem; padding: 1.1rem 0; }
       .dy .cell span:first-child { display: inline; margin-right: .6rem; }
       .dy .moonc { grid-template-columns: 34px minmax(0, 1fr); }
@@ -196,26 +190,16 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   <section class="row wide" aria-labelledby="h-dusk">
     <div class="hang"><h2 id="h-dusk">The sky once it is dark</h2><p class="note" id="wk-dusk-note"></p></div>
     <div class="dusk">
-      <div class="rings">
-        <figure class="ring">
-          <svg id="wk-ring" viewBox="0 0 1000 440" role="img" aria-labelledby="wk-ring-t">
-            <title id="wk-ring-t">The horizon all the way round once it is dark in the evening, with the Moon and the planets that are up placed at their height and direction</title>
-          </svg>
-          <figcaption><b data-k="diagram">A diagram.</b> <span id="wk-ring-cap">The evening. The whole horizon unrolled, north at both ends. Height above the ground goes up the side.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-        </figure>
-        <details class="fold"><summary>The same before dawn</summary>
-        <figure class="ring">
-          <svg id="wk-ring2" viewBox="0 0 1000 440" role="img" aria-labelledby="wk-ring2-t">
-            <title id="wk-ring2-t">The horizon all the way round before dawn, with the Moon and the planets that are up placed at their height and direction</title>
-          </svg>
-          <figcaption><b data-k="diagram">A diagram.</b> <span id="wk-ring2-cap">Before dawn, the same way round.</span><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-        </figure>
-        </details>
+      <div class="wk-when" id="wk-when" role="group" aria-label="Which drawing">
+        <button type="button" data-when="evening" aria-pressed="true">Evening</button>
+        <button type="button" data-when="morning" aria-pressed="false">Before dawn</button>
       </div>
+      <SkyPanorama id="wk-pano" words label="The horizon all the way round, from north through east, south and west back to north. What it shows is listed after it."><span id="wk-ring-cap">The whole horizon unrolled, north at both ends.</span></SkyPanorama>
       <div class="planets" id="wk-planets"></div>
     </div>
   </section>
 
+  <div class="wk-pair">
   <section class="row wide" aria-labelledby="h-met">
     <div class="hang"><h2 id="h-met">Meteor showers</h2><p class="note" id="wk-met-note">The year's main showers. The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.</p></div>
     <ul class="next" id="wk-met-next"></ul>
@@ -247,6 +231,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     </details>
   </section>
 
+  </div>
+
   <section class="row wide how" aria-labelledby="h-how">
     <div class="hang"><h2 id="h-how">How it is worked out</h2></div>
     <details class="fold"><summary>The sums and their sources</summary>
@@ -270,7 +256,8 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
   import { showerNight } from '../../lib/sky/upcoming';
   import { dayText } from '../../lib/day';
   import { herePlace, keepPlace } from '../../lib/sky/remember';
-  import { moment, toSky, planetFromEarth, moonSky } from '../../lib/sky/place';
+  import { moment } from '../../lib/sky/place';
+  import { wayOf, heightOf } from '../../lib/sky/words';
   import { CITIES, clockIn, clocksDiffer, dayIn } from '../../lib/sky/cities';
   import { see3d } from '../../lib/sky/see3d';
   import { glance, topLine, planetRow, ten } from '../../lib/sky/glance';
@@ -427,11 +414,9 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     // the same night as the lines above it, so that the drawings and the words cannot disagree about when "now" is
     const edges = { evening: night.evening, morning: night.morning, dark: night.night }, pw = planetsWeek(start, p.lat, p.lon, edges);
     $('wk-dusk-note').textContent = edges.dark ? `${edges.evening.getTime() - start.getTime() < 60000 ? 'Now' : `Around ${at(edges.evening)}`}, when it is dark enough to look. The drawings show that moment and again before dawn. A planet is listed as up once it is ten degrees above the horizon, the same rule as the home page and the sky map.` : 'The Sun does not get far enough below the horizon here this week for a dark sky.';
-    document.querySelectorAll<HTMLElement>('.ring').forEach((f) => { f.hidden = !edges.dark; });
-    drawRing('wk-ring', p.lat, p.lon, edges.evening, pw);
-    drawRing('wk-ring2', p.lat, p.lon, edges.morning, pw);
-    $('wk-ring-cap').textContent = `${edges.evening.getTime() - start.getTime() < 60000 ? `Now, about ${at(edges.evening)}` : `The evening, about ${at(edges.evening)}`}: the whole horizon unrolled, north at both ends. Height above the ground goes up the side.`;
-    $('wk-ring2-cap').textContent = `Before dawn, about ${at(edges.morning)}: the same way round.`;
+    const dawn = !!first?.look && +clockIn(first.look.from, zone).slice(0, 2) < 12;
+    dusk = { p, edges, at, mode: dawn ? 'morning' : 'evening', now: edges.evening.getTime() - start.getTime() < 60000 };
+    drawDusk();
     const box = $('wk-planets'); box.replaceChildren();
     if (!night.night) box.append(el('p', 'sub', 'The sky does not get dark here this week, so the planets are not listed. The sky map shows where they stand.'));
     else for (const k of pw) {
@@ -494,44 +479,29 @@ const ROWS = eclipses.eclipses.map((e) => { const d = new Date(e.at); return { a
     $('wk-met-note').textContent = `The year's main showers. ${SHOWERS.filter((s) => showerActive(s, start, zone)).length ? `Active this week: ${list(SHOWERS.filter((s) => showerActive(s, start, zone)).map((s) => s.name))}. ` : 'None of them is active this week. '}The rate is what a keen observer would count in an hour under a perfect dark sky, with the radiant overhead. Real skies give fewer.`;
   }
 
-  function drawRing(id: string, lat: number, lon: number, when: Date, pw: ReturnType<typeof planetsWeek>): void {
-    const s = $(id); s.querySelectorAll(':scope > :not(title)').forEach((n) => n.remove());
-    const W = 1000, H = 440, L = 84, R = 20, T = 20, B = 52;
-    // the objects that are up, found first so the height of the chart fits them: no empty sky above the highest
-    const m = moment(when, lat, lon), moon = moonSky(m);
-    const marks: { az: number; alt: number; name: string; kind: string; r: number }[] = [];
-    if (moon.altDeg > 0) marks.push({ az: moon.azDeg, alt: moon.altDeg, name: 'Moon', kind: 'moon', r: 15 });
-    for (const k of pw) { const a = toSky(planetFromEarth(k.id, m.T).dir, m); if (a.altDeg > 0) marks.push({ az: a.azDeg, alt: a.altDeg, name: k.name, kind: 'planet', r: Math.max(6, Math.min(13, 9 - k.mag * 1.2)) }); }
-    marks.sort((a, b) => a.az - b.az);
-    const top = Math.min(90, Math.max(30, Math.ceil((Math.max(0, ...marks.map((k) => k.alt)) + 12) / 15) * 15));
-    const x = (az: number) => L + (az / 360) * (W - L - R), y = (a: number) => T + (1 - Math.max(0, a) / top) * (H - T - B);
-    s.append(svg('rect', { x: L, y: T, width: W - L - R, height: H - T - B, class: 'sky' }));
-    for (let a = 15; a < top; a += 15) { s.append(svg('line', { x1: L, x2: W - R, y1: y(a), y2: y(a), class: 'grid' })); s.append(svg('text', { x: L - 10, y: y(a) + 13, class: 'ax', 'text-anchor': 'end' }, `${a}°`)); }
-    s.append(svg('line', { x1: L, x2: W - R, y1: y(0), y2: y(0), class: 'horizon' }));
-    for (const [az, w] of [[0, 'N'], [45, 'NE'], [90, 'E'], [135, 'SE'], [180, 'S'], [225, 'SW'], [270, 'W'], [315, 'NW'], [360, 'N']] as const) {
-      s.append(svg('text', { x: x(az), y: H - 14, class: 'ax', 'text-anchor': az === 0 ? 'start' : az === 360 ? 'end' : 'middle' }, w));
-    }
-    // every dot is an obstacle; each name tries right, then left, level, then below and above, and takes the first spot that is clear and inside the chart
-    const boxes: [number, number, number, number][] = marks.map((k) => [x(k.az) - k.r - 4, y(k.alt) - k.r - 4, x(k.az) + k.r + 4, y(k.alt) + k.r + 4]);
-    const hit = (a: number[], b: number[]) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
-    marks.forEach((k, i) => {
-      const cx = x(k.az), cy = y(k.alt), wide = k.name.length * 23 + 12;
-      let best: { tx: number; ty: number; right: boolean } | null = null;
-      search: for (const dy of [12, 60, -36, 108, -84]) for (const right of [true, false]) {
-        const tx = right ? cx + k.r + 10 : cx - k.r - 10, ty = cy + dy;
-        const box = [right ? tx : tx - wide, ty - 36, right ? tx + wide : tx, ty + 10];
-        if (box[0] < L || box[2] > W - R || box[1] < T || box[3] > H - B) continue;
-        if (boxes.some((o, j) => j !== i && hit(box, o))) continue;
-        best = { tx, ty, right }; break search;
-      }
-      if (!best) best = { tx: cx + k.r + 10, ty: cy + 12, right: cx + wide + k.r < W - R };
-      boxes.push([best.right ? best.tx : best.tx - wide, best.ty - 36, best.right ? best.tx + wide : best.tx, best.ty + 10]);
-      const g = svg('g', { class: k.kind });
-      g.append(svg('circle', { cx, cy, r: k.r }), svg('text', { x: best.tx, y: best.ty, 'text-anchor': best.right ? 'start' : 'end' }, k.name));
-      s.append(g);
-    });
-    if (!marks.length) s.append(svg('text', { x: W / 2, y: H / 2 - 10, class: 'ax', 'text-anchor': 'middle' }, 'Nothing bright is above the horizon'));
+  /** The drawing once it is dark, in the evening or before dawn: the Moon, planets and brightest stars that are well up. */
+  let dusk: { p: ReturnType<typeof herePlace>; edges: { evening: Date; morning: Date; dark: unknown }; at: (d: Date) => string; mode: 'evening' | 'morning'; now: boolean } | null = null;
+  async function drawDusk(): Promise<void> {
+    const shown = dusk; if (!shown) return;
+    const { p, edges, at, mode } = shown, fig = document.querySelector<HTMLElement>('.dusk .pano')!;
+    fig.hidden = $('wk-when').hidden = !edges.dark;
+    if (!edges.dark) return;
+    document.querySelectorAll<HTMLElement>('#wk-when button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.when === mode)));
+    const when = edges[mode];
+    $('wk-ring-cap').textContent = `${mode === 'morning' ? 'Before dawn' : shown.now ? 'Now' : 'The evening'}, about ${at(when)}: the whole horizon unrolled, north at both ends. It shows the Moon, the planets and the brightest stars that are at least 10 degrees up.`;
+    try {
+      const [{ brightSky }, { brightest }, { panorama }] = await Promise.all([import('../../lib/sky/opening'), import('../../lib/sky/bright'), import('../../lib/sky/panorama')]);
+      const data = await brightSky();
+      if (shown !== dusk || mode !== shown.mode) return;
+      const listed = brightest(moment(when, p.lat, p.lon), when, data.stars, data.placed, (i) => { const n = data.names.get(i); return n ? [n] : null; });
+      panorama($('wk-pano') as unknown as SVGSVGElement, { lat: p.lat, lon: p.lon, when, data, listed });
+      $('wk-pano-words').replaceChildren(...listed.map((k) => el('li', undefined, `${k.name}${k.kind === 'planet' ? ', a planet' : ''}: ${heightOf(k.alt)} in the ${wayOf(k.az)}.`)));
+    } catch { fig.hidden = $('wk-when').hidden = true; }
   }
+  $('wk-when').addEventListener('click', (e) => {
+    const b = (e.target as HTMLElement).closest('button');
+    if (b && dusk) { dusk.mode = b.dataset.when as 'evening' | 'morning'; void drawDusk(); }
+  });
 
   render();
   document.addEventListener('visibilitychange', () => { if (!document.hidden) render(); });

@@ -7,6 +7,7 @@ import { needOf } from '../data/what-it-takes';
 // constellation figures, worked out in the page for their place and time, and drawn the way the
 // sky is seen from the ground. The view can be turned, and tipped back to show the whole sky.
 import Base from '../layouts/Base.astro';
+import SkyPanorama from '../components/SkyPanorama.astro';
 import '../styles/reading.css';
 import { CITIES } from '../lib/sky/cities';
 import { pageStars } from '../lib/sky/starlist';
@@ -117,18 +118,13 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
       </section>
 
       <section class="up" id="brightest" aria-labelledby="up-h" style="scroll-margin-top: 5rem">
-        <div class="up-words">
-          <h2 class="label" id="up-h">The brightest things up now</h2>
-          <div id="sky-list" class="up-list"><p>Working it out…</p></div>
-        </div>
-        <figure class="up-ring">
-          <svg id="sky-ring" viewBox="0 0 1000 320" role="img" aria-label="The horizon all the way round, from north through east, south and west back to north, with the Sun, the Moon and the planets placed at their height and direction."></svg>
-          <figcaption><b data-k="diagram">A diagram.</b> The whole horizon unrolled, north at both ends. Height above the ground goes up the side; anything under the line is below the horizon and cannot be seen.<span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-        </figure>
+        <h2 class="label" id="up-h">The brightest things up now</h2>
+        <SkyPanorama id="sky-ring" label="The horizon all the way round, from north through east, south and west back to north, with the things listed here placed at their height and direction.">The whole horizon unrolled, north at both ends, with the things listed here where they stand.</SkyPanorama>
+        <div id="sky-list" class="up-list"><p>Working it out…</p></div>
       </section>
 
       <section class="colophon">
-        <details class="col-use fold" open>
+        <details class="col-use fold">
           <summary class="label">Using the picture</summary>
           <p>The picture shows the sky as you would see it standing outside, facing the way written on the ground at the foot of the view. Drag the picture to turn round or to look higher. <span class="touch">Pinch with two fingers to look closer.</span><span class="mouse">Roll the mouse wheel, or pinch a trackpad, to look closer.</span></p>
           <p>Slide the bar to move through the night and watch the sky turn. <span class="touch">Touch</span><span class="mouse">Click</span> any bright star, a planet or the Moon to find out what it is.</p>
@@ -137,7 +133,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
           <p>A bigger dot is a brighter star. The colours follow measurements of each star: blue-white stars are the hottest and orange ones the coolest. Things close to the ground may be hidden by houses, trees or haze.</p>
           <p><a href="/stars">Meet a star</a> has a page for every star on the map. <a href="/sky/week">Sky this week</a> says what to look for over the next seven days, and <a href="/sky/events">Sky events</a> lists the planet pairings, oppositions, widest views of Mercury and Venus, eclipses and Moon extremes worth planning for over the next two years.</p>
         </details>
-        <details class="col-how fold" open>
+        <details class="col-how fold">
           <summary class="label">How it is worked out</summary>
           <p>Nothing here is looked up from a service. The page works out the sky itself from your place and the time on your device.</p>
           <ul>
@@ -159,8 +155,10 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
-  import { glance, moonLine, planetsLine } from '../lib/sky/glance';
+  import { comingEvening, glance, moonLine, planetsLine, ten } from '../lib/sky/glance';
+  import { nightEdges } from '../lib/sky/week';
   import { brightest } from '../lib/sky/bright';
+  import { panorama } from '../lib/sky/panorama';
   import { seen, tonightAt, whichEvening, type Pos } from '../lib/sky/tonight';
   import { fromEquator2000 } from '../lib/sky/place';
 
@@ -353,7 +351,6 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     dayNote.hidden = false;
   }
   // on an upright phone the instructions under the map start folded
-  if (matchMedia('(max-width: 35em) and (min-height: 480px)').matches) for (const d of document.querySelectorAll<HTMLDetailsElement>('details.fold')) d.open = false;
 
   function fill(parts: HTMLElement[]): void {
     const shut = el('button', 'Close', 'sky-card-shut') as HTMLButtonElement; shut.type = 'button';
@@ -428,13 +425,29 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   /** What is above the horizon, all round, in words. Worked out from the sums, not read off the picture, so it does not depend on which way the view is turned. */
   let landed = false;
   function upNow(m: Moment): void {
-    const sun = toSky(sunFromEarth(m.T), m), moon = moonSky(m), out: string[] = [];
+    const sun = toSky(sunFromEarth(m.T), m), out: string[] = [];
     // the heading follows the hour: by day it is not 'tonight'
     $('sky-label').textContent = sun.altDeg > 0 ? (Number(shift.value) + dayShift === 0 ? 'The sky now' : 'The sky by day') : 'The sky tonight';
     const at = when(), now = Math.abs(at.getTime() - Date.now()) < 5 * 60000;
-    $('up-h').textContent = now ? 'The brightest things up now' : `The brightest things up at ${clockIn(at, where.zone)}`;
-    if (sun.altDeg > 0) out.push(`The Sun is up, ${whereabouts(sun)}, so the stars are hidden by daylight. Choose "Tonight" to see the sky after dark.`);
-    const found = data ? brightest(m, at, data.stars, data.placed, (i) => { const known = every[i], name = data!.names.get(i) ?? (Array.isArray(known) ? known[0] : known); return name ? [name, Array.isArray(known) ? known[1] : undefined] : null; }, sun.altDeg > 0 ? 0 : 8) : [];
+    // while the Sun is up the list and the drawing are of the night to come: from full dark, or where it never gets
+    // that dark, its darkest moment. The map above stays on the time shown.
+    let then = at, thenM = m, thenSun = sun, heading = now ? 'The brightest things up now' : `The brightest things up at ${clockIn(at, where.zone)}`;
+    if (sun.altDeg > 0) {
+      const full = nightEdges(at, where.lat, where.lon, -18, 0), sunAlt = (d: Date) => { const x = moment(d, where.lat, where.lon); return toSky(sunFromEarth(x.T), x).altDeg; };
+      let pick = full.evening;
+      if (!full.dark) { pick = at; let low = sun.altDeg; for (let t = at.getTime(); t <= at.getTime() + 86400000; t += 600000) { const a = sunAlt(new Date(t)); if (a < low) { low = a; pick = new Date(t); } } }
+      pick = ten(pick);
+      const x = moment(pick, where.lat, where.lon), s = toSky(sunFromEarth(x.T), x);
+      const is = `The Sun is up${now ? ' now' : ` at ${clockIn(at, where.zone)}`}, ${whereabouts(sun)}.`;
+      if (s.altDeg <= 0) {
+        then = pick; thenM = x; thenSun = s;
+        heading = `The brightest things up ${full.dark ? 'once it is dark' : 'at the darkest moment'}, about ${clockIn(pick, where.zone)}`;
+        out.push(full.dark ? `${is.slice(0, -1)}, as the map above shows.` : is);
+      } else out.push(`${is} It does not set here that night, so the stars stay hidden by daylight.`);
+    }
+    $('up-h').textContent = heading;
+    const day = thenSun.altDeg > 0;
+    const found = data ? brightest(thenM, then, data.stars, data.placed, (i) => { const known = every[i], name = data!.names.get(i) ?? (Array.isArray(known) ? known[0] : known); return name ? [name, Array.isArray(known) ? known[1] : undefined] : null; }, day ? 0 : 8) : [];
     const rows = found.map((k) => {
       const p = el('p', ''), name = k.href ? el('a', k.name) : el('span', k.name);
       if (k.href) (name as HTMLAnchorElement).href = k.href;
@@ -442,65 +455,22 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
       return p;
     });
     if (rows.length) out.push(`Brightest first. Anything less than 10 degrees above the horizon is left out.`);
-    else if (sun.altDeg <= 0) out.push('Nothing bright is well up at this moment.');
+    else if (!day) out.push('Nothing bright is well up at this moment.');
     // a planet just risen is drawn on the map and on Home, so it is named here too
-    const low = sun.altDeg > 0 ? [] : PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').filter((id) => { const h = toSky(planetFromEarth(id, m.T).dir, m).altDeg; return h > 0 && h < 10; }).map((id) => PLANET_NAMES[id]);
+    const low = day ? [] : PLANETS.filter((id) => id !== 'uranus' && id !== 'neptune').filter((id) => { const h = toSky(planetFromEarth(id, thenM.T).dir, thenM).altDeg; return h > 0 && h < 10; }).map((id) => PLANET_NAMES[id]);
     if (low.length) rows.push(el('p', `Up, but still too low to see well: ${low.join(', ')}.`));
-    if (rows.length && sun.altDeg <= 0) rows.push(el('p', 'A planet usually shines with a steady light, while a star twinkles, most of all low down. Something that moves as you watch is an aeroplane or a satellite.'));
+    if (rows.length && !day) rows.push(el('p', 'A planet usually shines with a steady light, while a star twinkles, most of all low down. Something that moves as you watch is an aeroplane or a satellite.'));
     list.replaceChildren(...out.map((t) => el('p', t)), ...rows);
     // a link to this list lands on its heading once the list is there
     if (rows.length && location.hash === '#brightest' && !landed) { landed = true; requestAnimationFrame(() => $('brightest').scrollIntoView()); }
-    ring(m, sun, moon);
+    // the drawing shows what the list names, at the same moment
+    if (data) panorama($('sky-ring') as unknown as SVGSVGElement, { lat: where.lat, lon: where.lon, when: then, data, listed: found, ...(day && { sun: thenSun }) });
   }
 
-  let lastRing: [Moment, { altDeg: number; azDeg: number }, { altDeg: number; azDeg: number; lit: number }] | null = null;
-  let ringW = 0;
-  new ResizeObserver((e) => { const w = Math.round(e[0].contentRect.width); if (lastRing && Math.abs(w - ringW) > 8) { ringW = w; ring(...lastRing); } }).observe(document.querySelector('.up-ring')!);
-  /** The horizon unrolled: bearing across, height up. Planets too faint for the eye are drawn faint. */
-  function ring(m: Moment, sun: { altDeg: number; azDeg: number }, moon: { altDeg: number; azDeg: number; lit: number }): void {
-    const svg = document.getElementById('sky-ring'); if (!svg) return;
-    lastRing = [m, sun, moon];
-    // drawn at the size it is shown, so the words stay at reading size on a phone
-    const W = Math.max(320, Math.round(svg.getBoundingClientRect().width || 1000)), L = 30, R = W - 12;
-    svg.setAttribute('viewBox', `0 0 ${W} 300`);
-    const X = (az: number) => L + (az / 360) * (R - L), Y = (alt: number) => 230 - (Math.max(-18, Math.min(75, alt)) / 75) * 200;
-    const ns = 'http://www.w3.org/2000/svg';
-    const mk = (tag: string, at: Record<string, string | number>, text?: string) => { const e = document.createElementNS(ns, tag); for (const k in at) e.setAttribute(k, String(at[k])); if (text) e.textContent = text; return e; };
-    const parts: Element[] = [];
-    parts.push(mk('rect', { x: L, y: 230, width: R - L, height: 70, class: 'r-ground' }));
-    for (const h of [30, 60]) parts.push(mk('line', { x1: L, x2: R, y1: Y(h), y2: Y(h), class: 'r-grid' }), mk('text', { x: L - 6, y: Y(h) + 4, class: 'r-alt', 'text-anchor': 'end' }, `${h}°`));
-    parts.push(mk('line', { x1: L, x2: R, y1: 230, y2: 230, class: 'r-horizon' }));
-    ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW', 'N'].forEach((d, i) => { if (W > 600 || d.length === 1) parts.push(mk('text', { x: X(i * 45), y: 290, class: d.length === 1 ? 'r-dir big' : 'r-dir', 'text-anchor': 'middle' }, d)); });
-    type It = { name: string; alt: number; az: number; kind: string };
-    const items: It[] = [
-      { name: 'Sun', alt: sun.altDeg, az: sun.azDeg, kind: 'sun' },
-      { name: 'Moon', alt: moon.altDeg, az: moon.azDeg, kind: 'moon' },
-      ...PLANETS.map((id) => { const k = toSky(planetFromEarth(id, m.T).dir, m); return { name: PLANET_NAMES[id], alt: k.altDeg, az: k.azDeg, kind: id === 'uranus' || id === 'neptune' ? 'faint' : 'planet' }; }),
-    ].sort((a, b) => a.az - b.az);
-    // each name goes just above its mark, or is moved up (then below the mark) until it is clear of the names already placed
-    const placed: { a: number; b: number; t: number; u: number }[] = [];
-    const clear = (a: number, b: number, t: number, u: number) => placed.every((p) => b < p.a - 4 || a > p.b + 4 || u < p.t - 2 || t > p.u + 2);
-    // no name is laid over another thing's mark, the Moon's large one least of all
-    const radius = (k: string) => (k === 'sun' ? 11 : k === 'moon' ? 9 : k === 'faint' ? 3 : 5);
-    const dots = items.map((it) => ({ a: X(it.az) - radius(it.kind), b: X(it.az) + radius(it.kind), t: Y(it.alt) - radius(it.kind), u: Y(it.alt) + radius(it.kind) }));
-    for (const [i, it] of items.entries()) {
-      const x = X(it.az), y = Y(it.alt), below = it.alt < 0;
-      const free = (a: number, b: number, t: number, u: number) => clear(a, b, t, u) && dots.every((d, j) => j === i || b < d.a || a > d.b || u < d.t || t > d.u);
-      const g = mk('g', { class: `r-${it.kind}${below ? ' below' : ''}` });
-      g.append(mk('circle', { cx: x, cy: y, r: radius(it.kind) }));
-      // below the ground only the Sun and the Moon are named, to say where they will rise
-      if (!below || it.kind === 'sun' || it.kind === 'moon') {
-        const anchor = x < L + 30 ? 'start' : x > R - 30 ? 'end' : 'middle';
-        const w = it.name.length * 7.6 + 4, a0 = anchor === 'start' ? x : anchor === 'end' ? x - w : x - w / 2;
-        const tries = [0, 1, 2, 3, 4].map((n) => y - 14 - n * 17).concat([y + 26, y + 43]);
-        const ty = tries.find((t) => free(a0, a0 + w, t - 12, t + 3)) ?? tries.find((t) => clear(a0, a0 + w, t - 12, t + 3)) ?? tries[0];
-        placed.push({ a: a0, b: a0 + w, t: ty - 12, u: ty + 3 });
-        g.append(mk('text', { x, y: ty, 'text-anchor': anchor }, it.name));
-      }
-      parts.push(g);
-    }
-    svg.replaceChildren(...parts);
-  }
+  // the folded notes are printed too
+  let shut: HTMLDetailsElement[] = [];
+  addEventListener('beforeprint', () => { shut = [...document.querySelectorAll<HTMLDetailsElement>('details.fold:not([open])')]; for (const d of shut) d.open = true; });
+  addEventListener('afterprint', () => { for (const d of shut) d.open = false; });
 
   function pick(e: PointerEvent): void {
     const b = canvas.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top;
@@ -528,7 +498,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   function showGlance(): void {
     const g = glance(new Date(), where.lat, where.lon, (d) => clockIn(d, where.zone));
     const at = (d: Date) => clockIn(d, where.zone);
-    $('glance-head').textContent = g.headline;
+    $('glance-head').textContent = g.headline + comingEvening(g, new Date(), where.lat, where.lon, at, where.zone);
     const rows: [string, string][] = [];
     rows.push(['Dark', g.dark ? `${g.evening.getTime() - Date.now() < 60000 ? 'Now' : `From about ${at(g.evening)}`} until about ${at(g.morning)}` : 'Not properly dark tonight']);
     rows.push(['Moon', `${g.moon.name}, ${moonLine(g, at)}`]);
@@ -748,7 +718,10 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
 
 <style is:inline>
   .sky-note .short { display: none; }
-  .fold > summary { list-style: none; cursor: default; }
+  .fold > summary { list-style: none; cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
+  .fold > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; }
+  .fold[open] > summary::after { content: '\2212'; }
+  @media print { .fold::details-content { content-visibility: visible; } .fold > summary::after { content: none; } }
   .fold > summary::-webkit-details-marker { display: none; }
   .touch { display: none; }
   @media (pointer: coarse) { .touch { display: inline; } .mouse { display: none; } }
@@ -759,9 +732,6 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     .sky-head > :is(.sky-hint, .sky-glance-link) { display: none; }
     .sky-note .long { display: none; }
     .sky-note .short { display: inline; }
-    .fold > summary { cursor: pointer; min-height: 48px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule); }
-    .fold > summary::after { content: '+'; color: var(--accent); font-size: 1.3rem; }
-    .fold[open] > summary::after { content: '\2212'; }
   }
   @media (max-width: 35em) and (min-height: 480px) { .sky .sky-dock a { font: 400 .9375rem/1 var(--r-serif); letter-spacing: normal !important; text-decoration: none; } }
 </style>
@@ -813,7 +783,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   .tick { display: flex; gap: .6rem; align-items: center; font: 300 1rem var(--r-serif); color: var(--ink-soft); min-height: 36px; }
   .tick input { accent-color: #e9c48a; width: 18px; height: 18px; }
 
-  /* below the sky: what is up, as words beside the horizon unrolled, then a two-column colophon */
+  /* below the sky: tonight's verdict, the horizon unrolled with what it shows listed, then a two-column colophon */
   .sky-rest { max-width: var(--page); margin: 0 auto; padding: clamp(40px, 6vw, 80px) var(--gutter) clamp(48px, 7vw, 96px); }
   .glance { scroll-margin-top: 80px; margin: 0 0 clamp(40px, 6vw, 72px); padding-bottom: clamp(32px, 5vw, 56px); border-bottom: 1px solid var(--rule); }
   .glance-head { font: 300 clamp(1.45rem, 3.4vw, 2.1rem)/1.3 var(--r-serif); color: var(--ink); margin: .4rem 0 1.4rem; max-width: 40rem; min-height: 3.9em; }
@@ -828,31 +798,25 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   @media (max-width: 35em) { .glance-facts :global(div) { grid-template-columns: minmax(0, 1fr); gap: 0; } }
   .sky-glance-link { display: inline-flex; align-items: center; min-height: 44px; margin-top: .2rem; font: 400 1.0625rem/1.5 var(--serif); color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; }
   .sky-glance-link:hover, .sky-glance-link:focus-visible { border-bottom-color: var(--accent); }
-  .up { display: grid; grid-template-columns: minmax(0, 20rem) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+  .sky-rest .up h2 { margin: 0 0 .8rem; }
+  .up .up-list { margin-top: 1.4rem; max-width: 40rem; }
+  /* wide: the drawing right across, then the verdict on the left and the list on the right */
+  @media (min-width: 68em) {
+    .sky-rest { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: 4rem; grid-template-rows: auto auto auto auto; }
+    .up { grid-column: 1 / -1; grid-row: 1 / 4; display: grid; grid-template-columns: subgrid; grid-template-rows: subgrid; }
+    .up h2, .up :global(.pano) { grid-column: 1 / -1; }
+    .up .up-list { grid-column: 2; grid-row: 3; margin-top: 2.5rem; }
+    .sky-rest .glance { grid-column: 1; grid-row: 3; align-self: start; margin: 2.5rem 0 0; border: 0; padding: 0; }
+    .colophon { grid-column: 1 / -1; }
+  }
   .sky-rest .up-list :global(p) { font: 300 1.12rem/1.55 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
   .sky-rest .up-list :global(p:first-child) { font-size: 1.35rem; line-height: 1.4; color: var(--ink); }
-  .up-ring { margin: 0; }
-  .up-ring svg { width: 100%; height: 300px; display: block; overflow: visible; }
-  .up-ring figcaption { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; max-width: 40rem; }
-  .up-ring :global(.r-ground) { fill: #0f0d0b; }
-  .up-ring :global(.r-grid) { stroke: rgba(236,231,220,.08); stroke-dasharray: 2 6; }
-  .up-ring :global(.r-horizon) { stroke: rgba(236,231,220,.45); }
-  .up-ring :global(.r-alt), .up-ring :global(.r-dir) { font: 400 11px var(--r-mono); fill: var(--ink-faint); letter-spacing: .06em; }
-  .up-ring :global(.r-dir.big) { fill: var(--ink-soft); font-size: .9375rem; }
-  .up-ring :global(g text) { font: 400 15px var(--r-serif); fill: var(--ink); paint-order: stroke; stroke: #0b0b0c; stroke-width: 4px; }
-  .up-ring :global(.r-sun circle) { fill: #f6d38e; }
-  .up-ring :global(.r-moon circle) { fill: #e8e3d6; }
-  .up-ring :global(.r-planet circle) { fill: #e9c48a; }
-  .up-ring :global(.r-faint circle) { fill: #8eaeff; }
-  @media (min-width: 112.5em) { .up-ring :global(g text) { font-size: 17px; } }
-  .up-ring :global(.r-faint text) { fill: var(--ink-faint); font-size: .9375rem; }
-  .up-ring :global(g.below) { opacity: .35; }
   .colophon { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 5vw, 80px); margin-top: clamp(48px, 7vw, 96px); padding-top: 2rem; border-top: 1px solid var(--rule); }
   .sky-rest .colophon p, .sky-rest .colophon li { font: 300 .98rem/1.6 var(--r-serif); color: var(--ink-soft); margin: 0 0 .8rem; }
   .colophon ul { margin: 0 0 .8rem; padding-left: 1.1rem; }
   .colophon .label { margin-bottom: 1rem; }
   .colophon a { color: var(--ink); text-decoration-color: rgba(233,196,138,.5); text-underline-offset: .18em; }
-  @media (max-width: 47.5em) { .up, .colophon { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 47.5em) { .colophon { grid-template-columns: minmax(0, 1fr); } }
 
 
   /* on a wide screen the controls are one bar: the time slider runs right across, and under it the time buttons, which way to face, and place and display */

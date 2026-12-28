@@ -1,0 +1,32 @@
+---
+// The frame for the drawing in lib/sky/panorama.ts. The caption's words go in the slot; `words` adds a list for
+// screen readers where the page has no list of its own beside the drawing.
+interface Props { id: string; label: string; words?: boolean }
+const { id, label, words = false } = Astro.props;
+---
+<figure class="pano">
+  <svg id={id} viewBox="0 0 1000 440" role="img" aria-label={label}></svg>
+  {words && <ul class="vh" id={`${id}-words`}></ul>}
+  <figcaption><b data-k="diagram">A diagram.</b> <slot /><span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
+
+<style is:global>
+  .pano { margin: 0; min-width: 0; }
+  .pano svg { display: block; width: 100%; height: 330px; border: 1px solid var(--rule); border-radius: 4px; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  @media (min-width: 37.5em) { .pano svg { height: 380px; } }
+  @media (min-width: 62.5em) { .pano svg { height: 440px; } }
+  .pano figcaption { font: 300 .98rem/1.45 var(--r-serif); color: var(--ink-faint); margin-top: .6rem; max-width: 46rem; }
+  .pano .p-grid { stroke: rgba(236, 231, 220, .09); stroke-dasharray: 2 6; }
+  .pano .p-line { fill: none; stroke: rgba(190, 200, 230, .17); }
+  .pano text { font: 400 15px var(--r-serif); fill: #ece7dc; }
+  .pano .p-name { paint-order: stroke; stroke: rgba(9, 11, 20, .8); stroke-width: 3px; }
+  .pano .p-figure { font: italic 300 13.6px var(--r-serif); fill: #9d9cae; }
+  .pano .p-scale, .pano .p-way { font: 400 13.6px var(--r-mono); fill: #a8a296; letter-spacing: .04em; }
+  .pano circle.p-star { fill: #fff; }
+  .pano circle.p-planet { fill: #ffd9a0; }
+  .pano circle.p-moon { fill: #e8e3d6; }
+  .pano circle.p-sun { fill: #f6d38e; }
+  .pano text.p-planet { fill: var(--accent); }
+  .pano .p-ground { fill: #0b0b0d; }
+  @media (min-width: 112.5em) { .pano .p-name { font-size: 17px; } }
+</style>
