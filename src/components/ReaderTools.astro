@@ -3,8 +3,8 @@
 // Loads nothing from anyone else. It stores only what the reader asks it to: "Save this page" and, on a lesson, "Mark as read" keep a note in this browser (src/lib/keep.ts). Sharing uses the browser's own share menu, or copies the address.
 import { mistakeLink } from '../lib/reader';
 import { lessonOf } from '../lib/keep';
-interface Props { title: string; path: string; variant?: 'foot' | 'top' }
-const { title, path, variant = 'foot' } = Astro.props;
+interface Props { title: string; path: string; variant?: 'foot' | 'top'; lessonFirst?: boolean }
+const { title, path, variant = 'foot', lessonFirst = false } = Astro.props;
 const url = new URL(path, Astro.site).toString();
 const lesson = lessonOf(path);
 ---
@@ -12,10 +12,10 @@ const lesson = lessonOf(path);
   <div class="rt-row">
     <div class="rt-group" aria-label="Keep">
       <button type="button" class="rt-btn" data-save data-long={variant === 'top' ? 'Saved: remove' : undefined} hidden>{variant === 'top' ? 'Save' : <Fragment>Save<span class="rt-rest"> this page</span></Fragment>}</button>
-      {lesson && <button type="button" class="rt-btn" data-read data-long={variant === 'top' ? 'Marked as read: undo' : undefined} hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
+      {lesson && !lessonFirst && <button type="button" class="rt-btn" data-read data-long={variant === 'top' ? 'Marked as read: undo' : undefined} hidden>{variant === 'top' ? 'Mark as read' : 'Mark this lesson as read'}</button>}
     </div>
     <div class="rt-group" aria-label="Share and report">
-      <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : <Fragment>Share<span class="rt-rest"> this page</span></Fragment>}</button>
+      {!lessonFirst && <button type="button" class="rt-btn" data-share hidden>{variant === 'top' ? 'Share' : <Fragment>Share<span class="rt-rest"> this page</span></Fragment>}</button>}
       <button type="button" class="rt-btn" data-print hidden>{lesson ? (variant === 'top' ? 'Print this level' : <Fragment>Print<span class="rt-rest"> this level or save as PDF</span></Fragment>) : (variant === 'top' ? 'Print' : <Fragment>Print<span class="rt-rest"> or save as PDF</span></Fragment>)}</button>
       <a class="rt-btn" href={mistakeLink(title, url)}>Report a mistake</a>
     </div>
@@ -64,6 +64,8 @@ const lesson = lessonOf(path);
 
 <script>
   import { load, write, toggleRead, toggleSaved, isRead, isSaved, onChange, announce } from '../lib/keep';
+  // a reader who tapped a question on the way to a lesson is shown it again
+  if (location.search === '?asked') document.querySelector('.asked')?.removeAttribute('hidden');
   const box = document.querySelector<HTMLElement>('.reader-tools');
   if (box) {
     const title = box.dataset.title || document.title, url = box.dataset.url || location.href;
@@ -86,7 +88,8 @@ const lesson = lessonOf(path);
     }
     // Keeping a page or a lesson: only when the reader presses the button, and only in this browser.
     const keep = box.querySelector<HTMLElement>('[data-rt-keep]')!;
-    const save = box.querySelector<HTMLButtonElement>('[data-save]')!;
+    // the row's own button, and the one beside Begin on a lesson
+    const saves = [...document.querySelectorAll<HTMLButtonElement>('button[data-save]')];
     // the row's own button, and the one where a lesson's questions end
     const reads = [...document.querySelectorAll<HTMLButtonElement>('button[data-read]')];
     const path = box.dataset.path || location.pathname, lesson = box.dataset.lesson;
@@ -94,13 +97,16 @@ const lesson = lessonOf(path);
     const show = () => {
       const k = load();
       const saved = isSaved(k, path);
-      if (saved || top) save.textContent = saved ? 'Saved: remove' : 'Save'; else save.innerHTML = 'Save<span class="rt-rest"> this page</span>'; save.setAttribute('aria-pressed', String(saved));
+      for (const save of saves) {
+        if (saved || top || !box.contains(save)) save.textContent = saved ? 'Saved: remove' : 'Save'; else save.innerHTML = 'Save<span class="rt-rest"> this page</span>';
+        save.setAttribute('aria-pressed', String(saved));
+      }
       if (lesson) for (const read of reads) { const r = isRead(k, lesson); read.textContent = r ? 'Marked as read: undo' : top && box.contains(read) ? 'Mark as read' : 'Mark this lesson as read'; read.setAttribute('aria-pressed', String(r)); }
       // at the top of a lesson the note appears only when the reader presses a button, so that nothing moves on arrival
       if (!top || pressed) keep.hidden = !(saved || (lesson && isRead(k, lesson)));
     };
-    try { localStorage.getItem('heliocodex-saved'); save.hidden = false; if (lesson) for (const read of reads) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
-    save.addEventListener('click', () => {
+    try { localStorage.getItem('heliocodex-saved'); for (const save of saves) save.hidden = false; if (lesson) for (const read of reads) read.hidden = false; show(); } catch (e) { /* storage refused: the buttons stay hidden */ }
+    for (const save of saves) save.addEventListener('click', () => {
       pressed = true;
       const k = toggleSaved(load(), path, title);
       if (!isSaved(k, path) && !isSaved(load(), path)) { note('Your saved list is full: remove a page first'); return; }

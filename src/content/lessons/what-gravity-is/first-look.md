@@ -1,15 +1,16 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Basics of Space Flight: gravity and mechanics", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter3-1/" }
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA, Apollo 15 hammer and feather drop", url: "https://nssdc.gsfc.nasa.gov/planetary/lunar/apollo_15_feather_drop.html" }
-  - { label: "The Newton Project, Principia (1687) Book III, De Mundi Systemate", url: "https://www.newtonproject.ox.ac.uk/view/texts/normalized/NATP00301" }
-  - { label: "Dyson, Eddington & Davidson, Phil. Trans. R. Soc. A 220 (1920), deflection of light at the 1919 eclipse", url: "https://zenodo.org/records/1432106" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, Tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA NSSDC Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA NSSDC, Apollo 15: the dates on the Moon", url: "https://nssdc.gsfc.nasa.gov/nmc/spacecraft/display.action?id=1971-063C" }
+  - { label: "CERN, the standard model (gravity is the weakest of the four forces)", url: "https://home.cern/science/physics/standard-model" }
+  - { label: "IAU 2006 resolutions (a planet’s own gravity pulls it nearly round)", url: "https://www.iau.org/IAU/Iau/News/PR2006/iau-2006-general-assembly-resolution-votes.aspx" }
+  - { label: "NASA, the Moon crossing the face of the Earth, seen from DSCOVR a million miles away", url: "https://science.nasa.gov/resource/from-a-million-miles-away-nasa-camera-shows-moon-crossing-face-of-earth/" }
 questions:
   - kind: recall
     q: "If you go twice as far from the middle of the Earth, what happens to the pull of gravity?"
@@ -61,7 +62,5 @@ The second is distance. The further away you go, the weaker the pull gets. But i
   <img src="/img/learn/earth-moon-dscovr-2015.jpg" alt="The whole sunlit Earth, blue with white cloud, with the grey Moon passing in front of it." width="900" height="900" loading="lazy" />
   <figcaption><b data-k="photograph">A photograph.</b> The Earth and the Moon, held together by gravity, in one frame. The DSCOVR spacecraft, about 1.6 million km (a million miles) away, caught the Moon crossing in front of the Earth in July 2015. The side of the Moon in view is the far side, which never faces the Earth. Credit: NASA/NOAA.</figcaption>
 </figure>
-
-**Two ways of seeing it.** Isaac Newton set out the rule in a book published in 1687. He showed that the force that holds the Moon in its path is the same pull that acts on falling things at the Earth's surface, and that it falls off in a regular way with distance. (The story of the apple is not in the book.) The rule still works well enough to send spacecraft to Saturn. In 1915 Albert Einstein described gravity in a different way, as the bending of space and time by anything that has mass. The two agree wherever the pull is weak, and Einstein's explanation does better where it is strong. In 1919 astronomers photographed stars close to the edge of the Sun during an eclipse and found their light had been bent by about the amount Einstein predicted. The lesson on [gravity as bent space and time](/learn/gravity-as-bent-space-and-time) tells the rest of that story.
 
 To get away from the Earth altogether you need to be moving at about 11.2 km every second. Anything slower, even if it goes up for a very long way, is pulled back in the end.

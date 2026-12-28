@@ -1,13 +1,16 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA: the Milky Way (Imagine the Universe)", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
-  - { label: "Reylé and others, The 10 parsec sample in the Gaia era (Astronomy and Astrophysics, 2021): the Gaia parallax of Proxima Centauri, credited ESA/Gaia/DPAC", url: "https://doi.org/10.1051/0004-6361/202140985" }
+  - { label: "Reylé and others, The 10 parsec sample in the Gaia era (Astronomy and Astrophysics, 2021; read in the arXiv version): the Gaia parallax of Proxima Centauri, credited ESA/Gaia/DPAC", url: "https://arxiv.org/abs/2104.14972" }
   - { label: "NASA/JPL Horizons, the position of Voyager 1 on 10 November 2026", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA, the Andromeda Galaxy", url: "https://science.nasa.gov/universe/galaxies/andromeda-galaxy/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
+  - { label: "Davis and Lineweaver 2004, expanding confusion (the edge of what we can see is now about 46 billion light years away)", url: "https://arxiv.org/abs/astro-ph/0310808" }
+  - { label: "NASA Science, Voyager 1’s pale blue dot (6 billion kilometres)", url: "https://science.nasa.gov/resource/voyager-1s-pale-blue-dot/" }
+  - { label: "Kervella, Thévenin and Lovis 2017, Proxima’s orbit around Alpha Centauri", url: "https://arxiv.org/abs/1611.03495" }
 questions:
   - kind: recall
     q: "On the football scale, how far away is the Earth?"
@@ -22,7 +25,7 @@ questions:
     a: "No. The picture squeezes the gaps to fit the page."
     why: "No picture can show both sizes and distances truly, and on the football scale Neptune is a pea 710 metres from the Sun."
 ---
-Shrink the Sun to the size of a football, 22 centimetres across, and put it on the centre spot of a football pitch.
+Put that football, 22 centimetres across, on the centre spot of a pitch and look at it from above.
 
 On that scale the Earth is a peppercorn, 2 millimetres wide, about 23.6 metres away: a short walk from the centre spot. Jupiter is a large marble, 123 metres off, out beyond the stands. Neptune is a pea, 710 metres away, somewhere in the streets round the ground.
 

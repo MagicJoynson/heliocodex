@@ -1,15 +1,15 @@
 /**
- * Pictures for the lesson "Magnetars and gamma-ray bursts". Three are real telescope pictures.
+ * Pictures for the lesson "Magnetars and gamma-ray bursts". Two are real telescope pictures.
  * The chart and the two moving drawings are diagrams and are not to scale.
  */
 import { type Scene, SOFT, ACCENT, clamp, ease, label, stars } from '../stage';
-import { type Step } from '../steps';
+import { hold, type Step } from '../steps';
 import { TAU, photoScene, dot, line } from '../kit';
 
 const backdrop = stars(90, 1967);
-const RINGS = 'A real X-ray picture from NASA’s Swift satellite, taken about an hour after the burst GRB 221009A was first detected on 9 October 2022. The bright spot is the fading glow of the burst. The rings are its X-rays bouncing off sheets of dust in our own galaxy. The dark upright line is a flaw in the camera, and the colour was chosen. Credit: NASA/Swift/A. Beardmore (University of Leicester).';
+const RING = 'A real picture in infrared light: a ring of warm dust round a magnetar, which cannot be seen in it. Credit: NASA/JPL-Caltech.';
 
-export const lens = photoScene({ src: '/img/learn/grb-221009a-swift-rings.jpg', caption: RINGS, say: ['', ''], hero: true, cover: true, zoom: [1.3, 1.42], focus: [0.2, 0.5] });
+export const lens = photoScene({ src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg', caption: RING, words: 'A ring of dust round a magnetar, in infrared. The bright spot is a cluster of young stars.', say: ['', ''], hero: true, most: 460, edge: 0.25, focus: [0.5, 0.5] });
 
 // ---- 1. the ladder of magnets
 const MAGNETS: [string, string, number][] = [['The Earth’s field', '0.00005', 5e-5], ['A strong hand magnet', '1.25', 1.25], ['An ordinary neutron star', '100 million', 1e8], ['A magnetar', 'up to 100 billion', 1e11]];
@@ -30,8 +30,8 @@ const magnets: Scene = {
 
 const ring = photoScene({
   src: '/img/learn/magnetar-sgr-1900-ring-spitzer.jpg',
-  caption: 'A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away. The magnetar itself is in the middle of the ring and does not show in infrared. The bright spots are ordinary stars. Infrared has no colour, so the colours were chosen. Credit: NASA/JPL-Caltech.',
-  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, at least 20,000 light years away'], tag: 'Infrared picture', zoom: [1, 1.12], focus: [0.5, 0.5],
+  caption: RING,
+  say: ['A ring round a magnetar', 'The magnetar is unseen in the middle, at least 20,000 light years away'], tag: 'Infrared picture', most: 520, focus: [0.5, 0.5],
 });
 
 // ---- 3. a starquake
@@ -79,13 +79,11 @@ const jets: Scene = {
   },
 };
 
-const boat = photoScene({ src: '/img/learn/grb-221009a-swift-rings.jpg', caption: RINGS, say: ['The brightest burst ever recorded', '9 October 2022, from about 2 billion light years away'], tag: 'X-ray picture', zoom: [1, 1.1], focus: [0.5, 0.5] });
-
 const kilonova = photoScene({
   src: '/img/learn/kilonova-ngc4993-hubble.jpg',
   caption: 'A real photograph: the galaxy NGC 4993, 130 million light years away, by the Hubble Space Telescope. The boxed dot is the glow left by two neutron stars that crashed together, and the three panels show it fading between 22 and 28 August 2017. The box and dates are part of the published picture. Credit: NASA and ESA. Acknowledgment: A.J. Levan (U. Warwick), N.R. Tanvir (U. Leicester), and A. Fruchter and O. Fox (STScI), CC BY 4.0.',
   say: ['Two neutron stars collided here', 'A short burst, and a glow rich in new gold'], zoom: [1, 1.1], focus: [0.5, 0.45],
 });
 
-export const steps: Step[] = [magnets, ring, quake, jets, boat, kilonova];
+export const steps: Step[] = [magnets, ring, quake, jets, hold('the jets still show how a burst as bright as that one reaches us'), kilonova];
 /** Old name, kept until the lesson layout reads `steps`. */

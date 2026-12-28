@@ -59,7 +59,7 @@ function page(c) {
   // CC BY and CC BY-SA ask for changes to be said; every picture here is at least cut down to fit
   const cut = /CC BY/.test(credit) && !c.sky && !c.drawn ? (/BY-SA/.test(credit) ? ' Cropped, and shared under the same licence.' : ' Cropped.') : '';
   const line = `${esc(credit)}.${cut}`.replace(/CC BY(-SA)? ([\d.]+)( IGO)?/g, '<span class="nb">$&</span>'); // a licence is not broken across two lines
-  return { html: `<!doctype html><meta charset="utf-8"><style>${css}</style>${art}<p class="foot"><b>${esc(kind)}</b> ${line}</p>`, credit, alt, kind };
+  return { html: `<!doctype html><meta charset="utf-8"><style>${css}${c.bg ? `body{background:${c.bg}}` : ''}</style>${art}<p class="foot"><b>${esc(kind)}</b> ${line}</p>`, credit, alt, kind };
 }
 
 const show = async (tab, n, html) => {

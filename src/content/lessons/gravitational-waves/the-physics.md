@@ -58,7 +58,7 @@ $$
 
 The power of $11/3$ is the runaway: the higher the note, the faster it climbs. Turn the formula round and the chirp mass comes straight from the signal, from $f$ and $\dot f$ alone, with no need to know the distance.
 
-**Real data: the chirp.** In the LIGO team's words, over 0.2 seconds the signal rose in frequency and strength in about 8 cycles from 35 to 150 vibrations a second. Readings of $f$ and $\dot f$ taken along that stretch all give a chirp mass close to 30 Suns, and the team take 30 as a lower estimate.
+**Real data: the chirp.** In the LIGO team's words, over 0.2 seconds the signal rose in frequency and strength in about 8 cycles from 35 to 150 vibrations a second.&#8288;<a class="src" href="https://arxiv.org/abs/1602.03837" aria-label="Source: LIGO Scientific Collaboration and Virgo Collaboration, Observation of gravitational waves from a binary black hole merger"></a> Readings of $f$ and $\dot f$ taken along that stretch all give a chirp mass close to 30 Suns, and the team take 30 as a lower estimate.
 
 Check it the other way. Integrate the formula from 35 to 150 a second with a chirp mass of 30 Suns. It gives 0.17 seconds and 8.7 cycles of the wave. The rule got from Newton's orbits and Einstein's power formula reproduces the shape of the recorded note.
 
@@ -75,7 +75,7 @@ $$
 
 Seventy Suns' worth of mass was in two bodies whose centres were 350 km apart, going round each other 75 times a second, each at about a quarter of the speed of light.
 
-**Why they must be black holes.** Ordinary stars are millions of km across. White dwarfs are thousands of km across. Neutron stars are small enough, but none is known above about two or three Suns. The only known objects of 35 Suns that fit are black holes. A black hole of 35 Suns has a horizon $2GM/c^2$ of 103 km in radius, so two of them side by side take 206 km. The separation of 350 km is only 1.7 times that, so the two were all but touching, which is why the signal stopped there: they merged.
+**Why they must be black holes.** Ordinary stars are millions of km across. White dwarfs are thousands of km across. Neutron stars are small enough, but none is known above about two or three Suns. The only known objects of 35 Suns that fit are black holes. A black hole of 35 Suns has a horizon $2GM/c^2$ of 103 km in radius, so two of them side by side take 206 km.&#8288;<a class="src" href="https://arxiv.org/abs/1608.01940" aria-label="Source: LIGO Scientific Collaboration and Virgo Collaboration, The basic physics of the binary black hole merger GW150914"></a> The separation of 350 km is only 1.7 times that, so the two were all but touching, which is why the signal stopped there: they merged.&#8288;<a class="src" href="https://arxiv.org/abs/1608.01940" aria-label="Source: LIGO Scientific Collaboration and Virgo Collaboration, The basic physics of the binary black hole merger GW150914"></a>
 
 **Checking against the full analysis.** The full analysis, matching the signal against computer solutions of Einstein's equations, found masses of 36 and 29 Suns. Their chirp mass is 28, which becomes about 30 as seen at the Earth once the stretching of the signal by the expanding universe is allowed for. The simple sum and the full one agree.
 
@@ -85,9 +85,9 @@ $$
 h \approx \frac{4}{d} \left(\frac{G \mathcal{M}}{c^2}\right)^{5/3} \left(\frac{\pi f}{c}\right)^{2/3}
 $$
 
-At the full analysis's distance of 410 megaparsecs and a frequency of 150 a second this gives ${2.4 \times 10^{-21}}$. The peak measured was ${1.0 \times 10^{-21}}$, so the simple formula overestimates by a factor of about 2.4. That is expected, not a failure: the formula assumes the orbit is seen face on and the detector is turned the best way to catch the wave, and neither was true, which can only make the measured strength smaller. It gets the size right, a few parts in $10^{21}$, but it is not a match.
+At the full analysis's distance of 410 megaparsecs and a frequency of 150 a second this gives ${2.4 \times 10^{-21}}$.&#8288;<a class="src" href="https://arxiv.org/abs/1602.03837" aria-label="Source: LIGO Scientific Collaboration and Virgo Collaboration, Observation of gravitational waves from a binary black hole merger"></a> The peak measured was ${1.0 \times 10^{-21}}$, so the simple formula overestimates by a factor of about 2.4. That is expected, not a failure: the formula assumes the orbit is seen face on and the detector is turned the best way to catch the wave, and neither was true, which can only make the measured strength smaller. It gets the size right, a few parts in $10^{21}$, but it is not a match.
 
-**The proof before the waves.** The pulsar PSR B1913+16, found by Russell Hulse and Joseph Taylor in 1974, is in an 8-hour orbit with another neutron star. The same power formula says the orbit should shrink at a set rate. After 35 years of timing, Joel Weisberg and Yuping Huang found the measured shrinking to be 0.9983 of the prediction, give or take 0.0016.
+**The proof before the waves.** The pulsar PSR B1913+16, found by Russell Hulse and Joseph Taylor in 1974, is in an 8-hour orbit with another neutron star. The same power formula says the orbit should shrink at a set rate. After 35 years of timing, Joel Weisberg and Yuping Huang found the measured shrinking to be 0.9983 of the prediction, give or take 0.0016.&#8288;<a class="src" href="https://arxiv.org/abs/1606.02744" aria-label="Source: Weisberg and Huang, Relativistic measurements from timing the binary pulsar PSR B1913+16"></a>
 
 **Try it yourself.** The Sun and Jupiter also give out gravitational waves. Using the power formula, with Jupiter's mass ${1.90 \times 10^{27}}$ kg, the Sun's ${1.99 \times 10^{30}}$ kg, and a separation of ${7.78 \times 10^{11}}$ m, how much power do they send out?
 

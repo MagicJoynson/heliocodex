@@ -10,6 +10,9 @@ sources:
   - { label: "Lemaître, A homogeneous universe of constant mass and increasing radius (1927; English republication, General Relativity and Gravitation, 2013)", url: "https://doi.org/10.1007/s10714-013-1548-3" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Nobel Prize in Physics 1978: Penzias and Wilson", url: "https://www.nobelprize.org/prizes/physics/1978/summary/" }
+  - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (67.4 km a second per megaparsec)", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "Riess and others, the local value of the Hubble constant (73.04 km a second per megaparsec)", url: "https://arxiv.org/abs/2112.04510" }
+  - { label: "Nobel Prize in Physics 1978, press release: Penzias and Wilson of Bell Telephone Laboratories, Holmdel, New Jersey", url: "https://www.nobelprize.org/prizes/physics/1978/press-release/" }
 questions:
   - kind: recall
     q: "What do astronomers find about the speed of distant galaxies?"

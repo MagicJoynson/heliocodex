@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, moons of the Solar System", url: "https://science.nasa.gov/solar-system/moons/" }
   - { label: "NASA/JPL, planetary satellite orbits (the count)", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
@@ -9,6 +9,11 @@ sources:
   - { label: "NASA NSSDC Jovian satellite fact sheet (Io, Ganymede, Callisto radii)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "NASA NSSDC Saturnian satellite fact sheet (Titan radius 2,575 km)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" }
   - { label: "NASA NSSDC Mercury fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html" }
+  - { label: "NASA Science, Jupiter facts (Galileo saw the four large moons in 1610; most moons named for figures linked to Zeus)", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
+  - { label: "NASA Science, Uranus facts (moons named for characters from Shakespeare and Pope)", url: "https://science.nasa.gov/uranus/facts/" }
+  - { label: "NASA Science, Titan (thick air, clouds and rain of liquid methane and ethane)", url: "https://science.nasa.gov/saturn/moons/titan/" }
+  - { label: "NASA Science, Enceladus (jets spraying water vapour and ice into space)", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
+  - { label: "NASA Science, high resolution view of Dactyl", url: "https://science.nasa.gov/photojournal/high-resolution-view-of-dactyl/" }
 questions:
   - kind: recall
     q: "What makes Ganymede and Titan moons even though each is wider than Mercury?"

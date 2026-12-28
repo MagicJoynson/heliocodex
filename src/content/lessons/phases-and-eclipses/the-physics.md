@@ -24,13 +24,13 @@ This level works out why the phases take longer than an orbit, how long the Moon
 
 Never look at the Sun without certified eclipse filters, and for any eclipse follow the safety guidance of a recognised astronomy body.
 
-**Step one: the month of the phases.** Against the stars the Moon goes round in ${P = 27.3217}$ days. In that time the Earth has carried it part of the way round the Sun, which goes round the sky once in ${Y = 365.256}$ days. The Moon has to gain a whole lap on the Sun to get back to the same phase, so the rates subtract:
+**Step one: the month of the phases.** Against the stars the Moon goes round in ${P = 27.3217}$ days.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" aria-label="Source: NASA NSSDC Moon fact sheet"></a> In that time the Earth has carried it part of the way round the Sun, which goes round the sky once in ${Y = 365.256}$ days. The Moon has to gain a whole lap on the Sun to get back to the same phase, so the rates subtract:
 
 $$
 \frac{1}{S} = \frac{1}{P} - \frac{1}{Y}
 $$
 
-That gives ${S = 29.5306}$ days, new Moon to new Moon, matching NASA's 29.530589.
+That gives ${S = 29.5306}$ days, new Moon to new Moon, matching NASA's 29.530589.&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" aria-label="Source: NASA Goddard, Eclipses and the saros"></a>
 
 **Step two: the length of the Moon's shadow.** The Moon's shadow is a cone. Its tip is where the Moon, seen from there, exactly covers the Sun. By similar triangles, with $D$ the distance to the Sun and $R_\odot$ and $R_\text{M}$ the radii of the Sun (695,700 km) and the Moon (1,737.4 km), the cone's length is
 
@@ -40,7 +40,7 @@ $$
 
 On 12 August 2026 the Sun was 151.59 million km away, so ${L = 379{,}500}$ km. Anyone closer to the Moon than that, along the line, is inside the cone and sees a total eclipse. Anyone further away sees a ring of Sun round the Moon. The Moon's distance from the Earth's surface varies from about 350,000 km to 400,000 km, so the tip of the cone sometimes reaches the ground and sometimes does not, and that is why some eclipses are total and others are rings.
 
-**Step three: eclipse seasons.** The Moon's orbit is tilted by 5.1°, so an eclipse can only happen when the Sun is near one of the two places where the Moon's path crosses its own, called the nodes. The nodes are not fixed: they slide backwards round the sky. The Moon returns to the same node every draconic month, ${N = 27.212221}$ days. The Sun returns to the same node a little sooner than a year, at a rate found the same way as in step one:
+**Step three: eclipse seasons.** The Moon's orbit is tilted by 5.1°, so an eclipse can only happen when the Sun is near one of the two places where the Moon's path crosses its own, called the nodes. The nodes are not fixed: they slide backwards round the sky. The Moon returns to the same node every draconic month, ${N = 27.212221}$ days.&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" aria-label="Source: NASA Goddard, Eclipses and the saros"></a> The Sun returns to the same node a little sooner than a year, at a rate found the same way as in step one:
 
 $$
 \frac{1}{E} = \frac{1}{N} - \frac{1}{S}
@@ -52,9 +52,9 @@ This gives ${E = 346.62}$ days, the eclipse year. The Sun passes each of the two
 
 | Month | Days |
 | --- | --- |
-| Synodic, phase to phase | 29.530589 |
-| Draconic, node to node | 27.212221 |
-| Anomalistic, nearest to nearest | 27.554550 |
+| Synodic, phase to phase | 29.530589&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" aria-label="Source: NASA Goddard, Eclipses and the saros"></a> |
+| Draconic, node to node | 27.212221&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" aria-label="Source: NASA Goddard, Eclipses and the saros"></a> |
+| Anomalistic, nearest to nearest | 27.554550&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/SEsaros/SEsaros.html" aria-label="Source: NASA Goddard, Eclipses and the saros"></a> |
 
 and
 

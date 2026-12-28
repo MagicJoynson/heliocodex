@@ -12,6 +12,8 @@ export interface LinkPicture {
 }
 
 export const LINK_WORDS: Record<string, string> = {
+  '/learn/red-dwarfs': 'Most stars are small, cool and red, and too faint to see without a telescope. They will outlast every brighter star.',
+  '/learn/things-that-hit-the-earth': 'Rocks from space have hit the Earth before and will again. Telescopes watch for them, and in 2022 a spacecraft moved one on purpose.',
   '/stars/polaris': 'The star that the others wheel round through the night. It hardly moves itself, so it tells you where north is.',
   '/stars/betelgeuse': 'A red supergiant so large that the biggest telescopes can see its disc. In 2020 it faded to about 36 per cent of its usual brightness, then came back.',
   '/worlds/io': 'The most volcanic world known, heated from inside by Jupiter’s tides. One of its volcanoes has thrown up a blue cloud 140 km high.',

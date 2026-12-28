@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA image library, Hubble released from Atlantis, 19 May 2009 (s125e011921)", url: "https://images.nasa.gov/details/s125e011921" }
   - { label: "Newton, A Treatise of the System of the World (1728), Internet Archive", url: "https://archive.org/details/1728-newton-a-treatise-of-the-system-of-the-world" }
@@ -11,6 +11,9 @@ sources:
   - { label: "NASA, Orbits and Kepler's laws", url: "https://science.nasa.gov/resource/orbits-and-keplers-laws/" }
   - { label: "NASA, 1P/Halley", url: "https://science.nasa.gov/solar-system/comets/1p-halley/" }
   - { label: "Stanford Encyclopedia of Philosophy, Johannes Kepler", url: "https://plato.stanford.edu/entries/kepler/" }
+  - { label: "NASA, Basics of Space Flight: planetary orbits (a geosynchronous orbit takes 23 hours 56 minutes)", url: "https://science.nasa.gov/learn/basics-of-space-flight/chapter5-1/" }
+  - { label: "NASA Earth Observatory, catalogue of Earth satellite orbits (42,164 km from the centre, about 36,000 km up)", url: "https://science.nasa.gov/earth/earth-observatory/catalog-of-earth-satellite-orbits/" }
+  - { label: "NASA, the space station transition plan (drag at its height means regular reboosts)", url: "https://www.nasa.gov/faqs-the-international-space-station-transition-plan/" }
 questions:
   - kind: recall
     q: "About how fast must a cannonball travel to orbit the Earth just above the ground?"

@@ -1,7 +1,7 @@
 title: "Rubble and ice: the small bodies"
 strand: small-bodies
 order: 1
-summary: "Asteroids, comets and the icy bodies beyond Neptune are what was left over when the planets were made. Where each kind lives tells you what it is made of."
+summary: "Rock and metal asteroids near the Sun and icy bodies farther out are the pieces left over when the planets were made."
 scene: "The whole Solar System from above with every known small body drawn as a point: the asteroid belt, Jupiter's two swarms of Trojans and the Kuiper Belt."
 view: { target: sun, distanceKm: 9000000000, highlight: [asteroids, trojans, kuiper-belt] }
 wrong:

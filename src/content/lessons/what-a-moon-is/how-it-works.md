@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, moons of the Solar System", url: "https://science.nasa.gov/solar-system/moons/" }
   - { label: "NASA/JPL, planetary satellite orbits", url: "https://ssd.jpl.nasa.gov/sats/elem/" }
@@ -7,14 +7,14 @@ sources:
   - { label: "NASA, moons of Mars", url: "https://science.nasa.gov/mars/moons/" }
   - { label: "NASA, how the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
-  - { label: "Nature, Saturn has 128 new moons (11 March 2025 announcement)", url: "https://www.nature.com/articles/d41586-025-00783-z" }
-  - { label: "Agnor and Hamilton, Neptune's capture of its moon Triton in a binary-planet gravitational encounter (Nature, 2006)", url: "https://doi.org/10.1038/nature04792" }
+  - { label: "Agnor and Hamilton, Neptune's capture of its moon Triton in a binary-planet gravitational encounter (Nature, 2006), the authors' copy", url: "https://www.astro.umd.edu/~dphamil/research/reprints/AgHam06.pdf" }
   - { label: "NASA NSSDC Jovian and Saturnian satellite fact sheets (radii, masses, densities)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" }
   - { label: "Lineweaver and Norman, The Potato Radius: a lower minimum size for dwarf planets (about 200 km for icy moons; arXiv 1004.1091)", url: "https://arxiv.org/abs/1004.1091" }
   - { label: "USGS, Geologic map of the Hathor region of Ganymede: about half water ice and half rocky material", url: "https://astrogeology.usgs.gov/search/map/ganymede_geologic_map_of_the_hathor_region" }
   - { label: "NASA Science, Saturn moons", url: "https://science.nasa.gov/saturn/moons/" }
   - { label: "University of British Columbia, 128 new moons", url: "https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons" }
   - { label: "Nogueira and others, Reassessing the origin of Triton (2011)", url: "https://arxiv.org/abs/1105.1179" }
+  - { label: "NSSDC: Saturnian satellite fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" }
 questions:
   - kind: recall
     q: "What are the two families of a giant planet’s moons?"
@@ -40,12 +40,12 @@ questions:
 | Earth | 1 | 0 |
 | Mars | 2 | 0 |
 | Jupiter | 115 | 107 |
-| Saturn | 293&#8288;<a class="src" href="https://science.nasa.gov/saturn/moons/" aria-label="Source: NASA Science, Saturn moons"></a> | 267 |
+| Saturn | 293&#8288;<a class="src" href="https://science.nasa.gov/saturn/moons/" aria-label="Source: NASA Science, Saturn moons"></a> | 268 |
 | Uranus | 29 | 10 |
 | Neptune | 16 | 8 |
 | Pluto | 5 | 0 |
 
-The counts are from NASA/JPL's list on 22 December 2026. Triton is counted with the regular moons here because it is close in, but see below.
+The counts are from NASA/JPL's list on 22 December 2026, sorted by us into the two groups by distance.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/sats/elem/" aria-label="Source: JPL: planetary satellite mean elements"></a> Triton is counted with the regular moons here because it is close in, but see below.
 
 **The odd ones out.** A few moons fit neither pattern, and each one records an accident.
 
@@ -70,7 +70,7 @@ Mars's two moons are tiny. Phobos is so close in that it creeps 1.8 metres neare
 
 The shares are sums from NASA's widths. A moon and its planet really circle a balance point between them. For the Earth and Moon that point is 4,670 km from the Earth's centre, which is still inside the Earth, so it is fair to say the Moon goes round us. For Pluto and Charon the balance point lies in open space between them. Each circles it, and some astronomers call the pair a double world.
 
-**Bigger than a planet, but lighter.** Ganymede is 5,262 km across and Titan 5,150 km. Mercury is only 4,879 km.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NASA NSSDC planetary fact sheets"></a> Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron and averages 5,429 kg per cubic metre. Ganymede averages 1,940 and Titan 1,880. Ganymede is about half water ice and half rock,&#8288;<a class="src" href="https://astrogeology.usgs.gov/search/map/ganymede_geologic_map_of_the_hathor_region" aria-label="Source: USGS geologic map of Ganymede"></a> and Titan, with much the same density, is thought to be similar.
+**Bigger than a planet, but lighter.** Ganymede is 5,262 km across and Titan 5,150 km. Mercury is only 4,879 km.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" aria-label="Source: NSSDC: Jovian satellite fact sheet"></a>&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturniansatfact.html" aria-label="Source: NSSDC: Saturnian satellite fact sheet"></a>&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NASA NSSDC planetary fact sheets"></a> Yet Mercury has more than twice the mass of Ganymede. Mercury is rock and iron and averages 5,429 kg per cubic metre. Ganymede averages 1,940 and Titan 1,880. Ganymede is about half water ice and half rock,&#8288;<a class="src" href="https://astrogeology.usgs.gov/search/map/ganymede_geologic_map_of_the_hathor_region" aria-label="Source: USGS geologic map of Ganymede"></a> and Titan, with much the same density, is thought to be similar.
 
 **How new moons are found.** The moons still being found are a few kilometres across and hundreds of millions of kilometres away, far too faint to show in one picture. Astronomers take dozens of long exposures of the sky round a planet over several hours. A computer then slides the pictures over one another at every speed and direction a moon might be moving, and adds them up. If a moon is there, its light piles up into a dot. The candidate has to be followed for a year or more before its orbit is certain and it is added to the list. In March 2025 a single announcement added 128 moons to Saturn's count.&#8288;<a class="src" href="https://science.ubc.ca/news/march-12-2025/saturn-still-reigns-supreme-moon-king-128-new-moons" aria-label="Source: University of British Columbia, 128 new moons"></a>
 
@@ -78,7 +78,7 @@ The shares are sums from NASA's widths. A moon and its planet really circle a ba
 
 **Moons that keep rings tidy.** Small moons orbiting beside a ring herd its particles with their gravity and keep its edge sharp. Saturn's narrow outer ring is held between two of these, Prometheus and Pandora. Astronomers call them shepherd moons.
 
-**Catching a moon is hard.** A passing body arrives too fast to stay. A planet's gravity speeds it up as it comes in and it leaves with all the speed it came with. To be caught it has to lose some: by ploughing through gas that surrounded the young planet, by striking something, or by arriving as a pair and leaving its partner behind. The last is the favoured story for Triton.&#8288;<a class="src" href="https://arxiv.org/abs/1105.1179" aria-label="Source: Nogueira and others, Reassessing the origin of Triton (2011)"></a>
+**Catching a moon is hard.** A passing body arrives too fast to stay. A planet's gravity speeds it up as it comes in and it leaves with all the speed it came with. To be caught it has to lose some: by ploughing through gas that surrounded the young planet, by striking something, or by arriving as a pair and leaving its partner behind. The last is the favoured story for Triton.&#8288;<a class="src" href="https://arxiv.org/abs/1105.1179" aria-label="Source: Nogueira and others, Reassessing the origin of Triton (2011)"></a><a class="src" href="https://www.astro.umd.edu/~dphamil/research/reprints/AgHam06.pdf" aria-label="Source: Agnor and Hamilton 2006, the capture of Triton"></a>
 
 **What a big moon does.** The Moon raises the Earth's tides, and it is slowly lengthening the day. Computer models suggest it also steadies the Earth's tilt. Without it the lean of the axis could wander widely over millions of years, and the seasons with it. Mars, with two tiny moons, has had no such help.
 

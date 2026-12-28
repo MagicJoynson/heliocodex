@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
   - { label: "NASA, the Juno mission", url: "https://science.nasa.gov/mission/juno/" }
@@ -17,6 +17,8 @@ sources:
   - { label: "Ebel and Stewart, The Elusive Origin of Mercury (uncompressed density)", url: "https://arxiv.org/abs/1712.08234" }
   - { label: "NASA, Uranus facts", url: "https://science.nasa.gov/uranus/facts/" }
   - { label: "NASA, Neptune facts", url: "https://science.nasa.gov/neptune/facts/" }
+  - { label: "JPL Solar System Dynamics: planetary physical parameters", url: "https://ssd.jpl.nasa.gov/planets/phys_par.html" }
+  - { label: "HyperPhysics: table of densities", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Tables/density.html" }
 questions:
   - kind: recall
     q: "How is it known what the planets are made of, when nobody has drilled into one?"
@@ -44,9 +46,11 @@ Nobody has drilled into another planet, so how is it known what they are made of
 | Uranus | 14.5 | 3.98 | 1.27 |
 | Neptune | 17.1 | 3.86 | 1.64 |
 
-Rock is about 3 times as dense as water and iron about 8. The four inner planets sit between the two, so they must be rock around an iron core. Jupiter and Saturn are far too light for that, even though their own weight squeezes them hard, and only hydrogen and helium fit. Saturn is less dense than water.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NASA NSSDC planetary fact sheets"></a> Uranus and Neptune are smaller than Saturn yet denser, so they must hold something heavier than gas. The usual account is that they are mostly water, ammonia and methane. Models in one 2025 study allow that, but also allow insides that are mostly rock, with hydrogen and helium anywhere from about a tenth to a quarter of their mass.&#8288;<a class="src" href="https://arxiv.org/abs/2510.00175" aria-label="Source: Morf and Helled 2025, new interior models of Uranus and Neptune"></a>
+Widths are mean widths from JPL, and the densities are from NASA's fact sheet.&#8288;<a class="src" href="https://ssd.jpl.nasa.gov/planets/phys_par.html" aria-label="Source: JPL: planetary physical parameters"></a>&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NSSDC planetary fact sheets"></a>
 
-**Why the order.** The planets grew in a disc of gas and dust round the young Sun. Close in it was hot, and only rock and metal could form solid grains. Those are rare materials, so the inner planets had little to build with. Beyond a certain distance, called the frost line, water froze as well. Ice was plentiful, and the solid cores that grew there reached perhaps ten times the mass of the Earth, heavy enough to pull in the hydrogen and helium around them. Jupiter and Saturn took a great deal. Uranus and Neptune, growing more slowly further out, got much less before the gas was blown away.
+Iron is nearly 8 times as dense as water, and the Moon, which is mostly rock, a little over 3 times.&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Tables/density.html" aria-label="Source: HyperPhysics: table of densities"></a>&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NSSDC planetary fact sheets"></a> The four inner planets sit between the two, so they must be rock around an iron core. Jupiter and Saturn are far too light for that, even though their own weight squeezes them hard, and only hydrogen and helium fit. Saturn is less dense than water.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NASA NSSDC planetary fact sheets"></a> Uranus and Neptune are smaller than Saturn yet denser, so they must hold something heavier than gas. The usual account is that they are mostly water, ammonia and methane. Models in one 2025 study allow that, but also allow insides that are mostly rock, with hydrogen and helium anywhere from about a tenth to a quarter of their mass.&#8288;<a class="src" href="https://arxiv.org/abs/2510.00175" aria-label="Source: Morf and Helled 2025, new interior models of Uranus and Neptune"></a>
+
+**Why the order.** The planets grew in a disc of gas and dust round the young Sun. Close in it was hot, and only rock and metal could form solid grains. Those are rare materials, so the inner planets had little to build with. Beyond a certain distance, called the frost line, water froze as well. Ice was plentiful, and the solid cores that grew there reached perhaps ten times the mass of the Earth, heavy enough to pull in the hydrogen and helium around them.&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/0502068" aria-label="Source: Guillot 2005: the interiors of giant planets"></a> Jupiter and Saturn took a great deal. Uranus and Neptune, growing more slowly further out, got much less before the gas was blown away.
 
 **Jupiter is in a class of its own.** It has more than twice the mass of all the other planets put together.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/" aria-label="Source: NASA NSSDC planetary fact sheets"></a> Deep inside, the pressure turns hydrogen into a liquid that conducts electricity like a metal, and that is the source of its vast magnetic field.
 

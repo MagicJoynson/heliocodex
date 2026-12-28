@@ -41,13 +41,18 @@ $$
 \frac{n}{p} \simeq \frac{1}{6}
 $$
 
-This is called freeze-out. From then on the only thing that changes the ratio is that free neutrons decay, with a mean life of 879.4 seconds.
+This is called freeze-out. From then on the only thing that changes the ratio is that free neutrons decay, with a mean life of 879.4 seconds.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a>
 
-**The deuterium bottleneck.** The first step in building helium is a proton and a neutron joining to make deuterium, which is held together by 2.23 MeV. You might expect that to begin as soon as the temperature fell below 2.23 MeV. It does not, because there are well over a billion particles of light for every proton or neutron. Even when the typical one is too feeble to break deuterium apart, enough of the rare energetic ones remain to do it. Deuterium only survives once the temperature is down to about 0.1 MeV, a little over a billion kelvin. By then enough neutrons have decayed that
+**The deuterium bottleneck.** The first step in building helium is a proton and a neutron joining to make deuterium, which is held together by 2.23 MeV.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a> You might expect that to begin as soon as the temperature fell below 2.23 MeV. It does not, because there are well over a billion particles of light for every proton or neutron. Even when the typical one is too feeble to break deuterium apart, enough of the rare energetic ones remain to do it. Deuterium only survives once the temperature is down to about 0.1 MeV, a little over a billion kelvin. By then enough neutrons have decayed that
 
 $$
 \frac{n}{p} \simeq \frac{1}{7}
 $$
+
+<figure class="photo">
+  <img src="/img/learn/charts/neutrons-to-protons.svg" alt="The number of neutrons for each proton against falling temperature. A curve drops from nearly 1 at 10 MeV to one sixth at about 0.7 MeV, where it freezes out. A nearly level line then sags to one seventh at 0.1 MeV. A dashed line shows the ratio falling to nothing had the balance held." width="800" height="710" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> <b>The ratio freezes.</b> An MeV, a million electron volts, is used here as a temperature: 1 MeV is 11.6 billion kelvin. The blue curve is our own sum, the formula for the balance. The real freeze-out is gradual, so the sharp corner is a simplification. The review puts it at about 1 MeV and the ratio at about 1/6.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a> Our curve reaches exactly 1/6 at about 0.7 MeV, so the corner is drawn there. The slow fall to about 1/7 is free neutrons decaying. Only its two ends are worked out, and the line between them is straight for simplicity. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
 
 **Counting the helium.** Once deuterium survives, the rest goes quickly, and nearly every neutron ends up in helium-4. Each helium nucleus takes two neutrons and two protons, so the fraction of all the mass that ends up as helium is
 
@@ -55,12 +60,7 @@ $$
 Y_p = \frac{2\,(n/p)}{1 + n/p}
 $$
 
-With ${n/p = 1/7}$ this is ${\tfrac{2}{7} \div \tfrac{8}{7} = 0.25}$. The measured value is ${Y_p = 0.245 \pm 0.003}$.
-
-<figure class="photo">
-  <img src="/img/learn/charts/counting-the-helium.svg" alt="Sixteen small balls, fourteen gold protons and two blue neutrons, become one helium nucleus of two protons and two neutrons, and twelve single gold protons, which are hydrogen." width="800" height="600" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram.</b> <b>Counting the helium.</b> Take 16 particles with one neutron for every seven protons: 2 neutrons and 14 protons. Each helium nucleus needs two of each, so the two neutrons make one helium and use up two protons. That leaves 12 protons as hydrogen. A neutron and a proton weigh almost the same, so helium has 4 of the 16 shares of the mass: 25 per cent. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
-</figure>
+With ${n/p = 1/7}$ this is ${\tfrac{2}{7} \div \tfrac{8}{7} = 0.25}$. The measured value is ${Y_p = 0.245 \pm 0.003}$.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a>
 
 The answer hardly depends on how fast the nuclear reactions go. It depends on the mass difference $Q$, the neutron's lifetime and the rate of expansion, which is why the helium fraction is such a clean test.
 
@@ -72,7 +72,7 @@ $$
 \mathrm{D/H} = (25.47 \pm 0.29) \times 10^{-6}
 $$
 
-by number. Matching it fixes the number of protons and neutrons for every particle of light at about ${6 \times 10^{-10}}$. The oldest light gives the same number by a completely separate route. Lithium does not fit: the prediction for $^7\mathrm{Li/H}$ is 3.1 times the ${(1.6 \pm 0.3) \times 10^{-10}}$ found in old stars.
+by number. Matching it fixes the number of protons and neutrons for every particle of light at about ${6 \times 10^{-10}}$. The oldest light gives the same number by a completely separate route. Lithium does not fit: the prediction for $^7\mathrm{Li/H}$ is 3.1 times the ${(1.6 \pm 0.3) \times 10^{-10}}$ found in old stars.&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, review of Big Bang nucleosynthesis"></a>
 
 **The colour of the oldest light.** A blackbody at temperature $T$ is brightest at a wavelength
 
@@ -80,4 +80,4 @@ $$
 \lambda_{\text{peak}} = \frac{b}{T}, \qquad b = 2.898\ \text{mm K}
 $$
 
-At 2.725 K this gives 1.06 mm, in the microwaves. At 3,000 K it gives 0.97 micrometres, just beyond the red end of what the eye can see. The two temperatures differ by a factor of about 1,100, and so do the wavelengths: the light has been stretched by exactly as much as it has cooled. These last figures are worked out here from the two temperatures.
+At 2.725 K this gives 1.06 mm, in the microwaves. At 3,000 K it gives 0.97 micrometres, just beyond the red end of what the eye can see.&#8288;<a class="src" href="https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" aria-label="Source: ESA, Planck and the cosmic microwave background"></a> The two temperatures differ by a factor of about 1,100, and so do the wavelengths: the light has been stretched by exactly as much as it has cooled. These last figures are worked out here from the two temperatures.

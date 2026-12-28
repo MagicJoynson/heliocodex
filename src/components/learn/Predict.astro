@@ -26,7 +26,7 @@ const { data } = Astro.props;
     </form>
     <noscript>
       <p class="predict-q-plain">{data.question}</p>
-      <p class="predict-plain"><b>{data.answer.label}</b>, {data.answer.like}. <a href="#first-look">Read on</a> to see why.</p>
+      <p class="predict-plain"><b>{data.answer.label}</b>, {data.answer.like}. <a href="#after-guess">Read on</a> to see why.</p>
     </noscript>
     <div class="predict-result" hidden>
       <h2 class="verdict" tabindex="-1" data-verdict>The answer</h2>
@@ -34,7 +34,7 @@ const { data } = Astro.props;
       <ol class="bars" data-bars aria-label="The choices and the answer, shortest to longest"></ol>
       <div class="ticks" aria-hidden="true" data-ticks></div>
       <p class="predict-note">Each step along the ruler under these bars is ten times the one before. On a straight scale the two shortest bars would be too thin to see.</p>
-      <p class="predict-actions"><a class="btn" href="#first-look">See why</a><button type="button" class="skip" data-again>Guess again</button></p>
+      <p class="predict-actions"><a class="btn" href="#after-guess">See why</a><button type="button" class="skip" data-again>Guess again</button></p>
     </div>
   </div>
 </section>

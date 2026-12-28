@@ -83,7 +83,7 @@ $$
 
 This is called the characteristic age. It is what the dashed lines on the chart mark. For the Crab it is 1,257 years.
 
-**Checking it against history.** The Crab is one of the very few pulsars whose real age is known, because the supernova was seen in 1054. The catalogue's period and slowing were measured in 1991, 937 years later. So the characteristic age is too large by about a third.
+**Checking it against history.** The Crab is one of the very few pulsars whose real age is known, because the supernova was seen in 1054.&#8288;<a class="src" href="https://arxiv.org/abs/1410.0886" aria-label="Source: Lyne and others, 45 years of rotation of the Crab pulsar"></a> The catalogue's period and slowing were measured in 1991, 937 years later. So the characteristic age is too large by about a third.
 
 Both assumptions are at fault. Timing of the Crab from 1968 to 2013, mostly at Jodrell Bank, measured the Crab's braking index directly, by how $\dot P$ itself changes, and found 2.34, not 3. Put ${n = 2.34}$ and ${t = 937}$ years into the full formula and solve for the birth period: about 20 thousandths of a second, so the Crab was born turning about 50 times a second, less than twice as fast as now. The Jodrell Bank team, fitting all 45 years of data, give 17 thousandths. The characteristic age is a useful label, and for most pulsars the only one there is, but it is not a clock.
 

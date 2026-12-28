@@ -67,8 +67,8 @@ $K$ is the largest speed towards or away from us, read from the Doppler shift of
 | | Value |
 | --- | --- |
 | Period $P$ | 4.2308 days |
-| Swing of the star $K$ | 55.77 m/s |
-| Mass of the star $M$ | 1.07 Suns |
+| Swing of the star $K$ | 55.77 m/s&#8288;<a class="src" href="https://arxiv.org/abs/2605.23582" aria-label="Source: Cont and others, 51 Peg b revisited with VLT/CRIRES+ (Astronomy and Astrophysics, 2026): i about 50 degrees, 0.61 Jupiter masses"></a> |
+| Mass of the star $M$ | 1.07 Suns&#8288;<a class="src" href="https://arxiv.org/abs/2605.23582" aria-label="Source: Cont and others, 51 Peg b revisited with VLT/CRIRES+ (Astronomy and Astrophysics, 2026): i about 50 degrees, 0.61 Jupiter masses"></a> |
 
 Turn the formula round to give the planet's mass:
 
@@ -76,9 +76,9 @@ $$
 m \sin i = K \left(\frac{P}{2 \pi G}\right)^{1/3} M^{2/3}
 $$
 
-Put the numbers in and $m \sin i$ comes out at 0.46 times the mass of Jupiter. Step two gives the size of the orbit: 0.052 au, about a seventh of Mercury's distance from the Sun. A planet half as heavy as Jupiter, going round its star in four days, was unlike anything in the Solar System.
+Put the numbers in and $m \sin i$ comes out at 0.46 times the mass of Jupiter. Step two gives the size of the orbit: 0.052 au, about a seventh of Mercury's distance from the Sun.&#8288;<a class="src" href="https://arxiv.org/abs/2605.23582" aria-label="Source: Cont and others, 51 Peg b revisited with VLT/CRIRES+ (Astronomy and Astrophysics, 2026): i about 50 degrees, 0.61 Jupiter masses"></a> A planet half as heavy as Jupiter, going round its star in four days, was unlike anything in the Solar System.
 
-**Why only $m \sin i$.** The wobble alone cannot say how the orbit is tilted. A heavier planet in an orbit seen nearly face on gives the same $K$ as a lighter one seen edge on. So a wobble gives the least the mass can be. Other measurements are needed for the tilt, and for 51 Pegasi b they disagree. Studies of the planet's own faint light, by Brogi and colleagues in 2013 and Birkby and colleagues in 2017, put $i$ at between about 70 and 82 degrees, close to edge on, with a true mass of about 0.46 to 0.48 Jupiters. A 2026 study by Cont and colleagues, with the CRIRES+ instrument in Chile, found $i$ of about 50 degrees and a mass of 0.61 Jupiters, and NASA's archive now uses those values. The authors trace the difference to a revised measurement of the planet's own speed. As of November 2026 the question is open.
+**Why only $m \sin i$.** The wobble alone cannot say how the orbit is tilted. A heavier planet in an orbit seen nearly face on gives the same $K$ as a lighter one seen edge on. So a wobble gives the least the mass can be. Other measurements are needed for the tilt, and for 51 Pegasi b they disagree. Studies of the planet's own faint light, by Brogi and colleagues in 2013 and Birkby and colleagues in 2017, put $i$ at between about 70 and 82 degrees, close to edge on, with a true mass of about 0.46 to 0.48 Jupiters.&#8288;<a class="src" href="https://arxiv.org/abs/2605.23582" aria-label="Source: Cont and others, 51 Peg b revisited with VLT/CRIRES+ (Astronomy and Astrophysics, 2026): i about 50 degrees, 0.61 Jupiter masses"></a> A 2026 study by Cont and colleagues, with the CRIRES+ instrument in Chile, found $i$ of about 50 degrees and a mass of 0.61 Jupiters, and NASA's archive now uses those values.&#8288;<a class="src" href="https://arxiv.org/abs/2605.23582" aria-label="Source: Cont and others, 51 Peg b revisited with VLT/CRIRES+ (Astronomy and Astrophysics, 2026): i about 50 degrees, 0.61 Jupiter masses"></a> The authors trace the difference to a revised measurement of the planet's own speed. As of November 2026 the question is open.
 
 **The dip.** If the orbit happens to be edge on, the planet crosses the face of its star once each orbit. The star's light drops by the share of its disc that the planet covers:
 

@@ -1,6 +1,7 @@
 ---
 lastChecked: 2026-12-25
 sources:
+  - { label: "NOAA Tides and Currents, station 8410140, Eastport, Maine: water levels and datums", url: "https://tidesandcurrents.noaa.gov/stationhome.html?id=8410140" }
   - { label: "NASA, Earth facts (average ocean depth 3.6 km)", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, tides", url: "https://science.nasa.gov/moon/tides/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
@@ -44,7 +45,12 @@ questions:
   <figcaption><b data-k="diagram">A diagram.</b> <b>Spring and neap.</b> Not to scale, and the sea’s stretch is drawn millions of times too big. The two ovals are in proportion to each other, 1.46 of the Moon’s stretch against 0.54. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**Timing.** The Moon moves on round its orbit while the Earth turns, so a place on the Earth takes 24 hours 50 minutes to come back under it. High tides are therefore about 12 hours 25 minutes apart and arrive roughly 50 minutes later each day.
+**Timing.** The Moon moves on round its orbit while the Earth turns, so a place on the Earth takes 24 hours 50 minutes to come back under it. High tides are therefore about 12 hours 25 minutes apart and arrive roughly 50 minutes later each day. This is why seaside towns print tide tables.
+
+<figure class="photo">
+  <img src="/img/learn/charts/a-day-of-tides.svg" alt="A chart of the height of the sea over one day: a smooth wave with two high points above 5 metres and two low points near zero." width="800" height="520" loading="lazy" />
+  <figcaption><b data-k="diagram">A diagram.</b> One day of tide at Eastport in Maine, near the mouth of the Bay of Fundy, as forecast by NOAA, the United States' ocean service. Two highs and two lows. The highs are 12 hours and 24 minutes apart, not 12 hours, because the Moon has moved on a little by the time the Earth has turned. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+</figure>
 
 **Size.** In mid-ocean the bulge is only about half a metre high. Coasts change everything. Where the sea is funnelled into a narrowing bay the water heaps up: the range reaches about 16 metres in the Bay of Fundy in Canada&#8288;<a class="src" href="https://tides.gc.ca/en/about-tides-and-currents" aria-label="Source: Canadian Hydrographic Service, tides"></a> and about 14 metres in the Severn Estuary.&#8288;<a class="src" href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/50064/1._Feasibility_Study_Conclusions_and_Summary_Report_-_15_Oct.pdf" aria-label="Source: UK Government, Severn Tidal Power study"></a>
 

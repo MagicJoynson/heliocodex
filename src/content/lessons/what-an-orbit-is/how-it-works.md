@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA image library, the space station from Atlantis, 23 May 2010 (s132e012320)", url: "https://images.nasa.gov/details/s132e012320" }

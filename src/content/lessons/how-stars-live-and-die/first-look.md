@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
@@ -12,6 +12,8 @@ sources:
   - { label: "NASA, Webb finds evidence for a neutron star in Supernova 1987A", url: "https://science.nasa.gov/missions/webb/webb-finds-evidence-for-neutron-star-at-heart-of-young-supernova-remnant/" }
   - { label: "NASA, Supernova explosion animation (supernovae can briefly outshine an entire galaxy)", url: "https://science.nasa.gov/asset/hubble/supernova-explosion-animation/" }
   - { label: "Schools Observatory (Liverpool John Moores University), Stellar evolution", url: "https://www.schoolsobservatory.org/learn/space/stars/evolution" }
+  - { label: "University of Texas at Austin, astronomy lecture 12: a main sequence lifetime of about 10 billion years divided by the mass to the power 2.5", url: "https://www.as.utexas.edu/astronomy/education/fall04/komatsu/lec_12.pdf" }
+  - { label: "NASA Imagine the Universe, supernovae: the core collapses in less than a second", url: "https://imagine.gsfc.nasa.gov/science/objects/supernovae2.html" }
 questions:
   - kind: recall
     q: "How far through its life is the Sun?"

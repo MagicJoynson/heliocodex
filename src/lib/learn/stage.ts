@@ -27,6 +27,8 @@ export interface Scene {
   caption: string;
   /** Set when the scene shows a picture we did not draw; its caption then holds the credit. */
   kind?: Kind;
+  /** The photograph the scene is made of, where it is one. */
+  src?: string;
   /** The kind line, where the plain word for the kind is not enough. */
   words?: string;
   /** Settles when anything the scene must fetch, such as a photograph, has arrived. */

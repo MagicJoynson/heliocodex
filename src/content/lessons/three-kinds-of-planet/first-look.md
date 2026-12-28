@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Morf and Helled 2025, new interior models of Uranus and Neptune", url: "https://arxiv.org/abs/2510.00175" }
   - { label: "NASA, the planets", url: "https://science.nasa.gov/solar-system/planets/" }
@@ -11,6 +11,7 @@ sources:
   - { label: "NASA Science, Pluto facts (reclassified in 2006; discovered 1930)", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
   - { label: "NASA Science, Eris (about the same size as Pluto)", url: "https://science.nasa.gov/dwarf-planets/eris/" }
   - { label: "NASA Science, Mars facts (two moons)", url: "https://science.nasa.gov/mars/facts/" }
+  - { label: "NASA Science, Jupiter facts (hydrogen squeezed into a liquid; spacecraft crushed and melted deep inside)", url: "https://science.nasa.gov/jupiter/jupiter-facts/" }
 questions:
   - kind: recall
     q: "Which planets make up the “ice” group, and what are they usually said to be made of?"
@@ -22,7 +23,7 @@ questions:
     why: "Galileo’s probe sent data for 58 minutes, and its transmitter failed about 180 km down, without reaching anything to land on."
   - kind: mistake
     q: "Could a spacecraft fly through a gas giant and come out the other side?"
-    a: "No. A few hundred kilometres down the gas is as thick as a liquid."
+    a: "No. Deep down the gas is squeezed into a liquid."
     why: "Most of Jupiter is closer to a hot ocean of hydrogen than to air."
 ---
 The eight planets fall into three groups.
@@ -65,4 +66,4 @@ The groups are in that order outward from the Sun, and that is no accident. Clos
 
 **Why is Pluto not on the list?** Pluto was called the ninth planet from 1930 until 24 August 2006. By then astronomers had found other small icy bodies like it beyond Neptune, one of them about the same size. They agreed that a planet has to be big enough to have cleared other bodies out of its path round the Sun. Pluto has not, so it is now called a dwarf planet.
 
-**A common mistake.** A gas giant is not a cloud you could fly through and come out the other side. A few hundred kilometres down the gas is already as thick as a liquid, and it only gets denser. Most of Jupiter is closer to a hot ocean of hydrogen than to air.
+**A common mistake.** A gas giant is not a cloud you could fly through and come out the other side. Deep down the gas is squeezed until it is a liquid, and the heat and pressure there would crush and melt a spacecraft. Most of Jupiter is closer to a hot ocean of hydrogen than to air.

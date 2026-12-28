@@ -34,20 +34,24 @@ export const lens: Scene = {
   stillAt: 9,
   draw({ ctx, w, h, t }) {
     backdrop(ctx, w, h, 0.6);
-    const s = Math.min(w, h), wide = w > 760, cx = w * (wide ? 0.62 : 0.5), cy = h * (wide ? 0.4 : 0.3), R = s * 0.07;
+    const s = Math.min(w, h), wide = w > 760, cx = w * (wide ? 0.62 : 0.5), cy = wide ? h * 0.4 : Math.max(h * 0.3, Math.min(150, h * 0.5)), R = s * 0.07;
     const pxPerSec = (2 * R) / (SUN_KM / LIGHT_KM_S), loop = 26, age = t % loop, reach = R + age * pxPerSec;
-    ring(ctx, cx, cy, reach, `rgba(233,196,138,${0.75 * (1 - age / loop)})`, 1.2);
+    // on a phone the ring has faded away before it reaches the lettering at the top
+    const fade = w < 520 ? clamp((cy - 66 - reach) / 30) : 1;
+    ring(ctx, cx, cy, reach, `rgba(233,196,138,${0.75 * (1 - age / loop) * fade})`, 1.2);
     sun(ctx, cx, cy, R);
     const a = -0.5, lx = cx + Math.cos(a) * reach, ly = cy + Math.sin(a) * reach;
-    const gone = `${nf(Math.round((age * LIGHT_KM_S) / 100000) * 100000)} km gone. Earth: 8 min 19 s`;
+    // both figures from one moment, to a tenth of a second; the ring stands that far out from the Sun's surface
+    const tenth = Math.round(age * 10) / 10;
+    const gone = `${nf(Math.round((tenth * LIGHT_KM_S) / 10000) * 10000)} km gone. Earth: 8 min 19 s`;
     if (w < 520) {                                                // on a phone the two lines sit together at the foot, not on the moving light
-      label(ctx, `Light, ${nf(age)} s after leaving`, 16, 26, { colour: ACCENT });
+      label(ctx, `Light, ${tenth.toFixed(1)} s after leaving`, 16, 26, { colour: ACCENT });
       label(ctx, gone, 16, 46);
     } else if (ly > 40) {
       // the longer line is about 7.5 px a letter: on the right of the light if it fits, otherwise on its left, so it never runs off the canvas
       const need = gone.length * 7.5 + 12, onRight = lx + 8 + need < w;
       const ax = onRight ? lx + 8 : lx - 8, al = onRight ? 'left' : 'right';
-      label(ctx, `Light, ${nf(age)} s after leaving`, ax, ly - 8, { colour: ACCENT, align: al });
+      label(ctx, `Light, ${tenth.toFixed(1)} s after leaving`, ax, ly - 8, { colour: ACCENT, align: al });
       label(ctx, gone, ax, ly + 8, { align: al });
     }
   },
@@ -63,19 +67,22 @@ function pitch(ctx: CanvasRenderingContext2D, cx: number, cy: number, pxPerM: nu
   for (const side of [-1, 1]) {
     ctx.strokeRect(side > 0 ? cx + L / 2 - 16.5 * pxPerM : cx - L / 2, cy - 20.16 * pxPerM, 16.5 * pxPerM, 40.32 * pxPerM);
     ctx.strokeRect(side > 0 ? cx + L / 2 - 5.5 * pxPerM : cx - L / 2, cy - 9.16 * pxPerM, 5.5 * pxPerM, 18.32 * pxPerM);
+    ctx.strokeRect(side > 0 ? cx + L / 2 : cx - L / 2 - 2.4 * pxPerM, cy - 3.66 * pxPerM, 2.4 * pxPerM, 7.32 * pxPerM); // the goal
+    dot(ctx, cx + side * (L / 2 - 11 * pxPerM), cy, 1.2, c);
   }
 }
 const ballScene: Scene = {
-  caption: 'A football pitch, 105 m by 68 m, seen from above, closing in on a football on the centre spot. Everything is to scale.',
+  caption: 'A football pitch, 105 m by 68 m, seen from above. The Sun is a football on the centre spot and the Earth a peppercorn 23.6 m away. The distances are to scale. The football and the peppercorn are drawn larger so that you can see them.',
   stillAt: 9,
-  draw({ ctx, w, h, t, say }) {
-    const loop = 13, x = t % loop, k = ease((x - 1.5) / 6.5), cx = w / 2, cy = h * 0.47;
-    const pxPerM = (w * 0.86 / 105) * Math.pow(105 / 1.6, k);
+  draw({ ctx, w, h, say }) {
+    const pxPerM = Math.min((w - 24) / 110, (h - 24) / 72), cx = w / 2, cy = h * 0.5;
     pitch(ctx, cx, cy, pxPerM);
-    const r = (BALL_M / 2) * pxPerM;
-    if (r > 6) sun(ctx, cx, cy, r, clamp((r - 6) / 10)); else dot(ctx, cx, cy, Math.max(r, 0.8), '#ffd88c');
-    if (k > 0.9) label(ctx, 'The Sun: a football, 22 cm', cx, cy + r * 2.9 + 14, { align: 'center', colour: ACCENT, plate: true });
-    else if (k < 0.1) label(ctx, 'The Sun is on the centre spot', cx, cy - 9.15 * pxPerM - 14, { align: 'center', colour: SOFT, plate: true });
+    const x = cx + M_PER_AU * pxPerM * 0.82, y = cy - M_PER_AU * pxPerM * 0.572; // up and to the right, clear of the circle's edge
+    ring(ctx, cx, cy, M_PER_AU * pxPerM, 'rgba(233,196,138,.55)');
+    sun(ctx, cx, cy, 5);
+    dot(ctx, x, y, 3, ACCENT);
+    label(ctx, 'The Sun, a football', cx, cy + 22, { align: 'center', colour: SOFT, plate: true, nudge: false });
+    label(ctx, 'Earth, 24 m', x + 7, y - 6, { colour: ACCENT, plate: true });
     say('The Sun, 1.39 million km wide', 'shrunk to a football 22 cm wide');
   },
 };

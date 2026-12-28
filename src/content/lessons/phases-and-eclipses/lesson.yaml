@@ -1,7 +1,7 @@
 title: Phases and eclipses
 strand: finding-your-way
 order: 4
-summary: "Why the Moon changes shape, and why there is not an eclipse every month: its path is tilted, so it usually misses."
+summary: "We see more or less of the Moon’s sunlit half as it goes round. Its path is tilted, so most months there is no eclipse."
 scene: "The Earth, Moon and Sun seen from above the orbit, then the same moment seen from the ground."
 view: { target: moon, facing: earth, distanceKm: 30000 }
 guess:

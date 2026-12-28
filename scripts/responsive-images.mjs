@@ -51,6 +51,8 @@ async function variants(src) {
 // a WebP copy at the original width, if it really is smaller
 const fulls = new Map();
 async function full(src) {
+  // a lesson photograph already has its lighter copy, and a drawing on the same page fetches that very file
+  if (/^\/img\/learn\/.*\.jpe?g$/.test(src)) return src.replace(/\.jpe?g$/, '-s.webp');
   if (!fulls.has(src)) {
     const file = join(dist, src), url = `${src.replace(/\.(jpe?g|png|webp)$/i, '')}-full.webp`;
     const copy = await sharp(file).webp({ quality: 82 }).toBuffer();
@@ -77,6 +79,23 @@ async function steps(src, wanted) {
   }
   return stepped.get(src);
 }
+
+// The lessons' moving drawings fetch their photographs by script (src/lib/learn/kit.ts): every JPEG there gets two lighter
+// copies, one with its own pixels and one at most 960 wide.
+const lessons = join(dist, 'img', 'learn');
+let lighter = 0;
+await Promise.all((existsSync(lessons) ? readdirSync(lessons) : []).filter((n) => /\.jpe?g$/.test(n)).map(async (n) => {
+  const file = join(lessons, n), base = file.replace(/\.jpe?g$/, '');
+  // close views of the Sun and of planets: their fine grain and soft shading are the real surface, so they keep more
+  const close = /^(venus-transit|venus-mariner|mercury-transit|solar-flare|sun-sunspots|sun-filament|neptune-voyager|pluto-haze|jupiter-north-cyclones)/.test(n);
+  // a star cluster packs badly: its quality comes down a step at a time until the copy is clearly lighter than the original
+  const light = async (make, under) => { let out; for (const quality of close ? [90, 82, 74] : [74, 66, 58, 50]) { out = await make().webp({ quality, effort: 4, smartSubsample: true }).toBuffer(); if (out.length < under) break; } return out; };
+  const size = statSync(file).size;
+  writeFileSync(`${base}-s.webp`, await light(() => sharp(file), size * 0.8));
+  if (!existsSync(`${base}-960w.webp`)) writeFileSync(`${base}-960w.webp`, await light(() => sharp(file).resize({ width: 960, withoutEnlargement: true }), size * 0.7));
+  lighter++;
+}));
+console.log(`lesson drawings: lighter copies of ${lighter} photographs`);
 
 let pagesChanged = 0, imgs = 0;
 const IMG = /<img\b[^>]*>/g;

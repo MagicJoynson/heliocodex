@@ -1,11 +1,9 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
-  - { label: "DeVorkin, C.H. Payne, H.N. Russell and standards of evidence in early stellar spectroscopy (J. Astronomical History and Heritage, 2010)", url: "https://adsabs.harvard.edu/pdf/2010JAHH...13..139D" }
-  - { label: "Russell, On the Composition of the Sun's Atmosphere, Astrophysical Journal 70 (1929)", url: "https://adsabs.harvard.edu/pdf/1929ApJ....70...11R" }
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
   - { label: "RECONS, The 10 parsec sample (census of nearby stars)", url: "http://www.recons.org/census.posted.htm" }
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
@@ -17,6 +15,8 @@ sources:
   - { label: "Adams and Laughlin, A dying universe (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "Chapman, First light: switching on stars at the dawn of time (2022)", url: "https://arxiv.org/abs/2212.00733" }
   - { label: "National Women's History Museum, Cecilia Payne-Gaposchkin", url: "https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" }
+  - { label: "NSSDC: Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "HyperPhysics: spectral classes of stars", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
 questions:
   - kind: recall
     q: "What holds a star in shape for billions of years?"
@@ -33,7 +33,7 @@ questions:
 ---
 **A balance.** A star is a contest between two things. Gravity pulls all of its gas towards the middle. The heat of the gas pushes back out. Where the two are equal the star holds its shape, and it can stay that way for billions of years.
 
-The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 million degrees. At that temperature the nuclei of hydrogen atoms hit each other hard enough to join into helium, and each joining lets out a little energy. This is nuclear fusion. The Sun turns about 600 million tonnes of hydrogen into helium every second, and has enough to go on for billions of years yet.
+The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 million degrees. At that temperature the nuclei of hydrogen atoms hit each other hard enough to join into helium, and each joining lets out a little energy. This is nuclear fusion. The Sun turns about 600 million tonnes of hydrogen into helium every second, and has enough to go on for billions of years yet.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" aria-label="Source: NSSDC: Sun fact sheet"></a>
 
 **The lower limit.** Fusion needs that heat, and the heat needs weight. A ball of gas with less than about 8 per cent of the Sun's mass, roughly 80 times the mass of Jupiter, never gets hot enough in the middle to keep hydrogen burning. It glows dull red from the heat of its own shrinking and slowly cools. These are brown dwarfs: too heavy to be planets and too light to be stars.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/types/" aria-label="Source: NASA, Types of stars"></a>
 
@@ -45,7 +45,7 @@ The squeeze makes the centre hot and dense. In the Sun's core it is nearly 16 mi
 |---|---|---|---|
 | 0.1 | A red dwarf, cool and faint | About a thousandth | Trillions of years&#8288;<a class="src" href="https://arxiv.org/abs/astro-ph/9701131" aria-label="Source: Adams and Laughlin, A dying universe (1997)"></a> |
 | 1 | A star like the Sun | 1 | About 10 billion years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
-| 10 | A hot blue-white star | Several thousand&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> | About 30 million years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
+| 10 | A hot blue-white star | Several thousand, by our own sum | About 30 million years&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Astro/startime.html" aria-label="Source: HyperPhysics (Georgia State University), Stellar lifetimes"></a> |
 
 <figure class="photo">
   <img src="/img/learn/charts/star-lifetimes.svg" alt="Three bars on a scale where each line is ten times longer. A star of 0.1 Suns has the longest bar, running off the right-hand edge. The Sun's bar is shorter, at 10 billion years, and a star of 10 Suns has the shortest, at 30 million years." width="800" height="352" loading="lazy" />
@@ -58,7 +58,7 @@ The last column is the surprise. A heavy star has more fuel, but it burns it far
 
 **How anyone can weigh a star.** Many stars are not single: nearly half of those like the Sun have a partner.&#8288;<a class="src" href="https://arxiv.org/abs/1007.0414" aria-label="Source: Raghavan and others, Multiplicity of Solar-Type Stars"></a> They come in pairs that circle each other, and a pair can be weighed. Time one lap, measure how far apart the two are, and the law of gravity gives their mass, just as the Moon's orbit gives the mass of the Earth. Everything known about the masses of stars rests on pairs like these. Single stars are then weighed by matching their light and colour to stars in pairs.
 
-**How anyone knows what they are made of.** Spread a star's light into a rainbow and it is crossed by dark lines, each one the mark of a particular kind of atom. In the early 1920s astronomers read those lines as showing that stars were made of much the same stuff as the Earth. In 1925 a young astronomer at Harvard, Cecilia Payne, worked out that the strength of a line depends on the star's temperature as well as on how much of the element is there. Allowing for that, she found the stars are overwhelmingly hydrogen and helium, with hydrogen about a million times more common than the metals, though in her thesis she called that result almost certainly not real.&#8288;<a class="src" href="https://arxiv.org/abs/2212.00733" aria-label="Source: Chapman, First light: switching on stars at the dawn of time (2022)"></a> The leading expert of the day, Henry Norris Russell, did not believe it. Four years later he reached the same answer another way and said so in print.&#8288;<a class="src" href="https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" aria-label="Source: National Women's History Museum, Cecilia Payne-Gaposchkin"></a>
+**How anyone knows what they are made of.** Spread a star's light into a rainbow and it is crossed by dark lines, each one the mark of a particular kind of atom. In the early 1920s astronomers read those lines as showing that stars were made of much the same stuff as the Earth. In 1925 a young astronomer at Harvard, Cecilia Payne, worked out that the strength of a line depends on the star's temperature as well as on how much of the element is there. Allowing for that, she found the stars are overwhelmingly hydrogen and helium, with hydrogen about a million times more common than the metals, though in her thesis she called that result almost certainly not real.&#8288;<a class="src" href="https://arxiv.org/abs/2212.00733" aria-label="Source: Chapman, First light: switching on stars at the dawn of time (2022)"></a> The leading expert of the day, Henry Norris Russell, did not believe it. Four years later he published much the same findings.&#8288;<a class="src" href="https://www.womenshistory.org/education-resources/biographies/cecilia-payne-gaposchkin" aria-label="Source: National Women's History Museum, Cecilia Payne-Gaposchkin"></a>
 
 **Where the other elements come from.** The universe began with hydrogen, helium and almost nothing else. Every heavier element was made later, and nearly all of it inside stars. Fusion in the core of a star builds helium into carbon and oxygen, and in heavy stars goes on to iron.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/" aria-label="Source: NASA, Stars"></a> Dying stars scatter what they have made, and it goes into the next generation of stars and planets. The Sun is one of those later stars. The calcium in your bones and the iron in your blood were made in stars that died before the Sun was born.
 
@@ -68,7 +68,7 @@ The last column is the surprise. A heavy star has more fuel, but it burns it far
 - *A shooting star is a star.* It is a grain of dust, often no bigger than a grain of sand, burning up as it hits the air about 90 km overhead.&#8288;<a class="src" href="https://www.nasa.gov/blogs/watch-the-skies/2010/08/12/how-low-can-they-go/" aria-label="Source: NASA, Watch the Skies: how low can they go?"></a>
 - *The brightest stars are the nearest.* Some are. But a star's brightness in the sky depends on its distance and its power together, and the range of power is vast: a hundred million times or more between the faintest red dwarf and the mightiest giant. Many of the most famous stars are far away and extremely powerful.
 
-**A star's colour is its temperature.** A glowing thing changes colour as it heats up, as a poker in a fire goes from dull red to orange to white. Stars do the same. The coolest have surfaces at about 3,000 degrees and look red. The Sun, at about 5,500 °C, is white. The hottest are above 30,000 degrees and look blue-white. So, against what taps and paint suggest, red stars are the cool ones and blue stars are the hot ones.
+**A star's colour is its temperature.** A glowing thing changes colour as it heats up, as a poker in a fire goes from dull red to orange to white. Stars do the same. The coolest have surfaces at about 3,000 degrees and look red. The Sun, at about 5,500 °C, is white. The hottest are above 30,000 degrees and look blue-white. So, against what taps and paint suggest, red stars are the cool ones and blue stars are the hot ones.&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" aria-label="Source: HyperPhysics: spectral classes of stars"></a>
 
 **Stars are born in batches.** Stars form when a cold cloud of gas and dust, many light years across, collapses under its own weight.&#8288;<a class="src" href="https://science.nasa.gov/universe/stars/" aria-label="Source: NASA, Stars"></a> One cloud breaks into many clumps, so stars are born together by the hundred or the thousand and drift apart afterwards. The Sun was born this way about 4.6 billion years ago, and its brothers and sisters are now scattered round the galaxy. Nobody has yet been able to say for certain which stars they are.
 

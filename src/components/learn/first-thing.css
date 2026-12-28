@@ -91,7 +91,7 @@
   .first-thing[data-gw-sound] svg { filter: none; background: #fff !important; }
   .first-thing[data-gw-sound] svg > path { stroke: #9a5200; }
   .first-thing[data-gw-sound] [data-hanford] { stroke: #1f5f99; }
-  .first-thing[data-lines] :is(.ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
+  .first-thing[data-lines] :is([data-lead], .ft-strip-name, .ft-strip, .ft-say, .ft-whole span) { display: none; }
 }
 
 /* the tides */
@@ -158,3 +158,11 @@
 /* eyes only: the red dwarfs, the grey neighbours and their names go out */
 .first-thing[data-eyes-only] .ft-near svg :is(circle[fill="#e8825f"], circle[fill="#8b877c"], text[fill="#8b877c"], text:has([href$="rigil-kentaurus"]):not(.ft-one), text:has([href$="toliman"]), text:has([href$="barnard-s-star"], [href$="ross-154"], [href$="lalande-21185"], [href$="wolf-359"], [href$="proxima-centauri"])) { opacity: 0; visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .first-thing .ft-near svg * { transition: none; } }
+.first-thing .ft-list-head { margin: 1.5rem 0 .25rem; font: 600 1rem var(--r-serif); }
+.first-thing ul.ft-list { list-style: none; margin: 0 0 1.5rem; padding: 0; columns: 17rem; column-gap: 2rem; }
+.first-thing .ft-list li { break-inside: avoid; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1rem; margin: 0; min-height: 44px; border-bottom: 1px solid rgb(127 127 127 / .3); }
+.first-thing .ft-list a { display: flex; align-items: center; min-height: 44px; }
+/* with large text the distance goes under the name, not beside it */
+.first-thing .ft-list li > :first-child { flex: 1 1 7rem; }
+.first-thing .ft-list small { font-size: inherit; opacity: .8; }
+.first-thing .ft-list .ft-far { white-space: nowrap; font-variant-numeric: tabular-nums; }

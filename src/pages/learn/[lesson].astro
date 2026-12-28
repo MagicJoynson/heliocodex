@@ -1,4 +1,5 @@
 ---
+import { LINK_WORDS } from '../../data/link-cards';
 import { eagerFirst } from '../../lib/learn/first-picture';
 import ScaleRail from '../../components/ScaleRail.astro';
 import { LESSON_SCALE } from '../../data/scale-subjects';
@@ -7,7 +8,8 @@ import { render } from 'astro:content';
 import Reading from '../../layouts/Reading.astro';
 import LessonStory from '../../components/learn/LessonStory.astro';
 import FirstThing from '../../components/learn/FirstThing.astro';
-import ReaderTools from '../../components/ReaderTools.astro';
+import { tinyPicture } from '../../lib/tiny-picture';
+import { ASKS } from '../../lib/learn/finds';
 import { mistakeLink } from '../../lib/reader';
 import PackLinks from '../../components/learn/PackLinks.astro';
 import WrongIdea from '../../components/learn/WrongIdea.astro';
@@ -69,20 +71,25 @@ const PLANET_PAGES = ['sun', 'mercury', 'venus', 'earth', 'mars', 'jupiter', 'sa
 const target = (lesson.data as { view?: { target?: string } }).view?.target;
 const worldPage = target && PLANET_PAGES.includes(target) ? target : null;
 const worldName = worldPage ? (worldPage === 'sun' ? 'the Sun' : worldPage === 'earth' ? 'the Earth' : worldPage[0].toUpperCase() + worldPage.slice(1)) : '';
+// the first idea comes before anything to try or guess: its paragraph is lifted to the top of the words
+const lead = firstHtml.replace(/<figure\b[\s\S]*?<\/figure>/g, '').match(/<p\b[^>]*>[\s\S]*?<\/p>/)?.[0] ?? '';
+const after = firstHtml.replace(lead, '');
+const blur = pic && /\.(jpe?g|webp)$/.test(pic.src) ? await tinyPicture(pic.src) : null;
 const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', theory: 'From a model, not a direct measurement' } as const;
 ---
 {visual ? <LessonStory lesson={lesson} /> : (
-<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
+<Reading title={lesson.data.title} path={`/learn/${lesson.id}`} description={LINK_WORDS[`/learn/${lesson.id}`] ?? lesson.data.summary} jsonld={lessonPageLd(lesson, 'first-look', lesson.data.title, lesson.data.summary, Astro.site)}>
   {hasEquations && <link rel="stylesheet" href={equationStyles} data-equations />}
   <div class="read-progress" aria-hidden="true"></div>
   <header class:list={['opener', { 'no-pic': !pic }]}>
     <div class="op-words">
       <Crumbs trail={[['Learn', '/learn'], [STRAND_NAMES[lesson.data.strand], `/learn/subject/${lesson.data.strand}`], [lesson.data.title, null]]} />
-      <h1>{lesson.data.title}</h1>
+      {ASKS[lesson.id] && <p class="asked" hidden>You asked: {ASKS[lesson.id]}</p>}
+      <h1>{lesson.data.title.split(/(\S+-\S+)/).map((w) => (/\S-\S/.test(w) && w.length < 14 ? <span style="display:inline-block">{w}</span> : w))}</h1>
       <p class="lead">{lesson.data.summary}</p>
       <Byline date={dateOfLevel(lesson, 'first-look')} />
       {lesson.data.wrong && <WrongIdea idea={lesson.data.wrong.idea} why={lesson.data.wrong.why} />}
-      <ReaderTools title={lesson.data.title} path={`/learn/${lesson.id}`} variant="top" />
+      <p class="l-go"><button type="button" class="l-save" data-save hidden>Save</button></p>
       {worldPage && <p class="go-see"><a href={`/${worldPage}`}>Visit {worldName}</a><a href={`/explore?go=${worldPage}`}>See {worldName} in 3D</a></p>}
       <ol class="depth" aria-label="Levels of this lesson, each one deeper">
         {levels.map((l, i) => (
@@ -104,7 +111,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     </div>
     {pic && (
       <figure class:list={['op-pic', { strip: shape > 2, square: shape > 0 && shape < 1.15 }]}>
-        <span class="op-frame"><img src={pic.src} alt="" loading="eager" fetchpriority="high" /></span>
+        <span class="op-frame" style={blur && `background:${blur} center/cover`}><img src={pic.src} alt="" loading="eager" fetchpriority="high" /></span>
         {pic.caption && <figcaption set:html={pic.caption} />}
         {pic.caption && <PicShort kind={/<b\b[^>]*>(.*?)<\/b>/.exec(pic.caption)?.[1] ?? 'A photograph.'} credit={creditOf(pic.caption) ?? ''} full={pic.caption.replace(/<\/?(span|b)\b[^>]*>/g, ' ')} />}
       </figure>
@@ -112,21 +119,24 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     {pic && <style is:inline set:html={`.prose figure:has(img[src="${pic.src}"]) { display: none; }`} />}
   </header>
 
+  <section class="row" id="first-look">
+    <div class="hang">
+      <h2>{LEVEL_NAMES['first-look'].name}</h2>
+      <p class="note">{LEVEL_NAMES['first-look'].reader}</p>
+    </div>
+    <div><div class="prose" set:html={lead} /></div>
+  </section>
+
   <FirstThing id={lesson.id} />
   <Recall id={lesson.id} />
 
-  {levels.filter((l) => l.id === 'first-look').map((l) => (
-    <section class="row" id={l.id}>
-      <div class="hang sticks">
-        <h2>{LEVEL_NAMES[l.id].name}</h2>
-        <p class="note">{LEVEL_NAMES[l.id].reader}</p>
-      </div>
-      <div>
-        {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
-        <div class="prose" set:html={pic ? firstHtml : eagerFirst(firstHtml)}></div>
-      </div>
-    </section>
-  ))}
+  <section class="row" id="after-guess">
+    <div></div>
+    <div>
+      {lesson.data.guess && <Guess guess={lesson.data.guess} id={lesson.id} />}
+      <div class="prose" set:html={pic ? after : eagerFirst(after)}></div>
+    </div>
+  </section>
 
   {TRY_IT[lesson.id] && <TryIt kind={TRY_IT[lesson.id]} />}
 
@@ -303,6 +313,13 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
     .opener:not(.no-pic) .op-frame { aspect-ratio: auto; width: 100%; height: clamp(300px, 26vw, 520px); }
     .opener { margin-bottom: 1.75rem; }
     .opener:not(.no-pic) { gap: 1.6rem; }
+  }
+  /* on a laptop or wider the picture stands beside the title, so the page does not open on words alone */
+  @media (min-width: 75em) {
+    .opener:not(.no-pic):not(:has(.strip)) { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4rem; align-items: start; }
+    .opener:not(.no-pic):not(:has(.strip)) .op-words:has(.wrong) { display: block; }
+    .opener:not(.no-pic):not(:has(.strip)) .op-frame { height: clamp(300px, 30vw, 560px); }
+    .opener:not(.no-pic):not(:has(.strip)) h1 { font-size: clamp(2.3rem, 4vw, 3.4rem); }
   }
   .op-frame { display: block; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; background: #000; }
   .op-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }

@@ -85,6 +85,14 @@ for f in glob.glob(path('src', 'content', '**', '*.md'), recursive=True) + glob.
     for world in ('jupiter', 'saturn', 'uranus', 'neptune', 'pluto'):
         for n in re.findall(world.capitalize() + r"[^.]{0,40}?\b(\d{1,3}) (?:known |confirmed )?moons", text):
             if int(n) != moon_n.get(world): bad.append(f'{os.path.relpath(f, ROOT)}: says {world.capitalize()} has {n} moons; the list in src/data/bodies/moons.json has {moon_n.get(world)}')
+# the moon lesson's table gives each planet's total and how many are far out: both from the same list, split by distance
+moons_data = json.load(open(path('src', 'data', 'bodies', 'moons.json'), encoding='utf-8'))
+moon_table = open(path('src', 'content', 'lessons', 'what-a-moon-is', 'how-it-works.md'), encoding='utf-8').read()
+for world, far_km in (('jupiter', 5e6), ('saturn', 8e6), ('uranus', 2e6), ('neptune', 8e5)):
+    far = sum(1 for m in moons_data['moons'] if m['parent'] == world and m['orbit']['aKm'] > far_km)
+    row = re.search(r'^\| ' + world.capitalize() + r' \| (\d+)[^|]*\| (\d+) \|', moon_table, re.M)
+    if not row or (int(row[1]), int(row[2])) != (moon_n[world], far):
+        bad.append(f'what-a-moon-is/how-it-works.md: the {world.capitalize()} row should read {moon_n[world]} moons, {far} far out (src/data/bodies/moons.json)')
 # pages built on plans or news: list them with when they were last checked, and say which are due
 import datetime
 due = []

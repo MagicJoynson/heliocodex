@@ -34,7 +34,7 @@ This level checks Laplace's rule for Jupiter's three inner moons against JPL's r
 | Europa | 101.37472 |
 | Ganymede | 50.31760 |
 
-Dividing 360° by each gives periods of 1.769138, 3.551181 and 7.154554 days, which agree with the periods in the main level to within a millionth of a day.
+Dividing 360° by each gives periods of 1.769138, 3.551181 and 7.154554 days, which agree with the periods in the main level to within a millionth of a day.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/joviansatfact.html" aria-label="Source: NASA NSSDC Jovian satellite fact sheet"></a>
 
 **Step one: two near-misses that are the same size.** Io is not quite twice as fast as Europa, and Europa is not quite twice as fast as Ganymede. The amounts by which they miss are
 
@@ -113,4 +113,4 @@ The ranges are wide, a factor of 150 in each row, and a different starting spin 
 
 The answer: Ganymede is 90° round from them, and Io and Europa line up again 3.525 days later.
 
-**What this level leaves out.** Mean motions hide the way each orbit is slowly turning, which is what the 0.7395° a day really measures: the long axes of Io's and Europa's oval orbits swing round at that rate, and the meetings follow them. The moment-of-inertia values are Anderson and colleagues' from Galileo gravity data. A later table (Baland and colleagues) gives 0.378, 0.346, 0.312 and 0.354, which changes the times by less than 1 per cent. The locking formula is an order-of-magnitude estimate. It treats the moon as a uniform elastic ball and ignores that $Q$ itself changes as a moon heats up or cools.
+**What this level leaves out.** Mean motions hide the way each orbit is slowly turning, which is what the 0.7395° a day really measures: the long axes of Io's and Europa's oval orbits swing round at that rate, and the meetings follow them. The moment-of-inertia values are Anderson and colleagues' from Galileo gravity data. A later table (Baland and colleagues) gives 0.378, 0.346, 0.312 and 0.354, which changes the times by less than 1 per cent.&#8288;<a class="src" href="https://arxiv.org/abs/1205.3628" aria-label="Source: Baland, Yseboodt and Van Hoolst, Obliquity of the Galilean satellites (arXiv 1205.3628), Table 1: later moment-of-inertia values"></a> The locking formula is an order-of-magnitude estimate. It treats the moon as a uniform elastic ball and ignores that $Q$ itself changes as a moon heats up or cools.

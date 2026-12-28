@@ -13,531 +13,619 @@
  },
  "/learn/active-galaxies-and-quasars": {
   "src": "/img/share/learn-active-galaxies-and-quasars.jpg",
-  "alt": "A glowing orange ring round a dark centre",
-  "from": "/img/learn/m87-black-hole-eht.jpg",
-  "mode": "whole"
+  "alt": "A glowing yellow galaxy centre with a thin blue streak shooting out of it",
+  "kind": "The galaxy M87 and its jet. A photograph in colours built from filters, some ultraviolet and infrared.",
+  "credit": "The Hubble Heritage Team (STScI/AURA) and NASA/ESA, CC BY 4.0",
+  "from": "/img/learn/m87-jet-hubble.jpg"
  },
  "/learn/air-and-the-greenhouse": {
   "src": "/img/share/learn-air-and-the-greenhouse.jpg",
   "alt": "A smooth cream-white globe with faint tan swirls of cloud, on black.",
-  "from": "/img/learn/venus-mariner-10.jpg",
-  "mode": "whole"
+  "kind": "Venus. A photograph, with chosen colours.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/learn/venus-mariner-10.jpg"
  },
  "/learn/are-we-alone": {
   "src": "/img/share/learn-are-we-alone.jpg",
-  "alt": "A dark grainy picture crossed by pale bands of light, with one tiny pale speck in the right-hand band",
-  "from": "/img/learn/pale-blue-dot-voyager.jpg",
-  "mode": "whole"
+  "alt": "The dark edge of a moon with bright jets of spray rising from it into space",
+  "kind": "Saturn’s moon Enceladus. A photograph, two pictures joined.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/learn/enceladus-jets-cassini.jpg"
  },
  "/learn/atoms-and-the-four-forces": {
   "src": "/img/share/learn-atoms-and-the-four-forces.jpg",
   "alt": "A golden-brown picture crossed by slanting ridges, each ridge made up of rows of small round bumps.",
-  "from": "/img/learn/gold-atoms-stm.jpg",
-  "mode": "whole"
+  "kind": "A picture made from a scanning microscope’s readings.",
+  "credit": "Erwin Rossen, public domain",
+  "from": "/img/learn/gold-atoms-stm.jpg"
  },
  "/learn/back-to-the-moon-and-on-to-mars": {
   "src": "/img/share/learn-back-to-the-moon-and-on-to-mars.jpg",
   "alt": "A grey cratered landscape seen from straight above, with crater floors near the middle filled with black shadow.",
-  "from": "/img/learn/moon-south-pole-clementine.jpg",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/USGS",
+  "from": "/img/learn/moon-south-pole-clementine.jpg"
  },
  "/learn/balance-points": {
   "src": "/img/share/learn-balance-points.jpg",
   "alt": "The whole sunlit Earth, blue with white cloud, with the grey Moon passing in front of it.",
-  "from": "/img/learn/earth-moon-dscovr-2015.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/NOAA",
+  "from": "/img/learn/earth-moon-dscovr-2015.jpg"
  },
  "/learn/brown-dwarfs": {
   "src": "/img/share/learn-brown-dwarfs.jpg",
   "alt": "Six orange and yellow globes in a ring, each with a faint grid and blotchy lighter and darker patches, labelled with times from 0 to 4.1 hours.",
-  "from": "/img/learn/luhman-16b-weather-map.jpg",
-  "mode": "fill"
+  "kind": "A diagram: a map, not a photograph.",
+  "credit": "ESO/I. Crossfield, CC BY 4.0",
+  "from": "/img/learn/luhman-16b-weather-map.jpg"
  },
  "/learn/colour-and-brightness": {
   "src": "/img/share/learn-colour-and-brightness.jpg",
-  "alt": "A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones.",
-  "from": "/img/learn/orion-over-alma-eso.jpg",
-  "mode": "fill"
+  "alt": "A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.",
+  "kind": "A photograph, with chosen colours.",
+  "credit": "NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0",
+  "from": "/img/learn/omega-centauri-hubble.jpg"
  },
  "/learn/comets": {
   "src": "/img/share/learn-comets.jpg",
   "alt": "A grey, peanut-shaped lump of rock and ice against black, with bright jets spraying from its right-hand end.",
-  "from": "/img/learn/comet-hartley-2-epoxi-2010.jpg",
-  "mode": "whole"
+  "kind": "Comet Hartley 2. A photograph.",
+  "credit": "NASA/JPL-Caltech/UMD",
+  "from": "/img/learn/comet-hartley-2-epoxi-2010.jpg"
  },
  "/learn/constellations": {
   "src": "/img/share/learn-constellations.jpg",
-  "alt": "A sky crowded with stars above three white radio dishes at night. The pattern of Orion is in the middle, with one orange star among blue ones.",
-  "from": "/img/learn/orion-over-alma-eso.jpg",
-  "mode": "fill"
+  "alt": "A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones.",
+  "kind": "A photograph.",
+  "credit": "ESO/B. Tafreshi (twanight.org), CC BY 4.0",
+  "from": "/img/learn/orion-over-alma-eso.jpg"
  },
  "/learn/dark-matter-and-dark-energy": {
   "src": "/img/share/learn-dark-matter-and-dark-energy.jpg",
-  "alt": "A crowd of yellow galaxies with thin blue arcs of light curving among them",
-  "from": "/img/learn/abell-370-hubble.jpg",
-  "mode": "whole"
+  "alt": "A glowing cloud with a bright cone-shaped clump on its right side, on black.",
+  "kind": "The Bullet Cluster. A photograph, in X-rays.",
+  "credit": "NASA/CXC/CfA/M. Markevitch et al",
+  "from": "/img/learn/bullet-cluster-xray-chandra.jpg"
  },
  "/learn/double-and-multiple-stars": {
   "src": "/img/share/learn-double-and-multiple-stars.jpg",
   "alt": "Two brilliant stars side by side on black, each with four long spikes of light.",
-  "from": "/img/learn/alpha-centauri-a-b-hubble.jpg",
-  "mode": "fill"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0",
+  "from": "/img/learn/alpha-centauri-a-b-hubble.jpg"
  },
  "/learn/falling-into-a-black-hole": {
   "src": "/img/share/learn-falling-into-a-black-hole.jpg",
   "alt": "A glowing orange disc of streaked gas seen at a slant, with a round black hole in the middle outlined by a thin bright ring.",
-  "from": "/img/learn/black-hole-disc-simulation-nasa.jpg",
-  "mode": "fill"
+  "kind": "A model: a computer simulation, not a photograph.",
+  "credit": "NASA's Goddard Space Flight Center/Jeremy Schnittman",
+  "from": "/img/learn/black-hole-disc-simulation-nasa.jpg"
  },
  "/learn/falling-rocks": {
   "src": "/img/share/learn-falling-rocks.jpg",
   "alt": "A thin bright streak in a sky full of stars and the Milky Way, above the black shapes of fir trees.",
-  "from": "/img/learn/perseid-meteor-2021.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "NASA/Bill Ingalls",
+  "from": "/img/learn/perseid-meteor-2021.jpg"
  },
  "/learn/finding-neptune": {
   "src": "/img/share/learn-finding-neptune.jpg",
   "alt": "Neptune, a deep blue globe with a dark spot and wisps of white cloud",
-  "from": "/img/learn/neptune-voyager-2.jpg",
-  "mode": "whole"
+  "kind": "A photograph, with chosen colours.",
+  "credit": "NASA/JPL",
+  "from": "/img/learn/neptune-voyager-2.jpg"
  },
  "/learn/from-a-still-earth-to-a-moving-one": {
   "src": "/img/share/learn-from-a-still-earth-to-a-moving-one.jpg",
   "alt": "An old printed page with a diagram of circles one inside another. The word Sol is at the centre and Latin labels run round each ring.",
-  "from": "/img/learn/copernicus-sun-centred-diagram-1543.jpg",
-  "mode": "whole"
+  "kind": "A photograph of a printed page.",
+  "credit": "Copernicus, 1543, by way of Wikimedia Commons, public domain",
+  "from": "/img/learn/copernicus-sun-centred-diagram-1543.jpg"
  },
  "/learn/giants-and-supergiants": {
   "src": "/img/share/learn-giants-and-supergiants.jpg",
   "alt": "A blurred orange disc with lighter and darker patches, on black.",
-  "from": "/img/learn/antares-surface-vlti.jpg",
-  "mode": "whole"
+  "kind": "The star Antares. A picture made from several telescopes’ light.",
+  "credit": "ESO/K. Ohnaka, CC BY 4.0",
+  "from": "/img/learn/antares-surface-vlti.jpg"
  },
  "/learn/gravity-as-a-lens": {
   "src": "/img/share/learn-gravity-as-a-lens.jpg",
-  "alt": "Hundreds of galaxies on a black sky. Many are soft yellow ovals. Among them are thin blue arcs and streaks, the longest a bright curved streak in the lower left.",
-  "from": "/img/learn/abell-370-hubble.jpg",
-  "mode": "whole"
+  "alt": "An orange galaxy with a blue ring of light almost all the way round it",
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0",
+  "from": "/img/learn/cosmic-horseshoe-hubble.jpg"
  },
  "/learn/how-big-is-space": {
   "src": "/img/share/learn-how-big-is-space.jpg",
-  "alt": "A dark picture crossed by faint bands of light, with one tiny pale speck in the right-hand band.",
-  "from": "/img/learn/pale-blue-dot-voyager.jpg",
-  "mode": "whole"
+  "alt": "Two brilliant stars side by side on black, each with four long spikes of light.",
+  "kind": "Alpha Centauri. A photograph in colours built from filters, some infrared.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0",
+  "from": "/img/learn/alpha-centauri-a-b-hubble.jpg"
  },
  "/learn/how-big-is-the-universe": {
   "src": "/img/share/learn-how-big-is-the-universe.jpg",
-  "alt": "An oval map of the whole sky mottled evenly in blue, green, yellow and red specks.",
-  "from": "/img/learn/cmb-wmap-9-year.jpg",
-  "mode": "fill"
+  "alt": "A black square crowded with thousands of small galaxies of every shape and colour: spirals, ovals, and many tiny red and blue specks.",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA, and S. Beckwith (STScI) and the HUDF Team, CC BY 4.0",
+  "from": "/img/learn/hubble-ultra-deep-field.jpg"
  },
  "/learn/how-it-all-ends": {
   "src": "/img/share/learn-how-it-all-ends.jpg",
   "alt": "A long, narrow picture of a tilted spiral galaxy: a bright yellow centre, lanes of dark dust and a blue outer rim crowded with stars.",
-  "from": "/img/learn/andromeda-hubble-mosaic.jpg",
-  "mode": "whole"
+  "kind": "The Andromeda Galaxy. A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA, B. Williams (University of Washington), CC BY 4.0",
+  "from": "/img/learn/andromeda-hubble-mosaic.jpg"
  },
  "/learn/how-planets-are-found": {
   "src": "/img/share/learn-how-planets-are-found.jpg",
   "alt": "A large white disc with a blue-green fringe in the middle of a black frame, and a much smaller, fuzzy red dot to its lower left. Labels give a name and a separation.",
-  "from": "/img/learn/2m1207-planet-vlt.jpg",
-  "mode": "whole"
+  "kind": "A planet beside the brown dwarf 2M1207. A photograph made from several, in infrared light, with chosen colours.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/learn/2m1207-planet-vlt.jpg"
  },
  "/learn/how-stars-live-and-die": {
   "src": "/img/share/learn-how-stars-live-and-die.jpg",
-  "alt": "A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.",
-  "from": "/img/learn/orion-nebula-hubble.jpg",
-  "mode": "whole"
+  "alt": "A ragged oval cloud laced with orange and green threads, glowing blue inside.",
+  "kind": "The Crab Nebula. A photograph, with chosen colours.",
+  "credit": "NASA, ESA, J. Hester and A. Loll (Arizona State University), CC BY 4.0",
+  "from": "/img/learn/crab-nebula-hubble.jpg"
  },
  "/learn/how-the-planets-formed": {
   "src": "/img/share/learn-how-the-planets-formed.jpg",
   "alt": "A glowing orange disc seen at a tilt, made of bright rings with dark gaps between them, round a bright centre.",
-  "from": "/img/learn/hl-tauri-disc-alma.jpg",
-  "mode": "whole"
+  "kind": "The disc round the young star HL Tauri. A picture made from radio signals.",
+  "credit": "ALMA (ESO/NAOJ/NRAO), CC BY 4.0",
+  "from": "/img/learn/hl-tauri-disc-alma.jpg"
  },
  "/learn/how-the-sun-shines": {
   "src": "/img/share/learn-how-the-sun-shines.jpg",
-  "alt": "The whole Sun as an orange disc with a cluster of dark spots below the middle.",
-  "from": "/img/learn/sun-sunspots-sdo.jpg",
-  "mode": "whole"
+  "alt": "The Sun as a mottled red and orange ball with bright patches and a long dark line across its lower half.",
+  "kind": "A photograph, with chosen colours.",
+  "credit": "NASA/SDO",
+  "from": "/img/learn/sun-filament-sdo.jpg"
  },
  "/learn/inside-planets-and-magnetic-shields": {
   "src": "/img/share/learn-inside-planets-and-magnetic-shields.jpg",
   "alt": "The whole of Jupiter, banded cream and rust with the Great Red Spot at lower right, and a bright blue oval of light on its north pole.",
-  "from": "/img/learn/jupiter-aurora-hubble.jpg",
-  "mode": "whole"
+  "kind": "A composite of two pictures.",
+  "credit": "NASA, ESA, CC BY 4.0",
+  "from": "/img/learn/jupiter-aurora-hubble.jpg"
  },
  "/learn/keplers-laws": {
   "src": "/img/share/learn-keplers-laws.jpg",
   "alt": "Mars as an orange globe with white caps at top and bottom and its markings blurred by dust.",
-  "from": "/img/learn/mars-hubble-2018.jpg",
-  "mode": "whole"
+  "kind": "Mars. A photograph.",
+  "credit": "NASA, ESA and STScI, CC BY 4.0",
+  "from": "/img/learn/mars-hubble-2018.jpg"
  },
  "/learn/kinds-of-galaxy": {
   "src": "/img/share/learn-kinds-of-galaxy.jpg",
   "alt": "A spiral galaxy seen face on, with two long arms lined with pink and blue, and a smaller yellow galaxy at the end of one arm.",
-  "from": "/img/learn/whirlpool-m51-hubble.jpg",
-  "mode": "fill"
+  "kind": "The Whirlpool Galaxy. A photograph.",
+  "credit": "NASA, ESA, S. Beckwith (STScI) and the Hubble Heritage Team (STScI/AURA), CC BY 4.0",
+  "from": "/img/learn/whirlpool-m51-hubble.jpg"
  },
  "/learn/leaving-and-arriving": {
   "src": "/img/share/learn-leaving-and-arriving.jpg",
   "alt": "The International Space Station, with its long solar panels spread out, above blue sea and white cloud.",
-  "from": "/img/learn/iss-over-earth.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/iss-over-earth.jpg"
  },
  "/learn/light-the-only-messenger": {
   "src": "/img/share/learn-light-the-only-messenger.jpg",
   "alt": "A round metal container with its lid off, with black dust and small stones lying on and around it.",
-  "from": "/img/learn/bennu-sample-canister-2023.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA/Erika Blumenfeld and Joseph Aebersold",
+  "from": "/img/learn/bennu-sample-canister-2023.jpg"
  },
  "/learn/listening-for-someone-else": {
   "src": "/img/share/learn-listening-for-someone-else.jpg",
-  "alt": "A man in white overalls and cap holds a small American flag beside a table on which lie a golden disc and its golden cover. Behind him a spacecraft stands in a white gantry.",
-  "from": "/img/learn/voyager-golden-record-1977.jpg",
-  "mode": "whole"
+  "alt": "A sky crowded with stars above three white radio dishes at night. One star in the middle is plainly orange among blue ones.",
+  "kind": "A photograph.",
+  "credit": "ESO/B. Tafreshi (twanight.org), CC BY 4.0",
+  "from": "/img/learn/orion-over-alma-eso.jpg"
  },
  "/learn/living-in-space": {
   "src": "/img/share/learn-living-in-space.jpg",
-  "alt": "A man in a dark top floats among windows set in a ring, holding a camera with a long lens. Through the windows are blue sea and white cloud.",
-  "from": "/img/learn/iss-cupola-saint-jacques-2019.jpg",
-  "mode": "fill"
+  "alt": "The International Space Station, with its long solar panels spread out, above blue sea and white cloud.",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/iss-over-earth.jpg"
  },
  "/learn/looking-for-life-in-the-solar-system": {
   "src": "/img/share/learn-looking-for-life-in-the-solar-system.jpg",
-  "alt": "Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.",
-  "from": "/img/learn/europa-galileo.jpg",
-  "mode": "whole"
+  "alt": "A reddish rock crossed by two white bands, with small pale spots between them",
+  "kind": "A rock on Mars. A photograph.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "from": "/img/learn/mars-cheyava-falls-perseverance.jpg"
  },
  "/learn/magnetars-and-gamma-ray-bursts": {
   "src": "/img/share/learn-magnetars-and-gamma-ray-bursts.jpg",
-  "alt": "A fuzzy yellow galaxy on black, with a small box marking a dot near it, and three small panels showing the dot fading.",
-  "from": "/img/learn/kilonova-ngc4993-hubble.jpg",
-  "mode": "whole"
+  "alt": "A real picture in infrared light from NASA’s Spitzer Space Telescope: a ring of warm dust about seven light years across round the magnetar SGR 1900+14, at least 20,000 light years away",
+  "kind": "A ring of dust round a magnetar, in infrared. The bright spot is a cluster of young stars.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/learn/magnetar-sgr-1900-ring-spitzer.jpg"
  },
  "/learn/measuring-distance": {
   "src": "/img/share/learn-measuring-distance.jpg",
-  "alt": "A grainy dark picture crossed by pale bands of light, with one tiny pale speck in the right-hand band.",
-  "from": "/img/learn/pale-blue-dot-voyager.jpg",
-  "mode": "whole"
+  "alt": "A dark grainy picture crossed by pale bands of light, with one tiny pale speck in the right-hand band",
+  "kind": "A photograph, made from three taken through colour filters.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/learn/pale-blue-dot-voyager.jpg"
  },
  "/learn/messengers-other-than-light": {
   "src": "/img/share/learn-messengers-other-than-light.jpg",
   "alt": "A blue two-storey building on stilts between two tall silver towers, standing alone on flat white ice under a deep blue sky, with sledges and a large orange hose reel in front.",
-  "from": "/img/learn/icecube-lab-south-pole.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "US Geological Survey, public domain",
+  "from": "/img/learn/icecube-lab-south-pole.jpg"
  },
  "/learn/moons-in-step": {
   "src": "/img/share/learn-moons-in-step.jpg",
   "alt": "Four moons in a row: yellow-orange Io, pale Europa with brown streaks, large grey-brown Ganymede and dark Callisto speckled with bright craters.",
-  "from": "/img/learn/galilean-moons-galileo.jpg",
-  "mode": "whole"
+  "kind": "A composite: real photographs, arranged.",
+  "credit": "NASA/JPL/DLR",
+  "from": "/img/learn/galilean-moons-galileo.jpg"
  },
  "/learn/nebulae-and-star-birth": {
   "src": "/img/share/learn-nebulae-and-star-birth.jpg",
   "alt": "A great glowing cloud of pink, orange and grey gas with a bright hollow near the middle.",
-  "from": "/img/learn/orion-nebula-hubble.jpg",
-  "mode": "whole"
+  "kind": "The Orion Nebula. A photograph.",
+  "credit": "NASA, ESA, M. Robberto (STScI/ESA) and the Hubble Space Telescope Orion Treasury Project Team, CC BY 4.0",
+  "from": "/img/learn/orion-nebula-hubble.jpg"
  },
  "/learn/neutron-stars-and-pulsars": {
   "src": "/img/share/learn-neutron-stars-and-pulsars.jpg",
   "alt": "A dense field of bright knots and wisps of gas, with two bright stars close together near the middle.",
-  "from": "/img/learn/crab-pulsar-hubble.jpg",
-  "mode": "whole"
+  "kind": "A photograph in one colour of light, shown in red.",
+  "credit": "Jeff Hester and Paul Scowen (Arizona State University), and NASA/ESA, CC BY 4.0",
+  "from": "/img/learn/crab-pulsar-hubble.jpg"
  },
  "/learn/ocean-moons": {
   "src": "/img/share/learn-ocean-moons.jpg",
   "alt": "Half of a pale blue-white globe criss-crossed by long rust-brown lines and blotches, fading into shadow on the right.",
-  "from": "/img/learn/europa-galileo.jpg",
-  "mode": "whole"
+  "kind": "Jupiter’s moon Europa. A photograph, stitched together from many.",
+  "credit": "NASA/JPL-Caltech/SETI Institute",
+  "from": "/img/learn/europa-galileo.jpg"
  },
  "/learn/phases-and-eclipses": {
   "src": "/img/share/learn-phases-and-eclipses.jpg",
   "alt": "Seven pictures of the Moon in a row: full, then with a curved dark bite growing across it, then wholly dark red.",
-  "from": "/img/learn/lunar-eclipse-sequence-2025.jpg",
-  "mode": "fill"
+  "kind": "A composite of seven photographs.",
+  "credit": "NASA/Eric Bordelon",
+  "from": "/img/learn/lunar-eclipse-sequence-2025.jpg"
  },
  "/learn/planets-round-other-stars": {
   "src": "/img/share/learn-planets-round-other-stars.jpg",
-  "alt": "A bright blue-white blob with a small red blob beside it, on black",
-  "from": "/img/learn/2m1207-planet-vlt.jpg",
-  "mode": "whole"
+  "alt": "A black circle in the middle of a faint ring of light, with one bright spot to its right.",
+  "kind": "The planet PDS 70 b. A photograph, in infrared light.",
+  "credit": "ESO/A. Müller et al., CC BY 4.0",
+  "from": "/img/learn/pds-70b-sphere-eso.jpg"
  },
  "/learn/reading-starlight": {
   "src": "/img/share/learn-reading-starlight.jpg",
   "alt": "Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks.",
-  "from": "/img/learn/solar-spectrum-kitt-peak.jpg",
-  "mode": "fill"
+  "kind": "A picture made from a spectrograph’s readings.",
+  "credit": "N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0",
+  "from": "/img/learn/solar-spectrum-kitt-peak.jpg"
  },
  "/learn/red-dwarfs": {
   "src": "/img/share/learn-red-dwarfs.jpg",
   "alt": "A bright white star with four long spikes of light, on a black sky with a scattering of faint stars.",
-  "from": "/img/learn/proxima-centauri-hubble.jpg",
-  "mode": "whole"
+  "kind": "Proxima Centauri. A photograph.",
+  "credit": "ESA/Hubble and NASA, CC BY 4.0",
+  "from": "/img/learn/proxima-centauri-hubble.jpg"
  },
  "/learn/rings": {
   "src": "/img/share/learn-rings.jpg",
   "alt": "Saturn in soft yellow and tan, tilted, with its wide rings all the way round and their shadow across the planet.",
-  "from": "/img/learn/saturn-cassini-portrait-2004.jpg",
-  "mode": "fill"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/Space Science Institute",
+  "from": "/img/learn/saturn-cassini-portrait-2004.jpg"
  },
  "/learn/robot-explorers": {
   "src": "/img/share/learn-robot-explorers.jpg",
   "alt": "A six-wheeled rover with a tall camera mast stands on a slope of broken reddish rock under a dusty pink sky, with a mountain rising behind it.",
-  "from": "/img/learn/curiosity-selfie-vera-rubin-ridge.jpg",
-  "mode": "fill"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL-Caltech/MSSS",
+  "from": "/img/learn/curiosity-selfie-vera-rubin-ridge.jpg"
  },
  "/learn/rubble-and-ice": {
   "src": "/img/share/learn-rubble-and-ice.jpg",
   "alt": "A grey, battered, not quite round world covered in craters, with long grooves running round its middle.",
-  "from": "/img/learn/vesta-dawn-2011.jpg",
-  "mode": "whole"
+  "kind": "The asteroid Vesta. A photograph.",
+  "credit": "NASA/JPL-Caltech/UCLA/MPS/DLR/IDA",
+  "from": "/img/learn/vesta-dawn-2011.jpg"
  },
  "/learn/spiral-arms": {
   "src": "/img/share/learn-spiral-arms.jpg",
   "alt": "A large spiral galaxy seen nearly face-on: a small yellow oval centre and many loose, ragged blue arms dotted with pink, spread across a field of foreground stars.",
-  "from": "/img/learn/ngc-6744-eso.jpg",
-  "mode": "fill"
+  "kind": "The galaxy NGC 6744. A photograph, made from pictures through four filters.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/learn/ngc-6744-eso.jpg"
  },
  "/learn/star-clusters": {
   "src": "/img/share/learn-star-clusters.jpg",
   "alt": "A dense ball of thousands of stars, mostly white and yellow with some red and blue, thickest in the middle.",
-  "from": "/img/learn/m13-hubble.jpg",
-  "mode": "whole"
+  "kind": "A photograph in colours built from filters, some infrared.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA), CC BY 4.0",
+  "from": "/img/learn/m13-hubble.jpg"
  },
  "/learn/stars-that-change": {
   "src": "/img/share/learn-stars-that-change.jpg",
   "alt": "A brilliant white star with four spikes of light, wrapped in pale shells and wisps of dust, among smaller blue and orange stars.",
-  "from": "/img/learn/rs-puppis-hubble.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0",
+  "from": "/img/learn/rs-puppis-hubble.jpg"
  },
  "/learn/supernovae": {
   "src": "/img/share/learn-supernovae.jpg",
-  "alt": "A galaxy seen nearly edge on, with a dark lane of dust across it, and one bright star at the lower left.",
-  "from": "/img/learn/supernova-1994d-hubble.jpg",
-  "mode": "whole"
+  "alt": "A galaxy seen edge on with a dark band of dust, and one brilliant star at the lower left",
+  "kind": "Supernova 1994D. A photograph.",
+  "credit": "NASA/ESA, The Hubble Key Project Team and The High-Z Supernova Search Team, CC BY 4.0",
+  "from": "/img/learn/supernova-1994d-hubble.jpg"
  },
  "/learn/telescopes": {
   "src": "/img/share/learn-telescopes.jpg",
   "alt": "A great silver dome under construction on a flattened mountain top in a red desert at sunset, with cranes beside it.",
-  "from": "/img/learn/elt-from-the-air-2026.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "ESO/G. Vecchia, CC BY 4.0",
+  "from": "/img/learn/elt-from-the-air-2026.jpg"
  },
  "/learn/telescopes-in-space": {
   "src": "/img/share/learn-telescopes-in-space.jpg",
-  "alt": "A huge mirror made of gold six-sided pieces standing upright in a hall, with two people in white suits on orange lifts in front of it.",
-  "from": "/img/learn/webb-mirror-goddard-2017.jpg",
-  "mode": "whole"
+  "alt": "The Hubble Space Telescope, a silver tube with two wing-like solar panels, floating above the Earth.",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/hubble-in-orbit-2009.jpg"
  },
  "/learn/the-active-sun": {
   "src": "/img/share/learn-the-active-sun.jpg",
-  "alt": "The whole Sun as an orange disc with a cluster of dark spots below the middle.",
-  "from": "/img/learn/sun-sunspots-sdo.jpg",
-  "mode": "whole"
+  "alt": "A close view of part of the Sun in gold, with glowing loops and a white-hot burst of light just above the middle.",
+  "kind": "A photograph in ultraviolet light, with colour added.",
+  "credit": "NASA/SDO",
+  "from": "/img/learn/solar-flare-sdo-2014.jpg"
  },
  "/learn/the-centre-of-the-galaxy": {
   "src": "/img/share/learn-the-centre-of-the-galaxy.jpg",
-  "alt": "A glowing orange ring round a dark centre",
-  "from": "/img/learn/m87-black-hole-eht.jpg",
-  "mode": "whole"
+  "alt": "A glowing orange ring with three brighter knots round a dark centre",
+  "kind": "The black hole at the centre of our galaxy. A picture made from radio signals.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/learn/sagittarius-a-star-eht.jpg"
  },
  "/learn/the-cosmic-web": {
   "src": "/img/share/learn-the-cosmic-web.jpg",
   "alt": "A map of thousands of pale dots gathered into knots and threads with dark gaps between, marked We are here at the centre, with the Coma Cluster ringed. Large dark wedges are parts of the sky that were not surveyed",
-  "from": "/img/learn/cosmic-web-map-sdss.jpg",
-  "mode": "whole"
+  "kind": "A diagram: a map drawn from measurements.",
+  "credit": "Sloan Digital Sky Survey, Data Release 18, public domain",
+  "from": "/img/learn/cosmic-web-map-sdss.jpg"
  },
  "/learn/the-distance-ladder": {
   "src": "/img/share/learn-the-distance-ladder.jpg",
-  "alt": "A bright star with spikes of light, wrapped in rings and shells of glowing dust",
-  "from": "/img/learn/rs-puppis-hubble.jpg",
-  "mode": "whole"
+  "alt": "A brilliant white star with four spikes of light, wrapped in pale shells and wisps of dust, among smaller blue and orange stars.",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0",
+  "from": "/img/learn/rs-puppis-hubble.jpg"
  },
  "/learn/the-event-horizon": {
   "src": "/img/share/learn-the-event-horizon.jpg",
   "alt": "An orange ring round a dark centre, combed with fine curved lines that sweep round it.",
-  "from": "/img/learn/m87-polarised-eht.jpg",
-  "mode": "whole"
+  "kind": "The black hole in the galaxy M87. A picture made from radio signals.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/learn/m87-polarised-eht.jpg"
  },
  "/learn/the-first-journeys": {
   "src": "/img/share/learn-the-first-journeys.jpg",
   "alt": "A small figure in a white spacesuit stands at the left of an enormous split grey boulder. Smooth grey hills rise behind under a black sky.",
-  "from": "/img/learn/apollo-17-schmitt-boulder.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/apollo-17-schmitt-boulder.jpg"
  },
  "/learn/the-first-minutes": {
   "src": "/img/share/learn-the-first-minutes.jpg",
-  "alt": "An oval map of the whole sky, mottled all over in blue, green, yellow and red",
-  "from": "/img/learn/cmb-wmap-9-year.jpg",
-  "mode": "fill"
+  "alt": "An oval map of the whole sky mottled evenly in blue, green, yellow and red specks.",
+  "kind": "A diagram: a map in chosen colours, not a photograph.",
+  "credit": "NASA/WMAP Science Team",
+  "from": "/img/learn/cmb-wmap-9-year.jpg"
  },
  "/learn/the-habitable-zone": {
   "src": "/img/share/learn-the-habitable-zone.jpg",
   "alt": "A smooth cream-white globe with faint tan swirls of cloud, on black.",
-  "from": "/img/learn/venus-mariner-10.jpg",
-  "mode": "whole"
+  "kind": "Venus. A photograph, with chosen colours.",
+  "credit": "NASA/JPL-Caltech",
+  "from": "/img/learn/venus-mariner-10.jpg"
  },
  "/learn/the-history-of-the-universe": {
   "src": "/img/share/learn-the-history-of-the-universe.jpg",
   "alt": "Thousands of galaxies of every colour, some stretched into arcs, with a few spiked stars in front",
-  "from": "/img/learn/webb-first-deep-field.jpg",
-  "mode": "whole"
+  "kind": "A photograph, in infrared light.",
+  "credit": "NASA, ESA, CSA, STScI, CC BY 4.0",
+  "from": "/img/learn/webb-first-deep-field.jpg"
  },
  "/learn/the-kinds-of-planet-out-there": {
   "src": "/img/share/learn-the-kinds-of-planet-out-there.jpg",
   "alt": "Jupiter, banded in cream and brown cloud, with the Great Red Spot",
-  "from": "/img/learn/jupiter-juno-2019.jpg",
-  "mode": "whole"
+  "kind": "A photograph, with boosted colours.",
+  "credit": "NASA/JPL-Caltech/SwRI/MSSS, processed by Kevin M. Gill (CC BY)",
+  "from": "/img/learn/jupiter-juno-2019.jpg"
  },
  "/learn/the-milky-way": {
   "src": "/img/share/learn-the-milky-way.jpg",
-  "alt": "A spiral galaxy seen nearly face on, with a yellow centre and loose blue arms dotted with pink.",
-  "from": "/img/learn/ngc-6744-eso.jpg",
-  "mode": "fill"
+  "alt": "A wide strip of sky with a bright, dusty band of stars running straight across the middle, thickest and brightest at the centre, with two small fuzzy patches below it.",
+  "kind": "Our galaxy, from inside. A photograph, stitched together from many.",
+  "credit": "ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/learn/milky-way-panorama-eso.jpg"
  },
  "/learn/the-moon": {
   "src": "/img/share/learn-the-moon.jpg",
   "alt": "The whole face of the Moon in strengthened colour, with dark blue-grey and greenish seas across the upper half and pale ground below, and white streaks spreading from a crater near the bottom.",
-  "from": "/img/learn/moon-galileo-1992.jpg",
-  "mode": "whole"
+  "kind": "A photograph, with the colours made stronger.",
+  "credit": "NASA/JPL/USGS",
+  "from": "/img/learn/moon-galileo-1992.jpg"
  },
  "/learn/the-nearest-stars": {
   "src": "/img/share/learn-the-nearest-stars.jpg",
   "alt": "A rich field of stars and Milky Way with constellation lines drawn on in blue, and labels marking the bright star Alpha Centauri and a faint point beside it, Proxima.",
-  "from": "/img/learn/alpha-centauri-over-vlt-eso.jpg",
-  "mode": "fill"
+  "kind": "A photograph, with labels added.",
+  "credit": "Y. Beletsky (LCO)/ESO, CC BY 4.0",
+  "from": "/img/learn/alpha-centauri-over-vlt-eso.jpg"
  },
  "/learn/the-oldest-light": {
   "src": "/img/share/learn-the-oldest-light.jpg",
-  "alt": "A black and white photograph of a huge horn-shaped metal antenna on a turning frame, with a small cabin at its narrow end and two people standing on a platform beneath it.",
-  "from": "/img/learn/holmdel-horn-antenna-1962.jpg",
-  "mode": "fill"
+  "alt": "An oval map of the whole sky mottled evenly in blue, green, yellow and red specks.",
+  "kind": "A diagram: a map in chosen colours, not a photograph.",
+  "credit": "NASA/WMAP Science Team",
+  "from": "/img/learn/cmb-wmap-9-year.jpg"
  },
  "/learn/the-oort-cloud": {
   "src": "/img/share/learn-the-oort-cloud.jpg",
   "alt": "A small bright comet with a short tail among faint stars, above bands of yellow and blue glow along the edge of the Earth.",
-  "from": "/img/learn/comet-tsuchinshan-atlas-iss-2024.jpg",
-  "mode": "fill"
+  "kind": "A comet. A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/comet-tsuchinshan-atlas-iss-2024.jpg"
  },
  "/learn/the-sky-through-the-year": {
   "src": "/img/share/learn-the-sky-through-the-year.jpg",
   "alt": "A starry sky after sunset above a dark mountain landscape. A tall, soft cone of pale light rises from the orange glow on the horizon towards the top of the picture.",
-  "from": "/img/learn/zodiacal-light-la-silla-eso.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "ESO/Y. Beletsky, CC BY 4.0",
+  "from": "/img/learn/zodiacal-light-la-silla-eso.jpg"
  },
  "/learn/the-stars-you-can-see": {
   "src": "/img/share/learn-the-stars-you-can-see.jpg",
   "alt": "A sky crowded with stars and the band of the Milky Way above the dark shapes of four large telescope buildings, with the stars of Orion at upper left.",
-  "from": "/img/learn/orion-above-vlt-eso.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "ESO/Y. Beletsky, CC BY 4.0",
+  "from": "/img/learn/orion-above-vlt-eso.jpg"
  },
  "/learn/the-stuff-between-the-stars": {
   "src": "/img/share/learn-the-stuff-between-the-stars.jpg",
   "alt": "A field crowded with stars, with a large rounded patch in the middle that is completely black.",
-  "from": "/img/learn/barnard-68-visible-vlt.jpg",
-  "mode": "whole"
+  "kind": "A photograph, with infrared light shown as red.",
+  "credit": "ESO, CC BY 4.0",
+  "from": "/img/learn/barnard-68-visible-vlt.jpg"
  },
  "/learn/the-suns-reach": {
   "src": "/img/share/learn-the-suns-reach.jpg",
   "alt": "Curtains of green light hanging above the dark curve of the Earth, seen from orbit.",
-  "from": "/img/learn/aurora-from-iss.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/aurora-from-iss.jpg"
  },
  "/learn/the-whole-spectrum": {
   "src": "/img/share/learn-the-whole-spectrum.jpg",
   "alt": "Two pictures of the same tall pillars of cloud side by side: dark and solid on the left, thinner and full of stars on the right.",
-  "from": "/img/learn/pillars-hubble-and-webb.jpg",
-  "mode": "whole"
+  "kind": "A composite: two pictures side by side.",
+  "credit": "NASA, ESA, Hubble Heritage Team (left); NASA, ESA, CSA, STScI; J. DePasquale, A. Koekemoer, A. Pagan (right). CC BY 4.0",
+  "from": "/img/learn/pillars-hubble-and-webb.jpg"
  },
  "/learn/things-that-hit-the-earth": {
   "src": "/img/share/learn-things-that-hit-the-earth.jpg",
   "alt": "A grey surface completely covered in sharp-edged boulders and rubble, lit from one side, filling the whole picture.",
-  "from": "/img/learn/dimorphos-dart-2-seconds.jpg",
-  "mode": "whole"
+  "kind": "The asteroid Dimorphos. A photograph.",
+  "credit": "NASA/Johns Hopkins APL",
+  "from": "/img/learn/dimorphos-dart-2-seconds.jpg"
  },
  "/learn/three-kinds-of-planet": {
   "src": "/img/share/learn-three-kinds-of-planet.jpg",
   "alt": "The red-orange globe of Mars with a long dark canyon across its middle.",
-  "from": "/img/learn/mars-viking-global.jpg",
-  "mode": "whole"
+  "kind": "A photograph, stitched together from many.",
+  "credit": "NASA/JPL/USGS",
+  "from": "/img/learn/mars-viking-global.jpg"
  },
  "/learn/trappist-1": {
   "src": "/img/share/learn-trappist-1.jpg",
   "alt": "A small telescope dome on a hilltop at dusk, its door open and lit, with a person outside pointing up at the sky",
-  "from": "/img/learn/trappist-south-dome-la-silla.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "ESO/E. Jehin, CC BY 4.0",
+  "from": "/img/learn/trappist-south-dome-la-silla.jpg"
  },
  "/learn/what-a-black-hole-is": {
   "src": "/img/share/learn-what-a-black-hole-is.jpg",
-  "alt": "A blurred orange ring, brighter along its lower edge, round a dark centre.",
-  "from": "/img/learn/m87-black-hole-eht.jpg",
-  "mode": "whole"
+  "alt": "A glowing orange ring round a dark centre",
+  "kind": "The black hole in the galaxy M87. A picture made from radio signals.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/learn/m87-black-hole-eht.jpg"
  },
  "/learn/what-a-moon-is": {
   "src": "/img/share/learn-what-a-moon-is.jpg",
   "alt": "A lumpy, potato-shaped grey-brown moon covered in craters and grooves, with one very large crater at the right.",
-  "from": "/img/learn/phobos-mro-2008.jpg",
-  "mode": "whole"
+  "kind": "Mars’s moon Phobos. A photograph, with processed colour.",
+  "credit": "NASA/JPL-Caltech/University of Arizona",
+  "from": "/img/learn/phobos-mro-2008.jpg"
  },
  "/learn/what-a-star-is": {
   "src": "/img/share/learn-what-a-star-is.jpg",
   "alt": "A field packed with thousands of stars: many yellow-white, some bright blue, some orange and red.",
-  "from": "/img/learn/omega-centauri-hubble.jpg",
-  "mode": "fill"
+  "kind": "A photograph, with chosen colours.",
+  "credit": "NASA, ESA and the Hubble SM4 ERO Team, CC BY 4.0",
+  "from": "/img/learn/omega-centauri-hubble.jpg"
  },
  "/learn/what-an-orbit-is": {
   "src": "/img/share/learn-what-an-orbit-is.jpg",
-  "alt": "The International Space Station, with its long solar panels, above the blue and white Earth.",
-  "from": "/img/learn/iss-over-earth.jpg",
-  "mode": "fill"
+  "alt": "The International Space Station, with its long solar panels spread out, above blue sea and white cloud.",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/iss-over-earth.jpg"
  },
  "/learn/what-counts-as-a-planet": {
   "src": "/img/share/learn-what-counts-as-a-planet.jpg",
-  "alt": "The globe of Pluto: a large pale, smooth, heart-shaped plain on the right, dark reddish ground at the lower left, and cratered country round the edges.",
-  "from": "/img/learn/pluto-new-horizons.jpg",
-  "mode": "whole"
+  "alt": "Pluto as a red-brown and cream globe with a large pale heart-shaped plain.",
+  "kind": "A photograph, with boosted colours.",
+  "credit": "NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute",
+  "from": "/img/learn/pluto-new-horizons.jpg"
  },
  "/learn/what-gravity-is": {
   "src": "/img/share/learn-what-gravity-is.jpg",
-  "alt": "An astronaut floating in the middle of a space station laboratory, arms spread, surrounded by equipment.",
-  "from": "/img/learn/astronaut-floating-iss.jpg",
-  "mode": "fill"
+  "alt": "The whole sunlit Earth, blue with white cloud, with the grey Moon passing in front of it.",
+  "kind": "A photograph.",
+  "credit": "NASA/NOAA",
+  "from": "/img/learn/earth-moon-dscovr-2015.jpg"
  },
  "/learn/what-life-needs": {
   "src": "/img/share/learn-what-life-needs.jpg",
   "alt": "A plump, eight-legged animal with a wrinkled body and small claws, seen in grey against a pale background.",
-  "from": "/img/learn/tardigrade-sem.jpg",
-  "mode": "fill"
+  "kind": "A picture made from an electron microscope’s signals.",
+  "credit": "Schokraie and others (2012), PLoS ONE 7(9): e45682, CC BY 2.5. Lightened and turned round by Wikimedia Commons user Epipelagic, and cut down in size here",
+  "from": "/img/learn/tardigrade-sem.jpg"
  },
  "/learn/what-the-sun-is": {
   "src": "/img/share/learn-what-the-sun-is.jpg",
   "alt": "The whole Sun as an orange disc with a cluster of dark spots below the middle.",
-  "from": "/img/learn/sun-sunspots-sdo.jpg",
-  "mode": "whole"
+  "kind": "A photograph, with colour added.",
+  "credit": "NASA/SDO",
+  "from": "/img/learn/sun-sunspots-sdo.jpg"
  },
  "/learn/when-galaxies-collide": {
   "src": "/img/share/learn-when-galaxies-collide.jpg",
   "alt": "Two galaxies side by side, one with a long straight tail of stars stretching away",
-  "from": "/img/learn/mice-galaxies-hubble.jpg",
-  "mode": "whole"
+  "kind": "A photograph.",
+  "credit": "NASA, H. Ford (JHU), G. Illingworth (UCSC/LO), M. Clampin (STScI), G. Hartig (STScI), the ACS Science Team and ESA, CC BY 4.0",
+  "from": "/img/learn/mice-galaxies-hubble.jpg"
  },
  "/learn/where-the-elements-come-from": {
   "src": "/img/share/learn-where-the-elements-come-from.jpg",
-  "alt": "A pale, round galaxy with a small boxed orange dot to the upper left of its bright middle. Three small panels below show the dot fading over six days.",
-  "from": "/img/learn/kilonova-ngc4993-hubble.jpg",
-  "mode": "whole"
+  "alt": "A round shell of pink and orange threads of gas, like shattered glass, wrapped in pale smoke, among blue-white stars.",
+  "kind": "What is left of a star, Cassiopeia A. A photograph in infrared light, with chosen colours.",
+  "credit": "NASA, ESA, CSA, STScI, D. Milisavljevic (Purdue University), T. Temim (Princeton University), I. De Looze (University of Gent), CC BY 4.0",
+  "from": "/img/learn/cassiopeia-a-webb.jpg"
  },
  "/learn/white-dwarfs": {
   "src": "/img/share/learn-white-dwarfs.jpg",
   "alt": "A huge ring of glowing gas, blue-green inside and orange-red at the rim, like an eye, with a tiny white dot at its centre.",
-  "from": "/img/learn/helix-nebula-hubble.jpg",
-  "mode": "whole"
+  "kind": "The Helix Nebula. A photograph, joined from two telescopes, with chosen colours.",
+  "credit": "NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI)",
+  "from": "/img/learn/helix-nebula-hubble.jpg"
  },
  "/learn/why-the-sky-turns": {
   "src": "/img/share/learn-why-the-sky-turns.jpg",
   "alt": "The night sky over a low glass dome in the desert. Every star is drawn out into a short curved streak, and the streaks make rings round one point in the sky.",
-  "from": "/img/learn/star-trails-paranal-eso.jpg",
-  "mode": "fill"
+  "kind": "A photograph.",
+  "credit": "ESO/F. Char, CC BY 4.0",
+  "from": "/img/learn/star-trails-paranal-eso.jpg"
  },
  "/mars": {
   "src": "/img/share/mars.jpg",
@@ -5254,5 +5342,117 @@
   "kind": "A photograph in X-rays, with the colours chosen.",
   "credit": "NASA/CXC/SAO",
   "from": "/img/open/chandra-cassiopeia-a.webp"
+ },
+ "/learn/galaxy-clusters": {
+  "src": "/img/share/learn-galaxy-clusters.jpg",
+  "alt": "A black field scattered with dozens of soft yellow oval galaxies of different sizes, one tilted blue spiral, and many tiny distant galaxies between them.",
+  "kind": "A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA), with thanks to D. Carter and the Coma HST ACS Treasury Team, CC BY 4.0",
+  "from": "/img/learn/coma-cluster-hubble.jpg"
+ },
+ "/learn/finding-the-size-of-everything": {
+  "src": "/img/share/learn-finding-the-size-of-everything.jpg",
+  "alt": "A real picture from NASA’s Solar Dynamics Observatory: Venus, the black disc, at the edge of the Sun on 6 June 2012",
+  "kind": "A photograph.",
+  "credit": "NASA/SDO, HMI",
+  "from": "/img/learn/venus-transit-2012-sdo.jpg"
+ },
+ "/learn/do-black-holes-last-for-ever": {
+  "src": "/img/share/learn-do-black-holes-last-for-ever.jpg",
+  "alt": "A glowing orange ring round a dark centre",
+  "kind": "The black hole in the galaxy M87. A picture made from radio signals.",
+  "credit": "EHT Collaboration, CC BY 4.0",
+  "from": "/img/learn/m87-black-hole-eht.jpg"
+ },
+ "/learn/gravitational-waves": {
+  "src": "/img/share/learn-gravitational-waves.jpg",
+  "alt": "Two views from above, each showing two long straight lines meeting at a corner: one in pale desert, one among forest shown in red",
+  "kind": "A composite: two satellite pictures, in false colour.",
+  "credit": "NASA/METI/AIST/Japan Space Systems and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/ligo-hanford-livingston-aster.jpg"
+ },
+ "/learn/how-a-rocket-works": {
+  "src": "/img/share/learn-how-a-rocket-works.jpg",
+  "alt": "the Saturn V rocket carrying Apollo 11 lifts off from the Kennedy Space Center in Florida on 16 July 1969",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/apollo-11-launch-1969.jpg"
+ },
+ "/learn/gravity-as-bent-space-and-time": {
+  "src": "/img/share/learn-gravity-as-bent-space-and-time.jpg",
+  "alt": "A black disc surrounded by a soft white glow with streamers, in a dark sky.",
+  "kind": "A photograph.",
+  "credit": "NASA/Aubrey Gemignani",
+  "from": "/img/learn/total-solar-eclipse-2017.jpg"
+ },
+ "/learn/how-we-know-there-was-a-big-bang": {
+  "src": "/img/share/learn-how-we-know-there-was-a-big-bang.jpg",
+  "alt": "An oval map of the whole sky mottled evenly in blue, green, yellow and red specks.",
+  "kind": "A diagram: a map in chosen colours, not a photograph.",
+  "credit": "NASA/WMAP Science Team",
+  "from": "/img/learn/cmb-wmap-9-year.jpg"
+ },
+ "/learn/looking-up-for-yourself": {
+  "src": "/img/share/learn-looking-up-for-yourself.jpg",
+  "alt": "A wide strip of sky with a bright, dusty band of stars running straight across the middle, thickest and brightest at the centre, with two small fuzzy patches below it.",
+  "kind": "A photograph, stitched together from many.",
+  "credit": "ESO/S. Brunier, CC BY 4.0",
+  "from": "/img/learn/milky-way-panorama-eso.jpg"
+ },
+ "/learn/how-galaxies-form-and-change": {
+  "src": "/img/share/learn-how-galaxies-form-and-change.jpg",
+  "alt": "Bode’s Galaxy, a spiral about 11.6 million light years away, by the Hubble Space Telescope",
+  "kind": "Bode’s Galaxy. A photograph.",
+  "credit": "NASA, ESA and the Hubble Heritage Team (STScI/AURA). Acknowledgment: A. Zezas and J. Huchra (Harvard-Smithsonian Center for Astrophysics), CC BY 4.0",
+  "from": "/img/learn/bodes-galaxy-hubble.jpg"
+ },
+ "/learn/seasons": {
+  "src": "/img/share/learn-seasons.jpg",
+  "alt": "Two photographs of the whole sunlit Earth, side by side, both centred on Africa. In the left one Europe and the Arctic are in view and Antarctica is out of sight. In the right one the white of Antarctica is in view at the bottom and Europe has slipped over the top edge.",
+  "kind": "A composite.",
+  "credit": "NASA EPIC Team, from the DSCOVR spacecraft",
+  "from": "/img/learn/earth-epic-june-december-2025.jpg"
+ },
+ "/learn/space-and-time-are-not-fixed": {
+  "src": "/img/share/learn-space-and-time-are-not-fixed.jpg",
+  "alt": "A view from above of green fields and towns beside a blue lake, with a large yellow circle drawn over the land and an airport runway beside it",
+  "kind": "A photograph from a satellite, in false colour, with the ring drawn on.",
+  "credit": "NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/cern-lhc-ring-from-space-aster.jpg"
+ },
+ "/learn/redshift-and-the-doppler-effect": {
+  "src": "/img/share/learn-redshift-and-the-doppler-effect.jpg",
+  "alt": "A field of distant galaxies with one tiny red smudge boxed and shown enlarged",
+  "kind": "A photograph, in infrared light.",
+  "credit": "NASA, ESA, CSA, STScI, B. Robertson (UC Santa Cruz), B. Johnson (CfA), S. Tacchella (Cambridge), P. Cargile (CfA), CC BY 4.0",
+  "from": "/img/learn/jades-gs-z14-0-webb.jpg"
+ },
+ "/learn/the-expanding-universe": {
+  "src": "/img/share/learn-the-expanding-universe.jpg",
+  "alt": "Thousands of galaxies of every colour, some stretched into arcs, with a few spiked stars in front",
+  "kind": "A photograph, in infrared light.",
+  "credit": "NASA, ESA, CSA, STScI, CC BY 4.0",
+  "from": "/img/learn/webb-first-deep-field.jpg"
+ },
+ "/learn/the-people-who-changed-the-picture": {
+  "src": "/img/share/learn-the-people-who-changed-the-picture.jpg",
+  "alt": "Dozens of stacked strips of colour running from red at the top through yellow and green to blue and violet at the bottom, all crossed by short dark marks.",
+  "kind": "A picture made from a spectrograph’s readings.",
+  "credit": "N. A. Sharp/KPNO/NOIRLab/NSO/NSF/AURA, CC BY 4.0",
+  "from": "/img/learn/solar-spectrum-kitt-peak.jpg"
+ },
+ "/learn/the-earth-as-a-planet": {
+  "src": "/img/share/learn-the-earth-as-a-planet.jpg",
+  "alt": "The whole Earth, blue and white, with Africa at the top and the white of Antarctica fully lit at the bottom.",
+  "kind": "A photograph.",
+  "credit": "NASA",
+  "from": "/img/learn/earth-blue-marble-apollo-17.jpg"
+ },
+ "/learn/tides": {
+  "src": "/img/share/learn-tides.jpg",
+  "alt": "Two satellite pictures of the same bay, one above the other. In the top one the bay is full of purple water. In the bottom one most of it is bare mud and sand with winding channels.",
+  "kind": "A composite: two satellite pictures, with chosen colours.",
+  "credit": "NASA/GSFC/METI/ERSDAC/JAROS and the U.S./Japan ASTER Science Team",
+  "from": "/img/learn/bay-of-fundy-tides-aster.jpg"
  }
 }

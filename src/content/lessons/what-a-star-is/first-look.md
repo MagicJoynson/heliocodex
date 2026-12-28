@@ -15,6 +15,8 @@ sources:
   - { label: "HYG star database v4.4, David Nash (8,920 stars to magnitude 6.5 in the file this site draws)", url: "https://codeberg.org/astronexus/hyg" }
   - { label: "Harvard Smithsonian, Yale Bright Star Catalog (9,110 stars)", url: "http://tdc-www.harvard.edu/catalogs/bsc5.html" }
   - { label: "NASA HEASARC, Bright Star Catalogue (stars brighter than magnitude 6.5)", url: "https://heasarc.gsfc.nasa.gov/W3Browse/star-catalog/bsc5p.html" }
+  - { label: "University of Texas at Austin, astronomy lecture 12: a main sequence lifetime of about 10 billion years divided by the mass to the power 2.5", url: "https://www.as.utexas.edu/astronomy/education/fall04/komatsu/lec_12.pdf" }
+  - { label: "Reylé and others 2021, the 10 parsec sample (parallax of Proxima Centauri)", url: "https://arxiv.org/abs/2104.14972" }
 questions:
   - kind: recall
     q: "What is the one difference between a star and a planet?"

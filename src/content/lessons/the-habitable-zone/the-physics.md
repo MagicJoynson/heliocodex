@@ -31,7 +31,7 @@ $$
 S = \frac{L}{4 \pi d^2}
 $$
 
-At the Earth this is 1,361 watts on each square metre. A planet of radius $R$ catches the light falling on its shadow, a disc of area $\pi R^2$. It reflects a share $A$, its albedo, and absorbs the rest:
+At the Earth this is 1,361 watts on each square metre.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> A planet of radius $R$ catches the light falling on its shadow, a disc of area $\pi R^2$. It reflects a share $A$, its albedo, and absorbs the rest:
 
 $$
 P_{\text{in}} = (1 - A)\, S\, \pi R^2
@@ -58,17 +58,17 @@ This is the equilibrium temperature. The 4 underneath comes from the ratio of th
 
 **Real data: three planets.** NASA's fact sheets give the sunlight and albedo of each planet, and the average temperature measured at its surface.
 
-Venus gets 2,601 watts on each square metre and reflects 0.77 of it. The Earth gets 1,361 and reflects 0.294. Mars gets 586 and reflects 0.25.
+Venus gets 2,601 watts on each square metre and reflects 0.77 of it.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" aria-label="Source: NASA NSSDC Venus fact sheet"></a> The Earth gets 1,361 and reflects 0.294.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> Mars gets 586 and reflects 0.25.&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a>
 
 | | $T$ with no air | Measured at the ground |
 | --- | --- | --- |
-| Venus | 227 K | 737 K |
-| The Earth | 255 K | 288 K |
-| Mars | 210 K | about 214 K |
+| Venus | 227 K | 737 K&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html" aria-label="Source: NASA NSSDC Venus fact sheet"></a> |
+| The Earth | 255 K | 288 K&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" aria-label="Source: NASA NSSDC Earth fact sheet"></a> |
+| Mars | 210 K | about 214 K&#8288;<a class="src" href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" aria-label="Source: NASA NSSDC Mars fact sheet"></a> |
 
 The difference between the last two columns is the greenhouse effect. The Earth's air warms it by 33 K, which is what keeps most of its water liquid: at 255 K, that is −18 °C, most of its water would freeze. Mars has a very thin air and is warmed by only a few degrees. Venus is the striking one. It reflects so much sunlight that with no air it would be colder than the Earth, yet its thick carbon dioxide air holds it at 737 K, hot enough to melt lead.
 
-**From temperature to a zone.** The level before gave the edges of the Sun's zone, from a 2013 model, as 0.99 and 1.70 times the Earth's distance, where a planet gets 1.02 and 0.35 times the Earth's sunlight. Since $S$ falls as $1/d^2$, the edges round any star are at
+**From temperature to a zone.** The level before gave the edges of the Sun's zone, from a 2013 model, as 0.99 and 1.70 times the Earth's distance, where a planet gets 1.02 and 0.35 times the Earth's sunlight.&#8288;<a class="src" href="https://arxiv.org/abs/1301.6674" aria-label="Source: Kopparapu and others, Habitable zones around main-sequence stars"></a> Since $S$ falls as $1/d^2$, the edges round any star are at
 
 $$
 d = \sqrt{\frac{L / L_\odot}{S / S_\oplus}} \ \text{au}
@@ -82,14 +82,14 @@ $$
 T_{\text{day}} = T_\star \sqrt{\frac{R_\star}{a}} \left(\frac{2}{3}\right)^{1/4}
 $$
 
-**Real data: TRAPPIST-1 b and c.** The archive gives the star a surface temperature of 2,566 K and a radius of 0.119 Suns. Planet b is 0.01154 au from it and c is 0.0158 au.
+**Real data: TRAPPIST-1 b and c.** The archive gives the star a surface temperature of 2,566 K and a radius of 0.119 Suns.&#8288;<a class="src" href="https://arxiv.org/abs/2303.14849" aria-label="Source: Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST"></a> Planet b is 0.01154 au from it and c is 0.0158 au.
 
 | | Bare rock, from the formula | Measured by Webb |
 | --- | --- | --- |
-| TRAPPIST-1 b | 508 K | 503 K, give or take 27 |
-| TRAPPIST-1 c | 434 K | 380 K, give or take 31 |
+| TRAPPIST-1 b | 508 K | 503 K, give or take 27&#8288;<a class="src" href="https://arxiv.org/abs/2303.14849" aria-label="Source: Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST"></a> |
+| TRAPPIST-1 c | 434 K | 380 K, give or take 31&#8288;<a class="src" href="https://arxiv.org/abs/2306.10150" aria-label="Source: Zieba and others, No thick carbon dioxide atmosphere on the rocky exoplanet TRAPPIST-1 c"></a> |
 
-If instead an air spread the heat evenly round each planet, the first formula would give 398 K for b and 340 K for c. Planet b matches bare rock almost exactly. Greene and colleagues, who measured it in 2023, worked out the same 508 K, and concluded that the planet has little or no air. Planet c falls between the two, so Zieba and colleagues could rule out a thick carbon dioxide air like Venus's, but not a thinner one or bare rock.
+If instead an air spread the heat evenly round each planet, the first formula would give 398 K for b and 340 K for c. Planet b matches bare rock almost exactly. Greene and colleagues, who measured it in 2023, worked out the same 508 K, and concluded that the planet has little or no air.&#8288;<a class="src" href="https://arxiv.org/abs/2303.14849" aria-label="Source: Greene and others, Thermal emission from the Earth-sized exoplanet TRAPPIST-1 b using JWST"></a> Planet c falls between the two, so Zieba and colleagues could rule out a thick carbon dioxide air like Venus's, but not a thinner one or bare rock.
 
 **Try it yourself.** Use the first formula for TRAPPIST-1 e, which gets 0.646 times the Earth's sunlight according to the archive, with the Earth's albedo of 0.294.
 

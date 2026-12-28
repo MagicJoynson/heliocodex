@@ -1,11 +1,10 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NOAA Space Weather Prediction Center, Sunspots and the solar cycle", url: "https://www.swpc.noaa.gov/phenomena/sunspotssolar-cycle" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
-  - { label: "Lande, Raymond Davis Jr., Biographical Memoir (National Academy of Sciences): the Homestake chlorine detector", url: "https://www.nasonline.org/wp-content/uploads/2024/06/davis-raymond.pdf" }
   - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0204008" }
   - { label: "Christensen-Dalsgaard, Helioseismology (Reviews of Modern Physics, 2002)", url: "https://arxiv.org/abs/astro-ph/0207403" }
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
@@ -37,7 +36,7 @@ Working outward from the centre:
 
 **The radiative zone** reaches out to about 70% of the radius. Energy crosses it as light, but the gas is so dense that the light is absorbed and sent off in a new direction almost at once, again and again. NASA gives about 170,000 years for energy to get from the core to the top of the next layer out, the convection zone, just under the surface.&#8288;<a class="src" href="https://science.nasa.gov/sun/facts/" aria-label="Source: NASA, Sun facts"></a>
 
-**The convective zone** is the outer 30%. Here the gas carries the heat itself, rising hot, cooling at the top and sinking again, like a pan on the boil. The tops of the rising columns are the granules that pattern the surface, each about the size of France.&#8288;<a class="src" href="https://astro4edu.org/resources/glossary/term/446/" aria-label="Source: IAU astro4edu glossary: Granulation"></a>
+**The convective zone** is the outer 30%. Here the gas carries the heat itself, rising hot, cooling at the top and sinking again, like a pan on the boil. The tops of the rising columns are the granules that pattern the surface, each about 1,500 km across.&#8288;<a class="src" href="https://astro4edu.org/resources/glossary/term/446/" aria-label="Source: IAU astro4edu glossary: Granulation"></a>
 
 <figure class="photo">
   <img src="/img/learn/sun-sunspots-sdo.jpg" alt="The whole Sun as an orange disc with a cluster of dark spots below the middle." width="1024" height="990" loading="lazy" />

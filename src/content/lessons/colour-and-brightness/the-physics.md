@@ -71,7 +71,7 @@ $$
 
 The $T^4$ is the Stefan-Boltzmann law: double the temperature and the power goes up 16 times. Put in NIST's values of $k$, $c$ and $h$ and $\sigma$ comes out at ${5.670\,374 \times 10^{-8}}$ W m<sup>−2</sup> K<sup>−4</sup>, NIST's own value to every figure given. Josef Stefan found the $T^4$ by experiment in 1879. Planck's formula explains it, and gives the constant from three of the basic numbers of physics.
 
-**The Sun's temperature from its sunlight.** Above the air, the Earth gets 1,361 watts on each square metre facing the Sun. That light left the Sun's surface, of radius 695,700 km, and has spread out over a sphere the size of the Earth's orbit. So each square metre of the Sun's surface gives out 1,361 times $(1 \ \text{au}/R_\odot)^2$, which is 46,000 times as much, ${6.29 \times 10^7}$ watts. Set that equal to $\sigma T^4$ and ${T = 5{,}772}$ K. That is the Sun's surface temperature, as the International Astronomical Union defines it.
+**The Sun's temperature from its sunlight.** Above the air, the Earth gets 1,361 watts on each square metre facing the Sun.&#8288;<a class="src" href="https://arxiv.org/abs/1510.07674" aria-label="Source: IAU 2015 Resolution B3, nominal values for the Sun"></a> That light left the Sun's surface, of radius 695,700 km, and has spread out over a sphere the size of the Earth's orbit. So each square metre of the Sun's surface gives out 1,361 times $(1 \ \text{au}/R_\odot)^2$, which is 46,000 times as much, ${6.29 \times 10^7}$ watts. Set that equal to $\sigma T^4$ and ${T = 5{,}772}$ K. That is the Sun's surface temperature, as the International Astronomical Union defines it.
 
 <figure class="photo">
   <img src="/img/learn/charts/sunlight-measured-and-formula.svg" alt="A chart of sunlight, with wavelength along the bottom from 250 to 2,500 nanometres and power up the side. A solid gold line, measured, rises steeply to a jagged peak near 470 nanometres and falls away slowly towards the infrared. A dashed blue line, the 5,772 K formula, follows it closely, with a smooth peak near 500. A pale band marks the colours the eye sees, from 400 to 700." width="800" height="600" loading="lazy" />
@@ -94,7 +94,7 @@ $$
 
 At 5,772 K that is a peak at 883 nm, in the infrared. Redrawn this way, the measured sunlight has a broad flat top from about 800 to 1,050 nm. Neither peak is wrong. A curve that is spread over a wide range has no single natural top, which is another reason the Sun looks white, not green.
 
-**Try it yourself.** Sirius A has a surface temperature of 9,845 K and a radius of 1.714 times the Sun's. Using $\sigma T^4$ times the area of its surface, how many times the Sun's power does it give out?
+**Try it yourself.** Sirius A has a surface temperature of 9,845 K and a radius of 1.714 times the Sun's.&#8288;<a class="src" href="https://arxiv.org/abs/1703.10625" aria-label="Source: Bond and others, The Sirius system and its astrophysical puzzles (Astrophysical Journal, 2017): Sirius A's radius and power"></a> Using $\sigma T^4$ times the area of its surface, how many times the Sun's power does it give out?
 
 The answer: ${1.714^2 \times (9{,}845/5{,}772)^4}$, about 24.9. Bond and colleagues, adding up its measured light at every colour, give 24.7.
 

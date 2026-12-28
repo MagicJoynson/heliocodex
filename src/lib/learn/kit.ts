@@ -9,12 +9,27 @@ export const TAU = Math.PI * 2;
 
 interface Loaded { img: HTMLImageElement | null; ready: Promise<void> }
 const loaded = new Map<string, Loaded>();
-/** Fetch a photograph once, however many scenes show it. */
-export function photo(src: string): Loaded {
+/**
+ * The file to fetch for a photograph: a lighter WebP copy the build makes (scripts/responsive-images.mjs). A phone takes one
+ * 960 pixels wide; a wider screen, or a picture that fills the window, takes one with the original's own pixels.
+ */
+function lighter(src: string, whole: boolean): string {
+  if (!/^\/img\/learn\/.*\.jpe?g$/.test(src)) return src;
+  const phone = !whole && Math.min(innerWidth, screen.width) <= 480;
+  return src.replace(/\.jpe?g$/, phone ? '-960w.webp' : '-s.webp');
+}
+/** Fetch a photograph once, however many scenes show it. `whole` keeps every pixel, for a picture that fills the window. */
+export function photo(src: string, whole = false): Loaded {
   let l = loaded.get(src);
   if (!l) {
     const img = typeof Image === 'undefined' ? null : new Image();
-    const ready = new Promise<void>((done) => { if (!img) return done(); img.onload = img.onerror = () => done(); img.src = src; });
+    const ready = new Promise<void>((done) => {
+      if (!img) return done();
+      const file = lighter(src, whole);
+      img.onload = () => done();
+      img.onerror = () => { if (img.getAttribute('src') === src) done(); else img.src = src; }; // no copy (a dev server): the original
+      img.src = file;
+    });
     loaded.set(src, l = { img, ready });
   }
   return l;
@@ -65,6 +80,8 @@ export interface PhotoOptions {
   cover?: boolean;
   /** For the top of a page: keep the picture to the right, clear of the words. */
   hero?: boolean;
+  /** The widest, in CSS pixels, that a picture holding little detail may be drawn. It is shown whole on the dark ground. */
+  most?: number;
   /** At the top of a page on a wide screen: how much farther right to move it, as a share of the width, for a bright picture whose own edges are black. */
   aside?: number;
   /** How much of the usual melting-in of the edges to keep, from 0 to 1. A picture whose own edges are clean can use less. */
@@ -72,6 +89,8 @@ export interface PhotoOptions {
   pointers?: Pointer[];
   /** The small word in the corner, for a picture that is real data but not a photograph. */
   tag?: string;
+  /** The kind line under the picture, where the reader must be told what they are looking at. */
+  words?: string;
   /** Anything more to draw over the photograph. `box` is where it was put: left, top, width, height. */
   over?(f: Frame, box: [number, number, number, number]): void;
 }
@@ -88,11 +107,12 @@ const GLOBES: Record<string, number> = {
 
 /** A scene that shows a real photograph, drifting slowly closer, with its edges melted into the page. */
 export function photoScene(o: PhotoOptions): Scene {
-  const p = photo(o.src);
+  const p = photo(o.src, o.hero || o.cover);
   return {
     caption: o.caption,
     kind: kindOf(o.src),
-    words: wordsOf(o.src),
+    words: o.words ?? wordsOf(o.src),
+    src: o.src,
     stillAt: 12,
     ready: p.ready,
     draw(f) {
@@ -109,7 +129,7 @@ export function photoScene(o: PhotoOptions): Scene {
       const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
       // a strip of pictures that only makes sense whole is not cropped on a narrow screen
       const all = o.whole && w <= 760;
-      const ph = all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
+      const ph = o.most ? Math.min(o.most, roomW, h * 0.9 * ratio) / ratio : all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
       let x = roomX + roomW / 2 - pw * fx, y = h * (o.hero ? 0.5 : 0.49) - ph * fy;
       // room above it for the word in the corner
       if (margin !== undefined) y = Math.max(y, h * 0.05);
@@ -132,7 +152,7 @@ export function photoScene(o: PhotoOptions): Scene {
       ctx.fillStyle = 'rgb(11,11,12)';
       ctx.fillRect(0, 0, l, h); ctx.fillRect(r, 0, w - r, h); ctx.fillRect(0, 0, w, top); ctx.fillRect(0, bot, w, h - bot);
       fade(l, 0, l + soft, 0, l - 1, 0, soft + 1, h); fade(r, 0, r - soft, 0, r - soft, 0, soft + 1, h);
-      if (!o.hero) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
+      if (!o.hero || o.most) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
       const k = ease((t - 2) / 1.5);
       if (k > 0 && o.pointers) {
         ctx.globalAlpha = k;
