@@ -13,7 +13,7 @@ export function farLine(own: string | undefined, gone: string, narrow: boolean):
   if (own) {
     // (from the Sun, and said so: beside a star that fills the screen, "away" read as away from you)
     const line = `${own} from the Sun`;
-    return line.length > (narrow ? 32 : 38) ? line.replace(/^about\s/, '') : line;
+    return line.length > (narrow ? 32 : 38) ? line.replace(/^about\s/, '').replace(/^more than\s/, 'over ') : line;
   }
   if (narrow) return gone;
   const line = `${gone} from the Sun`;

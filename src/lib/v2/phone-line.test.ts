@@ -22,6 +22,7 @@ for (const [name, stand, want] of [['Andromeda', 75_000, 2_554_000], ['Triangulu
 
 is('the place from the Sun, not the reader', farLine('about 163,000 light years', 'about 124,000 light years', false), 'about 163,000 light years from the Sun');
 is('the place from the Sun on the narrowest phone too', farLine('444 light years', '385 light years', true), '444 light years from the Sun');
+is('a lower figure that will not fit says over', farLine('more than 1,200 light years', '900 light years', true), 'over 1,200 light years from the Sun');
 is('with no place distance it is from the Sun', farLine(undefined, 'about 90,000 light years', false), 'about 90,000 light years from the Sun');
 is('a long line loses the rounding word first', farLine(undefined, 'about 4.2 million light years', false), '4.2 million light years from the Sun');
 is('and never says away', farLine(undefined, 'about 4.2 million light years', true), 'about 4.2 million light years');
