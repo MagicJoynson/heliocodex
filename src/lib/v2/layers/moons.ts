@@ -197,9 +197,10 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
   bmat.colorNode = vec3(0.56, 0.55, 0.53).mul(lit.mul(0.97).add(0.012));
   // Our own Moon as the eye has it: the dusty ground sends light back so that the face is nearly as bright at its
   // edge as in the middle, and the fresh craters come near white. A soft shoulder keeps the brightest from burning out.
-  // This is for the Moon seen whole. Close over the ground, and in a view from it, the plain shading keeps the
-  // craters' detail and leaves the thing in the sky the brightest, so the two are mixed by how far off you are.
-  const eye = uniform(0);
+  // The same at every height: handing over to a plainer shading on the way in turned the sunlit ground dark grey just
+  // as it filled the screen. Only a view from the Moon's own ground keeps the plain shading, which leaves the thing
+  // in its sky the brightest.
+  const eye = uniform(1);
   let fromOurMoon = false;
   const asTheEyeSeesIt = (ground: any) => {
     // (eased over the last of the lit side, as for the other moons: straight, this ends in a ruled line)
@@ -372,7 +373,6 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     // (seen from Juno the big moons would outshine Jupiter, a small disc beside them, so their glow is turned down there)
     const hush = at === 'craft:juno';
     // how far off our Moon is: plain shading up to about a third of its radius above the ground, the whole-Moon shading from two radii
-    { const at = rel('moon'), t = at ? Math.min(1, Math.max(0, (Math.hypot(at[0], at[1], at[2]) / 1_737_400 - 1.35) / 1.6)) : 1; eye.value = fromOurMoon ? 0 : t * t * (3 - 2 * t); }
     const sun = rel('sun');
     if (sun) { const l = Math.hypot(sun[0], sun[1], sun[2]) || 1; sunDir.value.set(sun[0] / l, sun[1] / l, sun[2] / l); }
     const pxPerRad = viewH / (2 * Math.tan((fov * Math.PI) / 360));
@@ -508,6 +508,7 @@ export function createMoonsLayer(bodies: Body[]): MoonsLayer {
     crisp(on) { crisp.value = on ? 1 : 0; },
     composed(from) {
       fromOurMoon = from === 'moon';
+      eye.value = fromOurMoon ? 0 : 1;
       points.visible = !from;
       plain = !!from;
       for (const [id, mesh] of balls) mesh.geometry = id === from ? (fineBall ??= new THREE.SphereGeometry(1, 512, 256).rotateY(Math.PI)) : ballGeo;
