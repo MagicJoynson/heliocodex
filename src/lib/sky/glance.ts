@@ -13,6 +13,7 @@ import { nightEdges, planetsWeek, moonLit, phaseName, crossings, type Naked } fr
 
 const MIN = 60000;
 /** A time to the nearest ten minutes, as the object pages give it, so one night has one figure. */
+import { noonAfter, whichEvening } from './tonight';
 export const ten = (d: Date) => new Date(Math.round(d.getTime() / (10 * MIN)) * 10 * MIN);
 /** One rule for every page: a planet counts as up once it is at least this many degrees above the horizon. */
 export const UP = 10;
@@ -86,11 +87,27 @@ export function glance(from: Date, lat: number, lon: number, clock: (d: Date) =>
   const pct = Math.round(lit * 100);
   const moonPart = `The Moon is ${pct}% lit${sets && sets.getTime() > evening.getTime() && moonAlt(evening) > 0 ? ` and sets about ${clock(ten(sets))}` : rises ? ` and rises about ${clock(ten(rises))}` : ''}`;
   let tier: Glance['tier'], headline: string;
-  if (!edges.dark) { tier = 'light'; headline = 'It does not get properly dark here tonight, so there is no dark sky to go out for.'; }
+  if (!edges.dark) {
+    tier = 'light';
+    const moonUp = lit >= 0.1 && (moonAlt(evening) > 0 || !!rises);
+    // where the Sun is never 6 degrees down the stars do not come out at all; otherwise only what is up is named
+    const still = [moonUp && 'the Moon', planets.length === 1 ? planets[0].name : planets.length && 'the planets', 'the brightest stars'].filter(Boolean) as string[];
+    headline = night.dark ? `It does not get properly dark here tonight, but ${still.length > 1 ? `${still.slice(0, -1).join(', ')} and ` : ''}${still.at(-1)} still show.`
+      : `It stays light here all night, so the stars do not show.${moonUp ? ' The Moon may still be seen.' : ''}`;
+  }
   else if (moonlessHours >= 3) { tier = 'dark'; headline = `Worth going out. There are about ${moonlessHours} hours of dark sky with no Moon in the way${planets.length ? `, and ${planets.length === 1 ? 'a planet is' : 'planets are'} up` : ''}.`; }
   else if (lit < 0.5 || moonlessHours >= 1.5) { tier = 'mixed'; headline = `Worth a look. ${moonPart}, so the faintest stars are best when it is down.`; }
   else { tier = 'bright'; headline = `A night for the Moon${planets.length ? ' and the planets' : ''}, not for faint stars. ${moonPart}, so it floods the sky for most of the night.`; }
   return { dark: edges.dark, night: night.dark, evening, morning, begun: evening.getTime() === from.getTime(), moon: { name: phaseName(lit, waxing), lit, waxing, rises, sets, upAtDusk: moonAlt(evening) > 0 }, moonlessHours, planets, tier, headline };
+}
+
+/** In the last hours of a night: a few words more when the evening that follows is the one to go out on. */
+export function comingEvening(g: Glance, from: Date, lat: number, lon: number, clock: (d: Date) => string, zone?: string): string {
+  if (!g.begun || g.tier === 'dark' || g.morning.getTime() - from.getTime() > 3 * 3600000) return '';
+  const next = glance(noonAfter(from, lon), lat, lon, clock);
+  if (next.tier !== 'dark') return '';
+  const when = whichEvening(from, lon, zone);
+  return ` ${when[0].toUpperCase()}${when.slice(1)} is better: about ${next.moonlessHours} hours of dark sky with no Moon.`;
 }
 
 /** The Moon and planets lines, in the words the sky map and the home page both use. */

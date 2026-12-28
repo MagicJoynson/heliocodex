@@ -165,7 +165,7 @@ test('Week: local midnight survives the clocks changing (London, 26 Oct 2025, 25
 test('Week: Moon lit fraction near 0 at new Moon and near 1 at full', () => {
   near(moonLit(at('2025-11-20T06:47:00Z')).lit, 0, 0.01, 'new'); near(moonLit(at('2025-12-04T23:14:00Z')).lit, 1, 0.01, 'full');
 });
-import { glance, moonLine, planetsLine, planetShort, topLine, planetRow, UP } from './glance';
+import { comingEvening, glance, moonLine, planetsLine, planetShort, topLine, planetRow, UP } from './glance';
 import { moment as momentAt, toSky as skyOf, planetFromEarth as planetAt } from './place';
 import { planetsWeek } from './week';
 const hm = (d: Date) => d.toISOString().slice(11, 16);
@@ -180,6 +180,23 @@ test('Glance: London on the night of the full Moon (23 Dec 2026) is a Moon night
 test('Glance: Tromso at midsummer does not get dark', () => {
   const g = glance(new Date('2026-06-21T12:00:00Z'), 69.65, 18.96, hm);
   if (g.dark || g.tier !== 'light' || g.planets.length) throw new Error(JSON.stringify(g.tier));
+});
+test('Glance: where it never gets fully dark the verdict allows for what still shows', () => {
+  const g = glance(new Date('2027-06-20T12:00:00Z'), 51.5, -0.12, hm), t = glance(new Date('2026-06-21T12:00:00Z'), 69.65, 18.96, hm);
+  if (!/^It does not get properly dark here tonight, but .*the brightest stars still show\.$/.test(g.headline)) throw new Error(g.headline);
+  if (g.planets.length === 0 && /planet/.test(g.headline)) throw new Error(g.headline);
+  if (!t.headline.startsWith('It stays light here all night')) throw new Error(t.headline);
+});
+test('Glance: late in a Moon night it says when the coming evening is better', () => {
+  // the Moon rises later each night after full: in the small hours of a moonlit night the next evening starts dark
+  const found: string[] = [];
+  for (let d = 0; d < 8; d++) {
+    const from = new Date(Date.UTC(2026, 11, 26 + d, 4)), g = glance(from, 51.5, -0.12, hm), more = comingEvening(g, from, 51.5, -0.12, hm, 'Europe/London');
+    if (more) found.push(more);
+  }
+  if (!found.length || !found.every((x) => /^ This evening is better: about [\d.]+ hours of dark sky with no Moon\.$/.test(x))) throw new Error(JSON.stringify(found));
+  const noon = new Date('2026-12-28T12:00:00Z');
+  if (comingEvening(glance(noon, 51.5, -0.12, hm), noon, 51.5, -0.12, hm, 'Europe/London')) throw new Error('said by day');
 });
 test('Glance: London in late June never gets fully dark, and still gives the Moon and planets for that night', () => {
   const from = at('2027-06-20T12:00:00Z'), g = glance(from, 51.5, -0.12, hm);

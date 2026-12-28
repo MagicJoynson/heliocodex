@@ -155,7 +155,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   import { moment, toSky, sunFromEarth, planetFromEarth, moonSky, PLANETS, type Moment } from '../lib/sky/place';
   import { CITIES, guess, zoneOf, clockIn, dayIn, clocksDiffer } from '../lib/sky/cities';
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
-  import { glance, moonLine, planetsLine, ten } from '../lib/sky/glance';
+  import { comingEvening, glance, moonLine, planetsLine, ten } from '../lib/sky/glance';
   import { nightEdges } from '../lib/sky/week';
   import { brightest } from '../lib/sky/bright';
   import { panorama } from '../lib/sky/panorama';
@@ -442,7 +442,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
       if (s.altDeg <= 0) {
         then = pick; thenM = x; thenSun = s;
         heading = `The brightest things up ${full.dark ? 'once it is dark' : 'at the darkest moment'}, about ${clockIn(pick, where.zone)}`;
-        out.push(full.dark ? `${is.slice(0, -1)}, as the map above shows.` : `${is} It does not get properly dark here that night.`);
+        out.push(full.dark ? `${is.slice(0, -1)}, as the map above shows.` : is);
       } else out.push(`${is} It does not set here that night, so the stars stay hidden by daylight.`);
     }
     $('up-h').textContent = heading;
@@ -498,7 +498,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   function showGlance(): void {
     const g = glance(new Date(), where.lat, where.lon, (d) => clockIn(d, where.zone));
     const at = (d: Date) => clockIn(d, where.zone);
-    $('glance-head').textContent = g.headline;
+    $('glance-head').textContent = g.headline + comingEvening(g, new Date(), where.lat, where.lon, at, where.zone);
     const rows: [string, string][] = [];
     rows.push(['Dark', g.dark ? `${g.evening.getTime() - Date.now() < 60000 ? 'Now' : `From about ${at(g.evening)}`} until about ${at(g.morning)}` : 'Not properly dark tonight']);
     rows.push(['Moon', `${g.moon.name}, ${moonLine(g, at)}`]);

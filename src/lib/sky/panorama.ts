@@ -97,7 +97,8 @@ function draw(svg: SVGSVGElement, p: Pano): void {
     out.push(mk('circle', { cx: x.toFixed(1), cy: y.toFixed(1), r: k.r, class: `p-${k.kind}` }), mk('text', { x: spot[0].toFixed(1), y: spot[1].toFixed(1), 'text-anchor': spot[2], class: `p-name p-${k.kind}` }, k.name));
   }
   for (const h of heights) {
-    const x = [6, W - 34, ...Array.from({ length: Math.floor((W - 80) / 30) }, (_, i) => 40 + i * 30)].find((x) => empty([x - 2, Y(h) - 18, x + 30, Y(h) - 2]));
+    // at the left or right edge, or not at all
+    const x = [6, W - 34].find((x) => empty([x - 2, Y(h) - 18, x + 30, Y(h) - 2]));
     if (x === undefined) continue;
     taken.push([x - 2, Y(h) - 18, x + 30, Y(h) - 2]);
     out.push(mk('text', { x, y: Y(h) - 5, class: 'p-scale' }, `${h}°`));
