@@ -1,10 +1,19 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Night Sky Network, Stargazing for beginners", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2024-night-sky-notes/" }
   - { label: "Royal Museums Greenwich, Astronomy without a telescope", url: "https://www.rmg.co.uk/stories/space-astronomy/astronomy-naked-eye" }
-  - { label: "Sky & Telescope, Why we can see in the dark", url: "https://skyandtelescope.org/astronomy-blogs/why-we-can-see-in-the-dark/" }
+  - { label: "HyperPhysics (Georgia State University), The rods and cones of the human eye", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/vision/rodcone.html" }
   - { label: "ESO, The Milky Way panorama", url: "https://www.eso.org/public/images/eso0932a/" }
+  - { label: "MIT OpenCourseWare, the retina", url: "https://ocw.mit.edu/courses/9-35-sensation-and-perception-spring-2009/4296c1ad40c401365885bbf2c9f25dad_MIT9_35s09_lec03_retina.pdf" }
+  - { label: "NASA: Messier 45", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
+  - { label: "NASA: Messier 31, the Andromeda Galaxy", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/" }
+  - { label: "NASA, International Space Station", url: "https://www.nasa.gov/international-space-station/" }
+  - { label: "NASA, space station facts and figures (Spot the Station)", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }
+  - { label: "NASA, how the Moon was formed", url: "https://science.nasa.gov/moon/formation/" }
+  - { label: "NASA, auroras", url: "https://science.nasa.gov/sun/auroras/" }
+  - { label: "IMO 2026 meteor shower calendar", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf" }
+  - { label: "NASA image library record, Europe, Africa and the Middle East at night", url: "https://images-api.nasa.gov/search?nasa_id=GSFC_20171208_Archive_e001591" }
 questions:
   - kind: recall
     q: "About how long do your eyes need in the dark to become as sharp as they will get?"

@@ -1,7 +1,7 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
-  - { label: "Melis and others 2014, Science 345, 1029 (the distance of the Pleiades)", url: "https://doi.org/10.1126/science.1256101" }
+  - { label: "Melis and others, A VLBI resolution of the Pleiades distance controversy (2014)", url: "https://arxiv.org/abs/1408.6544" }
   - { label: "NASA, Hubble's star clusters", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" }
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }
@@ -37,7 +37,7 @@ A star cluster is a group of stars that formed from the same cloud and are held 
 
 **Open clusters.** What is left is an open cluster: stars far enough apart to be picked out one by one. As the cluster goes round the galaxy, the pull of things it passes tugs stars loose, and in time it comes apart.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" aria-label="Source: NASA, Hubble's star clusters"></a> That fits with open clusters being mostly young. The Sun may have begun in one and now travels alone.
 
-The Pleiades are the best known. The cluster is about 444 light years away, as radio telescopes measured it in 2014 after years of disagreement, and it holds over a thousand stars.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" aria-label="Source: NASA, Messier 45"></a> A handful of bright ones give it its shape in the sky. Galileo was the first to look at it through a telescope.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" aria-label="Source: NASA, Messier 45"></a>
+The Pleiades are the best known. The cluster is about 444 light years away, as radio telescopes measured it in 2014 after years of disagreement, and it holds over a thousand stars.&#8288;<a class="src" href="https://arxiv.org/abs/1408.6544" aria-label="Source: Melis and others 2014: the distance to the Pleiades"></a>&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" aria-label="Source: NASA, Messier 45"></a> A handful of bright ones give it its shape in the sky. Galileo was the first to look at it through a telescope.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" aria-label="Source: NASA, Messier 45"></a>
 
 **Globular clusters.** A globular cluster is a different thing: far more stars, far closer together, pulled into a ball by their combined gravity. That strong grip is why globular clusters do not break up. M13, in the constellation Hercules, is one that binoculars will show. It is 25,000 light years away and holds over 100,000 stars.&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" aria-label="Source: NASA, Messier 13"></a> Near its middle the stars are about a hundred times more crowded than they are round the Sun&#8288;<a class="src" href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" aria-label="Source: NASA, Messier 13"></a>, close enough that two can sometimes collide and make a new star.
 

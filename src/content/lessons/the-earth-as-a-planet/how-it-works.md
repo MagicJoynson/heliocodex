@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "NASA, Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
@@ -8,6 +8,8 @@ sources:
   - { label: "NASA Science, Venus facts (sometimes called Earth's twin)", url: "https://science.nasa.gov/venus/facts/" }
   - { label: "NASA NSSDC Mars fact sheet (rotation 24.6 hours)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html" }
   - { label: "NASA, Flip flop: variations in the magnetic field", url: "https://science.nasa.gov/science-research/earth-science/flip-flop-why-variations-in-earths-magnetic-field-arent-causing-todays-climate-change/" }
+  - { label: "NASA, the Sun rising behind the Earth from the space station (iss059e027932)", url: "https://images.nasa.gov/details/iss059e027932" }
+  - { label: "NASA, Earthrise from Apollo 8 (AS08-14-2383)", url: "https://images.nasa.gov/details/as08-14-2383" }
 questions:
   - kind: recall
     q: "Where does the Earth’s magnetic field come from?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "National Solar Observatory, Sunspots", url: "https://www.nso.edu/solar-physics/sunspots/" }
   - { label: "NASA, Sunspots", url: "https://science.nasa.gov/sun/sunspots/" }

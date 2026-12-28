@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Imagine the Universe, White dwarfs", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs1.html" }
   - { label: "NASA Imagine the Universe, White dwarf stars", url: "https://imagine.gsfc.nasa.gov/science/objects/dwarfs2.html" }
@@ -24,7 +24,7 @@ In about 5 billion years the Sun will run out of fuel. It will swell into a red 
 
 <figure class="photo">
   <img src="/img/learn/helix-nebula-hubble.jpg" alt="A huge ring of glowing gas, blue-green inside and orange-red at the rim, like an eye, with a tiny white dot at its centre." width="900" height="970" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph, joined from two telescopes, with chosen colours.</b> What the Sun will do. The Helix Nebula is the outer layers of a star like the Sun, blown off into space. The tiny dot in the very middle is what remains: a new white dwarf. Made from pictures by the Hubble Space Telescope and the 4-metre telescope at Cerro Tololo in Chile. Credit: NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI).</figcaption>
+  <figcaption><b data-k="photograph">A photograph, joined from two telescopes, with chosen colours.</b> What the Sun will do. The Helix Nebula is the outer layers of a star like the Sun, blown off into space. The tiny dot in the very middle is what remains: a new white dwarf. Made from pictures by the Hubble Space Telescope and the 4-metre telescope at Cerro Tololo in Chile. Credit: NASA, ESA, C. R. O'Dell (Vanderbilt University), M. Meixner, P. McCullough and G. Bacon (STScI). Used under the <a href="https://www.stsci.edu/copyright">STScI content use policy</a>.</figcaption>
 </figure>
 
 A white dwarf is the bare core of a dead star. It is tiny for a star, only about as big as the Earth. But a typical one holds about half as much stuff as the whole Sun, so it is squeezed very tight. A piece the size of a sugar cube would weigh about a tonne.

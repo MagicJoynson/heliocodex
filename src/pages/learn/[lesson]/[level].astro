@@ -181,7 +181,7 @@ const prose = ((lessonHtml.includes('class="src"') ? '<p class="src-hint">Tap a 
   }
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && open) { open.focus(); shut(); } });
   // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
-  document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } });
+  document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq, i) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', `Equation ${i + 1}, scrolls sideways`); } });
   // A thin line under the header shows how far down the page you are.
   const bar = document.querySelector<HTMLElement>('.read-progress')!;
   let pending = 0;

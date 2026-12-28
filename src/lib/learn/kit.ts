@@ -84,6 +84,8 @@ export interface PhotoOptions {
   most?: number;
   /** At the top of a page on a wide screen: how much farther right to move it, as a share of the width, for a bright picture whose own edges are black. */
   aside?: number;
+  /** At the top of a page on a tablet held upright, where the words stand low: the share of the height to keep the picture in, above them. */
+  upright?: number;
   /** How much of the usual melting-in of the edges to keep, from 0 to 1. A picture whose own edges are clean can use less. */
   edge?: number;
   pointers?: Pointer[];
@@ -120,13 +122,13 @@ export function photoScene(o: PhotoOptions): Scene {
       if (!img?.naturalWidth) { label(ctx, 'Fetching the photograph', w / 2, h / 2, { align: 'center' }); return; }
       const [z0, z1] = o.zoom ?? [1, 1.1], z = mix(z0, z1, ease(t / 12));
       const ratio = img.naturalWidth / img.naturalHeight;
-      const wide = o.hero && w > 760, roomX = wide ? w * 0.34 : 0, roomW = w - roomX;
+      const wide = o.hero && w > 760, roomX = wide ? w * 0.34 : 0, roomW = w - roomX, above = wide && o.upright && h > w * 0.8 ? o.upright : 0;
       // a photograph shown whole is never drawn larger than its file
       const scale = ctx.getTransform().a / Math.min(devicePixelRatio || 1, 2);
       const margin = o.cover || o.hero ? undefined : GLOBES[o.src.slice(o.src.lastIndexOf('/') + 1, -4)];
       const room = Math.min(roomW / ratio, h * 0.98, img.naturalHeight / scale / Math.max(z0, z1));
       // a whole world is sized and centred so that all of it is still there at the end of the drift
-      const fit = o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
+      const fit = above ? h * above : o.cover || o.hero ? Math.max(roomW / ratio, h) : margin === undefined ? room : Math.min(room, (h * 0.92) / Math.max(z0, z1), roomW / ratio / Math.max(z0, z1, 1));
       // a strip of pictures that only makes sense whole is not cropped on a narrow screen
       const all = o.whole && w <= 760;
       const ph = o.most ? Math.min(o.most, roomW, h * 0.9 * ratio) / ratio : all ? w / ratio : fit * z, pw = ph * ratio, [fx, fy] = margin === undefined ? o.focus ?? [0.5, 0.5] : [0.5, 0.5];
@@ -136,13 +138,14 @@ export function photoScene(o: PhotoOptions): Scene {
       // a picture that fills its room never shows a bare strip along one side
       if (all) { x = 0; y = (h - ph) / 2; }
       else if (o.cover || o.hero) { if (pw >= roomW) x = clamp(x, roomX + roomW - pw, roomX); if (ph >= h) y = clamp(y, h - ph, 0); }
-      if (wide && o.aside) x += w * o.aside;
+      if (above) { x = w - pw; y = 0; }
+      else if (wide && o.aside) x += w * o.aside;
       // round a whole world the file is pure black, a shade darker than the page: take the lighter of the two so no box shows
       if (margin !== undefined) { ctx.fillStyle = 'rgb(11,11,12)'; ctx.fillRect(0, 0, w, h); ctx.globalCompositeOperation = 'lighten'; }
       ctx.drawImage(img, x, y, pw, ph);
       ctx.globalCompositeOperation = 'source-over';
       // the edges of the photograph are melted into the page, so it never sits in a hard box
-      const usual = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (o.edge ?? 1), soft = all ? 0 : margin === undefined ? usual : Math.min(usual, pw * margin);
+      const usual = Math.min(w, h) * (o.hero ? 0.3 : 0.12) * (above ? 0.4 : o.edge ?? 1), soft = all ? 0 : margin === undefined ? usual : Math.min(usual, pw * margin);
       const fade = (x0: number, y0: number, x1: number, y1: number, rx: number, ry: number, rw: number, rh: number) => {
         const g = ctx.createLinearGradient(x0, y0, x1, y1);
         g.addColorStop(0, 'rgba(11,11,12,1)'); g.addColorStop(1, 'rgba(11,11,12,0)');
@@ -152,7 +155,7 @@ export function photoScene(o: PhotoOptions): Scene {
       ctx.fillStyle = 'rgb(11,11,12)';
       ctx.fillRect(0, 0, l, h); ctx.fillRect(r, 0, w - r, h); ctx.fillRect(0, 0, w, top); ctx.fillRect(0, bot, w, h - bot);
       fade(l, 0, l + soft, 0, l - 1, 0, soft + 1, h); fade(r, 0, r - soft, 0, r - soft, 0, soft + 1, h);
-      if (!o.hero || o.most) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
+      if (!o.hero || o.most || above) { fade(0, top, 0, top + soft * 0.7, 0, top - 1, w, soft * 0.7 + 1); fade(0, bot, 0, bot - soft * 0.7, 0, bot - soft * 0.7, w, soft * 0.7 + 1); }
       const k = ease((t - 2) / 1.5);
       if (k > 0 && o.pointers) {
         ctx.globalAlpha = k;

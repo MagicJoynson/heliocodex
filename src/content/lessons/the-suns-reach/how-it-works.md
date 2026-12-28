@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "JPL Horizons", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "E. C. Stone and others, Cosmic ray measurements from Voyager 2 as it crossed into interstellar space (Nature Astronomy, 2019)", url: "https://www.nature.com/articles/s41550-019-0928-3" }
@@ -28,6 +28,9 @@ sources:
   - { label: "University of Chicago, Eugene Parker obituary", url: "https://news.uchicago.edu/story/eugene-parker-legendary-figure-solar-science-and-namesake-parker-solar-probe-1927-2022" }
   - { label: "NASA, the solar wind", url: "https://pwg.gsfc.nasa.gov/Education/wsolwind.html" }
   - { label: "Voyager 2 crossing the heliopause (Nature Astronomy, 2019)", url: "https://arxiv.org/abs/1912.02476" }
+  - { label: "NASA, Voyager 2 enters interstellar space (the Oort Cloud ahead)", url: "https://science.nasa.gov/missions/voyager-program/nasas-voyager-2-probe-enters-interstellar-space/" }
+  - { label: "Klein and Dalla, acceleration and propagation of solar energetic particles (2017)", url: "https://arxiv.org/abs/1705.07274" }
+  - { label: "NASA, bow shock near the young star LL Ori", url: "https://science.nasa.gov/asset/hubble/bow-shock-near-young-star-ll-ori/" }
 questions:
   - kind: recall
     q: "What does it mean that Voyager 1 crossed the heliopause in 2012?"
@@ -74,13 +77,13 @@ Both found the same things on the far side: the Sun's particles fell away, and t
 
 **A worked example: how much the Sun loses.** The wind carries off about one and a half million tonnes a second.&#8288;<a class="src" href="https://www.nasa.gov/science-research/heliophysics/nasa-rockets-study-why-tech-goes-haywire-near-poles/" aria-label="Source: NASA, rockets study why technology fails near the poles"></a> The Sun's light, by comparison, costs it about four million tonnes a second. Keep up the wind's rate for 4.6 billion years and the total is about one part in 10,000 of the Sun's mass (a sum), which is where the figure above comes from.
 
-**Why the field is a spiral.** The wind drags the Sun's magnetic field out with it. The Sun turns once in about 27 days as seen from the Earth, so the field is wound into a spiral, like the jets of water from a spinning garden sprinkler.&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/solar-wind" aria-label="Source: NOAA Space Weather Prediction Center, Solar wind"></a> Each drop of the sprinkler's water flies straight outwards, and yet the pattern is a spiral. By the Earth's distance the field lies at about 45 degrees to the line from the Sun. Fast particles from solar storms follow these curved lines, which is why a storm on the western side of the Sun's face is the one most likely to reach us.
+**Why the field is a spiral.** The wind drags the Sun's magnetic field out with it. The Sun turns once in about 27 days as seen from the Earth, so the field is wound into a spiral, like the jets of water from a spinning garden sprinkler.&#8288;<a class="src" href="https://www.swpc.noaa.gov/phenomena/solar-wind" aria-label="Source: NOAA Space Weather Prediction Center, Solar wind"></a> Each drop of the sprinkler's water flies straight outwards, and yet the pattern is a spiral. By the Earth's distance the field lies at about 45 degrees to the line from the Sun (a sum). Fast particles from solar storms follow these curved lines, which is why a storm on the western side of the Sun's face is the one most likely to reach us.
 
 **The bubble breathes.** Before each Voyager reached the outer edge, it crossed the inner boundary where the wind slows abruptly. Voyager 1 crossed it in December 2004 at 94 times the Earth's distance. Voyager 2, leaving in a different direction, crossed it in 2007 at 84 times.&#8288;<a class="src" href="https://science.nasa.gov/mission/voyager/interstellar-mission" aria-label="Source: NASA, Voyager Interstellar Mission"></a> The boundary is not a fixed sphere. It moves in and out as the Sun's wind strengthens and weakens over the eleven-year cycle, and it seems to be pushed in on one side.
 
-**The cycle shows up on the ground.** Detectors on the Earth have counted cosmic rays since the 1950s. The count goes down when the Sun is active and up when it is quiet, a few months behind the sunspots.&#8288;<a class="src" href="https://arxiv.org/abs/1707.06916" aria-label="Source: N. Tomassetti and others, Evidence for a time lag in solar modulation of galactic cosmic rays"></a> The active Sun blows a stronger, more tangled wind, and fewer cosmic rays get through it. Outside the bubble, Voyager 1 found the cosmic rays markedly more plentiful than they are near the Earth.
+**The cycle shows up on the ground.** Detectors on the Earth have counted cosmic rays for many decades. The count goes down when the Sun is active and up when it is quiet, a few months behind the sunspots.&#8288;<a class="src" href="https://arxiv.org/abs/1707.06916" aria-label="Source: N. Tomassetti and others, Evidence for a time lag in solar modulation of galactic cosmic rays"></a> The active Sun blows a stronger, more tangled wind, and fewer cosmic rays get through it. Outside the bubble, Voyager 1 found the cosmic rays markedly more plentiful than they are near the Earth.
 
-**The Sun is moving too.** The Sun is travelling through the thin gas between the stars at about 26 km a second.&#8288;<a class="src" href="https://arxiv.org/abs/2201.05463" aria-label="Source: Swaczyna and others, Very Local Interstellar Medium Revealed by Complete Solar Cycle of Interstellar Neutral Helium Observations with IBEX"></a> So the bubble is squashed on the side facing forwards and may be drawn out behind. Other stars have been seen to do the same thing: where a star with a strong wind moves through a gas cloud, telescopes show a curved bow of glowing gas ahead of it.
+**The Sun is moving too.** The Sun is travelling through the thin gas between the stars at about 26 km a second.&#8288;<a class="src" href="https://arxiv.org/abs/2201.05463" aria-label="Source: Swaczyna and others, Very Local Interstellar Medium Revealed by Complete Solar Cycle of Interstellar Neutral Helium Observations with IBEX"></a> So the bubble is squashed on the side facing forwards and may be drawn out behind. Telescopes have seen something like it elsewhere: where the wind of a young star runs into gas flowing past it, a curved bow of glowing gas appears, as around the star LL Orionis in the Orion Nebula.
 
 **Common mistakes.**
 

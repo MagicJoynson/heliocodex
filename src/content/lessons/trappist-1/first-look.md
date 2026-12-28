@@ -1,9 +1,10 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, TRAPPIST-1", url: "https://science.nasa.gov/exoplanets/trappist1/" }
   - { label: "ESO, Three potentially habitable worlds found around nearby ultracool dwarf star (2016)", url: "https://www.eso.org/public/news/eso1615/" }
   - { label: "NASA Exoplanet Archive, TRAPPIST-1 system overview", url: "https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1" }
+  - { label: "NASA, Webb’s mirrors", url: "https://science.nasa.gov/mission/webb/webbs-mirrors/" }
 questions:
   - kind: recall
     q: "How long does the nearest planet of TRAPPIST-1 take to go round its star?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Earth facts", url: "https://science.nasa.gov/earth/facts/" }
   - { label: "USGS, The shadow zone", url: "https://www.usgs.gov/media/videos/shadow-zone" }
@@ -8,6 +8,8 @@ sources:
   - { label: "NASA, InSight science highlights", url: "https://science.nasa.gov/mission/insight/science-highlights/" }
   - { label: "University of Colorado, MAVEN findings reveal how Mars' atmosphere was lost to space (2017)", url: "https://www.colorado.edu/today/2017/03/30/maven-findings-reveal-how-mars-atmosphere-was-lost-space" }
   - { label: "ESA/Hubble, Hubble captures vivid auroras in Jupiter's atmosphere (heic1613)", url: "https://esahubble.org/images/heic1613a/" }
+  - { label: "NASA, Hubble captures vivid auroras in Jupiter’s atmosphere (2016)", url: "https://science.nasa.gov/missions/hubble/hubble-captures-vivid-auroras-in-jupiters-atmosphere/" }
+  - { label: "NASA, InSight mission page", url: "https://science.nasa.gov/mission/insight/" }
 questions:
   - kind: recall
     q: "Why is the Earth’s inner core solid when it is the hottest part?"

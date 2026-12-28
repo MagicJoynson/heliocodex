@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, galaxy evolution", url: "https://science.nasa.gov/universe/galaxies/evolution/" }
   - { label: "NASA, The Mice (NGC 4676): colliding galaxies, 300 million light-years away", url: "https://science.nasa.gov/asset/hubble/the-mice-ngc-4676-colliding-galaxies-with-tails-of-stars-and-gas" }
@@ -7,6 +7,7 @@ sources:
   - { label: "NASA Hubble, Caldwell 60 and 61, the Antennae galaxies", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-caldwell-catalog/caldwell-60-61/" }
   - { label: "ESA, Gaia uncovers a major event in the formation of the Milky Way", url: "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_ghosts_Gaia_uncovers_major_event_in_the_formation_of_the_Milky_Way" }
   - { label: "NASA 2022, galaxy collision creates a space triangle (NGC 2444 and 2445)", url: "https://science.nasa.gov/missions/hubble/galaxy-collision-creates-space-triangle-in-new-hubble-image" }
+  - { label: "Schweizer and others, A new distance to the Antennae galaxies (2008)", url: "https://arxiv.org/abs/0807.3955" }
 questions:
   - kind: recall
     q: "What happens to the gas clouds when two galaxies collide?"
@@ -49,7 +50,7 @@ The best-known pair is the Antennae, Caldwell 60 and 61, in Corvus, about 65 mil
 
 <figure class="photo">
   <img src="/img/learn/charts/colliding-galaxies-distances.svg" alt="A chart of three bars: the Antennae about 65 million light years away, the Mice about 300 million and Arp 273 over 300 million." width="800" height="334" loading="lazy" />
-  <figcaption><b data-k="diagram">A diagram.</b> How far away the three colliding pairs in this lesson are, from NASA’s pages on each. None of them is close: the nearest of the three, the Antennae, is about 65 million light years away (estimates run from about 62 to 75 million). <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
+  <figcaption><b data-k="diagram">A diagram.</b> How far away the three colliding pairs in this lesson are, from NASA’s pages on each. None of them is close: the nearest of the three, the Antennae, is about 65 million light years away (published estimates run from about 43 to 73 million). <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
 What comes out depends on what goes in. If two galaxies lack the momentum to pass each other, they merge. A spiral that merges with an elliptical could make an irregular galaxy. A large galaxy that meets a smaller one can fling out a ring of material, so that new stars form at its edge, and the result is a ring galaxy. Some of the material instead streams towards the centre and feeds the black hole there, which can make the galaxy active.

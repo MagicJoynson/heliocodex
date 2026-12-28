@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA: Voyager 1’s Pale Blue Dot", url: "https://science.nasa.gov/mission/voyager/voyager-1s-pale-blue-dot/" }
   - { label: "NASA/JPL astrodynamic parameters", url: "https://ssd.jpl.nasa.gov/astro_par.html" }
@@ -8,6 +8,7 @@ sources:
   - { label: "NASA, Voyager 1", url: "https://science.nasa.gov/mission/voyager/voyager-1/" }
   - { label: "UC San Diego (APOLLO project), The Basics of Lunar Ranging", url: "https://tmurphy.physics.ucsd.edu/apollo/basics.html" }
   - { label: "NIST, To the Moon and Back in 2.5 Seconds", url: "https://www.nist.gov/nist-time-capsule/any-object-any-need-call-nist/moon-and-back-25-seconds" }
+  - { label: "Kervella and others, The orbit of Proxima Centauri around Alpha Centauri (2017): the distance to Proxima", url: "https://arxiv.org/abs/1611.03495" }
 questions:
   - kind: recall
     q: "How far away is the nearest star beyond the Sun, in light years?"

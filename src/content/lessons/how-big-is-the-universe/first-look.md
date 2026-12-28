@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "KQED Quest: Stars and sand grains (a rough estimate)", url: "https://kqed.org/quest/957/stars-and-sand-grains" }
   - { label: "Planck Collaboration, Planck 2018 results. VI. Cosmological parameters", url: "https://arxiv.org/abs/1807.06209" }

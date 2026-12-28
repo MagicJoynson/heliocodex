@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "University of Saint Joseph, Cosmic Calendar", url: "https://ise.usj.edu.mo/?p=8785" }
   - { label: "NASA Photojournal PIA03379, Yucatan Peninsula", url: "https://photojournal.jpl.nasa.gov/catalog/PIA03379" }
@@ -8,10 +8,10 @@ sources:
   - { label: "NASA, Overview of the universe: cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
-  - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
   - { label: "NASA, The Hubble Ultra Deep Field", url: "https://science.nasa.gov/asset/hubble/the-hubble-ultra-deep-field/" }
   - { label: "NASA NSSDCA, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
   - { label: "Planck 2018 results: cosmological parameters, arXiv", url: "https://arxiv.org/abs/1807.06209" }
+  - { label: "Dodd and others, evidence for early life in the oldest hydrothermal vent rocks (UCL accepted manuscript)", url: "https://discovery.ucl.ac.uk/id/eprint/1536298/1/Dodd_et_al_2017_Nature_accepted.pdf" }
 questions:
   - kind: recall
     q: "How many years of real time is one day on the calendar?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, What is a Lagrange point?", url: "https://science.nasa.gov/resource/what-is-a-lagrange-point/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
@@ -7,6 +7,7 @@ sources:
   - { label: "NASA, How were the Trojan asteroids discovered and named?", url: "https://www.nasa.gov/missions/how-were-the-trojan-asteroids-discovered-and-named/" }
   - { label: "arXiv:2204.10316, Trojan populations and large collisions with Earth (abstract)", url: "https://arxiv.org/abs/2204.10316" }
   - { label: "ESA, SOHO spacecraft observations interrupted (June 1998)", url: "https://www.esa.int/Newsroom/Press_Releases/SOHO_spacecraft_observations_interrupted" }
+  - { label: "A review of spaceflight between the Earth and Moon, with the Queqiao relay (arXiv:2408.03261)", url: "https://arxiv.org/abs/2408.03261" }
 questions:
   - kind: recall
     q: "Why can a spacecraft at the Sun–Earth L1 or L2 point go round the Sun in exactly one year?"

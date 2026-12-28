@@ -91,7 +91,7 @@ $$
 \cos h_0 = \frac{\sin(-0.83^\circ) - \sin\phi \sin\delta}{\cos\phi \cos\delta}
 $$
 
-This gives 16 hours 38 minutes in June and 7 hours 50 minutes in December, the same as JPL's to the minute.
+This gives 16 hours 38 minutes in June and 7 hours 49 minutes in December, within a minute of JPL's.
 
 Height matters too. Raise the observer 20 metres, to the top of a tall building, and the horizon drops by 0.14°, because the ground curves away below. Asked for that height, JPL gives 03:42 to 20:23 in June, 16 hours 41 minutes: three more minutes of sun. And the bending near the horizon changes with the temperature and pressure of the air, so real sunrises can differ from any table by a minute or two.
 

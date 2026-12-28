@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, International Space Station facts and figures", url: "https://www.nasa.gov/international-space-station/space-station-facts-and-figures/" }
   - { label: "NASA, The human body in space", url: "https://www.nasa.gov/humans-in-space/the-human-body-in-space/" }
@@ -10,6 +10,7 @@ sources:
   - { label: "NASA, Mir Mission Chronicle (NASA/TP-98-207890), Mir 17", url: "https://www.nasa.gov/wp-content/uploads/static/history/SP-4225/documentation/mmc/mirmc-mir17.pdf" }
   - { label: "NASA, President Trump Welcomes Home Record-breaking NASA Astronaut Peggy Whitson", url: "https://www.nasa.gov/news-release/president-trump-welcomes-home-record-breaking-nasa-astronaut-peggy-whitson/" }
   - { label: "Axiom Space, Peggy Whitson", url: "https://www.axiomspace.com/team/peggy-whitson" }
+  - { label: "NASA, Counteracting bone and muscle loss in microgravity", url: "https://www.nasa.gov/missions/station/iss-research/counteracting-bone-and-muscle-loss-in-microgravity/" }
 questions:
   - kind: recall
     q: "About how often does the space station go round the Earth?"
@@ -28,7 +29,7 @@ About 400 km above your head there is a house. It is 109 metres from end to end,
 
 Everything on board floats: people, pencils, drops of water. That is not because gravity has gone. At that height it is still about nine tenths as strong as on the ground. The station floats because it is falling. It is falling round the Earth at 8 km a second, and everything inside is falling with it, so nothing presses down on anything else. The body notices in other ways too. Fluids in it shift up towards the head, which may press on the eyes and cause problems with sight. The crew live in a lift that never reaches the bottom.
 
-Floating is fun, but the body was built for the ground. With no weight to carry, the bones that hold you up lose between 1 and 1.5 per cent of their mineral every month, and muscles shrink. So every astronaut exercises for at least two hours a day. This is Shannon Walker running on the station's treadmill in 2010. Look at the harness: without it, her first step would send her drifting off.
+Floating is fun, but the body was built for the ground. With no weight to carry, the bones that hold you up lose between 1 and 1.5 per cent of their mineral every month, and muscles shrink. So every astronaut exercises for about two hours a day. This is Shannon Walker running on the station's treadmill in 2010. Look at the harness: without it, her first step would send her drifting off.
 
 The station goes round the Earth about once every 90 minutes. That means the Sun rises and sets 16 times in every 24 hours, usually with a little under an hour of daylight and then about half an hour of night. Nobody can sleep to that rhythm, so the crew ignore it. They keep to one clock, sleep in small cabins with the lights off, and work an ordinary day.
 

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA NSSDC Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
@@ -10,6 +10,11 @@ sources:
   - { label: "NASA, Lunar rocks and soils from Apollo missions", url: "https://curator.jsc.nasa.gov/lunar/" }
   - { label: "ESA, Hubble's panoramic view of the Andromeda Galaxy (2025)", url: "https://www.esa.int/ESA_Multimedia/Images/2025/01/Hubble_s_panoramic_view_of_the_Andromeda_Galaxy" }
   - { label: "NIST, the metre", url: "https://physics.nist.gov/cuu/Units/meter.html" }
+  - { label: "The discovery of helium in 1868 (arXiv:0906.0144)", url: "https://arxiv.org/abs/0906.0144" }
+  - { label: "HyperPhysics, the hydrogen spectrum", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html" }
+  - { label: "Fiorillo and others, the neutrinos of supernova 1987A (arXiv:2308.01403)", url: "https://arxiv.org/abs/2308.01403" }
+  - { label: "LIGO, facts", url: "https://www.ligo.caltech.edu/page/facts" }
+  - { label: "LIGO, GW170817: gravitational waves and light from colliding neutron stars", url: "https://www.ligo.caltech.edu/page/press-release-gw170817" }
 questions:
   - kind: recall
     q: "What four things can be read from a spectrum?"

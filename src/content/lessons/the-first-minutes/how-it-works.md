@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Davis and Lineweaver, expanding confusion (arXiv astro-ph/0310808)", url: "https://arxiv.org/abs/astro-ph/0310808" }
   - { label: "Kragh, the history and meanings of the term Big Bang (arXiv 1301.0219)", url: "https://arxiv.org/abs/1301.0219" }

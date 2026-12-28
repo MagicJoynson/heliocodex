@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Hubble Space Telescope: about and mission facts", url: "https://science.nasa.gov/mission/hubble/overview/about-hubble/" }
   - { label: "NASA, The History of Hubble", url: "https://science.nasa.gov/mission/hubble/overview/the-history-of-hubble/" }
@@ -18,9 +18,7 @@ sources:
   - { label: "NASA, About the Roman Space Telescope", url: "https://science.nasa.gov/mission/roman-space-telescope/introducing-the-roman-space-telescope/" }
   - { label: "NASA, NASA Telescope Named for 'Mother of Hubble' Nancy Grace Roman", url: "https://www.nasa.gov/press-release/nasa-telescope-named-for-mother-of-hubble-nancy-grace-roman/" }
   - { label: "NASA, Primary Mirror for NASA's Roman Space Telescope Completed", url: "https://www.nasa.gov/missions/roman-space-telescope/primary-mirror-for-nasas-roman-space-telescope-completed" }
-  - { label: "ESA/Hubble, M100 before and after the first servicing mission", url: "https://esahubble.org/images/opo9401a/" }
-  - { label: "ESA/Webb, Webb's first deep field", url: "https://esawebb.org/images/weic2209a/" }
-  - { label: "NASA/JPL, NASA releases first images from Nancy Grace Roman Space Telescope (7 December 2026)", url: "https://www.jpl.nasa.gov/news/nasa-releases-first-images-from-nancy-grace-roman-space-telescope/" }
+  - { label: "NASA, Roman’s first images", url: "https://www.nasa.gov/image-article/nasas-roman-space-telescope-first-images-revealed/" }
   - { label: "NASA, Roman completes orbital insertion burn, arrives at L2 (11 December 2026)", url: "https://science.nasa.gov/blogs/roman/2026/12/11/nasas-roman-completes-orbital-insertion-burn-arrives-at-l2/" }
 questions:
   - kind: recall

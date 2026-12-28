@@ -1,9 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Hubble views the star that changed the universe", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
   - { label: "NASA Imagine the Universe, how distances in the galaxy are worked out", url: "https://imagine.gsfc.nasa.gov/features/cosmic/milkyway_info.html" }
   - { label: "CSIRO Australia Telescope National Facility, pulsating variable stars", url: "https://www.atnf.csiro.au/resources/education/senior-astrophysics/binary-variable/variable-pulsating/" }
+  - { label: "NASA Astronomy Picture of the Day, RS Puppis: its distance and period", url: "https://science.nasa.gov/image-article/apod-2019-may-17-rs-puppis/" }
+  - { label: "Kervella and others 2014, a geometric distance to RS Puppis from its light echoes (arXiv:1408.1697)", url: "https://arxiv.org/abs/1408.1697" }
 questions:
   - kind: recall
     q: "What rule did Henrietta Leavitt find about Cepheids?"
@@ -22,7 +24,7 @@ Most stars look the same night after night. Some do not. They grow brighter, fad
 
 <figure class="photo">
   <img src="/img/learn/rs-puppis-hubble.jpg" alt="A bright star with spikes of light, wrapped in rings and shells of glowing dust" width="1100" height="1080" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. It brightens and fades by almost five times every 40 days or so, and each brightening lights up the dust round it shell by shell. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> RS Puppis, a pulsing star about 6,200 light years away, by the Hubble Space Telescope. It brightens and fades every 40 days or so, and each brightening lights up the dust round it shell by shell. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.</figcaption>
 </figure>
 
 One kind is especially useful. A Cepheid is a giant star that swells and shrinks on a steady beat, getting brighter and dimmer as it does. Some take a few days over each beat and some take weeks. The slower the beat, the brighter the star really is.

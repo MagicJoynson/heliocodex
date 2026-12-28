@@ -1,20 +1,21 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Allen and others, Improved constraints on dark energy from Chandra X-ray observations of the largest relaxed galaxy clusters (2008). Gas about 11 per cent of a cluster's mass", url: "https://arxiv.org/abs/0706.0033" }
   - { label: "Chandra X-ray Observatory, Groups and clusters of galaxies", url: "https://chandra.harvard.edu/xray_sources/galaxy_clusters.html" }
   - { label: "Chandra X-ray Observatory, 1E 0657-56: the Bullet Cluster (2006)", url: "https://chandra.harvard.edu/photo/2006/1e0657/" }
-  - { label: "ESA/Hubble, The Coma Galaxy Cluster as seen by Hubble (2008)", url: "https://esahubble.org/images/heic0813a/" }
   - { label: "de Swart, Bertone and van Dongen, How dark matter came to matter (Nature Astronomy, 2017)", url: "https://arxiv.org/abs/1703.00013" }
   - { label: "Mei and others, The ACS Virgo Cluster Survey XIII: SBF distance catalog and the 3D structure of the Virgo Cluster (2007)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - { label: "Binggeli, The Virgo Cluster (NASA/IPAC Extragalactic Database essay)", url: "https://ned.ipac.caltech.edu/level5/ESSAYS/Binggeli/binggeli.html" }
   - { label: "Chandra X-ray Observatory, Perseus Cluster sound waves (2003)", url: "https://chandra.harvard.edu/press/03_releases/press_090903.html" }
   - { label: "NASA, Large-scale structures", url: "https://science.nasa.gov/universe/galaxies/large-scale-structures/" }
   - { label: "Zwicky 1933, Die Rotverschiebung von extragalaktischen Nebeln (scan)", url: "https://ned.ipac.caltech.edu/level5/March17/Zwicky/paper.pdf" }
-  - { label: "Binggeli, Sandage and Tammann 1985, a catalogue of 2096 galaxies in the Virgo cluster", url: "https://articles.adsabs.harvard.edu/pdf/1985AJ.....90.1681B" }
   - { label: "NASA Hubble, Messier 87", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-87/" }
   - { label: "Planck Collaboration, the second catalogue of clusters found by their shadow", url: "https://arxiv.org/abs/1502.01598" }
   - { label: "Space.com, the cluster El Gordo weighs about 2 thousand million million Suns", url: "https://www.space.com/14192-largest-galaxy-cluster-el-gordo-photo-aas219.html" }
+  - { label: "NASA Science, Hubble’s sweeping view of the Coma Cluster", url: "https://science.nasa.gov/asset/hubble/hubbles-sweeping-view-of-the-coma-cluster-of-galaxies/" }
+  - { label: "NASA Science, NASA’s Hubble looks to the final frontier", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-looks-to-the-final-frontier/" }
+  - { label: "NASA Scientific Visualization Studio, a galaxy cluster and its dark matter", url: "https://svs.gsfc.nasa.gov/12233" }
 questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
@@ -35,7 +36,7 @@ questions:
 | Hot gas between the galaxies | X-rays | More mass than all the galaxies together |
 | Dark matter | Only by its gravity | About six times as much as the galaxies and gas together |
 
-**Why the gas is so hot.** Gas falling into a cluster picks up enormous speed, and when clusters and groups run into each other the gas is squeezed and shocked. All that motion ends up as heat. The gas is very thin, far thinner than the best vacuum on the Earth, but a cluster is so large that there is a great deal of it.
+**Why the gas is so hot.** Gas falling into a cluster picks up enormous speed, and when clusters and groups run into each other the gas is squeezed and shocked. All that motion ends up as heat. The gas is very thin, but a cluster is so large that there is a great deal of it.
 
 **Why the galaxies in the middle are yellow ovals.** In the crowded centre of a cluster most galaxies are ellipticals, with old stars and little gas left to make new ones. Spirals like ours are commoner further out. See [Kinds of galaxy](/learn/kinds-of-galaxy).
 
@@ -52,7 +53,7 @@ questions:
 
 **Two famous clusters.** The Virgo Cluster is the nearest large one. Its centre is about 54 million light years away and it has about 1,300 galaxies, perhaps as many as 2,000. Our own Local Group is part of the same great supercluster of galaxies. The Coma Cluster is about 300 million light years away and has more than 1,000 identified galaxies.
 
-**A worked example: why the gas gives out X-rays.** The galaxies in a big cluster move at about 1,000 km a second, and the gas between them is held by the same gravity, so its particles move at about that speed too. For a gas, speed is temperature. A gas of hydrogen whose particles move at 1,000 km a second is at about 40 million degrees (a sum, from the mass of a hydrogen nucleus). Anything that hot gives out X-rays, not visible light, which is why this gas went unseen until X-ray telescopes were put in orbit in the 1970s.
+**A worked example: why the gas gives out X-rays.** The galaxies in a big cluster move at about 1,000 km a second, and the gas between them is held by the same gravity, so its particles move at about that speed too. For a gas, speed is temperature. A gas of hydrogen whose particles move at 1,000 km a second is at about 40 million degrees (a sum, from the mass of a hydrogen nucleus). Anything that hot gives out X-rays, not visible light, which is why this gas went unseen until X-ray detectors were carried above the air.
 
 **Three ways to weigh a cluster.** The speeds of the galaxies give one answer. The temperature of the gas gives a second, because hotter gas needs stronger gravity to hold it. The third uses light itself. A cluster's gravity bends the light of galaxies far behind it and smears them into thin arcs, and the amount of bending gives the mass. The three methods use different physics and they agree, to within their margins. All three say that the cluster holds several times more mass than its stars and gas can account for.
 

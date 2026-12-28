@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA NSSDC Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA NSSDC planetary fact sheets", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/" }
@@ -11,6 +11,10 @@ sources:
   - { label: "NASA Imagine the Universe, The Earth (Eratosthenes: 7.2 degrees, one fiftieth of a circle, 5,000 stadia)", url: "https://imagine.gsfc.nasa.gov/features/cosmic/earth_info.html" }
   - { label: "NASA Science, Mars facts (southern summer lasts 154 sols, southern winter 178)", url: "https://science.nasa.gov/mars/facts/" }
   - { label: "English Heritage, history of Stonehenge", url: "https://www.english-heritage.org.uk/visit/places/stonehenge/history-and-stories/history/" }
+  - { label: "US National Weather Service, the seasons, the equinox and the solstices", url: "https://www.weather.gov/car/SeasonalChanges" }
+  - { label: "NOAA, what is a solstice?", url: "https://www.nesdis.noaa.gov/about/k-12-education/optical-phenomena/what-solstice" }
+  - { label: "US Naval Observatory, rise, set and twilight definitions", url: "https://aa.usno.navy.mil/faq/RST_defs" }
+  - { label: "NASA, Hubble views Saturn ring-plane crossing", url: "https://science.nasa.gov/missions/hubble/hubble-views-saturn-ring-plane-crossing/" }
 questions:
   - kind: recall
     q: "By how much does the Earth’s distance from the Sun change through the year?"
@@ -51,7 +55,7 @@ Other planets show what tilt alone can do. Mars leans by 25.2°,&#8288;<a class=
 
 **Work out the noon Sun for anywhere.** The height of the Sun at noon on the solstices is easy to find: take your latitude away from 90, then add the tilt for midsummer or take it away for midwinter. For London, at 51.5° north, that is 90 − 51.5 + 23.4 = 62° in June and 90 − 51.5 − 23.4 = 15° in December. At the equinoxes it is just 90 minus the latitude, 38.5°. Put in a latitude of 23.4° and the midsummer answer is 90°, straight overhead, which is what makes that line the tropic. Put in 66.6° and the midwinter answer is zero: the Sun only touches the horizon at noon, which is what makes that line the polar circle.
 
-**The first use of the idea.** In the third century BC Eratosthenes, the librarian at Alexandria in Egypt, heard that at noon on midsummer day the Sun shone straight down a well at Syene, far to the south. In Alexandria at the same moment it stood about 7.2° away from overhead. That is a fiftieth of a full circle, so the distance between the two towns had to be a fiftieth of the way round the world. It was the first measurement of the size of the Earth, and it came out close to the truth.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/earth_info.html" aria-label="Source: NASA Imagine the Universe, The Earth"></a>
+**The first use of the idea.** In the third century BC Eratosthenes, a scholar at Alexandria in Egypt, knew that at noon on midsummer day the Sun stood straight overhead at Syene, far to the south. In Alexandria at the same moment it stood about 7.2° away from overhead. That is a fiftieth of a full circle, so the distance between the two towns had to be a fiftieth of the way round the world. It was the first measurement of the size of the Earth, and it came out close to the truth.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/earth_info.html" aria-label="Source: NASA Imagine the Universe, The Earth"></a>
 
 <figure class="photo">
   <img src="/img/learn/charts/seasons-eratosthenes.svg" alt="Parallel sunlight falls on a round Earth. It is straight overhead at Syene and 7.2 degrees from overhead at Alexandria, the same as the angle between the two towns at the centre of the Earth." width="800" height="1194" loading="lazy" />

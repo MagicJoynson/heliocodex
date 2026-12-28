@@ -1,10 +1,12 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Space Place, What is a nebula?", url: "https://spaceplace.nasa.gov/nebula/en/" }
   - { label: "NASA, Messier 42 (the Orion Nebula)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-42/" }
   - { label: "Kounkel et al. 2017, The Gould's Belt Distances Survey (GOBELINS), Orion Nebula Cluster distance", url: "https://arxiv.org/abs/1609.04041" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
+  - { label: "NASA, Hubble’s sharpest view of the Orion Nebula", url: "https://science.nasa.gov/asset/hubble/hubbles-sharpest-view-of-the-orion-nebula/" }
+  - { label: "NASA, Sun fact sheet: the age of the Sun", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
 questions:
   - kind: recall
     q: "What does “nebula” mean, and what happens inside one?"

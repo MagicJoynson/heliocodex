@@ -1,17 +1,14 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Dwarf planets", url: "https://science.nasa.gov/dwarf-planets/" }
   - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
   - { label: "NASA, Ceres facts", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "ESO, Faraway Eris is Pluto’s twin (2011): the size of Eris", url: "https://www.eso.org/public/news/eso1142/" }
-  - { label: "Ortiz and others 2017, Nature 550, 219: the size, shape, density and ring of Haumea", url: "https://doi.org/10.1038/nature24051" }
-  - { label: "International Astronomical Union, result of the 2006 General Assembly votes", url: "https://iauarchive.eso.org/news/pressreleases/detail/iau0603/" }
   - { label: "NASA, The rich colour variations of Pluto (PIA19952)", url: "https://images.nasa.gov/details/PIA19952" }
   - { label: "NASA, High resolution Ceres view (PIA21906)", url: "https://images.nasa.gov/details/PIA21906" }
   - { label: "Caltech, Eris named (discoverers; 2003 pictures; January 2005)", url: "https://www.pma.caltech.edu/news/dwarf-planet-formerly-known-xena-has-officially-been-named-eris-iau-announces-1187" }
   - { label: "Sicardy et al. 2011, Eris occultation (radius 1,163 km)", url: "https://orbi.uliege.be/handle/2268/107656" }
-  - { label: "Ortiz et al. 2012, Makemake occultation (1,430 km)", url: "https://wrap.warwick.ac.uk/id/eprint/52553" }
   - { label: "Ortiz et al. 2017, Haumea occultation (arXiv 2006.03113)", url: "https://arxiv.org/abs/2006.03113" }
   - { label: "NASA Science, Makemake facts", url: "https://science.nasa.gov/dwarf-planets/makemake/" }
   - { label: "NASA Science, Haumea", url: "https://science.nasa.gov/dwarf-planets/haumea/" }
@@ -21,6 +18,7 @@ sources:
   - { label: "International Astronomical Union, the 2006 vote", url: "https://www.iau.org/IAU/News/PR2006/iau-resolution-planet-definition-voting.aspx" }
   - { label: "NSSDC: Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "JPL Small-Body Database, Ceres", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=Ceres&phys-par=1" }
+  - { label: "Runyon and others, A geophysical planet definition (Lunar and Planetary Science Conference 2017)", url: "https://www.hou.usra.edu/meetings/lpsc2017/pdf/1448.pdf" }
 questions:
   - kind: recall
     q: "Why is Earth’s Moon not a planet, although several moons are bigger than Pluto?"

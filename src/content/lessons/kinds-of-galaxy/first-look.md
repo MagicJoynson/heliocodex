@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, How big is our galaxy, the Milky Way?", url: "https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/" }
   - { label: "NASA, Galaxies", url: "https://science.nasa.gov/universe/galaxies/" }
@@ -7,6 +7,8 @@ sources:
   - { label: "Lauer and others 2021, New Horizons measures the light of all galaxies", url: "https://arxiv.org/abs/2011.03052" }
   - { label: "Conselice and others 2016, the number of galaxies", url: "https://arxiv.org/abs/1607.03909" }
   - { label: "NASA Imagine the Universe, the Local Group", url: "https://imagine.gsfc.nasa.gov/features/cosmic/local_group_info.html" }
+  - { label: "NASA, Dwarf irregular galaxy UGC 8091", url: "https://science.nasa.gov/asset/hubble/dwarf-irregular-galaxy-ugc-8091/" }
+  - { label: "NASA, Elliptical galaxy NGC 1132", url: "https://science.nasa.gov/asset/hubble/elliptical-galaxy-ngc-1132-hubble/" }
 questions:
   - kind: recall
     q: "What are the three main shapes of galaxy?"
@@ -38,7 +40,7 @@ They come in three main shapes.
 
 <figure class="photo">
   <img src="/img/learn/ngc-1132-elliptical-hubble.jpg" alt="A smooth, pale, egg-shaped glow with a bright centre and no arms or dark lanes, among many small distant galaxies." width="900" height="978" loading="lazy" />
-  <figcaption><b data-k="photograph">A photograph.</b> An elliptical: NGC 1132, by the Hubble Space Telescope. It is probably what is left after a whole group of galaxies fell together into one. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, with thanks to M. West (ESO, Chile), CC BY 4.0.</figcaption>
+  <figcaption><b data-k="photograph">A photograph.</b> An elliptical: NGC 1132, by the Hubble Space Telescope. It may be what is left after a whole group of galaxies fell together into one. Credit: NASA, ESA and the Hubble Heritage (STScI/AURA)-ESA/Hubble Collaboration, with thanks to M. West (ESO, Chile), CC BY 4.0.</figcaption>
 </figure>
 
 **Irregulars** have no tidy shape at all. Most are small.

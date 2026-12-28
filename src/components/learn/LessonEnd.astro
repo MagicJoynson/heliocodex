@@ -63,7 +63,7 @@ const route = packsOf(id)[0];
   .le-words > p.le-kept { font: 300 .9375rem/1.5 var(--r-serif); color: var(--ink-faint); }
   /* on a phone the next lesson's picture stays, small, beside its title */
   @media (max-width: 47.5em) {
-    .lesson-end { grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
+    .lesson-end { grid-template-columns: min(5.5rem, 24vw) minmax(0, 1fr); gap: 0 .9rem; align-items: start; }
     .le-words { display: contents; }
     .le-words > * { grid-column: 1 / -1; }
     .le-pic { grid-column: 1; grid-row: 2 / 4; aspect-ratio: 1; }

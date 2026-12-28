@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Karabeyoglu, Launch trajectories, Stanford AA284a lecture 7", url: "https://web.stanford.edu/~cantwell/AA284A_Course_Material/Karabeyoglu%20AA%20284A%20Lectures/AA284a_Lecture7.pdf" }
   - { label: "NASA, Voyager planetary voyage", url: "https://science.nasa.gov/mission/voyager/planetary-voyage/" }
@@ -17,6 +17,12 @@ sources:
   - { label: "East Tennessee State University, ideas of space flight from the early 20th century", url: "https://faculty.etsu.edu/gardnerr/sputnik/engineers.htm" }
   - { label: "NASA, Voyager fact sheet", url: "https://science.nasa.gov/mission/voyager/fact-sheet/" }
   - { label: "NASA JPL, Perseverance entry, descent and landing (PIA24285)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA24285" }
+  - { label: "NASA, what was the Saturn V?", url: "https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-saturn-v-grades-5-8/" }
+  - { label: "NASA NSSDC, Jupiter fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html" }
+  - { label: "NASA NSSDC, Sun fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }
+  - { label: "NASA, targeting Mars: the wait for a launch window", url: "https://science.nasa.gov/svs/targeting-mars/" }
+  - { label: "NASA, Mars Reconnaissance Orbiter arrival press kit", url: "https://science.nasa.gov/wp-content/uploads/2024/03/44745_mro-arrival.pdf" }
+  - { label: "NASA, Voyager fast facts", url: "https://science.nasa.gov/mission/voyager/fast-facts/" }
 questions:
   - kind: recall
     q: "How does the speed needed to escape a world compare with the speed needed to orbit it?"

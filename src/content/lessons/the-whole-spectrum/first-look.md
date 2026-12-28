@@ -1,11 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Tour of the electromagnetic spectrum", url: "https://science.nasa.gov/ems/" }
   - { label: "NASA, Infrared waves", url: "https://science.nasa.gov/ems/07_infraredwaves/" }
   - { label: "NASA, Ultraviolet waves", url: "https://science.nasa.gov/ems/10_ultravioletwaves/" }
   - { label: "NASA, Radio waves", url: "https://science.nasa.gov/ems/05_radiowaves/" }
-  - { label: "Gracheva and others, Molecular basis of infrared detection by snakes (Nature, 2010)", url: "https://doi.org/10.1038/nature08943" }
+  - { label: "A bifurcation integrates information from many noisy ion channels (arXiv): how pit vipers sense heat", url: "https://arxiv.org/abs/2305.05647" }
   - { label: "NOAA Science On a Sphere, Climatebits: solar radiation", url: "https://sos.noaa.gov/catalog/datasets/climatebits-solar-radiation/" }
 questions:
   - kind: recall

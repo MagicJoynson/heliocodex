@@ -1,20 +1,23 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Dawn FAQ: the average distance between asteroids", url: "https://science.nasa.gov/mission/dawn/faq/" }
   - { label: "NASA, Asteroids", url: "https://science.nasa.gov/solar-system/asteroids/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
   - { label: "NASA, Ceres", url: "https://science.nasa.gov/dwarf-planets/ceres/facts/" }
   - { label: "NASA, Asteroids: facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
-  - { label: "NASA/JPL, Ceres: keeping well-guarded secrets for 215 years", url: "https://www.jpl.nasa.gov/news/ceres-keeping-well-guarded-secrets-for-215-years/" }
   - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA, OSIRIS-REx", url: "https://science.nasa.gov/mission/osiris-rex/" }
   - { label: "Pitjeva and Pitjev, Masses of the main asteroid belt and the Kuiper belt (arXiv 1811.05191)", url: "https://arxiv.org/abs/1811.05191" }
+  - { label: "JPL Small-Body Database, main-belt asteroids more than 100 km across (count)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-class=MBA&sb-cdata=%7B%22AND%22%3A%5B%22diameter%7CGT%7C100%22%5D%7D&limit=1" }
+  - { label: "NASA Photojournal, full-frame image of Vesta (PIA14317)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA14317" }
+  - { label: "NASA, New Horizons", url: "https://science.nasa.gov/mission/new-horizons/" }
+  - { label: "NASA, Dawn at Ceres", url: "https://science.nasa.gov/mission/dawn/science/ceres/" }
 questions:
   - kind: recall
     q: "Which body is the biggest thing in the asteroid belt?"
     a: "Ceres, about 940 km across."
-    why: "Only a few hundred asteroids are more than 100 km wide, and Ceres, at about 940 km, is by far the largest, big enough for its own gravity to pull it round."
+    why: "Only about 200 asteroids are known to be more than 100 km wide, and Ceres, at about 940 km, is by far the largest, big enough for its own gravity to pull it round."
   - kind: apply
     q: "Two leftovers formed in the young Solar System, one close to the Sun and one far out. What are they likely made of?"
     a: "The near one of rock and metal, the far one mostly of ice."
@@ -49,7 +52,7 @@ Now and then one of the icy ones falls in towards the Sun, warms up and grows a 
   <figcaption><b data-k="diagram">A diagram.</b> Even the biggest leftovers are small. Pluto, and Ceres and Vesta from the asteroid belt, drawn to scale beside our Moon. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**How many, and how big?** About 1.6 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is about 940 km across, and only a few hundred are more than 100 km wide. Most are the size of a hill or a house.
+**How many, and how big?** About 1.6 million asteroids have been found, and more turn up every night. Almost all are small. The biggest thing in the asteroid belt, Ceres, is about 940 km across, and only about 200 are known to be more than 100 km wide. Most are the size of a hill or a house.
 
 **Not a crowd.** Films show spacecraft dodging through tumbling rocks. The real belt is nearly empty. The asteroids are spread through a ring of space so huge that those a mile or more across are, on average, about 3 million kilometres apart, by a NASA estimate. Standing on one, you would see no other asteroid close enough to be more than a star.
 

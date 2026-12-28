@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "Fields, the primordial lithium problem (arXiv 1203.3551)", url: "https://arxiv.org/abs/1203.3551" }
   - { label: "Chaboyer and others, a younger age for the universe (arXiv astro-ph/9706128)", url: "https://arxiv.org/abs/astro-ph/9706128" }

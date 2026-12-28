@@ -1,15 +1,19 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "IMO 2026 meteor shower calendar", url: "https://www.imo.net/files/meteor-shower/cal2026.pdf" }
   - { label: "NASA: Messier 45", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA Night Sky Network, Stargazing for beginners", url: "https://science.nasa.gov/solar-system/skywatching/night-sky-network/may2024-night-sky-notes/" }
   - { label: "Royal Museums Greenwich, Astronomy without a telescope", url: "https://www.rmg.co.uk/stories/space-astronomy/astronomy-naked-eye" }
-  - { label: "Sky & Telescope, Why we can see in the dark", url: "https://skyandtelescope.org/astronomy-blogs/why-we-can-see-in-the-dark/" }
+  - { label: "HyperPhysics (Georgia State University), The rods and cones of the human eye", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/vision/rodcone.html" }
   - { label: "ESO, The Milky Way panorama", url: "https://www.eso.org/public/images/eso0932a/" }
   - { label: "NASA, Black Marble: Africa, Europe and the Middle East at night", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001591" }
   - { label: "BBC Sky at Night Magazine, the Bortle scale", url: "https://www.skyatnightmagazine.com/advice/bortle-scale" }
   - { label: "MIT OpenCourseWare, the retina", url: "https://ocw.mit.edu/courses/9-35-sensation-and-perception-spring-2009/4296c1ad40c401365885bbf2c9f25dad_MIT9_35s09_lec03_retina.pdf" }
+  - { label: "NASA: Messier 31, the Andromeda Galaxy", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-31/" }
+  - { label: "NASA, International Space Station", url: "https://www.nasa.gov/international-space-station/" }
+  - { label: "NASA, how the Moon was formed", url: "https://science.nasa.gov/moon/formation/" }
+  - { label: "Heliocodex star catalogue credits (HYG database)", url: "https://heliocodex.com/licences" }
 questions:
   - kind: recall
     q: "Why does a red torch spoil your night vision less than a white one?"

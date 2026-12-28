@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "International Chronostratigraphic Chart", url: "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf" }
   - { label: "NASA: Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }

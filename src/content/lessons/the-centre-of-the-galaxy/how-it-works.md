@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "ESO, First image of a black hole (eso1907)", url: "https://www.eso.org/public/news/eso1907/" }
   - { label: "ESO, Stars around Sgr A* in July 2021 (eso2119e)", url: "https://www.eso.org/public/images/eso2119e/" }
@@ -11,6 +11,9 @@ sources:
   - { label: "Nobel Prize in Physics 2020", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "GRAVITY Collaboration, The mass distribution in the Galactic Centre (Astronomy and Astrophysics, 2022)", url: "https://arxiv.org/abs/2112.07478" }
   - { label: "Nobel Prize in Physics 2020, popular science background", url: "https://www.nobelprize.org/prizes/physics/2020/popular-information/" }
+  - { label: "ESO, the Milky Way panorama (eso0932a)", url: "https://www.eso.org/public/images/eso0932a/" }
+  - { label: "Chandra X-ray Observatory, the centre of the Milky Way", url: "https://chandra.harvard.edu/photo/2021/gcenter/" }
+  - { label: "NASA, Hubble takes the closest-ever look at a quasar", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-takes-the-closest-ever-look-at-a-quasar/" }
 questions:
   - kind: recall
     q: "How do astronomers weigh the black hole at the centre?"

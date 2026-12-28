@@ -1,8 +1,7 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Hurley and others, An exceptionally bright flare from SGR 1806-20 (Nature, 2005): spike energy at 15 kpc", url: "https://arxiv.org/abs/astro-ph/0502329" }
-  - { label: "Duncan and Thompson, Formation of very strongly magnetized neutron stars: implications for gamma-ray bursts (ApJ Letters 392, 1992)", url: "https://adsabs.harvard.edu/pdf/1992ApJ...392L...9D" }
   - { label: "Beniamini and others, Formation rates and evolution histories of magnetars", url: "https://arxiv.org/abs/1903.06718" }
   - { label: "Kaspi and Beloborodov, Magnetars (Annual Review of Astronomy and Astrophysics, 2017)", url: "https://arxiv.org/abs/1703.00068" }
   - { label: "NOAA NCEI, Geomagnetism frequently asked questions (the Earth's field is about 25,000 to 65,000 nanotesla)", url: "https://www.ncei.noaa.gov/products/geomagnetism-frequently-asked-questions" }
@@ -12,7 +11,6 @@ sources:
   - { label: "Physics Today, Record gamma-ray flare is attributed to a hypermagnetized neutron star in our galaxy", url: "https://physicstoday.aip.org/news/record-gamma-ray-flare-is-attributed-to-a-hypermagnetized-neutron-star-in-our-galaxy" }
   - { label: "Hurley and others, A giant periodic flare from the soft gamma repeater SGR1900+14 (Nature, 1999)", url: "https://arxiv.org/abs/astro-ph/9811443" }
   - { label: "UC Berkeley, news release of 14 December 1999 on the ionosphere and SGR 1900+14", url: "https://newsarchive.berkeley.edu/news/media/releases/99legacy/12-14-1999.html" }
-  - { label: "NASA JPL, Strange Ring Found Circling Dead Star", url: "https://www.jpl.nasa.gov/news/strange-ring-found-circling-dead-star/" }
   - { label: "NASA Fermi, Fermi Gamma-ray Space Telescope: Exploring the Extreme Universe", url: "https://fermi.gsfc.nasa.gov/science/eteu/grbs/" }
   - { label: "NASA, A Brief History of the Discovery of Cosmic Gamma-Ray Bursts", url: "https://science.nasa.gov/apod/a-brief-history-of-the-discovery-of-cosmic-gamma-ray-bursts/" }
   - { label: "Costa and others, Discovery of the X-ray afterglow of the gamma-ray burst of February 28 1997", url: "https://arxiv.org/abs/astro-ph/9706065" }
@@ -33,6 +31,10 @@ sources:
   - { label: "Voshchepynets and others 2023, GRB 221009A recorded across the Solar System, at Mars too", url: "https://arxiv.org/abs/2309.05856" }
   - { label: "Reichart 1997, the redshift of GRB 970508", url: "https://arxiv.org/abs/astro-ph/9712100" }
   - { label: "Finke and Razzaque 2024, is GRB 221009A really a once in 10,000 year event?", url: "https://arxiv.org/abs/2407.15940" }
+  - { label: "NASA Spitzer Science Center, Strange ring found circling dead star", url: "https://www.spitzer.caltech.edu/news/ssc2008-08-strange-ring-found-circling-dead-star" }
+  - { label: "Wachter and others, An infrared ring around the magnetar SGR 1900+14 (2008)", url: "https://arxiv.org/abs/0805.4815" }
+  - { label: "NASA, first neutron-star mission (what a teaspoonful would weigh)", url: "https://www.nasa.gov/universe/nasa-to-launch-first-ever-neutron-star-mission/" }
+  - { label: "Zhu and others, Topology optimisation of permanent magnets for stellarators: the strength of neodymium magnets", url: "https://arxiv.org/abs/2005.05504" }
 questions:
   - kind: recall
     q: "How long does a magnetar’s field last before it fades?"
@@ -61,7 +63,7 @@ questions:
   <figcaption><b data-k="diagram">A diagram.</b> The four fields in the table, in tesla. The scale is not even: each line to the right is 100 times stronger than the one before, so the real gaps are far larger than they look. The paler part of the magnetar's bar is the range from 1 billion to 100 billion. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-The strongest magnetar field is about two thousand million million times the Earth's. Worked out here. A spoonful of a neutron star would weigh more than 100 million tonnes, and a magnetar turns slowly for a neutron star, once in about 1 to 12 seconds.
+The strongest magnetar field is about two thousand million million times the Earth's. Worked out here. A spoonful of a neutron star would weigh more than 100 million tonnes, and a magnetar turns slowly for a neutron star, usually once in about 2 to 12 seconds.
 
 **Where the idea came from.** In the 1970s and 1980s satellites kept picking up flashes of gamma rays that came again and again from the same few places. On 5 March 1979 one flash was more than 100 times as strong as anything seen from beyond the Solar System before. It swamped the detectors on two Soviet Venus spacecraft, and 11 seconds later reached a third spacecraft elsewhere. In 1992 Robert Duncan and Christopher Thompson proposed that the sources were neutron stars with fields a thousand times stronger than usual. By 2021 astronomers knew of 31 magnetars among roughly 3,000 known neutron stars.
 

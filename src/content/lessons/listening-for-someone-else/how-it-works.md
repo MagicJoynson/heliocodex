@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Imagine the Universe, The Milky Way galaxy", url: "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html" }
   - { label: "INAF, The message of Arecibo", url: "https://play.inaf.it/en/the-message-of-arecibo/" }
@@ -14,7 +14,6 @@ sources:
   - { label: "NASA, Voyager: what is on the Golden Record", url: "https://science.nasa.gov/mission/voyager/golden-record-contents/" }
   - { label: "NASA, Mementos of Earth (PIA17035)", url: "https://science.nasa.gov/photojournal/mementos-of-earth" }
   - { label: "Los Alamos National Laboratory (E. M. Jones), Where is everybody? An account of Fermi's question (LA-10311-MS)", url: "https://www.osti.gov/biblio/5746675" }
-  - { label: "ESA/Hubble, Hubble image of globular cluster M13 (opo0840a)", url: "https://esahubble.org/images/opo0840a/" }
 questions:
   - kind: recall
     q: "How many dots made up the Arecibo message, and how was it laid out?"

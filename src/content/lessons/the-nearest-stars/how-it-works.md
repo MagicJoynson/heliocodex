@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "RECONS, The one hundred nearest star systems", url: "http://www.recons.org/TOP100.posted.htm" }
   - { label: "Luhman, Discovery of a Binary Brown Dwarf at 2 Parsecs from the Sun", url: "https://arxiv.org/abs/1303.2401" }
@@ -31,7 +31,7 @@ questions:
 ---
 The space round the Sun is the one part of the galaxy where we can count nearly every star, including the faint ones. That makes it the fairest sample we have of what stars are really like.
 
-**The nearest.** These are the named stars within 10 light years in the catalogue this site draws. The distances are the catalogue's, rounded, except Alpha Centauri's 4.4, which comes from a newer measurement (1.338 parsecs) than the catalogue holds.&#8288;<a class="src" href="https://arxiv.org/abs/1611.03495" aria-label="Source: Kervella et al. 2017, Astronomy & Astrophysics 598, L7"></a> Brightness is visible light only, compared with the Sun.
+**The nearest.** These are the named stars within 10 light years in the catalogue this site draws. The distances are the catalogue's, rounded, except Proxima Centauri's 4.25 and Alpha Centauri's 4.4, which come from newer measurements than the catalogue holds.&#8288;<a class="src" href="https://arxiv.org/abs/1611.03495" aria-label="Source: Kervella et al. 2017, Astronomy & Astrophysics 598, L7"></a> Brightness is visible light only, compared with the Sun.
 
 | Star | Distance | Visible light, Sun = 1 |
 |---|---|---|

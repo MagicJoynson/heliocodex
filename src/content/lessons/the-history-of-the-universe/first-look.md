@@ -1,16 +1,14 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, the Hubble Ultra Deep Field", url: "https://science.nasa.gov/asset/hubble/the-hubble-ultra-deep-field/" }
   - { label: "International Chronostratigraphic Chart", url: "https://stratigraphy.org/ICSchart/ChronostratChart2024-12.pdf" }
   - { label: "NASA, Overview of the universe: cosmic history", url: "https://science.nasa.gov/universe/overview/" }
   - { label: "NASA, WMAP overview", url: "https://science.nasa.gov/mission/wmap/wmap-overview/" }
   - { label: "ESA, Planck and the cosmic microwave background", url: "https://www.esa.int/Science_Exploration/Space_Science/Planck/Planck_and_the_cosmic_microwave_background" }
-  - { label: "ESA/Hubble, Hubble sees galaxies galore: the Ultra Deep Field (2004)", url: "https://esahubble.org/images/heic0406a/" }
   - { label: "Smithsonian National Museum of Natural History, Homo sapiens", url: "https://humanorigins.si.edu/evidence/human-fossils/species/homo-sapiens" }
   - { label: "NASA, Sun facts (the Sun formed about 4.6 billion years ago)", url: "https://science.nasa.gov/sun/facts/" }
-  - { label: "Dodd and others 2017, Evidence for early life in Earth's oldest hydrothermal vent precipitates", url: "https://www.nature.com/articles/nature21377" }
-  - { label: "Renne and others 2013, Time scales of critical events around the Cretaceous-Paleogene boundary", url: "https://doi.org/10.1126/science.1230492" }
+  - { label: "Dodd and others, evidence for early life in the oldest hydrothermal vent rocks (UCL accepted manuscript)", url: "https://discovery.ucl.ac.uk/id/eprint/1536298/1/Dodd_et_al_2017_Nature_accepted.pdf" }
 questions:
   - kind: recall
     q: "On the calendar, when does the oldest light set out?"

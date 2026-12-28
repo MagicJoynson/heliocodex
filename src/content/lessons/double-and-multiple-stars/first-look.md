@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Multiple star systems", url: "https://science.nasa.gov/universe/stars/multiple-star-systems/" }
   - { label: "Bond et al. 2017, The Astrophysical Journal 840, 70", url: "https://doi.org/10.3847/1538-4357/aa6af8" }

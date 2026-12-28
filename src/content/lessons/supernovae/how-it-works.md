@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Murphey and others, Historical Naked-Eye Milky-Way Supernovae (MNRAS, 2021)", url: "https://arxiv.org/abs/2012.06552" }
   - { label: "NASA, Swift provides the best-ever UV view of the nearest galaxies (3 June 2013)", url: "https://svs.gsfc.nasa.gov/11293" }

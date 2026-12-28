@@ -1,8 +1,9 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
   - { label: "NASA/JPL Horizons (the orbital periods)", url: "https://ssd.jpl.nasa.gov/horizons/" }
+  - { label: "NASA, Enceladus", url: "https://science.nasa.gov/saturn/moons/enceladus/" }
 questions:
   - kind: recall
     q: "In the time Ganymede goes round Jupiter once, how many times do Europa and Io go round?"

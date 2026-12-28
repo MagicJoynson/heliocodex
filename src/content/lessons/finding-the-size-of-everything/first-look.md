@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Davis and Lineweaver, Expanding Confusion (arXiv)", url: "https://arxiv.org/abs/astro-ph/0310808" }
   - { label: "NASA APOD, The 1920 Great Debate (Curtis and Shapley)", url: "https://apod.nasa.gov/debate/1920/cs_real.html" }
@@ -15,16 +15,16 @@ sources:
   - { label: "IMCCE (Paris Observatory), Venus transit of 1761, commented texts", url: "https://vt2004.imcce.fr/CDs/CD-VT-histoire/html_english/textescommentes1761.html" }
   - { label: "Smithsonian Libraries, Chasing Venus: Observing the Transits of Venus 1631-2004", url: "https://www.sil.si.edu/exhibitions/chasing-venus/measuring.htm" }
   - { label: "NASA image library, SDO view of the 2012 transit of Venus", url: "https://images.nasa.gov/details/GSFC_20171208_Archive_e001729" }
-  - { label: "Bessel, On the parallax of 61 Cygni, Monthly Notices of the Royal Astronomical Society 4 (1838)", url: "https://articles.adsabs.harvard.edu/pdf/1838MNRAS...4..152B" }
   - { label: "ESA Gaia, Image of the Week: 61 Cygni and the first stellar parallaxes", url: "https://www.cosmos.esa.int/web/gaia/iow_20250115" }
-  - { label: "Leavitt, 1777 Variables in the Magellanic Clouds, Annals of Harvard College Observatory 60 (1908)", url: "https://articles.adsabs.harvard.edu/pdf/1908AnHar..60...87L" }
-  - { label: "Leavitt and Pickering, Periods of 25 Variable Stars in the Small Magellanic Cloud, Harvard Circular 173 (1912)", url: "https://articles.adsabs.harvard.edu/pdf/1912HarCi.173....1L" }
-  - { label: "MacTutor (University of St Andrews), Henrietta Swan Leavitt", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Leavitt/" }
   - { label: "Harvard CfA, Following Her Stars: Henrietta S. Leavitt", url: "https://following-her-stars.sites.cfa.harvard.edu/the-computers/henrietta-s-leavitt" }
   - { label: "Shapley and Curtis, The Scale of the Universe, Bulletin of the National Research Council (1921)", url: "https://archive.org/details/scaleofuniverse00shap" }
-  - { label: "Hubble, Cepheids in Spiral Nebulae, The Observatory 48 (1925)", url: "https://articles.adsabs.harvard.edu/pdf/1925Obs....48..139H" }
   - { label: "NASA Science, NASA's Hubble Traces Hidden History of Andromeda Galaxy", url: "https://science.nasa.gov/missions/hubble/nasas-hubble-traces-hidden-history-of-andromeda-galaxy/" }
   - { label: "NASA Science, Hubble views the star that changed the universe (V1 in Andromeda)", url: "https://science.nasa.gov/missions/hubble/hubble-views-the-star-that-changed-the-universe/" }
+  - { label: "ESA Science, A history of astrometry, part II: the race to measure the distances of stars", url: "https://sci.esa.int/web/gaia/-/53197-seeing-and-measuring-farther" }
+  - { label: "Harvard and Smithsonian Center for Astrophysics, Remembering astronomer Henrietta Swan Leavitt", url: "https://www.cfa.harvard.edu/news/remembering-astronomer-henrietta-swan-leavitt" }
+  - { label: "Harvard Gazette, Henrietta Swan Leavitt’s research transformed astronomy (2018)", url: "https://news.harvard.edu/gazette/story/2018/07/henrietta-swan-leavitts-research-transformed-astronomy/" }
+  - { label: "A discussion on two celebrated examples of application of linear regression (arXiv 2310.00915): the 1912 circular", url: "https://arxiv.org/abs/2310.00915" }
+  - { label: "Smithsonian Libraries, Chasing Venus: the expeditions of 1761 to 1769", url: "https://www.sil.si.edu/exhibitions/chasing-venus/cf/venus_by_section.cfm?voyage_area=1761-1769" }
 questions:
   - kind: recall
     q: "What rule did Henrietta Leavitt find?"
@@ -43,7 +43,7 @@ How far away is the Moon? You cannot pace it out. The Greeks did it with geometr
 
 The Sun was much harder. The trick, when it came, was to wait for the planet Venus to pass across the face of the Sun, and to time it from places far apart on the Earth. In 1769 expeditions sailed and trekked round the world to do so. One of them took James Cook to Tahiti. The answer came out at 153 million km, only about two per cent too big. This real photograph shows Venus as a black dot on the edge of the Sun in June 2012. It will not happen again until 2117.
 
-With the size of the Earth's path known, the stars came within reach. As the Earth goes from one side of the Sun to the other, a near star seems to shift a little against the far ones, just as your thumb jumps against the wall when you look at it with one eye and then the other. The shift is tiny. In 1838 Friedrich Bessel measured it at last for a faint star in the Swan. His answer put the star 10.3 light years away: about a hundred million million km.
+With the size of the Earth's path known, the stars came within reach. As the Earth goes from one side of the Sun to the other, a near star seems to shift a little against the far ones, just as your thumb jumps against the wall when you look at it with one eye and then the other. The shift is tiny. In 1838 Friedrich Bessel measured it at last for a faint star in the Swan. His answer put the star about 10 light years away: about a hundred million million km.
 
 That method works only for stars close by. For anything further a new idea was needed, and it came from Henrietta Leavitt, who measured stars on photographs at Harvard for 30 cents an hour. She studied a kind of star that grows brighter and dimmer in a steady beat, and in 1912 she showed that the slower the beat, the more light the star really gives out. Her great insight was about where the stars were. All the stars in the Small Magellanic Cloud, a small neighbour galaxy, must be at roughly the same distance from us, so a pattern she found between their beat and their faintness had to reflect a pattern in how bright they truly were. Before this, the only way to measure a star's distance was parallax, which works only out to a few hundred light years. Measure the distance to one nearby star of the same kind by parallax, and her pattern becomes a measuring stick with far greater reach. Time the beat and you know how bright the star truly is. See how faint it looks and you know how far away it is.
 

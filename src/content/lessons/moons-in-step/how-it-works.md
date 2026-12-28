@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA/JPL Horizons (periods; the swing of Mimas is our own fit to its 1900 to 2100 osculating elements: about 48 degrees either side, period about 67 years)", url: "https://ssd.jpl.nasa.gov/horizons/" }
   - { label: "NASA, Io", url: "https://science.nasa.gov/jupiter/jupiter-moons/io/" }
@@ -16,6 +16,11 @@ sources:
   - { label: "NASA, Epimetheus (about four years, trade places, closest 15,000 km)", url: "https://science.nasa.gov/saturn/moons/epimetheus/" }
   - { label: "Special mean motion resonance pairs: Mimas-Tethys and Titan-Hyperion (arXiv 1410.2648)", url: "https://arxiv.org/abs/1410.2648" }
   - { label: "Williams and Benson, Resonance in the Neptune-Pluto system (Astronomical Journal, 1971): closest approaches 16.73 and 16.78 au over 4.5 million years", url: "https://articles.adsabs.harvard.edu/pdf/1971AJ.....76..167W" }
+  - { label: "Noyelles and others, The rotation of Mimas (arXiv:1109.4867)", url: "https://arxiv.org/abs/1109.4867" }
+  - { label: "NASA, The great divide", url: "https://science.nasa.gov/resource/the-great-divide/" }
+  - { label: "Barnes and others, The HD 40307 planetary system (arXiv:0901.1698), for the heat from Io and the Earth", url: "https://arxiv.org/abs/0901.1698" }
+  - { label: "Bertolami and Vieira, on the Pioneer anomaly: the minimum distance of Pluto and Neptune (arXiv:astro-ph/0506330)", url: "https://arxiv.org/abs/astro-ph/0506330" }
+  - { label: "NASA, Pluto facts", url: "https://science.nasa.gov/dwarf-planets/pluto/facts/" }
 questions:
   - kind: recall
     q: "Which of Saturn’s moons keeps a 2 to 1 rhythm with Dione, and what does the rhythm do for it?"
@@ -53,7 +58,7 @@ Saturn has the same arrangement on a smaller scale. Enceladus goes round twice f
 
 **A moon that runs fast and slow.** Mimas goes round Saturn twice for each orbit of Tethys. The pull of Tethys does not hold Mimas at a steady pace. It makes Mimas run ahead of a steady clock for decades, then fall behind, swinging by tens of degrees either way over a cycle of about 70 years. Anyone drawing Saturn's moons has to allow for it, and this site does.
 
-**Two moons, one orbit.** Janus and Epimetheus share almost the same path round Saturn, 50 km apart, and each takes about 16 hours 40 minutes. The inner one is a touch faster, so about every four years it catches the other up. They never collide and never pass. As they close to about 15,000 km, each one's gravity lifts the other into the opposite lane: the inner moon moves out and slows, the outer drops in and speeds up, and they draw apart again. Nothing else in the Solar System is known to do this.
+**Two moons, one orbit.** Janus and Epimetheus share almost the same path round Saturn, 50 km apart, and each takes a little under 17 hours. The inner one is a touch faster, so about every four years it catches the other up. They never collide and never pass. As they close to about 15,000 km, each one's gravity lifts the other into the opposite lane: the inner moon moves out and slows, the outer drops in and speeds up, and they draw apart again. Nothing else in the Solar System is known to do this.
 
 **Gaps and edges.** Resonances shape rings too. A ring particle that goes round twice for every orbit of Mimas gets tugged at the same spot each time and is cleared away. The result is the Cassini Division, the wide dark gap in Saturn's rings that can be seen through a small telescope.
 

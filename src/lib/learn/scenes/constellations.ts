@@ -1,7 +1,7 @@
 /**
  * Pictures for the lesson "Constellations", one to each step of its first look. All are drawings of the idea:
  * the star positions are only roughly drawn and nothing is to scale. The only figures they state are the
- * lesson's: Betelgeuse about 550 light years away, Rigel about 860, 88 official constellations, and 50,000
+ * lesson's: Betelgeuse about 550 light years away, Rigel about 860, 88 official constellations, and 100,000
  * years for the Plough to bend out of shape.
  */
 import { type Scene, phone, SOFT, ACCENT, clamp, ease, label, stars, rng } from '../stage';
@@ -92,7 +92,7 @@ const seasons: Scene = {
 };
 
 // ---- 5. different peoples, different pictures
-const NAMES = ['The Plough, in Britain', 'The Big Dipper, in North America', 'The Great Chariot, in France', 'King David’s Chariot, in old Irish stories', 'A Great Bear’s tail and back, for the Greeks'];
+const NAMES = ['The Plough, in Britain', 'The Big Dipper, in North America', 'A Great Bear’s tail and back, for the Greeks'];
 const names: Scene = {
   caption: 'The same seven bright stars, a drawing of the idea. Different peoples saw different pictures in them.',
   stillAt: 3,
@@ -101,7 +101,7 @@ const names: Scene = {
     const W = Math.min(w * 0.5, 240), H = W * 0.7, ox = w / 2 - W / 2, oy = h * 0.1;
     figure(ctx, PLOUGH, PLOUGH_LINES, ox, oy, W, H);
     label(ctx, NAMES[Math.floor(t / 2.6) % NAMES.length], w / 2, oy + H + 34, { align: 'center', colour: ACCENT, size: 10 });
-    say('The same seven stars, many pictures', 'Britain, North America, France, Ireland, ancient Greece');
+    say('The same seven stars, many pictures', 'Britain, North America, ancient Greece');
   },
 };
 
@@ -144,14 +144,14 @@ const north: Scene = {
 
 // ---- 8. the patterns will not last
 const drift: Scene = {
-  caption: 'The Plough in 50,000 years, a drawing of the idea and greatly exaggerated. The stars at its two ends are travelling a different way from the five in the middle, so it bends out of shape.',
+  caption: 'The Plough in 100,000 years, a drawing of the idea and greatly exaggerated. The stars at its two ends are travelling a different way from the five in the middle, so it bends out of shape.',
   stillAt: 6,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.15);
     const u = (t % 12) / 12, k = ease(clamp((u - 0.15) / 0.6, 0, 1)), W = Math.min(w * 0.5, 240), H = W * 0.7, ox = w / 2 - W / 2 - 20, oy = h * 0.1;
     const pts: [number, number][] = PLOUGH.map(([x, y], i) => (i === 0 || i === 6 ? [x + 0.18 * k, y] : [x - 0.06 * k, y]));
     figure(ctx, pts, PLOUGH_LINES, ox, oy, W, H);
-    label(ctx, k < 0.5 ? 'Today' : 'In 50,000 years', w / 2, oy + H + 34, { align: 'center', colour: ACCENT, size: 10 });
+    label(ctx, k < 0.5 ? 'Today' : 'In 100,000 years', w / 2, oy + H + 34, { align: 'center', colour: ACCENT, size: 10 });
     say('The patterns will not last', 'Stars at the two ends of the Plough move a different way from the middle five');
   },
 };

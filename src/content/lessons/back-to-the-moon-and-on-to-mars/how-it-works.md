@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Artemis I", url: "https://www.nasa.gov/mission/artemis-i/" }
   - { label: "NASA, Artemis II", url: "https://www.nasa.gov/mission/artemis-ii/" }

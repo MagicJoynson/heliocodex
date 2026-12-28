@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Hawking, Black hole explosions?, Nature 248 (1974), record at OSTI", url: "https://www.osti.gov/biblio/4286159" }
   - { label: "NASA, Black holes", url: "https://science.nasa.gov/universe/black-holes/" }
@@ -7,14 +7,16 @@ sources:
   - { label: "Nobel Prize in Physics 2020: black holes and the centre of our galaxy", url: "https://www.nobelprize.org/prizes/physics/2020/summary/" }
   - { label: "John Michell, On the Means of Discovering the Distance, Magnitude, &c. of the Fixed Stars, Philosophical Transactions 74 (1784), via Internet Archive", url: "https://archive.org/details/bim_eighteenth-century_philosophical-transactio_royal-society-great-bri_1784_74" }
   - { label: "K. Schwarzschild, On the gravitational field of a mass point according to Einstein's theory (1916), English translation, arXiv", url: "https://arxiv.org/abs/physics/9905030" }
-  - { label: "MacTutor, Karl Schwarzschild", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Schwarzschild/" }
   - { label: "Scientific American, Pioneering Physicist John Wheeler Dies at 96", url: "https://www.scientificamerican.com/article/pioneering-physicist-john-wheeler-dies/" }
   - { label: "Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes", url: "https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" }
   - { label: "LIGO and Virgo 2016, tests of general relativity with GW150914", url: "https://arxiv.org/abs/1602.03841" }
   - { label: "Narayan and Heyl 2002, no X-ray bursts from black hole binaries", url: "https://arxiv.org/abs/astro-ph/0203089" }
   - { label: "Abramowicz and Fragile 2013, the theory of accretion discs round black holes", url: "https://arxiv.org/abs/1104.5499" }
-  - { label: "N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity, via PubMed Central", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/" }
+  - { label: "NIST, putting Einstein to the test", url: "https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test" }
   - { label: "ESO, first image of a black hole, in M87 (2019)", url: "https://www.eso.org/public/news/eso1907/" }
+  - { label: "ESO, astronomers image magnetic fields at the edge of M87’s black hole (2021)", url: "https://www.eso.org/public/news/eso2105/" }
+  - { label: "Perlick and Tsupko, calculating black hole shadows (review, 2022)", url: "https://arxiv.org/abs/2105.07101" }
+  - { label: "Particle Data Group, big bang nucleosynthesis review (2024)", url: "https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" }
 questions:
   - kind: recall
     q: "How far out from a non-spinning horizon can light travel in a circle?"
@@ -35,7 +37,7 @@ Nobody has been near a black hole, and no probe could report back from inside on
 
 **Two views of one fall.** Drop a probe that flashes a light once a second, and watch from a safe distance.
 
-*What you see.* Gravity slows time. Clocks lower down run slow compared with clocks higher up. This is measured on Earth, where it is tiny, and satellite navigation has to correct for it.&#8288;<a class="src" href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5253894/" aria-label="Source: N. Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity, via PubMed Central"></a> Near a horizon it becomes extreme. The probe's flashes arrive further and further apart. Each is redder than the last, because the light is stretched as it climbs out. The probe seems to slow, dim and redden, and it fades from view just outside the horizon. You never see it cross.
+*What you see.* Gravity slows time. Clocks lower down run slow compared with clocks higher up. This is measured on Earth, where it is tiny, and satellite navigation has to correct for it.&#8288;<a class="src" href="https://www.nist.gov/atomic-clocks/a-powerful-tool-for-science/putting-einstein-test" aria-label="Source: NIST, putting Einstein to the test"></a> Near a horizon it becomes extreme. The probe's flashes arrive further and further apart. Each is redder than the last, because the light is stretched as it climbs out. The probe seems to slow, dim and redden, and it fades from view just outside the horizon. You never see it cross.
 
 *What the probe sees.* For the probe, nothing slows down. Its own clock ticks normally, and it crosses the horizon in a short time. Nothing marks the place. Both accounts are correct. They do not contradict each other, because no message can pass from the probe to you once it is inside.
 
@@ -46,7 +48,7 @@ Nobody has been near a black hole, and no probe could report back from inside on
   <figcaption><b data-k="diagram">A diagram.</b> A loose ball of dust falling in, drawn longer and thinner the nearer it gets. Not to scale. <span class="cap-credit">Drawn by Heliocodex.</span></figcaption>
 </figure>
 
-**Just outside.** At one and a half times the radius of the horizon, light can travel in a circle. Gas can orbit steadily only further out again, beyond about three times the horizon's radius if the black hole is not spinning.&#8288;<a class="src" href="https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" aria-label="Source: Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes"></a> Inside that, gas drops in.
+**Just outside.** At one and a half times the radius of the horizon, light can travel in a circle.&#8288;<a class="src" href="https://arxiv.org/abs/2105.07101" aria-label="Source: Perlick and Tsupko, calculating black hole shadows (review, 2022)"></a> Gas can orbit steadily only further out again, beyond about three times the horizon's radius if the black hole is not spinning.&#8288;<a class="src" href="https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" aria-label="Source: Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes"></a> Inside that, gas drops in.
 
 <figure class="photo">
   <img src="/img/learn/charts/light-round-a-black-hole.svg" alt="Three rays of light passing a black hole. The furthest is bent and carries on. The middle one comes close to a dashed circle, goes all the way round the black hole and leaves. The closest falls through the horizon." width="800" height="600" loading="lazy" />
@@ -91,4 +93,4 @@ Neither the Earth nor the Sun will ever become a black hole. The table only show
 
 **The middle.** The theory says that everything which falls in ends at a single point of endless density, the singularity. Few physicists believe that as it stands. It is more likely a sign that general relativity stops working there, and that a theory joining gravity to the physics of the very small, which nobody yet has, is needed.&#8288;<a class="src" href="https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" aria-label="Source: Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes"></a>
 
-**Do black holes last for ever?** In 1974 Stephen Hawking worked out that a black hole should glow very faintly and slowly lose mass.&#8288;<a class="src" href="https://www.osti.gov/biblio/4286159" aria-label="Source: Hawking, Black hole explosions?, Nature 248 (1974), record at OSTI"></a>&#8288;<a class="src" href="https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" aria-label="Source: Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes"></a> This is theory, and it has never been observed. For a black hole with the mass of the Sun the glow would have a temperature of about 60 billionths of a kelvin, far colder than space itself at 2.7 K&#8288;<a class="src" href="https://arxiv.org/abs/1104.5499" aria-label="Source: Abramowicz and Fragile 2013, the theory of accretion discs round black holes"></a>, so every black hole of that size today takes in more than it gives out.
+**Do black holes last for ever?** In 1974 Stephen Hawking worked out that a black hole should glow very faintly and slowly lose mass.&#8288;<a class="src" href="https://www.osti.gov/biblio/4286159" aria-label="Source: Hawking, Black hole explosions?, Nature 248 (1974), record at OSTI"></a>&#8288;<a class="src" href="https://www.nobelprize.org/uploads/2020/10/advanced-physicsprize2020.pdf" aria-label="Source: Nobel Committee for Physics, Scientific Background on the Nobel Prize in Physics 2020: Theoretical foundation for black holes"></a> This is theory, and it has never been observed. For a black hole with the mass of the Sun the glow would have a temperature of about 60 billionths of a kelvin (a sum), far colder than space itself at 2.7 K&#8288;<a class="src" href="https://pdg.lbl.gov/2024/reviews/rpp2024-rev-bbang-nucleosynthesis.pdf" aria-label="Source: Particle Data Group, big bang nucleosynthesis review (2024)"></a>, so every black hole of that size today takes in more than it gives out.

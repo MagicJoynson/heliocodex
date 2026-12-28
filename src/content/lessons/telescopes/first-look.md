@@ -1,10 +1,20 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Hubble Space Telescope", url: "https://science.nasa.gov/mission/hubble/" }
   - { label: "NASA, James Webb Space Telescope", url: "https://science.nasa.gov/mission/webb/" }
   - { label: "NASA/STScI, Hubble's Deepest View of the Universe Unveils Bewildering Galaxies Across Billions of Years", url: "https://science.nasa.gov/missions/hubble/hubbles-deepest-view-of-the-universe-unveils-bewildering-galaxies-across-billions-of-years" }
   - { label: "Ferguson, Dickinson & Williams, The Hubble Deep Fields (Annual Review of Astronomy and Astrophysics, 2000)", url: "https://arxiv.org/abs/astro-ph/0004319" }
+  - { label: "NASA, the Hubble Deep Fields", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-deep-fields/" }
+  - { label: "NASA Space Math, the technology of astronomy: the pupil of the eye", url: "https://assets.science.nasa.gov/content/dam/science/hpd/heat/space-math/problem-sets/Space%20Math_Technology_I.pdf" }
+  - { label: "NASA, Galileo’s observations of the Moon, Jupiter, Venus and the Sun", url: "https://science.nasa.gov/solar-system/galileos-observations-of-the-moon-jupiter-venus-and-the-sun/" }
+  - { label: "Museo Galileo, Galileo’s telescope", url: "https://catalogue.museogalileo.it/object/GalileosTelescope_n01.html" }
+  - { label: "Museo Galileo, Galileo’s objective lens", url: "https://catalogue.museogalileo.it/object/GalileosObjectiveLens.html" }
+  - { label: "ESO, the Very Large Telescope", url: "https://www.eso.org/public/teles-instr/paranal-observatory/vlt/" }
+  - { label: "ESO, facts about the ELT", url: "https://elt.eso.org/about/facts/" }
+  - { label: "NASA Astrobiology, Keck", url: "https://astrobiology.nasa.gov/missions/keck/" }
+  - { label: "Gran Telescopio Canarias, the telescope", url: "https://www.gtc.iac.es/gtc/gtc.php" }
+  - { label: "NASA, the Hubble Space Telescope: specifications", url: "https://science.nasa.gov/mission/hubble/overview/about-hubble/" }
 questions:
   - kind: recall
     q: "Why do so many big telescopes stand on mountain tops, far from cities?"
@@ -35,7 +45,7 @@ So the wider a telescope is, the more it can show. The first ones, four hundred 
   <figcaption><b data-k="photograph">A photograph.</b> The Extremely Large Telescope being built on a mountain 3,046 metres high in Chile, in April 2026. Its main mirror will be 39 metres across. It is due to open its eye in 2029. Credit: ESO/G. Vecchia, CC BY 4.0.</figcaption>
 </figure>
 
-Some telescopes are sent into space, above the air. The air makes stars twinkle, which is pretty but blurs the view. Above it, everything is perfectly sharp.
+Some telescopes are sent into space, above the air. The air makes stars twinkle, which is pretty but blurs the view. Above it, the view is far clearer.
 
 
 <figure class="photo">
@@ -43,11 +53,11 @@ Some telescopes are sent into space, above the air. The air makes stars twinkle,
   <figcaption><b data-k="photograph">A photograph.</b> The Hubble Space Telescope in orbit, taken from the space shuttle Atlantis on 19 May 2009. Its mirror is only 2.4 metres across, but there is no air in its way. Credit: NASA.</figcaption>
 </figure>
 
-**What Galileo saw.** In 1609 and 1610 Galileo pointed a small telescope at the sky and found things nobody had seen. The Moon had mountains and craters. Jupiter had four moons of its own going round it. The pale band of the Milky Way turned out to be countless faint stars. A tube with two lenses, catching a few dozen times as much light as the eye, was enough to change what people thought the sky was.
+**What Galileo saw.** In 1609 and 1610 Galileo pointed a small telescope at the sky and found things nobody had seen. The Moon had mountains and craters. Jupiter had four moons of its own going round it. The pale band of the Milky Way turned out to be countless faint stars. A tube with two lenses was enough to change what people thought the sky was. One that survives in Florence lets light in through an opening only 15 mm across, about five times the area of the pupil of your eye in the dark (a sum).
 
 **Try it with binoculars.** A pair of binoculars is two small telescopes side by side. Each front lens is usually about 50 mm across, and it catches about 50 times as much light as your eye (a sum). On a dark night that is enough to show the moons of Jupiter, the craters of the Moon and thousands of stars that the eye alone cannot see.
 
-**Adding up the light.** An eye takes a fresh picture many times a second. A camera on a telescope can keep collecting for hours and add all the light together. In December 1995 the Hubble Space Telescope stared for ten days at a patch of sky that looked empty, a patch no bigger than a tennis ball seen from 100 metres away. The picture showed about 3,000 galaxies.
+**Adding up the light.** An eye takes a fresh picture many times a second. A camera on a telescope can keep collecting for hours and add all the light together. In December 1995 the Hubble Space Telescope stared for ten days at a patch of sky that looked empty, a patch no wider than a small coin seen from 23 metres away. The picture showed about 3,000 galaxies.
 
 **Why telescopes sit on mountains.** The best places are high, dry and far from city lights, where the air is thin and steady. That is why so many big telescopes are in the deserts of Chile and on the tops of Hawaii and the Canary Islands.
 

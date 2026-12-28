@@ -241,7 +241,7 @@ const basisNote = { measured: '', 'worked-out': 'Worked out from measurements', 
 
   // Wide tables scroll sideways on a phone and leave the page still.
   // a wide equation scrolls on its own on a narrow screen, so a keyboard needs to be able to reach it
-  const focusEq = () => { document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', 'Equation, scrolls sideways'); } }); }; focusEq();
+  const focusEq = () => { document.querySelectorAll<HTMLElement>('.prose .katex-display').forEach((eq, i) => { if (eq.scrollWidth > eq.clientWidth + 1) { eq.tabIndex = 0; eq.setAttribute('role', 'region'); eq.setAttribute('aria-label', `Equation ${i + 1}, scrolls sideways`); } }); }; focusEq();
   document.querySelectorAll('.prose table').forEach((table) => {
     const wrap = document.createElement('div');
     wrap.className = 'table-scroll';

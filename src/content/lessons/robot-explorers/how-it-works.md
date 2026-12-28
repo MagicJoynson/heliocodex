@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Perseverance rover waypoints (map data)", url: "https://mars.nasa.gov/mmgis-maps/M20/Layers/json/M20_waypoints.json" }
   - { label: "NASA Science, Curiosity Looks Back After Reaching Elevation Milestone", url: "https://science.nasa.gov/photojournal/nasas-curiosity-looks-back-after-reaching-elevation-milestone/" }
@@ -11,8 +11,6 @@ sources:
   - { label: "NASA Photojournal, Neptune full disk (PIA01492)", url: "https://photojournal.jpl.nasa.gov/catalog/PIA01492" }
   - { label: "NASA, Mars 2020 Perseverance rover", url: "https://science.nasa.gov/mission/mars-2020-perseverance/" }
   - { label: "NASA, Perseverance rover components", url: "https://science.nasa.gov/mission/mars-2020-perseverance/rover-components/" }
-  - { label: "NASA JPL, Mars 2020 landing press kit: quick facts", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/quick_facts/" }
-  - { label: "NASA JPL, Mars 2020 landing press kit: mission", url: "https://www.jpl.nasa.gov/news/press_kits/mars_2020/landing/mission/" }
   - { label: "NASA JPL Robotics, Terrain Relative Navigation", url: "https://www-robotics.jpl.nasa.gov/what-we-do/flight-projects/mars-2020-rover/terrain-relative-navigation/" }
   - { label: "NASA, Curiosity (Mars Science Laboratory)", url: "https://science.nasa.gov/mission/msl-curiosity/" }
   - { label: "NASA, Cassini-Huygens", url: "https://science.nasa.gov/mission/cassini/" }
@@ -25,6 +23,7 @@ sources:
   - { label: "NASA, Parker Solar Probe makes history with closest pass to Sun", url: "https://science.nasa.gov/science-research/heliophysics/nasas-parker-solar-probe-makes-history-with-closest-pass-to-sun/" }
   - { label: "NASA, Artemis II crew eclipses record for farthest human spaceflight", url: "https://www.nasa.gov/news-release/nasas-artemis-ii-crew-eclipses-record-for-farthest-human-spaceflight" }
   - { label: "NASA, Ingenuity Mars Helicopter", url: "https://science.nasa.gov/mission/mars-2020-perseverance/ingenuity-mars-helicopter/" }
+  - { label: "NASA, Cassini: the Grand Finale", url: "https://science.nasa.gov/mission/cassini/the-journey/the-grand-finale/" }
 questions:
   - kind: recall
     q: "How long does a radio signal take to reach Voyager 1 in November 2026?"

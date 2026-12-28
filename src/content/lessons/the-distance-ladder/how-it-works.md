@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Riess and others, A comprehensive measurement of the local value of the Hubble constant (2022): Cepheids in the hosts of 42 supernovae at redshifts below 0.01", url: "https://arxiv.org/abs/2112.04510" }
   - { label: "Heliocodex star record for Polaris (HYG database, version 4)", url: "https://heliocodex.com/stars/polaris" }
@@ -13,7 +13,10 @@ sources:
   - { label: "NASA, discovering a runaway universe", url: "https://science.nasa.gov/mission/hubble/science/science-highlights/discovering-a-runaway-universe/" }
   - { label: "NASA, Hubble and Gaia team up", url: "https://science.nasa.gov/missions/hubble/hubble-and-gaia-team-up-to-fuel-cosmic-conundrum/" }
   - { label: "NASA, a new milestone in the mystery of the universe's expansion rate", url: "https://science.nasa.gov/missions/hubble/hubble-reaches-new-milestone-in-mystery-of-universes-expansion-rate/" }
-  - { label: "McConnachie 2012, distances of the Local Group galaxies", url: "https://doi.org/10.1088/0004-6256/144/1/4" }
+  - { label: "NASA, Hubble separates the stars in the Mira system", url: "https://science.nasa.gov/missions/hubble/hubble-separates-stars-in-the-mira-binary-system/" }
+  - { label: "NASA Astronomy Picture of the Day, resolving Mira", url: "https://science.nasa.gov/image-article/apod-1997-august-13-resolving-mira/" }
+  - { label: "Pietrzynski and others 2019, the distance to the Large Magellanic Cloud", url: "https://arxiv.org/abs/1903.08096" }
+  - { label: "Graczyk and others 2020, the distance to the Small Magellanic Cloud", url: "https://arxiv.org/abs/2010.08754" }
 questions:
   - kind: recall
     q: "Which rung of the ladder uses the tiny shift of a star as the Earth goes round the Sun?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "The Nobel Prize in Physics 2017, press release", url: "https://www.nobelprize.org/prizes/physics/2017/press-release/" }
   - { label: "The Nobel Prize in Physics 2017, popular science background", url: "https://www.nobelprize.org/uploads/2018/06/popular-physicsprize2017.pdf" }

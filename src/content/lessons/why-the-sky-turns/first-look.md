@@ -1,10 +1,10 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NSSDC: Earth fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" }
   - { label: "NASA, From Stargazers to Starships: the celestial sphere", url: "https://pwg.gsfc.nasa.gov/stargaze/Scelsph.htm" }
   - { label: "ESO, Stars circle over the Residencia at Cerro Paranal", url: "https://www.eso.org/public/images/potw1313a/" }
-  - { label: "Sky & Telescope, Meet Kochab, a guardian of the pole", url: "https://skyandtelescope.org/astronomy-news/meet-kochab-guardian-pole/" }
+  - { label: "NASA, Milankovitch cycles and their role in Earth’s climate", url: "https://science.nasa.gov/science-research/earth-science/milankovitch-orbital-cycles-and-their-role-in-earths-climate/" }
   - { label: "Polaris: the mathematics of navigation and the shape of the Earth (arXiv 2206.07491)", url: "https://arxiv.org/abs/2206.07491" }
 questions:
   - kind: recall

@@ -1,7 +1,7 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
-  - { label: "HYG star database v4.4, David Nash", url: "https://codeberg.org/astronexus/hyg" }
+  - { label: "Star positions, brightnesses and distances", url: "https://heliocodex.com/licences" }
   - { label: "Yale Bright Star Catalogue, via NASA HEASARC", url: "https://heasarc.gsfc.nasa.gov/w3browse/star-catalog/bsc5p.html" }
   - { label: "NASA Space Place, What are constellations?", url: "https://spaceplace.nasa.gov/constellations/en/" }
   - { label: "Schiller and Przybilla 2008, Quantitative spectroscopy of Deneb (arXiv 0712.0040): 802 ± 66 parsecs", url: "https://arxiv.org/abs/0712.0040" }
@@ -35,7 +35,7 @@ What the eye can see is a sample of the galaxy, but a very unfair one. This leve
 
 The further away a star is, the less sure its distance. Figures of a few hundred light years are good. Figures in the thousands can be wrong by a large part.
 
-**Some familiar stars.** Betelgeuse’s distance is from a 2020 study, and the catalogue has about 500.&#8288;<a class="src" href="https://arxiv.org/abs/2006.09837" aria-label="Source: Joyce and others 2020, Betelgeuse’s mass and distance"></a> The other distances are the catalogue’s, rounded.&#8288;<a class="src" href="https://codeberg.org/astronexus/hyg" aria-label="Source: HYG star database v4.4, David Nash"></a>
+**Some familiar stars.** Betelgeuse’s distance is from a 2020 study, and the catalogue has about 500.&#8288;<a class="src" href="https://arxiv.org/abs/2006.09837" aria-label="Source: Joyce and others 2020, Betelgeuse’s mass and distance"></a> The other distances are the catalogue’s, rounded.&#8288;<a class="src" href="https://heliocodex.com/licences" aria-label="Source: Star positions, brightnesses and distances"></a>
 
 | Star | Distance in light years | Magnitude |
 |---|---|---|
@@ -57,7 +57,7 @@ Canopus looks only a little fainter than Sirius from more than thirty times furt
 | Pattern | Distances of its stars |
 |---|---|
 | Orion's Belt | Mintaka about 690 light years, Alnitak about 740, Alnilam given as nearly 2,000 |
-| The Plough | Five stars between 80 and 86 light years, with Dubhe at 123 and Alkaid at 104&#8288;<a class="src" href="https://codeberg.org/astronexus/hyg" aria-label="Source: HYG star database v4.4, David Nash"></a> |
+| The Plough | Five stars between 80 and 86 light years, with Dubhe at 123 and Alkaid at 104&#8288;<a class="src" href="https://heliocodex.com/licences" aria-label="Source: Star positions, brightnesses and distances"></a> |
 
 The Plough is the exception that shows what a real group looks like: its five middle stars are at nearly the same distance. Orion's Belt is the usual case.
 

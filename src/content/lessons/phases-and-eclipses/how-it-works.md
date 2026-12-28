@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "Percy, Common misconceptions about the universe (University of Toronto)", url: "https://www.astro.utoronto.ca/~percy/miscons2019.pdf" }
   - { label: "NASA: path of the eclipse of 2 September 2035", url: "https://eclipse.gsfc.nasa.gov/SEpath/SEpath2001/SE2035Sep02Tpath.html" }
@@ -74,7 +74,7 @@ The two ranges overlap. When the Moon looks bigger than the Sun the eclipse is t
 
 **How fast it all moves.** Against the stars the Moon moves its own width about every hour (a sum: 360° in 27.32 days is 0.55° an hour). The Earth's shadow at the Moon's distance is about 2.7 Moons wide, so the Moon can stay wholly inside it for more than an hour.
 
-**Eclipses elsewhere.** The close fit is ours alone. On Mars the moon Phobos crosses the Sun several times a year, but it is too small to cover it and passes as a lumpy dark spot. Rovers have filmed it.&#8288;<a class="src" href="https://science.nasa.gov/resource/perseverance-rover-sees-solar-eclipse-on-mars/" aria-label="Source: NASA, Perseverance rover captures video of Phobos crossing the Sun"></a> At Jupiter the big moons throw round black shadows on the cloud tops, which can be seen through a small telescope from the Earth. No other planet has a moon that so nearly matches the Sun in its sky.
+**Eclipses elsewhere.** The close fit is ours alone. On Mars the moon Phobos often crosses the Sun, but it is too small to cover it and passes as a lumpy dark spot. Rovers have filmed it.&#8288;<a class="src" href="https://science.nasa.gov/resource/perseverance-rover-sees-solar-eclipse-on-mars/" aria-label="Source: NASA, Perseverance rover captures video of Phobos crossing the Sun"></a> At Jupiter the big moons throw round black shadows on the cloud tops, which can be seen through a small telescope from the Earth. No other planet has a moon that so nearly matches the Sun in its sky.
 
 **What eclipses have taught.**
 

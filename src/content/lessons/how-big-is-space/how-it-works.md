@@ -36,7 +36,7 @@ questions:
   - kind: mistake
     q: "Is the asteroid belt a crowded field of rocks that spacecraft must dodge?"
     a: "No. By a NASA estimate, those a mile or more across are about 3 million km apart."
-    why: "A million km is more than twice the Earth–Moon gap, so the belt is mostly empty space and spacecraft pass through without trouble."
+    why: "3 million km is nearly eight times the gap from the Earth to the Moon, so the belt is mostly empty space and spacecraft pass through without trouble."
 ---
 No single ruler works for space. Distances further out are too large to reach, so each one is worked out from a smaller one already measured. It is like a ladder: every rung stands on the rung below.
 
@@ -60,9 +60,9 @@ No single ruler works for space. Distances further out are too large to reach, s
 
 **Rung two: the size of the Earth's orbit.** The timing of the planets had long given the shape of the Solar System: which orbit is how many times wider than which. What was missing was any one length in kilometres. In 1961 radar signals were bounced off Venus, and the time the echo took gave its distance directly. The Sun is no use for this: it has no solid surface to send back a sharp echo. But with one gap known, the whole plan of orbits fell into place, including the distance from the Earth to the Sun.&#8288;<a class="src" href="https://www.nasa.gov/directorates/heo/scan/images/history/March1961.html" aria-label="Source: NASA, 1961: antennas conducted radar experiments"></a>&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/transit/venus0412.html" aria-label="Source: NASA eclipse web site, the 2004 and 2012 transits of Venus"></a> That distance is the astronomical unit, or au.
 
-**Rung three: parallax.** Hold up a finger and close one eye, then the other: the finger jumps against the wall. Astronomers do the same with the two sides of the Earth's orbit, about 300 million km apart. A near star shifts against the far ones, and half the whole shift is called its parallax.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" aria-label="Source: NASA Imagine the Universe, the nearest star"></a>
-
 Long before radar, astronomers tried to fix that gap by watching Venus cross the face of the Sun from places far apart on the Earth, and comparing the timings. The blur of our air spoiled the fine timing the method needed.&#8288;<a class="src" href="https://eclipse.gsfc.nasa.gov/transit/venus0412.html" aria-label="Source: NASA eclipse web site, the 2004 and 2012 transits of Venus"></a> Radar did far better, and every distance resting on the answer improved with it.
+
+**Rung three: parallax.** Hold up a finger and close one eye, then the other: the finger jumps against the wall. Astronomers do the same with the two sides of the Earth's orbit, about 300 million km apart. A near star shifts against the far ones, and half the whole shift is called its parallax.&#8288;<a class="src" href="https://imagine.gsfc.nasa.gov/features/cosmic/nearest_star_info.html" aria-label="Source: NASA Imagine the Universe, the nearest star"></a>
 
 <figure class="photo">
   <img src="/img/learn/charts/parallax-61-cygni.svg" alt="The Earth on two dates six months apart, on opposite sides of the Sun. Lines from each through the star 61 Cygni reach different places among the far stars. The angle p is marked at the star." width="800" height="780" loading="lazy" />

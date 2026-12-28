@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Liebert and others, the age of Sirius B (arXiv astro-ph/0507523)", url: "https://arxiv.org/abs/astro-ph/0507523" }
   - { label: "Ribas and others, Proxima Centauri radiative properties (arXiv 1704.08449)", url: "https://arxiv.org/abs/1704.08449" }
@@ -14,6 +14,9 @@ sources:
   - { label: "Feulner, The faint young Sun problem (Reviews of Geophysics, 2012)", url: "https://arxiv.org/abs/1204.4449" }
   - { label: "Anglada-Escudé and others, A terrestrial planet candidate in a temperate orbit around Proxima Centauri (Nature, 2016)", url: "https://arxiv.org/abs/1609.03449" }
   - { label: "NASA, About half of Sun-like stars could host rocky, potentially habitable planets (2020)", url: "https://www.nasa.gov/missions/kepler/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/" }
+  - { label: "Quintana and others 2014, an Earth-sized planet in the habitable zone of a cool star (Kepler-186f)", url: "https://arxiv.org/abs/1404.5667" }
+  - { label: "Greene and others 2023, thermal emission from the exoplanet TRAPPIST-1 b", url: "https://arxiv.org/abs/2303.14849" }
+  - { label: "Zieba and others 2023, no thick carbon dioxide atmosphere on TRAPPIST-1 c", url: "https://arxiv.org/abs/2306.10150" }
 questions:
   - kind: recall
     q: "How are the edges of the habitable zone found?"

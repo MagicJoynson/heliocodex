@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Solar System facts", url: "https://science.nasa.gov/solar-system/solar-system-facts/" }
   - { label: "ESO, ALMA image of the disc around HL Tauri", url: "https://www.eso.org/public/news/eso1436/" }

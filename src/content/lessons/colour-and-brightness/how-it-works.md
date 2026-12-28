@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "HyperPhysics (Georgia State University), Stellar spectral types", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Starlog/staspe.html" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
@@ -9,11 +9,12 @@ sources:
   - { label: "de Almeida and others, Distances of the blue supergiants P Cygni and Rigel (MNRAS, 2022)", url: "https://arxiv.org/abs/2204.00372" }
   - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
   - { label: "Joyce and others, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse (2020)", url: "https://arxiv.org/abs/2006.09837" }
-  - { label: "University of St Andrews, MacTutor, Annie Jump Cannon", url: "https://mathshistory.st-andrews.ac.uk/Biographies/Cannon/" }
   - { label: "Science History Institute, Cecilia Payne-Gaposchkin", url: "https://www.sciencehistory.org/education/scientific-biographies/cecilia-payne-gaposchkin/" }
   - { label: "National Women's History Museum, Annie Jump Cannon", url: "https://www.womenshistory.org/education-resources/biographies/annie-jump-cannon" }
   - { label: "RECONS (Georgia State University), Census of objects nearer than 10 parsecs", url: "http://www.recons.org/census.posted.htm" }
   - { label: "Linda Hall Library, Scientist of the Day: Ejnar Hertzsprung", url: "https://www.lindahall.org/about/news/scientist-of-the-day/ejnar-hertzsprung/" }
+  - { label: "HYG star catalogue, as used on this site: brightnesses and distances", url: "https://heliocodex.com/licences" }
+  - { label: "Chandra X-ray Observatory: the magnitude scale, from Hipparchus and Ptolemy", url: "https://chandra.si.edu/edu/formal/variable_stars/mag.html" }
 questions:
   - kind: recall
     q: "Why is the Sun’s light white, not green, when it peaks in the green?"
@@ -64,7 +65,7 @@ Two groups sit off the band. Above it to the right are stars that are cool but v
 
 The Sun's light peaks in the green, and yet there are no green stars. The peak is broad, so a star that peaks in the green also gives out plenty of red and blue, and the eye reads the whole mixture as white. The table also shows that the eye misses most of what Betelgeuse and Rigel give out. Their true outputs have to be measured with instruments that see infrared and ultraviolet.
 
-**The backwards scale.** Astronomers measure how bright a star looks in magnitudes, on a scale that comes down from the Greek astronomer Hipparchus more than 2,100 years ago. He called the brightest stars "first magnitude" and the faintest he could see "sixth". So a smaller number means a brighter star, and the very brightest have gone below zero. Today the scale is fixed so that 5 magnitudes is a factor of exactly 100 in brightness. Sirius is magnitude −1.44, Rigel is 0.18, and the faintest stars the eye can see from a dark place are about 6.
+**The backwards scale.** Astronomers measure how bright a star looks in magnitudes, on a scale that comes down from the Greek astronomer Hipparchus more than 2,100 years ago.&#8288;<a class="src" href="https://chandra.si.edu/edu/formal/variable_stars/mag.html" aria-label="Source: Chandra X-ray Observatory: the magnitude scale, from Hipparchus and Ptolemy"></a> About three centuries later Ptolemy ranked the stars from "first magnitude", the brightest, down to "sixth", the faintest. So a smaller number means a brighter star, and the very brightest have gone below zero. Today the scale is fixed so that 5 magnitudes is a factor of exactly 100 in brightness. Sirius is magnitude −1.44, Rigel is 0.18, and the faintest stars the eye can see from a dark place are about 6.
 
 **A worked example.** Rigel is 1.62 magnitudes fainter than Sirius, which means Sirius looks about 4.4 times brighter. But Rigel is about 860 light-years away&#8288;<a class="src" href="https://arxiv.org/abs/1201.0843" aria-label="Source: Moravveji and others, on Rigel (2012)"></a> and Sirius is 8.6, so Rigel is about 100 times further off, and distance alone has dimmed it 100 × 100 = 10,000 times. Rigel must therefore be giving out about 10,000 ÷ 4.4, or roughly 2,300 times as much visible light as Sirius.
 

@@ -1,7 +1,7 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
-  - { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): a 0.1 solar mass star burns hydrogen for somewhat more than 6 trillion years", url: "https://doi.org/10.1086/304125" }
+  - { label: "Adams and Laughlin, a dying universe (1997)", url: "https://arxiv.org/abs/astro-ph/9701131" }
   - { label: "ESA Gaia Data Release 3", url: "https://www.cosmos.esa.int/web/gaia/dr3" }
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "NASA, Exoplanets (Proxima Centauri b)", url: "https://science.nasa.gov/exoplanets/" }

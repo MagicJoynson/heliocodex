@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Bland-Hawthorn and Gerhard 2016, the Galaxy in context (arXiv 1602.07702)", url: "https://arxiv.org/abs/1602.07702" }
   - { label: "Eilers and others 2019, the circular velocity curve of the Milky Way (arXiv 1810.09466)", url: "https://arxiv.org/abs/1810.09466" }
@@ -13,6 +13,8 @@ sources:
   - { label: "Nobel Prize in Physics 2011, popular science background", url: "https://www.nobelprize.org/prizes/physics/2011/popular-information/" }
   - { label: "Planck 2018 results: cosmological parameters, arXiv", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "DESI Collaboration, DR2 results II: measurements of baryon acoustic oscillations and cosmological constraints, arXiv (2025)", url: "https://arxiv.org/abs/2503.14738" }
+  - { label: "Carnegie Science, who was Vera Rubin?", url: "https://carnegiescience.edu/news/who-was-vera-rubin" }
+  - { label: "LZ Collaboration 2024, a search for dark matter with a detector deep underground", url: "https://arxiv.org/abs/2410.17036" }
 questions:
   - kind: recall
     q: "What did Fritz Zwicky find about the Coma Cluster in 1933?"
@@ -48,7 +50,7 @@ For the speeds to hold up, each galaxy must sit inside a much larger ball of uns
 
 **Clusters are too heavy.** In 1933 Fritz Zwicky found that the galaxies of the Coma cluster move so fast that the cluster should have scattered long ago, unless it holds far more mass than its galaxies can account for.&#8288;<a class="src" href="https://science.nasa.gov/dark-matter/" aria-label="Source: NASA, Dark matter"></a> The hot gas between the galaxies, found later, is not nearly enough.
 
-**Light bends too much.** Mass bends light. A cluster of galaxies stretches the images of galaxies behind it into arcs, and the amount of bending gives the cluster's total mass with no need to see it. The answer is about five or six times the mass of everything visible.&#8288;<a class="src" href="https://www.cfa.harvard.edu/index.php/research/topic/galaxy-clusters" aria-label="Source: Center for Astrophysics, Galaxy clusters"></a>
+**Light bends too much.** Mass bends light. A cluster of galaxies stretches the images of galaxies behind it into arcs, and the amount of bending gives the cluster's total mass with no need to see it. The answer is several times the mass of everything visible.&#8288;<a class="src" href="https://www.cfa.harvard.edu/index.php/research/topic/galaxy-clusters" aria-label="Source: Center for Astrophysics, Galaxy clusters"></a>
 
 **One collision.** The Bullet Cluster, about 3.8 billion light years away, is two clusters that have passed through each other.&#8288;<a class="src" href="https://chandra.harvard.edu/photo/2006/1e0657/" aria-label="Source: Chandra X-ray Observatory, the Bullet Cluster"></a>
 
@@ -70,7 +72,7 @@ A different idea is that there is no extra matter and that gravity behaves diffe
 
 **Dark energy**
 
-**The discovery.** The gravity of everything in the universe should slow the expansion down. In 1998 two teams set out to measure by how much. They used one kind of exploding star, a white dwarf blown apart, which always reaches nearly the same true brightness and so shows its distance. The far ones were fainter than they should have been. The expansion is not slowing. It has been speeding up for about the last 6 billion years.&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2011/popular-information/" aria-label="Source: Nobel Prize in Physics 2011, popular science background"></a> The work won a Nobel Prize in 2011.&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2011/summary/" aria-label="Source: Nobel Prize in Physics 2011: the accelerating expansion of the universe"></a>
+**The discovery.** The gravity of everything in the universe should slow the expansion down. In 1998 two teams set out to measure by how much. They used one kind of exploding star, a white dwarf blown apart, which always reaches nearly the same true brightness and so shows its distance. The far ones were fainter than they should have been. The expansion is not slowing. It has been speeding up for the last several billion years.&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2011/popular-information/" aria-label="Source: Nobel Prize in Physics 2011, popular science background"></a> The work won a Nobel Prize in 2011.&#8288;<a class="src" href="https://www.nobelprize.org/prizes/physics/2011/summary/" aria-label="Source: Nobel Prize in Physics 2011: the accelerating expansion of the universe"></a>
 
 <figure class="photo">
   <img src="/img/learn/charts/expansion-slowing-and-speeding.svg" alt="A chart of how fast the universe is growing, over 13.8 billion years. The speed falls, is slowest about 6 billion years ago, and has been rising since, up to today." width="800" height="680" loading="lazy" />

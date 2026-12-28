@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, New NASA black hole visualization takes viewers beyond the brink (6 May 2024)", url: "https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" }
   - { label: "NASA Scientific Visualization Studio, Black hole accretion disk visualization (2019)", url: "https://svs.gsfc.nasa.gov/13326" }
@@ -25,7 +25,7 @@ questions:
 | | The plunge | The fly-by |
 |---|---|---|
 | Start | About 640 million km out | The same |
-| What happens | Nearly two orbits, then across the edge after about 3 hours | Two loops close to the edge, then away |
+| What happens | Nearly two orbits, then across the edge after about 3 hours | Round close to the edge, then away |
 | The end | Pulled apart 12.8 seconds after crossing&#8288;<a class="src" href="https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" aria-label="Source: NASA, black hole visualisation, 6 May 2024"></a> | Home after 6 hours, 36 minutes younger than those who waited&#8288;<a class="src" href="https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" aria-label="Source: NASA, black hole visualisation, 6 May 2024"></a> |
 
 Had the black hole been spinning fast, NASA adds, the traveller on the fly-by would have come home many years younger.&#8288;<a class="src" href="https://science.nasa.gov/supermassive-black-holes/new-nasa-black-hole-visualization-takes-viewers-beyond-the-brink/" aria-label="Source: NASA, black hole visualisation, 6 May 2024"></a>

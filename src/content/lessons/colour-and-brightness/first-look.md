@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Types of stars", url: "https://science.nasa.gov/universe/stars/types/" }
   - { label: "ESA, Gaia's Hertzsprung-Russell diagram", url: "https://www.esa.int/ESA_Multimedia/Images/2018/04/Gaia_s_Hertzsprung-Russell_diagram" }
@@ -8,6 +8,7 @@ sources:
   - { label: "Moravveji and others, Asteroseismology of the nearby SN-II progenitor Rigel (Astrophysical Journal, 2012)", url: "https://arxiv.org/abs/1201.0843" }
   - { label: "ESA, The 150 stars in the Hipparcos Catalogue with highest apparent magnitude", url: "https://www.cosmos.esa.int/documents/532822/553347/table365-new.pdf/71c27a1d-5893-438a-8999-187dc1d5ce84" }
   - { label: "NASA, Omega Centauri (Hubble)", url: "https://science.nasa.gov/missions/hubble/omega-centauri/" }
+  - { label: "HYG star catalogue, as used on this site: brightnesses and distances", url: "https://heliocodex.com/licences" }
 questions:
   - kind: recall
     q: "Which is hotter, Betelgeuse or Rigel?"

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-23
+lastChecked: 2026-12-27
 sources:
   - { label: "Extrasolar Planets Encyclopaedia, exoplanet.eu (Observatoire de Paris), CC BY 4.0, downloaded 23 December 2026", url: "https://exoplanet.eu/catalog/" }
   - { label: "NASA, Exoplanet types", url: "https://science.nasa.gov/exoplanets/planet-types/" }
@@ -10,6 +10,7 @@ sources:
   - { label: "Demory and others, A map of the super-Earth 55 Cancri e (2016)", url: "https://arxiv.org/abs/1604.05725" }
   - { label: "Mercier and others, Revisiting the Spitzer phase curve of 55 Cancri e (2022)", url: "https://arxiv.org/abs/2209.02090" }
   - { label: "Patel and others, Webb and the changing day side of 55 Cancri e (2024)", url: "https://arxiv.org/abs/2407.12898" }
+  - { label: "HYG star catalogue, as used on this site: brightnesses and distances", url: "https://heliocodex.com/licences" }
 questions:
   - kind: recall
     q: "What kind of planet is the commonest found so far, and what is odd about it?"

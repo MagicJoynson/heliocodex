@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Asteroids: facts", url: "https://science.nasa.gov/solar-system/asteroids/facts/" }
   - { label: "NASA, Kuiper Belt", url: "https://science.nasa.gov/solar-system/kuiper-belt/" }
@@ -17,13 +17,14 @@ sources:
   - { label: "NASA, Kuiper Belt facts", url: "https://science.nasa.gov/solar-system/kuiper-belt/facts/" }
   - { label: "NASA/JPL, Small-Body Database Query API (asteroid counts)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA/JPL Small-Body Database, Ceres (mass measured by Dawn)", url: "https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=1&phys-par=1" }
-  - { label: "NASA/JPL Small-Body Database Query API (asteroid count)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-kind=a&limit=1" }
   - { label: "NASA/JPL Small-Body Database Query API (near-Earth object count)", url: "https://ssd-api.jpl.nasa.gov/sbdb_query.api?fields=spkid&sb-group=neo&limit=1" }
   - { label: "NASA, DART mission", url: "https://science.nasa.gov/mission/dart/" }
   - { label: "University of Arizona News, OSIRIS-REx sample was like punching a ball pit", url: "https://news.arizona.edu/news/osiris-rex-scientists-taking-asteroid-sample-was-punching-ball-pit" }
   - { label: "Universe Today, How far is the asteroid belt from the Sun?", url: "https://www.universetoday.com/130230/far-asteroid-belt-sun/" }
   - { label: "NASA, Kuiper Belt: exploration", url: "https://science.nasa.gov/solar-system/kuiper-belt/exploration/" }
   - { label: "NASA, Oort Cloud: facts", url: "https://science.nasa.gov/solar-system/oort-cloud/facts/" }
+  - { label: "NASA, Universe glossary", url: "https://science.nasa.gov/universe/glossary/" }
+  - { label: "Jewitt, Hsieh and Agarwal, The active asteroids (arXiv, 2015)", url: "https://arxiv.org/abs/1502.02361" }
 questions:
   - kind: recall
     q: "Why did no planet form in the asteroid belt?"
@@ -68,7 +69,7 @@ The belt is nothing like the crowded rock fields of films. Put all of it togethe
 
 **Rubble piles.** Many small asteroids are not solid rock. They are heaps of boulders and gravel held together only by their own very weak gravity, with empty space between the pieces. When OSIRIS-REx touched Bennu to take its sample, the surface gave way like a ball pit, and the arm sank in about half a metre before the craft backed off.&#8288;<a class="src" href="https://news.arizona.edu/news/osiris-rex-scientists-taking-asteroid-sample-was-punching-ball-pit" aria-label="Source: University of Arizona News, OSIRIS-REx sample was like punching a ball pit"></a>
 
-**Where one kind turns into the other.** The line between asteroids and comets is not sharp. A few bodies in the asteroid belt have been seen to grow tails. Some asteroids on comet-like orbits are probably comets that have run out of ice. And Ceres, the largest asteroid, is about a quarter water by weight.&#8288;<a class="src" href="https://science.nasa.gov/dwarf-planets/ceres/facts/" aria-label="Source: NASA, Ceres"></a> "Rock inside, ice outside" is the broad pattern, with a blurred edge.
+**Where one kind turns into the other.** The line between asteroids and comets is not sharp. A few bodies in the asteroid belt have been seen to grow tails. Some asteroids on comet-like orbits are probably comets that have run out of ice. And Ceres, the largest asteroid, may be as much as a quarter water.&#8288;<a class="src" href="https://science.nasa.gov/dwarf-planets/ceres/facts/" aria-label="Source: NASA, Ceres"></a> "Rock inside, ice outside" is the broad pattern, with a blurred edge.
 
 **Common mistakes.**
 

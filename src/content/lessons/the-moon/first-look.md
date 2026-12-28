@@ -1,10 +1,11 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Moon facts", url: "https://science.nasa.gov/moon/facts/" }
   - { label: "NASA, How the Moon formed", url: "https://science.nasa.gov/moon/formation/" }
   - { label: "NASA, Moon fact sheet", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html" }
   - { label: "NASA, Moonwalkers", url: "https://science.nasa.gov/moon/moon-walkers/" }
+  - { label: "NASA images, Clementine mosaic of the Moon’s south polar region (PIA00001)", url: "https://images-api.nasa.gov/search?nasa_id=PIA00001" }
 questions:
   - kind: recall
     q: "About how long does the Moon take to turn once, and why does that show only one face?"

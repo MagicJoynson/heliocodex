@@ -1,7 +1,7 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
-  - { label: "Melis and others 2014, Science 345, 1029 (the distance of the Pleiades)", url: "https://doi.org/10.1126/science.1256101" }
+  - { label: "Melis and others, A VLBI resolution of the Pleiades distance controversy (2014)", url: "https://arxiv.org/abs/1408.6544" }
   - { label: "NASA, Hubble's star clusters", url: "https://science.nasa.gov/mission/hubble/science/universe-uncovered/hubble-star-clusters/" }
   - { label: "NASA, Messier 45 (the Pleiades)", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-45/" }
   - { label: "NASA, Messier 13", url: "https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-13/" }

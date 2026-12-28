@@ -23,7 +23,7 @@ function graph(ctx: CanvasRenderingContext2D, w: number, h: number, f: (p: numbe
 
 export const lens = photoScene({
   src: '/img/learn/rs-puppis-hubble.jpg',
-  caption: 'A real photograph: RS Puppis, a pulsing star about 6,500 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.',
+  caption: 'A real photograph: RS Puppis, a pulsing star about 6,200 light years away, by the Hubble Space Telescope. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0.',
   say: ['', ''], hero: true, zoom: [1, 1.1], focus: [0.5, 0.5],
 });
 
@@ -31,7 +31,7 @@ export const lens = photoScene({
 const rsPuppis = photoScene({
   src: '/img/learn/rs-puppis-hubble.jpg',
   caption: 'A real photograph: RS Puppis, by the Hubble Space Telescope. Each time the star brightens, the light travels out through the dust round it and lights it shell by shell. Credit: NASA, ESA and the Hubble Heritage Team (STScI/AURA)-Hubble/Europe Collaboration. Acknowledgment: H. Bond (STScI and Penn State University), CC BY 4.0. The mark was added here.',
-  say: ['This star brightens and fades every 40 days or so', 'At its brightest it gives almost five times the light'],
+  say: ['This star brightens and fades every 40 days or so', 'Each brightening lights up the dust round it, shell by shell'],
   zoom: [0.96, 1.08], pointers: [{ at: [0.5, 0.5], to: [0.76, 0.16], text: 'One star, never steady' }],
 });
 
@@ -58,11 +58,11 @@ const miraScene: Scene = {
   stillAt: 4.2,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.55);
-    const P = 332, days = t * 30, p = (days / P) % 1, k = mira(p), mag = mix(9, 3.5, k), seen = mag <= 6, s = Math.min(w, h);
+    const P = 332, days = t * 30, p = (days / P) % 1, k = mira(p), mag = mix(9.3, 3.4, k), seen = mag <= 6, s = Math.min(w, h);
     // brightness the eye would see, pressed into a range a screen can show
     sun(ctx, w / 2, h * 0.3, s * mix(0.012, 0.075, k * k), mix(0.25, 1, k), '255,170,120');
     if (!seen) label(ctx, phone(w, h) ? 'Too faint to see' : 'Too faint to see without a telescope', w / 2, h * 0.3 + s * 0.09, { align: 'center', colour: SOFT });
-    graph(ctx, w, h, mira, days / P, 2.2, 'Magnitude 3.5', 'Magnitude 9');
+    graph(ctx, w, h, mira, days / P, 2.2, 'Magnitude 3.4', 'Magnitude 9.3');
     const x0 = w * 0.1, x1 = w * 0.92, y6 = mix(h * (phone(w, h) ? 0.8 : 0.9), h * 0.64, (9 - 6) / 5.5);
     line(ctx, [x0, y6, x1, y6], 'rgba(236,231,220,.4)', 1, [3, 4]); label(ctx, 'Eye’s limit', x1, y6 - 8, { align: 'right', colour: FAINT });
     say(`Day ${nf(Math.floor(days % P))} of 332: magnitude ${nf(mag, 1)}`, seen ? 'You can see it with your own eyes' : 'It has gone from the sky as the eye sees it');
@@ -100,7 +100,7 @@ const steadyScene: Scene = {
   stillAt: 3,
   draw({ ctx, w, h, t, say }) {
     backdrop(ctx, w, h, 0.35);
-    const rows: [string, number, string][] = [['The Sun', 0.999, 'Changes by 0.1 per cent'], ['Delta Cephei', 0.5, 'Falls to a half'], ['Betelgeuse, early 2020', 0.36, 'Fell to about a third'], ['Algol', 0.3, 'Falls to about a third'], ['Mira', 1 / 160, 'Usually falls to about one part in 160']];
+    const rows: [string, number, string][] = [['The Sun', 0.999, 'Changes by 0.1 per cent'], ['Delta Cephei', 0.5, 'Falls to a half'], ['Betelgeuse, early 2020', 0.36, 'Fell to about a third'], ['Algol', 0.3, 'Falls to about a third'], ['Mira', 1 / 230, 'Usually falls to about one part in 230']];
     const x0 = w * 0.08, x1 = w * 0.92, k = clamp(t / 2.5), i = Math.floor(t / 3) % rows.length;
     rows.forEach(([name, low, _note], j) => {
       const y = phone(w, h) ? 38 + j * 23 : h * (0.14 + j * 0.16), full = x1 - x0, lowX = x0 + full * mix(1, low, k);

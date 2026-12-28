@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NANOGrav 15-year data set: evidence for a gravitational-wave background (2023)", url: "https://arxiv.org/abs/2306.16213" }
   - { label: "C. J. Horowitz and K. Kadau, The breaking strain of neutron star crust (2009)", url: "https://arxiv.org/abs/0904.1986" }

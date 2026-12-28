@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Butler and others, Catalog of Nearby Exoplanets (2006), arXiv", url: "https://arxiv.org/abs/astro-ph/0607493" }
   - { label: "NASA LAMBDA, Cosmic Microwave Background (CMB)", url: "https://lambda.gsfc.nasa.gov/education/graphic_history/microwaves.html" }
@@ -12,7 +12,6 @@ sources:
   - { label: "Physics Today, The fall and rise of the Doppler effect", url: "https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" }
   - { label: "O’Raifeartaigh, The contribution of VM Slipher to the discovery of the expanding universe (arXiv:1212.5499)", url: "https://arxiv.org/abs/1212.5499" }
   - { label: "Hubble, A relation between distance and radial velocity among extra-galactic nebulae (PNAS 15, 1929; archive.org copy)", url: "https://archive.org/stream/hubble736874/A%20relation%20between%20distance%20and%20radial%20velocity%20among%20extra-galactic%20nebulae%20by%20Edwin%20Hubble_djvu.txt" }
-  - { label: "National Academy of Sciences, Biographical Memoir of Vesto Melvin Slipher", url: "https://www.nasonline.org/wp-content/uploads/2024/10/Slipher-Vesto.pdf" }
   - { label: "Carniani et al., Spectroscopic confirmation of two luminous galaxies at z~14 (arXiv:2405.18485)", url: "https://arxiv.org/abs/2405.18485" }
   - { label: "Schouws et al., Detection of [OIII]88um in JADES-GS-z14-0 at z=14.1793 (arXiv:2409.20549)", url: "https://arxiv.org/abs/2409.20549" }
   - { label: "Naidu et al., A Cosmic Miracle: a remarkably luminous galaxy at z=14.44 confirmed with JWST (arXiv:2505.11263)", url: "https://arxiv.org/abs/2505.11263" }
@@ -20,9 +19,10 @@ sources:
   - { label: "Planck Collaboration, Planck 2018 results VI: cosmological parameters (arXiv:1807.06209)", url: "https://arxiv.org/abs/1807.06209" }
   - { label: "Will, The confrontation between general relativity and experiment (Living Reviews in Relativity, arXiv:gr-qc/0103036)", url: "https://arxiv.org/abs/gr-qc/0103036" }
   - { label: "Okun, Selivanov and Telegdi, On the interpretation of the redshift in a static gravitational field (Am. J. Phys. 68, 115; arXiv:physics/9907017)", url: "https://arxiv.org/abs/physics/9907017" }
-  - { label: "Pound and Rebka, Apparent weight of photons (Physical Review Letters 4, 337, 1960)", url: "https://doi.org/10.1103/PhysRevLett.4.337" }
   - { label: "Encyclopedia.com (Complete Dictionary of Scientific Biography), Slipher, Vesto Melvin", url: "https://www.encyclopedia.com/people/science-and-technology/astronomy-biographies/vesto-melvin-slipher" }
   - { label: "Nobel Prize in Physics 2019, popular information", url: "https://www.nobelprize.org/prizes/physics/2019/popular-information/" }
+  - { label: "van der Marel and others, the M31 velocity vector (arXiv, 2012)", url: "https://arxiv.org/abs/1205.6864" }
+  - { label: "HyperPhysics, speed of sound", url: "http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/souspe.html" }
 questions:
   - kind: recall
     q: "What was Doppler’s mistake about star colours?"
@@ -39,7 +39,7 @@ questions:
 ---
 **Trumpets on a train.** Doppler was a mathematician working in Prague, and he had no proof. It came from the Netherlands in 1845, from a young scientist called Christophorus Buys Ballot. He put trumpeters on an open railway wagon on the line out of Utrecht and had them hold one steady note while the engine pulled them past listeners standing by the track. A first try in February was ruined by hail and snow. In June it worked: the note was heard about half a tone higher as the train came on and about half a tone lower as it went away, according to an account in *Physics Today*.&#8288;<a class="src" href="https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" aria-label="Source: Physics Today, The fall and rise of the Doppler effect"></a>
 
-**How big is the change?** For sound it depends on how fast the thing is moving compared with sound itself, about 343 metres a second in air. An ambulance passing at 50 km an hour drops in pitch by about 8 per cent as it goes by, a little more than the step between two neighbouring keys on a piano. Worked out here. For light the comparison is with the speed of light, 299,792 km a second, so the shifts from everyday speeds are tiny.
+**How big is the change?** For sound it depends on how fast the thing is moving compared with sound itself, about 344 metres a second in air at room temperature.&#8288;<a class="src" href="http://hyperphysics.phy-astr.gsu.edu/hbase/Sound/souspe.html" aria-label="Source: HyperPhysics, speed of sound"></a> An ambulance passing at 50 km an hour drops in pitch by about 8 per cent as it goes by, a little more than the step between two neighbouring keys on a piano. Worked out here. For light the comparison is with the speed of light, 299,792 km a second, so the shifts from everyday speeds are tiny.
 
 **Doppler's mistake.** Doppler put the idea forward to explain the colours of stars. He thought that stars looked red or blue because of how they were moving. That was wrong: stars move far too slowly, and their colours come from their temperatures. In 1848 the French physicist Hippolyte Fizeau saw what would really show the effect, which was the dark lines.&#8288;<a class="src" href="https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" aria-label="Source: Physics Today, The fall and rise of the Doppler effect"></a> In 1868 the English astronomer William Huggins found a shift in the lines of Sirius, the first for any star.&#8288;<a class="src" href="https://physicstoday.aip.org/features/the-fall-and-rise-of-the-doppler-effect" aria-label="Source: Physics Today, The fall and rise of the Doppler effect"></a>
 

@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "NASA NSSDC Sun fact sheet (power, mass loss)", url: "https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html" }

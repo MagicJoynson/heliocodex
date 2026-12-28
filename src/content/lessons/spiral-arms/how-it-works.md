@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-26
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA Spitzer Science Center, Two of the Milky Way’s spiral arms go missing (2008)", url: "https://www.spitzer.caltech.edu/news/ssc2008-10-two-of-the-milky-ways-spiral-arms-go-missing" }
   - { label: "NASA StarChild, how fast the Sun goes round the galaxy", url: "https://starchild.gsfc.nasa.gov/docs/StarChild/questions/question18.html" }

@@ -1,10 +1,11 @@
 // Stars with a page whose brightness swings by a magnitude or more, far enough that one figure would mislead.
 // Ranges are from the General Catalogue of Variable Stars (Samus and others, GCVS 5.1), rounded to one decimal,
 // matched to our pages by position, read on 25 December 2026. Flare stars are left out: their flares are brief.
+// Mira's usual range is from the British Astronomical Association's Variable Star Section predictions, read on 28 December 2026.
 export interface StarVariable { bright: number; faint: number; more?: string }
 
 export const STAR_VARIABLES: Record<string, StarVariable> = {
-  mira: { bright: 2, faint: 10, more: 'It swells and shrinks about once in 11 months. In most cycles it runs from about magnitude 3.5 to 9.' },
+  mira: { bright: 2, faint: 10, more: 'It swells and shrinks about once in 11 months. In most cycles it runs from about magnitude 3.4 to 9.3.' },
   'la-superba': { bright: 4.9, faint: 7.3 },
   '30-herculis': { bright: 4.3, faint: 6.3 },
   betelgeuse: { bright: 0, faint: 1.6 },

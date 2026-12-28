@@ -128,13 +128,13 @@ facts:
 
   # ---- the cosmic web
   - id: laniakea
-    text: "Our galaxy belongs to a gathering of about 100,000 galaxies called Laniakea, some 520 million light years across. It was mapped in 2014 by working out which way galaxies are being pulled."
+    text: "Our galaxy belongs to a gathering called Laniakea, some 520 million light years across, holding about as much matter as 100,000 galaxies like ours. It was mapped in 2014 by working out which way galaxies are being pulled."
     about: [cosmic-web, local-group]
-    source: { label: "Tully et al. 2014, Nature 513, 71", url: "https://doi.org/10.1038/nature13674" }
+    source: { label: "Tully and others, The Laniakea supercluster of galaxies (arXiv:1409.0880)", url: "https://arxiv.org/abs/1409.0880" }
   - id: virgo-cluster-distance
     text: "The nearest big cluster of galaxies is the Virgo Cluster, 16.5 megaparsecs away, which is about 54 million light years."
     about: [cosmic-web]
-    source: { label: "Mei et al. 2007, Astrophysical Journal 655, 144", url: "https://doi.org/10.1086/509598" }
+    source: { label: "Mei and others, the distance of the Virgo cluster (arXiv:astro-ph/0702510)", url: "https://arxiv.org/abs/astro-ph/0702510" }
   - id: hubble-tension
     text: "How fast is the universe expanding? Measuring the distances of galaxies gives 73 km a second for every megaparsec. The oldest light gives 67. Each is too precise for the gap to be chance, and nobody yet knows which assumption is wrong."
     about: [cosmic-web, cmb, the-expanding-universe]
@@ -213,7 +213,7 @@ facts:
     basis: worked-out
     source: { label: "Bond and others, The Sirius system and its astrophysical puzzles (2017)", url: "https://arxiv.org/abs/1703.10625" }
   - id: red-dwarf-lifetime
-    text: "The Sun will shine for about 10 billion years. A red dwarf with a tenth of the Sun’s mass will shine for more than 6 trillion years by a detailed model, and for about 10 trillion by a simple rule of thumb. The universe is 13.8 billion years old, so no red dwarf has yet died of old age, anywhere."
+    text: "The Sun will shine for about 10 billion years. A red dwarf with a tenth of the Sun’s mass will shine for more than 6 trillion years. The universe is 13.8 billion years old, so no red dwarf has yet died of old age, anywhere."
     about: [red-dwarfs]
     basis: theory
-    source: { label: "Laughlin, Bodenheimer and Adams 1997, The end of the main sequence (Astrophysical Journal 482, 420): a 0.1 solar mass star burns hydrogen for somewhat more than 6 trillion years. The 10 trillion rule of thumb is from Adams and Laughlin 1997, A dying universe", url: "https://doi.org/10.1086/304125" }
+    source: { label: "Adams and Laughlin, A dying universe (1997): how long the smallest stars last", url: "https://arxiv.org/abs/astro-ph/9701131" }

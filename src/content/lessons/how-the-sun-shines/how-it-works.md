@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-25
+lastChecked: 2026-12-27
 sources:
   - { label: "NASA, Sun facts", url: "https://science.nasa.gov/sun/facts/" }
   - { label: "Nobel Prize in Physics 2002 (solar neutrinos detected)", url: "https://www.nobelprize.org/prizes/physics/2002/summary/" }
@@ -13,6 +13,8 @@ sources:
   - { label: "Nobel Prize, Raymond Davis Jr., Nobel lecture summary (the Homestake tank)", url: "https://www.nobelprize.org/prizes/physics/2002/davis/lecture/" }
   - { label: "SNO Collaboration, Direct evidence for neutrino flavor transformation from neutral-current interactions (2002)", url: "https://arxiv.org/abs/nucl-ex/0204008" }
   - { label: "NIST, atomic weights and isotopic compositions (hydrogen-1 and helium-4)", url: "https://www.nist.gov/pml/atomic-weights-and-isotopic-compositions-relative-atomic-masses" }
+  - { label: "Schröder and Connon Smith, Distant future of the Sun and Earth revisited (arXiv:0801.4031)", url: "https://arxiv.org/abs/0801.4031" }
+  - { label: "Wright, Radial velocities as an exoplanet discovery method: the Sun’s five-minute oscillations (arXiv:1707.07983)", url: "https://arxiv.org/abs/1707.07983" }
 questions:
   - kind: recall
     q: "When four hydrogen nuclei become one helium nucleus, what share of their mass disappears?"
@@ -41,7 +43,7 @@ Step by step, four protons become one helium nucleus. The helium has 0.7 per cen
 | Turns into energy | About 4 million tonnes of it |
 | Shines with | 380 million million million million watts |
 
-**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes have ranged from tens of thousands of years to a million. NASA’s Sun facts page gives about 170,000 years to get from the core to the top of the convection zone, the churning layer just under the surface.&#8288;<a class="src" href="https://science.nasa.gov/sun/facts/" aria-label="Source: NASA, Sun facts"></a>
+**The slow way out.** The energy starts as gamma rays, and it does not get far. The inside of the Sun is so crowded that a ray of light travels a tiny distance before it is absorbed and sent off again in a new direction. It staggers outwards like someone lost in a crowd. Estimates of how long the journey takes have ranged from tens of thousands of years to millions. NASA’s Sun facts page gives about 170,000 years to get from the core to the top of the convection zone, the churning layer just under the surface.&#8288;<a class="src" href="https://science.nasa.gov/sun/facts/" aria-label="Source: NASA, Sun facts"></a>
 
 For the last third of the way the gas itself carries the heat, rising and sinking like water in a pan. At the visible surface the light finally gets clear, and reaches the Earth 8 minutes and 19 seconds later. The sunlight on your hand today is energy that was made before there were cities.
 
@@ -66,7 +68,7 @@ Lifetime: suppose a star like the Sun fuses only about a tenth of its hydrogen, 
 
 **The steps.** Fusion in the Sun goes in three stages. Two protons join to make a heavy form of hydrogen, and one of them turns into a neutron as they do so. This is the slow step that sets the pace of the whole Sun. That nucleus quickly picks up a third proton to make a light form of helium. Lastly, two of those collide and make one ordinary helium nucleus, throwing two protons back. In all, four protons go in and one helium nucleus comes out, with two neutrinos.
 
-**The Sun is slowly getting brighter.** As hydrogen turns to helium, the core becomes denser and hotter and the fusion runs a little faster. The Sun gives out about 40 per cent more light now than it did when it formed.&#8288;<a class="src" href="https://arxiv.org/abs/1204.4449" aria-label="Source: Feulner, The faint young Sun problem"></a> That slow rise will go on, and in about a billion years it will make the Earth too hot for its seas.
+**The Sun is slowly getting brighter.** As hydrogen turns to helium, the core becomes denser and hotter and the fusion runs a little faster. The Sun gives out about 40 per cent more light now than it did when it formed.&#8288;<a class="src" href="https://arxiv.org/abs/1204.4449" aria-label="Source: Feulner, The faint young Sun problem"></a> That slow rise will go on, and in about a billion years it will make the Earth too hot for its seas.&#8288;<a class="src" href="https://arxiv.org/abs/0801.4031" aria-label="Source: Schröder and Connon Smith, Distant future of the Sun and Earth revisited"></a>
 
 **Listening to the inside.** There is a second way of checking the core, besides neutrinos. The whole Sun rings like a bell. Sound waves cross its interior and make the surface rise and fall, in millions of overlapping notes, with periods of about five minutes. The exact notes depend on the temperature and density all the way down. They match the model of the Sun's interior to within a fraction of one per cent.&#8288;<a class="src" href="https://www.nobelprize.org/prizes/themes/how-the-sun-shines/" aria-label="Source: Bahcall, How the Sun shines, on helioseismology"></a>
 

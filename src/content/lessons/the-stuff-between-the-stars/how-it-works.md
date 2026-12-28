@@ -1,5 +1,5 @@
 ---
-lastChecked: 2026-12-22
+lastChecked: 2026-12-27
 sources:
   - { label: "Ferrière, The interstellar environment of our galaxy (arXiv:astro-ph/0106359, 2001)", url: "https://arxiv.org/abs/astro-ph/0106359" }
   - { label: "NASA, Stars", url: "https://science.nasa.gov/universe/stars/" }
@@ -67,7 +67,7 @@ The dust took longer. In 1930 Robert Trumpler compared the sizes of star cluster
 **Common mistakes.**
 
 - *Space is a perfect vacuum.* It is a far better vacuum than any on the Earth, but it is not empty.
-- *A dark nebula is a hole in the stars.* William Herschel thought so when he first saw one. It is a cloud in front of them.
+- *A dark nebula is a hole in the stars.* It can look like one. It is a cloud in front of them.
 - *The colours of nebulae in photographs are what you would see.* The eye sees the brightest ones as grey-green at best. Some pictures record real colours too faint for the eye to see in colour. Others give colours to light that the eye cannot see, or to the light of one kind of atom.
 
 <figure class="photo">
