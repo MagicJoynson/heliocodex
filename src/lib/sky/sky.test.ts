@@ -4,8 +4,10 @@
 import { cuts, lineTo, meets, placeNames } from './names';
 import { moonPlace } from './moon';
 import { evening } from './evening';
+import { nextSeen, seenAt, tonightAt, tonightWords, whichEvening } from './tonight';
+import { planetLine } from './planet-tonight';
 import { chooseSights, nextSight, whenSaid } from './sights';
-import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, type Vec } from './place';
+import { moment, toSky, planetFromEarth, sunFromEarth, moonSky, fromEquator2000, type Vec } from './place';
 import { centuriesSinceJ2000 } from '../orbit';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { pageStars, properStars } from './starlist';
@@ -364,6 +366,41 @@ test('Sky this week opens on a sight to come, and says when in words that fit', 
     // the best of tonight is never passed over for something later
     if (!said.soon && chooseSights(now, p).coming.some((x) => whenSaid(x, now, p).soon)) throw new Error(`${where}: tonight's sight was passed over`);
   }
+});
+// What a page says of a thing that has set, asked in the small hours: the coming night, looked at whole.
+test('Tonight: a star that has set for this night is still up again the next evening', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const hm = (d: Date) => d.toISOString().slice(11, 16);
+  const ask = (ra: number, dec: number, at: string, lat: number, lon: number) => {
+    const now = new Date(at), dir = fromEquator2000(ra, dec), n = tonightAt(now, lat, lon), s = seenAt(n, dir, dec);
+    return { s, words: tonightWords(n, s, 'there', hm), next: () => nextSeen(now, lat, lon, dir, dec) };
+  };
+  const sirius = [101.287, -16.716] as const;
+  const london = ask(...sirius, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(london.s.again !== undefined && /^Not for the rest of this night from there, but up again (later )?this evening\./.test(london.words), `Sirius at 04:20 in December: ${london.words}`);
+  must(london.next()!.getTime() < Date.parse('2026-12-29T00:00:00Z'), `Sirius is next seen that same evening, not ${london.next()!.toISOString()}`);
+  // out of season: daylight hides it all night, and the date is months on
+  const june = ask(...sirius, '2027-06-21T12:00:00Z', 51.5, -0.12);
+  must(june.s.kind === 'day' && !june.s.again && /^Not tonight/.test(june.words), `Sirius in June: ${june.words}`);
+  const back = june.next()!;
+  must(back >= new Date('2027-08-15') && back < new Date('2027-11-01'), `Sirius comes back in the autumn, not ${back.toISOString()}`);
+  // Polaris never sets from London, and Canopus never rises
+  const pole = ask(37.95, 89.26, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(pole.s.kind === 'up' && pole.s.always && !pole.s.again, `Polaris: ${pole.words}`);
+  const canopus = ask(95.988, -52.696, '2026-12-28T04:20:00Z', 51.5, -0.12);
+  must(canopus.s.kind === 'never', `Canopus: ${canopus.words}`);
+  // Sydney, 04:20 by its own clocks in March
+  const sydney = ask(...sirius, '2027-03-15T17:20:00Z', -33.87, 151.21);
+  must(sydney.s.again !== undefined && /up again (later )?this evening/.test(sydney.words), `Sirius from Sydney: ${sydney.words}`);
+  must(whichEvening(new Date('2026-12-28T23:40:00Z'), -0.12) === 'tomorrow evening', 'before midnight the next evening is tomorrow');
+});
+test('Tonight: a planet that has set is not put off to another day', () => {
+  const must = (ok: boolean, what: string) => { if (!ok) throw new Error(what); };
+  const hm = (d: Date) => d.toISOString().slice(11, 16), here = { lat: 51.5, lon: -0.12, zone: 'Europe/London', from: 'London', guessed: false };
+  const small = planetLine('saturn', new Date('2026-12-28T04:20:00Z'), here, hm);
+  must(/^Not for the rest of this night from London\. This evening: /.test(small.long), small.long);
+  const late = planetLine('saturn', new Date('2027-01-05T23:40:00Z'), here, hm);
+  must(/^Not for the rest of this night from London\. Tomorrow evening: /.test(late.long), late.long);
 });
 console.log(failed.length ? `\n${failed.length} failed` : '\nall passed');
 if (failed.length) throw new Error(`${failed.length} sky tests failed`);

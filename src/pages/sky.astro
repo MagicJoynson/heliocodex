@@ -161,7 +161,7 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
   import { readPlace, keepPlace, forgetPlace } from '../lib/sky/remember';
   import { glance, moonLine, planetsLine } from '../lib/sky/glance';
   import { brightest } from '../lib/sky/bright';
-  import { seen, tonightAt, type Pos } from '../lib/sky/tonight';
+  import { seen, tonightAt, whichEvening, type Pos } from '../lib/sky/tonight';
   import { fromEquator2000 } from '../lib/sky/place';
 
   const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -703,11 +703,11 @@ const objects = JSON.stringify(DEEP_SKY.filter((d) => needOf(d) !== 'radio').map
     const height = () => toSky(fromEquator2000(...pos), moment(when(), where.lat, where.lon));
     let there = height();
     if (there.altDeg < 10 && linkTime() === null) {
-      const s = seen(tonightAt(new Date(), where.lat, where.lon), pos);
+      const now = seen(tonightAt(new Date(), where.lat, where.lon), pos), s = now.again?.seen ?? now, when = now.again ? whichEvening(new Date(), where.lon) : 'tonight';
       if (s.kind === 'up') {
         const mins = (s.best!.at.getTime() - Date.now()) / 60000, held = Math.round(Math.max(-720, Math.min(720, mins)) / 5) * 5, at = clockIn(s.best!.at, where.zone);
         shift.value = String(held); dayShift = mins - held;
-        sayNote(`${what} is not well up at the moment, so this is tonight at ${at}, when it is highest. "Now" shows the sky as it is.`, `${what}: tonight at ${at}`);
+        sayNote(`${what} is not well up at the moment, so this is ${when} at ${at}, when it is highest. "Now" shows the sky as it is.`, `${what}: ${when} at ${at}`);
         there = height();
       } else sayNote(`${what} does not get well up in the dark from ${from()} tonight.`, `${what} is not up tonight`);
     }
