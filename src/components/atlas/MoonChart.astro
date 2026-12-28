@@ -13,14 +13,14 @@ import type { KeplerOrbit } from '../../lib/v2/atlas/types';
 import type { Figure, PlateSpec } from '../../lib/v2/atlas/plates';
 import { canPlace, fitsOn, fmtDays, fmtKm, fmtWidth, lineOf, LOOSE_FIT_DEG, sortIntoFamilies, tiltDeg, topView } from '../../lib/v2/atlas/chart';
 import { julianDate } from '../../lib/v2/atlas/kepler';
-import { GROW, LETTER, sheetOf } from '../../lib/v2/atlas/sheet';
+import { sheetOf } from '../../lib/v2/atlas/sheet';
 import { smallPicture } from '../../data/small-pictures';
 import '../../styles/atlas.css';
 interface Props { spec: PlateSpec; title: string; description: string; crumb: string }
 const { spec, title, description, crumb } = Astro.props;
 
 const built = new Date(), jd = julianDate(built);
-const when = `Paths as they lie in ${built.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+const day = built.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
 const parentName = spec.parent[0].toUpperCase() + spec.parent.slice(1), theParent = spec.parent === 'earth' ? 'the Earth' : parentName;
 const moons = allBodies.filter((b) => b.parent === spec.parent && b.orbit.type === 'kepler')
   .map((b) => ({ id: b.id, name: b.name, orbit: b.orbit as KeplerOrbit, seen: b.seen, meanRadiusKm: b.meanRadiusKm, radiusErrorKm: b.radiusErrorKm, tilt: tiltDeg(b.orbit as KeplerOrbit, spec.parent, jd), found: b.discovered?.year, tiltUnknown: b.orientationUnknown, sources: b.sources }));
@@ -81,7 +81,7 @@ const uncounted = moonCount(spec.parent) - moons.length;
 const count = (n: number, one: string, more: string) => (n === 1 ? `1 ${one}` : `${n} ${more}`);
 const parentBody = allBodies.find((b) => b.id === spec.parent);
 const data = {
-  parent: spec.parent, dots: spec.dots ?? (moons.length === 1 ? 'The moon' : 'Moons'), letter: LETTER, grow: GROW,
+  parent: spec.parent, dots: spec.dots ?? (moons.length === 1 ? 'The moon' : 'Moons'),
   parentOrbit: parentBody?.orbit.type === 'kepler' ? parentBody.orbit : undefined,
   figures: sheets.map((s) => ({ ...s.data, adrift: s.worlds.every((w) => (w as M).tiltUnknown) || undefined })),
   orbits: Object.fromEntries(moons.map((m) => { const { fit: _fit, ...o } = m.orbit; return [m.id, o]; })),
@@ -97,7 +97,7 @@ const pictured = moons.filter((m) => smallPicture(m.id)).sort((a, b) => a.orbit.
         {i === 0 && <Fragment><Crumbs trail={[['The Atlas', '/atlas'], [crumb, null]]} /><h1>{spec.title}</h1><p class="lead">{spec.lead}</p></Fragment>}
         {many && <h2>{f.title}</h2>}
       </div>
-      <Sheet spec={spec} sheet={sheets[i]} jd={jd} when={when} groupOf={f.fold ? (id) => familyOf.get(id) : undefined} foot={`${fmtKm(f.spanKm * 2)} across. ${moons.length === 1 ? 'The path is to scale, and the moon is drawn far too large.' : 'Paths to scale, moons far too large.'}`}
+      <Sheet spec={spec} sheet={sheets[i]} jd={jd} when={data.figures[i].adrift ? 'The path only: which way it points is not known' : `${data.dots} placed for ${day}`} groupOf={f.fold ? (id) => familyOf.get(id) : undefined} foot={`${fmtKm(f.spanKm * 2)} across. ${moons.length === 1 ? 'The path is to scale, and the moon is drawn far too large.' : 'Paths to scale, moons far too large.'}`}
         summary={`${f.title}. ${parentName} seen from above, with the ${count(sheets[i].worlds.length, 'path', 'paths')} of ${sheets[i].worlds.length === 1 ? 'its moon' : 'its moons'} drawn to scale. Every moon is in the lists on this page.`} />
       <div class="at-words">
         <p class="cap">{f.say}</p>
@@ -121,7 +121,7 @@ const pictured = moons.filter((m) => smallPicture(m.id)).sort((a, b) => a.orbit.
   ))}
 
   <ChartNotes widestKm={Math.max(...spec.figures.map((f) => f.spanKm)) * 2} many={many} sources={sources} pictured={pictured} kind="moon">
-    <noscript><p><strong>The moons are missing from their paths</strong> because scripts are off. The paths and the lists are complete without them.</p></noscript>
+    <noscript><p><strong>The moons are not where they are now,</strong> because scripts are off. They stand where they were on the day named under each drawing.</p></noscript>
     <p>{spec.viewNote ? spec.viewNote : views.size > 1 ? `The close drawings look straight down on ${theParent}’s north pole. The drawing of the outer moons looks down on the plane of the planets instead, because that is the plane those moons keep to.` : views.has('ecliptic') ? 'You are looking straight down on the plane of the planets, from its north side.' : `You are looking straight down on ${parentName}’s north pole.`} {theParent.replace(/^t/, 'T')} is to scale with the {moons.length === 1 ? 'path' : 'paths'}.</p>
     {spec.sunNote && <p>{spec.sunNote}</p>}
     {spec.caution && <p>{spec.caution}</p>}

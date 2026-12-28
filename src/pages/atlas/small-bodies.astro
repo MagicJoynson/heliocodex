@@ -14,13 +14,13 @@ import type { KeplerOrbit } from '../../lib/v2/atlas/types';
 import { inStep, lists, offChart, shown, smallBodiesPlate as spec } from '../../lib/v2/atlas/plates/small-bodies';
 import { fmtKm } from '../../lib/v2/atlas/chart';
 import { julianDate } from '../../lib/v2/atlas/kepler';
-import { GROW, LETTER, sheetOf, type World } from '../../lib/v2/atlas/sheet';
+import { sheetOf, type World } from '../../lib/v2/atlas/sheet';
 import { AU_KM, fmtAu, fmtYears, isPlanet, planetOrbit } from '../../lib/v2/atlas/sun';
 import '../../styles/atlas.css';
 
 const built = new Date();
 const jd = julianDate(built);
-const when = `Paths as they lie in ${built.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
+const when = `${spec.dots} placed for ${built.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}`;
 
 const about = new Map(smallBodies.map((b) => [b.id, b]));
 const ids = new Set([...about.keys(), ...Object.values(shown).flat()]);
@@ -52,7 +52,7 @@ const summaries: Record<string, string> = {
   comets: 'Six comets on their stretched paths, drawn to scale from above with the paths of the Earth and Jupiter.',
   far: 'Halley’s Comet, Chiron and Arrokoth, drawn to scale from above with the paths of Jupiter, Saturn and Neptune.',
 };
-const data = { parent: 'sun', dots: spec.dots, letter: LETTER, grow: GROW, figures: sheets.map((s) => s.data), orbits: Object.fromEntries([...all.values()].map((w) => [w.id, w.orbit])) };
+const data = { parent: 'sun', dots: spec.dots, figures: sheets.map((s) => s.data), orbits: Object.fromEntries([...all.values()].map((w) => [w.id, w.orbit])) };
 const across = (km: number) => `${((2 * km) / AU_KM).toLocaleString('en-GB', { maximumSignificantDigits: 3 })} au across, which is ${fmtKm(2 * km)}`;
 const pictured = smallBodies.filter((b) => smallPicture(b.id)).map((b) => all.get(b.id)!).sort((a, b) => a.orbit.aKm - b.orbit.aKm);
 
@@ -113,7 +113,7 @@ const two = (v: number) => v.toFixed(2);
   </section>
 
   <ChartNotes widestKm={Math.max(...spec.figures.map((f) => f.spanKm)) * 2} many sources={spec.sources} pictured={pictured} kind="body" one="vesta">
-    <noscript><p><strong>The bodies are missing from their paths</strong> because scripts are off. The paths and the lists are complete without them.</p></noscript>
+    <noscript><p><strong>The bodies are not where they are now,</strong> because scripts are off. They stand where they were on the day named under each drawing.</p></noscript>
     <p>In the drawings of paths you are looking straight down on the plane of the planets, from its north side. The Sun is in the middle. Distances are to scale. The bodies are not: the largest asteroid here would be far thinner than a line.</p>
     <p>A flat drawing cannot show tilt, so where two paths cross on the page the bodies are usually nowhere near each other. The tilt of each path is in the lists.</p>
     <p><b>Where a comet is today is approximate.</b> Gas streaming off a comet pushes it like a weak rocket, so its timing drifts from one orbit to the next. Each comet here is run forward from its last closest approach to the Sun, and can be some way from where we draw it.</p>
