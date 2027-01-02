@@ -413,6 +413,8 @@ export interface DeepView {
   bare?: boolean;
   /** catalogue stars the page names itself */
   skip?: number[];
+  /** 0 to 1: how far the model of our galaxy has stood aside */
+  noBand?: number;
   /** other names to show, such as the planets: direction from the camera (any length) and how strongly */
   extra?: { /** a moon is named only where it is: no arrow at the edge for one out of view */ moon?: boolean; /** too small to see: a faint ring round its place */ mark?: boolean; /** the world you are at: named before anything else */ here?: boolean; text: string; dir: V3; alpha: number; hot?: boolean; /** where a click on the name goes */ go?: string; /** how far the name keeps from the middle of what it names, pixels */ pad?: number; /** set the name this far from its point, joined by a line */ off?: [number, number]; /** centre the name below its point */ under?: boolean; /** other points the name may be joined to, where the first has no room */ or?: { dir: V3; off: [number, number] }[] }[];
   /** whether something lies between the eye and whatever is this way, far off */
@@ -427,7 +429,7 @@ export interface DeepView {
   planets?: (p: V3) => boolean;
 }
 
-export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string) => void }) {
+export function createDeep(o: { scene: THREE.Scene; far: number; particles: number; labelsAfter: HTMLElement; pxRatio: number; onPick?: (id: string, name: string) => void }) {
   const FAR = o.far;
   const camPc = uniform(new THREE.Vector3());
   const pxPerRad = u1(800);
@@ -1087,7 +1089,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
   // just above the 3D view and below everything else on the page
   o.labelsAfter.after(labels);
   // a name that stands for somewhere you can fly to is a button: click or tap it to go there
-  labels.addEventListener('click', (e) => { const go = (e.target as HTMLElement)?.dataset?.go; if (go) o.onPick?.(go); });
+  labels.addEventListener('click', (e) => { const t = e.target as HTMLElement | null, go = t?.dataset?.go; if (go) o.onPick?.(go, t!.textContent ?? ''); });
   labels.addEventListener('pointerover', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = '#f1c98e'; });
   labels.addEventListener('pointerout', (e) => { const t = e.target as HTMLElement; if (t?.dataset?.go) t.style.color = ''; });
   const pool: HTMLSpanElement[] = [];
@@ -1471,6 +1473,8 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
       webGain.value *= 1 - 0.96 * small;
       homeGain.value *= 1 - 0.75 * small;
     }
+    // beside a remnant that lies in the plane, the disc seen edge-on looks like a tail coming out of it
+    galGain.value *= 1 - (view.noBand ?? 0);
     dustGain.value = galGain.value * (0.3 + 0.7 * smooth(8000, 3e4, dS));
     for (const x of gated) x.s.visible = x.g.value > 0.002;
 
@@ -1496,7 +1500,7 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     invQ.copy(view.quaternion).invert();
     const rel = (p: V3): V3 => [p[0] - c[0], p[1] - c[1], p[2] - c[2]];
     // the Sun, once it is a star
-    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(6e4, 1.6e5, dS)), view, dS > 2000 ? 'sun-far' : 'sun', 'sun', false, dS > 150 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
+    tag('The Sun', rel([0, 0, 0]), sunGain.value * (1 - smooth(6e4, 1.6e5, dS)), view, dS > 2000 ? 'sun-far' : 'sun', 'sun', false, dS > 150 && dS <= 2000 && view.planets ? [44, 34] : undefined); // clear of the glow of the glints round it
     glare = [];
     // (the file is in order of brightness from here, so its first few hundred hold all that could drown a name)
     if (starF && view.extra?.length) for (let i = 0; i < Math.min(600, starF.length / 5) * 5; i += 5) {
@@ -1555,15 +1559,24 @@ export function createDeep(o: { scene: THREE.Scene; far: number; particles: numb
     }
     // our galaxy and its neighbours
     {
-      // its name stands above the disc, not on its bright middle: the topmost point of the rim, as it shows on screen
+      // on the pull back its name stands above the disc, not on its bright middle
+      const R = view.pulling ? (16_000 / Math.max(1, len(rel(mwCentreLabel)))) * pxPerRad.value : 0;
+      const named = smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS));
       const mid = project(rel(mwCentreLabel), view);
-      let top = mid ? mid[1] : 0;
-      if (mid) for (let i = 0; i < 24; i++) {
-        const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
-        if (p) top = Math.min(top, p[1]);
+      // above the disc and over its middle
+      const above = (up: number) => tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, undefined, mid ? [mid[0] - ('The Milky Way'.length * CH) / 2 - 8, mid[1] - up] : undefined);
+      if (view.pulling) above(Math.min(170, R * 0.7 + 24, (mid?.[1] ?? 90) - 90));
+      else {
+        // its name stands beside the disc, clear of its light; where there is no room there (a phone), above it
+        let top = mid ? mid[1] : 0, right = mid ? mid[0] : 0;
+        if (mid) for (let i = 0; i < 24; i++) {
+          const a = (i * Math.PI) / 12, p = project(rel(add(GAL_CENTRE, add(scale(GAL_X, 15_000 * Math.cos(a)), scale(GAL_Y, 15_000 * Math.sin(a))))), view);
+          if (p) { top = Math.min(top, p[1]); right = Math.max(right, p[0]); }
+        }
+        const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
+        const beside = !!mid && right + 180 < view.widthPx - 60 && tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way', false, undefined, [right + 24, mid[1]]);
+        if (!beside) { if (lift > 20) above(lift); else tag('The Milky Way', rel(mwCentreLabel), named, view, 'galaxy', 'milky-way'); }
       }
-      const lift = mid ? Math.max(0, Math.min(mid[1] - 90, mid[1] - top + 16)) : 0; // and never off the top
-      tag('The Milky Way', rel(mwCentreLabel), smooth(1.2e4, 3e4, dS) * (1 - smooth(4e6, 2e7, dS)), view, 'galaxy', 'milky-way', false, lift > 20 ? [-40, -lift] : undefined);
     }
     if (lg.length) {
       const glow = dS > 3e5 ? project(rel(mwCentreLabel), view) : null;

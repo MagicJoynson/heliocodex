@@ -84,6 +84,8 @@ export interface Engine {
   pullPlay(on: boolean): void;
   /** Whether flyTo can go there now, so nothing offers a link that goes nowhere. */
   canFlyTo(id: string): boolean;
+  /** Of these stars, the `n` nearest to the place in focus. */
+  nearest(ids: string[], n: number): string[];
   /** Add a layer. Returns a function that removes it. */
   registerLayer(layer: Layer): () => void;
   /** Listen for changes of place. Returns a function that stops listening. */

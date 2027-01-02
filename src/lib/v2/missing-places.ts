@@ -5,10 +5,11 @@
  */
 import { DEEP_SKY } from '../../data/deep-sky';
 import { EXOPLANETS } from '../../data/exoplanets';
+import { NEBULAE_3D } from '../../data/nebulae-3d';
 import type { NotDrawn } from './search-names';
 
 /** the galaxies and nebulae with a page that the view does draw, or has a view centred on */
-const DRAWN = new Set(['andromeda-galaxy', 'triangulum-galaxy', 'large-magellanic-cloud', 'small-magellanic-cloud', 'orion-nebula', 'messier-45', 'messier-32', 'messier-110', 'sagittarius-a-star']);
+const DRAWN = new Set(['andromeda-galaxy', 'triangulum-galaxy', 'large-magellanic-cloud', 'small-magellanic-cloud', 'orion-nebula', 'messier-45', 'messier-32', 'messier-110', 'sagittarius-a-star', ...NEBULAE_3D.flatMap((n) => (n.page ? [n.page.replace('/deep-sky/', '')] : []))]);
 
 const others: NotDrawn[] = [
   [['Hubble', 'Hubble Space Telescope'], '/telescopes/hubble'],

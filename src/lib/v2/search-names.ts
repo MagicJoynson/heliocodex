@@ -58,6 +58,15 @@ export function nearness(q: string, name: string, also?: string): number {
   return is(name) ? 0 : also && is(also) ? 1 : bare(name).startsWith(typed) ? 2 : 3;
 }
 
+/**
+ * One line for each place, the nearest match first: a nebula with several catalogue numbers and second names is still
+ * offered once. `own` gives the name such a place is always listed under, whichever of its names was typed.
+ */
+export function oneLineEach<T extends [string, string, ...unknown[]]>(sorted: T[], own: (id: string) => string | undefined): T[] {
+  const seen = new Set<string>();
+  return sorted.filter(([id]) => !seen.has(id) && !!seen.add(id)).map((e) => { const name = own(e[0]); return name ? [e[0], name, ...e.slice(2)] as T : e; });
+}
+
 /** A place with a page (or none) that the 3D view does not draw: the names it goes by, and the page. */
 export type NotDrawn = [names: string[], href: string];
 
